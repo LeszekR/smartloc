@@ -160,7 +160,7 @@
 //     * @param context    application context
 //     * @return TRUE if given permission is granted, FALSE otherwise
 //     */
-//    public boolean apstHasPermission(String permission, Context context) {
+//    public boolean hasPermission(String permission, Context context) {
 //        int result = -1;
 //
 //        if (Build.VERSION.SDK_INT < 23) {
@@ -430,7 +430,7 @@
 //
 //    public boolean isNetAvailable(Context context) {
 //        return
-//                apstHasPermission(Manifest.permission.INTERNET, context)
+//                hasPermission(Manifest.permission.INTERNET, context)
 //                        && hasWifiSignal(context)
 //                        && hasGsmSignal(context);
 //    }

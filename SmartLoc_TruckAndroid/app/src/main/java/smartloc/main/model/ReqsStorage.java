@@ -109,16 +109,24 @@ public class ReqsStorage extends StorageBase {
      * REQUIREMENTS' STORAGE
      */
     // =============================================================================================
-    public void setDontAskAgain(String permission, boolean isDontAsk) {
-        commitBool(makeDontAskId(permission), isDontAsk);
+//    public void setDontAskAgain(String permission, boolean isDontAsk) {
+//        commitBool(makeShouldShowRationaleId(permission), isDontAsk);
+//    }
+//
+//    public boolean isDontAskAgain(String permission) {
+//        return readBool(makeShouldShowRationaleId(permission), false);
+//    }
+
+    public void setPermissionDenied(String permission, boolean shouldShow) {
+        commitBool(makeShouldShowRationaleId(permission), shouldShow);
     }
 
-    public boolean isDontAskAgain(String permission) {
-        return readBool(makeDontAskId(permission), false);
+    public boolean isPermissionDenied(String permission) {
+        return readBool(makeShouldShowRationaleId(permission), false);
     }
 
-    private String makeDontAskId(String permission) {
-        return "dontAskAgain_" + permission;
+    private String makeShouldShowRationaleId(String permission) {
+        return "shouldShowRationale_" + permission;
     }
 
     public void setFirebaseId(String id) {

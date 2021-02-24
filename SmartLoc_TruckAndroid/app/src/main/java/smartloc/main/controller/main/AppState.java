@@ -1,6 +1,7 @@
 package smartloc.main.controller.main;
 
 import android.Manifest;
+import android.app.Activity;
 import android.content.Context;
 import android.location.LocationManager;
 import android.net.ConnectivityManager;
@@ -433,7 +434,9 @@ public class AppState {
     }
 
 
-    /** SHOULD SHOW DIALOG */
+    /**
+     * SHOULD SHOW DIALOG
+     */
     // =============================================================================================
     public boolean shouldShowDialog(Enum<?> dialogType, boolean currState, boolean forceShow) {
         //     if currState = true
@@ -450,15 +453,19 @@ public class AppState {
     }
 
 
-    /** FIREBASE AUTHENTICATION STATUS */
+    /**
+     * FIREBASE AUTHENTICATION STATUS
+     */
     // =============================================================================================
-    public boolean isAuthStatusShowing () {
-    //     … is dialog dlgInfoAuthStatus visible;
+    public boolean isAuthStatusShowing() {
+        //     … is dialog dlgInfoAuthStatus visible;
         throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
-     }
+    }
 
 
-    /** SERVER STATUS */
+    /**
+     * SERVER STATUS
+     */
     // =============================================================================================
     public boolean isServerLongOut() {
         //     return STORAGE.getTimeServerLost > Config.SERVER_LOST_LONG_MS;
@@ -651,7 +658,7 @@ public class AppState {
         final boolean isWiFiAvailable = isWifiOn() && hasWifiSignal();
         final boolean isGsmDataAvailable = isGsmDataOn() && hasGsmSignal();
 
-        return apstHasPermission(Manifest.permission.INTERNET)
+        return hasPermission(Manifest.permission.INTERNET)
                 && (isWiFiAvailable || isGsmDataAvailable);
     }
 
@@ -706,17 +713,28 @@ public class AppState {
      * REQUIREMENTS
      */
     // =============================================================================================
-    public boolean apstHasPermission(String permission) {
-        return permissions.hasPermission(permission);
+    public boolean hasPermission(String permission) {
+        return permissions.isPermissionGranted(permission);
     }
 
-    public boolean isDontAskAgain(String permission) {
-        return reqsStorage.isDontAskAgain(permission);
+    public boolean isDontAskAgain(Activity activity, String permission) {
+        // The system provides the Activity.shouldShowRequestPermissionRationale(String) method.
+        // This method returns true if the app has requested this permission previously and
+        // the user denied the request. That indicates that you should probably explain to the user
+        // why you need the permission.
+        // If the user turned down the permission request in the past and chose the Don't ask again
+        // option in the permission request system dialog, this method returns false. The method
+        // also returns false if the device policy prohibits the app from having that permission.
+        if (Build.VERSION.SDK_INT < 23)
+            return false;
+        else
+            return reqsStorage.isPermissionDenied(permission) !=
+                    activity.shouldShowRequestPermissionRationale(permission);
     }
 
-    public boolean anyDontAskAgain() {
+    public boolean anyDontAskAgain(Activity activity) {
         for (String permission : permissions.APP_PERMISSIONS_REQUIRED_ARR)
-            if (isDontAskAgain(permission))
+            if (isDontAskAgain(activity, permission))
                 return true;
         return false;
     }

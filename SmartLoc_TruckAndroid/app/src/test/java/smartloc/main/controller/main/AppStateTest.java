@@ -8,6 +8,7 @@ import android.net.ConnectivityManager;
 import android.net.wifi.WifiManager;
 import android.telephony.TelephonyManager;
 
+import com.google.android.gms.common.ConnectionResult;
 import com.google.android.gms.common.GoogleApiAvailability;
 
 import org.junit.After;
@@ -20,7 +21,7 @@ import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 import org.robolectric.RobolectricTestRunner;
 import org.robolectric.shadows.ShadowApplication;
-import org.robolectric.shadows.ShadowNetworkInfo;
+import org.robolectric.shadows.ShadowWifiInfo;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -54,7 +55,9 @@ import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
+import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.doReturn;
+import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.spy;
 import static org.robolectric.Shadows.shadowOf;
 import static org.robolectric.shadow.api.Shadow.extract;
@@ -69,11 +72,12 @@ public class AppStateTest {
     // source
     // https://github.com/robolectric/robolectric/blob/master/robolectric/src/test/java/org/robolectric/shadows/ShadowConnectivityManagerTest.java
 
-    private LocationManager locationManager = (LocationManager) getApplicationContext().getSystemService(Context.LOCATION_SERVICE);
-    private TelephonyManager telephonyManager = (TelephonyManager) getApplicationContext().getSystemService(Context.TELEPHONY_SERVICE);
+    private LocationManager locationManagerSpy = spy((LocationManager) getApplicationContext().getSystemService(Context.LOCATION_SERVICE));
+    private TelephonyManager telephonyManager = spy((TelephonyManager) getApplicationContext().getSystemService(Context.TELEPHONY_SERVICE));
     private WifiManager wifiManager = (WifiManager) getApplicationContext().getSystemService(Context.WIFI_SERVICE);
-    private ConnectivityManager connectivityManager = (ConnectivityManager) getApplicationContext().getSystemService(Context.CONNECTIVITY_SERVICE);
-    private ShadowNetworkInfo shadowOfActiveNetworkInfo = shadowOf(connectivityManager.getActiveNetworkInfo());
+    private WifiManager wifiManagerSpy = spy(wifiManager);
+    private ConnectivityManager connectivityManager = spy((ConnectivityManager) getApplicationContext().getSystemService(Context.CONNECTIVITY_SERVICE));
+    //    private ShadowNetworkInfo shadowOfActiveNetworkInfo = shadowOf(connectivityManager.getActiveNetworkInfo());
     private GoogleApiAvailability googleApiAvailability = spy(GoogleApiAvailability.getInstance());
 
     private Main main = getApplicationContext();
@@ -106,11 +110,11 @@ public class AppStateTest {
         ordersStorage = spy(new OrdersStorage(main));
         geofStorage = spy(new GeofStorage(main));
 
-        permissions = new Permissions(main, config);
+        permissions = new Permissions(main, config, reqsStorage);
         visibilityChecker = new VisibilityChecker();
 
         appState = new AppState(
-                telephonyManager, locationManager, wifiManager, connectivityManager, googleApiAvailability,
+                telephonyManager, locationManagerSpy, wifiManagerSpy, connectivityManager, googleApiAvailability,
                 main, config, utilsTime,
                 mainStorage, reqsStorage, locStorage, sendStorage, messagesStorage, ordersStorage, geofStorage,
                 permissions, visibilityChecker, debugSettings);
@@ -358,8 +362,11 @@ public class AppStateTest {
     // =============================================================================================
     @Test
     public void k02_isGpsOn() {
-        // TODO use shadow
-        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, "use SHADOW", TAG);
+        doReturn(false).when(locationManagerSpy).isProviderEnabled(anyString());
+        assertFalse(appState.isGpsOn());
+
+        doReturn(true).when(locationManagerSpy).isProviderEnabled(anyString());
+        assertTrue(appState.isGpsOn());
     }
 
     @Test
@@ -420,14 +427,32 @@ public class AppStateTest {
     // =============================================================================================
     @Test
     public void l02_isWifiOn() {
-        // TODO use shadow
-        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, "use SHADOW", TAG);
+        doReturn(false).when(wifiManagerSpy).isWifiEnabled();
+        assertFalse(appState.isWifiOn());
+
+        doReturn(true).when(wifiManagerSpy).isWifiEnabled();
+        assertTrue(appState.isWifiOn());
     }
 
     @Test
     public void l04_hasWifiSignal() {
-        // TODO use shadow
-        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, "use SHADOW", TAG);
+        doReturn(false).when(wifiManagerSpy).isWifiEnabled();
+        assertFalse(appState.hasWifiSignal());
+
+        // ...........................................................
+        doReturn(true).when(wifiManagerSpy).isWifiEnabled();
+        ShadowWifiInfo shadowWifiInfo = shadowOf(wifiManager.getConnectionInfo());
+
+        shadowWifiInfo.setNetworkId(-1);
+        assertFalse(appState.hasWifiSignal());
+
+        shadowWifiInfo.setNetworkId(100);
+        assertTrue(appState.hasWifiSignal());
+
+        // ...........................................................
+        doReturn(true).when(wifiManagerSpy).isWifiEnabled();
+        doReturn(null).when(wifiManagerSpy).getConnectionInfo();
+        assertFalse(appState.hasWifiSignal());
     }
 
     @Test
@@ -525,50 +550,88 @@ public class AppStateTest {
     // https://www.codota.com/code/java/methods/org.robolectric.shadows.ShadowApplication/grantPermissions
     // https://chromium.googlesource.com/external/robolectric/+/master/robolectric/src/test/java/org/robolectric/shadows/ShadowPackageManagerTest.java
     @Test
+    // TODO TU PRZERWAŁEM - make separate test for below SDK 23 and another for SDK 23 and higher
     public void o02_apstHasPermission() {
-        assertFalse(appState.apstHasPermission(Manifest.permission.READ_SMS));
+        assertFalse(appState.hasPermission(Manifest.permission.READ_SMS));
 
         ShadowApplication shadowApp = extract(main);
         shadowApp.grantPermissions(Manifest.permission.READ_SMS);
-        assertTrue(appState.apstHasPermission(Manifest.permission.READ_SMS));
+        assertTrue(appState.hasPermission(Manifest.permission.READ_SMS));
 
         shadowApp.grantPermissions(Manifest.permission.INTERNET, Manifest.permission.ACCESS_FINE_LOCATION);
         shadowApp.denyPermissions(Manifest.permission.READ_SMS);
-        assertTrue(appState.apstHasPermission(Manifest.permission.INTERNET));
-        assertTrue(appState.apstHasPermission(Manifest.permission.ACCESS_FINE_LOCATION));
-        assertFalse(appState.apstHasPermission(Manifest.permission.READ_SMS));
+        assertTrue(appState.hasPermission(Manifest.permission.INTERNET));
+        assertTrue(appState.hasPermission(Manifest.permission.ACCESS_FINE_LOCATION));
+        assertFalse(appState.hasPermission(Manifest.permission.READ_SMS));
     }
 
     @Test
     public void o04_isDontAskAgain() {
-        assertFalse(appState.isDontAskAgain(Manifest.permission.CAMERA));
+        final String pCamera = Manifest.permission.CAMERA;
+        final String pInternet = Manifest.permission.INTERNET;
+        ActvMain actvMainMock = mock(ActvMain.class);
 
-        reqsStorage.setDontAskAgain(Manifest.permission.CAMERA, true);
-        assertTrue(appState.isDontAskAgain(Manifest.permission.CAMERA));
-        assertFalse(appState.isDontAskAgain(Manifest.permission.INTERNET));
+        assertFalse(actvMainMock.shouldShowRequestPermissionRationale(pCamera));
+        assertFalse(actvMainMock.shouldShowRequestPermissionRationale(pInternet));
+        assertFalse(appState.isDontAskAgain(actvMainMock, pCamera));
+        assertFalse(appState.isDontAskAgain(actvMainMock, pInternet));
 
-        reqsStorage.setDontAskAgain(Manifest.permission.CAMERA, false);
-        assertFalse(appState.isDontAskAgain(Manifest.permission.CAMERA));
-        assertFalse(appState.isDontAskAgain(Manifest.permission.INTERNET));
+        // CAMERA permission is denied, but without don't ask again
+        reqsStorage.setPermissionDenied(pCamera, true);
+        doReturn(true).when(actvMainMock).shouldShowRequestPermissionRationale(pCamera);
+        assertFalse(appState.isDontAskAgain(actvMainMock, pCamera));
+        assertFalse(appState.isDontAskAgain(actvMainMock, pInternet));
+
+        // CAMERA permission is denied with don't ask again
+        reqsStorage.setPermissionDenied(pCamera, true);
+        doReturn(false).when(actvMainMock).shouldShowRequestPermissionRationale(pCamera);
+        assertTrue(appState.isDontAskAgain(actvMainMock, pCamera));
+        assertFalse(appState.isDontAskAgain(actvMainMock, pInternet));
+
+        // INTERNET permission is denied with don't ask again
+        reqsStorage.setPermissionDenied(pInternet, true);
+        doReturn(false).when(actvMainMock).shouldShowRequestPermissionRationale(pInternet);
+        assertTrue(appState.isDontAskAgain(actvMainMock, pCamera));
+        assertTrue(appState.isDontAskAgain(actvMainMock, pInternet));
+
+        // BOTH permissions get granted
+        reqsStorage.setPermissionDenied(pCamera, false);
+        reqsStorage.setPermissionDenied(pInternet, false);
+        doReturn(false).when(actvMainMock).shouldShowRequestPermissionRationale(pCamera);
+        doReturn(false).when(actvMainMock).shouldShowRequestPermissionRationale(pInternet);
+        assertFalse(appState.isDontAskAgain(actvMainMock, pCamera));
+        assertFalse(appState.isDontAskAgain(actvMainMock, pInternet));
     }
 
     @Test
     public void o06_anyDontAskAgain() {
-        assertFalse(appState.anyDontAskAgain());
+        final String pSms = Manifest.permission.READ_SMS;
+        final String pInternet = Manifest.permission.INTERNET;
+        ActvMain actvMainMock = mock(ActvMain.class);
 
-        reqsStorage.setDontAskAgain(Manifest.permission.ACCESS_NETWORK_STATE, true);
-        assertTrue(appState.anyDontAskAgain());
+        assertFalse(appState.anyDontAskAgain(actvMainMock));
 
-        reqsStorage.setDontAskAgain(Manifest.permission.INTERNET, true);
-        reqsStorage.setDontAskAgain(Manifest.permission.SEND_SMS, true);
-        assertTrue(appState.anyDontAskAgain());
+        // CAMERA permission is denied, but without don't ask again
+        reqsStorage.setPermissionDenied(pSms, true);
+        doReturn(true).when(actvMainMock).shouldShowRequestPermissionRationale(pSms);
+        assertFalse(appState.anyDontAskAgain(actvMainMock));
 
-        reqsStorage.setDontAskAgain(Manifest.permission.INTERNET, false);
-        reqsStorage.setDontAskAgain(Manifest.permission.SEND_SMS, false);
-        assertTrue(appState.anyDontAskAgain());
+        // CAMERA permission is denied with don't ask again
+        reqsStorage.setPermissionDenied(pSms, true);
+        doReturn(false).when(actvMainMock).shouldShowRequestPermissionRationale(pSms);
+        assertTrue(appState.anyDontAskAgain(actvMainMock));
 
-        reqsStorage.setDontAskAgain(Manifest.permission.ACCESS_NETWORK_STATE, false);
-        assertFalse(appState.anyDontAskAgain());
+        // INTERNET permission is denied with don't ask again
+        reqsStorage.setPermissionDenied(pInternet, true);
+        doReturn(false).when(actvMainMock).shouldShowRequestPermissionRationale(pInternet);
+        assertTrue(appState.anyDontAskAgain(actvMainMock));
+
+        // BOTH permissions get granted
+        reqsStorage.setPermissionDenied(pSms, false);
+        reqsStorage.setPermissionDenied(pInternet, false);
+        doReturn(false).when(actvMainMock).shouldShowRequestPermissionRationale(pSms);
+        doReturn(false).when(actvMainMock).shouldShowRequestPermissionRationale(pInternet);
+        assertFalse(appState.anyDontAskAgain(actvMainMock));
     }
 
     @Test
@@ -584,14 +647,47 @@ public class AppStateTest {
 
     @Test
     public void o10_isGoogleInstalled() {
-        // TODO use shadow
-        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, "use SHADOW GoogleApiAvailability", TAG);
+        doReturn(ConnectionResult.SERVICE_DISABLED).when(googleApiAvailability).isGooglePlayServicesAvailable(main);
+        assertTrue(appState.isGoogleInstalled());
+
+        doReturn(ConnectionResult.SERVICE_INVALID).when(googleApiAvailability).isGooglePlayServicesAvailable(main);
+        assertTrue(appState.isGoogleInstalled());
+
+        doReturn(ConnectionResult.SERVICE_MISSING_PERMISSION).when(googleApiAvailability).isGooglePlayServicesAvailable(main);
+        assertTrue(appState.isGoogleInstalled());
+
+        doReturn(ConnectionResult.SERVICE_UPDATING).when(googleApiAvailability).isGooglePlayServicesAvailable(main);
+        assertTrue(appState.isGoogleInstalled());
+
+        doReturn(ConnectionResult.SUCCESS).when(googleApiAvailability).isGooglePlayServicesAvailable(main);
+        assertTrue(appState.isGoogleInstalled());
+
+        // MISSING
+        doReturn(ConnectionResult.SERVICE_MISSING).when(googleApiAvailability).isGooglePlayServicesAvailable(main);
+        assertFalse(appState.isGoogleInstalled());
     }
 
     @Test
     public void o12_isGoogleOn() {
-        // TODO use shadow
-        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, "use SHADOW GoogleApiAvailability", TAG);
+        doReturn(ConnectionResult.SERVICE_DISABLED).when(googleApiAvailability).isGooglePlayServicesAvailable(main);
+        assertFalse(appState.isGoogleOn());
+
+        doReturn(ConnectionResult.SERVICE_INVALID).when(googleApiAvailability).isGooglePlayServicesAvailable(main);
+        assertFalse(appState.isGoogleOn());
+
+        doReturn(ConnectionResult.SERVICE_MISSING_PERMISSION).when(googleApiAvailability).isGooglePlayServicesAvailable(main);
+        assertFalse(appState.isGoogleOn());
+
+        doReturn(ConnectionResult.SERVICE_UPDATING).when(googleApiAvailability).isGooglePlayServicesAvailable(main);
+        assertFalse(appState.isGoogleOn());
+
+        doReturn(ConnectionResult.SERVICE_MISSING).when(googleApiAvailability).isGooglePlayServicesAvailable(main);
+        assertFalse(appState.isGoogleOn());
+
+
+        // GOOGLE IS ON
+        doReturn(ConnectionResult.SUCCESS).when(googleApiAvailability).isGooglePlayServicesAvailable(main);
+        assertTrue(appState.isGoogleOn());
     }
 
     @Test

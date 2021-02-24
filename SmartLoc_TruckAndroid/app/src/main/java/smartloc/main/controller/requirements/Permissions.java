@@ -2,7 +2,6 @@ package smartloc.main.controller.requirements;
 
 import android.Manifest;
 import android.app.Activity;
-import android.content.Context;
 import android.content.pm.PackageManager;
 import android.os.Build;
 
@@ -17,6 +16,7 @@ import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 import smartloc.globals.configuration.Config;
 import smartloc.main.controller.main.Main;
+import smartloc.main.model.ReqsStorage;
 
 import static smartloc.globals.configuration.StringConstants.PERMISSIONS_REQUEST_CODE;
 
@@ -26,14 +26,17 @@ public class Permissions {
 
     private final Main main;
     private final Config config;
+    private final ReqsStorage reqsStorage;
 
 
     @Inject
     public Permissions(
             @NonNull Main main,
-            @NonNull Config config) {
+            @NonNull Config config,
+            @NonNull ReqsStorage reqsStorage) {
         this.main = main;
         this.config = config;
+        this.reqsStorage = reqsStorage;
     }
 
     /**
@@ -91,62 +94,68 @@ public class Permissions {
             return true;
 
         // Android version 6 and higher
-        return checkMultiplePermissions(APP_PERMISSIONS_REQUIRED_ARR);
+        return hasAllPermissions(APP_PERMISSIONS_REQUIRED_ARR);
     }
 
     public boolean hasCameraPermission() {
-        return hasPermission(Manifest.permission.CAMERA);
+        return isPermissionGranted(Manifest.permission.CAMERA);
     }
 
     public boolean hasNetPermissions() {
-        return checkMultiplePermissions(NET_PERMISSIONS_ARR);
+        return hasAllPermissions(NET_PERMISSIONS_ARR);
     }
 
     public boolean hasSmsPermissions() {
-        return checkMultiplePermissions(SMS_PERMISSIONS_ARR);
+        return hasAllPermissions(SMS_PERMISSIONS_ARR);
     }
 
     // TODO make sure GPS needs both or just one - and correct this method accordingly
     public boolean hasGpsPermissions() {
-        return checkMultiplePermissions(LOCATION_GPS_PERMISSIONS_ARR);
+        return hasAllPermissions(LOCATION_GPS_PERMISSIONS_ARR);
     }
 
     public boolean hasNetLocationPermission() {
-        return checkMultiplePermissions(LOCATION_NET_PERMISSIONS_ARR);
+        return hasAllPermissions(LOCATION_NET_PERMISSIONS_ARR);
     }
 
     public boolean hasFilesPermission() {
-        return hasPermission(Manifest.permission.WRITE_EXTERNAL_STORAGE);
+        return isPermissionGranted(Manifest.permission.WRITE_EXTERNAL_STORAGE);
 //            Manifest.permission.READ_EXTERNAL_STORAGE, // automatically granted with WRITE_EXTERNAL_STORAGE
     }
 
-    private boolean checkMultiplePermissions(String[] permissionsArr) {
-        for (String permission : permissionsArr)
-            if (!hasPermission(permission))
+    private boolean hasAllPermissions(String[] permissions) {
+        for (String permission : permissions)
+            if (!isPermissionGranted(permission))
                 return false;
         return true;
     }
 
-    public List<String> getMissingPermissions(Context context) {
+    public List<String> getMissingPermissions() {
 
         List<String> deniedPermissionList = new LinkedList<>();
 
         for (String permission : APP_PERMISSIONS_REQUIRED_ARR)
 //            if (ContextCompat.checkSelfPermission(context, permission) == PackageManager.PERMISSION_DENIED)
-            if (!hasPermission(permission))
+            if (!isPermissionGranted(permission))
                 deniedPermissionList.add(permission);
 
         return deniedPermissionList;
     }
 
     public void grantPermissions(@NonNull Activity activity, @NonNull List<String> permissions) {
-        ActivityCompat.requestPermissions(activity,
-                permissions.toArray(new String[0]),
-                PERMISSIONS_REQUEST_CODE
-        );
+//        // Option 1
+//        ActivityCompat.requestPermissions(activity,
+//                permissions.toArray(new String[0]),
+//                PERMISSIONS_REQUEST_CODE
+//        );
+        for (String permission : permissions) {
+            // Option 2
+            ActivityCompat.requestPermissions(activity, new String[]{permission}, PERMISSIONS_REQUEST_CODE);
+            reqsStorage.setPermissionDenied(permission, !isPermissionGranted(permission));
+        }
     }
 
-    public boolean hasPermission(String permission) {
+    public boolean isPermissionGranted(String permission) {
         int result;
 
         if (Build.VERSION.SDK_INT < 23)

@@ -92,6 +92,7 @@ public abstract class BaseActivity
                 // ... check if any permission was marked "Don't ask again"
                 for (int i = 0; i < grantResults.length; i++) {
                     if (grantResults[i] == PackageManager.PERMISSION_DENIED) {
+                        // TODO replace with appState.isDontAskAgain(activity, permission)
                         if (ActivityCompat.shouldShowRequestPermissionRationale(this, permissions[i]))
                             dontAskAgainChecked = false;
                         else {

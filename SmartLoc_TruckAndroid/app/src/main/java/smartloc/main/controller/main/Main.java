@@ -430,7 +430,7 @@ public class Main extends Application implements Application.ActivityLifecycleCa
         // .............................................................
         if (reqsStorage.isFirsTimeAskingPermissions()) {
             reqsStorage.setFirstTimeAskingPermissions(false);
-            permissions.grantPermissions(activity, permissions.getMissingPermissions(activity));
+            permissions.grantPermissions(activity, permissions.getMissingPermissions());
         }
 
         // STILL not all PERMISSIONS accepted, asking for them is still allowed
@@ -443,7 +443,7 @@ public class Main extends Application implements Application.ActivityLifecycleCa
                     getResources().getString(R.string.permissions_explanation_dialog_positive_button_text)
             );
             dialogFragment.setPositiveButtonListener(v -> {
-                permissions.grantPermissions(activity, permissions.getMissingPermissions(activity));
+                permissions.grantPermissions(activity, permissions.getMissingPermissions());
                 dialogFragment.dismiss();
             });
             dialogFragment.setNegativeButtonListener(v -> exitWithLocationSave(dialogFragment.getDialogActivity()));
