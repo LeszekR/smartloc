@@ -368,7 +368,7 @@
 //
 //
 //    public boolean isFastTracking() {
-//        return locStorage.getTimeEndFastTracking() > util.getCurrentTimestamp()
+//        return locStorage.getTimeEndFastTracking() > util.currentTimestamp()
 //                || locStorage.getGeofencClose()
 //                || locStorage.isWaitingForFreshLoc();
 //    }

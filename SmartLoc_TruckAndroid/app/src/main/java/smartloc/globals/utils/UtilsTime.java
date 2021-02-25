@@ -18,7 +18,7 @@ public class UtilsTime {
     /**
      * @return current timestamp without time zone - in seconds
      */
-    public long getCurrentTimestamp() {
+    public long currentTimestamp() {
         return System.currentTimeMillis() / 1000;
     }
 

@@ -96,25 +96,25 @@ public class ActvDebug extends BaseActivity {
     public void buttonSendFakeRouteOnClick(View view) {
         Location location = new Location("debug_loc");
 
-        location.setTime(utilsTime.getCurrentTimestamp());
+        location.setTime(utilsTime.currentTimestamp());
         location.setLongitude(18);
         location.setLatitude(54);
         schedulerMailbox.savePosition(positionFactory.getShort(location));
         try { Thread.sleep(100); } catch(InterruptedException e) { }
 
-        location.setTime(utilsTime.getCurrentTimestamp());
+        location.setTime(utilsTime.currentTimestamp());
         location.setLongitude(19);
         location.setLatitude(53);
         schedulerMailbox.savePosition(positionFactory.getShort(location));
         try { Thread.sleep(100); } catch(InterruptedException e) { }
 
-        location.setTime(utilsTime.getCurrentTimestamp());
+        location.setTime(utilsTime.currentTimestamp());
         location.setLongitude(21);
         location.setLatitude(50);
         schedulerMailbox.savePosition(positionFactory.getShort(location));
         try { Thread.sleep(100); } catch(InterruptedException e) { }
 
-        location.setTime(utilsTime.getCurrentTimestamp());
+        location.setTime(utilsTime.currentTimestamp());
         location.setLongitude(12);
         location.setLatitude(59);
         schedulerMailbox.savePosition(positionFactory.getShort(location));

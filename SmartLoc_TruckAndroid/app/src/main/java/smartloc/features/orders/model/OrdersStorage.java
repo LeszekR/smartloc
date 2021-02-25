@@ -27,6 +27,11 @@ public class OrdersStorage extends StorageBase {
 
     private final JsonEntry<Set<Order>> ordersData;
 
+    private enum EOrdersStorage {
+        ORDERS_START,
+        ORDERS_END
+    }
+
 
     @Inject
     public OrdersStorage(Main main) {
@@ -63,11 +68,19 @@ public class OrdersStorage extends StorageBase {
     }
 
     public void setOrdersTimeSpan (long start, long end) {
-        throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
+        // TODO consider changing to analysis of all saved orders and getting oldest date of unfinshed
+        //  loading to latest date of unfinished unloading
+        commitLong(EOrdersStorage.ORDERS_START, start);
+        commitLong(EOrdersStorage.ORDERS_END, end);
     }
 
     public Pair<Long, Long> getOrdersTimeSpan () {
-        throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
+        // TODO consider changing to analysis of all saved orders and getting oldest date of unfinshed
+        //  loading to latest date of unfinished unloading
+        return new Pair<Long, Long>(
+                readLong(EOrdersStorage.ORDERS_START, 0),
+                readLong(EOrdersStorage.ORDERS_END, Long.MAX_VALUE)
+        );
     }
 
     public Set<Order> getOrdersAll(long timeFrom, long timeTo) {

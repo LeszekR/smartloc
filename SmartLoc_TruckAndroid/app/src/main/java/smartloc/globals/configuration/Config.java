@@ -36,6 +36,7 @@ public class Config {
     private static final long ONE_SECOND = 1000;
     private static final long ONE_MINUTE = 60 * ONE_SECOND;
     private static final long ONE_HOUR = 60 * ONE_MINUTE;
+    private static final long ONE_DAY = 24 * ONE_HOUR;
 
     
     // TASK RUNNER
@@ -69,6 +70,11 @@ public class Config {
 
     public final long INTERVAL_REMINDER = ONE_HOUR;
     public final long INTERVAL_DELETE_OLD_MSGS = ONE_HOUR;
+
+
+    // ORDERS
+    // ........................................................................
+    public final long ORDER_TRACKING_LOADING_ADVANCE = ONE_DAY;
 
 
     // TRACKING

@@ -87,7 +87,7 @@ public class PacketToServerFactory {
      * @return fully formed <tt>Packet</tt> with empty strings in place of coordinates
      */
     public PacketToServer getWithEmptyCoords(EPacketToServer ePacketToServer, String... vars) {
-        String[] emptyPosition = {Long.toString(utilsTime.getCurrentTimestamp()), "", ""};
+        String[] emptyPosition = {Long.toString(utilsTime.currentTimestamp()), "", ""};
         ArrayList<String> varsList = new ArrayList<>();
         Collections.addAll(varsList, emptyPosition);
         Collections.addAll(varsList, vars);

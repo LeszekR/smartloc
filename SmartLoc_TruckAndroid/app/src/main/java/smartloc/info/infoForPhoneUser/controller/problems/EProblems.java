@@ -64,10 +64,12 @@ public enum EProblems {
             "SmartLoc needs some info which is missing. Tap here to open it and fill the data when you are asked.",
             null),
 
-    RODO_MISSING(
+    RODO_DENIED(
             null,
             null,
             "You must accept RODO to use SmartLoc. Tap here to open RODO dialog."),
+
+    RODO_MISSING(null, null, null),
 
     PHONE_MISSING(
             null,
@@ -124,17 +126,17 @@ public enum EProblems {
             null,
             "SmartLoc server returned internal error. Please call the office for support."),
 
-    PHONE_UNKNOWN_TO_SERVER(
+    SERV_PHONE_UNKNOWN_TO_SERVER(
             null,
             null,
             "The phone number you entered is not registered in SmartLoc database. Check the phone, fix it or if it's correct call the office for support. Tap here to check the phone."),
 
-    ACTIVATE_WINDOW_EXPIRED(
+    SERV_ACTIVATE_WINDOW_EXPIRED(
             null,
             null,
             "Time for registering your phone expired. Call the office and ask for opening activation window again."),
 
-    PASSWORD_REJECT(
+    SERV_PASSWORD_REJECT(
             null,
             null,
             "Server rejected your phone password, you need to repeat SmartLoc account activation. Call the office and ask for opening activation window again."),

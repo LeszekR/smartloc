@@ -5,9 +5,11 @@ import java.util.List;
 import javax.inject.Inject;
 
 import androidx.annotation.NonNull;
-import smartloc.truckPhone.R;
+import lombok.Getter;
+import lombok.Setter;
 import smartloc.features.orders.model.orderElements.Entry;
 import smartloc.globals.utils.Util;
+import smartloc.truckPhone.R;
 
 public class Order {
 
@@ -21,6 +23,10 @@ public class Order {
     private String loadingRefNo;
     private String extraInfo;
     private boolean read;
+    // TODO correct temporary fields loadingDate, unloadingDate - now added for AppState tests ORDER_ON_TRACKING_OFF
+    @Setter @Getter private long loadingDate;
+    @Setter @Getter private long unloadingDate;
+    @Setter @Getter private boolean unloaded;
 
 
     private Util util;

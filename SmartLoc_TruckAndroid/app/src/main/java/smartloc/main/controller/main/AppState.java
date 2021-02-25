@@ -19,6 +19,7 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Arrays;
+import java.util.List;
 
 import javax.inject.Inject;
 import javax.inject.Singleton;
@@ -27,6 +28,7 @@ import smartloc.exceptions.EProdException;
 import smartloc.exceptions.MException;
 import smartloc.features.geofencing.model.GeofStorage;
 import smartloc.features.messages.model.MessagesStorage;
+import smartloc.features.orders.model.Order;
 import smartloc.features.orders.model.OrdersStorage;
 import smartloc.features.tracking.model.LocStorage;
 import smartloc.globals.components.problemList.ProblemArr;
@@ -61,23 +63,23 @@ import static smartloc.info.infoForPhoneUser.controller.problems.EProblems.PERMI
 import static smartloc.info.infoForPhoneUser.controller.problems.EProblems.PERMISSION_NET_OFF;
 import static smartloc.info.infoForPhoneUser.controller.problems.EProblems.PERMISSION_SMS_OFF;
 import static smartloc.info.infoForPhoneUser.controller.problems.EProblems.PHONE_MISSING;
-import static smartloc.info.infoForPhoneUser.controller.problems.EProblems.PHONE_UNKNOWN_TO_SERVER;
-import static smartloc.info.infoForPhoneUser.controller.problems.EProblems.RODO_MISSING;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblems.RODO_DENIED;
 import static smartloc.info.infoForPhoneUser.controller.problems.EProblems.SERVER_OUT;
-import static smartloc.info.infoForPhoneUser.controller.problems.EProblems.ACTIVATE_WINDOW_EXPIRED;
-import static smartloc.info.infoForPhoneUser.controller.problems.EProblems.PASSWORD_REJECT;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblems.SERV_ACTIVATE_WINDOW_EXPIRED;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblems.SERV_PASSWORD_REJECT;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblems.SERV_PHONE_UNKNOWN_TO_SERVER;
 import static smartloc.info.infoForPhoneUser.controller.problems.EProblems.SIGNAL_LOST;
 import static smartloc.info.infoForPhoneUser.controller.problems.EProblems.SWITCH_TO_GPS;
 import static smartloc.info.infoForPhoneUser.controller.problems.EProblems.TRACKING_OFF;
 import static smartloc.info.infoForPhoneUser.model.EServerStatus.HTTP_OK;
 import static smartloc.info.infoForPhoneUser.model.EServerStatus.OUT;
 import static smartloc.info.infoForPhoneUser.model.EServerStatus.SMS_OK;
+import static smartloc.main.controller.requirements.EServerErr.ERR_HTTP_CONN_TIMEOUT;
+import static smartloc.main.controller.requirements.EServerErr.ERR_HTTP_SERV_INTERNAL_ERR;
+import static smartloc.main.controller.requirements.EServerErr.ERR_HTTP_SERV_NOT_FOUND;
 import static smartloc.main.controller.requirements.EServerErr.ERR_SERV_ACTIV_WINDOW_EXPIRED;
 import static smartloc.main.controller.requirements.EServerErr.ERR_SERV_PASSWORD_REJECT;
 import static smartloc.main.controller.requirements.EServerErr.ERR_SERV_PHONE_UNKNOWN;
-import static smartloc.main.controller.requirements.EServerErr.HTTP_ERR_CONN_TIMEOUT;
-import static smartloc.main.controller.requirements.EServerErr.HTTP_ERR_SERV_INTERNAL_ERR;
-import static smartloc.main.controller.requirements.EServerErr.HTTP_ERR_SERV_NOT_FOUND;
 import static smartloc.netGsmComm.model.packet.EPacketToServer.POSITION_REPORT;
 
 
@@ -197,13 +199,13 @@ public class AppState {
     private final EProblems[] REQUIREMENTS_SERVER_ALL;
 
     private final EProblems[] REQUIREMENTS_SERVER_COMMON = {
-            RODO_MISSING,
+            RODO_DENIED,
             PHONE_MISSING,
             PASSWORD_MISSING,
             SIGNAL_LOST,
-            PHONE_UNKNOWN_TO_SERVER,
-            ACTIVATE_WINDOW_EXPIRED,
-            PASSWORD_REJECT
+            SERV_PHONE_UNKNOWN_TO_SERVER,
+            SERV_ACTIVATE_WINDOW_EXPIRED,
+            SERV_PASSWORD_REJECT
     };
     private final EProblems[] REQUIREMENTS_SERVER_HTTP = {
             PERMISSION_NET_OFF,
@@ -219,6 +221,7 @@ public class AppState {
     };
 
 
+    @Nullable
     public ProblemArr checkForServer() {
         return checkForFeature(REQUIREMENTS_SERVER_ALL);
     }
@@ -230,7 +233,7 @@ public class AppState {
     // ---------------------------------------------------------------------------------------------
     private final EProblems[] REQUIREMENTS_TRACKING = {
             PERMISSION_LOC_OFF,
-            RODO_MISSING,
+            RODO_DENIED,
             NETWORK_OFF,
             SIGNAL_LOST,
             ORDER_ON_TRACKING_OFF,
@@ -239,6 +242,7 @@ public class AppState {
             SWITCH_TO_GPS
     };
 
+    @Nullable
     public ProblemArr checkForTracking() {
         return checkForFeature(REQUIREMENTS_TRACKING);
     }
@@ -251,13 +255,14 @@ public class AppState {
     private final EProblems[] REQUIREMENTS_SENDING = {
             PERMISSION_NET_OFF,
             PERMISSION_SMS_OFF,
-            RODO_MISSING,
+            RODO_DENIED,
             PHONE_MISSING,
             PASSWORD_MISSING,
             NETWORK_OFF,
             SIGNAL_LOST
     };
 
+    @Nullable
     public ProblemArr checkForSending() {
         return checkForFeature(REQUIREMENTS_SENDING);
     }
@@ -275,6 +280,7 @@ public class AppState {
             GOOGLE_OFF
     };
 
+    @Nullable
     public ProblemArr checkForAuth() {
         return checkForFeature(REQUIREMENTS_AUTH);
     }
@@ -289,6 +295,7 @@ public class AppState {
             PERMISSION_CAMERA_OFF
     };
 
+    @Nullable
     public ProblemArr checkForCamera() {
         return checkForFeature(REQUIREMENTS_CAMERA);
     }
@@ -354,13 +361,16 @@ public class AppState {
             // APP PERSISTENT DATA STATE
             // =====================================================================================
             case DATA_WIPED:
-                return hasProblem(RODO_MISSING)
-                        || hasProblem(PHONE_MISSING)
-                        || hasProblem(PASSWORD_MISSING)
-                        || hasProblem(FIREBASE_MISSING);
+                return hasProblem(RODO_DENIED)
+                        && hasProblem(PHONE_MISSING)
+                        && hasProblem(PASSWORD_MISSING)
+                        && hasProblem(FIREBASE_MISSING);
+
+            case RODO_DENIED:
+                return !reqsStorage.isRodoAccepted();
 
             case RODO_MISSING:
-                return !reqsStorage.isRodoAccepted();
+                return !reqsStorage.hasRodoInStorage();
 
             case PHONE_MISSING:
                 return !hasPhoneNo();
@@ -387,21 +397,21 @@ public class AppState {
                 return !hasWifiSignal() && !hasGsmSignal();
 
             case HTTP_CONN_TIMEOUT:
-                return reqsStorage.getLastServerErr() == HTTP_ERR_CONN_TIMEOUT;
+                return reqsStorage.getLastServerErr() == ERR_HTTP_CONN_TIMEOUT;
 
             case HTTP_SERV_NOT_FOUND:
-                return reqsStorage.getLastServerErr() == HTTP_ERR_SERV_NOT_FOUND;
+                return reqsStorage.getLastServerErr() == ERR_HTTP_SERV_NOT_FOUND;
 
             case HTTP_SERV_INTERNAL_ERR:
-                return reqsStorage.getLastServerErr() == HTTP_ERR_SERV_INTERNAL_ERR;
+                return reqsStorage.getLastServerErr() == ERR_HTTP_SERV_INTERNAL_ERR;
 
-            case PHONE_UNKNOWN_TO_SERVER:
+            case SERV_PHONE_UNKNOWN_TO_SERVER:
                 return reqsStorage.getLastServerErr() == ERR_SERV_PHONE_UNKNOWN;
 
-            case ACTIVATE_WINDOW_EXPIRED:
+            case SERV_ACTIVATE_WINDOW_EXPIRED:
                 return reqsStorage.getLastServerErr() == ERR_SERV_ACTIV_WINDOW_EXPIRED;
 
-            case PASSWORD_REJECT:
+            case SERV_PASSWORD_REJECT:
                 return reqsStorage.getLastServerErr() == ERR_SERV_PASSWORD_REJECT;
 
 
@@ -414,8 +424,8 @@ public class AppState {
                 return !isGpsOn();
 
             case SWITCH_TO_GPS:
-                // TODO verify whether this case is correct - it is same as GPS_OFF - remove if redundant, refactor if not
-                return !isGpsOn();
+                // TODO verify whether this case is correct - check with blueprint while implementing
+                return isTrackingOn() && !isGpsOn();
 
 
             // GOOGLE
@@ -557,16 +567,17 @@ public class AppState {
     }
 
     public boolean isOrderUnderWay() {
-        //     return now() fits in STORAGE.getOrdersTimeSpan;
-        throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
+        List<Order> orderList = ordersStorage.getCurrentOrders();
 
-        // TODO add / retrieve load-unload dates from Order - implement it there, use here
-//        Pair<Long, Long> timeSpan = ordersStorage.getOrdersTimeSpan();
-//        List<Order> orderList = ordersStorage.getCurrentOrders();
-//        for (Order order : orderList)
-//            if (order.getLoadingDate() >= timeSpan.first && order.getUnloadingDate() <= timeSpan.second)
-//                return true;
-//        return false;
+        if (orderList == null)
+            return false;
+
+        final long timeNow = utilsTime.currentTimestamp();
+        for (Order order : orderList)
+            if (!order.isUnloaded() && order.getLoadingDate() - timeNow < config.ORDER_TRACKING_LOADING_ADVANCE)
+                return true;
+
+        return false;
     }
 
     public boolean hasOrdBeenRead(int ord) {
@@ -602,7 +613,7 @@ public class AppState {
     }
 
     public boolean isFastTracking() {
-        return locStorage.getTimeEndFastTracking() > utilsTime.getCurrentTimestamp()
+        return locStorage.getTimeEndFastTracking() > utilsTime.currentTimestamp()
                 || geofStorage.getGeofencClose()
                 || locStorage.isWaitingForFreshLoc();
     }

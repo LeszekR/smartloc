@@ -51,7 +51,7 @@ public class PositionFactory {
             longitude = compressorTools.prepareCoordinate(String.valueOf(location.getLongitude()));
             latitude = compressorTools.prepareCoordinate(String.valueOf(location.getLatitude()));
         } else {
-            time = Long.toString(utilsTime.getCurrentTimestamp());
+            time = Long.toString(utilsTime.currentTimestamp());
         }
 
         if (!fullTimestamp)

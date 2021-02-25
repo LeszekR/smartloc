@@ -28,7 +28,6 @@ public class Permissions {
     private final Config config;
     private final ReqsStorage reqsStorage;
 
-
     @Inject
     public Permissions(
             @NonNull Main main,

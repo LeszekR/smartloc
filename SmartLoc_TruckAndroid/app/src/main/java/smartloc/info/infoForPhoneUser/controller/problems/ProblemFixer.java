@@ -65,7 +65,7 @@ public class ProblemFixer {
             case DATA_WIPED:
                 fix_DATA_WIPED();
                 break;
-            case RODO_MISSING:
+            case RODO_DENIED:
                 fix_RODO_MISSING();
                 break;
             case PHONE_MISSING:
@@ -102,14 +102,14 @@ public class ProblemFixer {
                 // user cannot fix it from within the app
                 // fix_SERV_INTERNAL_ERR();
                 break;
-            case PHONE_UNKNOWN_TO_SERVER:
+            case SERV_PHONE_UNKNOWN_TO_SERVER:
                 fix_PHONE_UNKNOWN();
                 break;
-            case ACTIVATE_WINDOW_EXPIRED:
+            case SERV_ACTIVATE_WINDOW_EXPIRED:
                 // user cannot fix it from within the app
                 // fix_ACTIV_WINDOW_EXPIRED();
                 break;
-            case PASSWORD_REJECT:
+            case SERV_PASSWORD_REJECT:
                 fix_PASSWORD_REJECT();
                 break;
 
