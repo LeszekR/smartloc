@@ -109,14 +109,6 @@ public class ReqsStorage extends StorageBase {
      * REQUIREMENTS' STORAGE
      */
     // =============================================================================================
-//    public void setDontAskAgain(String permission, boolean isDontAsk) {
-//        commitBool(makeShouldShowRationaleId(permission), isDontAsk);
-//    }
-//
-//    public boolean isDontAskAgain(String permission) {
-//        return readBool(makeShouldShowRationaleId(permission), false);
-//    }
-
     public void setPermissionDenied(String permission, boolean shouldShow) {
         commitBool(makeShouldShowRationaleId(permission), shouldShow);
     }
@@ -164,10 +156,6 @@ public class ReqsStorage extends StorageBase {
 //            return debugSettings.FAKE_PHONE_NUMBER;
         return readString(EReqsStorage.PHONE_NUMBER, null);
     }
-
-//    public boolean hasPhoneNoEntry() {
-//        return hasEntry(EReqsStorage.PHONE_NUMBER);
-//    }
 
     public void setRodoAccepted(boolean accept) {
         commitBool(EReqsStorage.RODO_AGREEMENT, accept);

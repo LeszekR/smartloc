@@ -61,11 +61,11 @@ import static smartloc.info.infoForPhoneUser.controller.problems.EProblems.PERMI
 import static smartloc.info.infoForPhoneUser.controller.problems.EProblems.PERMISSION_NET_OFF;
 import static smartloc.info.infoForPhoneUser.controller.problems.EProblems.PERMISSION_SMS_OFF;
 import static smartloc.info.infoForPhoneUser.controller.problems.EProblems.PHONE_MISSING;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblems.PHONE_UNKNOWN_TO_SERVER;
 import static smartloc.info.infoForPhoneUser.controller.problems.EProblems.RODO_MISSING;
 import static smartloc.info.infoForPhoneUser.controller.problems.EProblems.SERVER_OUT;
-import static smartloc.info.infoForPhoneUser.controller.problems.EProblems.SERV_ACTIV_WINDOW_EXPIRED;
-import static smartloc.info.infoForPhoneUser.controller.problems.EProblems.SERV_PASSWORD_REJECT;
-import static smartloc.info.infoForPhoneUser.controller.problems.EProblems.SERV_PHONE_UNKNOWN;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblems.ACTIVATE_WINDOW_EXPIRED;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblems.PASSWORD_REJECT;
 import static smartloc.info.infoForPhoneUser.controller.problems.EProblems.SIGNAL_LOST;
 import static smartloc.info.infoForPhoneUser.controller.problems.EProblems.SWITCH_TO_GPS;
 import static smartloc.info.infoForPhoneUser.controller.problems.EProblems.TRACKING_OFF;
@@ -201,9 +201,9 @@ public class AppState {
             PHONE_MISSING,
             PASSWORD_MISSING,
             SIGNAL_LOST,
-            SERV_PHONE_UNKNOWN,
-            SERV_ACTIV_WINDOW_EXPIRED,
-            SERV_PASSWORD_REJECT
+            PHONE_UNKNOWN_TO_SERVER,
+            ACTIVATE_WINDOW_EXPIRED,
+            PASSWORD_REJECT
     };
     private final EProblems[] REQUIREMENTS_SERVER_HTTP = {
             PERMISSION_NET_OFF,
@@ -327,7 +327,7 @@ public class AppState {
             // ORDER UNDER WAY BUT TRACKING IS OFF
             // =====================================================================================
             case ORDER_ON_TRACKING_OFF:
-                return isOrderUnderWay() && !isTrackingOn();
+                return !isTrackingOn() && isOrderUnderWay();
 
 
             // PERMISSIONS
@@ -360,7 +360,7 @@ public class AppState {
                         || hasProblem(FIREBASE_MISSING);
 
             case RODO_MISSING:
-                return !reqsStorage.hasRodoInStorage();
+                return !reqsStorage.isRodoAccepted();
 
             case PHONE_MISSING:
                 return !hasPhoneNo();
@@ -375,7 +375,7 @@ public class AppState {
             // SERVER AND CONNECTIVITY
             // =====================================================================================
             case NETWORK_OFF:
-                return isNetAvailable();
+                return !isNetAvailable();
 
             case SERVER_OUT:
                 return reqsStorage.getTimeServerLost() != null;
@@ -414,6 +414,7 @@ public class AppState {
                 return !isGpsOn();
 
             case SWITCH_TO_GPS:
+                // TODO verify whether this case is correct - it is same as GPS_OFF - remove if redundant, refactor if not
                 return !isGpsOn();
 
 
@@ -640,12 +641,11 @@ public class AppState {
     }
 
     public boolean isGsmDataOn() {
-        if (Build.VERSION.SDK_INT >= 26) {
-            return telephonyManager.isDataEnabled();
-        } else {
+        if (Build.VERSION.SDK_INT < 26)
             return (telephonyManager.getSimState() == TelephonyManager.SIM_STATE_READY)
                     && (telephonyManager.getDataState() != TelephonyManager.DATA_DISCONNECTED);
-        }
+        else
+            return telephonyManager.isDataEnabled();
     }
 
     public boolean hasGsmSignal() {
@@ -654,12 +654,11 @@ public class AppState {
     }
 
     public boolean isNetAvailable() {
-
         final boolean isWiFiAvailable = isWifiOn() && hasWifiSignal();
         final boolean isGsmDataAvailable = isGsmDataOn() && hasGsmSignal();
 
-        return hasPermission(Manifest.permission.INTERNET)
-                && (isWiFiAvailable || isGsmDataAvailable);
+        return (isWiFiAvailable || isGsmDataAvailable)
+                && hasPermission(Manifest.permission.INTERNET);
     }
 
     // DOMINIK .................................

@@ -5,6 +5,7 @@ import android.app.Activity;
 import android.content.Context;
 import android.location.LocationManager;
 import android.net.ConnectivityManager;
+import android.net.NetworkInfo;
 import android.net.wifi.WifiManager;
 import android.telephony.TelephonyManager;
 
@@ -21,8 +22,10 @@ import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 import org.robolectric.RobolectricTestRunner;
 import org.robolectric.shadows.ShadowApplication;
+import org.robolectric.shadows.ShadowNetworkInfo;
 import org.robolectric.shadows.ShadowWifiInfo;
 
+import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.concurrent.Callable;
@@ -35,10 +38,13 @@ import smartloc.features.messages.view.ActvMessagesQuick;
 import smartloc.features.orders.model.OrdersStorage;
 import smartloc.features.orders.view.ActvOrdersAll;
 import smartloc.features.tracking.model.LocStorage;
+import smartloc.globals.components.problemList.ProblemArr;
 import smartloc.globals.configuration.Config;
 import smartloc.globals.utils.UtilsTime;
 import smartloc.globals.utils.VisibilityChecker;
+import smartloc.info.infoForPhoneUser.controller.problems.EProblems;
 import smartloc.main.controller.main.mainLoop.EMainTask;
+import smartloc.main.controller.requirements.EServerErr;
 import smartloc.main.controller.requirements.Permissions;
 import smartloc.main.model.MainStorage;
 import smartloc.main.model.ReqsStorage;
@@ -50,7 +56,11 @@ import smartloc.netGsmComm.model.packet.PacketToServer;
 import smartloc.unitTestTools.EUnitTestException;
 import smartloc.utils.debugTools.DebugSettings;
 
+import static android.Manifest.permission.INTERNET;
 import static androidx.test.core.app.ApplicationProvider.getApplicationContext;
+import static com.google.android.gms.common.ConnectionResult.SERVICE_DISABLED;
+import static com.google.android.gms.common.ConnectionResult.SERVICE_MISSING;
+import static com.google.android.gms.common.ConnectionResult.SUCCESS;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
@@ -62,6 +72,12 @@ import static org.mockito.Mockito.spy;
 import static org.robolectric.Shadows.shadowOf;
 import static org.robolectric.shadow.api.Shadow.extract;
 import static smartloc.globals.components.taskRunner.TaskRunnerStorage.makeStorageId_interval;
+import static smartloc.main.controller.requirements.EServerErr.ERR_SERV_ACTIV_WINDOW_EXPIRED;
+import static smartloc.main.controller.requirements.EServerErr.ERR_SERV_PASSWORD_REJECT;
+import static smartloc.main.controller.requirements.EServerErr.ERR_SERV_PHONE_UNKNOWN;
+import static smartloc.main.controller.requirements.EServerErr.HTTP_ERR_CONN_TIMEOUT;
+import static smartloc.main.controller.requirements.EServerErr.HTTP_ERR_SERV_INTERNAL_ERR;
+import static smartloc.main.controller.requirements.EServerErr.HTTP_ERR_SERV_NOT_FOUND;
 
 @RunWith(RobolectricTestRunner.class)
 @FixMethodOrder(MethodSorters.NAME_ASCENDING)
@@ -136,7 +152,88 @@ public class AppStateTest {
     // =============================================================================================
     @Test
     public void a02_checkForServer() {
-        fail("========== Tested method yet unimplemented ==============");
+        EProblems problem;
+        ProblemArr problemArr = new ProblemArr();
+        clearProblems(problemArr);          // must be done since phone after first install has many problems
+
+        problem = EProblems.RODO_MISSING;
+        createProblem(problemArr, problem);
+        assertTrue(equalProblemArr(problemArr, appState.checkForServer()));
+        clearProblems(problemArr);
+
+        problem = EProblems.PHONE_MISSING;
+        createProblem(problemArr, problem);
+        assertTrue(equalProblemArr(problemArr, appState.checkForServer()));
+        clearProblems(problemArr);
+
+        problem = EProblems.PASSWORD_MISSING;
+        createProblem(problemArr, problem);
+        assertTrue(equalProblemArr(problemArr, appState.checkForServer()));
+        clearProblems(problemArr);
+
+        problem = EProblems.SIGNAL_LOST;
+        createProblem(problemArr, problem);
+        problemArr.add(EProblems.NETWORK_OFF);  // when no signal we also get NETWORK_OFF problem
+        assertTrue(equalProblemArr(problemArr, appState.checkForServer()));
+        clearProblems(problemArr);
+
+        problem = EProblems.PHONE_UNKNOWN_TO_SERVER;
+        createProblem(problemArr, problem);
+        assertTrue(equalProblemArr(problemArr, appState.checkForServer()));
+        clearProblems(problemArr);
+
+        problem = EProblems.ACTIVATE_WINDOW_EXPIRED;
+        createProblem(problemArr, problem);
+        assertTrue(equalProblemArr(problemArr, appState.checkForServer()));
+        clearProblems(problemArr);
+
+        problem = EProblems.PASSWORD_REJECT;
+        createProblem(problemArr, problem);
+        assertTrue(equalProblemArr(problemArr, appState.checkForServer()));
+        clearProblems(problemArr);
+
+        problem = EProblems.PERMISSION_NET_OFF;
+        problemArr.add(EProblems.NETWORK_OFF);  // when no net-permissions we also get NETWORK_OFF problem
+        createProblem(problemArr, problem);
+        assertTrue(equalProblemArr(problemArr, appState.checkForServer()));
+        clearProblems(problemArr);
+
+        problem = EProblems.NETWORK_OFF;
+        problemArr.add(EProblems.SIGNAL_LOST);
+        createProblem(problemArr, problem);
+        assertTrue(equalProblemArr(problemArr, appState.checkForServer()));
+        clearProblems(problemArr);
+
+        problem = EProblems.HTTP_CONN_TIMEOUT;
+        createProblem(problemArr, problem);
+        assertTrue(equalProblemArr(problemArr, appState.checkForServer()));
+        clearProblems(problemArr);
+
+        problem = EProblems.HTTP_SERV_NOT_FOUND;
+        createProblem(problemArr, problem);
+        assertTrue(equalProblemArr(problemArr, appState.checkForServer()));
+        clearProblems(problemArr);
+
+        problem = EProblems.HTTP_SERV_INTERNAL_ERR;
+        createProblem(problemArr, problem);
+        assertTrue(equalProblemArr(problemArr, appState.checkForServer()));
+        clearProblems(problemArr);
+
+        problem = EProblems.GOOGLE_MISSING;
+        problemArr.add(EProblems.GOOGLE_OFF);  // when no net-permissions we also get NETWORK_OFF problem
+        createProblem(problemArr, problem);
+        assertTrue(equalProblemArr(problemArr, appState.checkForServer()));
+        clearProblems(problemArr);
+
+        problem = EProblems.GOOGLE_OFF;
+        createProblem(problemArr, problem);
+        assertTrue(equalProblemArr(problemArr, appState.checkForServer()));
+        clearProblems(problemArr);
+
+        problem = EProblems.PERMISSION_SMS_OFF;
+        createProblem(problemArr, problem);
+        assertTrue(equalProblemArr(problemArr, appState.checkForServer()));
+        clearProblems(problemArr);
     }
 
     @Test
@@ -284,12 +381,12 @@ public class AppStateTest {
     }
 
     @Test
-    public void g12_isAllOrdersVisible() {
+    public void g10_isAllOrdersVisible() {
         testActivityVisibility(new ActvMain(), new ActvOrdersAll(), appState::isAllOrdersVisible);
     }
 
     @Test
-    public void g10_isCurrentOrderVisible() {
+    public void g12_isCurrentOrderVisible() {
         // TODO add check for id of the visible order - for now only temporarily it is NOT checked
 //        testActivityVisibility(new ActvMain(), new ActvOrderCurrent(), appState::isCurrentOrderVisible);
         fail("========== Tested method yet NOT FULLY implemented (only part is ready) ==============");
@@ -455,33 +552,271 @@ public class AppStateTest {
         assertFalse(appState.hasWifiSignal());
     }
 
+    @org.robolectric.annotation.Config(minSdk = 15, maxSdk = 25)
     @Test
-    public void l06_isGsmDataOn() {
-        // TODO use shadow
-        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, "use SHADOW", TAG);
+    public void l06_isGsmDataOn_SDK15() {
+        // sim-state NOT ready, data NOT sconnected
+        // ...........................................................
+        doReturn(TelephonyManager.SIM_STATE_NOT_READY).when(telephonyManager).getSimState();
+        doReturn(TelephonyManager.DATA_DISCONNECTED).when(telephonyManager).getDataState();
+        assertFalse(appState.isGsmDataOn());
+        doReturn(TelephonyManager.DATA_CONNECTING).when(telephonyManager).getDataState();
+        assertFalse(appState.isGsmDataOn());
+        doReturn(TelephonyManager.DATA_SUSPENDED).when(telephonyManager).getDataState();
+        assertFalse(appState.isGsmDataOn());
+
+        doReturn(TelephonyManager.SIM_STATE_ABSENT).when(telephonyManager).getSimState();
+        doReturn(TelephonyManager.DATA_DISCONNECTED).when(telephonyManager).getDataState();
+        assertFalse(appState.isGsmDataOn());
+        doReturn(TelephonyManager.DATA_CONNECTING).when(telephonyManager).getDataState();
+        assertFalse(appState.isGsmDataOn());
+        doReturn(TelephonyManager.DATA_SUSPENDED).when(telephonyManager).getDataState();
+        assertFalse(appState.isGsmDataOn());
+
+        doReturn(TelephonyManager.SIM_STATE_CARD_IO_ERROR).when(telephonyManager).getSimState();
+        doReturn(TelephonyManager.DATA_DISCONNECTED).when(telephonyManager).getDataState();
+        assertFalse(appState.isGsmDataOn());
+        doReturn(TelephonyManager.DATA_CONNECTING).when(telephonyManager).getDataState();
+        assertFalse(appState.isGsmDataOn());
+        doReturn(TelephonyManager.DATA_SUSPENDED).when(telephonyManager).getDataState();
+        assertFalse(appState.isGsmDataOn());
+
+        doReturn(TelephonyManager.SIM_STATE_PIN_REQUIRED).when(telephonyManager).getSimState();
+        doReturn(TelephonyManager.DATA_DISCONNECTED).when(telephonyManager).getDataState();
+        assertFalse(appState.isGsmDataOn());
+        doReturn(TelephonyManager.DATA_CONNECTING).when(telephonyManager).getDataState();
+        assertFalse(appState.isGsmDataOn());
+        doReturn(TelephonyManager.DATA_SUSPENDED).when(telephonyManager).getDataState();
+        assertFalse(appState.isGsmDataOn());
+
+
+        // sim-state NOT ready, data connected
+        // ...........................................................
+        doReturn(TelephonyManager.DATA_CONNECTED).when(telephonyManager).getDataState();
+        doReturn(TelephonyManager.SIM_STATE_NOT_READY).when(telephonyManager).getSimState();
+        assertFalse(appState.isGsmDataOn());
+        doReturn(TelephonyManager.SIM_STATE_ABSENT).when(telephonyManager).getSimState();
+        assertFalse(appState.isGsmDataOn());
+        doReturn(TelephonyManager.SIM_STATE_CARD_IO_ERROR).when(telephonyManager).getSimState();
+        assertFalse(appState.isGsmDataOn());
+        doReturn(TelephonyManager.SIM_STATE_PIN_REQUIRED).when(telephonyManager).getSimState();
+        assertFalse(appState.isGsmDataOn());
+
+        // sim-state ready, data NOT connected
+        // ...........................................................
+        doReturn(TelephonyManager.SIM_STATE_READY).when(telephonyManager).getSimState();
+        doReturn(TelephonyManager.DATA_DISCONNECTED).when(telephonyManager).getDataState();
+        assertFalse(appState.isGsmDataOn());
+
+        // sim-state ready, data connected
+        // ...........................................................
+        doReturn(TelephonyManager.SIM_STATE_READY).when(telephonyManager).getSimState();
+        doReturn(TelephonyManager.DATA_CONNECTING).when(telephonyManager).getDataState();
+        assertTrue(appState.isGsmDataOn());
+        doReturn(TelephonyManager.DATA_SUSPENDED).when(telephonyManager).getDataState();
+        assertTrue(appState.isGsmDataOn());
+        doReturn(TelephonyManager.DATA_CONNECTED).when(telephonyManager).getDataState();
+        assertTrue(appState.isGsmDataOn());
+    }
+
+    @org.robolectric.annotation.Config(minSdk = 26, maxSdk = 28)
+    @Test
+    public void l06_isGsmDataOn_SDK28() {
+        doReturn(false).when(telephonyManager).isDataEnabled();
+        assertFalse(appState.isGsmDataOn());
+
+        doReturn(true).when(telephonyManager).isDataEnabled();
+        assertTrue(appState.isGsmDataOn());
     }
 
     @Test
     public void l08_hasGsmSignal() {
-        // TODO use shadow
-        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, "use SHADOW", TAG);
+        // sim-state NOT ready, data NOT connected
+        // ...........................................................
+        doReturn(TelephonyManager.SIM_STATE_NOT_READY).when(telephonyManager).getSimState();
+        doReturn(TelephonyManager.DATA_DISCONNECTED).when(telephonyManager).getDataState();
+        assertFalse(appState.hasGsmSignal());
+        doReturn(TelephonyManager.DATA_CONNECTING).when(telephonyManager).getDataState();
+        assertFalse(appState.hasGsmSignal());
+        doReturn(TelephonyManager.DATA_SUSPENDED).when(telephonyManager).getDataState();
+        assertFalse(appState.hasGsmSignal());
+
+        doReturn(TelephonyManager.SIM_STATE_ABSENT).when(telephonyManager).getSimState();
+        doReturn(TelephonyManager.DATA_DISCONNECTED).when(telephonyManager).getDataState();
+        assertFalse(appState.hasGsmSignal());
+        doReturn(TelephonyManager.DATA_CONNECTING).when(telephonyManager).getDataState();
+        assertFalse(appState.hasGsmSignal());
+        doReturn(TelephonyManager.DATA_SUSPENDED).when(telephonyManager).getDataState();
+        assertFalse(appState.hasGsmSignal());
+
+        doReturn(TelephonyManager.SIM_STATE_CARD_IO_ERROR).when(telephonyManager).getSimState();
+        doReturn(TelephonyManager.DATA_DISCONNECTED).when(telephonyManager).getDataState();
+        assertFalse(appState.hasGsmSignal());
+        doReturn(TelephonyManager.DATA_CONNECTING).when(telephonyManager).getDataState();
+        assertFalse(appState.hasGsmSignal());
+        doReturn(TelephonyManager.DATA_SUSPENDED).when(telephonyManager).getDataState();
+        assertFalse(appState.hasGsmSignal());
+
+        doReturn(TelephonyManager.SIM_STATE_PIN_REQUIRED).when(telephonyManager).getSimState();
+        doReturn(TelephonyManager.DATA_DISCONNECTED).when(telephonyManager).getDataState();
+        assertFalse(appState.hasGsmSignal());
+        doReturn(TelephonyManager.DATA_CONNECTING).when(telephonyManager).getDataState();
+        assertFalse(appState.hasGsmSignal());
+        doReturn(TelephonyManager.DATA_SUSPENDED).when(telephonyManager).getDataState();
+        assertFalse(appState.hasGsmSignal());
+
+
+        // sim-state NOT ready, data connected
+        // ...........................................................
+        doReturn(TelephonyManager.DATA_CONNECTED).when(telephonyManager).getDataState();
+        doReturn(TelephonyManager.SIM_STATE_NOT_READY).when(telephonyManager).getSimState();
+        assertFalse(appState.hasGsmSignal());
+        doReturn(TelephonyManager.SIM_STATE_ABSENT).when(telephonyManager).getSimState();
+        assertFalse(appState.hasGsmSignal());
+        doReturn(TelephonyManager.SIM_STATE_CARD_IO_ERROR).when(telephonyManager).getSimState();
+        assertFalse(appState.hasGsmSignal());
+        doReturn(TelephonyManager.SIM_STATE_PIN_REQUIRED).when(telephonyManager).getSimState();
+        assertFalse(appState.hasGsmSignal());
+
+        // sim-state ready, data NOT connected
+        // ...........................................................
+        doReturn(TelephonyManager.SIM_STATE_READY).when(telephonyManager).getSimState();
+        doReturn(TelephonyManager.DATA_DISCONNECTED).when(telephonyManager).getDataState();
+        assertFalse(appState.hasGsmSignal());
+        doReturn(TelephonyManager.DATA_CONNECTING).when(telephonyManager).getDataState();
+        assertFalse(appState.hasGsmSignal());
+        doReturn(TelephonyManager.DATA_SUSPENDED).when(telephonyManager).getDataState();
+        assertFalse(appState.hasGsmSignal());
+
+        // sim-state ready, data connected
+        // ...........................................................
+        doReturn(TelephonyManager.SIM_STATE_READY).when(telephonyManager).getSimState();
+        doReturn(TelephonyManager.DATA_CONNECTED).when(telephonyManager).getDataState();
+        assertTrue(appState.hasGsmSignal());
+    }
+
+    @org.robolectric.annotation.Config(minSdk = 26, maxSdk = 28)
+    @Test
+    public void l10_isNetAvailable() {
+        ShadowApplication shadowApp = extract(main);
+        shadowApp.grantPermissions(INTERNET);
+        ShadowWifiInfo shadowWifiInfo = shadowOf(wifiManager.getConnectionInfo());
+        doReturn(TelephonyManager.SIM_STATE_READY).when(telephonyManager).getSimState();    // GSM signal
+        doReturn(TelephonyManager.DATA_CONNECTED).when(telephonyManager).getDataState();    // GSM signal
+
+        // WiFi NOT on - GsmData NOT on
+        shadowWifiInfo.setNetworkId(100);                               // WiFi signal
+        // ...........................................................
+        doReturn(false).when(wifiManagerSpy).isWifiEnabled();           // Wifi on/off
+        doReturn(false).when(telephonyManager).isDataEnabled();          // GsmData on/off
+        // ------------------------------
+        assertFalse(appState.isNetAvailable());
+
+
+        // WiFi NOT on - GsmData on
+        // ...........................................................
+        doReturn(false).when(wifiManagerSpy).isWifiEnabled();           // Wifi on/off
+        doReturn(true).when(telephonyManager).isDataEnabled();          // GsmData on/off
+        // ------------------------------
+        assertTrue(appState.isNetAvailable());
+
+
+        // WiFi on - GsmData NOT on
+        // ...........................................................
+        doReturn(true).when(wifiManagerSpy).isWifiEnabled();           // Wifi on/off
+        doReturn(false).when(telephonyManager).isDataEnabled();          // GsmData on/off
+        // ------------------------------
+        assertTrue(appState.isNetAvailable());
+
+
+        // WiFi on - GsmData on
+        // ...........................................................
+        doReturn(true).when(wifiManagerSpy).isWifiEnabled();           // Wifi on/off
+        doReturn(true).when(telephonyManager).isDataEnabled();          // GsmData on/off
+        // ------------------------------
+        assertTrue(appState.isNetAvailable());
+
+
+        // =========================================================================================
+        // NO WiFi signal - GsmData NOT on
+        doReturn(true).when(wifiManagerSpy).isWifiEnabled();           // Wifi on/off
+        // ...........................................................
+        shadowWifiInfo.setNetworkId(-1);                               // WiFi signal
+        doReturn(false).when(telephonyManager).isDataEnabled();          // GsmData on/off
+        // ------------------------------
+        assertFalse(appState.isNetAvailable());
+
+
+        // WiFi NOT on - GsmData on
+        // ...........................................................
+        shadowWifiInfo.setNetworkId(-1);                               // WiFi signal
+        doReturn(true).when(telephonyManager).isDataEnabled();          // GsmData on/off
+        // ------------------------------
+        assertTrue(appState.isNetAvailable());
+
+
+        // WiFi on - GsmData NOT on
+        // ...........................................................
+        shadowWifiInfo.setNetworkId(100);                               // WiFi signal
+        doReturn(false).when(telephonyManager).isDataEnabled();          // GsmData on/off
+        // ------------------------------
+        assertTrue(appState.isNetAvailable());
+
+
+        // WiFi on - GsmData on
+        // ...........................................................
+        shadowWifiInfo.setNetworkId(100);                               // WiFi signal
+        doReturn(true).when(telephonyManager).isDataEnabled();          // GsmData on/off
+        // ------------------------------
+        assertTrue(appState.isNetAvailable());
+
+
+        // =========================================================================================
+        // no INTERNET permission
+        // ...........................................................
+        doReturn(true).when(wifiManagerSpy).isWifiEnabled();            // Wifi on/off
+        shadowWifiInfo.setNetworkId(100);                               // WiFi signal
+        doReturn(true).when(telephonyManager).isDataEnabled();          // GsmData on/off
+        // ------------------------------
+        shadowApp.denyPermissions(INTERNET);
+        // ------------------------------
+        assertFalse(appState.isNetAvailable());
+
+        // all ok
+        // ...........................................................
+        shadowApp.grantPermissions(INTERNET);
+        // ------------------------------
+        assertTrue(appState.isNetAvailable());
     }
 
     @Test
-    public void l10_isNetAvailable() {
+    public void l12_isRoamingEnabled() {
         // TODO use shadow in source methods - then implement this test
         throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, "use SHADOW", TAG);
     }
 
     @Test
-    public void l12_isRoamingEnabled() {
-        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
-    }
-
-    @Test
     public void l14_isNetworkConnected() {
-        // TODO use shadow
-        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, "use SHADOW", TAG);
+        ShadowNetworkInfo shadowNetworkInfo = shadowOf(connectivityManager.getActiveNetworkInfo());
+
+        shadowNetworkInfo.setConnectionStatus(NetworkInfo.State.CONNECTING);
+        assertFalse(appState.isNetworkConnected());
+
+        shadowNetworkInfo.setConnectionStatus(NetworkInfo.State.DISCONNECTED);
+        assertFalse(appState.isNetworkConnected());
+
+        shadowNetworkInfo.setConnectionStatus(NetworkInfo.State.DISCONNECTING);
+        assertFalse(appState.isNetworkConnected());
+
+        shadowNetworkInfo.setConnectionStatus(NetworkInfo.State.SUSPENDED);
+        assertFalse(appState.isNetworkConnected());
+
+        shadowNetworkInfo.setConnectionStatus(NetworkInfo.State.UNKNOWN);
+        assertFalse(appState.isNetworkConnected());
+
+        // ...........................................................
+        shadowNetworkInfo.setConnectionStatus(NetworkInfo.State.CONNECTED);
+        assertTrue(appState.isNetworkConnected());
     }
 
     @Test
@@ -558,9 +893,9 @@ public class AppStateTest {
         shadowApp.grantPermissions(Manifest.permission.READ_SMS);
         assertTrue(appState.hasPermission(Manifest.permission.READ_SMS));
 
-        shadowApp.grantPermissions(Manifest.permission.INTERNET, Manifest.permission.ACCESS_FINE_LOCATION);
+        shadowApp.grantPermissions(INTERNET, Manifest.permission.ACCESS_FINE_LOCATION);
         shadowApp.denyPermissions(Manifest.permission.READ_SMS);
-        assertTrue(appState.hasPermission(Manifest.permission.INTERNET));
+        assertTrue(appState.hasPermission(INTERNET));
         assertTrue(appState.hasPermission(Manifest.permission.ACCESS_FINE_LOCATION));
         assertFalse(appState.hasPermission(Manifest.permission.READ_SMS));
     }
@@ -568,7 +903,7 @@ public class AppStateTest {
     @Test
     public void o04_isDontAskAgain() {
         final String pCamera = Manifest.permission.CAMERA;
-        final String pInternet = Manifest.permission.INTERNET;
+        final String pInternet = INTERNET;
         ActvMain actvMainMock = mock(ActvMain.class);
 
         assertFalse(actvMainMock.shouldShowRequestPermissionRationale(pCamera));
@@ -606,7 +941,7 @@ public class AppStateTest {
     @Test
     public void o06_anyDontAskAgain() {
         final String pSms = Manifest.permission.READ_SMS;
-        final String pInternet = Manifest.permission.INTERNET;
+        final String pInternet = INTERNET;
         ActvMain actvMainMock = mock(ActvMain.class);
 
         assertFalse(appState.anyDontAskAgain(actvMainMock));
@@ -647,7 +982,7 @@ public class AppStateTest {
 
     @Test
     public void o10_isGoogleInstalled() {
-        doReturn(ConnectionResult.SERVICE_DISABLED).when(googleApiAvailability).isGooglePlayServicesAvailable(main);
+        doReturn(SERVICE_DISABLED).when(googleApiAvailability).isGooglePlayServicesAvailable(main);
         assertTrue(appState.isGoogleInstalled());
 
         doReturn(ConnectionResult.SERVICE_INVALID).when(googleApiAvailability).isGooglePlayServicesAvailable(main);
@@ -659,17 +994,17 @@ public class AppStateTest {
         doReturn(ConnectionResult.SERVICE_UPDATING).when(googleApiAvailability).isGooglePlayServicesAvailable(main);
         assertTrue(appState.isGoogleInstalled());
 
-        doReturn(ConnectionResult.SUCCESS).when(googleApiAvailability).isGooglePlayServicesAvailable(main);
+        doReturn(SUCCESS).when(googleApiAvailability).isGooglePlayServicesAvailable(main);
         assertTrue(appState.isGoogleInstalled());
 
         // MISSING
-        doReturn(ConnectionResult.SERVICE_MISSING).when(googleApiAvailability).isGooglePlayServicesAvailable(main);
+        doReturn(SERVICE_MISSING).when(googleApiAvailability).isGooglePlayServicesAvailable(main);
         assertFalse(appState.isGoogleInstalled());
     }
 
     @Test
     public void o12_isGoogleOn() {
-        doReturn(ConnectionResult.SERVICE_DISABLED).when(googleApiAvailability).isGooglePlayServicesAvailable(main);
+        doReturn(SERVICE_DISABLED).when(googleApiAvailability).isGooglePlayServicesAvailable(main);
         assertFalse(appState.isGoogleOn());
 
         doReturn(ConnectionResult.SERVICE_INVALID).when(googleApiAvailability).isGooglePlayServicesAvailable(main);
@@ -681,12 +1016,12 @@ public class AppStateTest {
         doReturn(ConnectionResult.SERVICE_UPDATING).when(googleApiAvailability).isGooglePlayServicesAvailable(main);
         assertFalse(appState.isGoogleOn());
 
-        doReturn(ConnectionResult.SERVICE_MISSING).when(googleApiAvailability).isGooglePlayServicesAvailable(main);
+        doReturn(SERVICE_MISSING).when(googleApiAvailability).isGooglePlayServicesAvailable(main);
         assertFalse(appState.isGoogleOn());
 
 
         // GOOGLE IS ON
-        doReturn(ConnectionResult.SUCCESS).when(googleApiAvailability).isGooglePlayServicesAvailable(main);
+        doReturn(SUCCESS).when(googleApiAvailability).isGooglePlayServicesAvailable(main);
         assertTrue(appState.isGoogleOn());
     }
 
@@ -729,4 +1064,179 @@ public class AppStateTest {
         mainStorage.saveInterval(makeStorageId_interval(EMainTask.CHECK_REQUIREMENTS), config.INTERVAL_CHECK_REQUIREMENTS_NORMAL);
         assertFalse(appState.isCheckReqsFast());
     }
+
+    // ============================================================================================
+    private void failOnProblem(EProblems problem, boolean shouldFail) {
+        ShadowApplication shadowApp = extract(main);
+        int result;
+        boolean onOff;
+        EServerErr lastErr;
+
+        switch (problem) {
+            case GOOGLE_MISSING:
+                result = shouldFail ? SERVICE_MISSING : SUCCESS;
+                doReturn(result).when(googleApiAvailability).isGooglePlayServicesAvailable(main);
+                break;
+            case GOOGLE_OFF:
+                result = shouldFail ? SERVICE_DISABLED : SUCCESS;
+                doReturn(result).when(googleApiAvailability).isGooglePlayServicesAvailable(main);
+                break;
+
+            case HTTP_CONN_TIMEOUT:
+                lastErr = shouldFail ? HTTP_ERR_CONN_TIMEOUT : null;
+                reqsStorage.setLastServerErr(lastErr);
+                break;
+            case HTTP_SERV_INTERNAL_ERR:
+                lastErr = shouldFail ? HTTP_ERR_SERV_INTERNAL_ERR : null;
+                reqsStorage.setLastServerErr(lastErr);
+                break;
+            case HTTP_SERV_NOT_FOUND:
+                lastErr = shouldFail ? HTTP_ERR_SERV_NOT_FOUND : null;
+                reqsStorage.setLastServerErr(lastErr);
+                break;
+
+            case NETWORK_OFF:
+                if (shouldFail) {
+                    doReturn(false).when(wifiManagerSpy).isWifiEnabled();
+                    shadowOf(wifiManager.getConnectionInfo()).setNetworkId(-1);
+                    doReturn(false).when(telephonyManager).isDataEnabled();
+                    doReturn(TelephonyManager.DATA_DISCONNECTED).when(telephonyManager).getDataState();
+//                    shadowApp.denyPermissions(INTERNET);
+                }
+                else {
+                    doReturn(true).when(wifiManagerSpy).isWifiEnabled();
+                    shadowOf(wifiManager.getConnectionInfo()).setNetworkId(200);
+                    doReturn(true).when(telephonyManager).isDataEnabled();
+                    doReturn(TelephonyManager.SIM_STATE_READY).when(telephonyManager).getSimState();
+                    doReturn(TelephonyManager.DATA_CONNECTED).when(telephonyManager).getDataState();
+//                    shadowApp.grantPermissions(INTERNET);
+                }
+                break;
+            case ORDER_ON_TRACKING_OFF:
+                locStorage.setTrackingEnabled(shouldFail);
+                break;
+
+            case PERMISSION_LOC_OFF:
+                if (shouldFail) {
+                    shadowApp.denyPermissions(Manifest.permission.ACCESS_FINE_LOCATION);
+                    shadowApp.denyPermissions(Manifest.permission.ACCESS_COARSE_LOCATION);
+                } else {
+                    shadowApp.grantPermissions(Manifest.permission.ACCESS_FINE_LOCATION);
+                    shadowApp.grantPermissions(Manifest.permission.ACCESS_COARSE_LOCATION);
+                }
+                break;
+            case PERMISSION_NET_OFF:
+                if (shouldFail) {
+                    shadowApp.denyPermissions(INTERNET);
+                    shadowApp.denyPermissions(Manifest.permission.ACCESS_NETWORK_STATE);
+                } else {
+                    shadowApp.grantPermissions(INTERNET);
+                    shadowApp.grantPermissions(Manifest.permission.ACCESS_NETWORK_STATE);
+                }
+                break;
+            case PERMISSION_SMS_OFF:
+                if (shouldFail) {
+                    shadowApp.denyPermissions(Manifest.permission.READ_SMS);
+                    shadowApp.denyPermissions(Manifest.permission.SEND_SMS);
+                } else {
+                    shadowApp.grantPermissions(Manifest.permission.READ_SMS);
+                    shadowApp.grantPermissions(Manifest.permission.SEND_SMS);
+                }
+                break;
+
+            case PASSWORD_MISSING:
+                reqsStorage.setPassword(shouldFail ? null : "abc");
+                break;
+            case PHONE_MISSING:
+                reqsStorage.setPhoneNo(shouldFail ? null : "111222333");
+                break;
+            case RODO_MISSING:
+                reqsStorage.setRodoAccepted(!shouldFail);
+                break;
+
+            case ACTIVATE_WINDOW_EXPIRED:
+                lastErr = shouldFail ? ERR_SERV_ACTIV_WINDOW_EXPIRED : null;
+                reqsStorage.setLastServerErr(lastErr);
+                break;
+            case PASSWORD_REJECT:
+                lastErr = shouldFail ? ERR_SERV_PASSWORD_REJECT : null;
+                reqsStorage.setLastServerErr(lastErr);
+                break;
+            case PHONE_UNKNOWN_TO_SERVER:
+                lastErr = shouldFail ? ERR_SERV_PHONE_UNKNOWN : null;
+                reqsStorage.setLastServerErr(lastErr);
+                break;
+            case SIGNAL_LOST:
+                shadowOf(wifiManager.getConnectionInfo()).setNetworkId(shouldFail ? -1 : 100);
+                result = shouldFail ? TelephonyManager.DATA_DISCONNECTED : TelephonyManager.DATA_CONNECTED;
+                doReturn(result).when(telephonyManager).getDataState();
+                break;
+
+            case GPS_OFF:
+                doReturn(!shouldFail).when(locationManagerSpy).isProviderEnabled(anyString());
+                break;
+            case SWITCH_TO_GPS:
+                doReturn(!shouldFail).when(locationManagerSpy).isProviderEnabled(anyString());
+                break;
+            case TRACKING_OFF:
+                locStorage.setTrackingEnabled(!shouldFail);
+                break;
+
+            default:
+                throw new RuntimeException("Unsupported case in AppStateTest.failOnProblem");
+        }
+    }
+
+    private void clearProblems(ProblemArr problemArr) {
+        EProblems[] problems = new EProblems[]{
+                EProblems.GOOGLE_MISSING,
+                EProblems.GOOGLE_OFF,
+
+                EProblems.HTTP_CONN_TIMEOUT,
+                EProblems.HTTP_SERV_INTERNAL_ERR,
+                EProblems.HTTP_SERV_NOT_FOUND,
+
+                EProblems.NETWORK_OFF,
+                EProblems.ORDER_ON_TRACKING_OFF,
+
+                EProblems.PERMISSION_LOC_OFF,
+                EProblems.PERMISSION_NET_OFF,
+                EProblems.PERMISSION_SMS_OFF,
+
+                EProblems.PASSWORD_MISSING,
+                EProblems.PHONE_MISSING,
+                EProblems.RODO_MISSING,
+
+                EProblems.ACTIVATE_WINDOW_EXPIRED,
+                EProblems.PASSWORD_REJECT,
+                EProblems.PHONE_UNKNOWN_TO_SERVER,
+                EProblems.SIGNAL_LOST,
+
+                EProblems.GPS_OFF,
+                EProblems.SWITCH_TO_GPS,
+                EProblems.TRACKING_OFF
+        };
+        for (EProblems eProblems : problems)
+            failOnProblem(eProblems, false);
+
+        problemArr.clear();
+    }
+
+    private boolean equalProblemArr(ProblemArr a, ProblemArr b) {
+        return a.containsAll(b) && b.containsAll(a);
+    }
+
+
+    private void createProblem(ProblemArr problemArr, EProblems... problems) {
+        for (EProblems problem : problems)
+            failOnProblem(problem, true);
+        problemArr.addAll(Arrays.asList(problems));
+    }
+
+//    private void destroyProblem(ProblemArr problemArr, EProblems... problems) {
+//        for (EProblems problem : problems)
+//            failOnProblem(problem, false);
+//        problemArr.removeAll(Arrays.asList(problems));
+//    }
+
 }

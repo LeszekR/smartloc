@@ -139,9 +139,6 @@ public enum EProblems {
             null,
             "Server rejected your phone password, you need to repeat SmartLoc account activation. Call the office and ask for opening activation window again."),
 
-    SERV_PHONE_UNKNOWN(null, null, null),
-    SERV_ACTIV_WINDOW_EXPIRED(null, null, null),
-    SERV_PASSWORD_REJECT(null, null, null),
 
     //**TRACKING */
     // ============================================================================================
