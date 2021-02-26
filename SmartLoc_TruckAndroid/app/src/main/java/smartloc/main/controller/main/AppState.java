@@ -35,7 +35,7 @@ import smartloc.globals.components.problemList.ProblemArr;
 import smartloc.globals.configuration.Config;
 import smartloc.globals.utils.UtilsTime;
 import smartloc.globals.utils.VisibilityChecker;
-import smartloc.info.infoForPhoneUser.controller.problems.EProblems;
+import smartloc.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.info.infoForPhoneUser.model.EServerStatus;
 import smartloc.main.controller.main.mainLoop.EMainTask;
 import smartloc.main.controller.requirements.Permissions;
@@ -47,30 +47,30 @@ import smartloc.netGsmComm.model.packet.PacketToServer;
 import smartloc.utils.debugTools.DebugSettings;
 
 import static smartloc.globals.components.taskRunner.TaskRunnerStorage.makeStorageId_interval;
-import static smartloc.info.infoForPhoneUser.controller.problems.EProblems.FIREBASE_MISSING;
-import static smartloc.info.infoForPhoneUser.controller.problems.EProblems.GOOGLE_MISSING;
-import static smartloc.info.infoForPhoneUser.controller.problems.EProblems.GOOGLE_OFF;
-import static smartloc.info.infoForPhoneUser.controller.problems.EProblems.GPS_OFF;
-import static smartloc.info.infoForPhoneUser.controller.problems.EProblems.HTTP_CONN_TIMEOUT;
-import static smartloc.info.infoForPhoneUser.controller.problems.EProblems.HTTP_SERV_INTERNAL_ERR;
-import static smartloc.info.infoForPhoneUser.controller.problems.EProblems.HTTP_SERV_NOT_FOUND;
-import static smartloc.info.infoForPhoneUser.controller.problems.EProblems.NETWORK_OFF;
-import static smartloc.info.infoForPhoneUser.controller.problems.EProblems.ORDER_ON_TRACKING_OFF;
-import static smartloc.info.infoForPhoneUser.controller.problems.EProblems.PASSWORD_MISSING;
-import static smartloc.info.infoForPhoneUser.controller.problems.EProblems.PERMISSION_CAMERA_OFF;
-import static smartloc.info.infoForPhoneUser.controller.problems.EProblems.PERMISSION_FILES_OFF;
-import static smartloc.info.infoForPhoneUser.controller.problems.EProblems.PERMISSION_LOC_OFF;
-import static smartloc.info.infoForPhoneUser.controller.problems.EProblems.PERMISSION_NET_OFF;
-import static smartloc.info.infoForPhoneUser.controller.problems.EProblems.PERMISSION_SMS_OFF;
-import static smartloc.info.infoForPhoneUser.controller.problems.EProblems.PHONE_MISSING;
-import static smartloc.info.infoForPhoneUser.controller.problems.EProblems.RODO_DENIED;
-import static smartloc.info.infoForPhoneUser.controller.problems.EProblems.SERVER_OUT;
-import static smartloc.info.infoForPhoneUser.controller.problems.EProblems.SERV_ACTIVATE_WINDOW_EXPIRED;
-import static smartloc.info.infoForPhoneUser.controller.problems.EProblems.SERV_PASSWORD_REJECT;
-import static smartloc.info.infoForPhoneUser.controller.problems.EProblems.SERV_PHONE_UNKNOWN_TO_SERVER;
-import static smartloc.info.infoForPhoneUser.controller.problems.EProblems.SIGNAL_LOST;
-import static smartloc.info.infoForPhoneUser.controller.problems.EProblems.SWITCH_TO_GPS;
-import static smartloc.info.infoForPhoneUser.controller.problems.EProblems.TRACKING_OFF;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.FIREBASE_MISSING;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.GOOGLE_MISSING;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.GOOGLE_OFF;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.GPS_OFF;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.HTTP_CONN_TIMEOUT;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.HTTP_SERV_INTERNAL_ERR;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.HTTP_SERV_NOT_FOUND;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.NETWORK_OFF;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.ORDER_ON_TRACKING_OFF;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.PASSWORD_MISSING;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.PERMISSION_CAMERA_OFF;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.PERMISSION_FILES_OFF;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.PERMISSION_LOC_OFF;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.PERMISSION_NET_OFF;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.PERMISSION_SMS_OFF;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.PHONE_MISSING;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.RODO_DENIED;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.SERVER_OUT;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.SERV_ACTIVATE_WINDOW_EXPIRED;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.SERV_PASSWORD_REJECT;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.SERV_PHONE_UNKNOWN_TO_SERVER;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.SIGNAL_LOST;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.SWITCH_TO_GPS;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.TRACKING_OFF;
 import static smartloc.info.infoForPhoneUser.model.EServerStatus.HTTP_OK;
 import static smartloc.info.infoForPhoneUser.model.EServerStatus.OUT;
 import static smartloc.info.infoForPhoneUser.model.EServerStatus.SMS_OK;
@@ -163,12 +163,12 @@ public class AppState {
         REQUIREMENTS_SERVER_ALL = makeReqsServerAll();
     }
 
-    private EProblems[] makeReqsServerAll() {
+    private EProblem[] makeReqsServerAll() {
         ProblemArr requirements = new ProblemArr();
         requirements.addAll(Arrays.asList(REQUIREMENTS_SERVER_COMMON));
         requirements.addAll(Arrays.asList(REQUIREMENTS_SERVER_HTTP));
         requirements.addAll(Arrays.asList(REQUIREMENTS_SERVER_SMS));
-        EProblems[] problemArray = new EProblems[requirements.size()];
+        EProblem[] problemArray = new EProblem[requirements.size()];
         for (int i = 0; i < requirements.size(); i++)
             problemArray[i] = requirements.get(i);
         return problemArray;
@@ -196,9 +196,9 @@ public class AppState {
      */
     // ---------------------------------------------------------------------------------------------
     // This array is created in constructor by combining all three following server-conn arrays
-    private final EProblems[] REQUIREMENTS_SERVER_ALL;
+    private final EProblem[] REQUIREMENTS_SERVER_ALL;
 
-    private final EProblems[] REQUIREMENTS_SERVER_COMMON = {
+    private final EProblem[] REQUIREMENTS_SERVER_COMMON = {
             RODO_DENIED,
             PHONE_MISSING,
             PASSWORD_MISSING,
@@ -207,7 +207,7 @@ public class AppState {
             SERV_ACTIVATE_WINDOW_EXPIRED,
             SERV_PASSWORD_REJECT
     };
-    private final EProblems[] REQUIREMENTS_SERVER_HTTP = {
+    private final EProblem[] REQUIREMENTS_SERVER_HTTP = {
             PERMISSION_NET_OFF,
             NETWORK_OFF,
             HTTP_CONN_TIMEOUT,
@@ -216,7 +216,7 @@ public class AppState {
             GOOGLE_MISSING,
             GOOGLE_OFF
     };
-    private final EProblems[] REQUIREMENTS_SERVER_SMS = {
+    private final EProblem[] REQUIREMENTS_SERVER_SMS = {
             PERMISSION_SMS_OFF,
     };
 
@@ -231,7 +231,7 @@ public class AppState {
      * Tracking
      */
     // ---------------------------------------------------------------------------------------------
-    private final EProblems[] REQUIREMENTS_TRACKING = {
+    private final EProblem[] REQUIREMENTS_TRACKING = {
             PERMISSION_LOC_OFF,
             RODO_DENIED,
             NETWORK_OFF,
@@ -252,7 +252,7 @@ public class AppState {
      * Sending data to server
      */
     // ---------------------------------------------------------------------------------------------
-    private final EProblems[] REQUIREMENTS_SENDING = {
+    private final EProblem[] REQUIREMENTS_SENDING = {
             PERMISSION_NET_OFF,
             PERMISSION_SMS_OFF,
             RODO_DENIED,
@@ -272,7 +272,7 @@ public class AppState {
      * Firebase authentication
      */
     // ---------------------------------------------------------------------------------------------
-    private final EProblems[] REQUIREMENTS_AUTH = {
+    private final EProblem[] REQUIREMENTS_AUTH = {
             PERMISSION_NET_OFF,
             NETWORK_OFF,
             SIGNAL_LOST,
@@ -290,7 +290,7 @@ public class AppState {
      * Camera
      */
     // ---------------------------------------------------------------------------------------------
-    private final EProblems[] REQUIREMENTS_CAMERA = {
+    private final EProblem[] REQUIREMENTS_CAMERA = {
             PERMISSION_FILES_OFF,
             PERMISSION_CAMERA_OFF
     };
@@ -306,20 +306,25 @@ public class AppState {
      */
     // =============================================================================================
     @Nullable
-    private ProblemArr checkForFeature(@NotNull EProblems[] eProblemsArr) {
+    private ProblemArr checkForFeature(@NotNull EProblem[] eProblemArr) {
         ProblemArr problems = null;
-        for (EProblems problem : eProblemsArr)
+
+        for (EProblem problem : eProblemArr)
             if (hasProblem(problem)) {
-                if (problems == null) problems = new ProblemArr();
+
+                if (problems == null)
+                    problems = new ProblemArr();
+
                 problems.add(problem);
             }
 
-        throw new RuntimeException("Implement SORTING of Problems by sequence of fixing by the user");
+        if (problems == null)
+            return null;
 
-//        return problems;
+        return problems.sorted();
     }
 
-    private boolean hasProblem(EProblems problem) {
+    private boolean hasProblem(EProblem problem) {
         switch (problem) {
 
             // MESSAGE EVENT
@@ -804,4 +809,20 @@ public class AppState {
         long interval = mainStorage.readInterval(makeStorageId_interval(EMainTask.CHECK_REQUIREMENTS), defaultVal);
         return interval < defaultVal;
     }
+
+//
+//    //TOOLS
+//    // ============================================================================================
+//    // public static for tests
+//    public static final Comparator<EProblem> problemSorter = new Comparator<EProblem>() {
+//        @Override
+//        public int compare(EProblem a, EProblem b) {
+//            if (a.getSortOrder() == b.getSortOrder())
+//                throw new RuntimeException(
+//                        "EProblem must have unique sortOrder for every item, now it has: " +
+//                                a.name() + ": " + a.getSortOrder() + ", " + b.name() + ": " + b.getSortOrder()
+//                );
+//            return a.getSortOrder() > b.getSortOrder() ? 1 : -1;
+//        }
+//    };
 }

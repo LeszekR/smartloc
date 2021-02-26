@@ -45,7 +45,7 @@ import smartloc.globals.configuration.Config;
 import smartloc.globals.utils.Util;
 import smartloc.globals.utils.UtilsTime;
 import smartloc.globals.utils.VisibilityChecker;
-import smartloc.info.infoForPhoneUser.controller.problems.EProblems;
+import smartloc.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.main.controller.main.mainLoop.EMainTask;
 import smartloc.main.controller.requirements.EServerErr;
 import smartloc.main.controller.requirements.Permissions;
@@ -163,127 +163,127 @@ public class AppStateTest {
 
         // SINGLE PROBLEM
         // =========================================================================================
-        createProblem(problemArr, EProblems.RODO_DENIED);
+        createProblem(problemArr, EProblem.RODO_DENIED);
         assertTrue(equalProblemArr(problemArr, appState.checkForServer()));
         clearProblems(problemArr);
 
-        createProblem(problemArr, EProblems.PHONE_MISSING);
+        createProblem(problemArr, EProblem.PHONE_MISSING);
         assertTrue(equalProblemArr(problemArr, appState.checkForServer()));
         clearProblems(problemArr);
 
-        createProblem(problemArr, EProblems.PASSWORD_MISSING);
+        createProblem(problemArr, EProblem.PASSWORD_MISSING);
         assertTrue(equalProblemArr(problemArr, appState.checkForServer()));
         clearProblems(problemArr);
 
         // TODO correct it - NETWORK_OFF should not be necessary here - only SIGNAL_LOST
-        createProblem(problemArr, EProblems.SIGNAL_LOST);
-        problemArr.add(EProblems.NETWORK_OFF);  // when no signal we also get NETWORK_OFF problem
+        createProblem(problemArr, EProblem.SIGNAL_LOST);
+//        problemArr.add(EProblem.NETWORK_OFF);  // when no signal we also get NETWORK_OFF problem
         assertTrue(equalProblemArr(problemArr, appState.checkForServer()));
         clearProblems(problemArr);
 
-        createProblem(problemArr, EProblems.SERV_PHONE_UNKNOWN_TO_SERVER);
+        createProblem(problemArr, EProblem.SERV_PHONE_UNKNOWN_TO_SERVER);
         assertTrue(equalProblemArr(problemArr, appState.checkForServer()));
         clearProblems(problemArr);
 
-        createProblem(problemArr, EProblems.SERV_ACTIVATE_WINDOW_EXPIRED);
+        createProblem(problemArr, EProblem.SERV_ACTIVATE_WINDOW_EXPIRED);
         assertTrue(equalProblemArr(problemArr, appState.checkForServer()));
         clearProblems(problemArr);
 
-        createProblem(problemArr, EProblems.SERV_PASSWORD_REJECT);
+        createProblem(problemArr, EProblem.SERV_PASSWORD_REJECT);
         assertTrue(equalProblemArr(problemArr, appState.checkForServer()));
         clearProblems(problemArr);
 
-        createProblem(problemArr, EProblems.PERMISSION_NET_OFF);
-        problemArr.add(EProblems.NETWORK_OFF);  // when no net-permissions we also get NETWORK_OFF problem
+        createProblem(problemArr, EProblem.PERMISSION_NET_OFF);
+        problemArr.add(EProblem.NETWORK_OFF);  // when no net-permissions we also get NETWORK_OFF problem
         assertTrue(equalProblemArr(problemArr, appState.checkForServer()));
         clearProblems(problemArr);
 
-//        problemArr.add(EProblems.SIGNAL_LOST);
-        createProblem(problemArr, EProblems.NETWORK_OFF);
+//        problemArr.add(EProblem.SIGNAL_LOST);
+        createProblem(problemArr, EProblem.NETWORK_OFF);
         assertTrue(equalProblemArr(problemArr, appState.checkForServer()));
         clearProblems(problemArr);
 
-        createProblem(problemArr, EProblems.HTTP_CONN_TIMEOUT);
+        createProblem(problemArr, EProblem.HTTP_CONN_TIMEOUT);
         assertTrue(equalProblemArr(problemArr, appState.checkForServer()));
         clearProblems(problemArr);
 
-        createProblem(problemArr, EProblems.HTTP_SERV_NOT_FOUND);
+        createProblem(problemArr, EProblem.HTTP_SERV_NOT_FOUND);
         assertTrue(equalProblemArr(problemArr, appState.checkForServer()));
         clearProblems(problemArr);
 
-        createProblem(problemArr, EProblems.HTTP_SERV_INTERNAL_ERR);
+        createProblem(problemArr, EProblem.HTTP_SERV_INTERNAL_ERR);
         assertTrue(equalProblemArr(problemArr, appState.checkForServer()));
         clearProblems(problemArr);
 
-        problemArr.add(EProblems.GOOGLE_OFF);  // when no net-permissions we also get NETWORK_OFF problem
-        createProblem(problemArr, EProblems.GOOGLE_MISSING);
+        problemArr.add(EProblem.GOOGLE_OFF);  // when no net-permissions we also get NETWORK_OFF problem
+        createProblem(problemArr, EProblem.GOOGLE_MISSING);
         assertTrue(equalProblemArr(problemArr, appState.checkForServer()));
         clearProblems(problemArr);
 
-        createProblem(problemArr, EProblems.GOOGLE_OFF);
+        createProblem(problemArr, EProblem.GOOGLE_OFF);
         assertTrue(equalProblemArr(problemArr, appState.checkForServer()));
         clearProblems(problemArr);
 
-        createProblem(problemArr, EProblems.PERMISSION_SMS_OFF);
+        createProblem(problemArr, EProblem.PERMISSION_SMS_OFF);
         assertTrue(equalProblemArr(problemArr, appState.checkForServer()));
         clearProblems(problemArr);
 
 
         // MULTIPLE PROBLEMS
         // =========================================================================================
-        createProblem(problemArr, EProblems.RODO_DENIED);
-        createProblem(problemArr, EProblems.SIGNAL_LOST);
-        createProblem(problemArr, EProblems.NETWORK_OFF);
-        createProblem(problemArr, EProblems.SERV_ACTIVATE_WINDOW_EXPIRED);
+        createProblem(problemArr, EProblem.RODO_DENIED);
+        createProblem(problemArr, EProblem.SIGNAL_LOST);
+        createProblem(problemArr, EProblem.NETWORK_OFF);
+        createProblem(problemArr, EProblem.SERV_ACTIVATE_WINDOW_EXPIRED);
         assertTrue(equalProblemArr(problemArr, appState.checkForServer()));
         clearProblems(problemArr);
 
-        createProblem(problemArr, EProblems.HTTP_CONN_TIMEOUT);
-        createProblem(problemArr, EProblems.PHONE_MISSING);
-        createProblem(problemArr, EProblems.GOOGLE_MISSING);
-        problemArr.add(EProblems.GOOGLE_OFF);
+        createProblem(problemArr, EProblem.HTTP_CONN_TIMEOUT);
+        createProblem(problemArr, EProblem.PHONE_MISSING);
+        createProblem(problemArr, EProblem.GOOGLE_MISSING);
+        problemArr.add(EProblem.GOOGLE_OFF);
         assertTrue(equalProblemArr(problemArr, appState.checkForServer()));
         clearProblems(problemArr);
 
-        createProblem(problemArr, EProblems.PASSWORD_MISSING);
-        createProblem(problemArr, EProblems.HTTP_SERV_NOT_FOUND);
-        createProblem(problemArr, EProblems.GOOGLE_OFF);
+        createProblem(problemArr, EProblem.PASSWORD_MISSING);
+        createProblem(problemArr, EProblem.HTTP_SERV_NOT_FOUND);
+        createProblem(problemArr, EProblem.GOOGLE_OFF);
         assertTrue(equalProblemArr(problemArr, appState.checkForServer()));
         clearProblems(problemArr);
 
-//        createProblem(problemArr, EProblems.SERV_PHONE_UNKNOWN_TO_SERVER);
-//        createProblem(problemArr, EProblems.HTTP_SERV_INTERNAL_ERR);
-        createProblem(problemArr, EProblems.SERV_PASSWORD_REJECT);
-        createProblem(problemArr, EProblems.PERMISSION_NET_OFF);
-        createProblem(problemArr, EProblems.PERMISSION_SMS_OFF);
-        createProblem(problemArr, EProblems.SIGNAL_LOST);
-        createProblem(problemArr, EProblems.NETWORK_OFF);
+//        createProblem(problemArr, EProblem.SERV_PHONE_UNKNOWN_TO_SERVER);
+//        createProblem(problemArr, EProblem.HTTP_SERV_INTERNAL_ERR);
+        createProblem(problemArr, EProblem.SERV_PASSWORD_REJECT);
+        createProblem(problemArr, EProblem.PERMISSION_NET_OFF);
+        createProblem(problemArr, EProblem.PERMISSION_SMS_OFF);
+        createProblem(problemArr, EProblem.SIGNAL_LOST);
+        createProblem(problemArr, EProblem.NETWORK_OFF);
         assertTrue(equalProblemArr(problemArr, appState.checkForServer()));
         clearProblems(problemArr);
 
 
         // ALL PROBLEMS
         // =========================================================================================
-        createProblem(problemArr, EProblems.RODO_DENIED);
-        createProblem(problemArr, EProblems.PHONE_MISSING);
-        createProblem(problemArr, EProblems.PASSWORD_MISSING);
+        createProblem(problemArr, EProblem.RODO_DENIED);
+        createProblem(problemArr, EProblem.PHONE_MISSING);
+        createProblem(problemArr, EProblem.PASSWORD_MISSING);
 
         // only one server problem is possible at given time - only last server error is recorded
-//        createProblem(problemArr, EProblems.SERV_PHONE_UNKNOWN_TO_SERVER);
-//        createProblem(problemArr, EProblems.SERV_ACTIVATE_WINDOW_EXPIRED);
-//        createProblem(problemArr, EProblems.SERV_PASSWORD_REJECT);
-//        createProblem(problemArr, EProblems.HTTP_CONN_TIMEOUT);
-//        createProblem(problemArr, EProblems.HTTP_SERV_NOT_FOUND);
-//        createProblem(problemArr, EProblems.HTTP_SERV_INTERNAL_ERR);
-        createProblem(problemArr, EProblems.PERMISSION_NET_OFF);
+//        createProblem(problemArr, EProblem.SERV_PHONE_UNKNOWN_TO_SERVER);
+//        createProblem(problemArr, EProblem.SERV_ACTIVATE_WINDOW_EXPIRED);
+//        createProblem(problemArr, EProblem.SERV_PASSWORD_REJECT);
+//        createProblem(problemArr, EProblem.HTTP_CONN_TIMEOUT);
+//        createProblem(problemArr, EProblem.HTTP_SERV_NOT_FOUND);
+//        createProblem(problemArr, EProblem.HTTP_SERV_INTERNAL_ERR);
+        createProblem(problemArr, EProblem.PERMISSION_NET_OFF);
 
-        createProblem(problemArr, EProblems.PERMISSION_SMS_OFF);
-        createProblem(problemArr, EProblems.NETWORK_OFF);
-        createProblem(problemArr, EProblems.SIGNAL_LOST);
+        createProblem(problemArr, EProblem.PERMISSION_SMS_OFF);
+        createProblem(problemArr, EProblem.NETWORK_OFF);
+        createProblem(problemArr, EProblem.SIGNAL_LOST);
 
         // only one Google problem is possible at given time
-//        createProblem(problemArr, EProblems.GOOGLE_MISSING);
-        createProblem(problemArr, EProblems.GOOGLE_OFF);
+//        createProblem(problemArr, EProblem.GOOGLE_MISSING);
+        createProblem(problemArr, EProblem.GOOGLE_OFF);
         assertTrue(equalProblemArr(problemArr, appState.checkForServer()));
         clearProblems(problemArr);
     }
@@ -301,80 +301,80 @@ public class AppStateTest {
 
         // SINGLE PROBLEM
         // =========================================================================================
-        createProblem(problemArr, EProblems.PERMISSION_LOC_OFF);
+        createProblem(problemArr, EProblem.PERMISSION_LOC_OFF);
         assertTrue(equalProblemArr(problemArr, appState.checkForTracking()));
         clearProblems(problemArr);
 
-        createProblem(problemArr, EProblems.RODO_DENIED);
+        createProblem(problemArr, EProblem.RODO_DENIED);
         assertTrue(equalProblemArr(problemArr, appState.checkForTracking()));
         clearProblems(problemArr);
 
-        createProblem(problemArr, EProblems.NETWORK_OFF);
-        problemArr.add(EProblems.SIGNAL_LOST);  // when  NETWORK_OFF we also get SIGNAL_LOST problem
+        createProblem(problemArr, EProblem.NETWORK_OFF);
+        problemArr.add(EProblem.SIGNAL_LOST);  // when  NETWORK_OFF we also get SIGNAL_LOST problem
         assertTrue(equalProblemArr(problemArr, appState.checkForTracking()));
         clearProblems(problemArr);
 
-        createProblem(problemArr, EProblems.SIGNAL_LOST);
-        problemArr.add(EProblems.NETWORK_OFF);  // when SIGNAL_LOST we also get NETWORK_OFF problem
+        createProblem(problemArr, EProblem.SIGNAL_LOST);
+        problemArr.add(EProblem.NETWORK_OFF);  // when SIGNAL_LOST we also get NETWORK_OFF problem
         assertTrue(equalProblemArr(problemArr, appState.checkForTracking()));
         clearProblems(problemArr);
 
-        createProblem(problemArr, EProblems.ORDER_ON_TRACKING_OFF);
-        problemArr.add(EProblems.TRACKING_OFF);
+        createProblem(problemArr, EProblem.ORDER_ON_TRACKING_OFF);
+        problemArr.add(EProblem.TRACKING_OFF);
         assertTrue(equalProblemArr(problemArr, appState.checkForTracking()));
         clearProblems(problemArr);
 
-        createProblem(problemArr, EProblems.TRACKING_OFF);
+        createProblem(problemArr, EProblem.TRACKING_OFF);
         assertTrue(equalProblemArr(problemArr, appState.checkForTracking()));
         clearProblems(problemArr);
 
-        createProblem(problemArr, EProblems.GPS_OFF);
-        problemArr.add(EProblems.SWITCH_TO_GPS);
+        createProblem(problemArr, EProblem.GPS_OFF);
+        problemArr.add(EProblem.SWITCH_TO_GPS);
         assertTrue(equalProblemArr(problemArr, appState.checkForTracking()));
         clearProblems(problemArr);
 
-        createProblem(problemArr, EProblems.SWITCH_TO_GPS);
-        problemArr.add(EProblems.GPS_OFF);
+        createProblem(problemArr, EProblem.SWITCH_TO_GPS);
+        problemArr.add(EProblem.GPS_OFF);
         assertTrue(equalProblemArr(problemArr, appState.checkForTracking()));
         clearProblems(problemArr);
 
 
         // MULTIPLE PROBLEMS
         // =========================================================================================
-        createProblem(problemArr, EProblems.PERMISSION_LOC_OFF);
-        createProblem(problemArr, EProblems.RODO_DENIED);
-        createProblem(problemArr, EProblems.NETWORK_OFF);
-        problemArr.add(EProblems.SIGNAL_LOST);
+        createProblem(problemArr, EProblem.PERMISSION_LOC_OFF);
+        createProblem(problemArr, EProblem.RODO_DENIED);
+        createProblem(problemArr, EProblem.NETWORK_OFF);
+        problemArr.add(EProblem.SIGNAL_LOST);
         assertTrue(equalProblemArr(problemArr, appState.checkForTracking()));
         clearProblems(problemArr);
 
-        createProblem(problemArr, EProblems.SIGNAL_LOST);
-        problemArr.add(EProblems.NETWORK_OFF);
-        problemArr.add(EProblems.TRACKING_OFF);
-        createProblem(problemArr, EProblems.GPS_OFF);
-//        createProblem(problemArr, EProblems.SWITCH_TO_GPS); // needs tracking on & gps off
-        createProblem(problemArr, EProblems.ORDER_ON_TRACKING_OFF);
+        createProblem(problemArr, EProblem.SIGNAL_LOST);
+        problemArr.add(EProblem.NETWORK_OFF);
+        problemArr.add(EProblem.TRACKING_OFF);
+        createProblem(problemArr, EProblem.GPS_OFF);
+//        createProblem(problemArr, EProblem.SWITCH_TO_GPS); // needs tracking on & gps off
+        createProblem(problemArr, EProblem.ORDER_ON_TRACKING_OFF);
         assertTrue(equalProblemArr(problemArr, appState.checkForTracking()));
         clearProblems(problemArr);
 
-        createProblem(problemArr, EProblems.SIGNAL_LOST);
-        problemArr.add(EProblems.NETWORK_OFF);
-        createProblem(problemArr, EProblems.GPS_OFF);
-        createProblem(problemArr, EProblems.SWITCH_TO_GPS); // needs tracking on & gps off
+        createProblem(problemArr, EProblem.SIGNAL_LOST);
+        problemArr.add(EProblem.NETWORK_OFF);
+        createProblem(problemArr, EProblem.GPS_OFF);
+        createProblem(problemArr, EProblem.SWITCH_TO_GPS); // needs tracking on & gps off
         assertTrue(equalProblemArr(problemArr, appState.checkForTracking()));
         clearProblems(problemArr);
 
 
         // ALL PROBLEMS
         // =========================================================================================
-        createProblem(problemArr, EProblems.PERMISSION_LOC_OFF);
-        createProblem(problemArr, EProblems.RODO_DENIED);
-        createProblem(problemArr, EProblems.NETWORK_OFF);
-        createProblem(problemArr, EProblems.SIGNAL_LOST);
-        createProblem(problemArr, EProblems.ORDER_ON_TRACKING_OFF);
-        createProblem(problemArr, EProblems.TRACKING_OFF);
-        createProblem(problemArr, EProblems.GPS_OFF);
-//        createProblem(problemArr, EProblems.SWITCH_TO_GPS);  // needs tracking on
+        createProblem(problemArr, EProblem.PERMISSION_LOC_OFF);
+        createProblem(problemArr, EProblem.RODO_DENIED);
+        createProblem(problemArr, EProblem.NETWORK_OFF);
+        createProblem(problemArr, EProblem.SIGNAL_LOST);
+        createProblem(problemArr, EProblem.ORDER_ON_TRACKING_OFF);
+        createProblem(problemArr, EProblem.TRACKING_OFF);
+        createProblem(problemArr, EProblem.GPS_OFF);
+//        createProblem(problemArr, EProblem.SWITCH_TO_GPS);  // needs tracking on
         assertTrue(equalProblemArr(problemArr, appState.checkForTracking()));
         clearProblems(problemArr);
     }
@@ -1258,7 +1258,7 @@ public class AppStateTest {
     }
 
     // ============================================================================================
-    private void failOnProblem(EProblems problem, boolean shouldFail) {
+    private void failOnProblem(EProblem problem, boolean shouldFail) {
         ShadowApplication shadowApp = extract(main);
         int result;
         EServerErr lastErr;
@@ -1384,11 +1384,11 @@ public class AppStateTest {
                 break;
             case SWITCH_TO_GPS:
                 if (shouldFail) {
-                    failOnProblem(EProblems.TRACKING_OFF, false);
-                    failOnProblem(EProblems.GPS_OFF, true);
+                    failOnProblem(EProblem.TRACKING_OFF, false);
+                    failOnProblem(EProblem.GPS_OFF, true);
                 }
                 else
-                    failOnProblem(EProblems.GPS_OFF, false);
+                    failOnProblem(EProblem.GPS_OFF, false);
                 break;
             case TRACKING_OFF:
                 locStorage.setTrackingEnabled(!shouldFail);
@@ -1400,36 +1400,36 @@ public class AppStateTest {
     }
 
     private void clearProblems(ProblemArr problemArr) {
-        EProblems[] problems = new EProblems[]{
-                EProblems.GOOGLE_MISSING,
-                EProblems.GOOGLE_OFF,
+        EProblem[] problems = new EProblem[]{
+                EProblem.GOOGLE_MISSING,
+                EProblem.GOOGLE_OFF,
 
-                EProblems.HTTP_CONN_TIMEOUT,
-                EProblems.HTTP_SERV_INTERNAL_ERR,
-                EProblems.HTTP_SERV_NOT_FOUND,
+                EProblem.HTTP_CONN_TIMEOUT,
+                EProblem.HTTP_SERV_INTERNAL_ERR,
+                EProblem.HTTP_SERV_NOT_FOUND,
 
-                EProblems.NETWORK_OFF,
-                EProblems.ORDER_ON_TRACKING_OFF,
+                EProblem.NETWORK_OFF,
+                EProblem.ORDER_ON_TRACKING_OFF,
 
-                EProblems.PERMISSION_LOC_OFF,
-                EProblems.PERMISSION_NET_OFF,
-                EProblems.PERMISSION_SMS_OFF,
+                EProblem.PERMISSION_LOC_OFF,
+                EProblem.PERMISSION_NET_OFF,
+                EProblem.PERMISSION_SMS_OFF,
 
-                EProblems.PASSWORD_MISSING,
-                EProblems.PHONE_MISSING,
-                EProblems.RODO_DENIED,
+                EProblem.PASSWORD_MISSING,
+                EProblem.PHONE_MISSING,
+                EProblem.RODO_DENIED,
 
-                EProblems.SERV_ACTIVATE_WINDOW_EXPIRED,
-                EProblems.SERV_PASSWORD_REJECT,
-                EProblems.SERV_PHONE_UNKNOWN_TO_SERVER,
-                EProblems.SIGNAL_LOST,
+                EProblem.SERV_ACTIVATE_WINDOW_EXPIRED,
+                EProblem.SERV_PASSWORD_REJECT,
+                EProblem.SERV_PHONE_UNKNOWN_TO_SERVER,
+                EProblem.SIGNAL_LOST,
 
-                EProblems.GPS_OFF,
-                EProblems.SWITCH_TO_GPS,
-                EProblems.TRACKING_OFF
+                EProblem.GPS_OFF,
+                EProblem.SWITCH_TO_GPS,
+                EProblem.TRACKING_OFF
         };
-        for (EProblems eProblems : problems)
-            failOnProblem(eProblems, false);
+        for (EProblem eProblem : problems)
+            failOnProblem(eProblem, false);
 
         problemArr.clear();
     }
@@ -1442,7 +1442,7 @@ public class AppStateTest {
         return a.containsAll(b) && b.containsAll(a);
     }
 
-    private void createProblem(ProblemArr problemArr, EProblems problem) {
+    private void createProblem(ProblemArr problemArr, EProblem problem) {
         failOnProblem(problem, true);
         problemArr.add(problem);
     }
