@@ -47,7 +47,10 @@ public class GeofStorage extends StorageBase {
         throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
     }
 
-    public boolean getGeofencClose() {
+    public boolean isGeofencClose() {
+        // TODO make sure when app is started it always checks if any geofencing point is
+        //  actually close now - this sharedPreferences setting may be stale at the time
+        //  app starts / driver turns telephone on
         throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, TAG);
     }
 }

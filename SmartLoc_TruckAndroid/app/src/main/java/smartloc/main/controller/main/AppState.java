@@ -313,7 +313,10 @@ public class AppState {
                 if (problems == null) problems = new ProblemArr();
                 problems.add(problem);
             }
-        return problems;
+
+        throw new RuntimeException("Implement SORTING of Problems by sequence of fixing by the user");
+
+//        return problems;
     }
 
     private boolean hasProblem(EProblems problem) {
@@ -614,7 +617,7 @@ public class AppState {
 
     public boolean isFastTracking() {
         return locStorage.getTimeEndFastTracking() > utilsTime.currentTimestamp()
-                || geofStorage.getGeofencClose()
+                || geofStorage.isGeofencClose()
                 || locStorage.isWaitingForFreshLoc();
     }
 
@@ -639,8 +642,14 @@ public class AppState {
 
     public boolean hasWifiSignal() {
 
+        // TODO make sure the following logic works properly
+        // Even though WiFi signal may be absent here - we do not
+        // want this Problem to appear separately because the user cannot do anything about it
+        // until they turn WiFi on - hence we return true, what will result
+        // in WiFi absence NOT contribute to SIGNAL_OFF problem NOT appear in the list of problems found
         if (!isWifiOn())
-            return false;
+            return true;
+//            return false;
 
         // WifiInfo cannot be obtained
         WifiInfo wifiInfo = wifiManager.getConnectionInfo();
@@ -665,6 +674,8 @@ public class AppState {
     }
 
     public boolean isNetAvailable() {
+        // TODO the following statements is..on() may be redundant since has..() methods
+        //  here return true whey their services are off
         final boolean isWiFiAvailable = isWifiOn() && hasWifiSignal();
         final boolean isGsmDataAvailable = isGsmDataOn() && hasGsmSignal();
 
@@ -760,6 +771,14 @@ public class AppState {
     public boolean isGoogleOn() {
         if (debugSettings.SKIP_GOOGLE_PLAY_SERVICES_CHECK)
             return true;
+
+        // Even though with GoogleServies not installed it is also obviously not on - we do not
+        // want this Problem to appear separately because the user cannot do anything about it
+        // until they install GooglePlayServices - hence we return false here, what will result
+        // in GOOGLE_OFF problem NOT appear in the list of problems found
+        if (!isGoogleInstalled())
+            return false;
+
         return isGoogleInstalled() && googleApiAvailability.isGooglePlayServicesAvailable(main) == ConnectionResult.SUCCESS;
     }
 
