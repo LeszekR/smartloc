@@ -5,6 +5,8 @@ import com.google.android.gms.tasks.RuntimeExecutionException;
 import org.jetbrains.annotations.NotNull;
 
 import lombok.Getter;
+import smartloc.main.controller.main.Main;
+import smartloc.truckPhone.R;
 
 public enum EProblem {
 
@@ -14,8 +16,8 @@ public enum EProblem {
     // ============================================================================================
     MSG_NEW(
             null,
-            "SmartLoc has new message",
-            "You have a new message"),
+            getString(R.string.problem_msg_new_notif),
+            getString(R.string.problem_msg_new_remind)),
 
     /**
      * ORDER EVENT
@@ -23,36 +25,36 @@ public enum EProblem {
     // ============================================================================================
     ORDER_NEW(
             null,
-            "SmartLoc has new or updated order",
-            "You have new or updated order"),
+            getString(R.string.problem_order_new_notif),
+            getString(R.string.problem_order_new_remind)),
 
     /**
      * ORDER UNDER WAY BUT TRACKING IS OFF
      */
     // ============================================================================================
     ORDER_ON_TRACKING_OFF(
-            "You are doing a transport order - turn tracking on.",
-            "You are doing a transport order - turn tracking on for SmartLoc.",
-            "You are doing a transport order - turn tracking on."),
+            getString(R.string.problem_order_on_tracking_off_dialog),
+            getString(R.string.problem_order_on_tracking_off_notif),
+            getString(R.string.problem_order_on_tracking_off_remind)),
 
     /**
      * PERMISSIONS
      */
     // ============================================================================================
     PERMISSIONS_ANY_OFF(
-            "SmartLoc needs permissions. Tap here to grant them.",
-            "SmartLoc needs permissions. Tap here to grant them.",
-            "SmartLoc needs permissions. Tap here to grant them."),
+            getString(R.string.problem_permissions_any_off_dialog),
+            getString(R.string.problem_permissions_any_off_notif),
+            getString(R.string.problem_permissions_any_off_remind)),
 
     PERMISSION_CAMERA_OFF(
             null,
             null,
-            "To add new photo you must grant permission for camera."),
+            getString(R.string.problem_permission_camera_off_remind)),
 
     PERMISSION_FILES_OFF(
             null,
             null,
-            "To add photo from gallery you must grant permission for storage."),
+            getString(R.string.problem_permission_files_off_remind)),
 
     PERMISSION_NET_OFF(null, null, null),
     PERMISSION_SMS_OFF(null, null, null),
@@ -65,30 +67,30 @@ public enum EProblem {
     // ============================================================================================
     DATA_WIPED(
             null,
-            "SmartLoc needs some info which is missing. Tap here to open it and fill the data when you are asked.",
+            getString(R.string.problem_data_wiped_notif),
             null),
 
     RODO_DENIED(
             null,
             null,
-            "You must accept RODO to use SmartLoc. Tap here to open RODO dialog."),
+            getString(R.string.problem_rodo_denied_remind)),
 
     RODO_MISSING(null, null, null),
 
     PHONE_MISSING(
             null,
             null,
-            "SmartLoc needs your phone No (to register your account on server),. Tap here to fill it."),
+            getString(R.string.problem_phone_missing_remind)),
 
     PASSWORD_MISSING(
             null,
-            "SmartLoc needs to getCompositeTo password from server. Tap here to fix it.",
-            "Password for communication with SmartLoc server is missing. Please wait, it will be established automatically."),
+            getString(R.string.problem_password_missing_notif),
+            getString(R.string.problem_password_missing_remind)),
 
     FIREBASE_MISSING(
             null,
-            "SmartLoc needs to getCompositeTo Firebase id from Google. Tap here to fix it.",
-            "Firebase Id for receiving msgs from server is missing. Tap here to make sure Google Services is on and then wait, Firebase will be established automatically."),
+            getString(R.string.problem_firebase_missing_notif),
+            getString(R.string.problem_firebase_missing_remind)),
 
 
     /**
@@ -96,72 +98,72 @@ public enum EProblem {
      */
     // ============================================================================================
     NETWORK_OFF(
-            "Network has long been off and SmartLoc needs to connect to server. Tap here to turn it on.",
-            "SmartLoc needs network. Tap here to turn it on.",
-            "Access to network is needed but it is off. Tap here to turn it on."),
+            getString(R.string.problem_network_off_dialog),
+            getString(R.string.problem_network_off_notif),
+            getString(R.string.problem_network_off_remind)),
 
     SERVER_OUT(
             null, // (dialogTxt is created by DIALOGS.dlgInfoServerStatus),
-            "SmartLoc server is out, you may have pending messages. Tap here to fix it.",
-            "SmartLoc server is out of reach. You may have pending messages. Tap here to fix it."),
+            getString(R.string.problem_server_out_notif),
+            getString(R.string.problem_server_out_remind)),
 
     SERVER_SMS_ONLY(
             null, // (dialogTxt is created by DIALOGS.dlgInfoServerStatus),
-            "Smartloc uses sms because net is off or unavailable. You may have pending messages sent over net. Tap here to fix it.",
-            "Smartloc uses sms because net is off or unavailable. You may have pending messages sent over net. Tap here to fix it."),
+            getString(R.string.problem_server_sms_only_notif),
+            getString(R.string.problem_server_sms_only_remind)),
 
     SIGNAL_LOST(
             null,
-            "SmartLoc needs locProviderNet but there is no signal here where you are now.",
-            "No gsm signal. To restore it move where your phone detects gsm locProviderNet."),
+            getString(R.string.problem_signal_lost_notif),
+            getString(R.string.problem_signal_lost_remind)),
 
     HTTP_CONN_TIMEOUT(
             null,
             null,
-            "Timeout in waiting for server. If it persists please call the office for support."),
+            getString(R.string.problem_http_conn_timeout_remind)),
 
     HTTP_SERV_NOT_FOUND(
             null,
             null,
-            "SmartLoc server could not be found, it may be off. Please call the office for support."),
+            getString(R.string.problem_http_serv_not_found_remind)),
 
     HTTP_SERV_INTERNAL_ERR(
             null,
             null,
-            "SmartLoc server returned internal error. Please call the office for support."),
+            getString(R.string.problem_http_serv_internal_err_remind)),
 
     SERV_PHONE_UNKNOWN_TO_SERVER(
             null,
             null,
-            "The phone number you entered is not registered in SmartLoc database. Check the phone, fix it or if it's correct call the office for support. Tap here to check the phone."),
+            getString(R.string.problem_serv_phone_unknonwn_to_server_remind)),
 
     SERV_ACTIVATE_WINDOW_EXPIRED(
             null,
             null,
-            "Time for registering your phone expired. Call the office and ask for opening activation window again."),
+            getString(R.string.problem_serv_activate_window_expired_remind)),
 
     SERV_PASSWORD_REJECT(
             null,
             null,
-            "Server rejected your phone password, you need to repeat SmartLoc account activation. Call the office and ask for opening activation window again."),
+            getString(R.string.problem_serv_password_reject_remind)),
 
 
     //**TRACKING */
     // ============================================================================================
     TRACKING_OFF(
-            "During order drive you should keep tracking on. It is off at the moment. Tap here to turn it on.",
-            "SmartLoc transport order is under way. Tap here to turn on tracking.",
-            "Transport order is under way. You should have tracking on but it is off. Tap here to turn it on."),
+            getString(R.string.problem_tracking_off_dialog),
+            getString(R.string.problem_tracking_off_notif),
+            getString(R.string.problem_tracking_off_remind)),
 
     GPS_OFF(
-            "Tracking needs GPS but it is off. Tap here to turn it on.",
-            "SmartLoc needs GPS. Tap here to turn it on.",
-            "Tracking needs GPS which is off. Tap here to turn it on."),
+            getString(R.string.problem_gps_off_dialog),
+            getString(R.string.problem_gps_off_notif),
+            getString(R.string.problem_gps_off_remind)),
 
     SWITCH_TO_GPS(
-            "Smartloc needs location which now comes from net only. GPS is better (no transfer, better loc), but it is off. Tap here to turn it on.",
-            "SmartLoc needs GPS. Tap here to turn it on.",
-            "Tracking needs GPS which is off. Tap here to turn it on."),
+            getString(R.string.problem_switch_to_gps_dialog),
+            getString(R.string.problem_switch_to_gps_notif),
+            getString(R.string.problem_switch_to_gps_remind)),
 
 
     /**
@@ -169,14 +171,19 @@ public enum EProblem {
      */
     // ============================================================================================
     GOOGLE_MISSING(
-            "SmartLoc needs Google Services to receive messages from server but it is not installed. Please install it.",
-            "SmartLoc needs Google Services. Please install it.",
-            "To receive messages from server SmartLoc needs Google Servies but it is off. Please install it."),
+            getString(R.string.problem_google_missing_dialog),
+            getString(R.string.problem_google_missing_notif),
+            getString(R.string.problem_google_missing_remind)),
 
     GOOGLE_OFF(
-            "SmartLoc needs Google Services to receive messages from server but it is off. Tap here to turn it on.",
-            "SmartLoc needs Google Services. Tap here to turn it on.",
-            "To receive messages from server SmartLoc needs Google Servies but it is off. Tap here to turn it on.");
+            getString(R.string.problem_google_off_dialog),
+            getString(R.string.problem_google_off_notif),
+            getString(R.string.problem_google_off_remind));
+
+    @NotNull
+    private static String getString(int resourceId) {
+        return Main.getMainContext().getString(resourceId);
+    }
 
 
     public final String dialogTxt;
@@ -200,12 +207,12 @@ public enum EProblem {
     }
 
 
-    // This will be order of problems from top to bottom in ProblemList Activity
-    // The user should see problem more critical to app operation above problem less critical,
-    // so when they start solving the problems from top to bottom they do not try to solve
-    // a problem dependant on unsolved one presented above.
     static {
 
+        // This will be order of problems from top to bottom in ProblemList Activity
+        // The user should see problem more critical to app operation above problem less critical,
+        // so when they start solving the problems from top to bottom they do not try to solve
+        // a problem dependant on unsolved one presented above.
         final EProblem[] sortList = new EProblem[]{
                 DATA_WIPED,
                 RODO_MISSING,
@@ -247,6 +254,7 @@ public enum EProblem {
 
 
         // Problem will not be shown in ProblemArr if any of the problems in its hidingParents were found too
+        // See: docs for ProblemArr
         GOOGLE_OFF.setHidingParents(
                 GOOGLE_MISSING);
 

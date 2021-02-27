@@ -655,7 +655,7 @@ public class AppState {
         if (wifiInfo == null)
             return false;
 
-        // check if any WiFi network is connected
+        // check if any WiFi network is connected, if so we will get the network ID
         return wifiInfo.getNetworkId() != -1;
     }
 

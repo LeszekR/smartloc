@@ -22,6 +22,7 @@ import javax.inject.Inject;
 import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
+import lombok.Getter;
 import smartloc.features.messages.model.MessagesStorage;
 import smartloc.features.orders.model.OrdersStorage;
 import smartloc.features.tracking.controller.LocActivator;
@@ -68,6 +69,8 @@ public class Main extends Application implements Application.ActivityLifecycleCa
     private static final String TAG = "=MainApplication=";
     private static final String DIALOG_TAG = "notification_dialog_fragment";
     private static final String SHARED_PREFERENCES_NAME = "smartloc.truckPhone";
+
+    @Getter private static Main mainContext;
 
 
 //    // TODO make test of it!
@@ -121,7 +124,6 @@ public class Main extends Application implements Application.ActivityLifecycleCa
     private DlgAskPhoneFrag dlgAskPhoneFrag;
     private DlgNotificationFragment gpsDialog;
 
-
     // APP START
     //==============================================================================================
     @Inject
@@ -131,6 +133,7 @@ public class Main extends Application implements Application.ActivityLifecycleCa
     @Override
     public void onCreate() {
         super.onCreate();
+        mainContext = this;
         appGraph = DaggerAppGraph.builder().mainModule(new MainModule(this)).build();
         appGraph.inject(this);
 

@@ -25,18 +25,31 @@ public final class ProblemArr extends ArrayList<EProblem> {
     }
 
     /**
-     * Removes {@link EProblem} that depend on other <tt>EProblem</tt> who were found too.
-     * <br><br><tt>ProblemArr</tt> eventually will serve as source of problems shown to the user who
-     * will be expected  to fix them. After call to <tt>withoutChildren()</tt> the user will
+     * Prepares this <tt>ProblemList</tt> to be shown to the user in {@link ActvProblemList}:
+     * <ul>
+     *     <li>Removes {@link EProblem}s that depend on other <tt>EProblems</tt> who were found too,
+     *     <li>sorts the <tt>EProblems</tt> according to order defined in {@link EProblem} - so the
+     *     user will see <tt>EProblems</tt> that need to be solved first at the top of the list.
+     * </ul>
+     * <br><b>PURPOSE</b>:<br><tt>ProblemArr</tt> eventually will serve as source of problems shown to the user who
+     * will be expected  to fix them. After call to <tt>prepForProblemList()</tt> the user will
      * not try and solve a problem that depends on another which is still unsolved.
-     * <br><br>Yet because problems dependant on others will not show then they will persist (the user
-     * will not fix them), hence it is vital to
-     * refresh {@link ActvProblemList} in each <tt>onResumed()</tt> to bring up problems that possibly
-     * had been hidden here, and should be shown now once their <tt>hidingParents</tt> were solved.
-     * @return this <tt>ProblemArr</tt> object purged of children dependent on other found problems
+     * <br><br><b>WARNING</b>:<br>Since problems dependant on others will not show they will persist (the user
+     * will not fix them). Hence it is vital to refresh {@link ActvProblemList} in each
+     * <tt>onResume()</tt> to bring up problems that possibly had been hidden here, and should be
+     * shown now once their <tt>hidingParents</tt> were solved.
+     * @return this <tt>ProblemArr</tt> object purged of children dependent on other EProblems found
+     *          here and sorted by the order the user should solve the <tt>EProblems</tt>
      */
-    public ProblemArr withoutChildren() {
+    public ProblemArr prepForProblemList() {
         ProblemArr hideProblems = null;
+
+        // Remove EProblems that depend on other EProblems.
+        // We do not want such EProblems to appear separately in ProblemList because the user
+        // cannot do anything about them until they solve the parent-EProblems.
+        // WARNING: make sure that ProblemList is refreshed in each onResume so whenever a
+        // parent problem is solved, and its child-problem persists the child-problem is immediately
+        // shown to the user
         for (EProblem problem : this){
             if (this.containsAny(problem.getHidingParents())){
                 if (hideProblems == null)
@@ -45,11 +58,9 @@ public final class ProblemArr extends ArrayList<EProblem> {
             }
         }
         if (hideProblems != null) this.removeAll(hideProblems);
-        return this;
-    }
 
-    public ProblemArr sorted(){
         Collections.sort(this, problemSorter);
+
         return this;
     }
 
