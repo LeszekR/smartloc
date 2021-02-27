@@ -14,7 +14,7 @@ import javax.inject.Singleton;
 import androidx.annotation.Nullable;
 import smartloc.globals.components.model.JsonEntry;
 import smartloc.globals.components.model.StorageBase;
-import smartloc.info.infoForPhoneUser.controller.problems.EProblems;
+import smartloc.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.main.controller.main.Main;
 import smartloc.main.controller.requirements.EServerErr;
 import smartloc.netGsmComm.controller.sendReceive.sendReceiveRaw.rawNetwork.LastNetworkRequestStatus;
@@ -93,9 +93,9 @@ public class ReqsStorage extends StorageBase {
         return serverErr == null ? null : EServerErr.valueOf(serverErr);
     }
 
-    public void setLastServerProblems(List<EProblems> EProblemsList) {
+    public void setLastServerProblems(List<EProblem> EProblemList) {
         Set<String> problemsSet = new HashSet<>();
-        for (EProblems problem : EProblemsList)
+        for (EProblem problem : EProblemList)
             problemsSet.add(problem.name());
         commitStringSet(EReqsStorage.LAST_SERVER_PROBLEM_SET, problemsSet);
     }

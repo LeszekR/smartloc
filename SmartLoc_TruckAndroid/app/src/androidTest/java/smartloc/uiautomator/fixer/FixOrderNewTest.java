@@ -18,7 +18,7 @@ import androidx.test.uiautomator.UiDevice;
 import androidx.test.uiautomator.UiObject;
 import androidx.test.uiautomator.UiSelector;
 import androidx.test.uiautomator.Until;
-import smartloc.info.infoForPhoneUser.controller.problems.EProblems;
+import smartloc.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.info.infoForPhoneUser.controller.problems.ProblemFixer;
 import smartloc.main.controller.main.Main;
 import smartloc.main.controller.main.AppState;
@@ -75,7 +75,7 @@ public class FixOrderNewTest {
 
     @Test
     public void openAllOrdersActivityIfAppIsVisibleTest() {
-        problemFixer.fix(EProblems.ORDER_NEW);
+        problemFixer.fix(EProblem.ORDER_NEW);
         device.wait(Until.hasObject(By.res("smartloc.truckPhone:id/all_orders_title")), LAUNCH_TIMEOUT);
 
         UiObject object = device.findObject(new UiSelector().resourceId("smartloc:id/all_orders_title"));
@@ -88,7 +88,7 @@ public class FixOrderNewTest {
         device.pressHome();
         device.wait(Until.hasObject(By.pkg(device.getLauncherPackageName()).depth(0)), LAUNCH_TIMEOUT);
 
-        problemFixer.fix(EProblems.ORDER_NEW);
+        problemFixer.fix(EProblem.ORDER_NEW);
         device.wait(Until.hasObject(By.res("smartloc.truckPhone:id/all_orders_title")), LAUNCH_TIMEOUT);
 
         UiObject object = device.findObject(new UiSelector().resourceId("smartloc:id/all_orders_title"));

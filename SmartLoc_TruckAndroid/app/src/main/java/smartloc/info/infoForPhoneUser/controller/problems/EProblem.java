@@ -1,8 +1,12 @@
 package smartloc.info.infoForPhoneUser.controller.problems;
 
+import com.google.android.gms.tasks.RuntimeExecutionException;
+
+import org.jetbrains.annotations.NotNull;
+
 import lombok.Getter;
 
-public enum EProblems {
+public enum EProblem {
 
     /**
      * MESSAGE EVENT
@@ -175,11 +179,17 @@ public enum EProblems {
             "To receive messages from server SmartLoc needs Google Servies but it is off. Tap here to turn it on.");
 
 
+    public final String dialogTxt;
+    public final String notifTxt;
+    public final String problemListTxt;
+    @Getter private int sortOrder;
+    @Getter private EProblem[] hidingParents = null;
+
     /**
      * Constructor
      */
     //==============================================================================================
-    EProblems(
+    EProblem(
             String dialogTxt,
             String notifTxt,
             String problemListTxt) {
@@ -189,7 +199,83 @@ public enum EProblems {
         this.problemListTxt = problemListTxt;
     }
 
-    @Getter private final String dialogTxt;
-    @Getter private final String notifTxt;
-    @Getter private final String problemListTxt;
+
+    // This will be order of problems from top to bottom in ProblemList Activity
+    // The user should see problem more critical to app operation above problem less critical,
+    // so when they start solving the problems from top to bottom they do not try to solve
+    // a problem dependant on unsolved one presented above.
+    static {
+
+        final EProblem[] sortList = new EProblem[]{
+                DATA_WIPED,
+                RODO_MISSING,
+                PHONE_MISSING,
+                GOOGLE_MISSING,
+                GOOGLE_OFF,
+
+                PERMISSION_FILES_OFF,
+                PERMISSION_NET_OFF,
+                PERMISSION_SMS_OFF,
+                PERMISSION_LOC_OFF,
+                PERMISSION_CAMERA_OFF,
+                PERMISSIONS_ANY_OFF,
+
+                SERVER_SMS_ONLY,
+                SERVER_OUT,
+                NETWORK_OFF,
+                HTTP_CONN_TIMEOUT,
+                HTTP_SERV_NOT_FOUND,
+                HTTP_SERV_INTERNAL_ERR,
+                SERV_PHONE_UNKNOWN_TO_SERVER,
+                SERV_ACTIVATE_WINDOW_EXPIRED,
+                SERV_PASSWORD_REJECT,
+                SIGNAL_LOST,
+
+                FIREBASE_MISSING,
+                PASSWORD_MISSING,
+
+                ORDER_ON_TRACKING_OFF,
+                TRACKING_OFF,
+                GPS_OFF,
+                SWITCH_TO_GPS,
+
+                MSG_NEW,
+                ORDER_NEW
+        };
+        for (int i = 0; i < sortList.length; i++)
+            sortList[i].sortOrder = i;
+
+
+        // Problem will not be shown in ProblemArr if any of the problems in its hidingParents were found too
+        GOOGLE_OFF.setHidingParents(
+                GOOGLE_MISSING);
+
+        SIGNAL_LOST.setHidingParents(
+                NETWORK_OFF);
+
+        FIREBASE_MISSING.setHidingParents(
+                GOOGLE_MISSING,
+                PERMISSION_NET_OFF,
+                NETWORK_OFF,
+                SIGNAL_LOST);
+
+        PASSWORD_MISSING.setHidingParents(
+                RODO_MISSING,
+                PHONE_MISSING,
+                GOOGLE_MISSING,
+                FIREBASE_MISSING,
+                PERMISSION_FILES_OFF,
+                PERMISSION_NET_OFF,
+                NETWORK_OFF,
+                SIGNAL_LOST,
+                SERVER_OUT);
+    }
+
+    private void setHidingParents(@NotNull EProblem... hideList) {
+        for (EProblem problem : hideList)
+            if (problem == this)
+                throw new RuntimeExecutionException(
+                        new RuntimeException("Circular dependency in EProblem.hidingParents, problem name: " + this.name()));
+        hidingParents = hideList;
+    }
 }

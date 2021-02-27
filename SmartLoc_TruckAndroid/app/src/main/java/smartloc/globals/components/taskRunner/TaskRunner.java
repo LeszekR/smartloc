@@ -16,7 +16,7 @@ import smartloc.globals.components.problemList.ProblemArr;
 import smartloc.globals.configuration.Config;
 import smartloc.globals.utils.UtilsTime;
 import smartloc.info.infoForPhoneUser.controller.Info;
-import smartloc.info.infoForPhoneUser.controller.problems.EProblems;
+import smartloc.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.main.controller.main.AppState;
 
 import static smartloc.test_helpers.TestUtils.getTimeMs;
@@ -194,7 +194,7 @@ public abstract class TaskRunner<T> {
      * when some conditions are satisfieed (like e.g. <tt>{@link LocTracker}</tt>) then
      * <tt>checkProblems()</tt> must:
      * <ul>
-     *     <li>call <tt>{@link AppState}</tt> to getCompositeTo list of current <tt>{@link EProblems}</tt> associated
+     *     <li>call <tt>{@link AppState}</tt> to getCompositeTo list of current <tt>{@link EProblem}</tt> associated
      *     with this <tt>TaskRunner</tt> implementation preventing its engine from running,</li>
      *      <li>if problems were found - call associated method in <tt>{@link Info}</tt>
      *      asking the user to fix the problems,</li>
@@ -202,7 +202,7 @@ public abstract class TaskRunner<T> {
      *      remove any information about problems currently being shown to the user.</li>
      * </ul>
      *
-     * @return <tt>ArrayList</tt>  containg  <tt>EProblems</tt> that block this <tt>TaskRunner</tt>'s
+     * @return <tt>ArrayList</tt>  containg  <tt>EProblem</tt> that block this <tt>TaskRunner</tt>'s
      * <tt>{@link TaskRunnerEngine}</tt>.
      */
     protected abstract ProblemArr checkProblems();

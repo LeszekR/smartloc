@@ -1,7 +1,7 @@
 package smartloc.globals.components.problemList;
 
-import smartloc.info.infoForPhoneUser.controller.problems.EProblems;
+import smartloc.info.infoForPhoneUser.controller.problems.EProblem;
 
 public interface IProblemFix {
-     public abstract void runFix (EProblems problem);
+     public abstract void runFix (EProblem problem);
 }

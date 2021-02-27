@@ -4,7 +4,7 @@ import android.os.Bundle;
 
 import javax.inject.Inject;
 
-import smartloc.info.infoForPhoneUser.controller.problems.EProblems;
+import smartloc.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.main.controller.main.Main;
 import smartloc.globals.components.activityComponents.BaseActivity;
 import smartloc.info.infoForPhoneUser.controller.problems.ProblemFixer;
@@ -47,7 +47,7 @@ public class ActvProblemList extends BaseActivity implements IProblemFix {
      }
 
      // =============================================================================================
-    public void runFix(EProblems problem) {
+    public void runFix(EProblem problem) {
         problemFixer.fix(problem);
     }
 }

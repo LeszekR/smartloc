@@ -1,11 +1,11 @@
 package smartloc.globals.components.problemList;
 
-import smartloc.info.infoForPhoneUser.controller.problems.EProblems;
+import smartloc.info.infoForPhoneUser.controller.problems.EProblem;
 
 public class ActvProblemListFrag {
 
     private IProblemFix iProblemFix;
-    private EProblems myProblem;
+    private EProblem myProblem;
 
 
     // onCreate (Enum.PROBLEMS problem) {

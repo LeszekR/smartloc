@@ -177,7 +177,7 @@ public class AppStateTest {
 
         // TODO correct it - NETWORK_OFF should not be necessary here - only SIGNAL_LOST
         createProblem(problemArr, EProblem.SIGNAL_LOST);
-//        problemArr.add(EProblem.NETWORK_OFF);  // when no signal we also get NETWORK_OFF problem
+        problemArr.add(EProblem.NETWORK_OFF);  // when no signal we also get NETWORK_OFF problem
         assertTrue(equalProblemArr(problemArr, appState.checkForServer()));
         clearProblems(problemArr);
 
@@ -198,8 +198,8 @@ public class AppStateTest {
         assertTrue(equalProblemArr(problemArr, appState.checkForServer()));
         clearProblems(problemArr);
 
-//        problemArr.add(EProblem.SIGNAL_LOST);
         createProblem(problemArr, EProblem.NETWORK_OFF);
+        problemArr.add(EProblem.SIGNAL_LOST);
         assertTrue(equalProblemArr(problemArr, appState.checkForServer()));
         clearProblems(problemArr);
 

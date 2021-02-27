@@ -12,7 +12,7 @@ import smartloc.exceptions.EProdException;
 import smartloc.exceptions.MException;
 import smartloc.features.tracking.controller.locProvider.LocProvider;
 import smartloc.globals.components.problemList.ProblemArr;
-import smartloc.info.infoForPhoneUser.controller.problems.EProblems;
+import smartloc.info.infoForPhoneUser.controller.problems.EProblem;
 
 
 /**
@@ -56,13 +56,13 @@ public abstract class TaskRunnerEngine<T> {
     // PUBLIC
     // ==============================================================================================
     /**
-     * <tt>{@link ProblemArr}</tt> of identified <tt>{@link EProblems}</tt> must be passed to both
+     * <tt>{@link ProblemArr}</tt> of identified <tt>{@link EProblem}</tt> must be passed to both
      * <tt>startLoop()</tt> and <tt>restartLoop()</tt> for the implementation to decide wheteher to start
-     * or not since implementation may have its own options for different sets of <tt>{@link EProblems}</tt>.
+     * or not since implementation may have its own options for different sets of <tt>{@link EProblem}</tt>.
      * <br><br>(Exaple:  <tt>{@link LocProvider}</tt> with two sources of <tt>Location</tt>
      * to be used depending on <tt>problems</tt> contents.)
      *
-     * @param problems <tt>ArrayList</tt> of {@link EProblems}
+     * @param problems <tt>ArrayList</tt> of {@link EProblem}
      * @param interval frequency with wich to call parent <tt>{@link TaskRunner#runAllTasks(T)}</tt>
      */
     protected void restartLoop(@Nullable ProblemArr problems, long interval) {
