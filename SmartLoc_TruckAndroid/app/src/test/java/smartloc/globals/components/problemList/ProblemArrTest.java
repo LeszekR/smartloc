@@ -1,10 +1,38 @@
 package smartloc.globals.components.problemList;
 
+import org.junit.Before;
 import org.junit.Test;
+import org.junit.runner.RunWith;
+import org.powermock.api.mockito.PowerMockito;
+import org.powermock.core.classloader.annotations.PrepareForTest;
+import org.powermock.modules.junit4.PowerMockRunner;
 
-import static org.junit.Assert.*;
+import java.util.ArrayList;
 
+import smartloc.info.infoForPhoneUser.controller.problems.EProblem;
+import smartloc.main.controller.main.Main;
+
+import static org.junit.Assert.assertTrue;
+import static org.mockito.Mockito.when;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.GOOGLE_MISSING;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.GOOGLE_OFF;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.HTTP_SERV_INTERNAL_ERR;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.PERMISSION_LOC_OFF;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.PERMISSION_SMS_OFF;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.PHONE_MISSING;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.RODO_MISSING;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.SERVER_OUT;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.TRACKING_OFF;
+
+@RunWith(PowerMockRunner.class)
+@PrepareForTest(Main.class)
 public class ProblemArrTest {
+
+    @Before
+    public void setUp() {
+        PowerMockito.mockStatic(Main.class);
+        when(Main.getMainContext()).thenReturn(new Main());
+    }
 
     @Test
     public void containsAny() {
@@ -16,6 +44,68 @@ public class ProblemArrTest {
 
     @Test
     public void prepForProblemList() {
+        ProblemArr problemArr = new ProblemArr();
+        ArrayList<EProblem> expected = new ArrayList<>();
+
+        // sorting case 1
+        problemArr.add(GOOGLE_MISSING);
+        problemArr.add(RODO_MISSING);
+        problemArr.add(HTTP_SERV_INTERNAL_ERR);
+        problemArr.add(PERMISSION_SMS_OFF);
+
+        expected.add(RODO_MISSING);
+        expected.add(PERMISSION_SMS_OFF);
+        expected.add(GOOGLE_MISSING);
+        expected.add(HTTP_SERV_INTERNAL_ERR);
+
+        assertTrue(compareProblemLists(expected, problemArr.prepForProblemList()));
+        problemArr.clear();
+        expected.clear();
+
+
+        // sorting case 2
+        problemArr.add(PHONE_MISSING);
+        problemArr.add(GOOGLE_OFF);
+        problemArr.add(SERVER_OUT);
+        problemArr.add(TRACKING_OFF);
+        problemArr.add(PERMISSION_LOC_OFF);
+
+        expected.add(PHONE_MISSING);
+        expected.add(PERMISSION_LOC_OFF);
+        expected.add(GOOGLE_OFF);
+        expected.add(SERVER_OUT);
+        expected.add(TRACKING_OFF);
+
+        assertTrue(compareProblemLists(expected, problemArr.prepForProblemList()));
+        problemArr.clear();
+        expected.clear();
+
+
+        // dependant children removal case 1
         // TU PRZERWAŁEM
+        problemArr.clear();
+        expected.clear();
+
+        // dependant children removal case 2
+        problemArr.clear();
+        expected.clear();
+
+        // sorting and dependant children removal
+    }
+
+    private boolean compareProblemLists(ArrayList<EProblem> expected, ArrayList<EProblem> actual){
+        final String expectedStr = problemArrToString(expected);
+        final String actualStr = problemArrToString(actual);
+        boolean equal = expectedStr.equals(actualStr);
+//        if (!equal)
+            System.out.println("\n========\nexpected: " + expectedStr + "\n  actual: " + actualStr);
+        return equal;
+    }
+
+    private String problemArrToString(ArrayList<EProblem> problems) {
+        StringBuilder stringBuilder = new StringBuilder();
+        for (int i = 0; i < problems.size(); i++)
+            stringBuilder.append(" | ").append(problems.get(i).name());
+        return stringBuilder.substring(3);
     }
 }

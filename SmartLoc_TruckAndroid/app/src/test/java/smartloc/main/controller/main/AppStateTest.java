@@ -7,6 +7,7 @@ import android.location.LocationManager;
 import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
 import android.net.wifi.WifiManager;
+import android.os.Build;
 import android.telephony.TelephonyManager;
 
 import com.google.android.gms.common.ConnectionResult;
@@ -1077,7 +1078,6 @@ public class AppStateTest {
     // https://www.codota.com/code/java/methods/org.robolectric.shadows.ShadowApplication/grantPermissions
     // https://chromium.googlesource.com/external/robolectric/+/master/robolectric/src/test/java/org/robolectric/shadows/ShadowPackageManagerTest.java
     @Test
-    // TODO TU PRZERWAŁEM - make separate test for below SDK 23 and another for SDK 23 and higher
     public void o02_apstHasPermission() {
         assertFalse(appState.hasPermission(Manifest.permission.READ_SMS));
 
@@ -1093,41 +1093,68 @@ public class AppStateTest {
     }
 
     @Test
+    @org.robolectric.annotation.Config(sdk = {16, 18, 22, 23, 28})
     public void o04_isDontAskAgain() {
         final String pCamera = Manifest.permission.CAMERA;
         final String pInternet = INTERNET;
         ActvMain actvMainMock = mock(ActvMain.class);
 
-        assertFalse(actvMainMock.shouldShowRequestPermissionRationale(pCamera));
-        assertFalse(actvMainMock.shouldShowRequestPermissionRationale(pInternet));
-        assertFalse(appState.isDontAskAgain(actvMainMock, pCamera));
-        assertFalse(appState.isDontAskAgain(actvMainMock, pInternet));
-
+        if (Build.VERSION.SDK_INT < 23) {
+            assertFalse(appState.isDontAskAgain(actvMainMock, pCamera));
+            assertFalse(appState.isDontAskAgain(actvMainMock, pInternet));
+        } else {
+            assertFalse(actvMainMock.shouldShowRequestPermissionRationale(pCamera));
+            assertFalse(actvMainMock.shouldShowRequestPermissionRationale(pInternet));
+            assertFalse(appState.isDontAskAgain(actvMainMock, pCamera));
+            assertFalse(appState.isDontAskAgain(actvMainMock, pInternet));
+        }
+        
         // CAMERA permission is denied, but without don't ask again
         reqsStorage.setPermissionDenied(pCamera, true);
-        doReturn(true).when(actvMainMock).shouldShowRequestPermissionRationale(pCamera);
-        assertFalse(appState.isDontAskAgain(actvMainMock, pCamera));
-        assertFalse(appState.isDontAskAgain(actvMainMock, pInternet));
+        if (Build.VERSION.SDK_INT < 23) {
+            assertFalse(appState.isDontAskAgain(actvMainMock, pCamera));
+            assertFalse(appState.isDontAskAgain(actvMainMock, pInternet));
+        } else {
+            doReturn(true).when(actvMainMock).shouldShowRequestPermissionRationale(pCamera);
+            assertFalse(appState.isDontAskAgain(actvMainMock, pCamera));
+            assertFalse(appState.isDontAskAgain(actvMainMock, pInternet));
+        }
 
         // CAMERA permission is denied with don't ask again
         reqsStorage.setPermissionDenied(pCamera, true);
-        doReturn(false).when(actvMainMock).shouldShowRequestPermissionRationale(pCamera);
-        assertTrue(appState.isDontAskAgain(actvMainMock, pCamera));
-        assertFalse(appState.isDontAskAgain(actvMainMock, pInternet));
+        if (Build.VERSION.SDK_INT < 23) {
+            assertFalse(appState.isDontAskAgain(actvMainMock, pCamera));
+            assertFalse(appState.isDontAskAgain(actvMainMock, pInternet));
+        } else {
+            doReturn(false).when(actvMainMock).shouldShowRequestPermissionRationale(pCamera);
+            assertTrue(appState.isDontAskAgain(actvMainMock, pCamera));
+            assertFalse(appState.isDontAskAgain(actvMainMock, pInternet));
+        }
 
         // INTERNET permission is denied with don't ask again
         reqsStorage.setPermissionDenied(pInternet, true);
-        doReturn(false).when(actvMainMock).shouldShowRequestPermissionRationale(pInternet);
-        assertTrue(appState.isDontAskAgain(actvMainMock, pCamera));
-        assertTrue(appState.isDontAskAgain(actvMainMock, pInternet));
+        if (Build.VERSION.SDK_INT < 23) {
+            assertFalse(appState.isDontAskAgain(actvMainMock, pCamera));
+            assertFalse(appState.isDontAskAgain(actvMainMock, pInternet));
+        } else {
+            doReturn(false).when(actvMainMock).shouldShowRequestPermissionRationale(pInternet);
+            assertTrue(appState.isDontAskAgain(actvMainMock, pCamera));
+            assertTrue(appState.isDontAskAgain(actvMainMock, pInternet));
+        }
 
         // BOTH permissions get granted
         reqsStorage.setPermissionDenied(pCamera, false);
         reqsStorage.setPermissionDenied(pInternet, false);
-        doReturn(false).when(actvMainMock).shouldShowRequestPermissionRationale(pCamera);
-        doReturn(false).when(actvMainMock).shouldShowRequestPermissionRationale(pInternet);
-        assertFalse(appState.isDontAskAgain(actvMainMock, pCamera));
-        assertFalse(appState.isDontAskAgain(actvMainMock, pInternet));
+        if (Build.VERSION.SDK_INT < 23) {
+            assertFalse(appState.isDontAskAgain(actvMainMock, pCamera));
+            assertFalse(appState.isDontAskAgain(actvMainMock, pInternet));
+        } else {
+            // here only false can be returned - OS guarantees it when permission is granted
+            doReturn(false).when(actvMainMock).shouldShowRequestPermissionRationale(pCamera);
+            doReturn(false).when(actvMainMock).shouldShowRequestPermissionRationale(pInternet);
+            assertFalse(appState.isDontAskAgain(actvMainMock, pCamera));
+            assertFalse(appState.isDontAskAgain(actvMainMock, pInternet));
+        }
     }
 
     @Test
@@ -1313,8 +1340,7 @@ public class AppStateTest {
                     List<Order> orderList = new ArrayList<>();
                     orderList.add(order);
                     doReturn(orderList).when(ordersStorage).getCurrentOrders();
-                    }
-                else {
+                } else {
                     doReturn(null).when(ordersStorage).getCurrentOrders();
                 }
                 break;
@@ -1386,8 +1412,7 @@ public class AppStateTest {
                 if (shouldFail) {
                     failOnProblem(EProblem.TRACKING_OFF, false);
                     failOnProblem(EProblem.GPS_OFF, true);
-                }
-                else
+                } else
                     failOnProblem(EProblem.GPS_OFF, false);
                 break;
             case TRACKING_OFF:

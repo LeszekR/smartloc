@@ -5,6 +5,8 @@ import com.google.android.gms.tasks.RuntimeExecutionException;
 import org.jetbrains.annotations.NotNull;
 
 import lombok.Getter;
+import smartloc.globals.components.problemList.ActvProblemList;
+import smartloc.globals.components.problemList.ProblemArr;
 import smartloc.main.controller.main.Main;
 import smartloc.truckPhone.R;
 
@@ -190,6 +192,11 @@ public enum EProblem {
     public final String notifTxt;
     public final String problemListTxt;
     @Getter private int sortOrder;
+
+    /**
+     * Problem will not be shown in ProblemArr if any of the problems in its hidingParents were found too
+     * @see ProblemArr
+     */
     @Getter private EProblem[] hidingParents = null;
 
     /**
@@ -206,55 +213,65 @@ public enum EProblem {
         this.problemListTxt = problemListTxt;
     }
 
+    /**
+     * (<tt>public</tt> for test purposes only.)
+     * <br><br>
+     * This will be order of problems from top to bottom in {@link ActvProblemList}
+     * The user should see problem more critical to app operation above problem less critical -
+     * so when they start solving the problems from top to bottom they do not try to solve
+     * a problem dependant on unsolved one presented above.
+     * <br><br>
+     */
+    public static final EProblem[] sortList = new EProblem[]{
+            DATA_WIPED,
+            RODO_MISSING,
+            RODO_DENIED,
+            PHONE_MISSING,
+
+            PERMISSION_FILES_OFF,
+            PERMISSION_NET_OFF,
+            PERMISSION_SMS_OFF,
+            PERMISSION_LOC_OFF,
+            PERMISSION_CAMERA_OFF,
+            PERMISSIONS_ANY_OFF,
+
+            NETWORK_OFF,
+            SIGNAL_LOST,
+            GOOGLE_MISSING,
+            GOOGLE_OFF,
+            FIREBASE_MISSING,
+            PASSWORD_MISSING,
+
+            SERVER_SMS_ONLY,
+            SERVER_OUT,
+            HTTP_CONN_TIMEOUT,
+            HTTP_SERV_NOT_FOUND,
+            HTTP_SERV_INTERNAL_ERR,
+            SERV_PHONE_UNKNOWN_TO_SERVER,
+            SERV_ACTIVATE_WINDOW_EXPIRED,
+            SERV_PASSWORD_REJECT,
+            SIGNAL_LOST,
+
+            ORDER_ON_TRACKING_OFF,
+            TRACKING_OFF,
+            SWITCH_TO_GPS,
+            GPS_OFF,
+
+            MSG_NEW,
+            ORDER_NEW
+    };
 
     static {
-
-        // This will be order of problems from top to bottom in ProblemList Activity
-        // The user should see problem more critical to app operation above problem less critical,
-        // so when they start solving the problems from top to bottom they do not try to solve
-        // a problem dependant on unsolved one presented above.
-        final EProblem[] sortList = new EProblem[]{
-                DATA_WIPED,
-                RODO_MISSING,
-                PHONE_MISSING,
-                GOOGLE_MISSING,
-                GOOGLE_OFF,
-
-                PERMISSION_FILES_OFF,
-                PERMISSION_NET_OFF,
-                PERMISSION_SMS_OFF,
-                PERMISSION_LOC_OFF,
-                PERMISSION_CAMERA_OFF,
-                PERMISSIONS_ANY_OFF,
-
-                SERVER_SMS_ONLY,
-                SERVER_OUT,
-                NETWORK_OFF,
-                HTTP_CONN_TIMEOUT,
-                HTTP_SERV_NOT_FOUND,
-                HTTP_SERV_INTERNAL_ERR,
-                SERV_PHONE_UNKNOWN_TO_SERVER,
-                SERV_ACTIVATE_WINDOW_EXPIRED,
-                SERV_PASSWORD_REJECT,
-                SIGNAL_LOST,
-
-                FIREBASE_MISSING,
-                PASSWORD_MISSING,
-
-                ORDER_ON_TRACKING_OFF,
-                TRACKING_OFF,
-                GPS_OFF,
-                SWITCH_TO_GPS,
-
-                MSG_NEW,
-                ORDER_NEW
-        };
+        // setting sort-order in each item
         for (int i = 0; i < sortList.length; i++)
             sortList[i].sortOrder = i;
 
 
         // Problem will not be shown in ProblemArr if any of the problems in its hidingParents were found too
         // See: docs for ProblemArr
+        RODO_DENIED.setHidingParents(
+                RODO_MISSING);
+
         GOOGLE_OFF.setHidingParents(
                 GOOGLE_MISSING);
 
@@ -263,6 +280,7 @@ public enum EProblem {
 
         FIREBASE_MISSING.setHidingParents(
                 GOOGLE_MISSING,
+                GOOGLE_OFF,
                 PERMISSION_NET_OFF,
                 NETWORK_OFF,
                 SIGNAL_LOST);
@@ -271,6 +289,7 @@ public enum EProblem {
                 RODO_MISSING,
                 PHONE_MISSING,
                 GOOGLE_MISSING,
+                GOOGLE_OFF,
                 FIREBASE_MISSING,
                 PERMISSION_FILES_OFF,
                 PERMISSION_NET_OFF,
