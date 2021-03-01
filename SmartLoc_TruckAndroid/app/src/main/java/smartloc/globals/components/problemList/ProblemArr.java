@@ -1,5 +1,7 @@
 package smartloc.globals.components.problemList;
 
+import org.jetbrains.annotations.NotNull;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
@@ -20,8 +22,15 @@ public final class ProblemArr extends ArrayList<EProblem> {
         return false;
     }
 
-    public boolean containsNone(@Nullable EProblem[] eProblemTemplate){
+    public boolean containsNone(@Nullable EProblem[] eProblemTemplate) {
         return !containsAny(eProblemTemplate);
+    }
+
+    public ProblemArr prepForProblemList() {
+        return this
+                .removeDependantFromParents()
+                .replaceUmbrellas()
+                .sorted();
     }
 
     /**
@@ -38,10 +47,12 @@ public final class ProblemArr extends ArrayList<EProblem> {
      * will not fix them). Hence it is vital to refresh {@link ActvProblemList} in each
      * <tt>onResume()</tt> to bring up problems that possibly had been hidden here, and should be
      * shown now once their <tt>hidingParents</tt> were solved.
+     *
      * @return this <tt>ProblemArr</tt> object purged of children dependent on other EProblems found
-     *          here and sorted by the order the user should solve the <tt>EProblems</tt>
+     * here and sorted by the order the user should solve the <tt>EProblems</tt>
      */
-    public ProblemArr prepForProblemList() {
+    @NotNull
+    private ProblemArr removeDependantFromParents() {
         ProblemArr hideProblems = null;
 
         // Remove EProblems that depend on other EProblems.
@@ -50,8 +61,8 @@ public final class ProblemArr extends ArrayList<EProblem> {
         // WARNING: make sure that ProblemList is refreshed in each onResume so whenever a
         // parent problem is solved, and its child-problem persists the child-problem is immediately
         // shown to the user
-        for (EProblem problem : this){
-            if (this.containsAny(problem.getHidingParents())){
+        for (EProblem problem : this) {
+            if (this.containsAny(problem.getHidingParents())) {
                 if (hideProblems == null)
                     hideProblems = new ProblemArr();
                 hideProblems.add(problem);
@@ -59,8 +70,53 @@ public final class ProblemArr extends ArrayList<EProblem> {
         }
         if (hideProblems != null) this.removeAll(hideProblems);
 
-        Collections.sort(this, problemSorter);
+        return this;
+    }
 
+    /**
+     * Replaces problems that should be presented to the user in {@link ActvProblemList} under
+     * umbrella-<tt>EProblem</tt> containing multiple <tt>EProblems</tt> with the umbrella.
+     * <br><br>This way the user will be presented with just one <tt>EProblem</tt> to fix whenever
+     * the fix is the same, or requires group action for given group of <tt>EProblems</tt>. The user
+     * will be spared dealing with each ingredient problem of the group separately and the list
+     * of problems shown in <tt>ActvProblemList</tt> will be shorter.
+     * <br><br>EXAMPLE:
+     * <ul>
+     *     <li>
+     *         group ={{@link EProblem#PERMISSION_NET_OFF}, {@link EProblem#PERMISSION_NET_OFF}}
+     *         <br>umbrella = {@link EProblem#PERMISSIONS_ANY_OFF}
+     * </ul>
+     * @return
+     */
+    private ProblemArr replaceUmbrellas() {
+        ProblemArr hideProblems = null;
+        ProblemArr umbrellas = null;
+        EProblem umbrellaToShowToUser;
+
+        for (EProblem problem : this) {
+            umbrellaToShowToUser = problem.getUmbrellaToShowToUser();
+
+            if (umbrellaToShowToUser == null)
+                continue;
+
+            if (!this.contains(umbrellaToShowToUser)) {
+                if (umbrellas == null)
+                    umbrellas = new ProblemArr();
+                umbrellas.add(umbrellaToShowToUser);
+            }
+
+            if (hideProblems == null)
+                hideProblems = new ProblemArr();
+            hideProblems.add(problem);
+        }
+        if (hideProblems != null) this.removeAll(hideProblems);
+        if (umbrellas != null) this.addAll(umbrellas);
+
+        return this;
+    }
+
+    private ProblemArr sorted() {
+        Collections.sort(this, problemSorter);
         return this;
     }
 

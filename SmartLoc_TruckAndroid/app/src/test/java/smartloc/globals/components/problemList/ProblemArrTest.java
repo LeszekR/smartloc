@@ -14,14 +14,16 @@ import smartloc.main.controller.main.Main;
 
 import static org.junit.Assert.assertTrue;
 import static org.mockito.Mockito.when;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.FIREBASE_MISSING;
 import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.GOOGLE_MISSING;
 import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.GOOGLE_OFF;
-import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.HTTP_SERV_INTERNAL_ERR;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.MSG_NEW;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.PERMISSION_CAMERA_OFF;
 import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.PERMISSION_LOC_OFF;
-import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.PERMISSION_SMS_OFF;
 import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.PHONE_MISSING;
 import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.RODO_MISSING;
 import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.SERVER_OUT;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.SERV_INTERNAL_ERR;
 import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.TRACKING_OFF;
 
 @RunWith(PowerMockRunner.class)
@@ -48,15 +50,16 @@ public class ProblemArrTest {
         ArrayList<EProblem> expected = new ArrayList<>();
 
         // sorting case 1
+        // ...........................................................
         problemArr.add(GOOGLE_MISSING);
         problemArr.add(RODO_MISSING);
-        problemArr.add(HTTP_SERV_INTERNAL_ERR);
-        problemArr.add(PERMISSION_SMS_OFF);
+        problemArr.add(SERV_INTERNAL_ERR);
+        problemArr.add(MSG_NEW);
 
         expected.add(RODO_MISSING);
-        expected.add(PERMISSION_SMS_OFF);
         expected.add(GOOGLE_MISSING);
-        expected.add(HTTP_SERV_INTERNAL_ERR);
+        expected.add(SERV_INTERNAL_ERR);
+        expected.add(MSG_NEW);
 
         assertTrue(compareProblemLists(expected, problemArr.prepForProblemList()));
         problemArr.clear();
@@ -64,14 +67,15 @@ public class ProblemArrTest {
 
 
         // sorting case 2
+        // ...........................................................
         problemArr.add(PHONE_MISSING);
         problemArr.add(GOOGLE_OFF);
         problemArr.add(SERVER_OUT);
         problemArr.add(TRACKING_OFF);
-        problemArr.add(PERMISSION_LOC_OFF);
+        problemArr.add(PERMISSION_CAMERA_OFF);
 
         expected.add(PHONE_MISSING);
-        expected.add(PERMISSION_LOC_OFF);
+        expected.add(PERMISSION_CAMERA_OFF);
         expected.add(GOOGLE_OFF);
         expected.add(SERVER_OUT);
         expected.add(TRACKING_OFF);
@@ -82,15 +86,32 @@ public class ProblemArrTest {
 
 
         // dependant children removal case 1
-        // TU PRZERWAŁEM
+        // ...........................................................
+        problemArr.add(GOOGLE_MISSING);
+        problemArr.add(GOOGLE_OFF);         // should be removed
+        problemArr.add(FIREBASE_MISSING);   // should be removed
+        problemArr.add(TRACKING_OFF);
+        problemArr.add(PERMISSION_LOC_OFF);
+
+        expected.add(PHONE_MISSING);
+        expected.add(PERMISSION_LOC_OFF);
+        expected.add(GOOGLE_MISSING);
+        expected.add(SERVER_OUT);
+        expected.add(TRACKING_OFF);
+
+        assertTrue(compareProblemLists(expected, problemArr.prepForProblemList()));
         problemArr.clear();
         expected.clear();
+
 
         // dependant children removal case 2
+        // ...........................................................
         problemArr.clear();
         expected.clear();
 
+
         // sorting and dependant children removal
+        // ...........................................................
     }
 
     private boolean compareProblemLists(ArrayList<EProblem> expected, ArrayList<EProblem> actual){

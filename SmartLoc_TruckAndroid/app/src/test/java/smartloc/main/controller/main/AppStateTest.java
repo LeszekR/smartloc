@@ -212,7 +212,7 @@ public class AppStateTest {
         assertTrue(equalProblemArr(problemArr, appState.checkForServer()));
         clearProblems(problemArr);
 
-        createProblem(problemArr, EProblem.HTTP_SERV_INTERNAL_ERR);
+        createProblem(problemArr, EProblem.SERV_INTERNAL_ERR);
         assertTrue(equalProblemArr(problemArr, appState.checkForServer()));
         clearProblems(problemArr);
 
@@ -447,6 +447,20 @@ public class AppStateTest {
         // ALL PROBLEMS
         // =========================================================================================
         fail("========== Tested method yet unimplemented ==============");
+    }
+
+    @Test
+    public void a10_checkForFiles() {
+        ProblemArr problemArr = new ProblemArr();
+        clearProblems(problemArr);          // must be done since phone after first install has many problems
+
+
+        // NO PROBLEM
+        // =========================================================================================
+
+
+        // SINGLE PROBLEM
+        // =========================================================================================
     }
 
 
@@ -1304,7 +1318,7 @@ public class AppStateTest {
                 lastErr = shouldFail ? ERR_HTTP_CONN_TIMEOUT : null;
                 reqsStorage.setLastServerErr(lastErr);
                 break;
-            case HTTP_SERV_INTERNAL_ERR:
+            case SERV_INTERNAL_ERR:
                 lastErr = shouldFail ? ERR_HTTP_SERV_INTERNAL_ERR : null;
                 reqsStorage.setLastServerErr(lastErr);
                 break;
@@ -1430,7 +1444,7 @@ public class AppStateTest {
                 EProblem.GOOGLE_OFF,
 
                 EProblem.HTTP_CONN_TIMEOUT,
-                EProblem.HTTP_SERV_INTERNAL_ERR,
+                EProblem.SERV_INTERNAL_ERR,
                 EProblem.HTTP_SERV_NOT_FOUND,
 
                 EProblem.NETWORK_OFF,

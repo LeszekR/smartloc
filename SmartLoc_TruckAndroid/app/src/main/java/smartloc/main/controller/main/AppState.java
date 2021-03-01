@@ -52,7 +52,7 @@ import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.GOOGLE
 import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.GOOGLE_OFF;
 import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.GPS_OFF;
 import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.HTTP_CONN_TIMEOUT;
-import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.HTTP_SERV_INTERNAL_ERR;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.SERV_INTERNAL_ERR;
 import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.HTTP_SERV_NOT_FOUND;
 import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.NETWORK_OFF;
 import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.ORDER_ON_TRACKING_OFF;
@@ -192,9 +192,14 @@ public class AppState {
      */
     // =============================================================================================
     /**
-     * Server access
+     * Checks problems that block connection to app server over http or sms
      */
     // ---------------------------------------------------------------------------------------------
+    @Nullable
+    public ProblemArr checkForServer() {
+        return checkForFeature(REQUIREMENTS_SERVER_ALL);
+    }
+
     // This array is created in constructor by combining all three following server-conn arrays
     private final EProblem[] REQUIREMENTS_SERVER_ALL;
 
@@ -212,7 +217,7 @@ public class AppState {
             NETWORK_OFF,
             HTTP_CONN_TIMEOUT,
             HTTP_SERV_NOT_FOUND,
-            HTTP_SERV_INTERNAL_ERR,
+            SERV_INTERNAL_ERR,
             GOOGLE_MISSING,
             GOOGLE_OFF
     };
@@ -221,16 +226,16 @@ public class AppState {
     };
 
 
-    @Nullable
-    public ProblemArr checkForServer() {
-        return checkForFeature(REQUIREMENTS_SERVER_ALL);
-    }
-
 
     /**
-     * Tracking
+     * Check problems that block tracking
      */
     // ---------------------------------------------------------------------------------------------
+    @Nullable
+    public ProblemArr checkForTracking() {
+        return checkForFeature(REQUIREMENTS_TRACKING);
+    }
+
     private final EProblem[] REQUIREMENTS_TRACKING = {
             PERMISSION_LOC_OFF,
             RODO_DENIED,
@@ -242,16 +247,16 @@ public class AppState {
             SWITCH_TO_GPS
     };
 
-    @Nullable
-    public ProblemArr checkForTracking() {
-        return checkForFeature(REQUIREMENTS_TRACKING);
-    }
-
 
     /**
-     * Sending data to server
+     * Checks problems preventing sending data to server
      */
     // ---------------------------------------------------------------------------------------------
+    @Nullable
+    public ProblemArr checkForSending() {
+        return checkForFeature(REQUIREMENTS_SENDING);
+    }
+
     private final EProblem[] REQUIREMENTS_SENDING = {
             PERMISSION_NET_OFF,
             PERMISSION_SMS_OFF,
@@ -262,16 +267,16 @@ public class AppState {
             SIGNAL_LOST
     };
 
-    @Nullable
-    public ProblemArr checkForSending() {
-        return checkForFeature(REQUIREMENTS_SENDING);
-    }
-
 
     /**
-     * Firebase authentication
+     * Checks problems that prevent getting Firebase authentication token
      */
     // ---------------------------------------------------------------------------------------------
+    @Nullable
+    public ProblemArr checkForAuth() {
+        return checkForFeature(REQUIREMENTS_AUTH);
+    }
+
     private final EProblem[] REQUIREMENTS_AUTH = {
             PERMISSION_NET_OFF,
             NETWORK_OFF,
@@ -280,14 +285,10 @@ public class AppState {
             GOOGLE_OFF
     };
 
-    @Nullable
-    public ProblemArr checkForAuth() {
-        return checkForFeature(REQUIREMENTS_AUTH);
-    }
-
 
     /**
-     * Camera
+     * Checks problems that block using phone camera - necessary to make a pic and send it
+     * immediately in a text message
      */
     // ---------------------------------------------------------------------------------------------
     private final EProblem[] REQUIREMENTS_CAMERA = {
@@ -299,6 +300,20 @@ public class AppState {
     public ProblemArr checkForCamera() {
         return checkForFeature(REQUIREMENTS_CAMERA);
     }
+
+
+    /**
+     * Checks problems that prevent saving files - necessary to save pic received in a message
+     */
+    // ---------------------------------------------------------------------------------------------
+    @Nullable
+    public ProblemArr checkForFiles() {
+        return checkForFeature(REQUIREMENTS_FILES);
+    }
+
+    private final EProblem[] REQUIREMENTS_FILES = {
+            PERMISSION_FILES_OFF
+    };
 
 
     /**
@@ -410,7 +425,7 @@ public class AppState {
             case HTTP_SERV_NOT_FOUND:
                 return reqsStorage.getLastServerErr() == ERR_HTTP_SERV_NOT_FOUND;
 
-            case HTTP_SERV_INTERNAL_ERR:
+            case SERV_INTERNAL_ERR:
                 return reqsStorage.getLastServerErr() == ERR_HTTP_SERV_INTERNAL_ERR;
 
             case SERV_PHONE_UNKNOWN_TO_SERVER:

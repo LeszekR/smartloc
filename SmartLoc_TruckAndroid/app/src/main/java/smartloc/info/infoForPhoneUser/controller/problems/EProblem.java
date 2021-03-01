@@ -49,12 +49,12 @@ public enum EProblem {
             getString(R.string.problem_permissions_any_off_remind)),
 
     PERMISSION_CAMERA_OFF(
-            null,
+            getString(R.string.problem_permission_camera_off_dialog),
             null,
             getString(R.string.problem_permission_camera_off_remind)),
 
     PERMISSION_FILES_OFF(
-            null,
+            getString(R.string.problem_permission_files_off_dialog),
             null,
             getString(R.string.problem_permission_files_off_remind)),
 
@@ -129,7 +129,7 @@ public enum EProblem {
             null,
             getString(R.string.problem_http_serv_not_found_remind)),
 
-    HTTP_SERV_INTERNAL_ERR(
+    SERV_INTERNAL_ERR(
             null,
             null,
             getString(R.string.problem_http_serv_internal_err_remind)),
@@ -195,9 +195,12 @@ public enum EProblem {
 
     /**
      * Problem will not be shown in ProblemArr if any of the problems in its hidingParents were found too
+     *
      * @see ProblemArr
      */
     @Getter private EProblem[] hidingParents = null;
+
+    @Getter private EProblem umbrellaToShowToUser = null;
 
     /**
      * Constructor
@@ -246,7 +249,7 @@ public enum EProblem {
             SERVER_OUT,
             HTTP_CONN_TIMEOUT,
             HTTP_SERV_NOT_FOUND,
-            HTTP_SERV_INTERNAL_ERR,
+            SERV_INTERNAL_ERR,
             SERV_PHONE_UNKNOWN_TO_SERVER,
             SERV_ACTIVATE_WINDOW_EXPIRED,
             SERV_PASSWORD_REJECT,
@@ -261,6 +264,7 @@ public enum EProblem {
             ORDER_NEW
     };
 
+
     static {
         // setting sort-order in each item
         for (int i = 0; i < sortList.length; i++)
@@ -269,33 +273,93 @@ public enum EProblem {
 
         // Problem will not be shown in ProblemArr if any of the problems in its hidingParents were found too
         // See: docs for ProblemArr
+
+        // PERMISSIONS
+        // ...........................................................
+        PERMISSION_NET_OFF.setUmbrellaToShow(
+                PERMISSIONS_ANY_OFF
+        );
+        PERMISSION_SMS_OFF.setUmbrellaToShow(
+                PERMISSIONS_ANY_OFF
+        );
+        PERMISSION_LOC_OFF.setUmbrellaToShow(
+                PERMISSIONS_ANY_OFF
+        );
+
+
+        // STORAGE
+        // ...........................................................
+        PASSWORD_MISSING.setHidingParents(
+                PERMISSION_NET_OFF,
+                RODO_DENIED, RODO_MISSING,
+                PHONE_MISSING,
+                FIREBASE_MISSING,
+                NETWORK_OFF, SIGNAL_LOST,
+                HTTP_CONN_TIMEOUT, HTTP_SERV_NOT_FOUND,
+                SERV_INTERNAL_ERR, SERV_PHONE_UNKNOWN_TO_SERVER, SERV_ACTIVATE_WINDOW_EXPIRED);
+
+        FIREBASE_MISSING.setHidingParents(
+                PERMISSION_NET_OFF,
+                PHONE_MISSING,
+                NETWORK_OFF,
+                SIGNAL_LOST,
+                GOOGLE_MISSING,
+                GOOGLE_OFF
+        );
+
         RODO_DENIED.setHidingParents(
                 RODO_MISSING);
 
-        GOOGLE_OFF.setHidingParents(
-                GOOGLE_MISSING);
 
-        SIGNAL_LOST.setHidingParents(
-                NETWORK_OFF);
+        // CONNECTION
+        // ...........................................................
+        SIGNAL_LOST.setHidingParents(PERMISSION_NET_OFF, NETWORK_OFF);
+        HTTP_CONN_TIMEOUT.setHidingParents(SIGNAL_LOST);
+        HTTP_SERV_NOT_FOUND.setHidingParents(SIGNAL_LOST);
+        SERV_INTERNAL_ERR.setHidingParents(SIGNAL_LOST);
+        SERV_PHONE_UNKNOWN_TO_SERVER.setHidingParents(SIGNAL_LOST);
+        SERV_ACTIVATE_WINDOW_EXPIRED.setHidingParents(SIGNAL_LOST);
+        SERV_PASSWORD_REJECT.setHidingParents(SIGNAL_LOST);
 
-        FIREBASE_MISSING.setHidingParents(
-                GOOGLE_MISSING,
-                GOOGLE_OFF,
+
+        // GOOGLE
+        // ...........................................................
+        GOOGLE_MISSING.setHidingParents(
                 PERMISSION_NET_OFF,
                 NETWORK_OFF,
                 SIGNAL_LOST);
 
-        PASSWORD_MISSING.setHidingParents(
+        GOOGLE_OFF.setHidingParents(GOOGLE_MISSING);
+
+
+        // TRACKING
+        // ...........................................................
+        ORDER_ON_TRACKING_OFF.setHidingParents(
+                PERMISSION_LOC_OFF,
                 RODO_MISSING,
-                PHONE_MISSING,
-                GOOGLE_MISSING,
-                GOOGLE_OFF,
-                FIREBASE_MISSING,
-                PERMISSION_FILES_OFF,
-                PERMISSION_NET_OFF,
-                NETWORK_OFF,
-                SIGNAL_LOST,
-                SERVER_OUT);
+                RODO_DENIED
+
+        );
+
+        TRACKING_OFF.setHidingParents(
+                PERMISSION_LOC_OFF,
+                RODO_MISSING,
+                RODO_DENIED
+        );
+
+        GPS_OFF.setHidingParents(
+                PERMISSION_LOC_OFF,
+                RODO_MISSING,
+                RODO_DENIED,
+                TRACKING_OFF
+        );
+
+        SWITCH_TO_GPS.setHidingParents(
+                PERMISSION_LOC_OFF,
+                RODO_MISSING,
+                RODO_DENIED,
+                TRACKING_OFF
+        );
     }
 
     private void setHidingParents(@NotNull EProblem... hideList) {
@@ -304,5 +368,12 @@ public enum EProblem {
                 throw new RuntimeExecutionException(
                         new RuntimeException("Circular dependency in EProblem.hidingParents, problem name: " + this.name()));
         hidingParents = hideList;
+    }
+
+    private void setUmbrellaToShow(@NotNull EProblem umbrellaToShow) {
+        if (umbrellaToShow == this)
+            throw new RuntimeExecutionException(
+                    new RuntimeException("Circular dependency in EProblem.umbrellaToShow, problem name: " + this.name()));
+        umbrellaToShowToUser = umbrellaToShow;
     }
 }

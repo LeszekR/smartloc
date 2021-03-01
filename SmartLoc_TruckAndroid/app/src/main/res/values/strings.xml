@@ -215,8 +215,10 @@
     <string name="problem_permissions_any_off_dialog">SmartLoc needs permissions. Tap here to grant them.</string>
     <string name="problem_permissions_any_off_notif">SmartLoc needs permissions. Tap here to grant them.</string>
     <string name="problem_permissions_any_off_remind">SmartLoc needs permissions. Tap here to grant them.</string>
+    <string name="problem_permission_camera_off_dialog">To add new photo you must grant permission for camera.</string>
     <string name="problem_permission_camera_off_remind">To add new photo you must grant permission for camera.</string>
-    <string name="problem_permission_files_off_remind">To add photo from gallery you must grant permission for storage.</string>
+    <string name="problem_permission_files_off_dialog">To add photo from gallery you must grant permission for files.</string>
+    <string name="problem_permission_files_off_remind">To add photo from gallery you must grant permission for files.</string>
     <string name="problem_data_wiped_notif">SmartLoc needs some info which is missing. Tap here to open it and fill the data when you are asked.</string>
     <string name="problem_rodo_denied_remind">You must accept RODO to use SmartLoc. Tap here to open RODO dialog.</string>
     <string name="problem_phone_missing_remind">SmartLoc needs your phone No (to register your account on server),. Tap here to fill it.</string>

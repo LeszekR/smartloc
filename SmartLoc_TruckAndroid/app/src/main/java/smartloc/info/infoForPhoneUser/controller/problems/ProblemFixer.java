@@ -98,7 +98,7 @@ public class ProblemFixer {
                 // user cannot fix it from within the app
                 // fix_SERV_NOT_FOUND();
                 break;
-            case HTTP_SERV_INTERNAL_ERR:
+            case SERV_INTERNAL_ERR:
                 // user cannot fix it from within the app
                 // fix_SERV_INTERNAL_ERR();
                 break;
