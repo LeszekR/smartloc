@@ -388,19 +388,70 @@ public class AppStateTest {
 
         // NO PROBLEM
         // =========================================================================================
+        assertNull(appState.checkForSending());
 
 
         // SINGLE PROBLEM
         // =========================================================================================
+        createProblem(problemArr, EProblem.PERMISSION_NET_OFF);
+        problemArr.add(EProblem.NETWORK_OFF);
+        assertTrue(equalProblemArr(problemArr, appState.checkForSending()));
+        clearProblems(problemArr);
+
+        createProblem(problemArr, EProblem.PERMISSION_SMS_OFF);
+        assertTrue(equalProblemArr(problemArr, appState.checkForSending()));
+        clearProblems(problemArr);
+
+        createProblem(problemArr, EProblem.RODO_DENIED);
+        assertTrue(equalProblemArr(problemArr, appState.checkForSending()));
+        clearProblems(problemArr);
+
+        createProblem(problemArr, EProblem.PHONE_MISSING);
+        assertTrue(equalProblemArr(problemArr, appState.checkForSending()));
+        clearProblems(problemArr);
+
+        createProblem(problemArr, EProblem.PASSWORD_MISSING);
+        assertTrue(equalProblemArr(problemArr, appState.checkForSending()));
+        clearProblems(problemArr);
+
+        createProblem(problemArr, EProblem.NETWORK_OFF);
+        problemArr.add(EProblem.SIGNAL_LOST);
+        assertTrue(equalProblemArr(problemArr, appState.checkForSending()));
+        clearProblems(problemArr);
+
+        createProblem(problemArr, EProblem.SIGNAL_LOST);
+        problemArr.add(EProblem.NETWORK_OFF);
+        assertTrue(equalProblemArr(problemArr, appState.checkForSending()));
+        clearProblems(problemArr);
 
 
         // MULTIPLE PROBLEMS
         // =========================================================================================
+        createProblem(problemArr, EProblem.PERMISSION_NET_OFF);
+        problemArr.add(EProblem.NETWORK_OFF);
+        createProblem(problemArr, EProblem.PHONE_MISSING);
+        assertTrue(equalProblemArr(problemArr, appState.checkForSending()));
+        clearProblems(problemArr);
+
+        createProblem(problemArr, EProblem.PERMISSION_SMS_OFF);
+        createProblem(problemArr, EProblem.RODO_DENIED);
+        createProblem(problemArr, EProblem.PHONE_MISSING);
+        createProblem(problemArr, EProblem.PASSWORD_MISSING);
+        assertTrue(equalProblemArr(problemArr, appState.checkForSending()));
+        clearProblems(problemArr);
 
 
         // ALL PROBLEMS
         // =========================================================================================
-        fail("========== Tested method yet unimplemented ==============");
+        createProblem(problemArr, EProblem.PERMISSION_NET_OFF);
+        createProblem(problemArr, EProblem.PERMISSION_SMS_OFF);
+        createProblem(problemArr, EProblem.RODO_DENIED);
+        createProblem(problemArr, EProblem.PHONE_MISSING);
+        createProblem(problemArr, EProblem.PASSWORD_MISSING);
+        createProblem(problemArr, EProblem.NETWORK_OFF);
+        createProblem(problemArr, EProblem.SIGNAL_LOST);
+        assertTrue(equalProblemArr(problemArr, appState.checkForSending()));
+        clearProblems(problemArr);
     }
 
     @Test
@@ -411,19 +462,68 @@ public class AppStateTest {
 
         // NO PROBLEM
         // =========================================================================================
+        assertNull(appState.checkForAuth());
 
 
         // SINGLE PROBLEM
         // =========================================================================================
+        createProblem(problemArr, EProblem.PERMISSION_NET_OFF);
+        problemArr.add(EProblem.NETWORK_OFF);
+        assertTrue(equalProblemArr(problemArr, appState.checkForAuth()));
+        clearProblems(problemArr);
+
+        createProblem(problemArr, EProblem.NETWORK_OFF);
+        problemArr.add(EProblem.SIGNAL_LOST);
+        assertTrue(equalProblemArr(problemArr, appState.checkForAuth()));
+        clearProblems(problemArr);
+
+        createProblem(problemArr, EProblem.SIGNAL_LOST);
+        problemArr.add(EProblem.NETWORK_OFF);
+        assertTrue(equalProblemArr(problemArr, appState.checkForAuth()));
+        clearProblems(problemArr);
+
+        createProblem(problemArr, EProblem.GOOGLE_MISSING);
+        problemArr.add(EProblem.GOOGLE_OFF);
+        assertTrue(equalProblemArr(problemArr, appState.checkForAuth()));
+        clearProblems(problemArr);
+
+        createProblem(problemArr, EProblem.GOOGLE_OFF);
+        assertTrue(equalProblemArr(problemArr, appState.checkForAuth()));
+        clearProblems(problemArr);
 
 
         // MULTIPLE PROBLEMS
         // =========================================================================================
+        createProblem(problemArr, EProblem.NETWORK_OFF);
+        problemArr.add(EProblem.SIGNAL_LOST);
+        createProblem(problemArr, EProblem.GOOGLE_MISSING);
+        problemArr.add(EProblem.GOOGLE_OFF);
+        assertTrue(equalProblemArr(problemArr, appState.checkForAuth()));
+        clearProblems(problemArr);
+
+        createProblem(problemArr, EProblem.SIGNAL_LOST);
+        problemArr.add(EProblem.NETWORK_OFF);
+        createProblem(problemArr, EProblem.GOOGLE_OFF);
+        assertTrue(equalProblemArr(problemArr, appState.checkForAuth()));
+        clearProblems(problemArr);
 
 
         // ALL PROBLEMS
         // =========================================================================================
-        fail("========== Tested method yet unimplemented ==============");
+        createProblem(problemArr, EProblem.PERMISSION_NET_OFF);
+        createProblem(problemArr, EProblem.NETWORK_OFF);
+        createProblem(problemArr, EProblem.SIGNAL_LOST);
+        createProblem(problemArr, EProblem.GOOGLE_MISSING);
+        problemArr.add(EProblem.GOOGLE_OFF);
+        assertTrue(equalProblemArr(problemArr, appState.checkForAuth()));
+        clearProblems(problemArr);
+
+        createProblem(problemArr, EProblem.PERMISSION_NET_OFF);
+        createProblem(problemArr, EProblem.NETWORK_OFF);
+        createProblem(problemArr, EProblem.SIGNAL_LOST);
+        createProblem(problemArr, EProblem.GOOGLE_OFF);
+        assertTrue(equalProblemArr(problemArr, appState.checkForAuth()));
+        clearProblems(problemArr);
     }
 
     @Test
@@ -434,19 +534,26 @@ public class AppStateTest {
 
         // NO PROBLEM
         // =========================================================================================
+        assertNull(appState.checkForCamera());
 
 
         // SINGLE PROBLEM
         // =========================================================================================
+        createProblem(problemArr, EProblem.PERMISSION_FILES_OFF);
+        assertTrue(equalProblemArr(problemArr, appState.checkForCamera()));
+        clearProblems(problemArr);
 
-
-        // MULTIPLE PROBLEMS
-        // =========================================================================================
+        createProblem(problemArr, EProblem.PERMISSION_CAMERA_OFF);
+        assertTrue(equalProblemArr(problemArr, appState.checkForCamera()));
+        clearProblems(problemArr);
 
 
         // ALL PROBLEMS
         // =========================================================================================
-        fail("========== Tested method yet unimplemented ==============");
+        createProblem(problemArr, EProblem.PERMISSION_FILES_OFF);
+        createProblem(problemArr, EProblem.PERMISSION_CAMERA_OFF);
+        assertTrue(equalProblemArr(problemArr, appState.checkForCamera()));
+        clearProblems(problemArr);
     }
 
     @Test
@@ -457,10 +564,13 @@ public class AppStateTest {
 
         // NO PROBLEM
         // =========================================================================================
+        assertNull(appState.checkForFiles());
 
 
-        // SINGLE PROBLEM
+        // ALL PROBLEMS
         // =========================================================================================
+        createProblem(problemArr, EProblem.PERMISSION_FILES_OFF);
+        assertTrue(equalProblemArr(problemArr, appState.checkForFiles()));
     }
 
 
@@ -1344,6 +1454,10 @@ public class AppStateTest {
 //                    shadowApp.grantPermissions(INTERNET);
                 }
                 break;
+            case MSG_NEW:
+                break;
+            case ORDER_NEW:
+                break;
             case ORDER_ON_TRACKING_OFF:
                 if (shouldFail) {
                     locStorage.setTrackingEnabled(false);
@@ -1386,12 +1500,26 @@ public class AppStateTest {
                     shadowApp.grantPermissions(Manifest.permission.SEND_SMS);
                 }
                 break;
+            case PERMISSION_FILES_OFF:
+                if (shouldFail)
+                    shadowApp.denyPermissions(Manifest.permission.WRITE_EXTERNAL_STORAGE);
+                else
+                    shadowApp.grantPermissions(Manifest.permission.WRITE_EXTERNAL_STORAGE);
+                break;
+            case PERMISSION_CAMERA_OFF:
+                if (shouldFail)
+                    shadowApp.denyPermissions(Manifest.permission.CAMERA);
+                else
+                    shadowApp.grantPermissions(Manifest.permission.CAMERA);
+                break;
 
             case PASSWORD_MISSING:
                 reqsStorage.setPassword(shouldFail ? null : "abc");
                 break;
             case PHONE_MISSING:
                 reqsStorage.setPhoneNo(shouldFail ? null : "111222333");
+                break;
+            case DATA_WIPED:
                 break;
             case RODO_DENIED:
                 reqsStorage.setRodoAccepted(!shouldFail);
@@ -1433,6 +1561,14 @@ public class AppStateTest {
                 locStorage.setTrackingEnabled(!shouldFail);
                 break;
 
+            case RODO_MISSING:
+                break;
+            case FIREBASE_MISSING:
+                break;
+            case SERVER_OUT:
+                break;
+            case SERVER_SMS_ONLY:
+                break;
             default:
                 throw new RuntimeException("Unsupported case in AppStateTest.failOnProblem(...?...)");
         }
@@ -1453,6 +1589,8 @@ public class AppStateTest {
                 EProblem.PERMISSION_LOC_OFF,
                 EProblem.PERMISSION_NET_OFF,
                 EProblem.PERMISSION_SMS_OFF,
+                EProblem.PERMISSION_FILES_OFF,
+                EProblem.PERMISSION_CAMERA_OFF,
 
                 EProblem.PASSWORD_MISSING,
                 EProblem.PHONE_MISSING,
