@@ -20,7 +20,7 @@ import smartloc.main.controller.main.AppState;
 import smartloc.truckPhone.R;
 import smartloc.globals.components.activityComponents.BaseActivity;
 import smartloc.info.infoForPhoneUser.view.dialogs.DlgLocTrackerStartFrag;
-import smartloc.info.infoForPhoneUser.view.dialogs.DlgNotificationFragment;
+import smartloc.info.infoForPhoneUser.view.dialogs.DialogFragm;
 import smartloc.main.controller.language.LanguageCodes;
 import smartloc.main.controller.main.Main;
 import smartloc.globals.utils.Util;
@@ -125,7 +125,7 @@ public class ActvMain extends BaseActivity {
 
     public void buttonExitOnClick(View view) {
 
-        DlgNotificationFragment exitDialog = DlgNotificationFragment.newInstance(
+        DialogFragm exitDialog = new DialogFragm(
                 getResources().getString(R.string.dialog_really_quit_title),
                 getResources().getString(R.string.dialog_really_quit),
                 getResources().getString(R.string.button_back),
@@ -179,7 +179,7 @@ public class ActvMain extends BaseActivity {
             trackingDialogFragment.show(getSupportFragmentManager(), TRACKING_DIALOG_TAG);
         }
         else {
-            DlgNotificationFragment msgBox = DlgNotificationFragment.newInstance(
+            DialogFragm msgBox = new DialogFragm(
                     getResources().getString(R.string.dialog_tracking_on_title),
                     getResources().getString(R.string.dialog_tracking_on_prompt),
                     getResources().getString(R.string.button_no),

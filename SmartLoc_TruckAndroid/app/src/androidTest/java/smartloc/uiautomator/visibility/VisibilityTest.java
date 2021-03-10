@@ -21,7 +21,7 @@ import androidx.test.uiautomator.UiSelector;
 import androidx.test.uiautomator.Until;
 import smartloc.main.controller.main.Main;
 import smartloc.utils.TestUtil;
-import smartloc.globals.utils.VisibilityChecker;
+import smartloc.main.controller.main.VisibilityChecker;
 
 import static androidx.test.platform.app.InstrumentationRegistry.getInstrumentation;
 import static org.junit.Assert.assertEquals;

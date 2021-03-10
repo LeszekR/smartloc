@@ -15,6 +15,8 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Spinner;
 
+import org.jetbrains.annotations.NotNull;
+
 import java.util.Objects;
 
 import javax.inject.Inject;
@@ -25,8 +27,6 @@ import androidx.fragment.app.DialogFragment;
 import smartloc.main.controller.main.Main;
 import smartloc.main.model.ReqsStorage;
 import smartloc.truckPhone.R;
-
-//import androidx.fragment.app.DialogFragment;;
 
 
 public class DlgAskPhoneFrag extends DialogFragment implements AdapterView.OnItemSelectedListener {
@@ -43,9 +43,9 @@ public class DlgAskPhoneFrag extends DialogFragment implements AdapterView.OnIte
     @Inject
     ReqsStorage reqsStorage;
 
-    //==============================================================================================
+
     @Override
-    public void onAttach(Context context) {
+    public void onAttach(@NotNull Context context) {
         super.onAttach(context);
         ((Main) Objects.requireNonNull(getActivity())
                 .getApplicationContext())
@@ -54,11 +54,12 @@ public class DlgAskPhoneFrag extends DialogFragment implements AdapterView.OnIte
     }
 
 
-    // OVERRIDES
-    //==============================================================================================
     @Nullable
     @Override
-    public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
+    public View onCreateView(@NonNull LayoutInflater inflater,
+                             @Nullable ViewGroup container,
+                             @Nullable Bundle savedInstanceState) {
+
         super.onCreateView(inflater, container, savedInstanceState);
 
         View view = inflater.inflate(R.layout.dialog_phone_number, container, false);
@@ -145,7 +146,7 @@ public class DlgAskPhoneFrag extends DialogFragment implements AdapterView.OnIte
     }
 
 
-    // GETTERS & SETTERS
+    // PRIVATE
     //==============================================================================================
     private boolean isPhoneValid() {
         String pattern = "^\\d{9,12}$";

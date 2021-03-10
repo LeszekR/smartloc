@@ -112,7 +112,7 @@ public class Util {
     }
 
 
-    public void openPhoneSettings(PhoneSettings settings) {
+    public void openPhoneSettings(EPhoneSettings settings) {
         Intent intent = new Intent().addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         switch (settings) {
             case LOCATION:

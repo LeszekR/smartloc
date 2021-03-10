@@ -28,7 +28,7 @@ import smartloc.globals.configuration.Config;
 import smartloc.globals.utils.GlobalJavascriptInterface;
 import smartloc.globals.utils.Util;
 import smartloc.globals.utils.UtilsTime;
-import smartloc.globals.utils.VisibilityChecker;
+import smartloc.main.controller.main.VisibilityChecker;
 import smartloc.info.infoForPhoneUser.controller.Info;
 import smartloc.info.infoForPhoneUser.controller.problems.ProblemFixer;
 import smartloc.info.infoForPhoneUser.controller.reminders.Reminders;

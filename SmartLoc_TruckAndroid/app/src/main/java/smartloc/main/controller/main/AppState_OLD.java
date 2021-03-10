@@ -23,7 +23,7 @@
 //import smartloc.features.tracking.model.LocStorage;
 //import smartloc.globals.components.problemList.ProblemArr;
 //import smartloc.globals.utils.Util;
-//import smartloc.globals.utils.VisibilityChecker;
+//import smartloc.main.controller.main.VisibilityChecker;
 //import smartloc.info.infoForPhoneUser.controller.problems.EProblem;
 //import smartloc.main.controller.requirements.Permissions;
 //import smartloc.main.model.ReqsStorage;

@@ -19,7 +19,7 @@ import androidx.test.uiautomator.UiObject;
 import androidx.test.uiautomator.UiSelector;
 import androidx.test.uiautomator.Until;
 import smartloc.main.controller.main.Main;
-import smartloc.globals.utils.PhoneSettings;
+import smartloc.globals.utils.EPhoneSettings;
 import smartloc.globals.utils.Util;
 
 import static androidx.test.platform.app.InstrumentationRegistry.getInstrumentation;
@@ -78,7 +78,7 @@ public class OpenSettingsTest {
 
     @Test
     public void wifiSettingsTest() {
-        util.openPhoneSettings(PhoneSettings.WIFI);
+        util.openPhoneSettings(EPhoneSettings.WIFI);
         device.wait(Until.hasObject(By.clazz("android.widget.Switch")), LAUNCH_TIMEOUT);
 
         UiObject button = device.findObject(new UiSelector().className("android.widget.Switch"));
@@ -88,7 +88,7 @@ public class OpenSettingsTest {
 
     @Test
     public void mobileSettingsTest() {
-        util.openPhoneSettings(PhoneSettings.MOBILE_DATA);
+        util.openPhoneSettings(EPhoneSettings.MOBILE_DATA);
         device.wait(Until.hasObject(By.res("com.android.settings:id/icon")), LAUNCH_TIMEOUT);
 
         UiObject icon = device.findObject(new UiSelector().resourceId("com.android.settings:id/icon"));
@@ -98,7 +98,7 @@ public class OpenSettingsTest {
 
     @Test
     public void roamingSettingsTest() {
-        util.openPhoneSettings(PhoneSettings.ROAMING);
+        util.openPhoneSettings(EPhoneSettings.ROAMING);
         device.wait(Until.hasObject(By.res("android:id/checkbox")), LAUNCH_TIMEOUT);
 
         UiObject checkbox = device.findObject(new UiSelector().resourceId("android:id/checkbox"));
@@ -108,7 +108,7 @@ public class OpenSettingsTest {
 
     @Test
     public void locationSettingsTest() {
-        util.openPhoneSettings(PhoneSettings.LOCATION);
+        util.openPhoneSettings(EPhoneSettings.LOCATION);
         device.wait(Until.hasObject(By.clazz("android.widget.Switch")), LAUNCH_TIMEOUT);
 
         UiObject button = device.findObject(new UiSelector().className("android.widget.Switch"));
@@ -118,7 +118,7 @@ public class OpenSettingsTest {
 
     @Test
     public void appPermissionsSettingsTest() {
-        util.openPhoneSettings(PhoneSettings.PERMISSIONS);
+        util.openPhoneSettings(EPhoneSettings.PERMISSIONS);
         device.wait(Until.hasObject(By.text("SmartLoc")), LAUNCH_TIMEOUT);
 
         UiObject text = device.findObject(new UiSelector().text("SmartLoc"));
@@ -128,7 +128,7 @@ public class OpenSettingsTest {
 
     @Test
     public void appNotificationsSettingsTest() {
-        util.openPhoneSettings(PhoneSettings.NOTIFICATIONS);
+        util.openPhoneSettings(EPhoneSettings.NOTIFICATIONS);
         device.wait(Until.hasObject(By.text("SmartLoc")), LAUNCH_TIMEOUT);
 
         UiObject text = device.findObject(new UiSelector().text("SmartLoc"));

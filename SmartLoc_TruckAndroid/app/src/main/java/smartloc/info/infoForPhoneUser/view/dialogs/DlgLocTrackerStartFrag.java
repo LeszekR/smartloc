@@ -25,7 +25,6 @@ import smartloc.main.controller.main.Main;
 import smartloc.truckPhone.R;
 
 
-// ==================================================================================================
 public class DlgLocTrackerStartFrag extends DialogFragment {
 
     public static final String LOG_TAG = "TIME_DIALOG";
@@ -45,7 +44,6 @@ public class DlgLocTrackerStartFrag extends DialogFragment {
 
 
 
-    // ==============================================================================================
     @Override
     public void onAttach(Context context) {
         super.onAttach(context);
@@ -109,22 +107,19 @@ public class DlgLocTrackerStartFrag extends DialogFragment {
         super.onViewCreated(view, savedInstanceState);
 
         // TODO restore variables state
-        if (HOURS != -1) {
+        if (HOURS != -1)
             hoursPicker.setValue(HOURS);
-        }
 
-        if (MINUTES != -1) {
+        if (MINUTES != -1)
             minutesPicker.setValue(MINUTES);
-        }
     }
 
     @Override
     public void onDestroyView() {
         Dialog dialog = getDialog();
 
-        if (dialog != null && getRetainInstance()) {
+        if (dialog != null && getRetainInstance())
             dialog.setDismissMessage(null);
-        }
 
         super.onDestroyView();
     }

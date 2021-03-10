@@ -45,7 +45,6 @@ import smartloc.globals.components.problemList.ProblemArr;
 import smartloc.globals.configuration.Config;
 import smartloc.globals.utils.Util;
 import smartloc.globals.utils.UtilsTime;
-import smartloc.globals.utils.VisibilityChecker;
 import smartloc.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.main.controller.main.mainLoop.EMainTask;
 import smartloc.main.controller.requirements.EServerErr;

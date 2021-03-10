@@ -16,7 +16,7 @@ import smartloc.features.orders.model.OrdersStorage;
 import smartloc.features.orders.view.ActvOrderCurrent;
 import smartloc.features.orders.view.ActvWebView;
 import smartloc.globals.components.activityComponents.BaseActivity;
-import smartloc.info.infoForPhoneUser.view.dialogs.DlgNotificationFragment;
+import smartloc.info.infoForPhoneUser.view.dialogs.DialogFragm;
 import smartloc.truckPhone.R;
 
 
@@ -58,7 +58,7 @@ public class GlobalJavascriptInterface {
 
         if( !orders.currentOrderReadOrNoCurrentOrder() ) {
             if( activity != null ) {
-                DlgNotificationFragment fragment = DlgNotificationFragment.newInstance(
+                DialogFragm fragment = new DialogFragm(
                         activity.getResources().getString(R.string.dialog_read_order_before_copying_coordinates_title),
                         activity.getResources().getString(R.string.dialog_read_order_before_copying_coordinates),
                         null,

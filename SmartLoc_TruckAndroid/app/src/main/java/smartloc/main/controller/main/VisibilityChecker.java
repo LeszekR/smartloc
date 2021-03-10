@@ -1,4 +1,4 @@
-package smartloc.globals.utils;
+package smartloc.main.controller.main;
 
 import android.app.Activity;
 

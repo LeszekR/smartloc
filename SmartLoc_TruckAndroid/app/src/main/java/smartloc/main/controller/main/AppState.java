@@ -34,7 +34,6 @@ import smartloc.features.tracking.model.LocStorage;
 import smartloc.globals.components.problemList.ProblemArr;
 import smartloc.globals.configuration.Config;
 import smartloc.globals.utils.UtilsTime;
-import smartloc.globals.utils.VisibilityChecker;
 import smartloc.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.info.infoForPhoneUser.model.EServerStatus;
 import smartloc.main.controller.main.mainLoop.EMainTask;

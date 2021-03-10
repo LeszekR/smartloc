@@ -53,7 +53,7 @@ public class DlgAskRodoActv extends FragmentActivity {
             }
             else {
                 Log.d(LOG_TAG, "RODO checkbox is not checked");
-                DlgNotificationFragment dialogFragment = createNotificationDialog();
+                DialogFragm dialogFragment = createNotificationDialog();
                 dialogFragment.show(getSupportFragmentManager(), DIALOG_TAG);
             }
         });
@@ -73,9 +73,9 @@ public class DlgAskRodoActv extends FragmentActivity {
 
     // PRIVATE
     //==============================================================================================
-    private DlgNotificationFragment createNotificationDialog() {
+    private DialogFragm createNotificationDialog() {
 
-        DlgNotificationFragment fragment = DlgNotificationFragment.newInstance(
+        DialogFragm fragment = new DialogFragm(
                 getResources().getString(R.string.rodo_notification_title),
                 getResources().getString(R.string.rodo_notification_message),
                 getResources().getString(R.string.buton_back_to_rodo),

@@ -6,7 +6,7 @@ package smartloc.globals.utils;
  * @author Dominik Kreński
  * @since 06/02/2020
  */
-public enum PhoneSettings {
+public enum EPhoneSettings {
     WIFI,
     MOBILE_DATA,
     ROAMING,
