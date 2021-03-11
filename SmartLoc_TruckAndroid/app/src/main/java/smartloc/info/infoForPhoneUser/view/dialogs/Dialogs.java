@@ -30,13 +30,19 @@ public class Dialogs {
     private final String TAG = getClass().getSimpleName();
 
     private final Main main;
+    private final DialogAlert dialogAlert;
+
     private final ConcurrentLinkedQueue<DlgDetails> dialogQueue = new ConcurrentLinkedQueue<>();
     @Getter private EDialog dlgShowingNow;
 
 
     @Inject
-    public Dialogs(@NonNull Main main) {
+    public Dialogs(
+            @NonNull Main main,
+            @NonNull DialogAlert dialogAlert) {
+
         this.main = main;
+        this.dialogAlert = dialogAlert;
     }
 
     /**
@@ -220,8 +226,10 @@ public class Dialogs {
     }
 
     private void dlgInfoServerStatus(EProblem[] problems, boolean isLong) {
+             if (!isLong)
+                 dialogAlert.info("Server connection ok");
+
         throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
-        //     if not isLong
         //         THIS.askFixProblems( "Server connection ok","Server is unreachable. Please fix the following problems:",problems[]);
         //     else
         //         serverOutTime = now() - STORAGE.getTimeServerLost;
@@ -306,20 +314,24 @@ public class Dialogs {
 
 
     // ============================================================================================
-    // private askFixProblems (txtOk, txtProblem, problems[]) {
-    //     if problems = null
-    //     if txOk != null
-    //         … show txOk;
-    //     else
-    //         MAIN.showProblemList (txProblem, problems);
-    // }
+    private void askFixProblems (@Nullable String message,
+                                 @Nullable EProblem[] problems) {
 
-    // // Fix () {
-    //     // (… each PROBLEM_LIST_FRAG has Fix button);
-    //     THIS.dismissDialog;
-    // BUT_Cancel_askFixProblems () {
-    //     THIS.dismissDialog;
-    // }
+        // TODO replace this whole method everywhere with ProblemList call
+
+        //     if problems = null
+        //     if txOk != null
+        //         … show txOk;
+        //     else
+        //         MAIN.showProblemList (txProblem, problems);
+        // }
+
+        // // Fix () {
+        //     // (… each PROBLEM_LIST_FRAG has Fix button);
+        //     THIS.dismissDialog;
+        // BUT_Cancel_askFixProblems () {
+        //     THIS.dismissDialog;
+    }
 
 
     // ----------------------------------------------------------------------------------------------

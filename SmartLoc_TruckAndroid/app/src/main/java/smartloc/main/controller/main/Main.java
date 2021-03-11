@@ -479,7 +479,7 @@ public class Main extends Application implements Application.ActivityLifecycleCa
 
     private void askForPhoneNo(ActvMain activity) {
         dlgAskPhoneFrag = new DlgAskPhoneFrag();
-        dlgAskPhoneFrag.setCancelable(false);
+//        dlgAskPhoneFrag.setCancelable(false);
         dlgAskPhoneFrag.show(activity.getSupportFragmentManager(), "PHONE_DIALOG");
     }
 

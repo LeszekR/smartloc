@@ -64,6 +64,8 @@ public class DlgAskPhoneFrag extends DialogFragment implements AdapterView.OnIte
 
         View view = inflater.inflate(R.layout.dialog_phone_number, container, false);
 
+        setCancelable(false);
+
         // Country code spinner
         // ...............................................
         ArrayAdapter<CharSequence> adapter = ArrayAdapter.createFromResource(getActivity(),

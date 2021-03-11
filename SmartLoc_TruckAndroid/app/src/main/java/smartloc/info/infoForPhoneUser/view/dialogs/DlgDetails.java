@@ -18,7 +18,8 @@ class DlgDetails {
         this.args = new ArrayDeque<>(Arrays.asList(args));
     }
 
-    @NotNull Object pop() {
+    @NotNull
+    Object pop() {
         assert args.peek() != null;
         return args.poll();
     }
@@ -27,7 +28,8 @@ class DlgDetails {
         return (Boolean) pop();
     }
 
-    @NotNull String popString() {
+    @NotNull
+    String popString() {
         return (String) pop();
     }
 
@@ -36,7 +38,8 @@ class DlgDetails {
         return (EProblem) pop();
     }
 
-    @NotNull EProblem[] popProblemArr() {
+    @NotNull
+    EProblem[] popProblemArr() {
         return (EProblem[]) pop();
     }
 }
