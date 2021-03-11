@@ -2,9 +2,12 @@ package smartloc.main.controller.main;
 
 import android.app.Activity;
 
+import org.jetbrains.annotations.NotNull;
+
 import javax.inject.Inject;
 import javax.inject.Singleton;
 
+import androidx.fragment.app.FragmentActivity;
 import lombok.Getter;
 import smartloc.features.messages.view.ActvMessages;
 import smartloc.features.messages.view.ActvMessagesQuick;
@@ -26,14 +29,18 @@ public class VisibilityChecker {
     @Getter private boolean isCurrentOrderActivityVisible = false;
     @Getter private boolean isQuickMessagesActivityVisible = false;
 
+    @Getter FragmentActivity activity;
+
 
     @Inject
     public VisibilityChecker() {
     }
 
-    public void startVisibility(Activity activity) {
+    public void startVisibility(@NotNull FragmentActivity activity) {
         if (++activityReferences == 1 && !isActivityChangingConfiguration())
             isAppVisible = true;
+
+        this.activity = activity;
 
         if (activity instanceof ActvMain)
             isMainActivityVisible = true;
@@ -49,6 +56,8 @@ public class VisibilityChecker {
 
     public void stopVisibility(Activity activity) {
         isActivityChangingConfiguration = activity.isChangingConfigurations();
+
+        this.activity = null;
 
         if (isActivityChangingConfiguration)
             return;

@@ -24,6 +24,7 @@ import java.util.List;
 import javax.inject.Inject;
 import javax.inject.Singleton;
 
+import androidx.fragment.app.FragmentActivity;
 import smartloc.exceptions.EProdException;
 import smartloc.exceptions.MException;
 import smartloc.features.geofencing.model.GeofStorage;
@@ -474,12 +475,12 @@ public class AppState {
     public boolean shouldShowDialog(Enum<?> dialogType, boolean currState, boolean forceShow) {
         //     if currState = true
         //         dialogStates [dialogType] = true;
-        //     showDialog = false;
+        //     showFragment = false;
         //     else if oldState = true
         //         dialogStates [dialogType] = false;
-        //     showDialog = true;
-        //     if showDialog = true || forceShow
-        //         showDialog = false;
+        //     showFragment = true;
+        //     if showFragment = true || forceShow
+        //         showFragment = false;
         //     return true;
         //     return false;
         throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
@@ -725,6 +726,10 @@ public class AppState {
     public boolean shouldShowReminder() {
         //     return STORAGE.getTimeForReminder != null& STORAGE.getTimeForReminder <= now();
         throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
+    }
+
+    public FragmentActivity getCurrActivity() {
+        return visibilityChecker.getActivity();
     }
 
 

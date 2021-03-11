@@ -2,11 +2,11 @@
 <resources>
 
     <!--ERROR MSGS: NETWORK_LOCATOR-->
-    <string name="error_title_authentication">Authentication Error</string>
+    <string name="error_title_authentication">Server authentication Error</string>
     <string name="error_title_network_default_err">"Connection to server failure. "</string>
     <string name="error_msg_authentication">Server rejected request.</string>
     <string name="error_msg_contact_office">Please contact the office.</string>
-    <string name="error_msg_network_default">Server error occured. Please contact the office.</string>
+    <string name="error_msg_network_default">Server error occurred. Please contact the office.</string>
     <string name="error_msg_network_server_unreachable">Server can not be found on the network. It can be Internet failure or server is down. Please contact the office.</string>
     <string name="error_label_http_code">HTTP error code</string>
     <string name="error_label_response_text">SmartLoc error type</string>

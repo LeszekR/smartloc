@@ -6,6 +6,8 @@ import javax.inject.Inject;
 import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
+import smartloc.exceptions.EProdException;
+import smartloc.exceptions.MException;
 import smartloc.features.messages.view.ActvMessages;
 import smartloc.features.orders.view.ActvOrdersAll;
 import smartloc.main.controller.main.Main;
@@ -13,16 +15,16 @@ import smartloc.main.controller.main.AppState;
 import smartloc.main.view.ActvMain;
 
 
-// ==============================================================================================
 @Singleton
 public class ProblemFixer {
+
+
+    private final String TAG = getClass().getSimpleName();
 
     private final Main main;
     private final AppState appState;
 
 
-    // CONSTRUCTOR
-    // ==============================================================================================
     @Inject
     public ProblemFixer(
             @NonNull Main main,
@@ -178,14 +180,17 @@ public class ProblemFixer {
     // PERMISSIONS
 
     private void fix_PERMISSIONS_OFF() {
+        throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
         //     PERMISSIONS.grantPermissions (null);
     }
 
     private void fix_PERMIS_CAMERA_OFF() {
+        throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
         //     PERMISSIONS.grantPermissions ({PERM_FILES});
     }
 
     private void fix_PERMIS_FILES_OFF() {
+        throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
         //     PERMISSIONS.grantPermissions ({PERM_CAMERA});
     }
 
@@ -193,6 +198,7 @@ public class ProblemFixer {
     // APP PERSISTENT DATA STATE
 
     private void fix_DATA_WIPED() {
+        throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
         //     // BaseActv.onResume will open rodo and phone dialogs
         //     ... if not APP_ST.isAppVisible
         //         ... open app
@@ -201,18 +207,22 @@ public class ProblemFixer {
     }
 
     private void fix_RODO_MISSING() {
+        throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
         //     THIS.fix_DATA_WIPED;
     }
 
     private void fix_PHONE_MISSING() {
+        throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
         //     THIS.fix_DATA_WIPED;
     }
 
     private void fix_PASSWORD_MISSING() {
+        throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
         //     THIS.fix_DATA_WIPED;
     }
 
     private void fix_FIREBASE_MISSING() {
+        throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
         //     UTILS.openSettings (Google);
     }
 
@@ -220,12 +230,14 @@ public class ProblemFixer {
     // SERVER AND CONNECTIVITY
 
     private void fix_SERVER_OUT() {
+        throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
         //     ... if not APP_ST.isAppVisible  => ... open app
         //     EProblem problems[] = APP_ST.checkForServer;
         //     INFO.showServerStatus(problems);
     }
 
     private void fix_SERVER_SMS_ONLY() {
+        throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
         //     ... if not APP_ST.isAppVisible  => ... open app
         //     problems[] = APP_ST.checkForServer;
         //     INFO.showServerStatus;
@@ -245,6 +257,7 @@ public class ProblemFixer {
 //    }
 
     private void fix_PHONE_UNKNOWN() {
+        throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
         //     INFO.askPhone;
         //     // VERIFY CORRECTION: bool hasPhone = APP_ST.hasPhoneNo
         //     // VERIFY CORRECTION: DIALOGS.dlgAskPhoneNo (hasPhone)
@@ -255,6 +268,7 @@ public class ProblemFixer {
 //    }
 
     private void fix_PASSWORD_REJECT() {
+        throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
         //     AUTH_CHECKER.refreshPassword;
     }
 
@@ -277,14 +291,17 @@ public class ProblemFixer {
     }
 
     private void fix_GPS_OFF() {
+        throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
         //     UTILS.openSettings (GPS);
     }
 
     private void fix_SWITCH_TO_GPS() {
+        throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
         //     UTILS.openSettings (GPS);
     }
 
     private void fix_NETWORK_OFF() {
+        throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
         //     UTILS.openSettings (WIFI, GSM_DATA);
     }
 
@@ -292,11 +309,13 @@ public class ProblemFixer {
     // GOOGLE
 
     private void fix_GOOGLE_MISSING() {
+        throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
         //     ... go to GooglePlay ...
         //     ... if possible - open GooglePlay on GoogleServices / install;
     }
 
     private void fix_GOOGLE_OFF() {
+        throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
         //     UTILS.openSettings / Applications (GOOGLE);
     }
 }

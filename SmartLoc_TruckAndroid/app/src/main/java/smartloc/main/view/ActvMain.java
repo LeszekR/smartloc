@@ -16,14 +16,16 @@ import smartloc.features.orders.view.ActvOrderCurrent;
 import smartloc.features.orders.view.ActvOrdersAll;
 import smartloc.features.tracking.controller.LocActivator;
 import smartloc.features.tracking.controller.TrackingAutoActivator;
-import smartloc.main.controller.main.AppState;
-import smartloc.truckPhone.R;
 import smartloc.globals.components.activityComponents.BaseActivity;
-import smartloc.info.infoForPhoneUser.view.dialogs.DlgLocTrackerStartFrag;
-import smartloc.info.infoForPhoneUser.view.dialogs.DialogFragm;
-import smartloc.main.controller.language.LanguageCodes;
-import smartloc.main.controller.main.Main;
 import smartloc.globals.utils.Util;
+import smartloc.info.infoForPhoneUser.view.dialogs.DialogFragFactory;
+import smartloc.info.infoForPhoneUser.view.dialogs.Dialogs;
+import smartloc.info.infoForPhoneUser.view.dialogs.DlgLocTrackerStartFrag;
+import smartloc.info.infoForPhoneUser.view.dialogs.EDialog;
+import smartloc.main.controller.language.LanguageCodes;
+import smartloc.main.controller.main.AppState;
+import smartloc.main.controller.main.Main;
+import smartloc.truckPhone.R;
 import smartloc.utils.debugTools.ActvDebug;
 import smartloc.utils.debugTools.DebugSettings;
 import smartloc.utils.debugTools.MyLog;
@@ -43,12 +45,13 @@ public class ActvMain extends BaseActivity {
         return R.layout.activity_main;
     }
 
-    @Inject AppState appState;
-    @Inject LocActivator locActivator;
-    @Inject TrackingAutoActivator trackingAutoActivator;
-    @Inject MessageUIUtility messageUIUtility;
-    @Inject Util util;
-    @Inject DebugSettings debugSettings;
+    @Inject private AppState appState;
+    @Inject private Dialogs dialogs;
+    @Inject private LocActivator locActivator;
+    @Inject private TrackingAutoActivator trackingAutoActivator;
+    @Inject private MessageUIUtility messageUIUtility;
+    @Inject private Util util;
+    @Inject private DebugSettings debugSettings;
 
 
 
@@ -124,23 +127,7 @@ public class ActvMain extends BaseActivity {
     }
 
     public void buttonExitOnClick(View view) {
-
-        DialogFragm exitDialog = new DialogFragm(
-                getResources().getString(R.string.dialog_really_quit_title),
-                getResources().getString(R.string.dialog_really_quit),
-                getResources().getString(R.string.button_back),
-                getResources().getString(R.string.button_quit_smartloc)
-        );
-
-        exitDialog.setCancelable(false);
-
-        exitDialog.setNegativeButtonListener(v -> exitDialog.dismiss());
-
-        exitDialog.setPositiveButtonListener(v -> {
-            main.exitWithLocationSave(this);
-        });
-
-        exitDialog.show(getSupportFragmentManager(), EXIT_DIALOG_TAG);
+        dialogs.showDialog(EDialog.DLG_AskExit);
     }
 
 
@@ -179,19 +166,19 @@ public class ActvMain extends BaseActivity {
             trackingDialogFragment.show(getSupportFragmentManager(), TRACKING_DIALOG_TAG);
         }
         else {
-            DialogFragm msgBox = new DialogFragm(
-                    getResources().getString(R.string.dialog_tracking_on_title),
+            DialogFragFactory dialogFragFactory = dialogFragFactory.newInstance(
                     getResources().getString(R.string.dialog_tracking_on_prompt),
                     getResources().getString(R.string.button_no),
                     getResources().getString(R.string.button_yes));
-            msgBox.setPositiveButtonListener(v -> {
+            dialogFragFactory.setPositiveButtonListener(v -> {
                         trackingAutoActivator.disable();
                         locActivator.enableTracking(null);
-                        msgBox.dismiss();
+                        dialogFragFactory.dismiss();
                     }
             );
-            msgBox.setNegativeButtonListener(v -> msgBox.dismiss());
-            msgBox.show(getSupportFragmentManager(), DIALOG_TURN_TRACKING_ON_TAG);
+            dialogFragFactory.setCancelable(true);
+//            dialogFragFactory.setNegativeButtonListener(v -> dialogFragFactory.dismiss());
+            dialogFragFactory.show(getSupportFragmentManager(), DIALOG_TURN_TRACKING_ON_TAG);
         }
     }
 

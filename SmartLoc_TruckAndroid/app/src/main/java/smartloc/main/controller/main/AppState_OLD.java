@@ -235,12 +235,12 @@
 //    // shouldShowDialog (Enum.dialogType, currState, forceShow) {
 //    //     if currState = true
 //    //         dialogStates [dialogType] = true;
-//    //     showDialog = false;
+//    //     showFragment = false;
 //    //     else if oldState = true
 //    //         dialogStates [dialogType] = false;
-//    //     showDialog = true;
-//    //     if showDialog = true || forceShow
-//    //         showDialog = false;
+//    //     showFragment = true;
+//    //     if showFragment = true || forceShow
+//    //         showFragment = false;
 //    //     return true;
 //    //     return false;
 //    // }

@@ -53,7 +53,7 @@ public class DlgAskRodoActv extends FragmentActivity {
             }
             else {
                 Log.d(LOG_TAG, "RODO checkbox is not checked");
-                DialogFragm dialogFragment = createNotificationDialog();
+                DialogFragFactory dialogFragment = createNotificationDialog();
                 dialogFragment.show(getSupportFragmentManager(), DIALOG_TAG);
             }
         });
@@ -73,21 +73,19 @@ public class DlgAskRodoActv extends FragmentActivity {
 
     // PRIVATE
     //==============================================================================================
-    private DialogFragm createNotificationDialog() {
+    private DialogFragFactory createNotificationDialog() {
 
-        DialogFragm fragment = new DialogFragm(
-                getResources().getString(R.string.rodo_notification_title),
+        DialogFragFactory fragment = dialogFragm.newInstance(
                 getResources().getString(R.string.rodo_notification_message),
                 getResources().getString(R.string.buton_back_to_rodo),
                 getResources().getString(R.string.button_quit_smartloc)
         );
 
-        fragment.setCancelable(false);
-
-        fragment.setNegativeButtonListener((v) -> {
-            Log.d(LOG_TAG, "RODO notification Back clicked");
-            fragment.dismiss();
-        });
+//        fragment.setCancelable(false);
+//        fragment.setNegativeButtonListener((v) -> {
+//            Log.d(LOG_TAG, "RODO notification Back clicked");
+//            fragment.dismiss();
+//        });
 
         fragment.setPositiveButtonListener((v) -> {
             Log.d(LOG_TAG, "RODO notification Quit SmartLoc clicked");

@@ -1,9 +1,10 @@
 package smartloc.info.infoForPhoneUser.view.dialogs;
 
-import android.app.Activity;
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.res.Resources;
 import android.provider.Settings;
+import android.view.View;
 
 import org.jetbrains.annotations.NotNull;
 
@@ -15,11 +16,13 @@ import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.fragment.app.FragmentActivity;
 import lombok.Getter;
 import smartloc.exceptions.EProdException;
 import smartloc.exceptions.MException;
-import smartloc.globals.components.activityComponents.BaseActivity;
 import smartloc.info.infoForPhoneUser.controller.problems.EProblem;
+import smartloc.info.infoForPhoneUser.controller.problems.ProblemFixer;
+import smartloc.main.controller.main.AppState;
 import smartloc.main.controller.main.Main;
 import smartloc.truckPhone.R;
 
@@ -30,8 +33,11 @@ public class Dialogs {
     private final String TAG = getClass().getSimpleName();
 
     private final Main main;
-    private final DialogAlert dialogAlert;
+    private final AppState appState;
+    private final DialogFragFactory dialogFragFactory;
+    private final ProblemFixer problemFixer;
 
+    private FragmentActivity fragmentActivity;
     private final ConcurrentLinkedQueue<DlgDetails> dialogQueue = new ConcurrentLinkedQueue<>();
     @Getter private EDialog dlgShowingNow;
 
@@ -39,14 +45,18 @@ public class Dialogs {
     @Inject
     public Dialogs(
             @NonNull Main main,
-            @NonNull DialogAlert dialogAlert) {
+            @NonNull AppState appState,
+            @NonNull DialogFragFactory dialogFragFactory,
+            @NonNull ProblemFixer problemFixer) {
 
         this.main = main;
-        this.dialogAlert = dialogAlert;
+        this.appState = appState;
+        this.dialogFragFactory = dialogFragFactory;
+        this.problemFixer = problemFixer;
     }
 
     /**
-     * Middle-stop between the call <tt>showDialog()</tt> and actual showing the dialog. This method
+     * Middle-stop between the call <tt>showFragment()</tt> and actual showing the dialog. This method
      * guards multithreaded access to <tt>Dialogs</tt> queueing dialog requests and showing
      * them one-after-another in FIFO.
      *
@@ -60,7 +70,7 @@ public class Dialogs {
     // TODO test when queue NOT empty
     //  - dialog is NOT shown immediately
     //  - is shown when all previous dialogs have been shown and dismissed
-    public synchronized void showDialog(EDialog eDialog, @Nullable Object... args) {
+    public synchronized void showDialog(@NonNull EDialog eDialog, @Nullable Object... args) {
         DlgDetails dlgDetails = new DlgDetails(eDialog, args);
 
         if (dialogQueue.size() == 0)
@@ -84,6 +94,8 @@ public class Dialogs {
     }
 
     private void makeAndShowNextDialog(DlgDetails dlgData) {
+        fragmentActivity = appState.getCurrActivity();
+
         switch (dlgData.eDialog) {
             case DLG_CantCopyFromUnreadOrd:
                 dlgCantCopyFromUnreadOrd();
@@ -132,6 +144,9 @@ public class Dialogs {
                 break;
             case DLG_AskDoNotExit:
                 dlgAskDoNotExit();
+                break;
+            case DLG_AskExit:
+                dlgAskExit();
                 break;
         }
     }
@@ -225,15 +240,16 @@ public class Dialogs {
         //     THIS.dismissDialog;
     }
 
-    private void dlgInfoServerStatus(EProblem[] problems, boolean isLong) {
-             if (!isLong)
-                 dialogAlert.info("Server connection ok");
+    private void dlgInfoServerStatus(@Nullable EProblem[] problems, boolean isLong) {
+        if (problems == null)
+            dialogFragFactory.info(fragmentActivity, "Server connection is ok");
+        else if (!isLong)
+            //         THIS.askFixProblems( "Server is unreachable. Please fix the following problems:",problems[]);
+            //     else
+            //         serverOutTime = now() - STORAGE.getTimeServerLost;
+            //         THIS.askFixProblems("Server has been unrechable for [serverOutTime] hrs now. There may be undelivered msgs. To make sure you do not miss anything please fix the following problems:",problems[]);
 
-        throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
-        //         THIS.askFixProblems( "Server connection ok","Server is unreachable. Please fix the following problems:",problems[]);
-        //     else
-        //         serverOutTime = now() - STORAGE.getTimeServerLost;
-        //     THIS.askFixProblems( null,"Server has been unrechable for [serverOutTime] hrs now. There may be undelivered msgs. To make sure you do not miss anything please fix the following problems:",problems[]);
+            throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
     }
 
     private void dlgLocTrackerStart() {
@@ -314,8 +330,8 @@ public class Dialogs {
 
 
     // ============================================================================================
-    private void askFixProblems (@Nullable String message,
-                                 @Nullable EProblem[] problems) {
+    private void askFixProblems(@Nullable String message,
+                                @Nullable EProblem[] problems) {
 
         // TODO replace this whole method everywhere with ProblemList call
 
@@ -335,58 +351,93 @@ public class Dialogs {
 
 
     // ----------------------------------------------------------------------------------------------
-     private void dlgAskDoNotExit () {
-         throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
-    //     … say: "You have order under way, you are obliged to keep SmartLoc runing. Do you oconfirm exit?";
-    // BUT_Exit_dlgAskDoNotExit () {
-    //     MAIN.exitNoAsk;
-    //     THIS.dismissDialog;
-    // BUT_Cancel_dlgAskDoNotExit () {
-    //     THIS.dismissDialog;
-     }
+    private void dlgAskDoNotExit() {
+        throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
+        //     … say: "You have order under way, you are obliged to keep SmartLoc runing. Do you oconfirm exit?";
+        // BUT_Exit_dlgAskDoNotExit () {
+        //     MAIN.exitNoAsk;
+        //     THIS.dismissDialog;
+        // BUT_Cancel_dlgAskDoNotExit () {
+        //     THIS.dismissDialog;
+    }
+
+    private void dlgAskExit() {
+//         throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
+//
+//        DialogFragFactory exitDialog = dialogFragFactory.newInstance(
+//                getStringRes(R.string.dialog_really_quit),
+//                getStringRes(R.string.button_back),
+//                getStringRes(R.string.button_quit_smartloc)
+//        );
+//
+//        exitDialog.setPositiveButtonListener(v -> {
+//            main.exitWithLocationSave(fragmentActivity);
+//        });
+//
+//        exitDialog.show(fragmentActivity.getSupportFragmentManager(), "Smartloc_exit");
+
+        dialogFragFactory.showDialog(fragmentActivity,
+                "ASK_EXIT",
+                getStringRes(R.string.dialog_really_quit),
+                DialogParams.builder()
+                        .txtCancel(getStringRes(R.string.button_back))
+                        .txtYes(getStringRes(R.string.button_quit_smartloc))
+                        .listenerYes((dialog, which) -> main.exitWithLocationSave(fragmentActivity))
+                        .build()
+        );
+    }
 
 
     // OLD METHODS - REVIEW THEM
     // ==============================================================================================
-    public void askTurnOnGps(@NonNull Activity activity) {
-        DialogFragm fragment = new DialogFragm(
-                getStringRes(R.string.turn_on_gps_title),
-                getStringRes(R.string.turn_on_gps),
-                getStringRes(R.string.turn_on_gps_no),
-                getStringRes(R.string.turn_on_gps_yes)
-        );
-        fragment.setCancelable(false);
-        fragment.setNegativeButtonListener(v -> fragment.dismiss());
-        fragment.setPositiveButtonListener(v -> {
-            fragment.dismiss();
+    public void askTurnOnGps() {
+//        DialogFragFactory fragment = dialogFragFactory.newInstance(
+//                getStringRes(R.string.turn_on_gps),
+//                getStringRes(R.string.turn_on_gps_no),
+//                getStringRes(R.string.turn_on_gps_yes)
+//        );
+////        fragment.setCancelable(false);
+////        fragment.setNegativeButtonListener(v -> fragment.dismiss());
+//        fragment.setPositiveButtonListener(v -> {
+//            fragment.dismiss();
+//            Intent intent = new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS);
+//            fragmentActivity.startActivity(intent);
+//        });
+//        fragment.show(fragmentActivity.getSupportFragmentManager(), "GPS_FRAGMENT");
+
+        DialogInterface.OnClickListener onClickListener = (dialog, which) -> {
             Intent intent = new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS);
-            activity.startActivity(intent);
-        });
-        fragment.show(((BaseActivity) activity).getSupportFragmentManager(), "GPS_FRAGMENT");
+            fragmentActivity.startActivity(intent);
+        };
+
+        dialogFragFactory.showDialog(fragmentActivity,
+                "ASK_TURN_ON_GPS",
+                getStringRes(R.string.turn_on_gps),
+                DialogParams.builder()
+                        .txtCancel(getStringRes(R.string.turn_on_gps_no))
+                        .txtYes(getStringRes(R.string.turn_on_gps_yes))
+                        .listenerYes(onClickListener)
+                        .build()
+        );
     }
 
 
     /**
      * Method that is responsible for creating various kinds of dialogs describing locProviderNet errors.
      *
-     * @param activity   Activity on which dialog_window will be displayed
      * @param statusCode HTTP status code
      * @param response   Response from the server
-     * @return New instance of DialogFragm
+     * @return New instance of DialogFragFactory
      * @author Dominik Kreński
      * @since 2019-02-15
      */
-    public DialogFragm createNetworkErrorDialog(@NonNull Activity activity,
-                                                int statusCode,
-                                                @Nullable String response) {
+    public DialogFragFactory createNetworkErrorDialog(int statusCode, @Nullable String response) {
 
-        Resources res = activity.getResources();
-        String message = "";
-        String title = "";
+        Resources res = fragmentActivity.getResources();
 
-        title = getStringRes(R.string.error_title_network_default_err);
+//        String title =  getStringRes(R.string.error_title_network_default_err);
 
-        message = getStringRes(R.string.error_label_http_code) + ":   " + statusCode;
+        String message = getStringRes(R.string.error_label_http_code) + ":   " + statusCode;
         message += "\n\n" + getStringRes(R.string.error_label_response_text) + ":   ";
 
         switch (statusCode) {
@@ -405,20 +456,16 @@ public class Dialogs {
         if (response != null)
             message += getStringRes(R.string.error_label_msg_from_server) + ":   " + response;
 
-        DialogFragm fragment = new DialogFragm(
-                title,
+        //        fragment.setCancelable(false);
+        return dialogFragFactory.newInstance(
                 message,
                 null,
                 getStringRes(R.string.button_ok));
-
-        fragment.setCancelable(false);
-        return fragment;
     }
 
 
-    public DialogFragm makeGpsDialog(@NonNull BaseActivity activity) {
-        DialogFragm gpsDialog = new DialogFragm(
-                getStringRes(R.string.gps_dialog_title),
+    public void showGpsDialog() {
+        DialogFragFactory gpsDialog = dialogFragFactory.newInstance(
                 getStringRes(R.string.gps_text_view_text),
                 null,
                 getStringRes(R.string.gps_ok_button_text)
@@ -432,11 +479,7 @@ public class Dialogs {
             main.startActivity(gpsIntent);
         });
 
-        gpsDialog.setCancelable(false);
-
-        gpsDialog.show(activity.getSupportFragmentManager(), TAG);
-
-        return gpsDialog;
+        gpsDialog.show(fragmentActivity.getSupportFragmentManager(), TAG);
     }
 
     @NotNull

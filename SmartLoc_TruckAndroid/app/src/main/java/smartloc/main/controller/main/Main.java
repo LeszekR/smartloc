@@ -37,9 +37,10 @@ import smartloc.globals.dagger.MainModule;
 import smartloc.globals.utils.GlobalJavascriptInterface;
 import smartloc.globals.utils.Util;
 import smartloc.globals.utils.UtilsTime;
-import smartloc.info.infoForPhoneUser.view.dialogs.DialogFragm;
+import smartloc.info.infoForPhoneUser.view.dialogs.DialogFragFactory;
 import smartloc.info.infoForPhoneUser.view.dialogs.Dialogs;
 import smartloc.info.infoForPhoneUser.view.dialogs.DlgAskPhoneFrag;
+import smartloc.info.infoForPhoneUser.view.dialogs.EDialog;
 import smartloc.info.infoForServer.EEventReport;
 import smartloc.info.infoForServer.EventReport;
 import smartloc.main.controller.requirements.AuthenticationChecker;
@@ -70,6 +71,7 @@ public class Main extends Application implements Application.ActivityLifecycleCa
     private static final String SHARED_PREFERENCES_NAME = "smartloc.truckPhone";
 
     @Getter private static Main mainContext;
+
 
 
 //    // TODO make test of it!
@@ -107,10 +109,10 @@ public class Main extends Application implements Application.ActivityLifecycleCa
     @Inject protected LocActivator locActivator;
     @Inject protected EventReport eventReport;
     @Inject protected Util util;
-    @Inject public UtilsTime utilsTime;
+    @Inject protected UtilsTime utilsTime;
     @Inject protected DebugSettings debugSettings;
-    @Inject Dialogs dialogs;
-    @Inject VisibilityChecker visibilityChecker;
+    @Inject protected Dialogs dialogs;
+    @Inject protected VisibilityChecker visibilityChecker;
 
 
     // .............................................................................................
@@ -119,9 +121,9 @@ public class Main extends Application implements Application.ActivityLifecycleCa
     private final boolean waitForInput = false;
 
     // TODO move everything related to dialogs to "dialogs" package
-    private DialogFragm dialogFragment;
+//    private DialogFragFactory dialogFragment;
     private DlgAskPhoneFrag dlgAskPhoneFrag;
-    private DialogFragm gpsDialog;
+    private DialogFragFactory gpsDialog;
 
     // APP START
     //==============================================================================================
@@ -251,8 +253,8 @@ public class Main extends Application implements Application.ActivityLifecycleCa
 //                // set password to null because it's invalid
 //                mainStorage.setPassword(null);
 
-            DialogFragm networkErrorDialog = dialogs.createNetworkErrorDialog(
-                    activity, statusCode, lastNetworkRequestStatus.getResponse());
+            DialogFragFactory networkErrorDialog = dialogs.createNetworkErrorDialog(
+                    statusCode, lastNetworkRequestStatus.getResponse());
             networkErrorDialog.setPositiveButtonListener(v -> networkErrorDialog.dismiss());
             networkErrorDialog.show(((BaseActivity) activity).getSupportFragmentManager(),
                     "NETWORK_ERROR_DIALOG");
@@ -376,7 +378,7 @@ public class Main extends Application implements Application.ActivityLifecycleCa
 
         // CHECK IF GPS IS TURNED OFF
         if (!appState.isGpsOn()) {
-            gpsDialog = dialogs.makeGpsDialog(activity);
+            dialogs.showGpsDialog();
             return true;
         }
 
@@ -438,27 +440,26 @@ public class Main extends Application implements Application.ActivityLifecycleCa
         // STILL not all PERMISSIONS accepted, asking for them is still allowed
         // .............................................................
         else if (!baseActivity.isDontAskAgainChecked()) {
-            dialogFragment = new DialogFragm(
-                    getResources().getString(R.string.permissions_explanation_dialog_title),
-                    getResources().getString(R.string.permissions_explanation_dialog_message),
-                    getResources().getString(R.string.button_quit_smartloc),
-                    getResources().getString(R.string.permissions_explanation_dialog_positive_button_text)
-            );
-            dialogFragment.setPositiveButtonListener(v -> {
-                permissions.grantPermissions(activity, permissions.getMissingPermissions());
-                dialogFragment.dismiss();
-            });
-            dialogFragment.setNegativeButtonListener(v -> exitWithLocationSave(dialogFragment.getActivity()));
-
-            dialogFragment.setCancelable(false);
-            dialogFragment.show(baseActivity.getSupportFragmentManager(), DIALOG_TAG);
+            dialogs.showDialog(EDialog.DLG_AskPermission);
+//            dialogFragment = dialogFragm.newInstance(
+//                    getResources().getString(R.string.permissions_explanation_dialog_message),
+//                    getResources().getString(R.string.button_quit_smartloc),
+//                    getResources().getString(R.string.permissions_explanation_dialog_positive_button_text)
+//            );
+//            dialogFragment.setPositiveButtonListener(v -> {
+//                permissions.grantPermissions(activity, permissions.getMissingPermissions());
+//                dialogFragment.dismiss();
+//            });
+//            dialogFragment.setNegativeButtonListener(v -> exitWithLocationSave(dialogFragment.getActivity()));
+//
+////            dialogFragment.setCancelable(false);
+//            dialogFragment.show(baseActivity.getSupportFragmentManager(), DIALOG_TAG);
         }
 
         // STILL not all PERMISSIONS accepted but asking for them not possible now
         // .............................................................
         else {
-            dialogFragment = new DialogFragm(
-                    getResources().getString(R.string.disabled_permission_dialog_titile),
+            dialogFragment = dialogFragm.newInstance(
                     getResources().getString(R.string.disabled_permission_dialog_message),
                     getResources().getString(R.string.button_quit_smartloc),
                     getResources().getString(R.string.disabled_permission_positive_button_text)
@@ -472,7 +473,7 @@ public class Main extends Application implements Application.ActivityLifecycleCa
             });
             dialogFragment.setNegativeButtonListener(v -> exitWithLocationSave(dialogFragment.getActivity()));
 
-            dialogFragment.setCancelable(false);
+//            dialogFragment.setCancelable(false);
             dialogFragment.show(baseActivity.getSupportFragmentManager(), DIALOG_TAG);
         }
     }

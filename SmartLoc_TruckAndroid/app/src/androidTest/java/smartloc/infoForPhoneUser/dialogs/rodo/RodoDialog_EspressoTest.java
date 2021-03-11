@@ -72,7 +72,7 @@ public class RodoDialog_EspressoTest {
     }
 
     /**
-     * This method is used for checking if DialogFragm instance is displayed
+     * This method is used for checking if DialogFragFactory instance is displayed
      * on the screen when "Next" state_list_button_main is clicked and checkbox is not checked.
      */
     @Test
@@ -86,7 +86,7 @@ public class RodoDialog_EspressoTest {
     }
 
     /**
-     * This method is used for checking if DialogFragm instance disappears
+     * This method is used for checking if DialogFragFactory instance disappears
      * when "Back" state_list_button_main is clicked.
      */
     @Test

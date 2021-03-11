@@ -16,5 +16,6 @@ public enum EDialog {
     DLG_AskEnableFiles,
     DLG_AskEnableAuth,
     DLG_AskPermission,
-    DLG_AskDoNotExit
+    DLG_AskDoNotExit,
+    DLG_AskExit
 }
