@@ -1,7 +1,6 @@
 package smartloc.main.controller.main;
 
 import android.Manifest;
-import android.app.Activity;
 import android.content.Context;
 import android.location.LocationManager;
 import android.net.ConnectivityManager;
@@ -32,6 +31,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.concurrent.Callable;
 
+import androidx.fragment.app.FragmentActivity;
 import smartloc.exceptions.MException;
 import smartloc.features.geofencing.model.GeofStorage;
 import smartloc.features.messages.model.MessagesStorage;
@@ -654,7 +654,7 @@ public class AppStateTest {
         assertFalse(appState.isAppVisible());
     }
 
-    private void testActivityVisibility(Activity otherActivity, Activity activityTested, Callable<Boolean> testMethod) {
+    private void testActivityVisibility(FragmentActivity  otherActivity, FragmentActivity activityTested, Callable<Boolean> testMethod) {
         try {
             // ActivityMessages not visible
             assertFalse(testMethod.call());

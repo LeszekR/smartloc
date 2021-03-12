@@ -18,10 +18,8 @@ import smartloc.features.tracking.controller.LocActivator;
 import smartloc.features.tracking.controller.TrackingAutoActivator;
 import smartloc.globals.components.activityComponents.BaseActivity;
 import smartloc.globals.utils.Util;
-import smartloc.info.infoForPhoneUser.view.dialogs.DialogFragFactory;
 import smartloc.info.infoForPhoneUser.view.dialogs.Dialogs;
 import smartloc.info.infoForPhoneUser.view.dialogs.DlgLocTrackerStartFrag;
-import smartloc.info.infoForPhoneUser.view.dialogs.EDialog;
 import smartloc.main.controller.language.LanguageCodes;
 import smartloc.main.controller.main.AppState;
 import smartloc.main.controller.main.Main;
@@ -45,13 +43,13 @@ public class ActvMain extends BaseActivity {
         return R.layout.activity_main;
     }
 
-    @Inject private AppState appState;
-    @Inject private Dialogs dialogs;
-    @Inject private LocActivator locActivator;
-    @Inject private TrackingAutoActivator trackingAutoActivator;
-    @Inject private MessageUIUtility messageUIUtility;
-    @Inject private Util util;
-    @Inject private DebugSettings debugSettings;
+    @Inject protected AppState appState;
+    @Inject protected Dialogs dialogs;
+    @Inject protected LocActivator locActivator;
+    @Inject protected TrackingAutoActivator trackingAutoActivator;
+    @Inject protected MessageUIUtility messageUIUtility;
+    @Inject protected Util util;
+    @Inject protected DebugSettings debugSettings;
 
 
 
@@ -127,7 +125,7 @@ public class ActvMain extends BaseActivity {
     }
 
     public void buttonExitOnClick(View view) {
-        dialogs.showDialog(EDialog.DLG_AskExit);
+        dialogs.askExit();
     }
 
 
@@ -165,21 +163,9 @@ public class ActvMain extends BaseActivity {
             trackingDialogFragment.setRetainInstance(true);
             trackingDialogFragment.show(getSupportFragmentManager(), TRACKING_DIALOG_TAG);
         }
-        else {
-            DialogFragFactory dialogFragFactory = dialogFragFactory.newInstance(
-                    getResources().getString(R.string.dialog_tracking_on_prompt),
-                    getResources().getString(R.string.button_no),
-                    getResources().getString(R.string.button_yes));
-            dialogFragFactory.setPositiveButtonListener(v -> {
-                        trackingAutoActivator.disable();
-                        locActivator.enableTracking(null);
-                        dialogFragFactory.dismiss();
-                    }
-            );
-            dialogFragFactory.setCancelable(true);
-//            dialogFragFactory.setNegativeButtonListener(v -> dialogFragFactory.dismiss());
-            dialogFragFactory.show(getSupportFragmentManager(), DIALOG_TURN_TRACKING_ON_TAG);
-        }
+        else
+            // TODO this is only TEMPORARY MOCK! the params here must be set properly in MainLoop
+            dialogs.askEnableTracking("", null, false);
     }
 
     private void addDebugButton() {

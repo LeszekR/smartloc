@@ -173,7 +173,7 @@ public class ReqsStorage extends StorageBase {
     /**
      * DOMINIK ...............................
      */
-    public boolean isFirsTimeAskingPermissions() {
+    public boolean isFirstTimeAskingPermissions() {
         return readBool(EReqsStorage.FIRST_TIME_ASKING_PERMISSIONS, true);
     }
 

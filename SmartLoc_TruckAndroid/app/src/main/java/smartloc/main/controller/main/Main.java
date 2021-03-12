@@ -2,12 +2,9 @@ package smartloc.main.controller.main;
 
 import android.app.Activity;
 import android.app.Application;
-import android.content.Intent;
-import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
-import android.provider.Settings;
 
 import com.google.android.gms.common.GoogleApiAvailability;
 import com.google.android.gms.tasks.OnCompleteListener;
@@ -16,12 +13,11 @@ import com.google.firebase.messaging.FirebaseMessaging;
 
 import org.jetbrains.annotations.NotNull;
 
-import java.net.HttpURLConnection;
-
 import javax.inject.Inject;
 import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
+import androidx.fragment.app.FragmentActivity;
 import lombok.Getter;
 import smartloc.features.messages.model.MessagesStorage;
 import smartloc.features.orders.model.OrdersStorage;
@@ -40,7 +36,6 @@ import smartloc.globals.utils.UtilsTime;
 import smartloc.info.infoForPhoneUser.view.dialogs.DialogFragFactory;
 import smartloc.info.infoForPhoneUser.view.dialogs.Dialogs;
 import smartloc.info.infoForPhoneUser.view.dialogs.DlgAskPhoneFrag;
-import smartloc.info.infoForPhoneUser.view.dialogs.EDialog;
 import smartloc.info.infoForServer.EEventReport;
 import smartloc.info.infoForServer.EventReport;
 import smartloc.main.controller.requirements.AuthenticationChecker;
@@ -51,11 +46,9 @@ import smartloc.main.view.ActvMain;
 import smartloc.main.view.ExitActivity;
 import smartloc.netGsmComm.controller.sendReceive.sendReceive.Receiver;
 import smartloc.netGsmComm.controller.sendReceive.sendReceive.Sender;
-import smartloc.netGsmComm.controller.sendReceive.sendReceiveRaw.rawNetwork.LastNetworkRequestStatus;
 import smartloc.netGsmComm.model.SendStorage;
 import smartloc.test_helpers.waiting_counters.WaitingThread;
 import smartloc.test_helpers.waiting_counters.WaitingUtils;
-import smartloc.truckPhone.R;
 import smartloc.utils.debugTools.DebugSettings;
 import smartloc.utils.debugTools.MyLog;
 
@@ -71,7 +64,6 @@ public class Main extends Application implements Application.ActivityLifecycleCa
     private static final String SHARED_PREFERENCES_NAME = "smartloc.truckPhone";
 
     @Getter private static Main mainContext;
-
 
 
 //    // TODO make test of it!
@@ -153,8 +145,8 @@ public class Main extends Application implements Application.ActivityLifecycleCa
 //        waitPermisRodoPhoneGoogle();
     }
 
-    public void onActivityStarted(Activity activity) {
-        visibilityChecker.startVisibility(activity);
+    public void onActivityStarted(@NotNull Activity activity) {
+        visibilityChecker.startVisibility((FragmentActivity) activity);
     }
 
     public void onActivityResumed(Activity activity) {
@@ -172,18 +164,18 @@ public class Main extends Application implements Application.ActivityLifecycleCa
     }
 
     public void onActivityPaused(Activity activity) {
-        if (dialogFragment != null) {
-            dialogFragment.dismiss();
-            dialogFragment = null;
-        }
-        if (dlgAskPhoneFrag != null) {
-            dlgAskPhoneFrag.dismiss();
-            dlgAskPhoneFrag = null;
-        }
-        if (gpsDialog != null) {
-            gpsDialog.dismiss();
-            gpsDialog = null;
-        }
+//        if (dialogFragment != null) {
+//            dialogFragment.dismiss();
+//            dialogFragment = null;
+//        }
+//        if (dlgAskPhoneFrag != null) {
+//            dlgAskPhoneFrag.dismiss();
+//            dlgAskPhoneFrag = null;
+//        }
+//        if (gpsDialog != null) {
+//            gpsDialog.dismiss();
+//            gpsDialog = null;
+//        }
 //        setWaitForPermissions(false);
 //        setWaitForInput(false);
     }
@@ -233,35 +225,32 @@ public class Main extends Application implements Application.ActivityLifecycleCa
     }
 
     // TODO do NOT remove, uncomment and refactor or remove while implementing new server-status monitor and presentation
-    private void showLastNetworkError(Activity activity) {
-        LastNetworkRequestStatus lastNetworkRequestStatus = reqsStorage.getLastNetworkRequestStatus();
-
-        if (lastNetworkRequestStatus != null && lastNetworkRequestStatus.getStatusCode() != HttpURLConnection.HTTP_OK) {
-
-            int statusCode = lastNetworkRequestStatus.getStatusCode();
-
-//            // if it's HTTP_UNAUTHORIZED, then show the dialog_window only if the password we used
-//            // is the same we have now (it could change in the meantime)
-//            boolean unauthorized = statusCode != HttpURLConnection.HTTP_UNAUTHORIZED;
-//            boolean unauthorized = (statusCode == HttpURLConnection.HTTP_UNAUTHORIZED);
+//    private void showLastNetworkError(Activity activity) {
+//        LastNetworkRequestStatus lastNetworkRequestStatus = reqsStorage.getLastNetworkRequestStatus();
 //
-//            String persistentPassword = mainStorage.getPassword();
-//            String lastUsedPassword = lastNetworkRequestStatus.getUsedPassword();
-//            boolean samePassword = Util.stringsSame(persistentPassword, lastUsedPassword);
+//        if (lastNetworkRequestStatus != null && lastNetworkRequestStatus.getStatusCode() != HttpURLConnection.HTTP_OK) {
 //
-//            if (unauthorized || samePassword) {
-//                // set password to null because it's invalid
-//                mainStorage.setPassword(null);
-
-            DialogFragFactory networkErrorDialog = dialogs.createNetworkErrorDialog(
-                    statusCode, lastNetworkRequestStatus.getResponse());
-            networkErrorDialog.setPositiveButtonListener(v -> networkErrorDialog.dismiss());
-            networkErrorDialog.show(((BaseActivity) activity).getSupportFragmentManager(),
-                    "NETWORK_ERROR_DIALOG");
-//            }
-            reqsStorage.setLastNetworkRequestStatus(null); // Assume now everything will be =button_ok
-        }
-    }
+//            int statusCode = lastNetworkRequestStatus.getStatusCode();
+//
+////            // if it's HTTP_UNAUTHORIZED, then show the dialog_window only if the password we used
+////            // is the same we have now (it could change in the meantime)
+////            boolean unauthorized = statusCode != HttpURLConnection.HTTP_UNAUTHORIZED;
+////            boolean unauthorized = (statusCode == HttpURLConnection.HTTP_UNAUTHORIZED);
+////
+////            String persistentPassword = mainStorage.getPassword();
+////            String lastUsedPassword = lastNetworkRequestStatus.getUsedPassword();
+////            boolean samePassword = Util.stringsSame(persistentPassword, lastUsedPassword);
+////
+////            if (unauthorized || samePassword) {
+////                // set password to null because it's invalid
+////                mainStorage.setPassword(null);
+//
+//            dialogs.showNetworkErrorDialog(statusCode, lastNetworkRequestStatus.getResponse());
+//
+//            //            }
+//            reqsStorage.setLastNetworkRequestStatus(null); // Assume now everything will be =button_ok
+//        }
+//    }
 
 
     // MAIN LOOP OF THE APPLICATION
@@ -378,7 +367,8 @@ public class Main extends Application implements Application.ActivityLifecycleCa
 
         // CHECK IF GPS IS TURNED OFF
         if (!appState.isGpsOn()) {
-            dialogs.showGpsDialog();
+            // TODO this is only TEMPORARY MOCK! the params here must be set properly in MainLoop
+            dialogs.askEnableTracking("", null, false);
             return true;
         }
 
@@ -415,7 +405,6 @@ public class Main extends Application implements Application.ActivityLifecycleCa
         BaseActivity baseActivity = (BaseActivity) activity;
         permissionsGranted = permissions.hasAllPermissions();
 
-
         // PERMISSIONS accepted
         // .............................................................
         if (permissionsGranted) {
@@ -424,58 +413,22 @@ public class Main extends Application implements Application.ActivityLifecycleCa
             return;
         }
 
-
         // PERMISSIONS have been reverted or not granted yet - make sure dialog is created just once
         // .............................................................
         if (waitForUserPermissions) return;
 
-
         // FIRST RUN and not all PERMISSIONS accepted
         // .............................................................
-        if (reqsStorage.isFirsTimeAskingPermissions()) {
+        if (reqsStorage.isFirstTimeAskingPermissions()) {
             reqsStorage.setFirstTimeAskingPermissions(false);
             permissions.grantPermissions(activity, permissions.getMissingPermissions());
         }
 
         // STILL not all PERMISSIONS accepted, asking for them is still allowed
         // .............................................................
-        else if (!baseActivity.isDontAskAgainChecked()) {
-            dialogs.showDialog(EDialog.DLG_AskPermission);
-//            dialogFragment = dialogFragm.newInstance(
-//                    getResources().getString(R.string.permissions_explanation_dialog_message),
-//                    getResources().getString(R.string.button_quit_smartloc),
-//                    getResources().getString(R.string.permissions_explanation_dialog_positive_button_text)
-//            );
-//            dialogFragment.setPositiveButtonListener(v -> {
-//                permissions.grantPermissions(activity, permissions.getMissingPermissions());
-//                dialogFragment.dismiss();
-//            });
-//            dialogFragment.setNegativeButtonListener(v -> exitWithLocationSave(dialogFragment.getActivity()));
-//
-////            dialogFragment.setCancelable(false);
-//            dialogFragment.show(baseActivity.getSupportFragmentManager(), DIALOG_TAG);
-        }
-
-        // STILL not all PERMISSIONS accepted but asking for them not possible now
-        // .............................................................
-        else {
-            dialogFragment = dialogFragm.newInstance(
-                    getResources().getString(R.string.disabled_permission_dialog_message),
-                    getResources().getString(R.string.button_quit_smartloc),
-                    getResources().getString(R.string.disabled_permission_positive_button_text)
-            );
-            dialogFragment.setPositiveButtonListener(v -> {
-                dialogFragment.dismiss();
-                Intent intent = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
-                        Uri.fromParts("package", getPackageName(), null));
-                intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-                startActivity(intent);
-            });
-            dialogFragment.setNegativeButtonListener(v -> exitWithLocationSave(dialogFragment.getActivity()));
-
-//            dialogFragment.setCancelable(false);
-            dialogFragment.show(baseActivity.getSupportFragmentManager(), DIALOG_TAG);
-        }
+        else if (!baseActivity.isDontAskAgainChecked())
+            // TODO this is only TEMPORARY MOCK! the params here must be set properly in MainLoop
+            dialogs.askPermissionsAll(null);
     }
 
     private void askForPhoneNo(ActvMain activity) {

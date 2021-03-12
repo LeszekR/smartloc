@@ -7,14 +7,11 @@ import org.jetbrains.annotations.NotNull;
 
 import javax.inject.Inject;
 
-import androidx.fragment.app.DialogFragment;
 import androidx.fragment.app.FragmentActivity;
 import lombok.Setter;
 
-import smartloc.info.infoForPhoneUser.view.dialog.DialogFrag;
 
-
-public class DialogFragFactory extends DialogFragment {
+public class DialogFragFactory {
 
     private final String TAG = getClass().getSimpleName();
 
@@ -31,28 +28,26 @@ public class DialogFragFactory extends DialogFragment {
 
 
     public void info(@NotNull FragmentActivity fragmentActivity, @NotNull String message) {
-        AlertDialog alertDialog = dialogAlertFactory.get(
-                fragmentActivity,
+        showDialog(fragmentActivity,
+                "INFO",
                 message,
                 DialogParams.builder()
                         .txtYes("Ok")
                         .build());
-
-        new DialogFrag(alertDialog)
-                .showFragment(fragmentActivity, "INFO", message);
     }
 
     public void showDialog(@NotNull FragmentActivity fragmentActivity,
                            @NotNull String tagType,
                            @NotNull String message,
                            @NotNull DialogParams dialogParams) {
+
         AlertDialog alertDialog = dialogAlertFactory.get(
                 fragmentActivity,
                 message,
                 dialogParams);
 
         new DialogFrag(alertDialog)
-                .showFragment(fragmentActivity, tagType, message);
+                .showFragment(fragmentActivity, tagType);
     }
 
 //    public boolean okCancel(@NotNull FragmentActivity fragmentActivity,@NotNull String message) {

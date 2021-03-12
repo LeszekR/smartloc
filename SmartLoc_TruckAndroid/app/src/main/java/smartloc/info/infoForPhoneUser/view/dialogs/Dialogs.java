@@ -1,14 +1,7 @@
 package smartloc.info.infoForPhoneUser.view.dialogs;
 
-import android.content.DialogInterface;
-import android.content.Intent;
-import android.content.res.Resources;
-import android.provider.Settings;
-import android.view.View;
-
 import org.jetbrains.annotations.NotNull;
 
-import java.net.HttpURLConnection;
 import java.util.concurrent.ConcurrentLinkedQueue;
 
 import javax.inject.Inject;
@@ -25,6 +18,25 @@ import smartloc.info.infoForPhoneUser.controller.problems.ProblemFixer;
 import smartloc.main.controller.main.AppState;
 import smartloc.main.controller.main.Main;
 import smartloc.truckPhone.R;
+
+import static smartloc.info.infoForPhoneUser.view.dialogs.EDialog.AskDoNotExit;
+import static smartloc.info.infoForPhoneUser.view.dialogs.EDialog.askEnableAuth;
+import static smartloc.info.infoForPhoneUser.view.dialogs.EDialog.askEnableCamera;
+import static smartloc.info.infoForPhoneUser.view.dialogs.EDialog.askEnableFiles;
+import static smartloc.info.infoForPhoneUser.view.dialogs.EDialog.askEnableNetwork;
+import static smartloc.info.infoForPhoneUser.view.dialogs.EDialog.askEnableTracking;
+import static smartloc.info.infoForPhoneUser.view.dialogs.EDialog.AskExit;
+import static smartloc.info.infoForPhoneUser.view.dialogs.EDialog.askGetGoogle;
+import static smartloc.info.infoForPhoneUser.view.dialogs.EDialog.askPermission;
+import static smartloc.info.infoForPhoneUser.view.dialogs.EDialog.askPermissionsAll;
+import static smartloc.info.infoForPhoneUser.view.dialogs.EDialog.askPhoneNo;
+import static smartloc.info.infoForPhoneUser.view.dialogs.EDialog.askRodo;
+import static smartloc.info.infoForPhoneUser.view.dialogs.EDialog.cantCopyFromUnreadOrd;
+import static smartloc.info.infoForPhoneUser.view.dialogs.EDialog.infoAuthStatus;
+import static smartloc.info.infoForPhoneUser.view.dialogs.EDialog.infoServerStatus;
+import static smartloc.info.infoForPhoneUser.view.dialogs.EDialog.infoZeroCurrOrders;
+import static smartloc.info.infoForPhoneUser.view.dialogs.EDialog.locTrackerStart;
+import static smartloc.info.infoForPhoneUser.view.dialogs.EDialog.locTrackerStop;
 
 
 @Singleton
@@ -70,7 +82,7 @@ public class Dialogs {
     // TODO test when queue NOT empty
     //  - dialog is NOT shown immediately
     //  - is shown when all previous dialogs have been shown and dismissed
-    public synchronized void showDialog(@NonNull EDialog eDialog, @Nullable Object... args) {
+    private void scheduleDialog(@NonNull EDialog eDialog, @Nullable Object... args) {
         DlgDetails dlgDetails = new DlgDetails(eDialog, args);
 
         if (dialogQueue.size() == 0)
@@ -97,55 +109,58 @@ public class Dialogs {
         fragmentActivity = appState.getCurrActivity();
 
         switch (dlgData.eDialog) {
-            case DLG_CantCopyFromUnreadOrd:
+            case cantCopyFromUnreadOrd:
                 dlgCantCopyFromUnreadOrd();
                 break;
-            case DLG_AskRodo:
+            case askRodo:
                 dlgAskRodo(dlgData.popBool());
                 break;
-            case DLG_AskPhoneNo:
+            case askPhoneNo:
                 dlgAskPhoneNo(dlgData.popBool());
                 break;
-            case DLG_InfoZeroCurrOrders:
+            case infoZeroCurrOrders:
                 dlgInfoZeroCurrOrders();
                 break;
-            case DLG_AskGetGoogle:
+            case askGetGoogle:
                 dlgAskGetGoogle(dlgData.popProblem());
                 break;
-            case DLG_InfoAuthStatus:
+            case infoAuthStatus:
                 dlgInfoAuthStatus(dlgData.popBool(), dlgData.popBool());
                 break;
-            case DLG_InfoServerStatus:
+            case infoServerStatus:
                 dlgInfoServerStatus(dlgData.popProblemArr(), dlgData.popBool());
                 break;
-            case DLG_LocTrackerStart:
+            case locTrackerStart:
                 dlgLocTrackerStart();
                 break;
-            case DLG_LocTrackerStop:
+            case locTrackerStop:
                 dlgLocTrackerStop();
                 break;
-            case DLG_AskEnableTracking:
+            case askEnableTracking:
                 dlgAskEnableTracking(dlgData.popString(), dlgData.popProblemArr(), dlgData.popBool());
                 break;
-            case DLG_AskEnableNetwork:
+            case askEnableNetwork:
                 dlgAskEnableNetwork(dlgData.popProblemArr());
                 break;
-            case DLG_AskEnableCamera:
+            case askEnableCamera:
                 dlgAskEnableCamera(dlgData.popProblemArr());
                 break;
-            case DLG_AskEnableFiles:
+            case askEnableFiles:
                 dlgAskEnableFiles(dlgData.popProblemArr());
                 break;
-            case DLG_AskEnableAuth:
+            case askEnableAuth:
                 dlgAskEnableAuth(dlgData.popProblemArr(), dlgData.popBool());
                 break;
-            case DLG_AskPermission:
+            case askPermission:
                 dlgAskPermission(dlgData.popProblem());
                 break;
-            case DLG_AskDoNotExit:
+            case askPermissionsAll:
+                dlgAskPermissionsAll(dlgData.popProblemArr());
+                break;
+            case AskDoNotExit:
                 dlgAskDoNotExit();
                 break;
-            case DLG_AskExit:
+            case AskExit:
                 dlgAskExit();
                 break;
         }
@@ -159,12 +174,34 @@ public class Dialogs {
 
     // CHOSEN DIALOG SHOWING METHODS
     // =============================================================================================
+    public synchronized void cantCopyFromUnreadOrd() {
+        scheduleDialog(cantCopyFromUnreadOrd);
+    }
+
     private void dlgCantCopyFromUnreadOrd() {
         throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
         //     "To be able to copy coords read the whole order first.";
         // BUT_Ok_dlgCantCopy () {
         //     THIS.dismissDialog;
         // }
+
+//        DialogFragFactory fragment = dialogFragFactory.newInstance(
+//                activity.getResources().getString(R.string.dialog_read_order_before_copying_coordinates),
+//                null,
+//                activity.getResources().getString(R.string.button_ok)
+//        );
+//
+////                fragment.setCancelable(false);
+//
+//        fragment.setPositiveButtonListener(v -> fragment.dismiss());
+//
+//        fragment.show(activity.getSupportFragmentManager(), "CURRENT_ORDER");
+    }
+
+
+    // ---------------------------------------------------------------------------------------------
+    public synchronized void askRodo(boolean hasPhone) {
+        scheduleDialog(askRodo, hasPhone);
     }
 
     private void dlgAskRodo(boolean hasPhone) {
@@ -176,6 +213,32 @@ public class Dialogs {
         // BUT_Exit_app_dlgRodo () {
         //     MAIN_SERVICE.rodoDenied;
         //     THIS.dismissDialog;
+
+        //        DialogFragFactory fragment = dialogFragm.newInstance(
+        //                getResources().getString(R.string.rodo_notification_message),
+        //                getResources().getString(R.string.buton_back_to_rodo),
+        //                getResources().getString(R.string.button_quit_smartloc)
+        //        );
+        //
+        ////        fragment.setCancelable(false);
+        ////        fragment.setNegativeButtonListener((v) -> {
+        ////            Log.d(LOG_TAG, "RODO notification Back clicked");
+        ////            fragment.dismiss();
+        ////        });
+        //
+        //        fragment.setPositiveButtonListener((v) -> {
+        //            Log.d(LOG_TAG, "RODO notification Quit SmartLoc clicked");
+        //            fragment.dismiss();
+        //            sendResponse(false);
+        //            DlgAskRodoActv.this.finish();
+        ////            Util.exitWithLocationSave();
+        //        });
+    }
+
+
+    // ---------------------------------------------------------------------------------------------
+    public synchronized void askPhoneNo(boolean hasPhone) {
+        scheduleDialog(askPhoneNo, hasPhone);
     }
 
     private void dlgAskPhoneNo(boolean hasPhone) {
@@ -199,9 +262,21 @@ public class Dialogs {
         //     THIS.dismissDialog;
     }
 
+
+    // ---------------------------------------------------------------------------------------------
+    public synchronized void infoZeroCurrOrders() {
+        scheduleDialog(infoZeroCurrOrders);
+    }
+
     private void dlgInfoZeroCurrOrders() {
         throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
         //     say: "You have no current order.";
+    }
+
+
+    // ---------------------------------------------------------------------------------------------
+    public synchronized void askGetGoogle(EProblem problem) {
+        scheduleDialog(askGetGoogle, problem);
     }
 
     private void dlgAskGetGoogle(EProblem problem) {
@@ -218,6 +293,12 @@ public class Dialogs {
         // BUT_Exit_app_dlgAskGetGoogle () {
         //     MAIN.exitNoAsk;
         //     THIS.dismissDialog;
+    }
+
+
+    // ---------------------------------------------------------------------------------------------
+    public synchronized void infoAuthStatus(boolean hasFireb, boolean hasPass) {
+        scheduleDialog(infoAuthStatus, hasFireb, hasPass);
     }
 
     private void dlgInfoAuthStatus(boolean hasFireb, boolean hasPass) {
@@ -240,6 +321,12 @@ public class Dialogs {
         //     THIS.dismissDialog;
     }
 
+
+    // ---------------------------------------------------------------------------------------------
+    public synchronized void infoServerStatus(@Nullable EProblem[] problems, boolean isLong) {
+        scheduleDialog(infoServerStatus, problems, isLong);
+    }
+
     private void dlgInfoServerStatus(@Nullable EProblem[] problems, boolean isLong) {
         if (problems == null)
             dialogFragFactory.info(fragmentActivity, "Server connection is ok");
@@ -250,6 +337,12 @@ public class Dialogs {
             //         THIS.askFixProblems("Server has been unrechable for [serverOutTime] hrs now. There may be undelivered msgs. To make sure you do not miss anything please fix the following problems:",problems[]);
 
             throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
+    }
+
+
+    // ---------------------------------------------------------------------------------------------
+    public synchronized void locTrackerStart() {
+        scheduleDialog(locTrackerStart);
     }
 
     private void dlgLocTrackerStart() {
@@ -266,6 +359,12 @@ public class Dialogs {
         //     THIS.dismissDialog;
     }
 
+
+    // ---------------------------------------------------------------------------------------------
+    public synchronized void locTrackerStop() {
+        scheduleDialog(locTrackerStop);
+    }
+
     private void dlgLocTrackerStop() {
         throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
         // ::PICK_spinner_LOCEND_dlgLocTrackerStop () {
@@ -276,6 +375,12 @@ public class Dialogs {
         //     THIS.dismissDialog;
         // BUT_Cancel_dlgLocTrackerStop () {
         //     THIS.dismissDialog;
+    }
+
+
+    // ---------------------------------------------------------------------------------------------
+    public synchronized void askEnableTracking(@NotNull String txt, @Nullable EProblem[] problems, boolean butStop) {
+        scheduleDialog(askEnableTracking, txt, problems, butStop);
     }
 
     private void dlgAskEnableTracking(@NotNull String txt, @Nullable EProblem[] problems, boolean butStop) {
@@ -296,13 +401,39 @@ public class Dialogs {
         //     // … come back here if INFO.askLocTrackerStart.cancel;
         // BUT_Cancel_/_Ok_dlgAskEnableTracking () {
         //     THIS.dismissDialog;
+
+//        DialogFragFactory dialogFragFactory = dialogFragFactory.newInstance(
+//                getResources().getString(R.string.dialog_tracking_on_prompt),
+//                getResources().getString(R.string.button_no),
+//                getResources().getString(R.string.button_yes));
+//        dialogFragFactory.setPositiveButtonListener(v -> {
+//                    trackingAutoActivator.disable();
+//                    locActivator.enableTracking(null);
+//                    dialogFragFactory.dismiss();
+//                }
+//        );
+//        dialogFragFactory.setCancelable(true);
+////            dialogFragFactory.setNegativeButtonListener(v -> dialogFragFactory.dismiss());
+//        dialogFragFactory.show(getSupportFragmentManager(), DIALOG_TURN_TRACKING_ON_TAG);
+
     }
 
 
     // =============================================================================================
+    // ---------------------------------------------------------------------------------------------
+    public synchronized void askEnableNetwork(EProblem[] problems) {
+        scheduleDialog(askEnableNetwork, problems);
+    }
+
     private void dlgAskEnableNetwork(EProblem[] problems) {
         throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
         //     THIS.askFixProblems( null,"SmarLoc needs network to communicate with server but it is off because of the following problems:",problems[]);
+    }
+
+
+    // ---------------------------------------------------------------------------------------------
+    public synchronized void askEnableCamera(EProblem[] problems) {
+        scheduleDialog(askEnableCamera, problems);
     }
 
     private void dlgAskEnableCamera(EProblem[] problems) {
@@ -310,9 +441,21 @@ public class Dialogs {
         //     THIS.askFixProblems( null,"To add new photo now you must fix the following  problems:",problems[]);
     }
 
+
+    // ---------------------------------------------------------------------------------------------
+    public synchronized void askEnableFiles(EProblem[] problems) {
+        scheduleDialog(askEnableFiles, problems);
+    }
+
     private void dlgAskEnableFiles(EProblem[] problems) {
         throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
         //     // THIS.askFixProblems( null,"To add photo from gallery now you must fix the following  problems:",problems[]);
+    }
+
+
+    // ---------------------------------------------------------------------------------------------
+    public synchronized void askEnableAuth(EProblem[] problems, boolean hasFirebase) {
+        scheduleDialog(askEnableAuth, problems, hasFirebase);
     }
 
     private void dlgAskEnableAuth(EProblem[] problems, boolean hasFirebase) {
@@ -323,9 +466,60 @@ public class Dialogs {
         //         THIS.askFixProblems( null,"Firebase id (from Google) and password (from server) have to be obtained - to make it possible now ou must fix the following problems:",problems[]);
     }
 
+
+    // ---------------------------------------------------------------------------------------------
+    public synchronized void askPermission(EProblem permissionProblem) {
+        scheduleDialog(askPermission, permissionProblem);
+    }
+
     private void dlgAskPermission(EProblem permissionProblem) {
         throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
-        //     THIS.askFixProblems( null,permission.dialogTxt,problems[permission]);
+    }
+
+
+    // ---------------------------------------------------------------------------------------------
+    public synchronized void askPermissionsAll(EProblem[] permissionProblems) {
+        scheduleDialog(askPermissionsAll, permissionProblems);
+    }
+
+    private void dlgAskPermissionsAll(EProblem[] permissionProblems) {
+        //     THIS.askFixProblems(permissionProblem.dialogTxt, problems[permissionProblem]);
+
+        if (!appState.anyDontAskAgain(fragmentActivity)) {
+            throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
+            //            dialogFragment = dialogFragm.newInstance(
+//                    getResources().getString(R.string.permissions_explanation_dialog_message),
+//                    getResources().getString(R.string.button_quit_smartloc),
+//                    getResources().getString(R.string.permissions_explanation_dialog_positive_button_text)
+//            );
+//            dialogFragment.setPositiveButtonListener(v -> {
+//                permissions.grantPermissions(activity, permissions.getMissingPermissions());
+//                dialogFragment.dismiss();
+//            });
+//            dialogFragment.setNegativeButtonListener(v -> exitWithLocationSave(dialogFragment.getActivity()));
+//
+////            dialogFragment.setCancelable(false);
+//            dialogFragment.show(baseActivity.getSupportFragmentManager(), DIALOG_TAG);
+
+        } else {
+            throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
+//            dialogFragment = dialogFragm.newInstance(
+//                    getResources().getString(R.string.disabled_permission_dialog_message),
+//                    getResources().getString(R.string.button_quit_smartloc),
+//                    getResources().getString(R.string.disabled_permission_positive_button_text)
+//            );
+//            dialogFragment.setPositiveButtonListener(v -> {
+//                dialogFragment.dismiss();
+//                Intent intent = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+//                        Uri.fromParts("package", getPackageName(), null));
+//                intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+//                startActivity(intent);
+//            });
+//            dialogFragment.setNegativeButtonListener(v -> exitWithLocationSave(dialogFragment.getActivity()));
+//
+////            dialogFragment.setCancelable(false);
+//            dialogFragment.show(baseActivity.getSupportFragmentManager(), DIALOG_TAG);
+        }
     }
 
 
@@ -351,6 +545,13 @@ public class Dialogs {
 
 
     // ----------------------------------------------------------------------------------------------
+
+
+    // ---------------------------------------------------------------------------------------------
+    public synchronized void askDoNotExit() {
+        scheduleDialog(AskDoNotExit);
+    }
+
     private void dlgAskDoNotExit() {
         throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
         //     … say: "You have order under way, you are obliged to keep SmartLoc runing. Do you oconfirm exit?";
@@ -361,13 +562,19 @@ public class Dialogs {
         //     THIS.dismissDialog;
     }
 
+
+    // ---------------------------------------------------------------------------------------------
+    public synchronized void askExit() {
+        scheduleDialog(AskExit);
+    }
+
     private void dlgAskExit() {
 //         throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
 //
 //        DialogFragFactory exitDialog = dialogFragFactory.newInstance(
-//                getStringRes(R.string.dialog_really_quit),
-//                getStringRes(R.string.button_back),
-//                getStringRes(R.string.button_quit_smartloc)
+//                stringRes(R.string.dialog_really_quit),
+//                stringRes(R.string.button_back),
+//                stringRes(R.string.button_quit_smartloc)
 //        );
 //
 //        exitDialog.setPositiveButtonListener(v -> {
@@ -378,10 +585,10 @@ public class Dialogs {
 
         dialogFragFactory.showDialog(fragmentActivity,
                 "ASK_EXIT",
-                getStringRes(R.string.dialog_really_quit),
+                stringRes(R.string.dialog_really_quit),
                 DialogParams.builder()
-                        .txtCancel(getStringRes(R.string.button_back))
-                        .txtYes(getStringRes(R.string.button_quit_smartloc))
+                        .txtCancel(stringRes(R.string.button_back))
+                        .txtYes(stringRes(R.string.button_quit_smartloc))
                         .listenerYes((dialog, which) -> main.exitWithLocationSave(fragmentActivity))
                         .build()
         );
@@ -390,100 +597,100 @@ public class Dialogs {
 
     // OLD METHODS - REVIEW THEM
     // ==============================================================================================
-    public void askTurnOnGps() {
-//        DialogFragFactory fragment = dialogFragFactory.newInstance(
-//                getStringRes(R.string.turn_on_gps),
-//                getStringRes(R.string.turn_on_gps_no),
-//                getStringRes(R.string.turn_on_gps_yes)
-//        );
-////        fragment.setCancelable(false);
-////        fragment.setNegativeButtonListener(v -> fragment.dismiss());
-//        fragment.setPositiveButtonListener(v -> {
-//            fragment.dismiss();
+//    public synchronized void showTurnOnGps() {
+//        scheduleDialog(TurnOnGps);
+//    }
+//
+//    private void askTurnOnGps() {
+//        DialogInterface.OnClickListener onClickListener = (dialog, which) -> {
 //            Intent intent = new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS);
-//            fragmentActivity.startActivity(intent);
+//            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+//            main.startActivity(intent);
+//        };
+//
+//        dialogFragFactory.showDialog(fragmentActivity,
+//                "ASK_TURN_ON_GPS",
+//                stringRes(R.string.turn_on_gps),
+//                DialogParams.builder()
+//                        .txtCancel(stringRes(R.string.turn_on_gps_no))
+//                        .txtYes(stringRes(R.string.turn_on_gps_yes))
+//                        .listenerYes(onClickListener)
+//                        .build()
+//        );
+//    }
+
+
+//    /**
+//     * Method that is responsible for creating various kinds of dialogs describing locProviderNet errors.
+//     *
+//     * @param statusCode HTTP status code
+//     * @param response   Response from the server
+//     * @return New instance of DialogFragFactory
+//     * @author Dominik Kreński
+//     * @since 2019-02-15
+//     */
+//
+//    public void showNetworkErrorDialog(int statusCode, @Nullable String response) {
+//
+//        //        String title =  stringRes(R.string.error_title_network_default_err);
+//
+//        String message = stringRes(R.string.error_label_http_code) + ":   " + statusCode;
+//        message += "\n\n" + stringRes(R.string.error_label_response_text) + ":   ";
+//
+//        switch (statusCode) {
+//            case HttpURLConnection.HTTP_UNAUTHORIZED:
+//                message += stringRes(R.string.error_title_authentication);
+//                break;
+//            case HttpURLConnection.HTTP_BAD_REQUEST:
+//                message += stringRes(R.string.error_msg_authentication);
+//                break;
+//            case -1:
+//                message += stringRes(R.string.error_msg_network_server_unreachable);
+//                break;
+//            default:
+//                message += stringRes(R.string.error_msg_network_default);
+//        }
+//        if (response != null)
+//            message += stringRes(R.string.error_label_msg_from_server) + ":   " + response;
+//
+////        networkErrorDialog.setPositiveButtonListener(v -> networkErrorDialog.dismiss());
+////        networkErrorDialog.show(((BaseActivity) activity).getSupportFragmentManager(),
+////                "NETWORK_ERROR_DIALOG");
+////
+////        return dialogFragFactory.newInstance(
+////                message,
+////                null,
+////                stringRes(R.string.button_ok));
+//
+//        dialogFragFactory.scheduleDialog(
+//                fragmentActivity,
+//                "NETWORK_ERROR_DIALOG",
+//                message,
+//                DialogParams.builder()
+//                        .txtYes(stringRes(R.string.button_ok))
+//                        .build());
+//    }
+
+
+//    public void showGpsDialog() {
+//        DialogFragFactory gpsDialog = dialogFragFactory.newInstance(
+//                stringRes(R.string.gps_text_view_text),
+//                null,
+//                stringRes(R.string.gps_ok_button_text)
+//        );
+//
+//        gpsDialog.setPositiveButtonListener(v -> {
+//            gpsDialog.dismiss();
+//            Intent gpsIntent = new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS);
+//            gpsIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+//            main.startActivity(gpsIntent);
 //        });
-//        fragment.show(fragmentActivity.getSupportFragmentManager(), "GPS_FRAGMENT");
-
-        DialogInterface.OnClickListener onClickListener = (dialog, which) -> {
-            Intent intent = new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS);
-            fragmentActivity.startActivity(intent);
-        };
-
-        dialogFragFactory.showDialog(fragmentActivity,
-                "ASK_TURN_ON_GPS",
-                getStringRes(R.string.turn_on_gps),
-                DialogParams.builder()
-                        .txtCancel(getStringRes(R.string.turn_on_gps_no))
-                        .txtYes(getStringRes(R.string.turn_on_gps_yes))
-                        .listenerYes(onClickListener)
-                        .build()
-        );
-    }
-
-
-    /**
-     * Method that is responsible for creating various kinds of dialogs describing locProviderNet errors.
-     *
-     * @param statusCode HTTP status code
-     * @param response   Response from the server
-     * @return New instance of DialogFragFactory
-     * @author Dominik Kreński
-     * @since 2019-02-15
-     */
-    public DialogFragFactory createNetworkErrorDialog(int statusCode, @Nullable String response) {
-
-        Resources res = fragmentActivity.getResources();
-
-//        String title =  getStringRes(R.string.error_title_network_default_err);
-
-        String message = getStringRes(R.string.error_label_http_code) + ":   " + statusCode;
-        message += "\n\n" + getStringRes(R.string.error_label_response_text) + ":   ";
-
-        switch (statusCode) {
-            case HttpURLConnection.HTTP_UNAUTHORIZED:
-                message += getStringRes(R.string.error_title_authentication);
-                break;
-            case HttpURLConnection.HTTP_BAD_REQUEST:
-                message += getStringRes(R.string.error_msg_authentication);
-                break;
-            case -1:
-                message += getStringRes(R.string.error_msg_network_server_unreachable);
-                break;
-            default:
-                message += getStringRes(R.string.error_msg_network_default);
-        }
-        if (response != null)
-            message += getStringRes(R.string.error_label_msg_from_server) + ":   " + response;
-
-        //        fragment.setCancelable(false);
-        return dialogFragFactory.newInstance(
-                message,
-                null,
-                getStringRes(R.string.button_ok));
-    }
-
-
-    public void showGpsDialog() {
-        DialogFragFactory gpsDialog = dialogFragFactory.newInstance(
-                getStringRes(R.string.gps_text_view_text),
-                null,
-                getStringRes(R.string.gps_ok_button_text)
-        );
-
-        gpsDialog.setPositiveButtonListener(v -> {
-            gpsDialog.dismiss();
-
-            Intent gpsIntent = new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS);
-            gpsIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-            main.startActivity(gpsIntent);
-        });
-
-        gpsDialog.show(fragmentActivity.getSupportFragmentManager(), TAG);
-    }
+//
+//        gpsDialog.show(fragmentActivity.getSupportFragmentManager(), TAG);
+//    }
 
     @NotNull
-    private String getStringRes(int p) {
+    private String stringRes(int p) {
         return main.getResources().getString(p);
     }
 }

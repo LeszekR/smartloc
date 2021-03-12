@@ -1,4 +1,4 @@
-package smartloc.info.infoForPhoneUser.view.dialog;
+package smartloc.info.infoForPhoneUser.view.dialogs;
 
 import android.app.AlertDialog;
 import android.app.Dialog;
@@ -21,13 +21,10 @@ public class DialogFrag extends DialogFragment {
 //    public final String view = "view";
 
 
-    //    private final FragmentActivity fragmentActivity;
     private final AlertDialog alertDialog;
 
-    public DialogFrag(/*@NotNull FragmentActivity fragmentActivity,*/
-            @NotNull AlertDialog alertDialog) {
+    public DialogFrag(@NotNull AlertDialog alertDialog) {
 
-//        this.fragmentActivity = fragmentActivity;
         this.alertDialog = alertDialog;
 //        Bundle bundle = new Bundle(8);
 //
@@ -65,11 +62,9 @@ public class DialogFrag extends DialogFragment {
 //        super.onDestroyView();
 //    }
 
-    public void showFragment(@NotNull FragmentActivity fragmentActivity,
-                             @NotNull String tagType,
-                             @NotNull String message) {
+    public void showFragment(@NotNull FragmentActivity fragmentActivity,  @NotNull String tagType) {
         super.show(
                 fragmentActivity.getSupportFragmentManager(),
-                "DialogAlertTag_" + tagType + " (" + message + ")");
+                "DialogAlertTag_" + tagType);
     }
 }

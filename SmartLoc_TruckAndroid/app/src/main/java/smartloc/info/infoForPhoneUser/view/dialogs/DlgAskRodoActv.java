@@ -11,6 +11,7 @@ import javax.inject.Inject;
 import androidx.fragment.app.FragmentActivity;
 import smartloc.globals.configuration.Config;
 import smartloc.globals.configuration.StringConstants;
+import smartloc.main.controller.main.AppState;
 import smartloc.main.controller.main.Main;
 import smartloc.truckPhone.R;
 
@@ -24,6 +25,8 @@ public class DlgAskRodoActv extends FragmentActivity {
     private Button buttonOk;
 
     @Inject protected Config config;
+    @Inject protected AppState appState;
+    @Inject protected Dialogs dialogs;
 
 
     // ACTIVITY CALLBACKS
@@ -53,8 +56,9 @@ public class DlgAskRodoActv extends FragmentActivity {
             }
             else {
                 Log.d(LOG_TAG, "RODO checkbox is not checked");
-                DialogFragFactory dialogFragment = createNotificationDialog();
-                dialogFragment.show(getSupportFragmentManager(), DIALOG_TAG);
+//                DialogFragFactory dialogFragment = createNotificationDialog();
+//                dialogFragment.show(getSupportFragmentManager(), DIALOG_TAG);
+                dialogs.askRodo(appState.hasPhoneNo());
             }
         });
     }
@@ -73,30 +77,30 @@ public class DlgAskRodoActv extends FragmentActivity {
 
     // PRIVATE
     //==============================================================================================
-    private DialogFragFactory createNotificationDialog() {
-
-        DialogFragFactory fragment = dialogFragm.newInstance(
-                getResources().getString(R.string.rodo_notification_message),
-                getResources().getString(R.string.buton_back_to_rodo),
-                getResources().getString(R.string.button_quit_smartloc)
-        );
-
-//        fragment.setCancelable(false);
-//        fragment.setNegativeButtonListener((v) -> {
-//            Log.d(LOG_TAG, "RODO notification Back clicked");
+//    private DialogFragFactory createNotificationDialog() {
+//
+//        DialogFragFactory fragment = dialogFragm.newInstance(
+//                getResources().getString(R.string.rodo_notification_message),
+//                getResources().getString(R.string.buton_back_to_rodo),
+//                getResources().getString(R.string.button_quit_smartloc)
+//        );
+//
+////        fragment.setCancelable(false);
+////        fragment.setNegativeButtonListener((v) -> {
+////            Log.d(LOG_TAG, "RODO notification Back clicked");
+////            fragment.dismiss();
+////        });
+//
+//        fragment.setPositiveButtonListener((v) -> {
+//            Log.d(LOG_TAG, "RODO notification Quit SmartLoc clicked");
 //            fragment.dismiss();
+//            sendResponse(false);
+//            DlgAskRodoActv.this.finish();
+////            Util.exitWithLocationSave();
 //        });
-
-        fragment.setPositiveButtonListener((v) -> {
-            Log.d(LOG_TAG, "RODO notification Quit SmartLoc clicked");
-            fragment.dismiss();
-            sendResponse(false);
-            DlgAskRodoActv.this.finish();
-//            Util.exitWithLocationSave();
-        });
-
-        return fragment;
-    }
+//
+//        return fragment;
+//    }
 
     private void sendResponse(boolean isRodoAccepted) {
         Intent intent = new Intent();

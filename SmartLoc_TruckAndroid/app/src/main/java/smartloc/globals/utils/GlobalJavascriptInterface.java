@@ -17,7 +17,7 @@ import smartloc.features.orders.model.OrdersStorage;
 import smartloc.features.orders.view.ActvOrderCurrent;
 import smartloc.features.orders.view.ActvWebView;
 import smartloc.globals.components.activityComponents.BaseActivity;
-import smartloc.info.infoForPhoneUser.view.dialogs.DialogFragFactory;
+import smartloc.info.infoForPhoneUser.view.dialogs.Dialogs;
 import smartloc.truckPhone.R;
 
 
@@ -27,7 +27,7 @@ public class GlobalJavascriptInterface {
     public static final String NAME_IN_JAVASCRIPT = "Android";
 
     private final UtilsTime utilsTime;
-    private final DialogFragFactory dialogFragFactory;
+    private final Dialogs dialogs;
     private final Orders orders;
     private final Messages messages;
     private final OrdersStorage ordersStorage;
@@ -37,16 +37,16 @@ public class GlobalJavascriptInterface {
     // CONSTRUCTOR
     // ==============================================================================================
     @Inject
-    public GlobalJavascriptInterface (
+    public GlobalJavascriptInterface(
             @NotNull UtilsTime utilsTime,
-            @NotNull DialogFragFactory dialogFragFactory,
+            @NotNull Dialogs dialogs,
             @NotNull Orders orders,
             @NotNull Messages messages,
             @NotNull OrdersStorage ordersStorage,
             @NotNull Util util) {
 
         this.utilsTime = utilsTime;
-        this.dialogFragFactory = dialogFragFactory;
+        this.dialogs = dialogs;
         this.orders = orders;
         this.messages = messages;
         this.ordersStorage = ordersStorage;
@@ -60,27 +60,15 @@ public class GlobalJavascriptInterface {
     public void copyLocation(float latitude, float longitude) {
         BaseActivity activity = BaseActivity.getCurrentActivity();
 
-        if( !orders.currentOrderReadOrNoCurrentOrder() ) {
-            if( activity != null ) {
-                DialogFragFactory fragment = dialogFragFactory.newInstance(
-                        activity.getResources().getString(R.string.dialog_read_order_before_copying_coordinates),
-                        null,
-                        activity.getResources().getString(R.string.button_ok)
-                );
-
-//                fragment.setCancelable(false);
-
-                fragment.setPositiveButtonListener(v -> fragment.dismiss());
-
-                fragment.show(activity.getSupportFragmentManager(), "CURRENT_ORDER");
-            }
-
+        if (!orders.currentOrderReadOrNoCurrentOrder()) {
+            if (activity != null)
+                dialogs.cantCopyFromUnreadOrd();
             return;
         }
 
         util.copyToClipboard(util.latitudeToString(latitude) + ' ' + util.longitudeToString(longitude));
 
-        if( activity != null )
+        if (activity != null)
             Toast.makeText(activity, util.translate(R.string.coordinates_copied), Toast.LENGTH_SHORT).show();
     }
 
@@ -89,8 +77,8 @@ public class GlobalJavascriptInterface {
         // TODO pass correct time-span to getOrdersAll() - now it is mocked only
         Set<Order> orders = ordersStorage.getOrdersAll(0, utilsTime.nowMillis());
 
-        for(Order order : orders) {
-            if( order.getOrderID().equals(orderID) ) {
+        for (Order order : orders) {
+            if (order.getOrderID().equals(orderID)) {
                 order.setRead(true);
                 ordersStorage.setOrders(orders);
 
