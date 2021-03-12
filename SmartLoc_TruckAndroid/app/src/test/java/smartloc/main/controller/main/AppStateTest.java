@@ -1223,60 +1223,60 @@ public class AppStateTest {
         ActvMain actvMainMock = mock(ActvMain.class);
 
         if (Build.VERSION.SDK_INT < 23) {
-            assertFalse(appState.isDontAskAgain(actvMainMock, pCamera));
-            assertFalse(appState.isDontAskAgain(actvMainMock, pInternet));
+            assertFalse(appState.isDontAskAgain(pCamera));
+            assertFalse(appState.isDontAskAgain(pInternet));
         } else {
             assertFalse(actvMainMock.shouldShowRequestPermissionRationale(pCamera));
             assertFalse(actvMainMock.shouldShowRequestPermissionRationale(pInternet));
-            assertFalse(appState.isDontAskAgain(actvMainMock, pCamera));
-            assertFalse(appState.isDontAskAgain(actvMainMock, pInternet));
+            assertFalse(appState.isDontAskAgain(pCamera));
+            assertFalse(appState.isDontAskAgain(pInternet));
         }
         
         // CAMERA permission is denied, but without don't ask again
         reqsStorage.setPermissionDenied(pCamera, true);
         if (Build.VERSION.SDK_INT < 23) {
-            assertFalse(appState.isDontAskAgain(actvMainMock, pCamera));
-            assertFalse(appState.isDontAskAgain(actvMainMock, pInternet));
+            assertFalse(appState.isDontAskAgain(pCamera));
+            assertFalse(appState.isDontAskAgain(pInternet));
         } else {
             doReturn(true).when(actvMainMock).shouldShowRequestPermissionRationale(pCamera);
-            assertFalse(appState.isDontAskAgain(actvMainMock, pCamera));
-            assertFalse(appState.isDontAskAgain(actvMainMock, pInternet));
+            assertFalse(appState.isDontAskAgain(pCamera));
+            assertFalse(appState.isDontAskAgain(pInternet));
         }
 
         // CAMERA permission is denied with don't ask again
         reqsStorage.setPermissionDenied(pCamera, true);
         if (Build.VERSION.SDK_INT < 23) {
-            assertFalse(appState.isDontAskAgain(actvMainMock, pCamera));
-            assertFalse(appState.isDontAskAgain(actvMainMock, pInternet));
+            assertFalse(appState.isDontAskAgain(pCamera));
+            assertFalse(appState.isDontAskAgain(pInternet));
         } else {
             doReturn(false).when(actvMainMock).shouldShowRequestPermissionRationale(pCamera);
-            assertTrue(appState.isDontAskAgain(actvMainMock, pCamera));
-            assertFalse(appState.isDontAskAgain(actvMainMock, pInternet));
+            assertTrue(appState.isDontAskAgain(pCamera));
+            assertFalse(appState.isDontAskAgain(pInternet));
         }
 
         // INTERNET permission is denied with don't ask again
         reqsStorage.setPermissionDenied(pInternet, true);
         if (Build.VERSION.SDK_INT < 23) {
-            assertFalse(appState.isDontAskAgain(actvMainMock, pCamera));
-            assertFalse(appState.isDontAskAgain(actvMainMock, pInternet));
+            assertFalse(appState.isDontAskAgain(pCamera));
+            assertFalse(appState.isDontAskAgain(pInternet));
         } else {
             doReturn(false).when(actvMainMock).shouldShowRequestPermissionRationale(pInternet);
-            assertTrue(appState.isDontAskAgain(actvMainMock, pCamera));
-            assertTrue(appState.isDontAskAgain(actvMainMock, pInternet));
+            assertTrue(appState.isDontAskAgain(pCamera));
+            assertTrue(appState.isDontAskAgain(pInternet));
         }
 
         // BOTH permissions get granted
         reqsStorage.setPermissionDenied(pCamera, false);
         reqsStorage.setPermissionDenied(pInternet, false);
         if (Build.VERSION.SDK_INT < 23) {
-            assertFalse(appState.isDontAskAgain(actvMainMock, pCamera));
-            assertFalse(appState.isDontAskAgain(actvMainMock, pInternet));
+            assertFalse(appState.isDontAskAgain(pCamera));
+            assertFalse(appState.isDontAskAgain(pInternet));
         } else {
             // here only false can be returned - OS guarantees it when permission is granted
             doReturn(false).when(actvMainMock).shouldShowRequestPermissionRationale(pCamera);
             doReturn(false).when(actvMainMock).shouldShowRequestPermissionRationale(pInternet);
-            assertFalse(appState.isDontAskAgain(actvMainMock, pCamera));
-            assertFalse(appState.isDontAskAgain(actvMainMock, pInternet));
+            assertFalse(appState.isDontAskAgain(pCamera));
+            assertFalse(appState.isDontAskAgain(pInternet));
         }
     }
 
@@ -1286,29 +1286,29 @@ public class AppStateTest {
         final String pInternet = INTERNET;
         ActvMain actvMainMock = mock(ActvMain.class);
 
-        assertFalse(appState.anyDontAskAgain(actvMainMock));
+        assertFalse(appState.anyDontAskAgain());
 
         // CAMERA permission is denied, but without don't ask again
         reqsStorage.setPermissionDenied(pSms, true);
         doReturn(true).when(actvMainMock).shouldShowRequestPermissionRationale(pSms);
-        assertFalse(appState.anyDontAskAgain(actvMainMock));
+        assertFalse(appState.anyDontAskAgain());
 
         // CAMERA permission is denied with don't ask again
         reqsStorage.setPermissionDenied(pSms, true);
         doReturn(false).when(actvMainMock).shouldShowRequestPermissionRationale(pSms);
-        assertTrue(appState.anyDontAskAgain(actvMainMock));
+        assertTrue(appState.anyDontAskAgain());
 
         // INTERNET permission is denied with don't ask again
         reqsStorage.setPermissionDenied(pInternet, true);
         doReturn(false).when(actvMainMock).shouldShowRequestPermissionRationale(pInternet);
-        assertTrue(appState.anyDontAskAgain(actvMainMock));
+        assertTrue(appState.anyDontAskAgain());
 
         // BOTH permissions get granted
         reqsStorage.setPermissionDenied(pSms, false);
         reqsStorage.setPermissionDenied(pInternet, false);
         doReturn(false).when(actvMainMock).shouldShowRequestPermissionRationale(pSms);
         doReturn(false).when(actvMainMock).shouldShowRequestPermissionRationale(pInternet);
-        assertFalse(appState.anyDontAskAgain(actvMainMock));
+        assertFalse(appState.anyDontAskAgain());
     }
 
     @Test

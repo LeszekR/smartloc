@@ -29,7 +29,6 @@ public abstract class BaseActivity
     @Inject protected Util util;
     @Inject protected ReqsStorage reqsStorage;
 
-    //Working vars
     @Nullable
     private static BaseActivity currentActivity;
 
@@ -63,13 +62,13 @@ public abstract class BaseActivity
     protected void onResume() {
         super.onResume();
         currentActivity = this;
-        main.onActivityResumed(this);
+//        main.onActivityResumed(this);
     }
 
     @Override
     protected void onPause() {
         super.onPause();
-        main.onActivityPaused(this);
+//        main.onActivityPaused(this);
         currentActivity = null;
     }
 
@@ -154,7 +153,7 @@ public abstract class BaseActivity
                 } else {
                     Log.d(LOG_TAG, "Rodo niezaakceptowane");
 //                    this.finish();
-                    main.exitWithLocationSave(this);
+                    main.exitWithLocationSave();
 //                    util.exitWithLocationSave(this);
                 }
             }

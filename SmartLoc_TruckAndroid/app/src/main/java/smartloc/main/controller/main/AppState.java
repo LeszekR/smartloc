@@ -1,7 +1,6 @@
 package smartloc.main.controller.main;
 
 import android.Manifest;
-import android.app.Activity;
 import android.content.Context;
 import android.location.LocationManager;
 import android.net.ConnectivityManager;
@@ -29,8 +28,12 @@ import smartloc.exceptions.EProdException;
 import smartloc.exceptions.MException;
 import smartloc.features.geofencing.model.GeofStorage;
 import smartloc.features.messages.model.MessagesStorage;
+import smartloc.features.messages.view.ActvMessages;
+import smartloc.features.messages.view.ActvMessagesQuick;
 import smartloc.features.orders.model.Order;
 import smartloc.features.orders.model.OrdersStorage;
+import smartloc.features.orders.view.ActvOrderCurrent;
+import smartloc.features.orders.view.ActvOrdersAll;
 import smartloc.features.tracking.model.LocStorage;
 import smartloc.globals.components.problemList.ProblemArr;
 import smartloc.globals.configuration.Config;
@@ -41,6 +44,7 @@ import smartloc.main.controller.main.mainLoop.EMainTask;
 import smartloc.main.controller.requirements.Permissions;
 import smartloc.main.model.MainStorage;
 import smartloc.main.model.ReqsStorage;
+import smartloc.main.view.ActvMain;
 import smartloc.netGsmComm.controller.sendReceive.sendReceive.ESendNowMode;
 import smartloc.netGsmComm.model.SendStorage;
 import smartloc.netGsmComm.model.packet.PacketToServer;
@@ -536,24 +540,24 @@ public class AppState {
     }
 
     public boolean isMsgsVisible() {
-        return visibilityChecker.isMessagesActivityVisible();
+        return visibilityChecker.isActivityVisible(ActvMessages.class);
     }
 
     public boolean isQuickMsgsVisible() {
-        return visibilityChecker.isQuickMessagesActivityVisible();
+        return visibilityChecker.isActivityVisible(ActvMessagesQuick.class);
     }
 
     public boolean isMainActvVisible() {
-        return visibilityChecker.isMainActivityVisible();
+        return visibilityChecker.isActivityVisible(ActvMain.class);
     }
 
     public boolean isAllOrdersVisible() {
-        return visibilityChecker.isAllOrdersActivityVisible();
+        return visibilityChecker.isActivityVisible(ActvOrdersAll.class);
     }
 
     public boolean isCurrentOrderVisible(int id) {
         // TODO add check for id of the visible order - for now only temporarily it is NOT checked
-        return visibilityChecker.isCurrentOrderActivityVisible();
+        return visibilityChecker.isActivityVisible(ActvOrderCurrent.class);
     }
 
     public boolean isWholeOrdVisible() {
@@ -754,7 +758,7 @@ public class AppState {
         return permissions.isPermissionGranted(permission);
     }
 
-    public boolean isDontAskAgain(Activity activity, String permission) {
+    public boolean isDontAskAgain(String permission) {
         // The system provides the Activity.shouldShowRequestPermissionRationale(String) method.
         // This method returns true if the app has requested this permission previously and
         // the user denied the request. That indicates that you should probably explain to the user
@@ -766,12 +770,12 @@ public class AppState {
             return false;
         else
             return reqsStorage.isPermissionDenied(permission) !=
-                    activity.shouldShowRequestPermissionRationale(permission);
+                    getCurrActivity().shouldShowRequestPermissionRationale(permission);
     }
 
-    public boolean anyDontAskAgain(Activity activity) {
+    public boolean anyDontAskAgain() {
         for (String permission : permissions.APP_PERMISSIONS_REQUIRED_ARR)
-            if (isDontAskAgain(activity, permission))
+            if (isDontAskAgain(permission))
                 return true;
         return false;
     }

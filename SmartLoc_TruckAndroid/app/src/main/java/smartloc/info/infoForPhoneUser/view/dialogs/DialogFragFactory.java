@@ -9,12 +9,14 @@ import javax.inject.Inject;
 
 import androidx.fragment.app.FragmentActivity;
 import lombok.Setter;
+import smartloc.main.controller.main.AppState;
 
 
 public class DialogFragFactory {
 
     private final String TAG = getClass().getSimpleName();
 
+    private final AppState appState;
     private final DialogAlertFactory dialogAlertFactory;
 
     @Setter private View.OnClickListener negativeButtonListener;
@@ -22,13 +24,16 @@ public class DialogFragFactory {
 
 
     @Inject
-    public DialogFragFactory(@NotNull DialogAlertFactory dialogAlertFactory) {
+    public DialogFragFactory(
+            @NotNull AppState appState,
+            @NotNull DialogAlertFactory dialogAlertFactory) {
+        this.appState = appState;
         this.dialogAlertFactory = dialogAlertFactory;
     }
 
 
-    public void info(@NotNull FragmentActivity fragmentActivity, @NotNull String message) {
-        showDialog(fragmentActivity,
+    public void info(@NotNull String message) {
+        showDialog(
                 "INFO",
                 message,
                 DialogParams.builder()
@@ -36,10 +41,11 @@ public class DialogFragFactory {
                         .build());
     }
 
-    public void showDialog(@NotNull FragmentActivity fragmentActivity,
-                           @NotNull String tagType,
+    public void showDialog(@NotNull String tagType,
                            @NotNull String message,
                            @NotNull DialogParams dialogParams) {
+
+        FragmentActivity fragmentActivity = appState.getCurrActivity();
 
         AlertDialog alertDialog = dialogAlertFactory.get(
                 fragmentActivity,

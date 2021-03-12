@@ -9,11 +9,11 @@ import smartloc.info.infoForPhoneUser.controller.problems.EProblem;
 
 class DlgDetails {
 
-    public final EDialog eDialog;
+    public final Dialogs.EDialog eDialog;
     public final ArrayDeque<Object> args;
 
 
-    DlgDetails(@NotNull EDialog eDialog, @NotNull Object... args) {
+    DlgDetails(@NotNull Dialogs.EDialog eDialog, @NotNull Object... args) {
         this.eDialog = eDialog;
         this.args = new ArrayDeque<>(Arrays.asList(args));
     }

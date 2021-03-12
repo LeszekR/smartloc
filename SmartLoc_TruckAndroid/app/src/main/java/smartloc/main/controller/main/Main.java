@@ -146,10 +146,11 @@ public class Main extends Application implements Application.ActivityLifecycleCa
     }
 
     public void onActivityStarted(@NotNull Activity activity) {
-        visibilityChecker.startVisibility((FragmentActivity) activity);
+//        visibilityChecker.startVisibility((FragmentActivity) activity);
     }
 
-    public void onActivityResumed(Activity activity) {
+    public void onActivityResumed(@NotNull Activity activity) {
+        visibilityChecker.startVisibility((FragmentActivity) activity);
 
         // TODO do NOT remove, uncomment and refactor or remove while implementing new check-permissions-etc
         // Permissions, RODO, phone No and Google are checked regularly in Main.triggerUpdateOfEverything()
@@ -163,7 +164,8 @@ public class Main extends Application implements Application.ActivityLifecycleCa
 //        showLastNetworkError(activity);
     }
 
-    public void onActivityPaused(Activity activity) {
+    public void onActivityPaused(@NotNull Activity activity) {
+        visibilityChecker.stopVisibility(activity);
 //        if (dialogFragment != null) {
 //            dialogFragment.dismiss();
 //            dialogFragment = null;
@@ -181,18 +183,17 @@ public class Main extends Application implements Application.ActivityLifecycleCa
     }
 
     @Override
-    public void onActivityStopped(Activity activity) {
-        MyLog.i(TAG, "ACTIVITY STOPPED");
-        visibilityChecker.stopVisibility(activity);
+    public void onActivityStopped(@NotNull Activity activity) {
+//        visibilityChecker.stopVisibility(activity);
     }
 
     @Override
-    public void onActivitySaveInstanceState(Activity activity, Bundle bundle) {
+    public void onActivitySaveInstanceState(@NotNull Activity activity, Bundle bundle) {
         return;
     }
 
     @Override
-    public void onActivityDestroyed(Activity activity) {
+    public void onActivityDestroyed(@NotNull Activity activity) {
         return;
     }
 
@@ -447,7 +448,7 @@ public class Main extends Application implements Application.ActivityLifecycleCa
                         if (task.isSuccessful())
                             tryInitEverythingWhichDependsOnGooglePlayServices();
                         else
-                            exitWithLocationSave(activity);
+                            exitWithLocationSave();
                     }
                 });
     }
@@ -462,7 +463,7 @@ public class Main extends Application implements Application.ActivityLifecycleCa
     }
 
 
-    public void exitWithLocationSave(Activity activity) {
+    public void exitWithLocationSave() {
         eventReport.sendEventPosition(EEventReport.APP_STOP);
         locActivator.disableTracking();
 
@@ -474,11 +475,14 @@ public class Main extends Application implements Application.ActivityLifecycleCa
 //        android.os.Process.killProcess(android.os.Process.myPid());
         //============= Added by Dominik on 05/07/2019 ==========================
         if (Build.VERSION.SDK_INT >= 21) {
-            activity.finishAndRemoveTask();
+            appState.getCurrActivity().finishAndRemoveTask();
+//            activity.finishAndRemoveTask();
         } else if (Build.VERSION.SDK_INT >= 16) {
-            activity.finishAffinity();
+            appState.getCurrActivity().finishAffinity();
+//            activity.finishAffinity();
         } else {
-            ExitActivity.exit(activity);
+            ExitActivity.exit(appState.getCurrActivity());
+//            ExitActivity.exit(activity);
         }
         //=======================================================================
 

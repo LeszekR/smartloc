@@ -22,54 +22,6 @@ class DialogAlertFactory implements DialogInterface.OnClickListener {
     public DialogAlertFactory() {
     }
 
-
-    /**
-     * UTILITY DIALOGS
-     */
-    // =============================================================================================
-//    public void info(@NotNull FragmentActivity fragmentActivity, @NotNull String message) {
-//        show(fragmentActivity, message, DialogParams.builder()
-//                        .txtYes("Ok")
-//                        .build());
-//    }
-//
-//    public boolean okCancel(@NotNull FragmentActivity fragmentActivity,@NotNull String message) {
-//        return show(fragmentActivity, message, DialogParams.builder()
-//                .txtYes("Ok")
-//                .txtCancel("Cancel")
-//                .build()
-//        ) == EResult.YES;
-//    }
-//
-//    public boolean yesNo(@NotNull FragmentActivity fragmentActivity,@NotNull String message) {
-//        return show(fragmentActivity, message, DialogParams.builder()
-//                .txtYes("Yes")
-//                .txtCancel("No")
-//                .build()
-//        ) == EResult.YES;
-//    }
-//
-//    @NotNull
-//    public EResult yesNoCancel(@NotNull FragmentActivity fragmentActivity,@NotNull String message) {
-//        return show(fragmentActivity, message, DialogParams.builder()
-//                .txtYes("Yes")
-//                .txtNo("No")
-//                .txtCancel("Cancel")
-//                .build()
-//        );
-//    }
-//
-//    @NotNull
-//    public EResult show(
-//            @NotNull FragmentActivity fragmentActivity,
-//            @NotNull String message,
-//            @NotNull DialogParams dialogParams) {
-//
-//        eResult = EResult.CANCEL;
-//        get(fragmentActivity, message, dialogParams).show();
-//        return eResult;
-//    }
-
     @NotNull
     public AlertDialog get(
             @NotNull FragmentActivity fragmentActivity,
