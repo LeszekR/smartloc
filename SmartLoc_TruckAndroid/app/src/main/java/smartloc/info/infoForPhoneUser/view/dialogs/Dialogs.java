@@ -581,7 +581,7 @@ public class Dialogs {
     }
 
     private void dlgAskExit() {
-//         throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
+//         throw MException.getAlertDialog(EProdException.UNIMPLEMENTED_METHOD, TAG);
 //
 //        DialogFragFactory exitDialog = dialogFragFactory.newInstance(
 //                stringRes(R.string.dialog_really_quit),

@@ -674,7 +674,7 @@ public class AppState {
         if (wifiInfo == null)
             return false;
 
-        // check if any WiFi network is connected, if so we will get the network ID
+        // check if any WiFi network is connected, if so we will getAlertDialog the network ID
         return wifiInfo.getNetworkId() != -1;
     }
 
