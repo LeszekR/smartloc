@@ -125,7 +125,7 @@ public class ActvMain extends BaseActivity {
     }
 
     public void buttonExitOnClick(View view) {
-        dialogs.askExit();
+        dialogs.askDoExit();
     }
 
 

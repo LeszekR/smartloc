@@ -1,0 +1,30 @@
+package smartloc.info.infoForPhoneUser.view.dialogs;
+
+import org.jetbrains.annotations.NotNull;
+
+import smartloc.exceptions.EProdException;
+import smartloc.exceptions.MException;
+import smartloc.main.controller.main.AppState;
+import smartloc.main.controller.main.Main;
+
+class DialogFrag_InfoZeroCurrOrders extends DialogFrag {
+
+    public DialogFrag_InfoZeroCurrOrders(
+            @NotNull Main main,
+            @NotNull AppState appState,
+            @NotNull Dialogs dialogs) {
+
+        super(main, appState, dialogs);
+    }
+
+    @NotNull
+    DialogParams getDialogParams() {
+//        return DialogParams.builder(
+//                stringRes(R.string....))
+//                .buttonYes(addButtonParams(
+//                        stringRes(R.string....),
+//                        ...)
+//                .build();
+        throw MException.get(EProdException.UNIMPLEMENTED_METHOD, "unimplemented");
+    }
+}

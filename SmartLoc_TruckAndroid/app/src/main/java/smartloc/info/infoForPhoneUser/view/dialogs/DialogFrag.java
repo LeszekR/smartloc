@@ -13,11 +13,12 @@ import smartloc.main.controller.main.Main;
 
 abstract class DialogFrag extends DialogFragment {
 
-    @NotNull abstract DialogParams getDialogParams();
+    @NotNull
+    abstract DialogParams getDialogParams();
 
-    private final Main main;
-    private final AppState appState;
-    private final Dialogs dialogs;
+    protected final Main main;
+    protected final AppState appState;
+    protected final Dialogs dialogs;
 
 
     public DialogFrag(
@@ -45,7 +46,7 @@ abstract class DialogFrag extends DialogFragment {
         dialogs.showNextDialog();
     }
 
-        @NotNull
+    @NotNull
     private static AlertDialog makeAlertDialog(
             @NotNull FragmentActivity fragmentActivity,
             @NotNull DialogParams dialogParams) {

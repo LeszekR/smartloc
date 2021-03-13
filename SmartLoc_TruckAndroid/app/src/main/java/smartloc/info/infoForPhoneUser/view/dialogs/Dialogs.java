@@ -10,12 +10,11 @@ import javax.inject.Singleton;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import lombok.Getter;
-import smartloc.exceptions.EProdException;
-import smartloc.exceptions.MException;
 import smartloc.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.info.infoForPhoneUser.controller.problems.ProblemFixer;
 import smartloc.main.controller.main.AppState;
 import smartloc.main.controller.main.Main;
+import smartloc.main.model.ReqsStorage;
 
 
 @Singleton
@@ -25,47 +24,26 @@ public class Dialogs {
 
     private final Main main;
     private final AppState appState;
-//    private final DialogFragFactory dialogFragFactory;
+    private final ReqsStorage reqsStorage;
     private final ProblemFixer problemFixer;
 
     private final ConcurrentLinkedQueue<DialogFrag> dialogQueue = new ConcurrentLinkedQueue<>();
     @Getter private DialogFrag dlgShowingNow;
-//    @Getter private EDialog dlgShowingNow;
 
 
     @Inject
     public Dialogs(
             @NonNull Main main,
             @NonNull AppState appState,
-//            @NonNull DialogFragFactory dialogFragFactory,
+            @NotNull ReqsStorage reqsStorage,
             @NonNull ProblemFixer problemFixer) {
 
         this.main = main;
         this.appState = appState;
-//        this.dialogFragFactory = dialogFragFactory;
+        this.reqsStorage = reqsStorage;
         this.problemFixer = problemFixer;
     }
 
-//    public enum EDialog {
-//        cantCopyFromUnreadOrd,
-//        askRodo,
-//        askPhoneNo,
-//        infoZeroCurrOrders,
-//        askGetGoogle,
-//        infoAuthStatus,
-//        infoServerStatus,
-//        locTrackerStart,
-//        locTrackerStop,
-//        askEnableTracking,
-//        askEnableNetwork,
-//        askEnableCamera,
-//        askEnableFiles,
-//        askEnableAuth,
-//        askPermission,
-//        askPermissionsAll,
-//        askDoNotExit,
-//        askExit
-//    }
 
     /**
      * Middle-stop between the call <tt>showFragment()</tt> and actual showing the dialog. This method
@@ -101,380 +79,82 @@ public class Dialogs {
         }
     }
 
-//    private void makeAndShowNextDialog(DlgDetails dlgData) {
-//        switch (dlgData.eDialog) {
-//            case cantCopyFromUnreadOrd:
-//                dlgCantCopyFromUnreadOrd();
-//                break;
-//            case askRodo:
-//                dlgAskRodo(dlgData.popBool());
-//                break;
-//            case askPhoneNo:
-//                dlgAskPhoneNo(dlgData.popBool());
-//                break;
-//            case infoZeroCurrOrders:
-//                dlgInfoZeroCurrOrders();
-//                break;
-//            case askGetGoogle:
-//                dlgAskGetGoogle(dlgData.popProblem());
-//                break;
-//            case infoAuthStatus:
-//                dlgInfoAuthStatus(dlgData.popBool(), dlgData.popBool());
-//                break;
-//            case infoServerStatus:
-//                dlgInfoServerStatus(dlgData.popProblemArr(), dlgData.popBool());
-//                break;
-//            case locTrackerStart:
-//                dlgLocTrackerStart();
-//                break;
-//            case locTrackerStop:
-//                dlgLocTrackerStop();
-//                break;
-//            case askEnableTracking:
-//                dlgAskEnableTracking(dlgData.popString(), dlgData.popProblemArr(), dlgData.popBool());
-//                break;
-//            case askEnableNetwork:
-//                dlgAskEnableNetwork(dlgData.popProblemArr());
-//                break;
-//            case askEnableCamera:
-//                dlgAskEnableCamera(dlgData.popProblemArr());
-//                break;
-//            case askEnableFiles:
-//                dlgAskEnableFiles(dlgData.popProblemArr());
-//                break;
-//            case askEnableAuth:
-//                dlgAskEnableAuth(dlgData.popProblemArr(), dlgData.popBool());
-//                break;
-//            case askPermission:
-//                dlgAskPermission(dlgData.popProblem());
-//                break;
-//            case askPermissionsAll:
-//                dlgAskPermissionsAll(dlgData.popProblemArr());
-//                break;
-//            case askDoNotExit:
-//                dlgAskDoNotExit();
-//                break;
-//            case askExit:
-//                dlgAskExit();
-//                break;
-//        }
-//    }
-
 
     // DIALOG SHOWING METHODS
     // =============================================================================================
     public synchronized void cantCopyFromUnreadOrd() {
-        scheduleDialog(new DialogFrag_CantCopyFromUnreadOrd(appState, this));
+        scheduleDialog(new DialogFrag_CantCopyFromUnreadOrd(main, appState, this));
     }
 
     public synchronized void askRodo(boolean hasPhone) {
-        throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
-//        scheduleDialog(...);
+        scheduleDialog(new DialogFrag_AskRodo(main, appState, this, reqsStorage));
     }
 
-    private void dlgAskRodo(boolean hasPhone) {
-        throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
-        //     (already implemented);
-        // BUT_Rodo_accept () {
-        //     MAIN_SERVICE.rodoAccepted;
-        //     THIS.dismissDialog;
-        // BUT_Exit_app_dlgRodo () {
-        //     MAIN_SERVICE.rodoDenied;
-        //     THIS.dismissDialog;
-
-        //        DialogFragFactory fragment = dialogFragm.newInstance(
-        //                getResources().getString(R.string.rodo_notification_message),
-        //                getResources().getString(R.string.buton_back_to_rodo),
-        //                getResources().getString(R.string.button_quit_smartloc)
-        //        );
-        //
-        ////        fragment.setCancelable(false);
-        ////        fragment.setNegativeButtonListener((v) -> {
-        ////            Log.d(LOG_TAG, "RODO notification Back clicked");
-        ////            fragment.dismiss();
-        ////        });
-        //
-        //        fragment.setPositiveButtonListener((v) -> {
-        //            Log.d(LOG_TAG, "RODO notification Quit SmartLoc clicked");
-        //            fragment.dismiss();
-        //            sendResponse(false);
-        //            DlgAskRodoActv.this.finish();
-        ////            Util.exitWithLocationSave();
-        //        });
-    }
-
-
-    // ---------------------------------------------------------------------------------------------
     public synchronized void askPhoneNo(boolean hasPhone) {
-        scheduleDialog(askPhoneNo, hasPhone);
+        scheduleDialog(new DialogFrag_AskPhoneNo(main, appState, this, reqsStorage));
     }
 
-    private void dlgAskPhoneNo(boolean hasPhone) {
-        throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
-        //     (already implemented);
-        //     if not hasPhone
-        //         say: "The phone No is necessary for communication with SmartLoc server.";
-        //     buttons: Ok, Exit app;
-        //     else
-        //         say "If you change the phone number you will have to call the office and ask them to enable registering your phone as new SmartLoc account."
-        //     buttons: Ok, Cancel;
-        // ::PICK_country_code () {
-        // ::WRITE_number () {
-        // BUT_Ok_dlgAskPhone () {
-        //     MAIN_SERVICE.phoneSet (phoneTextView.value);
-        //     THIS.dismissDialog;
-        // BUT_Cancel_dlgAskPhone () {
-        //     THIS.dismissDialog;
-        // BUT_Exit_app_dlgAskPhone () {
-        //     MAIN.exitAsk;
-        //     THIS.dismissDialog;
-    }
-
-
-    // ---------------------------------------------------------------------------------------------
     public synchronized void infoZeroCurrOrders() {
-        scheduleDialog(infoZeroCurrOrders);
+        scheduleDialog(new DialogFrag_InfoZeroCurrOrders(main, appState, this));
     }
 
-    private void dlgInfoZeroCurrOrders() {
-        throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
-        //     say: "You have no current order.";
-    }
-
-
-    // ---------------------------------------------------------------------------------------------
     public synchronized void askGetGoogle(EProblem problem) {
-        scheduleDialog(askGetGoogle, problem);
+        scheduleDialog(new DialogFrag_GetGoogle(main, appState, this));
     }
 
-    private void dlgAskGetGoogle(EProblem problem) {
-        throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
-        //     say : problem.dialogTxt;
-        //     switch problem
-        //     case: GOOGLE_MISSING
-        //         … set positive button text: "Install";
-        //     case: GOOGLE_OFF
-        //         … set positive button text: "Turn it on";
-        // BUT_Install_|_Turn_it_on () {
-        //     problem.fix;
-        //     THIS.dismissDialog;
-        // BUT_Exit_app_dlgAskGetGoogle () {
-        //     MAIN.exitNoAsk;
-        //     THIS.dismissDialog;
-    }
-
-
-    // ---------------------------------------------------------------------------------------------
     public synchronized void infoAuthStatus(boolean hasFireb, boolean hasPass) {
-        scheduleDialog(infoAuthStatus, hasFireb, hasPass);
-    }
-
-    private void dlgInfoAuthStatus(boolean hasFireb, boolean hasPass) {
-        throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
-        //     if hasFireb & hasPass
-        //         say "Smartloc has successfully connected to the server.";
-        //     … show FirebaseView GREEN;
-        //     … show PasswordView GREEN;
-        //     button: Ok;
-        //     else
-        //         say "Wait. Smartloc is establishing connection with the server.";
-        //     … show FirebaseView: hasFireb ?  GREEN : RED;
-        //     … show PasswordView: hasPass ?  GREEN : RED;
-        //     … show "waiting" gif with moving circle etc;
-        //     button: Exit app;
-        // BUT_Ok_dlgInfoAuthStatus () {
-        //     THIS.dismissDialog;
-        // BUT_Exit_app_dlgInfoAuthStatus () {
-        //     MAIN.exitNoAsk;
-        //     THIS.dismissDialog;
+        scheduleDialog(new DialogFrag_InfoAuthStatus(main, appState, this));
     }
 
     public synchronized void infoServerStatus() {
         scheduleDialog(new DialogFrag_InfoServerStatus(main, appState, this));
     }
 
-
-
-    // ---------------------------------------------------------------------------------------------
     public synchronized void locTrackerStart() {
-        scheduleDialog(locTrackerStart);
+        scheduleDialog(new DialogFrag_LocTrackerStart(main, appState, this));
     }
 
-    private void dlgLocTrackerStart() {
-        throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
-        // ::PICK_spinner_LOCSTSART_dlgLocTrackerStart () {
-        //     … set time of restart;
-        // BUT_Start_now_dlgLocTrackerStart () {
-        //     MAIN_SERVICE.mainEnableTracking;
-        //     THIS.dismissDialog;
-        // BUT_Start_later_dlgLocTrackerStart () {
-        //     MAIN_SERVICE.mainSetTrackingDelay (THIS.spinner.value);
-        //     THIS.dismissDialog;
-        // BUT_Cancel_dlgLocTrackerStart () {
-        //     THIS.dismissDialog;
-    }
-
-
-    // ---------------------------------------------------------------------------------------------
     public synchronized void locTrackerStop() {
-        scheduleDialog(locTrackerStop);
+        scheduleDialog(new DialogFrag_LocTrackerStop(main, appState, this));
     }
 
-    private void dlgLocTrackerStop() {
-        throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
-        // ::PICK_spinner_LOCEND_dlgLocTrackerStop () {
-        //     … set time of restart;
-        // BUT_Stop_until_dlgLocTrackerStop () {
-        //     MAIN_SERVICE.mainDisableTracking;
-        //     MAIN_SERVICE.mainSetTrackingDelay (THIS.spinner.value);
-        //     THIS.dismissDialog;
-        // BUT_Cancel_dlgLocTrackerStop () {
-        //     THIS.dismissDialog;
-    }
-
-
-    // ---------------------------------------------------------------------------------------------
     public synchronized void askEnableTracking(@NotNull String txt, @Nullable EProblem[] problems, boolean butStop) {
-        scheduleDialog(askEnableTracking, txt, problems, butStop);
-    }
-
-    private void dlgAskEnableTracking(@NotNull String txt, @Nullable EProblem[] problems, boolean withButStop) {
-        throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
-        //     if butStop
-        //         ... add button Stop tracking to existing implementation …;
-        //     … initially set button text: "Cancel"\;
-        //     MAIN.showProblemList (txt, problems);
-        // // Fix () {
-        //     // (… each PROBLEM_LIST_FRAG has Fix button);
-        // if … all problems are solved … () {
-        //     … say: "Tracking can be turned on now.";
-        //     … change button text from Cancel to Ok;
-        //     THIS.dismissDialog;
-        // BUT_Stop_tracking () {
-        //     MAIN.showLocStopDlg;
-        //     THIS.dismissDialog;
-        //     // … come back here if INFO.askLocTrackerStart.cancel;
-        // BUT_Cancel_/_Ok_dlgAskEnableTracking () {
-        //     THIS.dismissDialog;
-
-//        DialogFragFactory dialogFragFactory = dialogFragFactory.newInstance(
-//                getResources().getString(R.string.dialog_tracking_on_prompt),
-//                getResources().getString(R.string.button_no),
-//                getResources().getString(R.string.button_yes));
-//        dialogFragFactory.setPositiveButtonListener(v -> {
-//                    trackingAutoActivator.disable();
-//                    locActivator.enableTracking(null);
-//                    dialogFragFactory.dismiss();
-//                }
-//        );
-//        dialogFragFactory.setCancelable(true);
-////            dialogFragFactory.setNegativeButtonListener(v -> dialogFragFactory.dismiss());
-//        dialogFragFactory.show(getSupportFragmentManager(), DIALOG_TURN_TRACKING_ON_TAG);
-
+        scheduleDialog(new DialogFrag_AskEnableTracking(main, appState, this));
     }
 
 
     // DIALOGS ASKING TO FIX PROBLEMS
     // =============================================================================================
     public synchronized void askEnableNetwork(EProblem[] problems) {
-        scheduleDialog(askEnableNetwork, problems);
+        scheduleDialog(new DialogFrag_AskEnableNetwork(main, appState, this));
     }
 
-    private void dlgAskEnableNetwork(EProblem[] problems) {
-        throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
-        //     THIS.askFixProblems( null,"SmarLoc needs network to communicate with server but it is off because of the following problems:",problems[]);
-    }
-
-
-    // ---------------------------------------------------------------------------------------------
     public synchronized void askEnableCamera(EProblem[] problems) {
-        scheduleDialog(askEnableCamera, problems);
+        scheduleDialog(new DialogFrag_AskEnableCamera(main, appState, this));
     }
 
-    private void dlgAskEnableCamera(EProblem[] problems) {
-        throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
-        //     THIS.askFixProblems( null,"To add new photo now you must fix the following  problems:",problems[]);
-    }
-
-
-    // ---------------------------------------------------------------------------------------------
     public synchronized void askEnableFiles(EProblem[] problems) {
-        scheduleDialog(askEnableFiles, problems);
+        scheduleDialog(new DialogFrag_AskEnableFiles(main, appState, this));
     }
 
-    private void dlgAskEnableFiles(EProblem[] problems) {
-        throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
-        //     // THIS.askFixProblems( null,"To add photo from gallery now you must fix the following  problems:",problems[]);
-    }
-
-
-    // ---------------------------------------------------------------------------------------------
     public synchronized void askEnableAuth(EProblem[] problems, boolean hasFirebase) {
-        scheduleDialog(askEnableAuth, problems, hasFirebase);
+        scheduleDialog(new DialogFrag_AskEnableAuth(main, appState, this));
     }
 
-    private void dlgAskEnableAuth(EProblem[] problems, boolean hasFirebase) {
-        throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
-        //     if hasFirebase
-        //         THIS.askFixProblems( null,"Password needs to be received from server but to make it possible you must fix the following problems:",problems[]);
-        //     else
-        //         THIS.askFixProblems( null,"Firebase id (from Google) and password (from server) have to be obtained - to make it possible now ou must fix the following problems:",problems[]);
-    }
-
-
-    // ---------------------------------------------------------------------------------------------
     public synchronized void askPermission(EProblem permissionProblem) {
-        scheduleDialog(askPermission, permissionProblem);
+        scheduleDialog(new DialogFrag_AskPermission(main, appState, this));
     }
 
-    private void dlgAskPermission(EProblem permissionProblem) {
-        throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
-    }
-
-
-    // ---------------------------------------------------------------------------------------------
     public synchronized void askPermissionsAll(EProblem[] permissionProblems) {
-        scheduleDialog(askPermissionsAll, permissionProblems);
+        scheduleDialog(new DialogFrag_AskPermissionsAll(main, appState, this));
     }
 
-    private void dlgAskPermissionsAll(EProblem[] permissionProblems) {
-        //     THIS.askFixProblems(permissionProblem.dialogTxt, problems[permissionProblem]);
+    public synchronized void askDoExit() {
+        scheduleDialog(new DialogFrag_AskDoExit(main, appState, this));
+    }
 
-        if (!appState.anyDontAskAgain()) {
-            throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
-            //            dialogFragment = dialogFragm.newInstance(
-//                    getResources().getString(R.string.permissions_explanation_dialog_message),
-//                    getResources().getString(R.string.button_quit_smartloc),
-//                    getResources().getString(R.string.permissions_explanation_dialog_positive_button_text)
-//            );
-//            dialogFragment.setPositiveButtonListener(v -> {
-//                permissions.grantPermissions(activity, permissions.getMissingPermissions());
-//                dialogFragment.dismiss();
-//            });
-//            dialogFragment.setNegativeButtonListener(v -> exitWithLocationSave(dialogFragment.getActivity()));
-//
-////            dialogFragment.setCancelable(false);
-//            dialogFragment.show(baseActivity.getSupportFragmentManager(), DIALOG_TAG);
-
-        } else {
-            throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
-//            dialogFragment = dialogFragm.newInstance(
-//                    getResources().getString(R.string.disabled_permission_dialog_message),
-//                    getResources().getString(R.string.button_quit_smartloc),
-//                    getResources().getString(R.string.disabled_permission_positive_button_text)
-//            );
-//            dialogFragment.setPositiveButtonListener(v -> {
-//                dialogFragment.dismiss();
-//                Intent intent = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
-//                        Uri.fromParts("package", getPackageName(), null));
-//                intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-//                startActivity(intent);
-//            });
-//            dialogFragment.setNegativeButtonListener(v -> exitWithLocationSave(dialogFragment.getActivity()));
-//
-////            dialogFragment.setCancelable(false);
-//            dialogFragment.show(baseActivity.getSupportFragmentManager(), DIALOG_TAG);
-        }
+    public synchronized void askDoNotExit() {
+        scheduleDialog(new DialogFrag_AskDoNotExit(main, appState, this));
     }
 
 
@@ -498,27 +178,6 @@ public class Dialogs {
         //     THIS.dismissDialog;
     }
 
-
-    public synchronized void askDoNotExit() {
-        throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
-//        scheduleDialog(...);
-    }
-
-    private void dlgAskDoNotExit() {
-        throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
-        //     … say: "You have order under way, you are obliged to keep SmartLoc runing. Do you oconfirm exit?";
-        // BUT_Exit_dlgAskDoNotExit () {
-        //     MAIN.exitNoAsk;
-        //     THIS.dismissDialog;
-        // BUT_Cancel_dlgAskDoNotExit () {
-        //     THIS.dismissDialog;
-    }
-
-
-    // ---------------------------------------------------------------------------------------------
-    public synchronized void askExit() {
-        scheduleDialog(askExit);
-    }
 
 
 

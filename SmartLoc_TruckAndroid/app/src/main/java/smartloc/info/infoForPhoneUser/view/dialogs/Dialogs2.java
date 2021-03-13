@@ -24,7 +24,7 @@
 //import static smartloc.info.infoForPhoneUser.view.dialogs.Dialogs.EDialog.askEnableFiles;
 //import static smartloc.info.infoForPhoneUser.view.dialogs.Dialogs.EDialog.askEnableNetwork;
 //import static smartloc.info.infoForPhoneUser.view.dialogs.Dialogs.EDialog.askEnableTracking;
-//import static smartloc.info.infoForPhoneUser.view.dialogs.Dialogs.EDialog.askExit;
+//import static smartloc.info.infoForPhoneUser.view.dialogs.Dialogs.EDialog.askDoExit;
 //import static smartloc.info.infoForPhoneUser.view.dialogs.Dialogs.EDialog.askGetGoogle;
 //import static smartloc.info.infoForPhoneUser.view.dialogs.Dialogs.EDialog.askPermission;
 //import static smartloc.info.infoForPhoneUser.view.dialogs.Dialogs.EDialog.askPermissionsAll;
@@ -83,7 +83,7 @@
 //        askPermission,
 //        askPermissionsAll,
 //        askDoNotExit,
-//        askExit
+//        askDoExit
 //    }
 //
 //    /**
@@ -177,7 +177,7 @@
 //            case askDoNotExit:
 //                dlgAskDoNotExit();
 //                break;
-//            case askExit:
+//            case askDoExit:
 //                dlgAskExit();
 //                break;
 //        }
@@ -576,8 +576,8 @@
 //
 //
 //    // ---------------------------------------------------------------------------------------------
-//    public synchronized void askExit() {
-//        scheduleDialog(askExit);
+//    public synchronized void askDoExit() {
+//        scheduleDialog(askDoExit);
 //    }
 //
 //    private void dlgAskExit() {

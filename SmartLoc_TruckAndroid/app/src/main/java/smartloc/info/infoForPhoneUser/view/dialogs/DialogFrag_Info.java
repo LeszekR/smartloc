@@ -7,11 +7,11 @@ import smartloc.main.controller.main.Main;
 
 import static smartloc.info.infoForPhoneUser.view.dialogs.DialogParams.addButtonParams;
 
-class DialogFragInfo extends DialogFrag {
+class DialogFrag_Info extends DialogFrag {
 
     private final String message;
 
-    public DialogFragInfo(
+    public DialogFrag_Info(
             @NotNull Main main,
             @NotNull AppState appState,
             @NotNull Dialogs dialogs,
