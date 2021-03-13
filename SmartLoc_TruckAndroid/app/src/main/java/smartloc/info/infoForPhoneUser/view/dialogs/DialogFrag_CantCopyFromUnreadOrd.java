@@ -1,0 +1,46 @@
+package smartloc.info.infoForPhoneUser.view.dialogs;
+
+import org.jetbrains.annotations.NotNull;
+
+import smartloc.exceptions.EProdException;
+import smartloc.exceptions.MException;
+import smartloc.main.controller.main.AppState;
+import smartloc.main.controller.main.Main;
+
+class DialogFrag_CantCopyFromUnreadOrd extends DialogFrag {
+
+    public DialogFrag_CantCopyFromUnreadOrd(
+            @NotNull Main main,
+            @NotNull AppState appState,
+            @NotNull Dialogs dialogs) {
+
+        super(main, appState, dialogs);
+    }
+
+    @NotNull
+    DialogParams getDialogParams() {
+        throw MException.get(EProdException.UNIMPLEMENTED_METHOD, "unimplemented");
+//        return DialogParams.builder(...)
+//                .build();
+    }
+
+    private void dlgCantCopyFromUnreadOrd() {
+        //     "To be able to copy coords read the whole order first.";
+        // BUT_Ok_dlgCantCopy () {
+        //     THIS.dismissDialog;
+        // }
+
+//        DialogFragFactory fragment = dialogFragFactory.newInstance(
+//                activity.getResources().getString(R.string.dialog_read_order_before_copying_coordinates),
+//                null,
+//                activity.getResources().getString(R.string.button_ok)
+//        );
+//
+////                fragment.setCancelable(false);
+//
+//        fragment.setPositiveButtonListener(v -> fragment.dismiss());
+//
+//        fragment.show(activity.getSupportFragmentManager(), "CURRENT_ORDER");
+    }
+
+}

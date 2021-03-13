@@ -16,26 +16,6 @@ import smartloc.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.info.infoForPhoneUser.controller.problems.ProblemFixer;
 import smartloc.main.controller.main.AppState;
 import smartloc.main.controller.main.Main;
-import smartloc.truckPhone.R;
-
-import static smartloc.info.infoForPhoneUser.view.dialogs.Dialogs.EDialog.askDoNotExit;
-import static smartloc.info.infoForPhoneUser.view.dialogs.Dialogs.EDialog.askEnableAuth;
-import static smartloc.info.infoForPhoneUser.view.dialogs.Dialogs.EDialog.askEnableCamera;
-import static smartloc.info.infoForPhoneUser.view.dialogs.Dialogs.EDialog.askEnableFiles;
-import static smartloc.info.infoForPhoneUser.view.dialogs.Dialogs.EDialog.askEnableNetwork;
-import static smartloc.info.infoForPhoneUser.view.dialogs.Dialogs.EDialog.askEnableTracking;
-import static smartloc.info.infoForPhoneUser.view.dialogs.Dialogs.EDialog.askExit;
-import static smartloc.info.infoForPhoneUser.view.dialogs.Dialogs.EDialog.askGetGoogle;
-import static smartloc.info.infoForPhoneUser.view.dialogs.Dialogs.EDialog.askPermission;
-import static smartloc.info.infoForPhoneUser.view.dialogs.Dialogs.EDialog.askPermissionsAll;
-import static smartloc.info.infoForPhoneUser.view.dialogs.Dialogs.EDialog.askPhoneNo;
-import static smartloc.info.infoForPhoneUser.view.dialogs.Dialogs.EDialog.askRodo;
-import static smartloc.info.infoForPhoneUser.view.dialogs.Dialogs.EDialog.cantCopyFromUnreadOrd;
-import static smartloc.info.infoForPhoneUser.view.dialogs.Dialogs.EDialog.infoAuthStatus;
-import static smartloc.info.infoForPhoneUser.view.dialogs.Dialogs.EDialog.infoServerStatus;
-import static smartloc.info.infoForPhoneUser.view.dialogs.Dialogs.EDialog.infoZeroCurrOrders;
-import static smartloc.info.infoForPhoneUser.view.dialogs.Dialogs.EDialog.locTrackerStart;
-import static smartloc.info.infoForPhoneUser.view.dialogs.Dialogs.EDialog.locTrackerStop;
 
 
 @Singleton
@@ -45,55 +25,54 @@ public class Dialogs {
 
     private final Main main;
     private final AppState appState;
-    private final DialogFragFactory dialogFragFactory;
+//    private final DialogFragFactory dialogFragFactory;
     private final ProblemFixer problemFixer;
 
-    private final ConcurrentLinkedQueue<DlgDetails> dialogQueue = new ConcurrentLinkedQueue<>();
-    @Getter private EDialog dlgShowingNow;
+    private final ConcurrentLinkedQueue<DialogFrag> dialogQueue = new ConcurrentLinkedQueue<>();
+    @Getter private DialogFrag dlgShowingNow;
+//    @Getter private EDialog dlgShowingNow;
 
 
     @Inject
     public Dialogs(
             @NonNull Main main,
             @NonNull AppState appState,
-            @NonNull DialogFragFactory dialogFragFactory,
+//            @NonNull DialogFragFactory dialogFragFactory,
             @NonNull ProblemFixer problemFixer) {
 
         this.main = main;
         this.appState = appState;
-        this.dialogFragFactory = dialogFragFactory;
+//        this.dialogFragFactory = dialogFragFactory;
         this.problemFixer = problemFixer;
     }
 
-    public enum EDialog {
-        cantCopyFromUnreadOrd,
-        askRodo,
-        askPhoneNo,
-        infoZeroCurrOrders,
-        askGetGoogle,
-        infoAuthStatus,
-        infoServerStatus,
-        locTrackerStart,
-        locTrackerStop,
-        askEnableTracking,
-        askEnableNetwork,
-        askEnableCamera,
-        askEnableFiles,
-        askEnableAuth,
-        askPermission,
-        askPermissionsAll,
-        askDoNotExit,
-        askExit
-    }
+//    public enum EDialog {
+//        cantCopyFromUnreadOrd,
+//        askRodo,
+//        askPhoneNo,
+//        infoZeroCurrOrders,
+//        askGetGoogle,
+//        infoAuthStatus,
+//        infoServerStatus,
+//        locTrackerStart,
+//        locTrackerStop,
+//        askEnableTracking,
+//        askEnableNetwork,
+//        askEnableCamera,
+//        askEnableFiles,
+//        askEnableAuth,
+//        askPermission,
+//        askPermissionsAll,
+//        askDoNotExit,
+//        askExit
+//    }
 
     /**
      * Middle-stop between the call <tt>showFragment()</tt> and actual showing the dialog. This method
      * guards multithreaded access to <tt>Dialogs</tt> queueing dialog requests and showing
      * them one-after-another in FIFO.
      *
-     * @param eDialog enum identifying the requested dialog
-     * @param args    optional args required to show given dialog, Nullable, the args types and quantity
-     *                must exactly match requirements of give dialog
+     * @param dialogFrag DialogFrag implementation to be shown
      */
     // TODO test when queue empty - getDialogDeque() returns empty
     // TODO test when queue empty - dialog is shown immediately
@@ -101,13 +80,11 @@ public class Dialogs {
     // TODO test when queue NOT empty
     //  - dialog is NOT shown immediately
     //  - is shown when all previous dialogs have been shown and dismissed
-    private void scheduleDialog(@NonNull EDialog eDialog, @Nullable Object... args) {
-        DlgDetails dlgDetails = new DlgDetails(eDialog, args);
-
+    private void scheduleDialog(@NonNull DialogFrag dialogFrag) {
         if (dialogQueue.size() == 0)
-            makeAndShowNextDialog(dlgDetails);
+            dialogFrag.showDialog();
         else
-            dialogQueue.add(dlgDetails);
+            dialogQueue.add(dialogFrag);
     }
 
     /**
@@ -118,102 +95,81 @@ public class Dialogs {
         if (dialogQueue.isEmpty())
             dlgShowingNow = null;
         else {
-            DlgDetails dlgDetails = dialogQueue.poll();
-            dlgShowingNow = dlgDetails.eDialog;
-            makeAndShowNextDialog(dlgDetails);
+            DialogFrag dialogFrag = dialogQueue.poll();
+            dlgShowingNow = dialogFrag;
+            dialogFrag.showDialog();
         }
     }
 
-    private void makeAndShowNextDialog(DlgDetails dlgData) {
-        switch (dlgData.eDialog) {
-            case cantCopyFromUnreadOrd:
-                dlgCantCopyFromUnreadOrd();
-                break;
-            case askRodo:
-                dlgAskRodo(dlgData.popBool());
-                break;
-            case askPhoneNo:
-                dlgAskPhoneNo(dlgData.popBool());
-                break;
-            case infoZeroCurrOrders:
-                dlgInfoZeroCurrOrders();
-                break;
-            case askGetGoogle:
-                dlgAskGetGoogle(dlgData.popProblem());
-                break;
-            case infoAuthStatus:
-                dlgInfoAuthStatus(dlgData.popBool(), dlgData.popBool());
-                break;
-            case infoServerStatus:
-                dlgInfoServerStatus(dlgData.popProblemArr(), dlgData.popBool());
-                break;
-            case locTrackerStart:
-                dlgLocTrackerStart();
-                break;
-            case locTrackerStop:
-                dlgLocTrackerStop();
-                break;
-            case askEnableTracking:
-                dlgAskEnableTracking(dlgData.popString(), dlgData.popProblemArr(), dlgData.popBool());
-                break;
-            case askEnableNetwork:
-                dlgAskEnableNetwork(dlgData.popProblemArr());
-                break;
-            case askEnableCamera:
-                dlgAskEnableCamera(dlgData.popProblemArr());
-                break;
-            case askEnableFiles:
-                dlgAskEnableFiles(dlgData.popProblemArr());
-                break;
-            case askEnableAuth:
-                dlgAskEnableAuth(dlgData.popProblemArr(), dlgData.popBool());
-                break;
-            case askPermission:
-                dlgAskPermission(dlgData.popProblem());
-                break;
-            case askPermissionsAll:
-                dlgAskPermissionsAll(dlgData.popProblemArr());
-                break;
-            case askDoNotExit:
-                dlgAskDoNotExit();
-                break;
-            case askExit:
-                dlgAskExit();
-                break;
-        }
-    }
+//    private void makeAndShowNextDialog(DlgDetails dlgData) {
+//        switch (dlgData.eDialog) {
+//            case cantCopyFromUnreadOrd:
+//                dlgCantCopyFromUnreadOrd();
+//                break;
+//            case askRodo:
+//                dlgAskRodo(dlgData.popBool());
+//                break;
+//            case askPhoneNo:
+//                dlgAskPhoneNo(dlgData.popBool());
+//                break;
+//            case infoZeroCurrOrders:
+//                dlgInfoZeroCurrOrders();
+//                break;
+//            case askGetGoogle:
+//                dlgAskGetGoogle(dlgData.popProblem());
+//                break;
+//            case infoAuthStatus:
+//                dlgInfoAuthStatus(dlgData.popBool(), dlgData.popBool());
+//                break;
+//            case infoServerStatus:
+//                dlgInfoServerStatus(dlgData.popProblemArr(), dlgData.popBool());
+//                break;
+//            case locTrackerStart:
+//                dlgLocTrackerStart();
+//                break;
+//            case locTrackerStop:
+//                dlgLocTrackerStop();
+//                break;
+//            case askEnableTracking:
+//                dlgAskEnableTracking(dlgData.popString(), dlgData.popProblemArr(), dlgData.popBool());
+//                break;
+//            case askEnableNetwork:
+//                dlgAskEnableNetwork(dlgData.popProblemArr());
+//                break;
+//            case askEnableCamera:
+//                dlgAskEnableCamera(dlgData.popProblemArr());
+//                break;
+//            case askEnableFiles:
+//                dlgAskEnableFiles(dlgData.popProblemArr());
+//                break;
+//            case askEnableAuth:
+//                dlgAskEnableAuth(dlgData.popProblemArr(), dlgData.popBool());
+//                break;
+//            case askPermission:
+//                dlgAskPermission(dlgData.popProblem());
+//                break;
+//            case askPermissionsAll:
+//                dlgAskPermissionsAll(dlgData.popProblemArr());
+//                break;
+//            case askDoNotExit:
+//                dlgAskDoNotExit();
+//                break;
+//            case askExit:
+//                dlgAskExit();
+//                break;
+//        }
+//    }
 
 
     // DIALOG SHOWING METHODS
     // =============================================================================================
     public synchronized void cantCopyFromUnreadOrd() {
-        scheduleDialog(cantCopyFromUnreadOrd);
+        scheduleDialog(new DialogFrag_CantCopyFromUnreadOrd(appState, this));
     }
 
-    private void dlgCantCopyFromUnreadOrd() {
-        throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
-        //     "To be able to copy coords read the whole order first.";
-        // BUT_Ok_dlgCantCopy () {
-        //     THIS.dismissDialog;
-        // }
-
-//        DialogFragFactory fragment = dialogFragFactory.newInstance(
-//                activity.getResources().getString(R.string.dialog_read_order_before_copying_coordinates),
-//                null,
-//                activity.getResources().getString(R.string.button_ok)
-//        );
-//
-////                fragment.setCancelable(false);
-//
-//        fragment.setPositiveButtonListener(v -> fragment.dismiss());
-//
-//        fragment.show(activity.getSupportFragmentManager(), "CURRENT_ORDER");
-    }
-
-
-    // ---------------------------------------------------------------------------------------------
     public synchronized void askRodo(boolean hasPhone) {
-        scheduleDialog(askRodo, hasPhone);
+        throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
+//        scheduleDialog(...);
     }
 
     private void dlgAskRodo(boolean hasPhone) {
@@ -333,23 +289,10 @@ public class Dialogs {
         //     THIS.dismissDialog;
     }
 
-
-    // ---------------------------------------------------------------------------------------------
-    public synchronized void infoServerStatus(@Nullable EProblem[] problems, boolean isLong) {
-        scheduleDialog(infoServerStatus, problems, isLong);
+    public synchronized void infoServerStatus() {
+        scheduleDialog(new DialogFrag_InfoServerStatus(main, appState, this));
     }
 
-    private void dlgInfoServerStatus(@Nullable EProblem[] problems, boolean isLong) {
-        if (problems == null)
-            dialogFragFactory.info("Server connection is ok");
-        else if (!isLong)
-            //         THIS.askFixProblems( "Server is unreachable. Please fix the following problems:",problems[]);
-            //     else
-            //         serverOutTime = now() - STORAGE.getTimeServerLost;
-            //         THIS.askFixProblems("Server has been unrechable for [serverOutTime] hrs now. There may be undelivered msgs. To make sure you do not miss anything please fix the following problems:",problems[]);
-
-            throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
-    }
 
 
     // ---------------------------------------------------------------------------------------------
@@ -556,12 +499,9 @@ public class Dialogs {
     }
 
 
-    // ----------------------------------------------------------------------------------------------
-
-
-    // ---------------------------------------------------------------------------------------------
     public synchronized void askDoNotExit() {
-        scheduleDialog(askDoNotExit);
+        throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
+//        scheduleDialog(...);
     }
 
     private void dlgAskDoNotExit() {
@@ -580,31 +520,6 @@ public class Dialogs {
         scheduleDialog(askExit);
     }
 
-    private void dlgAskExit() {
-//         throw MException.getAlertDialog(EProdException.UNIMPLEMENTED_METHOD, TAG);
-//
-//        DialogFragFactory exitDialog = dialogFragFactory.newInstance(
-//                stringRes(R.string.dialog_really_quit),
-//                stringRes(R.string.button_back),
-//                stringRes(R.string.button_quit_smartloc)
-//        );
-//
-//        exitDialog.setPositiveButtonListener(v -> {
-//            main.exitWithLocationSave(fragmentActivity);
-//        });
-//
-//        exitDialog.show(fragmentActivity.getSupportFragmentManager(), "Smartloc_exit");
-
-        dialogFragFactory.showDialog(
-                "ASK_EXIT",
-                stringRes(R.string.dialog_really_quit),
-                DialogParams.builder()
-                        .txtCancel(stringRes(R.string.button_back))
-                        .txtYes(stringRes(R.string.button_quit_smartloc))
-                        .listenerYes((dialog, which) -> main.exitWithLocationSave())
-                        .build()
-        );
-    }
 
 
     // OLD METHODS - REVIEW THEM
@@ -700,10 +615,4 @@ public class Dialogs {
 //
 //        gpsDialog.show(fragmentActivity.getSupportFragmentManager(), TAG);
 //    }
-
-    @NotNull
-    private String stringRes(int p) {
-        return main.getResources().getString(p);
-    }
-
 }

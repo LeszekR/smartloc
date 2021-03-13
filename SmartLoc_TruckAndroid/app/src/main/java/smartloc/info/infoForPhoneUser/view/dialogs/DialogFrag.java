@@ -8,26 +8,86 @@ import org.jetbrains.annotations.NotNull;
 
 import androidx.fragment.app.DialogFragment;
 import androidx.fragment.app.FragmentActivity;
+import smartloc.main.controller.main.AppState;
+import smartloc.main.controller.main.Main;
 
-public class DialogFrag extends DialogFragment {
+abstract class DialogFrag extends DialogFragment {
+
+    @NotNull abstract DialogParams getDialogParams();
+
+    private final Main main;
+    private final AppState appState;
+    private final Dialogs dialogs;
 
 
-    private final AlertDialog alertDialog;
+    public DialogFrag(
+            @NotNull Main main,
+            @NotNull AppState appState,
+            @NotNull Dialogs dialogs) {
 
-    public DialogFrag(@NotNull AlertDialog alertDialog) {
-        this.alertDialog = alertDialog;
+        this.main = main;
+        this.dialogs = dialogs;
+        this.appState = appState;
     }
 
     @NotNull
     @Override
     public Dialog onCreateDialog(Bundle savedInstanceState) {
         super.onCreateDialog(savedInstanceState);
+        return makeAlertDialog(
+                appState.getCurrActivity(),
+                getDialogParams());
+    }
+
+    @Override
+    public void onDestroy() {
+        super.onDestroy();
+        dialogs.showNextDialog();
+    }
+
+        @NotNull
+    private static AlertDialog makeAlertDialog(
+            @NotNull FragmentActivity fragmentActivity,
+            @NotNull DialogParams dialogParams) {
+
+        AlertDialog.Builder builder = new AlertDialog.Builder(fragmentActivity);
+
+        if (dialogParams.view == null)
+            builder.setMessage(dialogParams.message);
+        else {
+            builder.setTitle(dialogParams.message);
+            builder.setView(dialogParams.view);
+        }
+
+        builder.setPositiveButton(
+                dialogParams.buttonYes.caption,
+                dialogParams.buttonYes.listener);
+
+        if (dialogParams.buttonNo != null)
+            builder.setNeutralButton(
+                    dialogParams.buttonNo.caption,
+                    dialogParams.buttonNo.listener);
+
+        if (dialogParams.buttonCancel != null)
+            builder.setNegativeButton(
+                    dialogParams.buttonCancel.caption,
+                    dialogParams.buttonCancel.listener);
+
+        AlertDialog alertDialog = builder.create();
+        alertDialog.setCancelable(dialogParams.cancelable);
+
         return alertDialog;
     }
 
-    public void showFragment(@NotNull FragmentActivity fragmentActivity,  @NotNull String tagType) {
+    public void showDialog() {
         super.show(
-                fragmentActivity.getSupportFragmentManager(),
-                "DialogAlertTag_" + tagType);
+                appState.getCurrActivity().getSupportFragmentManager(),
+                this.getClass().getSimpleName());
+    }
+
+
+    @NotNull
+    protected String stringRes(int p) {
+        return main.getResources().getString(p);
     }
 }
