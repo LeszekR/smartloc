@@ -28,16 +28,14 @@ import smartloc.globals.configuration.Config;
 import smartloc.globals.utils.GlobalJavascriptInterface;
 import smartloc.globals.utils.Util;
 import smartloc.globals.utils.UtilsTime;
-import smartloc.main.controller.main.VisibilityChecker;
 import smartloc.info.infoForPhoneUser.controller.Info;
 import smartloc.info.infoForPhoneUser.controller.problems.ProblemFixer;
 import smartloc.info.infoForPhoneUser.controller.reminders.Reminders;
-import smartloc.info.infoForPhoneUser.view.dialogs.DlgAskPhoneFrag;
-import smartloc.info.infoForPhoneUser.view.dialogs.DlgAskRodoActv;
 import smartloc.info.infoForPhoneUser.view.dialogs.DlgLocTrackerStartFrag;
 import smartloc.info.infoForServer.EventReport;
 import smartloc.main.controller.main.AppState;
 import smartloc.main.controller.main.Main;
+import smartloc.main.controller.main.VisibilityChecker;
 import smartloc.main.controller.main.mainLoop.MainLoop;
 import smartloc.main.controller.main.mainLoop.MainLoopEngine;
 import smartloc.main.controller.requirements.AuthenticationChecker;
@@ -61,9 +59,9 @@ import smartloc.netGsmComm.controller.sendReceive.sendReceiveRaw.rawNetwork.RawS
 import smartloc.netGsmComm.controller.sendReceive.sendReceiveRaw.rawSms.RawSenderSms;
 import smartloc.netGsmComm.model.SendStorage;
 import smartloc.netGsmComm.model.packet.CompositePacketFactory;
+import smartloc.netGsmComm.model.packet.PacketFromServerFactory;
 import smartloc.netGsmComm.model.packet.PacketToServerUtil;
 import smartloc.netGsmComm.model.packetFromServerHandlers.PacketFromServerHandlerBox;
-import smartloc.netGsmComm.model.packet.PacketFromServerFactory;
 import smartloc.netGsmComm.model.packetFromServerHandlers.PacketFromServerHandler_Activation;
 import smartloc.netGsmComm.model.packetFromServerHandlers.PacketFromServerHandler_ConfirmedMessageReception;
 import smartloc.netGsmComm.model.packetFromServerHandlers.PacketFromServerHandler_ConfirmedMessageView;
@@ -183,7 +181,5 @@ public interface AppGraph {
     void inject(ActvOrdersAll actvOrdersAll);
     void inject(ActvDebug actvDebug);
     void inject(DlgLocTrackerStartFrag dlgLocTrackerStartFrag);
-    void inject(DlgAskPhoneFrag dlgAskPhoneFrag);
     void inject(ActvProblemList actvProblemList);
-    void inject(DlgAskRodoActv dlgAskRodoActv);
 }

@@ -7,7 +7,7 @@ import smartloc.exceptions.MException;
 import smartloc.main.controller.main.AppState;
 import smartloc.main.controller.main.Main;
 
-class DialogFrag_InfoZeroCurrOrders extends DialogFrag {
+public class DialogFrag_InfoZeroCurrOrders extends DialogFrag {
 
     public DialogFrag_InfoZeroCurrOrders(
             @NotNull Main main,
@@ -18,7 +18,7 @@ class DialogFrag_InfoZeroCurrOrders extends DialogFrag {
     }
 
     @NotNull
-    DialogParams getDialogParams() {
+    DialogParams makeDialogParams() {
 //        return DialogParams.builder(
 //                stringRes(R.string....))
 //                .buttonYes(addButtonParams(

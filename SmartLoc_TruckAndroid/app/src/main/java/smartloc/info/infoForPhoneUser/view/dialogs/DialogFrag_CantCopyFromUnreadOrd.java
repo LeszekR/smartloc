@@ -7,7 +7,7 @@ import smartloc.exceptions.MException;
 import smartloc.main.controller.main.AppState;
 import smartloc.main.controller.main.Main;
 
-class DialogFrag_CantCopyFromUnreadOrd extends DialogFrag {
+public class DialogFrag_CantCopyFromUnreadOrd extends DialogFrag {
 
     public DialogFrag_CantCopyFromUnreadOrd(
             @NotNull Main main,
@@ -18,7 +18,7 @@ class DialogFrag_CantCopyFromUnreadOrd extends DialogFrag {
     }
 
     @NotNull
-    DialogParams getDialogParams() {
+    DialogParams makeDialogParams() {
         throw MException.get(EProdException.UNIMPLEMENTED_METHOD, "unimplemented");
 //        return DialogParams.builder(...)
 //                .build();

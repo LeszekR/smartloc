@@ -8,7 +8,7 @@ import smartloc.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.main.controller.main.AppState;
 import smartloc.main.controller.main.Main;
 
-class DialogFrag_GetGoogle extends DialogFrag {
+public class DialogFrag_GetGoogle extends DialogFrag {
 
     public DialogFrag_GetGoogle(
             @NotNull Main main,
@@ -19,7 +19,7 @@ class DialogFrag_GetGoogle extends DialogFrag {
     }
 
     @NotNull
-    DialogParams getDialogParams() {
+    DialogParams makeDialogParams() {
         //     say : problem.dialogTxt;
         //     switch problem
         //     case: GOOGLE_MISSING

@@ -16,7 +16,6 @@ import smartloc.globals.configuration.Config;
 import smartloc.globals.configuration.StringConstants;
 import smartloc.main.controller.main.Main;
 import smartloc.main.model.ReqsStorage;
-import smartloc.info.infoForPhoneUser.view.dialogs.DlgAskRodoActv;
 import smartloc.globals.utils.Util;
 
 
@@ -163,10 +162,10 @@ public abstract class BaseActivity
 
     // PUBLIC
     //==============================================================================================
-    public void startRodoActivity() {
-        Intent intent = new Intent(this, DlgAskRodoActv.class);
-        startActivityForResult(intent, StringConstants.RODO_AGREEMENT_REQUEST_CODE);
-    }
+//    public void startRodoActivity() {
+//        Intent intent = new Intent(this, DlgAskRodoActv.class);
+//        startActivityForResult(intent, StringConstants.RODO_AGREEMENT_REQUEST_CODE);
+//    }
 
 
     // PROTECTED

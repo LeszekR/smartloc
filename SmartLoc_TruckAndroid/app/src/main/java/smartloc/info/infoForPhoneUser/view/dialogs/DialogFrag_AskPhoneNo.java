@@ -1,6 +1,7 @@
 package smartloc.info.infoForPhoneUser.view.dialogs;
 
 import android.app.Dialog;
+import android.content.DialogInterface;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
@@ -16,14 +17,14 @@ import org.jetbrains.annotations.NotNull;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import smartloc.exceptions.EProdException;
-import smartloc.exceptions.MException;
 import smartloc.main.controller.main.AppState;
 import smartloc.main.controller.main.Main;
 import smartloc.main.model.ReqsStorage;
 import smartloc.truckPhone.R;
 
-class DialogFrag_AskPhoneNo extends DialogFrag implements AdapterView.OnItemSelectedListener {
+import static smartloc.info.infoForPhoneUser.view.dialogs.DialogParams.addButtonParams;
+
+public class DialogFrag_AskPhoneNo extends DialogFrag implements AdapterView.OnItemSelectedListener {
 
     private static final String LOG_TAG = "PHONE_DIALOG";
     private static String PHONE_NUMBER = "";
@@ -48,14 +49,14 @@ class DialogFrag_AskPhoneNo extends DialogFrag implements AdapterView.OnItemSele
     }
 
     @NotNull
-    DialogParams getDialogParams() {
-//        return DialogParams.builder(
-//                stringRes(R.string....))
-//                .buttonYes(addButtonParams(
-//                        stringRes(R.string....),
-//                        ...)
-//                .build();
-        throw MException.get(EProdException.UNIMPLEMENTED_METHOD, "unimplemented");
+    DialogParams makeDialogParams() {
+        return DialogParams.builder(
+                stringRes(R.string.phone_dialog_title))
+                .buttonYes(addButtonParams(
+                        stringRes(R.string.button_ok),
+                        makeButtonOnClickListener()))
+                .view(makeAskPhoneNoView())
+                .build();
     }
 
 
@@ -65,7 +66,8 @@ class DialogFrag_AskPhoneNo extends DialogFrag implements AdapterView.OnItemSele
         //         say: "The phone No is necessary for communication with SmartLoc server.";
         //     buttons: Ok, Exit app;
         //     else
-        //         say "If you change the phone number you will have to call the office and ask them to enable registering your phone as new SmartLoc account."
+        //         say: "If you change the phone number you will have to call the office and ask them
+        //         to enable registering your phone as new SmartLoc account."
         //     buttons: Ok, Cancel;
         // ::PICK_country_code () {
         // ::WRITE_number () {
@@ -78,15 +80,14 @@ class DialogFrag_AskPhoneNo extends DialogFrag implements AdapterView.OnItemSele
         //     MAIN.exitAsk;
         //     THIS.dismissDialog;
 
-
-        View view = inflater.inflate(R.layout.dialog_phone_number, container, false);
-
-        setCancelable(false);
+        View view = findView(R.layout.dialog_phone_number);
 
         // Country code spinner
         // ...............................................
-        ArrayAdapter<CharSequence> adapter = ArrayAdapter.createFromResource(getActivity(),
-                R.array.country_codes, android.R.layout.simple_spinner_item);
+        ArrayAdapter<CharSequence> adapter = ArrayAdapter.createFromResource(
+                appState.getCurrActivity(),
+                R.array.country_codes,
+                android.R.layout.simple_spinner_item);
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         spinner = view.findViewById(R.id.phone_country_code_spinner);
         spinner.setAdapter(adapter);
@@ -102,29 +103,34 @@ class DialogFrag_AskPhoneNo extends DialogFrag implements AdapterView.OnItemSele
                 PHONE_NUMBER = editText.getText().toString();
                 setButtonTextColor();
             }
+
             @Override
-            public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+            }
+
             @Override
-            public void afterTextChanged(Editable s) {}
+            public void afterTextChanged(Editable s) {
+            }
         });
 
-        // Button
-        // ...............................................
-        countryCodes = CountryCodes.getInstance();
-        button = view.findViewById(R.id.phone_positive_button);
-        button.setOnClickListener(v -> {
-            String countryCode = countryCodes.getPhoneNumber(spinner.getSelectedItem().toString());
-
-            // after this Main in its update loop will soon request password for the phone
-            reqsStorage.setPhoneNo(countryCode + PHONE_NUMBER);
-//            Main.getInstance().setWaitForInput(false);
-
-            dismiss();
-            Log.d(LOG_TAG, reqsStorage.getPhoneNo());
-        });
+//        // Button
+//        // ...............................................
+//        button = view.findViewById(R.id.phone_positive_button);
+//        button.setOnClickListener(makeButtonOnClickListener());
 
         return view;
+    }
 
+    @NotNull
+    private DialogInterface.OnClickListener makeButtonOnClickListener() {
+        return (dialog, which) -> {
+            countryCodes = CountryCodes.getInstance();
+            String countryCode = countryCodes.getPhoneNumber(spinner.getSelectedItem().toString());
+            reqsStorage.setPhoneNo(countryCode + PHONE_NUMBER);
+//
+//            dismiss();
+//            Log.d(LOG_TAG, reqsStorage.getPhoneNo());
+        };
     }
 
     @Override
@@ -177,8 +183,7 @@ class DialogFrag_AskPhoneNo extends DialogFrag implements AdapterView.OnItemSele
         if (isPhoneValid()) {
             button.setEnabled(true);
             button.setTextColor(getResources().getColor(android.R.color.holo_green_dark));
-        }
-        else {
+        } else {
             button.setEnabled(false);
             button.setTextColor(getResources().getColor(android.R.color.darker_gray));
         }

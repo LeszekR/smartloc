@@ -86,11 +86,11 @@ public class Dialogs {
         scheduleDialog(new DialogFrag_CantCopyFromUnreadOrd(main, appState, this));
     }
 
-    public synchronized void askRodo(boolean hasPhone) {
+    public synchronized void askRodo() {
         scheduleDialog(new DialogFrag_AskRodo(main, appState, this, reqsStorage));
     }
 
-    public synchronized void askPhoneNo(boolean hasPhone) {
+    public synchronized void askPhoneNo() {
         scheduleDialog(new DialogFrag_AskPhoneNo(main, appState, this, reqsStorage));
     }
 

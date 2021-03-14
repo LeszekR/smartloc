@@ -75,4 +75,5 @@
     <string name="problem_google_off_dialog">SmartLoc needs Google Services to receive messages from server but it is off. Tap here to turn it on.</string>
     <string name="problem_google_off_notif">SmartLoc needs Google Services. Tap here to turn it on.</string>
     <string name="problem_google_off_remind">To receive messages from server SmartLoc needs Google Servies but it is off. Tap here to turn it on.</string>
+    <string name="rodo_title">RODO</string>
 </resources>

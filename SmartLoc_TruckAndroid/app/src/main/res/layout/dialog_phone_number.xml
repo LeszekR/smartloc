@@ -2,19 +2,20 @@
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/dialog_phone_number"
     style="@style/dialog_window">
 
-    <TextView
-        android:id="@+id/phone_number_title"
-        style="@style/dialog_title"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/phone_dialog_title"
-        app:layout_constraintBottom_toTopOf="@+id/phone_number_label"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_chainStyle="spread_inside" />
+<!--    <TextView-->
+<!--        android:id="@+id/phone_number_title"-->
+<!--        style="@style/dialog_title"-->
+<!--        android:layout_width="wrap_content"-->
+<!--        android:layout_height="wrap_content"-->
+<!--        android:text="@string/phone_dialog_title"-->
+<!--        app:layout_constraintBottom_toTopOf="@+id/phone_number_label"-->
+<!--        app:layout_constraintEnd_toEndOf="parent"-->
+<!--        app:layout_constraintStart_toStartOf="parent"-->
+<!--        app:layout_constraintTop_toTopOf="parent"-->
+<!--        app:layout_constraintVertical_chainStyle="spread_inside" />-->
 
     <TextView
         android:id="@+id/phone_country_code_label"
@@ -36,8 +37,9 @@
         app:layout_constraintBottom_toTopOf="@+id/phone_number_edit_text"
         app:layout_constraintEnd_toEndOf="@+id/phone_number_edit_text"
         app:layout_constraintStart_toStartOf="@+id/phone_number_edit_text"
-        app:layout_constraintTop_toBottomOf="@+id/phone_number_title"
+        app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintVertical_chainStyle="spread_inside" />
+<!--    app:layout_constraintTop_toBottomOf="@+id/phone_number_title"-->
 
     <Spinner
         android:id="@+id/phone_country_code_spinner"
@@ -65,22 +67,24 @@
         android:gravity="center"
         android:inputType="phone"
         android:padding="@dimen/offset_small_1"
-        app:layout_constraintBottom_toTopOf="@+id/phone_positive_button"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toEndOf="@+id/phone_country_code_spinner"
         app:layout_constraintTop_toBottomOf="@+id/phone_number_label"
         app:layout_constraintVertical_chainStyle="spread_inside"
         tools:text="@tools:sample/us_phones" />
 
-    <Button
-        android:id="@+id/phone_positive_button"
-        style="@style/dialog_button"
-        android:layout_width="@dimen/width_dialog_button_solo"
-        android:layout_height="@dimen/offset_big_04"
-        android:text="@string/button_ok"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/phone_number_edit_text"
-        app:layout_constraintVertical_chainStyle="spread_inside" />
+<!--    app:layout_constraintBottom_toTopOf="@+id/phone_positive_button"-->
+
+    <!--    <Button-->
+<!--        android:id="@+id/phone_positive_button"-->
+<!--        style="@style/dialog_button"-->
+<!--        android:layout_width="@dimen/width_dialog_button_solo"-->
+<!--        android:layout_height="@dimen/offset_big_04"-->
+<!--        android:text="@string/button_ok"-->
+<!--        app:layout_constraintBottom_toBottomOf="parent"-->
+<!--        app:layout_constraintEnd_toEndOf="parent"-->
+<!--        app:layout_constraintTop_toBottomOf="@+id/phone_number_edit_text"-->
+<!--        app:layout_constraintVertical_chainStyle="spread_inside" />-->
 
 </androidx.constraintlayout.widget.ConstraintLayout>

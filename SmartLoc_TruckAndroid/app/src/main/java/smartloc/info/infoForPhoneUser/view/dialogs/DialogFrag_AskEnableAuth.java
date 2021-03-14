@@ -8,7 +8,7 @@ import smartloc.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.main.controller.main.AppState;
 import smartloc.main.controller.main.Main;
 
-class DialogFrag_AskEnableAuth extends DialogFrag {
+public class DialogFrag_AskEnableAuth extends DialogFrag {
 
     public DialogFrag_AskEnableAuth(
             @NotNull Main main,
@@ -19,7 +19,7 @@ class DialogFrag_AskEnableAuth extends DialogFrag {
     }
 
     @NotNull
-    DialogParams getDialogParams() {
+    DialogParams makeDialogParams() {
 //        return DialogParams.builder(
 //                stringRes(R.string....))
 //                .buttonYes(addButtonParams(

@@ -42,12 +42,38 @@
                     android:text="Https test" />
 
                 <Button
+                    android:id="@+id/butAskRodo"
+                    style="@style/but_debug"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:onClick="buttonAskRodoOnClick"
+                    android:text="dialog: Ask RODO" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/butDialogPhone"
+                    style="@style/but_debug"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:onClick="buttonAskPhoneNoClick"
+                    android:text="dialog: Ask Phone No" />
+
+                <Button
                     android:id="@+id/but_test_action_2"
                     style="@style/but_debug"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:layout_weight="1"
-                    android:text="...." />
+                    android:onClick="buttonLocTrackerStartOnClick"
+                    android:text="dialog: Loc Tracker Start" />
 
             </LinearLayout>
 

@@ -7,7 +7,7 @@ import smartloc.exceptions.MException;
 import smartloc.main.controller.main.AppState;
 import smartloc.main.controller.main.Main;
 
-class DialogFrag_InfoAuthStatus extends DialogFrag {
+public class DialogFrag_InfoAuthStatus extends DialogFrag {
 
     public DialogFrag_InfoAuthStatus(
             @NotNull Main main,
@@ -18,7 +18,7 @@ class DialogFrag_InfoAuthStatus extends DialogFrag {
     }
 
     @NotNull
-    DialogParams getDialogParams() {
+    DialogParams makeDialogParams() {
 //        return DialogParams.builder(
 //                stringRes(R.string....))
 //                .buttonYes(addButtonParams(

@@ -13,10 +13,11 @@
     <string name="error_label_msg_from_server">Message from the server</string>
 
     <!-- RODO SECTION -->
-    <string name="rodo_dialog_title">RODO</string>
-    <string name="rodo_text_view_text">According to RODO regulations your personal data passed here will be managed by Rudniccy-Magetra. You can withdraw your consent to processing them at any moment. \n\nHow to do it and all the details of your RODO rights are on our webpage: www.rudniccy-magetra.pl.</string>
+<!--    <string name="rodo_dialog_title">RODO</string>-->
+    <string name="rodo_dialog_message">According to RODO regulations your personal data passed here will be managed by Rudniccy-Magetra. You can withdraw your consent to processing them at any moment. \n\nHow to do it and all the details of your RODO rights are on our webpage: www.rudniccy-magetra.pl.</string>
     <string name="rodo_check_box_text">I accept</string>
-    <string name="rodo_ok_button_text">Next</string>
+    <string name="rodo_accept_button_text">OK</string>
+    <string name="rodo_reject_button_text">Reject</string>
 
     <!-- RODO NOTIFICATION DIALOG SECTION -->
     <string name="rodo_notification_title">CAUTION</string>
@@ -247,4 +248,5 @@
     <string name="problem_google_off_dialog">SmartLoc needs Google Services to receive messages from server but it is off. Tap here to turn it on.</string>
     <string name="problem_google_off_notif">SmartLoc needs Google Services. Tap here to turn it on.</string>
     <string name="problem_google_off_remind">To receive messages from server SmartLoc needs Google Servies but it is off. Tap here to turn it on.</string>
+    <string name="rodo_title">RODO</string>
 </resources>

@@ -49,11 +49,11 @@
             </intent-filter>
         </activity>
 
-        <activity
-            android:name="smartloc.info.infoForPhoneUser.view.dialogs.DlgAskRodoActv"
-            android:configChanges="orientation|screenSize"
-            android:label="@string/rodo_dialog_title"
-            android:theme="@android:style/Theme.Holo.Light.Dialog" />
+<!--        <activity-->
+<!--            android:name="smartloc.info.infoForPhoneUser.view.dialogs.DlgAskRodoActv"-->
+<!--            android:configChanges="orientation|screenSize"-->
+<!--            android:label="@string/rodo_dialog_title"-->
+<!--            android:theme="@android:style/Theme.Holo.Light.Dialog" />-->
 
         <activity
             android:name="smartloc.features.orders.view.ActvOrderCurrent"

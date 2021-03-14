@@ -27,6 +27,7 @@ import smartloc.features.tracking.model.Position;
 import smartloc.features.tracking.model.PositionFactory;
 import smartloc.globals.components.activityComponents.BaseActivity;
 import smartloc.globals.utils.UtilsTime;
+import smartloc.info.infoForPhoneUser.view.dialogs.Dialogs;
 import smartloc.main.controller.main.AppState;
 import smartloc.main.controller.main.Main;
 import smartloc.main.model.ReqsStorage;
@@ -54,6 +55,7 @@ public class ActvDebug extends BaseActivity {
     @Inject protected PositionFactory positionFactory;
     @Inject protected ServerCommandExecutor serverCommandExecutor;
     @Inject protected UtilsTime utilsTime;
+    @Inject protected Dialogs dialogs;
     // TODO create Dagger Module providing Lazy<HttpsTester>
     @Inject Lazy<HttpsTester> httpsTesterLazy;
 
@@ -62,7 +64,7 @@ public class ActvDebug extends BaseActivity {
     //==============================================================================================
     @Override
     protected int getLayoutID() {
-        return R.layout.dbg_debug_buttons;
+        return R.layout.dbg_debug_activity;
     }
 
     @Override
@@ -83,6 +85,18 @@ public class ActvDebug extends BaseActivity {
     public void buttonHttpsTestOnClick(View view) {
         Toast.makeText(this, "Testuję HTTPS", Toast.LENGTH_SHORT).show();
         httpsTesterLazy.get().execute();
+    }
+
+    public void buttonAskRodoOnClick(View view) {
+        dialogs.askRodo();
+    }
+
+    public void buttonAskPhoneNoClick(View view) {
+        dialogs.askPhoneNo();
+    }
+
+    public void buttonLocTrackerStartOnClick(View view) {
+        dialogs.locTrackerStart();
     }
 
     public void buttonSendCurrentPositionOnClick(View view) {

@@ -98,10 +98,11 @@
     <string name="trailer_type">typ naczepy</string>
 
     <!-- RODO SECTION -->
-    <string name="rodo_dialog_title">RODO</string>
-    <string name="rodo_text_view_text">Zgodnie z przepisami RODO administratorem Twoich danych osobowych będzie Rudniccy-Magetra. Możesz wycofać swoją zgodę na ich przetwarzanie w każdej chwili. \n\nJak to zrobić oraz wszystkie inne szczegóły twoich praw wg. RODO możesz znaleźć na naszej stronie: www.rudniccy-magetra.pl.</string>
+<!--    <string name="rodo_dialog_title">RODO</string>-->
+    <string name="rodo_dialog_message">Zgodnie z przepisami RODO administratorem Twoich danych osobowych będzie Rudniccy-Magetra. Możesz wycofać swoją zgodę na ich przetwarzanie w każdej chwili. \n\nJak to zrobić oraz wszystkie inne szczegóły twoich praw wg. RODO możesz znaleźć na naszej stronie: www.rudniccy-magetra.pl.</string>
     <string name="rodo_check_box_text">Zgadzam się</string>
-    <string name="rodo_ok_button_text">Dalej</string>
+    <string name="rodo_accept_button_text">OK</string>
+    <string name="rodo_reject_button_text">Nie akceptuję</string>
 
     <!-- RODO NOTIFICATION DIALOG SECTION -->
     <string name="rodo_notification_title">UWAGA</string>
@@ -247,4 +248,5 @@
     <string name="problem_google_off_dialog">SmartLoc needs Google Services to receive messages from server but it is off. Tap here to turn it on.</string>
     <string name="problem_google_off_notif">SmartLoc needs Google Services. Tap here to turn it on.</string>
     <string name="problem_google_off_remind">To receive messages from server SmartLoc needs Google Servies but it is off. Tap here to turn it on.</string>
+    <string name="rodo_title">RODO</string>
 </resources>

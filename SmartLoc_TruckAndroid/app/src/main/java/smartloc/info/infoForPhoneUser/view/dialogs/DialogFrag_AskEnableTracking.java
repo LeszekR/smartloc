@@ -9,7 +9,7 @@ import smartloc.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.main.controller.main.AppState;
 import smartloc.main.controller.main.Main;
 
-class DialogFrag_AskEnableTracking extends DialogFrag {
+public class DialogFrag_AskEnableTracking extends DialogFrag {
 
     public DialogFrag_AskEnableTracking(
             @NotNull Main main,
@@ -20,7 +20,7 @@ class DialogFrag_AskEnableTracking extends DialogFrag {
     }
 
     @NotNull
-    DialogParams getDialogParams() {
+    DialogParams makeDialogParams() {
 //        return DialogParams.builder(
 //                stringRes(R.string....))
 //                .buttonYes(addButtonParams(

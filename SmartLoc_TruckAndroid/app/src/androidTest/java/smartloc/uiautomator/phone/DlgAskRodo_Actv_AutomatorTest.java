@@ -124,7 +124,7 @@ public class DlgAskRodo_Actv_AutomatorTest {
             device.wait(Until.hasObject(By.res(PACKAGE_NAME)), LAUNCH_TIMEOUT);
 
             // Check if there is only one instance of DlgAskRodoActv class
-            objectList = device.findObjects(By.text(context.getString(R.string.rodo_text_view_text)));
+            objectList = device.findObjects(By.text(context.getString(R.string.rodo_dialog_message)));
             assertThat(objectList, hasSize(1));
 
         } catch (RemoteException ex) {
@@ -177,7 +177,7 @@ public class DlgAskRodo_Actv_AutomatorTest {
                     .className("android.widget.CheckBox"))
                     .click();
             device.findObject(new UiSelector()
-                    .text(context.getString(R.string.rodo_ok_button_text))
+                    .text(context.getString(R.string.rodo_accept_button_text))
                     .className("android.widget.Button"))
                     .click();
             device.wait(Until.hasObject(By.res("com.android.packageinstaller:id/permission_message")), LAUNCH_TIMEOUT);

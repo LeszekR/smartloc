@@ -63,7 +63,7 @@ public class ActvMainSecondRunWithoutRodoAccepted_EspressoTest {
     @Test
     public void checkIfRodoRefusedDialogIsDisplayed() {
 
-        onView(withText(R.string.rodo_ok_button_text))
+        onView(withText(R.string.rodo_accept_button_text))
                 .perform(click());
 
         onView(withText(R.string.button_quit_smartloc))

@@ -8,7 +8,7 @@ import smartloc.truckPhone.R;
 
 import static smartloc.info.infoForPhoneUser.view.dialogs.DialogParams.addButtonParams;
 
-class DialogFrag_AskDoExit extends DialogFrag {
+public class DialogFrag_AskDoExit extends DialogFrag {
 
     private final Main main;
 
@@ -22,7 +22,7 @@ class DialogFrag_AskDoExit extends DialogFrag {
     }
 
     @NotNull
-    DialogParams getDialogParams() {
+    DialogParams makeDialogParams() {
         return DialogParams.builder(
                 stringRes(R.string.dialog_really_quit))
                 .buttonYes(addButtonParams(

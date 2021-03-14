@@ -3,18 +3,25 @@ package smartloc.info.infoForPhoneUser.view.dialogs;
 import android.app.AlertDialog;
 import android.app.Dialog;
 import android.os.Bundle;
+import android.view.LayoutInflater;
+import android.view.View;
 
 import org.jetbrains.annotations.NotNull;
 
 import androidx.fragment.app.DialogFragment;
 import androidx.fragment.app.FragmentActivity;
+import smartloc.exceptions.EProdException;
+import smartloc.exceptions.MException;
 import smartloc.main.controller.main.AppState;
 import smartloc.main.controller.main.Main;
 
 abstract class DialogFrag extends DialogFragment {
 
+
+    private final String TAG = getClass().getSimpleName();
+
     @NotNull
-    abstract DialogParams getDialogParams();
+    abstract DialogParams makeDialogParams();
 
     protected final Main main;
     protected final AppState appState;
@@ -37,13 +44,34 @@ abstract class DialogFrag extends DialogFragment {
         super.onCreateDialog(savedInstanceState);
         return makeAlertDialog(
                 appState.getCurrActivity(),
-                getDialogParams());
+                makeDialogParams());
     }
 
     @Override
     public void onDestroy() {
         super.onDestroy();
         dialogs.showNextDialog();
+    }
+
+    /**
+     * Utility for <tt>DialogFrag</tt> to find dialog View in resources. The <tt>View</tt> then
+     * will be passed in <tt>{@link DialogParams#builder(String)}.view()</tt> to <tt>makeAlertDialog()</tt>.
+     * <br><br>USE CASES:
+     * <ul>
+     *     <li>pass the <tt>View</tt> directly to <tt>DialogParams.builder().view(myView)</tt>
+     *     <li>or use <tt>findView()</tt> in method preparing the <tt>View</tt> for use implemented
+     *     in the DialogFrag
+     * </ul>The <tt>View</tt> can be then  - it can be used directly, or else
+     *
+     * @param id resource <tt>id</tt> of the view
+     * @return {@link View} either ready out of the box, or requiring additional enhancement
+     */
+    @NotNull
+    protected View findView(int id) {
+        View view = LayoutInflater.from(main).inflate(id, null);
+        if (view == null)
+            throw MException.get(EProdException.VIEW_NOT_FOUND_IN_RES, Integer.toString(id), TAG);
+        return view;
     }
 
     @NotNull
@@ -76,6 +104,13 @@ abstract class DialogFrag extends DialogFragment {
 
         AlertDialog alertDialog = builder.create();
         alertDialog.setCancelable(dialogParams.cancelable);
+
+        // TODO change AlertDialog colors, sizes
+        // https://stackoverflow.com/questions/14439538/how-can-i-change-the-color-of-alertdialog-title-and-the-color-of-the-line-under
+
+        // https://developer.android.com/reference/kotlin/android/app/AlertDialog
+//        FrameLayout fl = alertDialog.findViewById(android.R.id.custom);
+//        fl.addView(myView, new LayoutParams(MATCH_PARENT, WRAP_CONTENT));
 
         return alertDialog;
     }

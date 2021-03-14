@@ -1,31 +1,17 @@
 package smartloc.info.infoForPhoneUser.view.dialogs;
 
-import android.util.Log;
-import android.view.View;
-import android.widget.Button;
-import android.widget.CheckBox;
+import android.content.DialogInterface;
 
 import org.jetbrains.annotations.NotNull;
 
-import javax.inject.Inject;
-
-import smartloc.exceptions.EProdException;
-import smartloc.exceptions.MException;
-import smartloc.globals.configuration.Config;
 import smartloc.main.controller.main.AppState;
 import smartloc.main.controller.main.Main;
 import smartloc.main.model.ReqsStorage;
 import smartloc.truckPhone.R;
 
-class DialogFrag_AskRodo extends DialogFrag {
-
-    private static final String DIALOG_TAG = "RODO_NOTIFICATION_TAG";
-    private static final String LOG_TAG = "RODO_ACTIVITY";
+public class DialogFrag_AskRodo extends DialogFrag {
 
     private final ReqsStorage reqsStorage;
-
-    private CheckBox checkBox;
-    private Button buttonOk;
 
 
     public DialogFrag_AskRodo(
@@ -39,55 +25,31 @@ class DialogFrag_AskRodo extends DialogFrag {
     }
 
     @NotNull
-    DialogParams getDialogParams() {
-//        return DialogParams.builder(
-//                stringRes(R.string....))
-//                .buttonYes(addButtonParams(
-//                        stringRes(R.string....),
-//                        ...)
-//                .build();
-        throw MException.get(EProdException.UNIMPLEMENTED_METHOD, "unimplemented");
+    DialogParams makeDialogParams() {
+        return DialogParams.builder(
+                stringRes(R.string.rodo_dialog_message))
+                .buttonYes(DialogParams.addButtonParams(
+                        stringRes(R.string.rodo_accept_button_text),
+                        makeAcceptClickListener()))
+                .buttonNo(DialogParams.addButtonParams(
+                        stringRes(R.string.rodo_reject_button_text),
+                        makeRejectClickListener()))
+                .build();
     }
 
-    private View makeAskRodoView() {
-        setContentView(R.layout.activity_rodo);
+    @NotNull
+    private DialogInterface.OnClickListener makeAcceptClickListener() {
+        return (dialog, which) -> {
+            reqsStorage.setRodoAccepted(true);
+        };
+    }
 
-        checkBox = findViewById(R.id.rodo_check_box);
-        buttonOk = findViewById(R.id.rodo_ok_button);
-
-        // This flag ensures that activity cannot be cancelled
-        setFinishOnTouchOutside(false);
-
-        // Adding click listener to buttonOk
-        buttonOk.setOnClickListener((v) -> {
-            final boolean isRodoAccepted = checkBox.isChecked();
-            reqsStorage.setRodoAccepted(isRodoAccepted);
-
-            if (isRodoAccepted)
-                Log.d(LOG_TAG, "Rodo zaakceptowane");
-            else {
-                Log.d(LOG_TAG, "Rodo niezaakceptowane");
-//                    this.finish();
-//                    util.exitWithLocationSave(this);
-            }
-
-            if (!isRodoAccepted)
-                main.exitWithLocationSave();
-
-//            if (isRodoAccepted) {
-//                Log.d(LOG_TAG,"RODO checkbox is checked");
-//                sendResponse(true);
-//                DlgAskRodoActv.this.finish();
-////                Main.getInstance().setWaitForInput(false);
-//            }
-//            else {
-//                Log.d(LOG_TAG, "RODO checkbox is not checked");
-////                DialogFragFactory dialogFragment = createNotificationDialog();
-////                dialogFragment.show(getSupportFragmentManager(), DIALOG_TAG);
-//                dialogs.askRodo(appState.hasPhoneNo());
-//            }
-        });
-
+    @NotNull
+    private DialogInterface.OnClickListener makeRejectClickListener() {
+        return (dialog, which) -> {
+            reqsStorage.setRodoAccepted(false);
+            main.exitWithLocationSave();
+        };
     }
 
     private void dlgAskRodo(boolean hasPhone) {

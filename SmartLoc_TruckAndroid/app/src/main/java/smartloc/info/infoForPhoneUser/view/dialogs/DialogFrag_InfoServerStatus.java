@@ -7,7 +7,7 @@ import smartloc.exceptions.MException;
 import smartloc.main.controller.main.AppState;
 import smartloc.main.controller.main.Main;
 
-class DialogFrag_InfoServerStatus extends DialogFrag {
+public class DialogFrag_InfoServerStatus extends DialogFrag {
 
     public DialogFrag_InfoServerStatus(
             @NotNull Main main,
@@ -18,7 +18,7 @@ class DialogFrag_InfoServerStatus extends DialogFrag {
     }
 
     @NotNull
-    DialogParams getDialogParams() {
+    DialogParams makeDialogParams() {
         // TODO just before show check fresh server problems
         //  - show SERVER OK or SERVER PROBLEMS depending on current status
 //        return DialogParams.builder(

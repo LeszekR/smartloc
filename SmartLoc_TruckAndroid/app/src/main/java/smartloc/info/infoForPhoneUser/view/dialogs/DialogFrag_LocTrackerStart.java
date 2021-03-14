@@ -7,7 +7,7 @@ import smartloc.exceptions.MException;
 import smartloc.main.controller.main.AppState;
 import smartloc.main.controller.main.Main;
 
-class DialogFrag_LocTrackerStart extends DialogFrag {
+public class DialogFrag_LocTrackerStart extends DialogFrag {
 
     public DialogFrag_LocTrackerStart(
             @NotNull Main main,
@@ -18,7 +18,7 @@ class DialogFrag_LocTrackerStart extends DialogFrag {
     }
 
     @NotNull
-    DialogParams getDialogParams() {
+    DialogParams makeDialogParams() {
 //        return DialogParams.builder(
 //                stringRes(R.string....))
 //                .buttonYes(addButtonParams(

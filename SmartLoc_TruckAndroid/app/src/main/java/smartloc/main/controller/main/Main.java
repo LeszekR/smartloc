@@ -33,16 +33,13 @@ import smartloc.globals.dagger.MainModule;
 import smartloc.globals.utils.GlobalJavascriptInterface;
 import smartloc.globals.utils.Util;
 import smartloc.globals.utils.UtilsTime;
-import smartloc.info.infoForPhoneUser.view.dialogs.DialogFragFactory;
 import smartloc.info.infoForPhoneUser.view.dialogs.Dialogs;
-import smartloc.info.infoForPhoneUser.view.dialogs.DlgAskPhoneFrag;
 import smartloc.info.infoForServer.EEventReport;
 import smartloc.info.infoForServer.EventReport;
 import smartloc.main.controller.requirements.AuthenticationChecker;
 import smartloc.main.controller.requirements.Permissions;
 import smartloc.main.model.MainStorage;
 import smartloc.main.model.ReqsStorage;
-import smartloc.main.view.ActvMain;
 import smartloc.main.view.ExitActivity;
 import smartloc.netGsmComm.controller.sendReceive.sendReceive.Receiver;
 import smartloc.netGsmComm.controller.sendReceive.sendReceive.Sender;
@@ -114,8 +111,8 @@ public class Main extends Application implements Application.ActivityLifecycleCa
 
     // TODO move everything related to dialogs to "dialogs" package
 //    private DialogFragFactory dialogFragment;
-    private DlgAskPhoneFrag dlgAskPhoneFrag;
-    private DialogFragFactory gpsDialog;
+//    private DlgAskPhoneFrag dlgAskPhoneFrag;
+//    private DialogFragFactory gpsDialog;
 
     // APP START
     //==============================================================================================
@@ -362,21 +359,22 @@ public class Main extends Application implements Application.ActivityLifecycleCa
         if (!appState.isRodoAccepted()) {
             locActivator.disableTracking();
             if (activity != null)
-                activity.startRodoActivity();
+                dialogs.askRodo();
             return true;
         }
 
         // CHECK IF GPS IS TURNED OFF
         if (!appState.isGpsOn()) {
-            // TODO this is only TEMPORARY MOCK! the params here must be set properly in MainLoop
-            dialogs.askEnableTracking("", null, false);
+            if (activity != null)
+                // TODO this is only TEMPORARY MOCK! the params here must be set properly in MainLoop
+                dialogs.askEnableTracking("", null, false);
             return true;
         }
 
         // PHONE NO
         if (reqsStorage.getPhoneNo() == null) {
             if (activity != null)
-                askForPhoneNo((ActvMain) activity);
+                dialogs.askPhoneNo();
             return true;
         }
 
@@ -430,12 +428,6 @@ public class Main extends Application implements Application.ActivityLifecycleCa
         else if (!baseActivity.isDontAskAgainChecked())
             // TODO this is only TEMPORARY MOCK! the params here must be set properly in MainLoop
             dialogs.askPermissionsAll(null);
-    }
-
-    private void askForPhoneNo(ActvMain activity) {
-        dlgAskPhoneFrag = new DlgAskPhoneFrag();
-//        dlgAskPhoneFrag.setCancelable(false);
-        dlgAskPhoneFrag.show(activity.getSupportFragmentManager(), "PHONE_DIALOG");
     }
 
     private void provideGooglePlayServices(Activity activity) {

@@ -13,7 +13,6 @@ class DialogParams {
 
     @NotNull public final String message;
     @NotNull public final ButtonParams buttonYes;
-//    @Builder.Default public final ButtonParams buttonYes = new ButtonParams("Ok", null);
     @Builder.Default public final ButtonParams buttonNo = null;
     @Builder.Default public final ButtonParams buttonCancel = null;
     @Builder.Default public final View view = null;
