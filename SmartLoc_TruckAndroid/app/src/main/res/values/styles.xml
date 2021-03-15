@@ -43,7 +43,7 @@
 
     <style name="dialog_window">
         <item name="android:layout_margin">@dimen/offset_small_1</item>
-        <item name="android:background">@color/dialog_background</item>
+        <item name="android:background">@color/but_press_grad_gray_end</item>
         <item name="android:padding">@dimen/offset_small_4</item>
     </style>
 
@@ -79,6 +79,7 @@
         <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
         <item name="colorAccent">@color/colorAccent</item>
         <item name="android:textAllCaps">false</item>
+<!--        <item name="alertDialogTheme">@style/AlertDialogTheme</item>-->
     </style>
 
     <style name="AppTheme.NoActionBar">
@@ -90,4 +91,25 @@
 
     <style name="AppTheme.PopupOverlay" parent="ThemeOverlay.AppCompat.Light" />
 
+    <!--..................................................................................-->
+    <!-- AlertDialog theme. -->
+    <!-- TODO finish this - not working now:
+    https://stackoverflow.com/questions/27965662/how-can-i-change-default-dialog-button-text-color-in-android-5-->
+    <style name="AlertDialogTheme" parent="ThemeOverlay.AppCompat.Dialog.Alert">
+        <item name="buttonBarNeutralButtonStyle">@style/NeutralButtonStyle</item>
+        <item name="buttonBarNegativeButtonStyle">@style/NegativeButtonStyle</item>
+        <item name="buttonBarPositiveButtonStyle">@style/PositiveButtonStyle</item>
+    </style>
+
+    <style name="NeutralButtonStyle" parent="Widget.AppCompat.Button.ButtonBar.AlertDialog">
+        <item name="android:textColor">#009688</item>
+    </style>
+
+    <style name="NegativeButtonStyle" parent="Widget.AppCompat.Button.ButtonBar.AlertDialog">
+        <item name="android:textColor">#009688</item>
+    </style>
+
+    <style name="PositiveButtonStyle" parent="Widget.AppCompat.Button.ButtonBar.AlertDialog">
+        <item name="android:textColor">#009688</item>
+    </style>
 </resources>

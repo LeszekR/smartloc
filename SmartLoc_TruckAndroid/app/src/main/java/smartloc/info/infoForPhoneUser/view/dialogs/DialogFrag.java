@@ -14,6 +14,7 @@ import smartloc.exceptions.EProdException;
 import smartloc.exceptions.MException;
 import smartloc.main.controller.main.AppState;
 import smartloc.main.controller.main.Main;
+import smartloc.truckPhone.R;
 
 abstract class DialogFrag extends DialogFragment {
 
@@ -37,6 +38,7 @@ abstract class DialogFrag extends DialogFragment {
         this.dialogs = dialogs;
         this.appState = appState;
     }
+
 
     @NotNull
     @Override
@@ -79,7 +81,7 @@ abstract class DialogFrag extends DialogFragment {
             @NotNull FragmentActivity fragmentActivity,
             @NotNull DialogParams dialogParams) {
 
-        AlertDialog.Builder builder = new AlertDialog.Builder(fragmentActivity);
+        AlertDialog.Builder builder = new AlertDialog.Builder(fragmentActivity, R.style.AlertDialogTheme);
 
         if (dialogParams.view == null)
             builder.setMessage(dialogParams.message);
