@@ -9,8 +9,12 @@
     <dimen name="main_but_padding_end">@dimen/offset_small_2</dimen>
 
 
-    <!--NOTIFICATION DIALOG -->
+    <!--ALERT DIALOG -->
     <!--.............................................................-->
-    <dimen name="height_max_notification_content">320dp</dimen>
+    <dimen name="dialog_message_height_max">320dp</dimen>
+    <dimen name="dialog_button_padding">@dimen/offset_small_3</dimen>
+
+    <dimen name="dialog_button_width">@dimen/width_dialog_button_solo_3</dimen>
+    <dimen name="dialog_button_height">@dimen/height_dialog_button_solo_3</dimen>
 
 </resources>

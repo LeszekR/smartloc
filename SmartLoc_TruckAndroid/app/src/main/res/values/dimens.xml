@@ -31,13 +31,18 @@
     <dimen name="offset_big_08">60dp</dimen>
     <dimen name="offset_big_09">64dp</dimen>
 
-    <!--WIDTHS-->
-    <dimen name="width_dialog_button_solo">150dp</dimen>
-
     <!--BUTTONS-->
     <dimen name="corner_radius_button">0dp</dimen>
     <dimen name="stroke_width_button">0dp</dimen>
     <dimen name="angle_gradient_button">-90</dimen>
+
+    <dimen name="width_dialog_button_solo_1">100dp</dimen>
+    <dimen name="width_dialog_button_solo_2">125dp</dimen>
+    <dimen name="width_dialog_button_solo_3">150dp</dimen>
+
+    <dimen name="height_dialog_button_solo_1">22dp</dimen>
+    <dimen name="height_dialog_button_solo_2">24dp</dimen>
+    <dimen name="height_dialog_button_solo_3">26dp</dimen>
 
     <!--ICONS-->
     <dimen name="icon_size_med">36dp</dimen>

@@ -95,21 +95,33 @@
     <!-- AlertDialog theme. -->
     <!-- TODO finish this - not working now:
     https://stackoverflow.com/questions/27965662/how-can-i-change-default-dialog-button-text-color-in-android-5-->
-    <style name="AlertDialogTheme" parent="ThemeOverlay.AppCompat.Dialog.Alert">
-        <item name="buttonBarNeutralButtonStyle">@style/NeutralButtonStyle</item>
-        <item name="buttonBarNegativeButtonStyle">@style/NegativeButtonStyle</item>
-        <item name="buttonBarPositiveButtonStyle">@style/PositiveButtonStyle</item>
+<!--    <style name="AlertDialogTheme" parent="ThemeOverlay.AppCompat.Dialog.Alert">-->
+    <style name="AlertDialogTheme" parent="Theme.AppCompat.Light.Dialog.Alert">
+            <item name="buttonBarNeutralButtonStyle">@style/NeutralButtonStyle</item>
+            <item name="buttonBarNegativeButtonStyle">@style/NegativeButtonStyle</item>
+            <item name="buttonBarPositiveButtonStyle">@style/PositiveButtonStyle</item>
+        <item name="android:buttonBarStyle">@color/dialog_background</item>
     </style>
 
-    <style name="NeutralButtonStyle" parent="Widget.AppCompat.Button.ButtonBar.AlertDialog">
-        <item name="android:textColor">#009688</item>
+    <style name="NeutralButtonStyle" parent="AlertDialogButtonStyle">
+        <item name="android:textColor">@color/colorBlack</item>
     </style>
 
-    <style name="NegativeButtonStyle" parent="Widget.AppCompat.Button.ButtonBar.AlertDialog">
-        <item name="android:textColor">#009688</item>
+    <style name="NegativeButtonStyle" parent="AlertDialogButtonStyle">
+        <item name="android:textColor">@color/text_color_red</item>
     </style>
 
-    <style name="PositiveButtonStyle" parent="Widget.AppCompat.Button.ButtonBar.AlertDialog">
-        <item name="android:textColor">#009688</item>
+    <style name="PositiveButtonStyle" parent="AlertDialogButtonStyle">
+        <item name="android:textColor">@color/text_color_green</item>
+    </style>
+
+    <style name="AlertDialogButtonStyle" parent="Widget.AppCompat.Button.ButtonBar.AlertDialog">
+        <item name="android:background">@color/but_dialog_gray_idle</item>
+        <item name="android:paddingLeft">@dimen/dialog_button_padding</item>
+        <item name="android:paddingRight">@dimen/dialog_button_padding</item>
+        <item name="android:layout_width">@dimen/dialog_button_width</item>
+        <item name="android:width">@dimen/dialog_button_width</item>
+        <item name="android:height">@dimen/dialog_button_height</item>
+        <item name="android:layout_height">@dimen/dialog_button_height</item>
     </style>
 </resources>

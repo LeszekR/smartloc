@@ -40,7 +40,7 @@ public class DialogFrag_AskRodo extends DialogFrag {
     @NotNull
     @Override
     public Dialog onCreateDialog(Bundle savedInstanceState) {
-        return new Dialog(appState.getCurrActivity());
+        return new Dialog(requireActivity());
     }
 
     // TODO comment-out onCreateView() and onCreateDialog() to use AlertDialog as base of this dialog

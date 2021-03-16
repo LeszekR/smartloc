@@ -1,13 +1,14 @@
 package smartloc.info.infoForPhoneUser.view.dialogs;
 
-import android.app.AlertDialog;
+//import android.app.AlertDialog;
+
 import android.app.Dialog;
 import android.os.Bundle;
-import android.view.LayoutInflater;
 import android.view.View;
 
 import org.jetbrains.annotations.NotNull;
 
+import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.DialogFragment;
 import androidx.fragment.app.FragmentActivity;
 import smartloc.exceptions.EProdException;
@@ -70,7 +71,8 @@ abstract class DialogFrag extends DialogFragment {
      */
     @NotNull
     protected View findView(int id) {
-        View view = LayoutInflater.from(main).inflate(id, null);
+//        View view = LayoutInflater.from(main).inflate(id, null);
+        View view = requireActivity().getLayoutInflater().inflate(id, null);
         if (view == null)
             throw MException.get(EProdException.VIEW_NOT_FOUND_IN_RES, Integer.toString(id), TAG);
         return view;
@@ -81,6 +83,7 @@ abstract class DialogFrag extends DialogFragment {
             @NotNull FragmentActivity fragmentActivity,
             @NotNull DialogParams dialogParams) {
 
+//        AlertDialog.Builder builder = new AlertDialog.Builder(fragmentActivity);
         AlertDialog.Builder builder = new AlertDialog.Builder(fragmentActivity, R.style.AlertDialogTheme);
 
         if (dialogParams.view == null)
@@ -95,12 +98,12 @@ abstract class DialogFrag extends DialogFragment {
                 dialogParams.buttonYes.listener);
 
         if (dialogParams.buttonNo != null)
-            builder.setNeutralButton(
+            builder.setNegativeButton(
                     dialogParams.buttonNo.caption,
                     dialogParams.buttonNo.listener);
 
         if (dialogParams.buttonCancel != null)
-            builder.setNegativeButton(
+            builder.setNeutralButton(
                     dialogParams.buttonCancel.caption,
                     dialogParams.buttonCancel.listener);
 

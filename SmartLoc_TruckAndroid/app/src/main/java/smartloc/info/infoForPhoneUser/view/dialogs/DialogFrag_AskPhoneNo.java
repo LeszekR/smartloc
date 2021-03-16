@@ -1,12 +1,13 @@
 package smartloc.info.infoForPhoneUser.view.dialogs;
 
 import android.app.Dialog;
-import android.content.DialogInterface;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.util.Log;
+import android.view.LayoutInflater;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
@@ -21,8 +22,6 @@ import smartloc.main.controller.main.AppState;
 import smartloc.main.controller.main.Main;
 import smartloc.main.model.ReqsStorage;
 import smartloc.truckPhone.R;
-
-import static smartloc.info.infoForPhoneUser.view.dialogs.DialogParams.addButtonParams;
 
 public class DialogFrag_AskPhoneNo extends DialogFrag implements AdapterView.OnItemSelectedListener {
 
@@ -49,18 +48,34 @@ public class DialogFrag_AskPhoneNo extends DialogFrag implements AdapterView.OnI
     }
 
     @NotNull
+    @Override
+    public View onCreateView (@NotNull LayoutInflater inflater,
+                              ViewGroup container,
+                              Bundle savedInstanceState){
+        View view = inflater.inflate(R.layout.dialog_phone_number, container);
+        return makeAskPhoneNoView(view);
+    }
+
+    @NotNull
+    @Override
+    public Dialog onCreateDialog(Bundle savedInstanceState) {
+        return new Dialog(requireActivity());
+    }
+
+    @NotNull
     DialogParams makeDialogParams() {
-        return DialogParams.builder(
-                stringRes(R.string.phone_dialog_title))
-                .buttonYes(addButtonParams(
-                        stringRes(R.string.button_ok),
-                        makeButtonOnClickListener()))
-                .view(makeAskPhoneNoView())
-                .build();
+//        return DialogParams.builder(
+//                stringRes(R.string.phone_dialog_title))
+//                .buttonYes(addButtonParams(
+//                        stringRes(R.string.button_ok),
+//                        makeButtonOnClickListener()))
+//                .view(makeAskPhoneNoView())
+//                .build();
+        return null;
     }
 
 
-    private View makeAskPhoneNoView() {
+    private View makeAskPhoneNoView(@NotNull View view) {
         //     (already implemented);
         //     if not hasPhone
         //         say: "The phone No is necessary for communication with SmartLoc server.";
@@ -80,7 +95,6 @@ public class DialogFrag_AskPhoneNo extends DialogFrag implements AdapterView.OnI
         //     MAIN.exitAsk;
         //     THIS.dismissDialog;
 
-        View view = findView(R.layout.dialog_phone_number);
 
         // Country code spinner
         // ...............................................
@@ -113,22 +127,30 @@ public class DialogFrag_AskPhoneNo extends DialogFrag implements AdapterView.OnI
             }
         });
 
-//        // Button
-//        // ...............................................
-//        button = view.findViewById(R.id.phone_positive_button);
-//        button.setOnClickListener(makeButtonOnClickListener());
+        // Button
+        // ...............................................
+        button = view.findViewById(R.id.phone_positive_button);
+        button.setOnClickListener(makeButtonOnClickListener());
 
         return view;
     }
 
+//    @NotNull
+//    private DialogInterface.OnClickListener makeButtonOnClickListener() {
+//        return (dialog, which) -> {
+//            countryCodes = CountryCodes.getInstance();
+//            String countryCode = countryCodes.getPhoneNumber(spinner.getSelectedItem().toString());
+//            reqsStorage.setPhoneNo(countryCode + PHONE_NUMBER);
+//        };
+//    }
+
     @NotNull
-    private DialogInterface.OnClickListener makeButtonOnClickListener() {
-        return (dialog, which) -> {
+    private View.OnClickListener makeButtonOnClickListener() {
+        return (a) -> {
             countryCodes = CountryCodes.getInstance();
             String countryCode = countryCodes.getPhoneNumber(spinner.getSelectedItem().toString());
             reqsStorage.setPhoneNo(countryCode + PHONE_NUMBER);
-//
-//            dismiss();
+            dismiss();
 //            Log.d(LOG_TAG, reqsStorage.getPhoneNo());
         };
     }
