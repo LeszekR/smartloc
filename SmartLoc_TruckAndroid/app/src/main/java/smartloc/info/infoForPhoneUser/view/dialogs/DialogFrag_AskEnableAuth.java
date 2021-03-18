@@ -1,5 +1,7 @@
 package smartloc.info.infoForPhoneUser.view.dialogs;
 
+import android.view.View;
+
 import org.jetbrains.annotations.NotNull;
 
 import smartloc.exceptions.EProdException;
@@ -19,7 +21,7 @@ public class DialogFrag_AskEnableAuth extends DialogFrag {
     }
 
     @NotNull
-    DialogParams makeDialogParams() {
+    protected DialogParams makeDialogParams() {
 //        return DialogParams.builder(
 //                stringRes(R.string....))
 //                .buttonYes(addButtonParams(
@@ -29,6 +31,10 @@ public class DialogFrag_AskEnableAuth extends DialogFrag {
         throw MException.get(EProdException.UNIMPLEMENTED_METHOD, "unimplemented");
     }
 
+    @Override
+    protected void prepViewCustom(@NotNull View view) {
+        // does not need any special setting
+    }
     private void dlgAskEnableAuth(EProblem[] problems, boolean hasFirebase) {
         //     if hasFirebase
         //         THIS.askFixProblems( null,"Password needs to be received from server but to make it possible you must fix the following problems:",problems[]);

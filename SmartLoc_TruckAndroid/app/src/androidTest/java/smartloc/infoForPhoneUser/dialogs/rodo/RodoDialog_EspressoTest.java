@@ -81,7 +81,7 @@ public class RodoDialog_EspressoTest {
         onView(withId(R.id.rodo_ok_button))
                 .perform(click());
 
-        onView(withId(R.id.dialog_text_view))
+        onView(withId(R.id.dialog_text_message))
                 .check(matches(isDisplayed()));
     }
 
@@ -98,7 +98,7 @@ public class RodoDialog_EspressoTest {
         onView(withText(R.string.buton_back_to_rodo))
                 .perform(click());
 
-        onView(withId(R.id.dialog_text_view))
+        onView(withId(R.id.dialog_text_message))
                .check(doesNotExist());
     }
 

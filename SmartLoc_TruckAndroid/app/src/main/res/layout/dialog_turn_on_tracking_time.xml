@@ -5,7 +5,8 @@
     android:id="@+id/dial_tracking_layout"
     style="@style/dialog_window"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content">
+    android:layout_height="wrap_content"
+    android:background="@color/dialog_background">
 
     <TextView
         android:id="@+id/dial_tracking_prompt"

@@ -3,7 +3,8 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/dialog_phone_number"
-    style="@style/dialog_window">
+    style="@style/dialog_window"
+    android:background="@color/dialog_background">
 
     <TextView
         android:id="@+id/phone_number_title"
@@ -39,7 +40,7 @@
         app:layout_constraintStart_toStartOf="@+id/phone_number_edit_text"
         app:layout_constraintTop_toBottomOf="@+id/phone_number_title"
         app:layout_constraintVertical_chainStyle="spread_inside" />
-<!--        app:layout_constraintTop_toTopOf="parent"-->
+    <!--        app:layout_constraintTop_toTopOf="parent"-->
 
     <Spinner
         android:id="@+id/phone_country_code_spinner"

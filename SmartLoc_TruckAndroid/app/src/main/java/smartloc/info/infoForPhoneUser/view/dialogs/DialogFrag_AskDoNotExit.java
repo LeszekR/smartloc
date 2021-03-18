@@ -1,5 +1,7 @@
 package smartloc.info.infoForPhoneUser.view.dialogs;
 
+import android.view.View;
+
 import org.jetbrains.annotations.NotNull;
 
 import smartloc.exceptions.EProdException;
@@ -18,7 +20,7 @@ public class DialogFrag_AskDoNotExit extends DialogFrag {
     }
 
     @NotNull
-    DialogParams makeDialogParams() {
+    protected DialogParams makeDialogParams() {
 //        return DialogParams.builder(
 //                stringRes(R.string....))
 //                .buttonYes(addButtonParams(
@@ -28,6 +30,10 @@ public class DialogFrag_AskDoNotExit extends DialogFrag {
         throw MException.get(EProdException.UNIMPLEMENTED_METHOD, "unimplemented");
     }
 
+    @Override
+    protected void prepViewCustom(@NotNull View view) {
+        // does not need any special setting
+    }
     private void dlgAskDoNotExit() {
         //     … say: "You have order under way, you are obliged to keep SmartLoc runing. Do you oconfirm exit?";
         // BUT_Exit_dlgAskDoNotExit () {

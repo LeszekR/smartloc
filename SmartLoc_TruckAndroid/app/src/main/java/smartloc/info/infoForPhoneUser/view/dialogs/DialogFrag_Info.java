@@ -1,9 +1,12 @@
 package smartloc.info.infoForPhoneUser.view.dialogs;
 
+import android.view.View;
+
 import org.jetbrains.annotations.NotNull;
 
 import smartloc.main.controller.main.AppState;
 import smartloc.main.controller.main.Main;
+import smartloc.truckPhone.R;
 
 import static smartloc.info.infoForPhoneUser.view.dialogs.DialogParams.addButtonParams;
 
@@ -38,8 +41,15 @@ public class DialogFrag_Info extends DialogFrag {
 
     @NotNull
     DialogParams makeDialogParams() {
-        return DialogParams.builder(message)
+        return DialogParams.builder(
+                R.layout.dialog_info,
+                message)
                 .buttonYes(addButtonParams("Ok", null))
                 .build();
+    }
+
+    @Override
+    protected void prepViewCustom(@NotNull View view) {
+        // does not need any special setting
     }
 }

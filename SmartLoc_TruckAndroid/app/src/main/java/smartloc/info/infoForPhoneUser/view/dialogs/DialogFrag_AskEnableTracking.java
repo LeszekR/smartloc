@@ -1,5 +1,7 @@
 package smartloc.info.infoForPhoneUser.view.dialogs;
 
+import android.view.View;
+
 import org.jetbrains.annotations.NotNull;
 
 import androidx.annotation.Nullable;
@@ -29,6 +31,11 @@ public class DialogFrag_AskEnableTracking extends DialogFrag {
 //                .build();
         throw MException.get(EProdException.UNIMPLEMENTED_METHOD, "unimplemented");
     }
+    @Override
+    protected void prepViewCustom(@NotNull View view) {
+        // does not need any special setting
+    }
+
 
 
     private void dlgAskEnableTracking(@NotNull String txt, @Nullable EProblem[] problems, boolean withButStop) {

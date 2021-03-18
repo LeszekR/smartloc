@@ -1,7 +1,6 @@
 package smartloc.info.infoForPhoneUser.view.dialogs;
 
 import android.app.Dialog;
-import android.content.DialogInterface;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -29,6 +28,11 @@ public class DialogFrag_AskRodo extends DialogFrag {
         this.reqsStorage = reqsStorage;
     }
 
+    @Override
+    protected void prepViewCustom(@NotNull View view) {
+        // does not need any special setting
+    }
+
     @NotNull
     @Override
     public View onCreateView (@NotNull LayoutInflater inflater,
@@ -48,6 +52,7 @@ public class DialogFrag_AskRodo extends DialogFrag {
     @NotNull
     DialogParams makeDialogParams() {
         return DialogParams.builder(
+                R.layout.dialog_rodo,
                 stringRes(R.string.rodo_dialog_message))
                 .buttonYes(DialogParams.addButtonParams(
                         stringRes(R.string.rodo_accept_button_text),
@@ -59,15 +64,15 @@ public class DialogFrag_AskRodo extends DialogFrag {
     }
 
     @NotNull
-    private DialogInterface.OnClickListener makeAcceptClickListener() {
-        return (dialog, which) -> {
+    private View.OnClickListener makeAcceptClickListener() {
+        return (v) -> {
             reqsStorage.setRodoAccepted(true);
         };
     }
 
     @NotNull
-    private DialogInterface.OnClickListener makeRejectClickListener() {
-        return (dialog, which) -> {
+    private View.OnClickListener makeRejectClickListener() {
+        return (v) -> {
             reqsStorage.setRodoAccepted(false);
             main.exitWithLocationSave();
         };

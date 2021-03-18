@@ -43,7 +43,7 @@
 
     <style name="dialog_window">
         <item name="android:layout_margin">@dimen/offset_small_1</item>
-        <item name="android:background">@color/but_press_grad_gray_end</item>
+        <item name="android:background">@color/dialog_background</item>
         <item name="android:padding">@dimen/offset_small_4</item>
     </style>
 

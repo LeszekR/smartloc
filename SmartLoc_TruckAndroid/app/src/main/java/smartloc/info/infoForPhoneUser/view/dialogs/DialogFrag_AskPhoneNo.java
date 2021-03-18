@@ -74,6 +74,11 @@ public class DialogFrag_AskPhoneNo extends DialogFrag implements AdapterView.OnI
         return null;
     }
 
+    @Override
+    void prepViewCustom(@NotNull View view) {
+
+    }
+
 
     private View makeAskPhoneNoView(@NotNull View view) {
         //     (already implemented);

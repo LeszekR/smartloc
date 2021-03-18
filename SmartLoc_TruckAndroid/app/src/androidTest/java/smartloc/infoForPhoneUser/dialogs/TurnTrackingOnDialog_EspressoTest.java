@@ -75,13 +75,13 @@ public class TurnTrackingOnDialog_EspressoTest {
     //==============================================================================================
     @Test
     public void shouldShowConfirmTrackingOnDialog() {
-        onView(withId(R.id.dialog_positive_button))
+        onView(withId(R.id.dialog_button_yes))
                 .check(matches(isDisplayed()));
     }
 
     @Test
     public void shouldOnCancelCloseDialog() {
-        onView(withId(R.id.dialog_negative_button))
+        onView(withId(R.id.dialog_button_cancel))
                 .perform(click())
                 .check(doesNotExist());
     }

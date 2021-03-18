@@ -1,5 +1,7 @@
 package smartloc.info.infoForPhoneUser.view.dialogs;
 
+import android.view.View;
+
 import org.jetbrains.annotations.NotNull;
 
 import smartloc.exceptions.EProdException;
@@ -28,6 +30,11 @@ public class DialogFrag_InfoServerStatus extends DialogFrag {
 //                        ...)
 //                .build();
         throw MException.get(EProdException.UNIMPLEMENTED_METHOD, "unimplemented");
+    }
+
+    @Override
+    protected void prepViewCustom(@NotNull View view) {
+        // does not need any special setting
     }
 
 

@@ -1,5 +1,7 @@
 package smartloc.info.infoForPhoneUser.view.dialogs;
 
+import android.view.View;
+
 import org.jetbrains.annotations.NotNull;
 
 import smartloc.exceptions.EProdException;
@@ -22,6 +24,11 @@ public class DialogFrag_CantCopyFromUnreadOrd extends DialogFrag {
         throw MException.get(EProdException.UNIMPLEMENTED_METHOD, "unimplemented");
 //        return DialogParams.builder(...)
 //                .build();
+    }
+
+    @Override
+    protected void prepViewCustom(@NotNull View view) {
+        // does not need any special setting
     }
 
     private void dlgCantCopyFromUnreadOrd() {
