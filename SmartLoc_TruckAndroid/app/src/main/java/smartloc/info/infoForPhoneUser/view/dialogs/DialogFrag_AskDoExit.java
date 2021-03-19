@@ -30,11 +30,11 @@ public final class DialogFrag_AskDoExit extends DialogFrag {
                 R.layout.dialog_info,
                 stringRes(R.string.dialog_really_quit))
                 .buttonYes(addButton(
-                        stringRes(R.string.button_quit_smartloc),
-                        (a) -> main.exitWithLocationSave()))
-                .buttonCancel(addButton(
                         stringRes(R.string.button_back),
                         null))
+                .buttonNo(addButton(
+                        stringRes(R.string.button_quit_smartloc),
+                (a) -> main.exitWithLocationSave()))
                 .build();
     }
 

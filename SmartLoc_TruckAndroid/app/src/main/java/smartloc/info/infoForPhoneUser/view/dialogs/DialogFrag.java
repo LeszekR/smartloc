@@ -30,20 +30,21 @@ abstract class DialogFrag extends DialogFragment {
     abstract DialogParams makeDialogParams();
 
     /**
-     * Allows for customising the view defined in {@link DialogParams#layoutId}: setting listeners,
+     * Allows customising the view defined in {@link DialogParams#layoutId}: setting listeners,
      * button texts and all. By default <tt>DialogFrag</tt> only takes care of 3 standard buttons:
-     * positive, negative and neutral (cancel). If any other widgets are definde in the layout
-     * here is where you must set at least their listeners (unless they have already been set in xml).
+     * positive, negative and neutral (cancel). If any other widgets are defined in the layout -
+     * here is the place where you must set at least their listeners (unless they have already been
+     * set in xml).
      * <br><br>
      * If the <tt>layout</tt> needs no such tweaking - leave the method empty.
      * <br><br>
      *
-     * @param view this {@link View} will be created, with buttons set according to <tt>DialogParams</tt>
-     *             in <tt>makeDialogParams()</tt> and passed here automatically in <tt>onCreateView()</tt>.
+     * @param view Do NOT pass any {@link View} here - this <tt>View</tt> will be created automatically,
+     *             with buttons set according to <tt>DialogParams</tt> (...in <tt>makeDialogParams()</tt>
+     *             that you must implement...) and passed here automatically in <tt>onCreateView()</tt>.
      */
     abstract void prepViewCustom(@NotNull View view);
 
-    private DialogParams dialogParams;
     protected final Main main;
     protected final AppState appState;
     protected final Dialogs dialogs;
@@ -64,7 +65,7 @@ abstract class DialogFrag extends DialogFragment {
     public Dialog onCreateDialog(Bundle savedInstanceState) {
         super.onCreateDialog(savedInstanceState);
 
-        dialogParams = makeDialogParams();
+        DialogParams dialogParams = makeDialogParams();
 
         View view = LayoutInflater.from(requireContext()).inflate(dialogParams.layoutId, null);
         prepViewButtons(view, dialogParams);
@@ -75,17 +76,6 @@ abstract class DialogFrag extends DialogFragment {
                 .setView(view)
                 .create();
     }
-
-//    @NotNull
-//    @Override
-//    public View onCreateView(@NotNull LayoutInflater inflater,
-//                             ViewGroup container,
-//                             Bundle savedInstanceState) {
-//        View view = inflater.inflate(dialogParams.layoutId, container);
-//        prepViewButtons(view, dialogParams);
-//        prepViewCustom(view);
-//        return view;
-//    }
 
     @Override
     public void onDestroy() {

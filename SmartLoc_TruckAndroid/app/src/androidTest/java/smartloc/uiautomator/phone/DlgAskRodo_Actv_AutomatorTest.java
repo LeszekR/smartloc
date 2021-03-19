@@ -172,10 +172,10 @@ public class DlgAskRodo_Actv_AutomatorTest {
 
         try {
             // Accept RODO
-            device.findObject(new UiSelector()
-                    .text(context.getString(R.string.rodo_check_box_text))
-                    .className("android.widget.CheckBox"))
-                    .click();
+//            device.findObject(new UiSelector()
+//                    .text(context.getString(R.string.rodo_check_box_text))
+//                    .className("android.widget.CheckBox"))
+//                    .click();
             device.findObject(new UiSelector()
                     .text(context.getString(R.string.rodo_accept_button_text))
                     .className("android.widget.Button"))

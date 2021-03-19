@@ -1,10 +1,6 @@
 package smartloc.info.infoForPhoneUser.view.dialogs;
 
-import android.app.Dialog;
-import android.os.Bundle;
-import android.view.LayoutInflater;
 import android.view.View;
-import android.view.ViewGroup;
 
 import org.jetbrains.annotations.NotNull;
 
@@ -32,27 +28,27 @@ public class DialogFrag_AskRodo extends DialogFrag {
     protected void prepViewCustom(@NotNull View view) {
         // does not need any special setting
     }
-
-    @NotNull
-    @Override
-    public View onCreateView (@NotNull LayoutInflater inflater,
-                              ViewGroup container,
-                              Bundle savedInstanceState){
-        return inflater.inflate(R.layout.dialog_rodo, container);
-    }
-
-    @NotNull
-    @Override
-    public Dialog onCreateDialog(Bundle savedInstanceState) {
-        return new Dialog(requireActivity());
-    }
+//
+//    @NotNull
+//    @Override
+//    public View onCreateView (@NotNull LayoutInflater inflater,
+//                              ViewGroup container,
+//                              Bundle savedInstanceState){
+//        return inflater.inflate(R.layout.dialog_rodo_OLD, container);
+//    }
+//
+//    @NotNull
+//    @Override
+//    public Dialog onCreateDialog(Bundle savedInstanceState) {
+//        return new Dialog(requireActivity());
+//    }
 
     // TODO comment-out onCreateView() and onCreateDialog() to use AlertDialog as base of this dialog
     //  until then makeDialogParams() is never called
     @NotNull
     DialogParams makeDialogParams() {
         return DialogParams.builder(
-                R.layout.dialog_rodo,
+                R.layout.dialog_info,
                 stringRes(R.string.rodo_dialog_message))
                 .buttonYes(DialogParams.addButton(
                         stringRes(R.string.rodo_accept_button_text),

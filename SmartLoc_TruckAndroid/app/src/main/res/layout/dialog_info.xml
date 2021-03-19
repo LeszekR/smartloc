@@ -12,14 +12,12 @@
         layout="@layout/merge_dialog_message"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="@dimen/offset_big_01"
-        />
+        android:layout_marginBottom="@dimen/offset_big_01" />
 
     <include
         android:id="@+id/dialog_button_bar"
         layout="@layout/merge_dialog_buttons"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        />
+        android:layout_height="wrap_content" />
 
 </LinearLayout>

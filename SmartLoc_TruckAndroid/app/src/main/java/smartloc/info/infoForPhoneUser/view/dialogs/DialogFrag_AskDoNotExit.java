@@ -34,6 +34,7 @@ public class DialogFrag_AskDoNotExit extends DialogFrag {
     protected void prepViewCustom(@NotNull View view) {
         // does not need any special setting
     }
+
     private void dlgAskDoNotExit() {
         //     … say: "You have order under way, you are obliged to keep SmartLoc runing. Do you oconfirm exit?";
         // BUT_Exit_dlgAskDoNotExit () {
