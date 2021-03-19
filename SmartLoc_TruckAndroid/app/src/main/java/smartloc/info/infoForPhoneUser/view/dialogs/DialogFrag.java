@@ -2,18 +2,21 @@ package smartloc.info.infoForPhoneUser.view.dialogs;
 
 //import android.app.AlertDialog;
 
+import android.app.AlertDialog;
 import android.app.Dialog;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
-import android.view.ViewGroup;
 import android.view.ViewStub;
 import android.widget.Button;
 import android.widget.TextView;
 
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import androidx.fragment.app.DialogFragment;
+import smartloc.exceptions.EProdException;
+import smartloc.exceptions.MException;
 import smartloc.main.controller.main.AppState;
 import smartloc.main.controller.main.Main;
 import smartloc.truckPhone.R;
@@ -34,12 +37,13 @@ abstract class DialogFrag extends DialogFragment {
      * <br><br>
      * If the <tt>layout</tt> needs no such tweaking - leave the method empty.
      * <br><br>
+     *
      * @param view this {@link View} will be created, with buttons set according to <tt>DialogParams</tt>
      *             in <tt>makeDialogParams()</tt> and passed here automatically in <tt>onCreateView()</tt>.
      */
     abstract void prepViewCustom(@NotNull View view);
 
-
+    private DialogParams dialogParams;
     protected final Main main;
     protected final AppState appState;
     protected final Dialogs dialogs;
@@ -57,22 +61,32 @@ abstract class DialogFrag extends DialogFragment {
 
     @NotNull
     @Override
-    public View onCreateView(@NotNull LayoutInflater inflater,
-                             ViewGroup container,
-                             Bundle savedInstanceState) {
-        DialogParams dialogParams = makeDialogParams();
-        View view = inflater.inflate(dialogParams.layoutId, container);
-        prepViewButtons(view, dialogParams);
-        prepViewCustom(view);
-        return view;
-    }
-
-    @NotNull
-    @Override
     public Dialog onCreateDialog(Bundle savedInstanceState) {
         super.onCreateDialog(savedInstanceState);
-        return new Dialog(requireActivity());
+
+        dialogParams = makeDialogParams();
+
+//        View view = getLayoutInflater().inflate(dialogParams.layoutId, null);
+        View view = LayoutInflater.from(requireContext()).inflate(dialogParams.layoutId, null);
+        prepViewButtons(view, dialogParams);
+        prepViewCustom(view);
+        setCancelable(dialogParams.cancelable);
+
+        return new AlertDialog.Builder(requireContext())
+                .setView(view)
+                .create();
     }
+
+//    @NotNull
+//    @Override
+//    public View onCreateView(@NotNull LayoutInflater inflater,
+//                             ViewGroup container,
+//                             Bundle savedInstanceState) {
+//        View view = inflater.inflate(dialogParams.layoutId, container);
+//        prepViewButtons(view, dialogParams);
+//        prepViewCustom(view);
+//        return view;
+//    }
 
     @Override
     public void onDestroy() {
@@ -104,6 +118,9 @@ abstract class DialogFrag extends DialogFragment {
 
     protected void prepViewButtons(@NotNull View view, @NotNull DialogParams dialogParams) {
 
+        if (dialogParams.buttonYes == null)
+            throw MException.get(EProdException.DIALOG_BUTTON_YES_NOT_DEFINED, TAG);
+
         ((TextView) view.findViewById(R.id.dialog_text_message))
                 .setText(dialogParams.message);
 
@@ -127,10 +144,12 @@ abstract class DialogFrag extends DialogFragment {
 
     private static View.OnClickListener makeButtonListener(
             @NotNull DialogFrag dialogFrag,
-            @NotNull View.OnClickListener listener) {
+            @Nullable View.OnClickListener listener) {
 
         return v -> {
-            listener.onClick(v);
+            if (listener != null)
+                listener.onClick(v);
+
             dialogFrag.dismiss();
         };
     }

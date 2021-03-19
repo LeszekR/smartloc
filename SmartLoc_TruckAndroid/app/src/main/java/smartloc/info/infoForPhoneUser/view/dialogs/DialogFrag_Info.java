@@ -8,7 +8,7 @@ import smartloc.main.controller.main.AppState;
 import smartloc.main.controller.main.Main;
 import smartloc.truckPhone.R;
 
-import static smartloc.info.infoForPhoneUser.view.dialogs.DialogParams.addButtonParams;
+import static smartloc.info.infoForPhoneUser.view.dialogs.DialogParams.addButton;
 
 public class DialogFrag_Info extends DialogFrag {
 
@@ -44,8 +44,13 @@ public class DialogFrag_Info extends DialogFrag {
         return DialogParams.builder(
                 R.layout.dialog_info,
                 message)
-                .buttonYes(addButtonParams("Ok", null))
+                .buttonYes(addButton("Ok", null))
                 .build();
+//        return DialogParams.builder(
+//                R.layout.dialog_info,
+//                message,
+//                buttonYes("Ok", null))
+//                .build();
     }
 
     @Override

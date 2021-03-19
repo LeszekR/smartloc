@@ -5,28 +5,49 @@ import android.view.View;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
+import lombok.AccessLevel;
 import lombok.Builder;
 
-@Builder
+@Builder(access = AccessLevel.PACKAGE)
 class DialogParams {
 
     public final int layoutId;
     @NotNull public final String message;
     @NotNull public final ButtonParams buttonYes;
-    @Builder.Default public final ButtonParams buttonNo = null;
-    @Builder.Default public final ButtonParams buttonCancel = null;
-    @Builder.Default public final boolean cancelable = false;
-//    @Builder.Default public final View view = null;
+    @Builder.Default public ButtonParams buttonNo = null;
+    @Builder.Default public ButtonParams buttonCancel = null;
+    @Builder.Default public boolean cancelable = false;
 
-    public static DialogParamsBuilder builder(int layoutId, @NotNull String message){
-        return new DialogParamsBuilder().message(message).layoutId(layoutId);
+
+    public static DialogParamsBuilder builder(int layoutId,
+                                              @NotNull String message) {
+//    public static DialogParamsBuilder builder(int layoutId,
+//                                              @NotNull String message,
+//                                              @NotNull ButtonParamsYes buttonParamsYes) {
+        return new DialogParamsBuilder()
+                .message(message)
+                .layoutId(layoutId);
     }
 
-    public static ButtonParams addButtonParams(@NotNull String caption, @Nullable View.OnClickListener listener) {
+
+    public static ButtonParams addButton(@NotNull String caption, @Nullable View.OnClickListener listener) {
         return new ButtonParams(caption, listener);
     }
 
-    public static final class ButtonParams {
+//    public static ButtonParamsYes buttonYes(@NotNull String caption, @Nullable View.OnClickListener listener) {
+//        return new ButtonParamsYes(caption, listener);
+//    }
+
+    // =============================================================================================
+    static final class ButtonParamsYes extends ButtonParams {
+        public ButtonParamsYes(@NotNull String caption, @Nullable View.OnClickListener listener) {
+            super(caption, listener);
+        }
+    }
+
+
+    // =============================================================================================
+    static class ButtonParams {
         @NotNull public final String caption;
         @Nullable public final View.OnClickListener listener;
 

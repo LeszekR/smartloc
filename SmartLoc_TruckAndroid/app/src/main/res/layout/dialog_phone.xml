@@ -12,7 +12,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginBottom="@dimen/offset_big_01"
-        app:layout_constraintBottom_toTopOf="@+id/dialog_button_bar"
+        app:layout_constraintBottom_toTopOf="@id/dialog_button_bar"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHeight_max="@dimen/dialog_message_height_max"
         app:layout_constraintHorizontal_bias="0.5"

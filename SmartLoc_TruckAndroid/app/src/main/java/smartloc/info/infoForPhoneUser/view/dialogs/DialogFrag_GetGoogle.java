@@ -37,7 +37,7 @@ public class DialogFrag_GetGoogle extends DialogFrag {
 
 //        return DialogParams.builder(
 //                stringRes(R.string....))
-//                .buttonYes(addButtonParams(
+//                .buttonYes(addButton(
 //                        stringRes(R.string....),
 //                        ...)
 //                .build();

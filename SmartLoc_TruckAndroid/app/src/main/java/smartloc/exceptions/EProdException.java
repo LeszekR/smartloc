@@ -5,6 +5,7 @@ public enum EProdException implements IException {
 
     ILLEGAL_INTERFACE_IMPLEMENTING_CLASS("This interface does not allow this class to implement it."),
     VIEW_NOT_FOUND_IN_RES("Failed to find requested view in resources"),
+    DIALOG_BUTTON_YES_NOT_DEFINED("DialogParams must receive at least caption for button YES (listener is optional)"),
 
     UNIMPLEMENTED_METHOD("This method has not been implemented"),
     SWITCH_MISSING_CASE("Switch case missing"),

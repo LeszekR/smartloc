@@ -25,7 +25,7 @@ public class DialogFrag_InfoServerStatus extends DialogFrag {
         //  - show SERVER OK or SERVER PROBLEMS depending on current status
 //        return DialogParams.builder(
 //                stringRes(R.string....))
-//                .buttonYes(addButtonParams(
+//                .buttonYes(addButton(
 //                        stringRes(R.string....),
 //                        ...)
 //                .build();

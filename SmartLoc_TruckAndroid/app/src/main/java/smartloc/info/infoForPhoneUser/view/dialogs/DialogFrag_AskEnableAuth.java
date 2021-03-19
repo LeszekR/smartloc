@@ -24,7 +24,7 @@ public class DialogFrag_AskEnableAuth extends DialogFrag {
     protected DialogParams makeDialogParams() {
 //        return DialogParams.builder(
 //                stringRes(R.string....))
-//                .buttonYes(addButtonParams(
+//                .buttonYes(addButton(
 //                        stringRes(R.string....),
 //                        ...)
 //                .build();

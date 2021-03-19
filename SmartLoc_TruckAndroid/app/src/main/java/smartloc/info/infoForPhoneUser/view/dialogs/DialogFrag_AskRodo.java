@@ -54,10 +54,10 @@ public class DialogFrag_AskRodo extends DialogFrag {
         return DialogParams.builder(
                 R.layout.dialog_rodo,
                 stringRes(R.string.rodo_dialog_message))
-                .buttonYes(DialogParams.addButtonParams(
+                .buttonYes(DialogParams.addButton(
                         stringRes(R.string.rodo_accept_button_text),
                         makeAcceptClickListener()))
-                .buttonNo(DialogParams.addButtonParams(
+                .buttonNo(DialogParams.addButton(
                         stringRes(R.string.rodo_reject_button_text),
                         makeRejectClickListener()))
                 .build();
