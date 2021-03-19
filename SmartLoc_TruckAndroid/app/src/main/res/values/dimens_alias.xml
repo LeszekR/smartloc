@@ -11,7 +11,7 @@
 
     <!--ALERT DIALOG -->
     <!--.............................................................-->
-    <integer name="dialog_message_max_lines">18</integer>
+    <integer name="dialog_message_max_lines">14</integer>
     <dimen name="dialog_message_height_max">320dp</dimen>
     <dimen name="dialog_button_padding">@dimen/offset_small_3</dimen>
 
