@@ -28,7 +28,7 @@ public final class DialogFrag_AskDoExit extends DialogFrag {
     protected DialogParams makeDialogParams() {
         return DialogParams.builder(
                 R.layout.dialog_info,
-                stringRes(R.string.dialog_really_quit))
+                stringRes(R.string.dialog_quit))
                 .buttonYes(addButton(
                         stringRes(R.string.button_back),
                         null))

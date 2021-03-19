@@ -106,7 +106,7 @@
 
     <include
         android:id="@+id/dialog_button_bar"
-        layout="@layout/merge_dialog_buttons"
+        layout="@layout/merge_dialog_button_bar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content" />
 

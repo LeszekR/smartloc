@@ -4,10 +4,11 @@ import android.view.View;
 
 import org.jetbrains.annotations.NotNull;
 
-import smartloc.exceptions.EProdException;
-import smartloc.exceptions.MException;
 import smartloc.main.controller.main.AppState;
 import smartloc.main.controller.main.Main;
+import smartloc.truckPhone.R;
+
+import static smartloc.info.infoForPhoneUser.view.dialogs.DialogParams.addButton;
 
 public class DialogFrag_AskDoNotExit extends DialogFrag {
 
@@ -21,13 +22,16 @@ public class DialogFrag_AskDoNotExit extends DialogFrag {
 
     @NotNull
     protected DialogParams makeDialogParams() {
-//        return DialogParams.builder(
-//                stringRes(R.string....))
-//                .buttonYes(addButton(
-//                        stringRes(R.string....),
-//                        ...)
-//                .build();
-        throw MException.get(EProdException.UNIMPLEMENTED_METHOD, "unimplemented");
+        return DialogParams.builder(
+                R.layout.dialog_info,
+                stringRes(R.string.dialog_really_quit))
+                .buttonYes(addButton(
+                        stringRes(R.string.button_back),
+                        null))
+                .buttonNo(addButton(
+                        stringRes(R.string.button_quit_smartloc),
+                        (a) -> main.exitWithLocationSave()))
+                .build();
     }
 
     @Override

@@ -26,6 +26,7 @@ import smartloc.features.tracking.controller.LocTracker;
 import smartloc.features.tracking.model.Position;
 import smartloc.features.tracking.model.PositionFactory;
 import smartloc.globals.components.activityComponents.BaseActivity;
+import smartloc.globals.utils.UtilStatic;
 import smartloc.globals.utils.UtilsTime;
 import smartloc.info.infoForPhoneUser.view.dialogs.Dialogs;
 import smartloc.main.controller.main.AppState;
@@ -87,17 +88,109 @@ public class ActvDebug extends BaseActivity {
         httpsTesterLazy.get().execute();
     }
 
-    public void buttonAskRodoOnClick(View view) {
-        dialogs.askRodo();
+    // DIALOGS
+    // ============================================================================================
+    public void buttonAskDoNotExitClick(View view) {
+        dialogs.askDoNotExit();
+    }
+    public void buttonEnableCameraClick(View view) {
+        // TODO pass some problems to the method
+        UtilStatic.showToast(this, "Method not implemented");
+//        dialogs.askEnableCamera(null);
+    }
+
+    public void buttonEnableAuthClickHasFireb(View view) {
+        // TODO pass some problems to the method
+        UtilStatic.showToast(this, "Method not implemented");
+//        dialogs.askEnableAuth(null, true);
+    }
+    public void buttonEnableAuthClickNoFireb(View view) {
+        // TODO pass some problems to the method
+        UtilStatic.showToast(this, "Method not implemented");
+//        dialogs.askEnableAuth(null, false);
+    }
+
+    public void buttonAskEnableFilesClick(View view) {
+        // TODO pass some problems to the method
+        UtilStatic.showToast(this, "Method not implemented");
+//        dialogs.askEnableFiles(null);
+    }
+    public void buttonAskEnableNetworkClick(View view) {
+        // TODO pass some problems to the method
+        UtilStatic.showToast(this, "Method not implemented");
+//        dialogs.askEnableNetwork(null);
+    }
+
+    public void buttonEnableTrackingNoStopClick(View view) {
+        // TODO pass some problems to the method
+        UtilStatic.showToast(this, "Method not implemented");
+//        dialogs.askEnableTracking("start", null, false);
+    }
+    public void buttonEnableTrackingHasStopClick(View view) {
+        // TODO pass some problems to the method
+        UtilStatic.showToast(this, "Method not implemented");
+//        dialogs.askEnableTracking("start", null, true);
+    }
+
+
+    public void buttonAskPermissionClick(View view) {
+        UtilStatic.showToast(this, "Method not implemented");
+//        dialogs.askPermissionsAll(new EProblem[]{EProblem.PERMISSION_NET_OFF});
+    }
+    public void buttonAskPermissionsAllClick(View view) {
+        UtilStatic.showToast(this, "Method not implemented");
+//        dialogs.askPermissionsAll(new EProblem[]{EProblem.PERMISSION_SMS_OFF, EProblem.PERMISSION_NET_OFF, EProblem.PERMISSION_LOC_OFF});
     }
 
     public void buttonAskPhoneNoClick(View view) {
         dialogs.askPhoneNo();
     }
+    public void buttonAskRodoOnClick(View view) {
+        dialogs.askRodo();
+    }
+
+    public void buttonGetGoogleMissingClick(View view) {
+        UtilStatic.showToast(this, "Method not implemented");
+//        dialogs.askGetGoogle(EProblem.GOOGLE_MISSING);
+    }
+    public void buttonGetGoogleOffClick(View view) {
+        UtilStatic.showToast(this, "Method not implemented");
+//        dialogs.askGetGoogle(EProblem.GOOGLE_MISSING);
+    }
+
+    public void buttonCantCopyFromUnreadClick(View view) {
+        UtilStatic.showToast(this, "Method not implemented");
+//        dialogs.cantCopyFromUnreadOrd();
+    }
+    public void buttonInfoZeroCurrOrdersClick(View view) {
+        UtilStatic.showToast(this, "Method not implemented");
+//        dialogs.infoZeroCurrOrders();
+    }
+
+    public void buttonInfoAuthStatusClick(View view) {
+        UtilStatic.showToast(this, "Method not implemented");
+//        dialogs.infoAuthStatus(true, false);
+    }
+    public void buttonInfoServerStatusClick(View view) {
+        UtilStatic.showToast(this, "Method not implemented");
+//        dialogs.infoServerStatus();
+    }
 
     public void buttonLocTrackerStartOnClick(View view) {
-        dialogs.locTrackerStart();
+        UtilStatic.showToast(this, "Method not implemented");
+//        dialogs.locTrackerStart();
     }
+    public void buttonLocTrackerStopOnClick(View view) {
+        UtilStatic.showToast(this, "Method not implemented");
+//        dialogs.locTrackerStart();
+    }
+
+//    public void button-Click(View view) {
+//        dialogs.();
+//    }
+
+
+
 
     public void buttonSendCurrentPositionOnClick(View view) {
         if( !appState.isTrackingOn() ) {

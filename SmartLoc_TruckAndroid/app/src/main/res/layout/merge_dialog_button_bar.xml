@@ -6,30 +6,34 @@
     android:layout_height="@dimen/offset_big_04"
     android:orientation="horizontal">
 
-    <Button
+    <include
         android:id="@+id/dialog_button_yes"
-        style="@style/dialog_button"
-        android:layout_width="0dp"
-        android:layout_weight="1"
+        layout="@layout/dialog_button_view"
+        android:layout_width="@dimen/offset_big_03"
         android:layout_height="match_parent"
-        tools:text="@string/button_yes" />
+        android:layout_weight="1"
+        android:layout_gravity="end"
+        />
 
     <ViewStub
         android:id="@+id/dialog_button_no"
         android:layout="@layout/dialog_button_view"
-        android:layout_width="0dp"
-        android:layout_weight="1"
+        android:layout_width="wrap_content"
         android:layout_height="match_parent"
+        android:layout_weight="1"
         android:layout_marginStart="@dimen/offset_small_4"
-        android:layout_marginLeft="@dimen/offset_small_4" />
+        android:layout_marginLeft="@dimen/offset_small_4"
+        android:layout_gravity="end" />
 
     <ViewStub
         android:id="@+id/dialog_button_cancel"
         android:layout="@layout/dialog_button_view"
-        android:layout_width="0dp"
-        android:layout_weight="1"
+        android:layout_width="wrap_content"
         android:layout_height="match_parent"
         android:layout_marginStart="@dimen/offset_small_4"
-        android:layout_marginLeft="@dimen/offset_small_4" />
+        android:layout_marginLeft="@dimen/offset_small_4"
+        android:layout_weight="1"
+        android:layout_gravity="end"
+        />
 
 </LinearLayout>

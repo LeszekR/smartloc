@@ -44,7 +44,6 @@ public abstract class BaseActivity
     //==============================================================================================
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-//        ((Main)getApplicationContext()).appGraph.inject(this);
         super.onCreate(savedInstanceState);
         setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
         setContentView(getLayoutID());
