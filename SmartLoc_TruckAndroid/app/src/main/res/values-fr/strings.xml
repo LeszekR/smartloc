@@ -42,7 +42,7 @@
     <string name="problem_phone_missing_remind">SmartLoc needs your phone No (to register your account on server),. Tap here to fill it.</string>
     <string name="problem_password_missing_notif">SmartLoc needs to getCompositeTo password from server. Tap here to fix it.</string>
     <string name="problem_password_missing_remind">Password for communication with SmartLoc server is missing. Please wait, it will be established automatically.</string>
-    <string name="problem_firebase_missing_notif">SmartLoc needs to getCompositeTo Firebase id from Google. Tap here to fix it.</string>
+    <string name="problem_firebase_missing_notif">SmartLoc needs to get Firebase Id from Google. Tap here to fix it.</string>
     <string name="problem_firebase_missing_remind">Firebase Id for receiving msgs from server is missing. Tap here to make sure Google Services is on and then wait, Firebase will be established automatically.</string>
     <string name="problem_network_off_dialog">Network has long been off and SmartLoc needs to connect to server. Tap here to turn it on.</string>
     <string name="problem_network_off_notif">SmartLoc needs network. Tap here to turn it on.</string>
@@ -75,4 +75,12 @@
     <string name="problem_google_off_notif">SmartLoc needs Google Services. Tap here to turn it on.</string>
     <string name="problem_google_off_remind">To receive messages from server SmartLoc needs Google Servies but it is off. Tap here to turn it on.</string>
     <string name="rodo_title">RODO</string>
+
+    <!-- DIALOG MESSAGES -->
+    <string name="dialog_problems_auth">Password needs to be received from server but to make it possible you must fix the following problems:</string>
+    <string name="dialog_problems_files">To add photo from gallery now you must fix the following  problems:</string>
+    <string name="dialog_problems_camera">To add new photo now you must fix the following  problems:</string>
+    <string name="dialog_problems_network">SmarLoc needs network to communicate with server but it is off because of the following problems:</string>
+    <string name="dialog_info_zero_curr_orders">You have no current order.</string>
+    <string name="dialog_info_cant_copy_unread_order">To be able to copy coords read the whole order first.</string>
 </resources>

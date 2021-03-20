@@ -22,9 +22,9 @@ public class DialogFrag_InfoAuthStatus extends DialogFrag {
     @NotNull
     DialogParams makeDialogParams() {
 //        return DialogParams.builder(
-//                stringRes(R.string....))
+//                getString(R.string....))
 //                .buttonYes(addButton(
-//                        stringRes(R.string....),
+//                        getString(R.string....),
 //                        ...)
 //                .build();
         throw MException.get(EProdException.UNIMPLEMENTED_METHOD, "unimplemented");

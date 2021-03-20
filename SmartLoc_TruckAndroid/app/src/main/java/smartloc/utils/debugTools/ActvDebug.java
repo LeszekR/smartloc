@@ -159,12 +159,12 @@ public class ActvDebug extends BaseActivity {
     }
 
     public void buttonCantCopyFromUnreadClick(View view) {
-        UtilStatic.showToast(this, "Method not implemented");
-//        dialogs.cantCopyFromUnreadOrd();
+//        UtilStatic.showToast(this, "Method not implemented");
+        dialogs.cantCopyFromUnreadOrd();
     }
     public void buttonInfoZeroCurrOrdersClick(View view) {
-        UtilStatic.showToast(this, "Method not implemented");
-//        dialogs.infoZeroCurrOrders();
+//        UtilStatic.showToast(this, "Method not implemented");
+        dialogs.infoZeroCurrOrders();
     }
 
     public void buttonInfoAuthStatusClick(View view) {

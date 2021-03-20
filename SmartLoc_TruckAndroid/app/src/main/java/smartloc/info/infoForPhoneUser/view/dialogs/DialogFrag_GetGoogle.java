@@ -36,9 +36,9 @@ public class DialogFrag_GetGoogle extends DialogFrag {
         //     THIS.dismissDialog;
 
 //        return DialogParams.builder(
-//                stringRes(R.string....))
+//                getString(R.string....))
 //                .buttonYes(addButton(
-//                        stringRes(R.string....),
+//                        getString(R.string....),
 //                        ...)
 //                .build();
         throw MException.get(EProdException.UNIMPLEMENTED_METHOD, "unimplemented");

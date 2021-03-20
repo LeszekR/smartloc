@@ -24,9 +24,9 @@ public class DialogFrag_InfoServerStatus extends DialogFrag {
         // TODO just before show check fresh server problems
         //  - show SERVER OK or SERVER PROBLEMS depending on current status
 //        return DialogParams.builder(
-//                stringRes(R.string....))
+//                getString(R.string....))
 //                .buttonYes(addButton(
-//                        stringRes(R.string....),
+//                        getString(R.string....),
 //                        ...)
 //                .build();
         throw MException.get(EProdException.UNIMPLEMENTED_METHOD, "unimplemented");

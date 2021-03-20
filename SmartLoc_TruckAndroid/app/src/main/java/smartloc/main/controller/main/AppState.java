@@ -321,6 +321,23 @@ public class AppState {
 
 
     /**
+     * Checks problems that prevent saving files - necessary to save pic received in a message
+     */
+    // ---------------------------------------------------------------------------------------------
+    // TODO test it
+    @Nullable
+    public ProblemArr checkForNetwork() {
+        return checkForFeature(REQUIREMENTS_NETWORK);
+    }
+
+    private final EProblem[] REQUIREMENTS_NETWORK = {
+            PERMISSION_NET_OFF,
+            NETWORK_OFF,
+            SIGNAL_LOST
+    };
+
+
+    /**
      * REQUIREMENTS - PRIVATE TOOLS
      */
     // =============================================================================================

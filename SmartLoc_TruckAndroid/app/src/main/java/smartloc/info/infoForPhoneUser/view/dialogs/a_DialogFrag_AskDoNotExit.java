@@ -10,36 +10,41 @@ import smartloc.truckPhone.R;
 
 import static smartloc.info.infoForPhoneUser.view.dialogs.DialogParams.addButton;
 
-public final class DialogFrag_AskDoExit extends DialogFrag {
+public class a_DialogFrag_AskDoNotExit extends DialogFrag {
 
-    private final Main main;
-
-    public DialogFrag_AskDoExit(
+    public a_DialogFrag_AskDoNotExit(
             @NotNull Main main,
             @NotNull AppState appState,
             @NotNull Dialogs dialogs) {
 
         super(main, appState, dialogs);
-        this.main = main;
     }
 
-    @Override
     @NotNull
     protected DialogParams makeDialogParams() {
         return DialogParams.builder(
                 R.layout.dialog_info,
-                stringRes(R.string.dialog_quit))
+                getString(R.string.dialog_really_quit))
                 .buttonYes(addButton(
-                        stringRes(R.string.button_back),
+                        getString(R.string.button_back),
                         null))
                 .buttonNo(addButton(
-                        stringRes(R.string.button_quit_smartloc),
-                (a) -> main.exitWithLocationSave()))
+                        getString(R.string.button_quit_smartloc),
+                        (a) -> main.exitWithLocationSave()))
                 .build();
     }
 
     @Override
     protected void prepViewCustom(@NotNull View view) {
         // does not need any special setting
+    }
+
+    private void dlgAskDoNotExit() {
+        //     … say: "You have order under way, you are obliged to keep SmartLoc runing. Do you oconfirm exit?";
+        // BUT_Exit_dlgAskDoNotExit () {
+        //     MAIN.exitNoAsk;
+        //     THIS.dismissDialog;
+        // BUT_Cancel_dlgAskDoNotExit () {
+        //     THIS.dismissDialog;
     }
 }

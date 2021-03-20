@@ -231,19 +231,19 @@ public class LocTracker extends TaskRunner<Location> {
             return;
         }
 
-        // No fresh location and we can't getCompositeTo one at the moment.
+        // No fresh location and we can't get one at the moment.
         // We have waited 5 min, and problems are not fixed - we run tasks with null location.
         if (waitingForLocationIsOver()) {
             runTask(ELocTask.RELEASE_PACKETS_WITH_POSITION, null);
             return;
         }
 
-        // No fresh location and we can't getCompositeTo one at the moment.
+        // No fresh location and we can't get one at the moment.
         // We are waiting for location.
         if (locStorage.getTimeoutWaitFreshLoc() > 0)
             return;
 
-        // No fresh location and we can't getCompositeTo one at the moment.
+        // No fresh location and we can't get one at the moment.
         // We start waiting 5 min (or whatever is set in Config) for the user to enable tracking.
         // Only when this timeout expires and still locating is unavailable - we will run the task
         // with null location (look above).

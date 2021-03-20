@@ -9,12 +9,12 @@ import smartloc.main.controller.main.Main;
 import smartloc.main.model.ReqsStorage;
 import smartloc.truckPhone.R;
 
-public class DialogFrag_AskRodo extends DialogFrag {
+public class a_DialogFrag_AskRodo extends DialogFrag {
 
     private final ReqsStorage reqsStorage;
 
 
-    public DialogFrag_AskRodo(
+    public a_DialogFrag_AskRodo(
             @NotNull Main main,
             @NotNull AppState appState,
             @NotNull Dialogs dialogs,
@@ -34,12 +34,12 @@ public class DialogFrag_AskRodo extends DialogFrag {
     DialogParams makeDialogParams() {
         return DialogParams.builder(
                 R.layout.dialog_info,
-                stringRes(R.string.rodo_dialog_message))
+                getString(R.string.rodo_dialog_message))
                 .buttonYes(DialogParams.addButton(
-                        stringRes(R.string.rodo_accept_button_text),
+                        getString(R.string.rodo_accept_button_text),
                         makeAcceptClickListener()))
                 .buttonNo(DialogParams.addButton(
-                        stringRes(R.string.rodo_reject_button_text),
+                        getString(R.string.rodo_reject_button_text),
                         makeRejectClickListener()))
                 .build();
     }

@@ -51,9 +51,9 @@ public class DialogFrag_AskPhoneNo extends DialogFrag implements AdapterView.OnI
     DialogParams makeDialogParams() {
         return DialogParams.builder(
                 R.layout.dialog_phone,
-                stringRes(R.string.phone_number_dialog_message))
+                getString(R.string.phone_number_dialog_message))
                 .buttonYes(addButton(
-                        stringRes(R.string.button_ok),
+                        getString(R.string.button_ok),
                         makeYesOnClickListener()))
                 .build();
     }

@@ -1,7 +1,5 @@
 package smartloc.info.infoForPhoneUser.view.dialogs;
 
-//import android.app.AlertDialog;
-
 import android.app.AlertDialog;
 import android.app.Dialog;
 import android.os.Bundle;
@@ -126,10 +124,5 @@ abstract class DialogFrag extends DialogFragment {
         super.show(
                 appState.getCurrActivity().getSupportFragmentManager(),
                 this.getClass().getSimpleName());
-    }
-
-    @NotNull
-    protected String stringRes(int p) {
-        return main.getResources().getString(p);
     }
 }

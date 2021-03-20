@@ -10,18 +10,18 @@ import smartloc.truckPhone.R;
 
 import static smartloc.info.infoForPhoneUser.view.dialogs.DialogParams.addButton;
 
-public class DialogFrag_Info extends DialogFrag {
+public class a_DialogFrag_InfoMessage extends DialogFrag {
 
-    private final String message;
+    private final int messageId;
 
-    public DialogFrag_Info(
+    public a_DialogFrag_InfoMessage(
             @NotNull Main main,
             @NotNull AppState appState,
             @NotNull Dialogs dialogs,
-            @NotNull String message) {
+            int messageId) {
 
         super(main, appState, dialogs);
-        this.message = message;
+        this.messageId = messageId;
     }
 
     // TODO use below overrides to set custom layout
@@ -43,14 +43,9 @@ public class DialogFrag_Info extends DialogFrag {
     DialogParams makeDialogParams() {
         return DialogParams.builder(
                 R.layout.dialog_info,
-                message)
+                getString(messageId))
                 .buttonYes(addButton("Ok", null))
                 .build();
-//        return DialogParams.builder(
-//                R.layout.dialog_info,
-//                message,
-//                buttonYes("Ok", null))
-//                .build();
     }
 
     @Override
