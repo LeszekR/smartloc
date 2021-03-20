@@ -9,7 +9,7 @@
 //import smartloc.main.controller.main.AppState;
 //import smartloc.main.controller.main.Main;
 //
-//public class DialogFragProblems_AskPermission extends DialogFrag_Problems {
+//public class DialogFragProblems_AskPermission extends DialogFrag_ProblemMultiFix {
 //
 //    public DialogFragProblems_AskPermission(
 //            @NotNull Main main,

@@ -11,6 +11,8 @@ import javax.inject.Singleton;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import lombok.Getter;
+import smartloc.exceptions.EProdException;
+import smartloc.exceptions.MException;
 import smartloc.globals.components.problemList.ProblemArr;
 import smartloc.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.info.infoForPhoneUser.controller.problems.ProblemFixer;
@@ -18,6 +20,15 @@ import smartloc.main.controller.main.AppState;
 import smartloc.main.controller.main.Main;
 import smartloc.main.model.ReqsStorage;
 import smartloc.truckPhone.R;
+
+import static android.Manifest.permission.ACCESS_COARSE_LOCATION;
+import static android.Manifest.permission.ACCESS_FINE_LOCATION;
+import static android.Manifest.permission.ACCESS_NETWORK_STATE;
+import static android.Manifest.permission.INTERNET;
+import static android.Manifest.permission.READ_PHONE_STATE;
+import static android.Manifest.permission.READ_SMS;
+import static android.Manifest.permission.SEND_SMS;
+import static android.Manifest.permission.WRITE_EXTERNAL_STORAGE;
 
 
 @Singleton
@@ -103,8 +114,16 @@ public class Dialogs {
                 R.string.dialog_info_zero_curr_orders));
     }
 
-    public synchronized void askGetGoogle(EProblem problem) {
-        scheduleDialog(new DialogFrag_GetGoogle(main, appState, this));
+    public synchronized void askInstallGoogle() {
+        scheduleDialog(askProblemSingleFix(
+                EProblem.GOOGLE_MISSING,
+                appState::isGoogleInstalled));
+    }
+
+    public synchronized void askTurnOnGoogle() {
+        scheduleDialog(askProblemSingleFix(
+                EProblem.GOOGLE_OFF,
+                appState::isGoogleOn));
     }
 
     public synchronized void infoAuthStatus(boolean hasFireb, boolean hasPass) {
@@ -131,36 +150,70 @@ public class Dialogs {
     // DIALOGS ASKING TO FIX PROBLEMS
     // =============================================================================================
     public synchronized void askEnableNetwork(@Nullable ProblemArr problems) {
-        scheduleDialog(askFixProblems(problems,
+        scheduleDialog(askProblemMultiFix(problems,
                 R.string.dialog_problems_network,
                 appState::checkForNetwork));
     }
 
     public synchronized void askEnableCamera(@Nullable ProblemArr problems) {
-        scheduleDialog(askFixProblems(problems,
+        scheduleDialog(askProblemMultiFix(problems,
                 R.string.dialog_problems_camera,
                 appState::checkForCamera));
     }
 
     public synchronized void askEnableFiles(@Nullable ProblemArr problems) {
-        scheduleDialog(askFixProblems(problems,
+        scheduleDialog(askProblemMultiFix(problems,
                 R.string.dialog_problems_files,
                 appState::checkForFiles));
     }
 
     public synchronized void askEnableAuth(@Nullable ProblemArr problems) {
-        scheduleDialog(askFixProblems(problems,
+        scheduleDialog(askProblemMultiFix(problems,
                 R.string.dialog_problems_auth,
                 appState::checkForAuth));
     }
 
-    public synchronized void askPermission(int messageId, @NotNull EProblem permissionProblem) {
-        ProblemArr problems = new ProblemArr();
-        problems.add(permissionProblem);
-        scheduleDialog(askFixProblems(problems,
-                messageId,
-                appState::checkForAuth));
+    public synchronized void askPermission(@NotNull EProblem permissionProblem) {
+//        scheduleDialog(askProblemSingleFix(permissionProblem,
+//                appState::hasPermission (permissionProblem)));
+
+        // TU PRZERWAŁEM - dokończyć dialog
+
+        switch (permissionProblem) {
+//    PERMISSION_CAMERA_OFF(
+//    PERMISSION_FILES_OFF(
+//    PERMISSION_NET_OFF(null, null, null),
+//    PERMISSION_SMS_OFF(null, null, null),
+//    PERMISSION_LOC_OFF(null, null, null),
+            case EPro READ_PHONE_STATE:
+                scheduleDialog(
+                        askProblemSingleFix(permissionProblem, appState::hasPermission_READ_PHONE_STATE));
+                break;
+            case WRITE_EXTERNAL_STORAGE:
+                scheduleDialog(
+                        askProblemSingleFix(permissionProblem, appState::hasPermission_WRITE_EXTERNAL_STORAGE));
+            case INTERNET:
+                scheduleDialog(
+                        askProblemSingleFix(permissionProblem, appState::hasPermission_INTERNET));
+            case ACCESS_NETWORK_STATE:
+                scheduleDialog(
+                        askProblemSingleFix(permissionProblem, appState::hasPermission_ACCESS_NETWORK_STATE));
+            case ACCESS_FINE_LOCATION:
+                scheduleDialog(
+                        askProblemSingleFix(permissionProblem, appState::hasPermission_ACCESS_FINE_LOCATION));
+            case ACCESS_COARSE_LOCATION:
+                scheduleDialog(
+                        askProblemSingleFix(permissionProblem, appState::hasPermission_ACCESS_COARSE_LOCATION));
+            case READ_SMS:
+                scheduleDialog(
+                        askProblemSingleFix(permissionProblem, appState::hasPermission_READ_SMS));
+            case SEND_SMS:
+                scheduleDialog(
+                        askProblemSingleFix(permissionProblem, appState::hasPermission_SEND_SMS));
+        }
     }
+
+    // TODO dodać notę prawną oraz PrivacyPolicy do przeczytania w telefonie - uzupełnią RODO
 
     public synchronized void askPermissionsAll(ProblemArr permissionProblems) {
         scheduleDialog(new DialogFrag_AskPermissionsAll(main, appState, this));
@@ -176,14 +229,15 @@ public class Dialogs {
 
 
     // ============================================================================================
+
     /**
      * Can be called by <tt>Dialogs</tt> :
      * <ul>
      *     <li>immediately - when <tt>dialogQueue</tt> is empty; in such a case
-     *     {@link DialogFrag_Problems}, will show not-null {@link EProblem} list
+     *     {@link DialogFrag_ProblemMultiFix}, will show not-null {@link EProblem} list
      *     passed here,</li>
      *     <li>with some delay - when the <tt>dialogQueue</tt> is not empty; in such a case
-     *     <tt>null problems</tt> will be passed here and <tt>DialogFragProblems_AskEnableAuth</tt> will check
+     *     <tt>null problems</tt> will be passed here and {@link DialogFrag_ProblemMultiFix} will check
      *     again before showing the list of problems, and will either show current list of problems
      *     or not show at all if the list is empty
      *     by then</li>.
@@ -192,34 +246,42 @@ public class Dialogs {
      * @param problems {@link EProblem}s found by object calling <tt>Dialogs.askEnableAuth()</tt>;
      *                 <tt>null</tt> if this <tt>dialogQueue</tt> is not empty
      */
-    private DialogFrag_Problems askFixProblems(@Nullable ProblemArr problems,
-                                               int messageId,
-                                               @NotNull Callable<ProblemArr> problemArrCallable) {
+    private DialogFrag_ProblemMultiFix askProblemMultiFix(
+            @Nullable ProblemArr problems,
+            int messageId,
+            @NotNull Callable<ProblemArr> checkProblemsCall) {
 
         // TODO replace this whole method everywhere with ProblemList call
 
         if (!isDialogQueueEmpty())
             problems = null;
 
-        return new DialogFrag_Problems(main,
-                appState,
-                this,
-                problems,
-                messageId,
-                problemArrCallable);
+        return new DialogFrag_ProblemMultiFix(
+                main, appState, this, problemFixer,
+                problems, messageId, checkProblemsCall);
+    }
 
-        //     if problems = null
-        //     if txOk != null
-        //         … show txOk;
-        //     else
-        //         MAIN.showProblemList (txProblem, problems);
-        // }
+    /**
+     * Can be called by <tt>Dialogs</tt> :
+     * <ul>
+     *     <li>immediately - when <tt>dialogQueue</tt> is empty; in such a case
+     *     {@link DialogFrag_ProblemSingleFix}, will ask for fixing {@link EProblem} passed here
+     *     right away,</li>
+     *     <li>with some delay - when the <tt>dialogQueue</tt> is not empty; in such a case
+     *     <tt>{@link DialogFrag_ProblemSingleFix#checkBeforeShow}=true</tt> will be passed here ,
+     *     <tt>DialogFrag_ProblemSingleFix</tt> will check again before asking for fixing the
+     *     problem, and will not show if the problem has been fixed by then.</li>.
+     * </ul>
+     */
+    private DialogFrag_ProblemSingleFix askProblemSingleFix(
+            @Nullable EProblem problem,
+            @NotNull Callable<Boolean> isProblemFixedCall) {
 
-        // // Fix () {
-        //     // (… each PROBLEM_LIST_FRAG has Fix button);
-        //     THIS.dismissDialog;
-        // BUT_Cancel_askFixProblems () {
-        //     THIS.dismissDialog;
+        return new DialogFrag_ProblemSingleFix(
+                main, appState, this,
+                problemFixer, problem,
+                isProblemFixedCall,
+                !isDialogQueueEmpty());
     }
 
     private boolean isDialogQueueEmpty() {

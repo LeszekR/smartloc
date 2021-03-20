@@ -10,28 +10,33 @@ import java.util.concurrent.Callable;
 import smartloc.exceptions.EProdException;
 import smartloc.exceptions.MException;
 import smartloc.globals.components.problemList.ProblemArr;
+import smartloc.info.infoForPhoneUser.controller.problems.ProblemFixer;
 import smartloc.main.controller.main.AppState;
 import smartloc.main.controller.main.Main;
 import smartloc.truckPhone.R;
 
-class DialogFrag_Problems extends DialogFrag {
+class DialogFrag_ProblemMultiFix extends DialogFrag {
+
+    @NotNull protected final ProblemFixer problemFixer;
 
     @Nullable protected ProblemArr problems;
 
     private final int messageId;
-    @NotNull private final Callable<ProblemArr> problemArrCallable;
+    @NotNull private final Callable<ProblemArr> checkProblemArrCall;
 
-    public DialogFrag_Problems(@NotNull Main main,
-                               @NotNull AppState appState,
-                               @NotNull Dialogs dialogs,
-                               @Nullable ProblemArr problems,
-                               int messageId,
-                               @NotNull Callable<ProblemArr> problemArrCallable) {
+    public DialogFrag_ProblemMultiFix(@NotNull Main main,
+                                      @NotNull AppState appState,
+                                      @NotNull Dialogs dialogs,
+                                      @NotNull ProblemFixer problemFixer,
+                                      @Nullable ProblemArr problems,
+                                      int messageId,
+                                      @NotNull Callable<ProblemArr> checkProblemArrCall) {
 
         super(main, appState, dialogs);
+        this.problemFixer = problemFixer;
         this.problems = problems;
         this.messageId = messageId;
-        this.problemArrCallable = problemArrCallable;
+        this.checkProblemArrCall = checkProblemArrCall;
     }
 
     @Override
@@ -50,16 +55,25 @@ class DialogFrag_Problems extends DialogFrag {
 //                        getString(R.string....),
 //                        ...)
 //                .build();
+
+
+        // // Fix () {
+        //     // (… each PROBLEM_LIST_FRAG has Fix button);
+        //     THIS.dismissDialog;
+        // BUT_Cancel_askFixProblems () {
+        //     THIS.dismissDialog;
+
         throw MException.get(EProdException.UNIMPLEMENTED_METHOD, "unimplemented");
     }
 
+    @Override
     public void showDialog() {
         // problems == null when this dialog has had to wait in Dialogs.dialogQueue.
         // I such a case before it shows it must check the problems again, since the problem list
         // may have changed or even no problems may be left unfixed.
         if (problems == null) {
             try {
-                problems = problemArrCallable.call();
+                problems = checkProblemArrCall.call();
             } catch (Exception e) {
                 e.printStackTrace();
             }
@@ -70,6 +84,8 @@ class DialogFrag_Problems extends DialogFrag {
         if (problems == null)
             dialogs.showNextDialog();
 
+        // Some problems persist - show the dialog.
+        // dialogs.showNextDialog() will be called in onDestroy()
         else
             super.show(
                     appState.getCurrActivity().getSupportFragmentManager(),

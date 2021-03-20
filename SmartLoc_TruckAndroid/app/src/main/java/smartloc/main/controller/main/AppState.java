@@ -195,6 +195,7 @@ public class AppState {
      * REQUIREMENTS
      */
     // =============================================================================================
+
     /**
      * Checks problems that block connection to app server over http or sms
      */
@@ -228,7 +229,6 @@ public class AppState {
     private final EProblem[] REQUIREMENTS_SERVER_SMS = {
             PERMISSION_SMS_OFF,
     };
-
 
 
     /**
@@ -773,6 +773,38 @@ public class AppState {
     // =============================================================================================
     public boolean hasPermission(String permission) {
         return permissions.isPermissionGranted(permission);
+    }
+
+    public boolean hasPermission_READ_PHONE_STATE() {
+        return hasPermission(Manifest.permission.READ_PHONE_STATE);
+    }
+
+    public boolean hasPermission_WRITE_EXTERNAL_STORAGE() {
+        return hasPermission(Manifest.permission.WRITE_EXTERNAL_STORAGE);
+    }
+
+    public boolean hasPermission_INTERNET() {
+        return hasPermission(Manifest.permission.INTERNET);
+    }
+
+    public boolean hasPermission_ACCESS_NETWORK_STATE() {
+        return hasPermission(Manifest.permission.ACCESS_NETWORK_STATE);
+    }
+
+    public boolean hasPermission_ACCESS_FINE_LOCATION() {
+        return hasPermission(Manifest.permission.ACCESS_FINE_LOCATION);
+    }
+
+    public boolean hasPermission_ACCESS_COARSE_LOCATION() {
+        return hasPermission(Manifest.permission.ACCESS_COARSE_LOCATION);
+    }
+
+    public boolean hasPermission_READ_SMS() {
+        return hasPermission(Manifest.permission.READ_SMS);
+    }
+
+    public boolean hasPermission_SEND_SMS() {
+        return hasPermission(Manifest.permission.SEND_SMS);
     }
 
     public boolean isDontAskAgain(String permission) {
