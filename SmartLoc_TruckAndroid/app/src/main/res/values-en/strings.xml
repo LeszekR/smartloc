@@ -258,4 +258,5 @@
     <string name="dialog_info_zero_curr_orders">You have no current order.</string>
     <string name="dialog_info_cant_copy_unread_order">To be able to copy coords read the whole order first.</string>
     <string name="dialog_problem_camera_permissions">To add new photo you must grant permissions:</string>
+    <string name="dialog_button_fix_problem">Fix problem</string>
 </resources>

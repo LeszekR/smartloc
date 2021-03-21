@@ -4,8 +4,8 @@ import smartloc.exceptions.IException;
 
 public enum EInstrumentedTestException implements IException {
 
-    UNIPLEMENTED_TEST("This test is not implemented yet"),
-    UNIPLEMENTED_UIAUTOMATOR_TEST("This test needs UI_AUTOMATOR and is not implemented yet");
+    UNIMPLEMENTED_TEST("This test is not implemented yet"),
+    UNIMPLEMENTED_UIAUTOMATOR_TEST("This test needs UI_AUTOMATOR and is not implemented yet");
 
 
     public final String message;

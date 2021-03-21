@@ -14,9 +14,8 @@ import smartloc.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.info.infoForPhoneUser.controller.problems.ProblemFixer;
 import smartloc.main.controller.main.AppState;
 import smartloc.main.controller.main.Main;
-import smartloc.truckPhone.R;
 
-class DialogFrag_ProblemMultiFix extends DialogFrag {
+public class DialogFrag_AskProblemMultiFix extends DialogFrag {
 
     @NotNull protected final ProblemFixer problemFixer;
 
@@ -39,13 +38,13 @@ class DialogFrag_ProblemMultiFix extends DialogFrag {
      *                              it will call <tt>Dialogs.showNextDialog()</tt> immediately.</li>
      *                            </ul>
      */
-    public DialogFrag_ProblemMultiFix(@NotNull Main main,
-                                      @NotNull AppState appState,
-                                      @NotNull Dialogs dialogs,
-                                      @NotNull ProblemFixer problemFixer,
-                                      @Nullable ProblemArr problems,
-                                      int messageId,
-                                      @NotNull Callable<ProblemArr> checkProblemArrCall) {
+    public DialogFrag_AskProblemMultiFix(@NotNull Main main,
+                                         @NotNull AppState appState,
+                                         @NotNull Dialogs dialogs,
+                                         @NotNull ProblemFixer problemFixer,
+                                         @Nullable ProblemArr problems,
+                                         int messageId,
+                                         @NotNull Callable<ProblemArr> checkProblemArrCall) {
 
         super(main, appState, dialogs);
         this.problemFixer = problemFixer;
@@ -63,7 +62,6 @@ class DialogFrag_ProblemMultiFix extends DialogFrag {
     @NotNull
     DialogParams makeDialogParams() {
         // TODO finish this, use ProblemList or else
-        String txt = getString(R.string.dialog_problems_files);
 //        return DialogParams.builder(
 //                getString(R.string.dialog_problems_files))
 //                .buttonYes(addButton(

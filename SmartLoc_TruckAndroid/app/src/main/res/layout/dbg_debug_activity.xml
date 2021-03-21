@@ -109,13 +109,13 @@
                 android:layout_height="wrap_content"
                 android:orientation="horizontal">
                 <Button
-                    android:id="@+id/but_ask_enable_files"
+                    android:id="@+id/but_ask_enable_gallery"
                     style="@style/but_debug"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:layout_weight="1"
-                    android:onClick="buttonAskEnableFilesClick"
-                    android:text="dialog:\nAskEnableFiles" />
+                    android:onClick="buttonAskEnableGallery"
+                    android:text="dialog:\nAskEnableGallery" />
                 <Button
                     android:id="@+id/but_ask_enable_network"
                     style="@style/but_debug"

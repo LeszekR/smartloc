@@ -10,7 +10,7 @@
 //import smartloc.main.controller.main.Main;
 //import smartloc.truckPhone.R;
 //
-//public class DialogFragProblems_AskEnableAuth extends DialogFrag_ProblemMultiFix {
+//public class DialogFragProblems_AskEnableAuth extends DialogFrag_AskProblemMultiFix {
 //
 //
 //    public DialogFragProblems_AskEnableAuth(

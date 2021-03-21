@@ -6,15 +6,15 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.concurrent.Callable;
 
-import smartloc.exceptions.EProdException;
-import smartloc.exceptions.MException;
 import smartloc.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.info.infoForPhoneUser.controller.problems.ProblemFixer;
 import smartloc.main.controller.main.AppState;
 import smartloc.main.controller.main.Main;
 import smartloc.truckPhone.R;
 
-public class DialogFrag_ProblemSingleFix extends DialogFrag {
+import static smartloc.info.infoForPhoneUser.view.dialogs.DialogParams.addButton;
+
+public class DialogFrag_AskProblemSingleFix extends DialogFrag {
 
     @NotNull protected final ProblemFixer problemFixer;
 
@@ -27,22 +27,22 @@ public class DialogFrag_ProblemSingleFix extends DialogFrag {
     @NotNull private final Callable<Boolean> isProblemFixedCall;
 
     /**
-     * @param isProblemFixedCall the method passed here MUST return <tt>TRUE</tt> if the problem has
-     *                           been FIXED - never otherwise
-     *                           (or by the time the dialog comes to front of {@link Dialogs#dialogQueue}
-     *                           it will not show while the problem persists, and show when it is fixed
-     *                           - which is opposite to desired behaviour).
-     *                            <br>By the time this dialog comes to front of {@link Dialogs#dialogQueue}
-     *                            and its {@link DialogFrag#showDialog()} is called it will call
-     *                            <tt>isProblemFixedCall.call()</tt> and:
-     *                            <ul>
-     *                              <li>will only show if the problem persists (and {@link Dialogs#showNextDialog()}
-     *                              will be called in {@link DialogFrag#onDestroy()} ),</li>
-     *                              <li>will not show if the problem has been fixed - instead
-     *                              it will call <tt>Dialogs.showNextDialog()</tt> immediately.</li>
-     *                            </ul>
+     * @param isProblemFixedCall
+     * the method passed here MUST return <tt>TRUE</tt> if the problem has been FIXED - never otherwise
+     * (or by the time the dialog comes to front of {@link Dialogs#dialogQueue} it will not show
+     * while the problem persists, and show when it is fixed - which is opposite to desired behaviour).
+     * <br>By the time this dialog comes to front of {@link Dialogs#dialogQueue}
+     * and its {@link DialogFrag#showDialog()} is called it will call
+     * <tt>isProblemFixedCall.call()</tt> and:
+     *     <ul>
+     *        <li>will only show if the problem persists (and {@link Dialogs#showNextDialog()}
+     *        will be called in {@link DialogFrag#onDestroy()} ),</li>
+     *        <li>will not show if the problem has been fixed - instead
+     *        it will call <tt>Dialogs.showNextDialog()</tt> immediately.</li>
+     *      </ul>
      * <br>
      * @param checkBeforeShow
+     * options:
      * <ul>
      *     <li><tt>true</tt> - this dialog will have to wait in {@link Dialogs#dialogQueue} for showing.
      *     By the time its <tt>showDialog()</tt> is called the <tt>problem</tt> passed here may have
@@ -54,13 +54,13 @@ public class DialogFrag_ProblemSingleFix extends DialogFrag {
      *     user to fix the problem.</li>
      * </ul>
      */
-    public DialogFrag_ProblemSingleFix(@NotNull Main main,
-                                       @NotNull AppState appState,
-                                       @NotNull Dialogs dialogs,
-                                       @NotNull ProblemFixer problemFixer,
-                                       @NotNull EProblem problem,
-                                       @NotNull Callable<Boolean> isProblemFixedCall,
-                                       boolean checkBeforeShow) {
+    public DialogFrag_AskProblemSingleFix(@NotNull Main main,
+                                @NotNull AppState appState,
+                                @NotNull Dialogs dialogs,
+                                @NotNull ProblemFixer problemFixer,
+                                @NotNull EProblem problem,
+                                @NotNull Callable<Boolean> isProblemFixedCall,
+                                boolean checkBeforeShow) {
 
         super(main, appState, dialogs);
         this.problemFixer = problemFixer;
@@ -78,23 +78,20 @@ public class DialogFrag_ProblemSingleFix extends DialogFrag {
 
     @NotNull
     DialogParams makeDialogParams() {
-        // TODO finish this, use ProblemList or else
-        String txt = getString(R.string.dialog_problems_files);
-//        return DialogParams.builder(
-//                getString(R.string.dialog_problems_files))
-//                .buttonYes(addButton(
-//                        getString(R.string....),
-//                        ...)
-//                .build();
+        return DialogParams.builder(
+                R.layout.dialog_info,
+                problem.dialogTxt)
+                .buttonYes(addButton(
+                        getString(R.string.dialog_button_fix_problem),
+                        v -> problemFixer.fix(problem)))
+                .buttonCancel(addButton(
+                        getString(R.string.button_cancel),
+                        null))
+                .build();
+    }
 
-
-        // // Fix () {
-        //     // (… each PROBLEM_LIST_FRAG has Fix button);
-        //     THIS.dismissDialog;
-        // BUT_Cancel_askFixProblems () {
-        //     THIS.dismissDialog;
-
-        throw MException.get(EProdException.UNIMPLEMENTED_METHOD, "unimplemented");
+    private void fixProblem(@NotNull EProblem problem) {
+        problemFixer.fix(problem);
     }
 
     @Override
@@ -118,8 +115,8 @@ public class DialogFrag_ProblemSingleFix extends DialogFrag {
         if (!shouldShow)
             dialogs.showNextDialog();
 
-        // the problem persists - show the dialog
-        // dialogs.showNextDialog() will be called in onDestroy()
+            // the problem persists - show the dialog
+            // dialogs.showNextDialog() will be called in onDestroy()
         else
             super.show(
                     appState.getCurrActivity().getSupportFragmentManager(),

@@ -9,6 +9,7 @@ import android.widget.Toast;
 import com.google.firebase.iid.FirebaseInstanceId;
 
 import java.io.IOException;
+import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -26,8 +27,10 @@ import smartloc.features.tracking.controller.LocTracker;
 import smartloc.features.tracking.model.Position;
 import smartloc.features.tracking.model.PositionFactory;
 import smartloc.globals.components.activityComponents.BaseActivity;
+import smartloc.globals.components.problemList.ProblemArr;
 import smartloc.globals.utils.UtilStatic;
 import smartloc.globals.utils.UtilsTime;
+import smartloc.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.info.infoForPhoneUser.view.dialogs.Dialogs;
 import smartloc.main.controller.main.AppState;
 import smartloc.main.controller.main.Main;
@@ -93,10 +96,13 @@ public class ActvDebug extends BaseActivity {
     public void buttonAskDoNotExitClick(View view) {
         dialogs.askDoNotExit();
     }
+
     public void buttonEnableCameraClick(View view) {
-        // TODO pass some problems to the method
-        UtilStatic.showToast(this, "Method not implemented");
-//        dialogs.askEnableCamera(null);
+        dialogs.askEnableCamera(
+                makeProblemArr(
+                        EProblem.PERMISSION_CAMERA_OFF,
+                        EProblem.PERMISSION_FILES_OFF)
+        );
     }
 
     public void buttonEnableAuthClickHasFireb(View view) {
@@ -104,21 +110,26 @@ public class ActvDebug extends BaseActivity {
         UtilStatic.showToast(this, "Method not implemented");
 //        dialogs.askEnableAuth(null, true);
     }
+
     public void buttonEnableAuthClickNoFireb(View view) {
         // TODO pass some problems to the method
         UtilStatic.showToast(this, "Method not implemented");
 //        dialogs.askEnableAuth(null, false);
     }
 
-    public void buttonAskEnableFilesClick(View view) {
-        // TODO pass some problems to the method
-        UtilStatic.showToast(this, "Method not implemented");
-//        dialogs.askEnableFiles(null);
+    public void buttonAskEnableGallery(View view) {
+        dialogs.askEnableGallery(
+                makeProblemArr(
+                        EProblem.PERMISSION_FILES_OFF)
+        );
     }
+
     public void buttonAskEnableNetworkClick(View view) {
-        // TODO pass some problems to the method
-        UtilStatic.showToast(this, "Method not implemented");
-//        dialogs.askEnableNetwork(null);
+        dialogs.askEnableNetwork(
+                makeProblemArr(
+                        EProblem.PERMISSION_NET_OFF,
+                        EProblem.NETWORK_OFF)
+        );
     }
 
     public void buttonEnableTrackingNoStopClick(View view) {
@@ -126,6 +137,7 @@ public class ActvDebug extends BaseActivity {
         UtilStatic.showToast(this, "Method not implemented");
 //        dialogs.askEnableTracking("start", null, false);
     }
+
     public void buttonEnableTrackingHasStopClick(View view) {
         // TODO pass some problems to the method
         UtilStatic.showToast(this, "Method not implemented");
@@ -135,35 +147,33 @@ public class ActvDebug extends BaseActivity {
 
     public void buttonAskPermissionClick(View view) {
         UtilStatic.showToast(this, "Method not implemented");
-//        dialogs.askPermissionsAll(new EProblem[]{EProblem.PERMISSION_NET_OFF});
     }
+
     public void buttonAskPermissionsAllClick(View view) {
-        UtilStatic.showToast(this, "Method not implemented");
-//        dialogs.askPermissionsAll(new EProblem[]{EProblem.PERMISSION_SMS_OFF, EProblem.PERMISSION_NET_OFF, EProblem.PERMISSION_LOC_OFF});
+        dialogs.askPermissionsAll();
     }
 
     public void buttonAskPhoneNoClick(View view) {
         dialogs.askPhoneNo();
     }
+
     public void buttonAskRodoOnClick(View view) {
         dialogs.askRodo();
     }
 
     public void buttonGetGoogleMissingClick(View view) {
-        UtilStatic.showToast(this, "Method not implemented");
-//        dialogs.askGetGoogle(EProblem.GOOGLE_MISSING);
+        dialogs.askInstallGoogle();
     }
+
     public void buttonGetGoogleOffClick(View view) {
-        UtilStatic.showToast(this, "Method not implemented");
-//        dialogs.askGetGoogle(EProblem.GOOGLE_MISSING);
+        dialogs.askTurnOnGoogle();
     }
 
     public void buttonCantCopyFromUnreadClick(View view) {
-//        UtilStatic.showToast(this, "Method not implemented");
         dialogs.cantCopyFromUnreadOrd();
     }
+
     public void buttonInfoZeroCurrOrdersClick(View view) {
-//        UtilStatic.showToast(this, "Method not implemented");
         dialogs.infoZeroCurrOrders();
     }
 
@@ -171,6 +181,7 @@ public class ActvDebug extends BaseActivity {
         UtilStatic.showToast(this, "Method not implemented");
 //        dialogs.infoAuthStatus(true, false);
     }
+
     public void buttonInfoServerStatusClick(View view) {
         UtilStatic.showToast(this, "Method not implemented");
 //        dialogs.infoServerStatus();
@@ -180,6 +191,7 @@ public class ActvDebug extends BaseActivity {
         UtilStatic.showToast(this, "Method not implemented");
 //        dialogs.locTrackerStart();
     }
+
     public void buttonLocTrackerStopOnClick(View view) {
         UtilStatic.showToast(this, "Method not implemented");
 //        dialogs.locTrackerStart();
@@ -190,10 +202,8 @@ public class ActvDebug extends BaseActivity {
 //    }
 
 
-
-
     public void buttonSendCurrentPositionOnClick(View view) {
-        if( !appState.isTrackingOn() ) {
+        if (!appState.isTrackingOn()) {
             Toast.makeText(this, "Tracking disabled!", Toast.LENGTH_SHORT).show();
             return;
         }
@@ -207,19 +217,28 @@ public class ActvDebug extends BaseActivity {
         location.setLongitude(18);
         location.setLatitude(54);
         schedulerMailbox.savePosition(positionFactory.getShort(location));
-        try { Thread.sleep(100); } catch(InterruptedException e) { }
+        try {
+            Thread.sleep(100);
+        } catch (InterruptedException e) {
+        }
 
         location.setTime(utilsTime.currentTimestamp());
         location.setLongitude(19);
         location.setLatitude(53);
         schedulerMailbox.savePosition(positionFactory.getShort(location));
-        try { Thread.sleep(100); } catch(InterruptedException e) { }
+        try {
+            Thread.sleep(100);
+        } catch (InterruptedException e) {
+        }
 
         location.setTime(utilsTime.currentTimestamp());
         location.setLongitude(21);
         location.setLatitude(50);
         schedulerMailbox.savePosition(positionFactory.getShort(location));
-        try { Thread.sleep(100); } catch(InterruptedException e) { }
+        try {
+            Thread.sleep(100);
+        } catch (InterruptedException e) {
+        }
 
         location.setTime(utilsTime.currentTimestamp());
         location.setLongitude(12);
@@ -261,7 +280,7 @@ public class ActvDebug extends BaseActivity {
     public void buttonShowPasswordOnClick(View view) {
         String password = reqsStorage.getPassword();
 
-        if( password == null )
+        if (password == null)
             password = "null";
 
         Toast.makeText(this, password, Toast.LENGTH_SHORT).show();
@@ -270,7 +289,7 @@ public class ActvDebug extends BaseActivity {
     public void buttonShowFirebaseIDOnClick(View view) {
         String firebaseID = FirebaseInstanceId.getInstance().getToken();
 
-        if( firebaseID == null )
+        if (firebaseID == null)
             firebaseID = "null";
 
         Toast.makeText(this, firebaseID, Toast.LENGTH_SHORT).show();
@@ -302,8 +321,7 @@ public class ActvDebug extends BaseActivity {
                     .command("logcat", "-c")
                     .redirectErrorStream(true)
                     .start();
-        }
-        catch( IOException e ) {
+        } catch (IOException e) {
             MyLog.e(LOG_TAG, "Could not clear log.", e);
         }
     }
@@ -323,8 +341,8 @@ public class ActvDebug extends BaseActivity {
 
         StringBuilder sb = new StringBuilder();
         int index = 0;
-        for(PacketToServer packet : packetsToSend) {
-            if( sb.length() > 0 )
+        for (PacketToServer packet : packetsToSend) {
+            if (sb.length() > 0)
                 sb.append("\n\n");
 
             sb.append(String.valueOf(index + 1));
@@ -340,7 +358,7 @@ public class ActvDebug extends BaseActivity {
     public void buttonResendTextMessageViewConfirmationsOnClick(View view) {
         Set<TextMessage> messages = messagesStorage.getMessagesSet();
         for (TextMessage message : messages) {
-            if (message.isFromServer() )
+            if (message.isFromServer())
                 message.setViewConfirmationSentToServer(false);
         }
 
@@ -352,11 +370,18 @@ public class ActvDebug extends BaseActivity {
     //==============================================================================================
     private void showLocation(@Nullable Position position) {
         String text;
-        if( position != null )
+        if (position != null)
             text = position.getLongitude() + ' ' + position.getLatitude();
         else
             text = "null";
 
         Toast.makeText(this, text, Toast.LENGTH_SHORT).show();
+    }
+
+    private ProblemArr makeProblemArr(@Nullable EProblem... problems) {
+        ProblemArr problemArr = new ProblemArr();
+        if (problems != null)
+            problemArr.addAll(Arrays.asList(problems));
+        return problemArr;
     }
 }

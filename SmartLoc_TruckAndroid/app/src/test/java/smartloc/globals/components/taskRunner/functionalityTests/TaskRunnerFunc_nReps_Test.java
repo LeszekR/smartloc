@@ -44,7 +44,7 @@ public class TaskRunnerFunc_nReps_Test extends TaskRunnerTestBase {
      */
 //    @Test
 //    public void c11_afterNReps__taskDeactivates() {
-//        throw MException.getCompositeTo(EUnitTestException.UNIPLEMENTED_TEST, TAG);
+//        throw MException.getCompositeTo(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
 //    }
     @Test
     public void c12_withOnlySomeNRepsLeft__whenTaskRunnerRestarts__onlyRemainingRepsRun() {

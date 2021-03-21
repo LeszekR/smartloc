@@ -10,7 +10,7 @@
 //import smartloc.main.controller.main.AppState;
 //import smartloc.main.controller.main.Main;
 //
-//public class DialogFragProblems_AskEnableNetwork extends DialogFrag_ProblemMultiFix {
+//public class DialogFragProblems_AskEnableNetwork extends DialogFrag_AskProblemMultiFix {
 //
 //    public DialogFragProblems_AskEnableNetwork(
 //            @NotNull Main main,

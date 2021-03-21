@@ -33,7 +33,7 @@ public class TaskRunnerFunc_nReps_UiAuto_Test {
     public void c13_withOnlySomeNRepsLeft__whenTaskRunnerCreated__onlyRemainingRepsRun_() {
         // TODO implement : notCreatedYet:StoreReps + test with UiAutomator turning app off => on
         //  - look to: TaskRunnerFunc_nReps_Test.c12_withOnlySomeNRepsLeft__whenTaskRunnerRestarts__onlyRemainingRepsRun
-        throw MException.get(EInstrumentedTestException.UNIPLEMENTED_UIAUTOMATOR_TEST, TAG);
+        throw MException.get(EInstrumentedTestException.UNIMPLEMENTED_UIAUTOMATOR_TEST, TAG);
     }
 
 
@@ -44,14 +44,14 @@ public class TaskRunnerFunc_nReps_UiAuto_Test {
         // TODO test with UiAutomator - turn app off => on
 //        when created TaskRunner then all tasks with no storeTime run
 //        when created TaskRunner then all tasks with storeTime run if time due
-        throw MException.get(EInstrumentedTestException.UNIPLEMENTED_UIAUTOMATOR_TEST, TAG);
+        throw MException.get(EInstrumentedTestException.UNIMPLEMENTED_UIAUTOMATOR_TEST, TAG);
     }
 
     @Test
     public void c29_whenTaskRunnerCreated__storeTimeTasks_dontRunUnlessDue() {
         // TODO test with UiAutomator - turn app off => on
 //        when stopped and started TaskRunner then only tasks with timeNextRun expired run   others dont
-        throw MException.get(EInstrumentedTestException.UNIPLEMENTED_UIAUTOMATOR_TEST, TAG);
+        throw MException.get(EInstrumentedTestException.UNIMPLEMENTED_UIAUTOMATOR_TEST, TAG);
     }
 
 
@@ -59,21 +59,21 @@ public class TaskRunnerFunc_nReps_UiAuto_Test {
     // =============================================================================================
     @Test
     public void v64_whenAppKilled_andRestarted__taskRestores_active_state() {
-        throw MException.get(EInstrumentedTestException.UNIPLEMENTED_UIAUTOMATOR_TEST, TAG);
+        throw MException.get(EInstrumentedTestException.UNIMPLEMENTED_UIAUTOMATOR_TEST, TAG);
     }
 
     @Test
     public void v66_whenAppKilled_andRestarted__taskRestores_nReps_state() {
-        throw MException.get(EInstrumentedTestException.UNIPLEMENTED_UIAUTOMATOR_TEST, TAG);
+        throw MException.get(EInstrumentedTestException.UNIMPLEMENTED_UIAUTOMATOR_TEST, TAG);
     }
 
     @Test
     public void v68_whenAppKilled_andRestarted__taskRestores_interval_state() {
-        throw MException.get(EInstrumentedTestException.UNIPLEMENTED_UIAUTOMATOR_TEST, TAG);
+        throw MException.get(EInstrumentedTestException.UNIMPLEMENTED_UIAUTOMATOR_TEST, TAG);
     }
 
     @Test
     public void v70_whenAppKilled_andRestarted__taskRestores_timeNextRun_state() {
-        throw MException.get(EInstrumentedTestException.UNIPLEMENTED_UIAUTOMATOR_TEST, TAG);
+        throw MException.get(EInstrumentedTestException.UNIMPLEMENTED_UIAUTOMATOR_TEST, TAG);
     }
 }

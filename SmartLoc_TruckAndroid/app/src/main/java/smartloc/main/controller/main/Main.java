@@ -427,7 +427,7 @@ public class Main extends Application implements Application.ActivityLifecycleCa
         // .............................................................
         else if (!baseActivity.isDontAskAgainChecked())
             // TODO this is only TEMPORARY MOCK! the params here must be set properly in MainLoop
-            dialogs.askPermissionsAll(null);
+            dialogs.askPermissionsAll();
     }
 
     private void provideGooglePlayServices(Activity activity) {

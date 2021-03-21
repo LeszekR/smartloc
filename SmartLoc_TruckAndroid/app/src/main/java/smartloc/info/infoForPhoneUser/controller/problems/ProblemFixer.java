@@ -10,8 +10,8 @@ import smartloc.exceptions.EProdException;
 import smartloc.exceptions.MException;
 import smartloc.features.messages.view.ActvMessages;
 import smartloc.features.orders.view.ActvOrdersAll;
-import smartloc.main.controller.main.Main;
 import smartloc.main.controller.main.AppState;
+import smartloc.main.controller.main.Main;
 import smartloc.main.view.ActvMain;
 
 
