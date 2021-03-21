@@ -10,6 +10,7 @@ import java.util.concurrent.Callable;
 import smartloc.exceptions.EProdException;
 import smartloc.exceptions.MException;
 import smartloc.globals.components.problemList.ProblemArr;
+import smartloc.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.info.infoForPhoneUser.controller.problems.ProblemFixer;
 import smartloc.main.controller.main.AppState;
 import smartloc.main.controller.main.Main;
@@ -24,6 +25,20 @@ class DialogFrag_ProblemMultiFix extends DialogFrag {
     private final int messageId;
     @NotNull private final Callable<ProblemArr> checkProblemArrCall;
 
+    /**
+     * @param checkProblemArrCall should be {@link AppState}'s method that returns <tt>@Nullable ProblemArr</tt>
+     *                            with {@link EProblem}s that this dialog is supposed to ask the user
+     *                            to get fixed.
+     *                            <br>By the time this dialog comes to front of {@link Dialogs#dialogQueue}
+     *                            and its {@link DialogFrag#showDialog()} is called it will call
+     *                            <tt>checkProblemArrCall.call()</tt> and:
+     *                            <ul>
+     *                              <li>will only show if any of the problems persist (and {@link Dialogs#showNextDialog()}
+     *                              will be called in {@link DialogFrag#onDestroy()} ),</li>
+     *                              <li>will not show if all the problems have been fixed - instead
+     *                              it will call <tt>Dialogs.showNextDialog()</tt> immediately.</li>
+     *                            </ul>
+     */
     public DialogFrag_ProblemMultiFix(@NotNull Main main,
                                       @NotNull AppState appState,
                                       @NotNull Dialogs dialogs,
@@ -84,8 +99,8 @@ class DialogFrag_ProblemMultiFix extends DialogFrag {
         if (problems == null)
             dialogs.showNextDialog();
 
-        // Some problems persist - show the dialog.
-        // dialogs.showNextDialog() will be called in onDestroy()
+            // Some problems persist - show the dialog.
+            // dialogs.showNextDialog() will be called in onDestroy()
         else
             super.show(
                     appState.getCurrActivity().getSupportFragmentManager(),

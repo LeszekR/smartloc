@@ -27,16 +27,31 @@ public class DialogFrag_ProblemSingleFix extends DialogFrag {
     @NotNull private final Callable<Boolean> isProblemFixedCall;
 
     /**
+     * @param isProblemFixedCall the method passed here MUST return <tt>TRUE</tt> if the problem has
+     *                           been FIXED - never otherwise
+     *                           (or by the time the dialog comes to front of {@link Dialogs#dialogQueue}
+     *                           it will not show while the problem persists, and show when it is fixed
+     *                           - which is opposite to desired behaviour).
+     *                            <br>By the time this dialog comes to front of {@link Dialogs#dialogQueue}
+     *                            and its {@link DialogFrag#showDialog()} is called it will call
+     *                            <tt>isProblemFixedCall.call()</tt> and:
+     *                            <ul>
+     *                              <li>will only show if the problem persists (and {@link Dialogs#showNextDialog()}
+     *                              will be called in {@link DialogFrag#onDestroy()} ),</li>
+     *                              <li>will not show if the problem has been fixed - instead
+     *                              it will call <tt>Dialogs.showNextDialog()</tt> immediately.</li>
+     *                            </ul>
+     * <br>
      * @param checkBeforeShow
      * <ul>
      *     <li><tt>true</tt> - this dialog will have to wait in {@link Dialogs#dialogQueue} for showing.
-     *     By the timie its <tt>showDialog()</tt> is called the <tt>problem</tt> passed here may have
+     *     By the time its <tt>showDialog()</tt> is called the <tt>problem</tt> passed here may have
      *     been solved, hence we need to tell the object to check it first. If the <tt>problem</tt>
      *     is fixed then <tt>show()</tt> will NOT show this dialog but will call {@link Dialogs#showNextDialog()}
      *     immediately.</li>
      *     <li><tt>false</tt> - this dialog is showing immediately on call from some other object. In
      *     this case we do NOT check again that the problem exists - we show the dialog right away for the
-     *     user to fix it.</li>
+     *     user to fix the problem.</li>
      * </ul>
      */
     public DialogFrag_ProblemSingleFix(@NotNull Main main,

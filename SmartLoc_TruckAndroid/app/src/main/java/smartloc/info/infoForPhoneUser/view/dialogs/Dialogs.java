@@ -11,8 +11,6 @@ import javax.inject.Singleton;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import lombok.Getter;
-import smartloc.exceptions.EProdException;
-import smartloc.exceptions.MException;
 import smartloc.globals.components.problemList.ProblemArr;
 import smartloc.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.info.infoForPhoneUser.controller.problems.ProblemFixer;
@@ -21,14 +19,7 @@ import smartloc.main.controller.main.Main;
 import smartloc.main.model.ReqsStorage;
 import smartloc.truckPhone.R;
 
-import static android.Manifest.permission.ACCESS_COARSE_LOCATION;
-import static android.Manifest.permission.ACCESS_FINE_LOCATION;
-import static android.Manifest.permission.ACCESS_NETWORK_STATE;
-import static android.Manifest.permission.INTERNET;
-import static android.Manifest.permission.READ_PHONE_STATE;
-import static android.Manifest.permission.READ_SMS;
-import static android.Manifest.permission.SEND_SMS;
-import static android.Manifest.permission.WRITE_EXTERNAL_STORAGE;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.PERMISSIONS_ANY_OFF;
 
 
 @Singleton
@@ -43,6 +34,9 @@ public class Dialogs {
 
     private final ConcurrentLinkedQueue<DialogFrag> dialogQueue = new ConcurrentLinkedQueue<>();
     @Getter private DialogFrag dlgShowingNow;
+
+    // TODO dodać notę prawną? oraz PrivacyPolicy? do przeczytania w telefonie - uzupełnią RODO
+    //  (notuję byle gdzie, żeby nie zapomnieć - to nie ma związku z Dialogs)
 
 
     @Inject
@@ -115,15 +109,15 @@ public class Dialogs {
     }
 
     public synchronized void askInstallGoogle() {
-        scheduleDialog(askProblemSingleFix(
+        scheduleProblemSingleFix(
                 EProblem.GOOGLE_MISSING,
-                appState::isGoogleInstalled));
+                appState::isGoogleInstalled);
     }
 
     public synchronized void askTurnOnGoogle() {
-        scheduleDialog(askProblemSingleFix(
+        scheduleProblemSingleFix(
                 EProblem.GOOGLE_OFF,
-                appState::isGoogleOn));
+                appState::isGoogleOn);
     }
 
     public synchronized void infoAuthStatus(boolean hasFireb, boolean hasPass) {
@@ -150,73 +144,33 @@ public class Dialogs {
     // DIALOGS ASKING TO FIX PROBLEMS
     // =============================================================================================
     public synchronized void askEnableNetwork(@Nullable ProblemArr problems) {
-        scheduleDialog(askProblemMultiFix(problems,
+        scheduleProblemMultiFix(problems,
                 R.string.dialog_problems_network,
-                appState::checkForNetwork));
+                appState::checkForNetwork);
     }
 
     public synchronized void askEnableCamera(@Nullable ProblemArr problems) {
-        scheduleDialog(askProblemMultiFix(problems,
+        scheduleProblemMultiFix(problems,
                 R.string.dialog_problems_camera,
-                appState::checkForCamera));
+                appState::checkForCamera);
     }
 
-    public synchronized void askEnableFiles(@Nullable ProblemArr problems) {
-        scheduleDialog(askProblemMultiFix(problems,
+    public synchronized void askEnableGallery(@Nullable ProblemArr problems) {
+        scheduleProblemMultiFix(problems,
                 R.string.dialog_problems_files,
-                appState::checkForFiles));
+                appState::checkForFiles);
     }
 
     public synchronized void askEnableAuth(@Nullable ProblemArr problems) {
-        scheduleDialog(askProblemMultiFix(problems,
+        scheduleProblemMultiFix(problems,
                 R.string.dialog_problems_auth,
-                appState::checkForAuth));
+                appState::checkForAuth);
     }
-
-    public synchronized void askPermission(@NotNull EProblem permissionProblem) {
-//        scheduleDialog(askProblemSingleFix(permissionProblem,
-//                appState::hasPermission (permissionProblem)));
-
-        // TU PRZERWAŁEM - dokończyć dialog
-
-        switch (permissionProblem) {
-//    PERMISSION_CAMERA_OFF(
-//    PERMISSION_FILES_OFF(
-//    PERMISSION_NET_OFF(null, null, null),
-//    PERMISSION_SMS_OFF(null, null, null),
-//    PERMISSION_LOC_OFF(null, null, null),
-            case EPro READ_PHONE_STATE:
-                scheduleDialog(
-                        askProblemSingleFix(permissionProblem, appState::hasPermission_READ_PHONE_STATE));
-                break;
-            case WRITE_EXTERNAL_STORAGE:
-                scheduleDialog(
-                        askProblemSingleFix(permissionProblem, appState::hasPermission_WRITE_EXTERNAL_STORAGE));
-            case INTERNET:
-                scheduleDialog(
-                        askProblemSingleFix(permissionProblem, appState::hasPermission_INTERNET));
-            case ACCESS_NETWORK_STATE:
-                scheduleDialog(
-                        askProblemSingleFix(permissionProblem, appState::hasPermission_ACCESS_NETWORK_STATE));
-            case ACCESS_FINE_LOCATION:
-                scheduleDialog(
-                        askProblemSingleFix(permissionProblem, appState::hasPermission_ACCESS_FINE_LOCATION));
-            case ACCESS_COARSE_LOCATION:
-                scheduleDialog(
-                        askProblemSingleFix(permissionProblem, appState::hasPermission_ACCESS_COARSE_LOCATION));
-            case READ_SMS:
-                scheduleDialog(
-                        askProblemSingleFix(permissionProblem, appState::hasPermission_READ_SMS));
-            case SEND_SMS:
-                scheduleDialog(
-                        askProblemSingleFix(permissionProblem, appState::hasPermission_SEND_SMS));
-        }
-    }
-
-    // TODO dodać notę prawną oraz PrivacyPolicy do przeczytania w telefonie - uzupełnią RODO
 
     public synchronized void askPermissionsAll(ProblemArr permissionProblems) {
-        scheduleDialog(new DialogFrag_AskPermissionsAll(main, appState, this));
+        scheduleProblemSingleFix(
+                PERMISSIONS_ANY_OFF,
+                appState::hasPermissionsAll);
     }
 
     public synchronized void askDoExit() {
@@ -228,7 +182,6 @@ public class Dialogs {
     }
 
 
-    // ============================================================================================
 
     /**
      * Can be called by <tt>Dialogs</tt> :
@@ -240,25 +193,27 @@ public class Dialogs {
      *     <tt>null problems</tt> will be passed here and {@link DialogFrag_ProblemMultiFix} will check
      *     again before showing the list of problems, and will either show current list of problems
      *     or not show at all if the list is empty
-     *     by then</li>.
+     *     by then.</li>
      * </ul>
-     *
      * @param problems {@link EProblem}s found by object calling <tt>Dialogs.askEnableAuth()</tt>;
      *                 <tt>null</tt> if this <tt>dialogQueue</tt> is not empty
+     * <br><br>
+     * @see DialogFrag_ProblemMultiFix#DialogFrag_ProblemMultiFix(Main, AppState, Dialogs, ProblemFixer, ProblemArr, int, Callable)
      */
-    private DialogFrag_ProblemMultiFix askProblemMultiFix(
+    private void scheduleProblemMultiFix(
             @Nullable ProblemArr problems,
             int messageId,
             @NotNull Callable<ProblemArr> checkProblemsCall) {
 
-        // TODO replace this whole method everywhere with ProblemList call
+        // TODO use ProblemList call here - ?
 
         if (!isDialogQueueEmpty())
             problems = null;
 
-        return new DialogFrag_ProblemMultiFix(
+        scheduleDialog(new DialogFrag_ProblemMultiFix(
                 main, appState, this, problemFixer,
-                problems, messageId, checkProblemsCall);
+                problems, messageId, checkProblemsCall
+        ));
     }
 
     /**
@@ -269,19 +224,19 @@ public class Dialogs {
      *     right away,</li>
      *     <li>with some delay - when the <tt>dialogQueue</tt> is not empty; in such a case
      *     <tt>{@link DialogFrag_ProblemSingleFix#checkBeforeShow}=true</tt> will be passed here ,
-     *     <tt>DialogFrag_ProblemSingleFix</tt> will check again before asking for fixing the
-     *     problem, and will not show if the problem has been fixed by then.</li>.
+     *     <tt>DialogFrag_ProblemSingleFix</tt> will check if the problem still persists before
+     *     asking the user for fixing it, and will not show if the problem has been fixed by then.</li>.
      * </ul>
+     * @see DialogFrag_ProblemSingleFix#DialogFrag_ProblemSingleFix(Main, AppState, Dialogs, ProblemFixer, EProblem, Callable, boolean)
      */
-    private DialogFrag_ProblemSingleFix askProblemSingleFix(
-            @Nullable EProblem problem,
+    private void scheduleProblemSingleFix(
+            @NotNull EProblem problem,
             @NotNull Callable<Boolean> isProblemFixedCall) {
 
-        return new DialogFrag_ProblemSingleFix(
-                main, appState, this,
-                problemFixer, problem,
-                isProblemFixedCall,
-                !isDialogQueueEmpty());
+        scheduleDialog(new DialogFrag_ProblemSingleFix(
+                main, appState, this, problemFixer,
+                problem, isProblemFixedCall, !isDialogQueueEmpty()
+        ));
     }
 
     private boolean isDialogQueueEmpty() {

@@ -56,6 +56,7 @@ import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.GOOGLE
 import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.GOOGLE_OFF;
 import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.GPS_OFF;
 import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.HTTP_CONN_TIMEOUT;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.PERMISSIONS_ANY_OFF;
 import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.SERV_INTERNAL_ERR;
 import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.HTTP_SERV_NOT_FOUND;
 import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.NETWORK_OFF;
@@ -195,7 +196,10 @@ public class AppState {
      * REQUIREMENTS
      */
     // =============================================================================================
-
+    /**
+     * Check problems that block tracking
+     */
+    // ---------------------------------------------------------------------------------------------
     /**
      * Checks problems that block connection to app server over http or sms
      */
@@ -324,7 +328,7 @@ public class AppState {
      * Checks problems that prevent saving files - necessary to save pic received in a message
      */
     // ---------------------------------------------------------------------------------------------
-    // TODO test it
+    // TODO test checkForNetwork
     @Nullable
     public ProblemArr checkForNetwork() {
         return checkForFeature(REQUIREMENTS_NETWORK);
@@ -775,36 +779,9 @@ public class AppState {
         return permissions.isPermissionGranted(permission);
     }
 
-    public boolean hasPermission_READ_PHONE_STATE() {
-        return hasPermission(Manifest.permission.READ_PHONE_STATE);
-    }
-
-    public boolean hasPermission_WRITE_EXTERNAL_STORAGE() {
-        return hasPermission(Manifest.permission.WRITE_EXTERNAL_STORAGE);
-    }
-
-    public boolean hasPermission_INTERNET() {
-        return hasPermission(Manifest.permission.INTERNET);
-    }
-
-    public boolean hasPermission_ACCESS_NETWORK_STATE() {
-        return hasPermission(Manifest.permission.ACCESS_NETWORK_STATE);
-    }
-
-    public boolean hasPermission_ACCESS_FINE_LOCATION() {
-        return hasPermission(Manifest.permission.ACCESS_FINE_LOCATION);
-    }
-
-    public boolean hasPermission_ACCESS_COARSE_LOCATION() {
-        return hasPermission(Manifest.permission.ACCESS_COARSE_LOCATION);
-    }
-
-    public boolean hasPermission_READ_SMS() {
-        return hasPermission(Manifest.permission.READ_SMS);
-    }
-
-    public boolean hasPermission_SEND_SMS() {
-        return hasPermission(Manifest.permission.SEND_SMS);
+    // TODO test hasPermissionsAll
+    public boolean hasPermissionsAll() {
+        return !hasProblem(PERMISSIONS_ANY_OFF);
     }
 
     public boolean isDontAskAgain(String permission) {
