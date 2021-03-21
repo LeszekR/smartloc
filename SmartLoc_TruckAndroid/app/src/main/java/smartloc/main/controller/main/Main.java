@@ -463,6 +463,10 @@ public class Main extends Application implements Application.ActivityLifecycleCa
         WaitingThread waitingThread = WaitingUtils.justStartWaiting((int) (config.INTERVAL_CHECK_REQUIREMENTS_FAST * 2));
         waitingThread.threadJoin();
 
+        exitNoLocationSave();
+    }
+
+    public void exitNoLocationSave() {
 //        activity.finish();
 //        android.os.Process.killProcess(android.os.Process.myPid());
         //============= Added by Dominik on 05/07/2019 ==========================

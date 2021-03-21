@@ -23,7 +23,7 @@ import smartloc.truckPhone.R;
 
 import static smartloc.info.infoForPhoneUser.view.dialogs.DialogParams.addButton;
 
-public class DialogFrag_AskPhoneNo extends DialogFrag implements AdapterView.OnItemSelectedListener {
+public class a_DialogFrag_AskPhoneNo extends DialogFrag implements AdapterView.OnItemSelectedListener {
 
     private static final String LOG_TAG = "PHONE_DIALOG";
     private static String PHONE_NUMBER = "";
@@ -37,7 +37,7 @@ public class DialogFrag_AskPhoneNo extends DialogFrag implements AdapterView.OnI
     private final ReqsStorage reqsStorage;
 
 
-    public DialogFrag_AskPhoneNo(
+    public a_DialogFrag_AskPhoneNo(
             @NotNull Main main,
             @NotNull AppState appState,
             @NotNull Dialogs dialogs,
@@ -49,36 +49,32 @@ public class DialogFrag_AskPhoneNo extends DialogFrag implements AdapterView.OnI
 
     @NotNull
     DialogParams makeDialogParams() {
-        return DialogParams.builder(
-                R.layout.dialog_phone,
-                getString(R.string.phone_number_dialog_message))
-                .buttonYes(addButton(
-                        getString(R.string.button_ok),
-                        makeYesOnClickListener()))
-                .build();
+        if (!appState.hasPhoneNo())
+            return DialogParams.builder(
+                    R.layout.dialog_phone,
+                    getString(R.string.dialog_phone_first_declare))
+                    .buttonYes(addButton(
+                            getString(R.string.button_ok),
+                            makeYesOnClickListener()))
+                    .buttonNo(addButton(
+                            getString(R.string.button_quit_smartloc),
+                            makeExitOnClickListener()))
+                    .build();
+        else
+            return DialogParams.builder(
+                    R.layout.dialog_phone,
+                    getString(R.string.dialog_phone_change))
+                    .buttonYes(addButton(
+                            getString(R.string.button_ok),
+                            makeYesOnClickListener()))
+                    .buttonCancel(addButton(
+                            getString(R.string.button_cancel),
+                            null))
+                    .build();
     }
 
     @Override
     void prepViewCustom(@NotNull View view) {
-        //     (already implemented);
-        //     if not hasPhone
-        //         say: "The phone No is necessary for communication with SmartLoc server.";
-        //     buttons: Ok, Exit app;
-        //     else
-        //         say: "If you change the phone number you will have to call the office and ask them
-        //         to enable registering your phone as new SmartLoc account."
-        //     buttons: Ok, Cancel;
-        // ::PICK_country_code () {
-        // ::WRITE_number () {
-        // BUT_Ok_dlgAskPhone () {
-        //     MAIN_SERVICE.phoneSet (phoneTextView.value);
-        //     THIS.dismissDialog;
-        // BUT_Cancel_dlgAskPhone () {
-        //     THIS.dismissDialog;
-        // BUT_Exit_app_dlgAskPhone () {
-        //     MAIN.exitAsk;
-        //     THIS.dismissDialog;
-
 
         // Country code spinner
         // ...............................................
@@ -119,9 +115,18 @@ public class DialogFrag_AskPhoneNo extends DialogFrag implements AdapterView.OnI
     @NotNull
     private View.OnClickListener makeYesOnClickListener() {
         return (a) -> {
+            // TODO stop OK if phone is empty
             countryCodes = CountryCodes.getInstance();
             String countryCode = countryCodes.getPhoneNumber(spinner.getSelectedItem().toString());
             reqsStorage.setPhoneNo(countryCode + PHONE_NUMBER);
+        };
+    }
+
+    @NotNull
+    private View.OnClickListener makeExitOnClickListener() {
+        // TODO add confirm exit dialog ?
+        return (a) -> {
+            main.exitNoLocationSave();
         };
     }
 

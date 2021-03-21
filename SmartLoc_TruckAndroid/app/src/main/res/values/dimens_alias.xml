@@ -18,4 +18,9 @@
     <dimen name="dialog_button_width">@dimen/width_dialog_button_solo_3</dimen>
     <dimen name="dialog_button_height">@dimen/height_dialog_button_solo_3</dimen>
 
+
+    <!--AUTH STATUS DIALOG -->
+    <!--.............................................................-->
+    <dimen name="dialog_auth_status_progress_top_margin">@dimen/offset_big_18</dimen>
+
 </resources>

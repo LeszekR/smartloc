@@ -30,6 +30,15 @@
     <dimen name="offset_big_07">56dp</dimen>
     <dimen name="offset_big_08">60dp</dimen>
     <dimen name="offset_big_09">64dp</dimen>
+    <dimen name="offset_big_10">68dp</dimen>
+    <dimen name="offset_big_11">72dp</dimen>
+    <dimen name="offset_big_12">74dp</dimen>
+    <dimen name="offset_big_13">78dp</dimen>
+    <dimen name="offset_big_14">82dp</dimen>
+    <dimen name="offset_big_15">86dp</dimen>
+    <dimen name="offset_big_16">90dp</dimen>
+    <dimen name="offset_big_17">94dp</dimen>
+    <dimen name="offset_big_18">98dp</dimen>
 
     <!--BUTTONS-->
     <dimen name="corner_radius_button">0dp</dimen>

@@ -55,6 +55,8 @@
     <style name="dialog_text">
         <item name="android:textSize">@dimen/font_size_03</item>
         <item name="android:textColor">@color/colorBlack</item>
+        <item name="font">@font/basic</item>
+
     </style>
 
     <style name="dialog_title">

@@ -98,37 +98,35 @@ public class ActvDebug extends BaseActivity {
     }
 
     public void buttonEnableCameraClick(View view) {
-        dialogs.askEnableCamera(
-                makeProblemArr(
-                        EProblem.PERMISSION_CAMERA_OFF,
-                        EProblem.PERMISSION_FILES_OFF)
+        dialogs.askEnableCamera(makeProblemArr(
+                EProblem.PERMISSION_CAMERA_OFF,
+                EProblem.PERMISSION_FILES_OFF)
         );
     }
 
     public void buttonEnableAuthClickHasFireb(View view) {
-        // TODO pass some problems to the method
-        UtilStatic.showToast(this, "Method not implemented");
-//        dialogs.askEnableAuth(null, true);
+        dialogs.askEnableAuth(makeProblemArr(
+                EProblem.PASSWORD_MISSING)
+        );
     }
 
     public void buttonEnableAuthClickNoFireb(View view) {
-        // TODO pass some problems to the method
-        UtilStatic.showToast(this, "Method not implemented");
-//        dialogs.askEnableAuth(null, false);
+        dialogs.askEnableAuth(makeProblemArr(
+                EProblem.FIREBASE_MISSING,
+                EProblem.PASSWORD_MISSING)
+        );
     }
 
     public void buttonAskEnableGallery(View view) {
-        dialogs.askEnableGallery(
-                makeProblemArr(
-                        EProblem.PERMISSION_FILES_OFF)
+        dialogs.askEnableGallery(makeProblemArr(
+                EProblem.PERMISSION_FILES_OFF)
         );
     }
 
     public void buttonAskEnableNetworkClick(View view) {
-        dialogs.askEnableNetwork(
-                makeProblemArr(
-                        EProblem.PERMISSION_NET_OFF,
-                        EProblem.NETWORK_OFF)
+        dialogs.askEnableNetwork(makeProblemArr(
+                EProblem.PERMISSION_NET_OFF,
+                EProblem.NETWORK_OFF)
         );
     }
 

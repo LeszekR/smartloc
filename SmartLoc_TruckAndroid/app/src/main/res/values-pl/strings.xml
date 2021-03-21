@@ -259,4 +259,11 @@
     <string name="dialog_info_cant_copy_unread_order">To be able to copy coords read the whole order first.</string>
     <string name="dialog_problem_camera_permissions">To add new photo you must grant permissions:</string>
     <string name="dialog_button_fix_problem">Fix problem</string>
+    <string name="dialog_phone_change">You are changing your phone number.\n\nIf you proceed then you will have to call the office and register new SmartLoc account.</string>
+    <string name="dialog_phone_first_declare">Enter your phone number.\n\nIt is necessary for communication with SmartLoc server.</string>
+    <string name="dialog_auth_firebase_id">Firebase Id</string>
+    <string name="dialog_auth_password">Password</string>
+    <string name="dialog_info_auth_in_progres">Wait.\n\nSmartloc is establishing connection with the server.</string>
+    <string name="dialog_auth_connected_succesfully">Smartloc has successfully connected to the server.</string>
+
 </resources>

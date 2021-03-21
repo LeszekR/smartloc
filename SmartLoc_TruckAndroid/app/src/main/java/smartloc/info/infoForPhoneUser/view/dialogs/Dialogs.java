@@ -83,7 +83,7 @@ public class Dialogs {
      * its problem(s) has been fixed - in {@link DialogFrag#showDialog()}.
      * <br>
      *     @see DialogFrag_AskProblemMultiFix#DialogFrag_AskProblemMultiFix(Main, AppState, Dialogs, ProblemFixer, ProblemArr, int, Callable)
-     *     @see DialogFrag_AskProblemSingleFix#DialogFrag_AskProblemSingleFix(Main, AppState, Dialogs, ProblemFixer, EProblem, Callable, boolean)
+     *     @see a_DialogFrag_AskProblemSingleFix#a_DialogFrag_AskProblemSingleFix(Main, AppState, Dialogs, ProblemFixer, EProblem, Callable, boolean)
      */
     public synchronized void showNextDialog() {
         if (dialogQueue.isEmpty())
@@ -108,7 +108,7 @@ public class Dialogs {
                 R.string.dialog_info_zero_curr_orders));
     }
 
-    public synchronized void infoAuthStatus(boolean hasFireb, boolean hasPass) {
+    public synchronized void infoAuthStatus(@Nullable ProblemArr problems) {
         scheduleDialog(new DialogFrag_InfoAuthStatus(main, appState, this));
     }
 
@@ -140,7 +140,7 @@ public class Dialogs {
     }
 
     public synchronized void askPhoneNo() {
-        scheduleDialog(new DialogFrag_AskPhoneNo(main, appState, this,
+        scheduleDialog(new a_DialogFrag_AskPhoneNo(main, appState, this,
                 reqsStorage));
     }
 
@@ -233,20 +233,20 @@ public class Dialogs {
      * Can be called by <tt>Dialogs</tt> :
      * <ul>
      *     <li>immediately - when <tt>dialogQueue</tt> is empty; in such a case
-     *     {@link DialogFrag_AskProblemSingleFix}, will ask for fixing {@link EProblem} passed here
+     *     {@link a_DialogFrag_AskProblemSingleFix}, will ask for fixing {@link EProblem} passed here
      *     right away,</li>
      *     <li>with some delay - when the <tt>dialogQueue</tt> is not empty; in such a case
-     *     <tt>{@link DialogFrag_AskProblemSingleFix#checkBeforeShow}=true</tt> will be passed here ,
-     *     <tt>DialogFrag_AskProblemSingleFix</tt> will check if the problem still persists before
+     *     <tt>{@link a_DialogFrag_AskProblemSingleFix#checkBeforeShow}=true</tt> will be passed here ,
+     *     <tt>a_DialogFrag_AskProblemSingleFix</tt> will check if the problem still persists before
      *     asking the user for fixing it, and will not show if the problem has been fixed by then.</li>.
      * </ul>
-     * @see DialogFrag_AskProblemSingleFix#DialogFrag_AskProblemSingleFix(Main, AppState, Dialogs, ProblemFixer, EProblem, Callable, boolean)
+     * @see a_DialogFrag_AskProblemSingleFix#a_DialogFrag_AskProblemSingleFix(Main, AppState, Dialogs, ProblemFixer, EProblem, Callable, boolean)
      */
     private void scheduleProblemSingleFix(
             @NotNull EProblem problem,
             @NotNull Callable<Boolean> isProblemFixedCall) {
 
-        scheduleDialog(new DialogFrag_AskProblemSingleFix(
+        scheduleDialog(new a_DialogFrag_AskProblemSingleFix(
                 main, appState, this, problemFixer,
                 problem, isProblemFixedCall, !isDialogQueueEmpty()
         ));

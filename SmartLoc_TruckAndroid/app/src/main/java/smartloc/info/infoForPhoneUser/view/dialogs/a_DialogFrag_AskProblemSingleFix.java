@@ -14,7 +14,7 @@ import smartloc.truckPhone.R;
 
 import static smartloc.info.infoForPhoneUser.view.dialogs.DialogParams.addButton;
 
-public class DialogFrag_AskProblemSingleFix extends DialogFrag {
+public class a_DialogFrag_AskProblemSingleFix extends DialogFrag {
 
     @NotNull protected final ProblemFixer problemFixer;
 
@@ -54,13 +54,13 @@ public class DialogFrag_AskProblemSingleFix extends DialogFrag {
      *     user to fix the problem.</li>
      * </ul>
      */
-    public DialogFrag_AskProblemSingleFix(@NotNull Main main,
-                                @NotNull AppState appState,
-                                @NotNull Dialogs dialogs,
-                                @NotNull ProblemFixer problemFixer,
-                                @NotNull EProblem problem,
-                                @NotNull Callable<Boolean> isProblemFixedCall,
-                                boolean checkBeforeShow) {
+    public a_DialogFrag_AskProblemSingleFix(@NotNull Main main,
+                                            @NotNull AppState appState,
+                                            @NotNull Dialogs dialogs,
+                                            @NotNull ProblemFixer problemFixer,
+                                            @NotNull EProblem problem,
+                                            @NotNull Callable<Boolean> isProblemFixedCall,
+                                            boolean checkBeforeShow) {
 
         super(main, appState, dialogs);
         this.problemFixer = problemFixer;

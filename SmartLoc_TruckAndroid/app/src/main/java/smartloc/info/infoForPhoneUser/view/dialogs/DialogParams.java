@@ -19,11 +19,7 @@ class DialogParams {
     @Builder.Default public boolean cancelable = false;
 
 
-    public static DialogParamsBuilder builder(int layoutId,
-                                              @NotNull String message) {
-//    public static DialogParamsBuilder builder(int layoutId,
-//                                              @NotNull String message,
-//                                              @NotNull ButtonParamsYes buttonParamsYes) {
+    public static DialogParamsBuilder builder(int layoutId, @NotNull String message) {
         return new DialogParamsBuilder()
                 .message(message)
                 .layoutId(layoutId);
@@ -33,10 +29,6 @@ class DialogParams {
     public static ButtonParams addButton(@NotNull String caption, @Nullable View.OnClickListener listener) {
         return new ButtonParams(caption, listener);
     }
-
-//    public static ButtonParamsYes buttonYes(@NotNull String caption, @Nullable View.OnClickListener listener) {
-//        return new ButtonParamsYes(caption, listener);
-//    }
 
     // =============================================================================================
     static final class ButtonParamsYes extends ButtonParams {
