@@ -175,9 +175,8 @@ public class ActvDebug extends BaseActivity {
         dialogs.infoZeroCurrOrders();
     }
 
-    public void buttonInfoAuthStatusClick(View view) {
-        UtilStatic.showToast(this, "Method not implemented");
-//        dialogs.infoAuthStatus(true, false);
+    public void buttonShowAuthProgres(View view) {
+        dialogs.showAuthProgres();
     }
 
     public void buttonInfoServerStatusClick(View view) {

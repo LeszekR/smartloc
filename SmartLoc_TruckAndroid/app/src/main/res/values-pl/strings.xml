@@ -1,55 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-
-    <!--ERROR MSGS: NETWORK_LOCATOR-->
-    <string name="error_title_authentication">Błąd uwierzytelniania</string>
-    <string name="error_title_network_default_err">Błąd połączenia z serwerem.</string>
-    <string name="error_msg_contact_office">Proszę skontaktować się z biurem.</string>
-    <string name="error_msg_network_default">Wystąpił błąd serwera. Skontaktuj się z biurem</string>
-    <string name="error_msg_network_server_unreachable">Nie udało się połączyć z serwerem. Może to być awaria Internetu lub serwer jest wyłączony. Zadzwoń do biura.</string>
-    <string name="error_msg_authentication">Serwer odrzucił żądanie. Skontaktuj się z biurem.</string>
-    <string name="error_label_http_code">Kod błędu HTTP</string>
-    <string name="error_label_response_text">Typ błędu SmartLoc</string>
-    <string name="error_label_msg_from_server">Informacja z serwera</string>
-
-    <!--DIALOG TURN ON TRACKING-->
-    <string name="dialog_tracking_on_title">Włącz zapis trasy</string>
-    <string name="dialog_tracking_on_prompt">Chcesz włączyć zapis trasy?</string>
-
-
-    <string name="ask_permissions">Zezwolenia</string>
-    <string name="smartloc_needs_permissions">SmartLoc wymaga wszystkich żądanych zezwoleń\naby mógł pracować.Czy chcesz spróbować ponownie?</string>
     <string name="app_name">SmartLoc</string>
     <string name="action_settings">Ustawienia</string>
 
-    <string name="button_de">DE</string>
-    <string name="button_en">EN</string>
-    <string name="button_fr">FR</string>
-    <string name="button_pl">PL</string>
-
+    <!-- MISC -->
+    <string name="ask_permissions">Zezwolenia</string>
+    <string name="smartloc_needs_permissions">SmartLoc wymaga wszystkich żądanych zezwoleń\naby mógł pracować.Czy chcesz spróbować ponownie?</string>
     <string name="order">Zlecenie</string>
-
-    <string name="button_messages">Wiadomości</string>
-    <string name="button_tracking_enable">Włącz zapis trasy GPS</string>
-    <string name="button_tracking_disable">Wyłącz zapis trasy GPS</string>
-
-    <string name="button_ok">Ok</string>
-    <string name="button_exit">Zamknij</string>
-    <string name="button_driving_style">Mój styl jazdy</string>
-    <string name="button_cancel">Anuluj</string>
-
-    <string name="button_current_order">Zlecenie aktualne</string>
-    <string name="button_all_orders">Wszystkie zlecenia</string>
-    <string name="button_quick_messages">Szybkie wiadomości</string>
-    <string name="button_loading_in_progress">Załadunek rozpoczęty</string>
-    <string name="button_loading_completed">Załadunek zakończony</string>
-    <string name="button_unloading_in_progress">Rozładunek rozpoczęty</string>
-    <string name="button_unloading_not_completed">Rozładunek zakończony</string>
-    <string name="button_contact_me_now">Proszę o pilny kontakt</string>
-
-    <string name="button_new_photo">Nowe zdjęcie</string>
-    <string name="button_photo_from_gallery">Zdjęcie z galerii</string>
-
     <string name="Status_Unknown">nieznane</string>
     <string name="Status_ForLater">przyszłe</string>
     <string name="Status_Current">bieżące</string>
@@ -97,9 +54,47 @@
     <string name="coordinates_copied">Współrzędne skopiowane do schowka.</string>
     <string name="trailer_type">typ naczepy</string>
 
+
+
+    <!--ERROR MSGS: NETWORK_LOCATOR-->
+    <string name="error_title_authentication">Błąd uwierzytelniania</string>
+    <string name="error_title_network_default_err">Błąd połączenia z serwerem.</string>
+    <string name="error_msg_contact_office">Proszę skontaktować się z biurem.</string>
+    <string name="error_msg_network_default">Wystąpił błąd serwera. Skontaktuj się z biurem</string>
+    <string name="error_msg_network_server_unreachable">Nie udało się połączyć z serwerem. Może to być awaria Internetu lub serwer jest wyłączony. Zadzwoń do biura.</string>
+    <string name="error_msg_authentication">Serwer odrzucił żądanie. Skontaktuj się z biurem.</string>
+    <string name="error_label_http_code">Kod błędu HTTP</string>
+    <string name="error_label_response_text">Typ błędu SmartLoc</string>
+    <string name="error_label_msg_from_server">Informacja z serwera</string>
+
+    <!--LANGUAGE BUTTONS-->
+    <string name="button_pl">PL</string>
+    <string name="button_en">EN</string>
+    <string name="button_fr">FR</string>
+    <string name="button_de">DE</string>
+
+    <!--MAIN MENU BUTTONS-->
+    <string name="button_current_order">Zlecenie aktualne</string>
+    <string name="button_all_orders">Wszystkie zlecenia</string>
+    <string name="button_messages">Wiadomości</string>
+    <string name="button_driving_style">Mój styl jazdy</string>
+    <string name="button_tracking_enable">Włącz zapis trasy GPS</string>
+    <string name="button_tracking_disable">Wyłącz zapis trasy GPS</string>
+
+    <!--BASIC BUTTON ANSWERS-->
+    <string name="button_yes">Tak</string>
+    <string name="button_no">Nie</string>
+    <string name="button_ok">Ok</string>
+    <string name="button_cancel">Anuluj</string>
+    <string name="button_next">Dalej</string>
+    <string name="button_back">Wróć</string>
+    <string name="button_close_window">Close window</string>
+    <string name="button_exit">Zamknij</string>
+    <string name="button_quit_smartloc">Zamknij SmartLoc</string>
+
     <!-- RODO SECTION -->
-<!--    <string name="rodo_dialog_title">RODO</string>-->
-<!--    <string name="rodo_check_box_text">Zgadzam się</string>-->
+    <!--    <string name="rodo_dialog_title">RODO</string>-->
+    <!--    <string name="rodo_check_box_text">Zgadzam się</string>-->
     <string name="rodo_dialog_message">Zgodnie z przepisami RODO administratorem Twoich danych osobowych będzie Rudniccy-Magetra. Możesz wycofać swoją zgodę na ich przetwarzanie w każdej chwili. \n\nJak to zrobić oraz wszystkie inne szczegóły twoich praw wg. RODO możesz znaleźć na naszej stronie: www.rudniccy-magetra.pl.</string>
     <string name="rodo_accept_button_text">Akceptuję</string>
     <string name="rodo_reject_button_text">Nie akceptuję, zakończ</string>
@@ -109,92 +104,51 @@
     <string name="rodo_notification_message">Aby korzystać ze SmartLoc musisz zaakceptować warunki RODO.</string>
     <string name="rodo_refused_message">Postanowienia RODO zostały odrzucone. Zamknij SmartLoc.</string>
     <string name="buton_back_to_rodo">Wróć do RODO</string>
-    <string name="button_loading_arrived">Jestem na załadunku</string>
-    <string name="button_unloading_arrived">Jestem na rozładunku</string>
 
     <!-- GPS SECTION -->
     <string name="gps_dialog_title">GPS</string>
     <string name="gps_text_view_text">GPS nie jest włączony. Należy go uruchomić, aby móc poprawnie korzystać z aplikacji</string>
     <string name="gps_ok_button_text">Włącz GPS</string>
 
+    <!--DIALOG TURN ON TRACKING-->
+    <string name="dialog_tracking_on_title">Włącz zapis trasy</string>
+    <string name="dialog_tracking_on_prompt">Chcesz włączyć zapis trasy?</string>
+
+    <!--text messages activity-->
+    <string name="button_quick_messages">Szybkie wiadomości</string>
+    <string name="button_new_photo">Nowe zdjęcie</string>
+    <string name="button_photo_from_gallery">Zdjęcie z galerii</string>
+
+    <!--quick messages ac-->
+    <string name="button_loading_arrived">Jestem na załadunku</string>
+    <string name="button_loading_in_progress">Załadunek rozpoczęty</string>
+    <string name="button_loading_completed">Załadunek zakończony</string>
+    <string name="button_unloading_arrived">Jestem na rozładunku</string>
+    <string name="button_unloading_in_progress">Rozładunek rozpoczęty</string>
+    <string name="button_unloading_not_completed">Rozładunek zakończony</string>
+    <string name="button_contact_me_now">Proszę o pilny kontakt</string>
+
     <!-- PERMISSIONS NOTIFICATION DIALOG SECTION -->
     <string name="permissions_explanation_dialog_title">UWAGA</string>
-    <string name="permissions_explanation_dialog_message">Aby używać aplikacji muszą zostać przyznane
-        wszystkie uprawnienia.
-    </string>
+    <string name="permissions_explanation_dialog_message">Aby używać aplikacji muszą zostać przyznanewszystkie uprawnienia.</string>
     <string name="permissions_explanation_dialog_negative_button_text">Wyjdź</string>
     <string name="permissions_explanation_dialog_positive_button_text">Przyznaj uprawnienia</string>
 
-    <!-- DISABLED PERMISSION DIALOG SECTION -->
+    <!-- DISABLED PERMISSION DIALOG -->
     <string name="disabled_permission_dialog_titile">UWAGA</string>
     <string name="disabled_permission_dialog_message">Niektóre uprawnienia zostały odrzucone z opcją \"Nie pytaj ponownie\". Przyznaj wszystkie uprawnienia przechodząc do Ustawienia -> Uprawnienia</string>
     <string name="disabled_permission_negative_button_text">Wyjdź</string>
     <string name="disabled_permission_positive_button_text">Otwórz \"Ustawienia\"</string>
 
-    <!-- PHONE DIALOG SECTION -->
+    <!-- PHONE DIALOG -->
     <string name="phone_dialog_title">"Rejestracja telefonu "</string>
     <string name="phone_number_title">Wpisz numer swojego telefonu</string>
     <string name="phone_country_code_label">Kraj:</string>
     <string name="phone_number_label">Numer telefonu:</string>
 
-    <!-- COUNTRY CODES -->
-    <string-array name="country_codes">
-        <item>AD</item>
-        <item>AL</item>
-        <item>AM</item>
-        <item>AT</item>
-        <item>AZ</item>
-        <item>BA</item>
-        <item>BE</item>
-        <item>BG</item>
-        <item>BY</item>
-        <item>CH</item>
-        <item>CY</item>
-        <item>CZ</item>
-        <item>DE</item>
-        <item>DK</item>
-        <item>EE</item>
-        <item>EL</item>
-        <item>ES</item>
-        <item>FI</item>
-        <item>FR</item>
-        <item>GE</item>
-        <item>HR</item>
-        <item>HU</item>
-        <item>IE</item>
-        <item>IS</item>
-        <item>IT</item>
-        <item>KZ</item>
-        <item>LI</item>
-        <item>LT</item>
-        <item>LU</item>
-        <item>LV</item>
-        <item>MC</item>
-        <item>MD</item>
-        <item>ME</item>
-        <item>MK</item>
-        <item>MT</item>
-        <item>NL</item>
-        <item>NO</item>
-        <item>PL</item>
-        <item>PT</item>
-        <item>RO</item>
-        <item>RS</item>
-        <item>RU</item>
-        <item>SE</item>
-        <item>SI</item>
-        <item>SK</item>
-        <item>SM</item>
-        <item>TR</item>
-        <item>UA</item>
-        <item>UK</item>
-        <item>XK</item>
-    </string-array>
-    <string name="button_next">Dalej</string>
-    <string name="button_no">Nie</string>
-    <string name="button_yes">Tak</string>
-    <string name="button_quit_smartloc">Zamknij SmartLoc</string>
-    <string name="button_back">Wróć</string>
+    <!-- TRACKING DIALOG -->
+    <string name="info_title_tracking">SmartLoc needs to get your location but it can\'t because of the following problems:</string>
+    <string name="ask_track_text_single_position">Server requests fresh position, but location is unavailable - please fix those problems</string>
 
     <!--    EProblems-->
     <string name="problem_msg_new_notif">SmartLoc has new message</string>
@@ -263,7 +217,7 @@
     <string name="dialog_phone_first_declare">Enter your phone number.\n\nIt is necessary for communication with SmartLoc server.</string>
     <string name="dialog_auth_firebase_id">Firebase Id</string>
     <string name="dialog_auth_password">Password</string>
-    <string name="dialog_info_auth_in_progres">Wait.\n\nSmartloc is establishing connection with the server.</string>
+    <string name="dialog_info_auth_in_progres">Smartloc is establishing connection with the server...\n\nYou may close this window - SmartLoc will continue. You can always check status of server connection by tapping server icon in top-right corner of the app.</string>
     <string name="dialog_auth_connected_succesfully">Smartloc has successfully connected to the server.</string>
 
 </resources>

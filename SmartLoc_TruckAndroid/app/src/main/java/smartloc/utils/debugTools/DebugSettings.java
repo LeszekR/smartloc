@@ -23,6 +23,8 @@ import smartloc.netGsmComm.model.packet.PacketToServer;
 
 public class DebugSettings {
 
+    public final boolean DEBUG_SESSION = true;
+
     public final boolean USE_LAN_SERVER = false;
     public final boolean USE_FAKE_PHONE_NUMBER = false;
     public final boolean USE_FAKE_LOCATIONS = false;

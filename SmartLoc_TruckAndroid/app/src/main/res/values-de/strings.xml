@@ -1,26 +1,154 @@
-<?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="app_name">SmartLoc</string>
+    <string name="action_settings">Settings</string>
 
     <!--ERROR MSGS: NETWORK_LOCATOR-->
     <string name="error_title_authentication">Server authentication Error</string>
-    <string name="error_title_network_default_err">"Connection to server failure. "</string>
-    <string name="error_msg_authentication">Server rejected request.</string>
+    <string name="error_title_network_default_err">Connection to server failure</string>
+    <string name="error_msg_authentication">Server rejected request</string>
     <string name="error_msg_contact_office">Please contact the office.</string>
     <string name="error_msg_network_default">Server error occurred. Please contact the office.</string>
     <string name="error_msg_network_server_unreachable">Server can not be found on the network. It can be Internet failure or server is down. Please contact the office.</string>
     <string name="error_label_http_code">HTTP error code</string>
     <string name="error_label_response_text">SmartLoc error type</string>
-    <string name="error_label_msg_from_server">Message from the server:</string>
+    <string name="error_label_msg_from_server">Message from the server</string>
 
-    <string name="app_name">SmartLoc</string>
-    <string name="action_settings"></string>
-    <string name="button_de">DE</string>
+
+    <!--LANGUAGE BUTTONS-->
+    <string name="button_pl">PL</string>
     <string name="button_en">EN</string>
     <string name="button_fr">FR</string>
-    <string name="button_pl">PL</string>
-    <string name="Status_Unknown"></string>
+    <string name="button_de">DE</string>
+
+    <!--MAIN MENU BUTTONS-->
+    <string name="button_current_order">Current order</string>
+    <string name="button_all_orders">All orders</string>
+    <string name="button_messages">Messages</string>
+    <string name="button_driving_style">Driving style</string>
+    <string name="button_tracking_enable">Enable GPS tracking</string>
+    <string name="button_tracking_disable">Disable GPS tracking</string>
+
+    <!--BASIC BUTTON ANSWERS-->
+    <string name="button_yes">Yes</string>
+    <string name="button_no">No</string>
     <string name="button_ok">OK</string>
-    <string name="button_loading_in_progress"></string>
+    <string name="button_cancel">Cancel</string>
+    <string name="button_next">Next</string>
+    <string name="button_back">Back</string>
+    <string name="button_close_window">Close window</string>
+    <string name="button_exit">Exit</string>
+    <string name="button_quit_smartloc">Quit SmartLoc</string>
+
+    <!-- RODO SECTION -->
+    <!--    <string name="rodo_dialog_title">RODO</string>-->
+    <!--    <string name="rodo_check_box_text">I accept</string>-->
+    <string name="rodo_dialog_message">According to RODO regulations your personal data passed here will be managed by Rudniccy-Magetra.  You can withdraw your consent to processing them at any moment. \n\nHow to do it and all the details of your RODO rights are on our webpage: www.rudniccy-magetra.pl.</string>
+    <string name="rodo_accept_button_text">Accept</string>
+    <string name="rodo_reject_button_text">Reject and close</string>
+
+    <!-- RODO NOTIFICATION DIALOG SECTION -->
+    <string name="rodo_notification_title">CAUTION</string>
+    <string name="rodo_notification_message">SmartLoc  will not run until you accept RODO agreement.</string>
+    <string name="rodo_refused_message">RODO permissions have not been accepted. Please close SmartLoc.</string>
+    <string name="buton_back_to_rodo">Back to RODO</string>
+
+    <!-- GPS SECTION -->
+    <string name="gps_dialog_title">GPS</string>
+    <string name="gps_text_view_text">GPS is not working. You must turn it on in order to use this application</string>
+    <string name="gps_ok_button_text">Enable GPS</string>
+
+    <!--DIALOG TURN ON TRACKING-->
+    <string name="dialog_tracking_on_title">Turn on tracking</string>
+    <string name="dialog_tracking_on_prompt">Do you want to turn on tracking?</string>
+
+
+    <!--text messages activity-->
+    <string name="button_quick_messages">Quick messages</string>
+    <string name="button_new_photo">New photo</string>
+    <string name="button_photo_from_gallery">Photo from gallery</string>
+
+    <!--quick messages ac-->
+    <string name="button_loading_arrived">Arrived to loading place</string>
+    <string name="button_loading_in_progress">Loading in progress</string>
+    <string name="button_loading_completed">Loading completed</string>
+    <string name="button_unloading_arrived">Arrived to unloading place</string>
+    <string name="button_unloading_in_progress">Unloading in progress</string>
+    <string name="button_unloading_not_completed">Unloading completed</string>
+    <string name="button_contact_me_now">Please contact me now</string>
+
+    <string name="order">Order</string>
+    <string name="Status_Unknown">unknown</string>
+    <string name="Status_Current">current</string>
+    <string name="Status_Closed">closed</string>
+    <string name="Status_ForLater">for later</string>
+    <string name="edit_view_hint_new_message">New message...</string>
+    <string name="text_view_messages_title">Messages</string>
+    <string name="trailor_type">REMOVEME</string>
+    <string name="cargo">cargo</string>
+    <string name="loading_ref_no">loading ref no</string>
+    <string name="extra_info">important info</string>
+    <string name="entry_number">No.</string>
+    <string name="order_loading">LOADING</string>
+    <string name="order_unloading">UNLOADING</string>
+    <string name="order_final_customs">FINAL CUSTOMS CLEARANCE</string>
+    <string name="order_border_customs">BORDER CUSTOMS CLEARANCE</string>
+    <string name="no_current_order">No current order</string>
+    <string name="no_orders">No orders</string>
+    <string name="phone_number_dialog_title">Phone number required</string>
+    <string name="phone_number_dialog_message">Please enter your phone number</string>
+    <string name="today">Today</string>
+    <string name="yesterday">Yesterday</string>
+    <string name="select_picture">Select picture</string>
+    <string name="turn_on_gps_title">GPS is off</string>
+    <string name="turn_on_gps">Please enable GPS. Would you like to open the settings menu?</string>
+    <string name="turn_on_gps_yes">Settings</string>
+    <string name="turn_on_gps_no">Cancel</string>
+    <string name="order_ferry">FERRY</string>
+    <string name="turn_off_tracking_how_long">How long should it be disabled?</string>
+    <string name="hours">Hours</string>
+    <string name="minutes">Minutes</string>
+    <string name="tracking_auto_activated">Tracking activated.</string>
+    <string name="dialog_quit">Quit SmartLoc?</string>
+    <string name="dialog_really_quit">Important: you are obliged to keep SmartLoc and gps on until the order has been completed!</string>
+    <string name="ferry_from">From</string>
+    <string name="ferry_to">To</string>
+    <string name="shipowner">Shipowner</string>
+    <string name="i_have_read_order">I have read the whole order</string>
+    <string name="cant_open_messages_because_order_not_read">You must read your current order first.</string>
+    <string name="i_have_read_order_text_message">I have read the whole order</string>
+    <string name="dialog_read_order_before_copying_coordinates_title">Read the order first</string>
+    <string name="dialog_read_order_before_copying_coordinates">Copying gps coordinates works after reading the whole order. Read it and push the button \"I have read the order\", which is at the end. Since that moment you will have access to gps coordinates.</string>
+    <string name="longitude">Longitude</string>
+    <string name="latitude">Latitude</string>
+    <string name="cant_send_text_message_because_not_auth">Your account is inactive.</string>
+    <string name="coordinates_copied">Coordinates copied to clipboard.</string>
+    <string name="trailer_type">trailer type</string>
+    <string name="ask_permissions">Permissions</string>
+    <string name="smartloc_needs_permissions">SmartLoc requires all permissions\nto be granted to operate.\nDo you want to try again?</string>
+
+    <!-- PERMISSIONS NOTIFICATION DIALOG SECTION -->
+    <string name="permissions_explanation_dialog_title">CAUTION</string>
+    <string name="permissions_explanation_dialog_message">In order to use this application
+        all permissions must be granted.
+    </string>
+    <string name="permissions_explanation_dialog_negative_button_text">Quit</string>
+    <string name="permissions_explanation_dialog_positive_button_text">Grant permissions</string>
+
+    <!-- DISABLED PERMISSION DIALOG SECTION -->
+    <string name="disabled_permission_dialog_titile">CAUTION</string>
+    <string name="disabled_permission_dialog_message">Some permissions have been denied with
+        \"Don\'t ask again\" option. Grant all permissions at Settings -> Permissions
+    </string>
+    <string name="disabled_permission_negative_button_text">Quit</string>
+    <string name="disabled_permission_positive_button_text">Open Settings</string>
+
+    <!-- PHONE DIALOG SECTION -->
+    <string name="phone_dialog_title">Phone registration</string>
+    <string name="phone_number_title">Enter your phone number</string>
+    <string name="phone_country_code_label">Country:</string>
+    <string name="phone_number_label">Phone number:</string>
+    <string name="info_title_tracking">SmartLoc needs to get your location but it can\'t because of the following problems:</string>
+    <string name="ask_track_text_single_position">Server requests fresh position, but location is unavailable - please fix those problems</string>
 
 
     <!--    EProblems-->
@@ -90,6 +218,7 @@
     <string name="dialog_phone_first_declare">Enter your phone number.\n\nIt is necessary for communication with SmartLoc server.</string>
     <string name="dialog_auth_firebase_id">Firebase Id</string>
     <string name="dialog_auth_password">Password</string>
-    <string name="dialog_info_auth_in_progres">Wait.\n\nSmartloc is establishing connection with the server.</string>
+    <string name="dialog_info_auth_in_progres">Smartloc is establishing connection with the server...\n\nYou may close this window - SmartLoc will continue. You can always check status of server connection by tapping server icon in top-right corner of the app.</string>
     <string name="dialog_auth_connected_succesfully">Smartloc has successfully connected to the server.</string>
+
 </resources>

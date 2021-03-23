@@ -121,7 +121,25 @@ abstract class DialogFrag extends DialogFragment {
         };
     }
 
+    /**
+     * This method checks if the app is visible. If it is not - e.g. due to the user moving to
+     * Settings to come back afterwards- then it:
+     * <ul>
+     *      <li>will not show the dialog,</li>
+     *      <li>and by being called in each <tt>DialogFrag</tt> waiting in {@link Dialogs#dialogQueue}
+     *      will remove all waiting dialogs from the <tt>dialogQueue</tt> and none of them will show,
+     *      even when the user comes back to the app - e.g. from Settings =>
+     *      make sure this is the desired behaviour.,</li>
+     * </ul>
+     */
     public void showDialog() {
+        // TODO if app is not visible - e.g. due to the user moving to Settings to come
+        //  back afterwards - this if will remove all waiting dialogs from Dialogs.dialogQueue.
+        //  Make sure this is the desired behaviour.
+        if (!appState.isAppVisible()) {
+            dialogs.showNextDialog();
+            return;
+        }
         super.show(
                 appState.getCurrActivity().getSupportFragmentManager(),
                 this.getClass().getSimpleName());

@@ -281,7 +281,7 @@ public class Info {
     // }
 
 
-    // showWaitForAuth (hasFireb, hasPass) {
+    // showAuthProgres (hasFireb, hasPass) {
     //     if APP_ST.isAuthStatusShowing
     //         ... dismiss DIALOGS.dlgInfoAuthStatus    // or instead of dismiss-show - just refresh it to new state following hasFireb and hasPass;
     //     if not hasFireb || not hasPass

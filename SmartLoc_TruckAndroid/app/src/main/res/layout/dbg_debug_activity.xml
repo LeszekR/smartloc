@@ -226,7 +226,7 @@
                     android:layout_height="match_parent"
                     android:layout_weight="1"
                     android:onClick="buttonCantCopyFromUnreadClick"
-                    android:text="dialog:\nCantCopyFromUnread" />
+                    android:text="dialog:\nCant Copy From Unread" />
                 <Button
                     android:id="@+id/but_info_zer_curr_orders"
                     style="@style/but_debug"
@@ -234,7 +234,7 @@
                     android:layout_height="match_parent"
                     android:layout_weight="1"
                     android:onClick="buttonInfoZeroCurrOrdersClick"
-                    android:text="dialog:\nInfoZeroCurrOrd" />
+                    android:text="dialog:\nInfo Zero Curr Ord" />
             </LinearLayout>
 
             <LinearLayout
@@ -247,8 +247,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:layout_weight="1"
-                    android:onClick="buttonInfoAuthStatusClick"
-                    android:text="dialog:\nInfoAuthStatus" />
+                    android:onClick="buttonShowAuthProgres"
+                    android:text="dialog:\nShow Auth Progres" />
                 <Button
                     android:id="@+id/but_info_server_status"
                     style="@style/but_debug"
@@ -256,7 +256,7 @@
                     android:layout_height="match_parent"
                     android:layout_weight="1"
                     android:onClick="buttonInfoServerStatusClick"
-                    android:text="dialog:\nInfoServStatus" />
+                    android:text="dialog:\nInfo Serv Status" />
             </LinearLayout>
 
             <LinearLayout

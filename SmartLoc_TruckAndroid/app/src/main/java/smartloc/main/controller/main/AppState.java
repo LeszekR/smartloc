@@ -24,6 +24,7 @@ import javax.inject.Inject;
 import javax.inject.Singleton;
 
 import androidx.fragment.app.FragmentActivity;
+import lombok.Setter;
 import smartloc.exceptions.EProdException;
 import smartloc.exceptions.MException;
 import smartloc.features.geofencing.model.GeofStorage;
@@ -56,12 +57,11 @@ import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.GOOGLE
 import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.GOOGLE_OFF;
 import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.GPS_OFF;
 import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.HTTP_CONN_TIMEOUT;
-import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.PERMISSIONS_ANY_OFF;
-import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.SERV_INTERNAL_ERR;
 import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.HTTP_SERV_NOT_FOUND;
 import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.NETWORK_OFF;
 import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.ORDER_ON_TRACKING_OFF;
 import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.PASSWORD_MISSING;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.PERMISSIONS_ANY_OFF;
 import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.PERMISSION_CAMERA_OFF;
 import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.PERMISSION_FILES_OFF;
 import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.PERMISSION_LOC_OFF;
@@ -71,6 +71,7 @@ import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.PHONE_
 import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.RODO_DENIED;
 import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.SERVER_OUT;
 import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.SERV_ACTIVATE_WINDOW_EXPIRED;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.SERV_INTERNAL_ERR;
 import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.SERV_PASSWORD_REJECT;
 import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.SERV_PHONE_UNKNOWN_TO_SERVER;
 import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.SIGNAL_LOST;
@@ -114,6 +115,8 @@ public class AppState {
     private final Permissions permissions;
     private final VisibilityChecker visibilityChecker;
     private final DebugSettings debugSettings;
+
+    @Setter private boolean isAuthCheckerWorking;
 
 
     // CONSTRUCTOR
@@ -834,6 +837,10 @@ public class AppState {
 
     public boolean hasPassword() {
         return reqsStorage.getPassword() != null;
+    }
+
+    public boolean isAuthCheckerWorking() {
+        return isAuthCheckerWorking;
     }
 
 

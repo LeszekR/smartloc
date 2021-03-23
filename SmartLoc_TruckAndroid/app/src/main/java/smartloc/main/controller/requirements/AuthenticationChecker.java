@@ -4,10 +4,10 @@ import javax.inject.Inject;
 import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
+import smartloc.globals.configuration.Config;
 import smartloc.main.controller.main.AppState;
 import smartloc.main.model.ReqsStorage;
 import smartloc.netGsmComm.controller.sendReceive.sendReceiveRaw.rawNetwork.RawReceiverPush;
-import smartloc.globals.configuration.Config;
 import smartloc.netGsmComm.model.SendStorage;
 import smartloc.utils.debugTools.MyLog;
 
@@ -24,6 +24,7 @@ public class AuthenticationChecker {
     private final RawReceiverPush rawReceiverPush;
     private final SendStorage sendStorage;
     private final ReqsStorage reqsStorage;
+
 
 
     // CONSTRUCTOR
@@ -72,6 +73,13 @@ public class AuthenticationChecker {
     //==============================================================================================
     private void checkPassword() {
 
+        // TODO
+        //  - control DialogFrag_InfoAuthStatus to show progress - getting password, getting Firebase
+        //  - preferably do it with LiveData - the the app may not be showing at the moment since
+        //    AuthenticationChecker is triggered only by MainLoop from background thread.
+
+        appState.setAuthCheckerWorking(true);
+
 //        // Password request msg includes current position. If it is still not available
 //        // then wait until it is. (It may be unavailable when the user has not yet accepted
 //        // permissions necessary for the app).
@@ -104,5 +112,7 @@ public class AuthenticationChecker {
             //Main.getInstance().getScheduler().schedulePasswordRequest(firebaseId);
             MyLog.d(LOG_TAG, "Sent password request.");
         }
+
+        appState.setAuthCheckerWorking(false);
     }
 }

@@ -1,64 +1,79 @@
 package smartloc.info.infoForPhoneUser.view.dialogs;
 
 import android.view.View;
+import android.widget.ImageView;
+import android.widget.ProgressBar;
 
 import org.jetbrains.annotations.NotNull;
 
-import java.util.concurrent.Callable;
-
-import androidx.annotation.Nullable;
-import smartloc.globals.components.problemList.ProblemArr;
-import smartloc.info.infoForPhoneUser.controller.problems.ProblemFixer;
+import androidx.annotation.NonNull;
 import smartloc.main.controller.main.AppState;
 import smartloc.main.controller.main.Main;
+import smartloc.main.controller.main.mainLoop.MainLoop;
+import smartloc.main.controller.requirements.AuthenticationChecker;
 import smartloc.truckPhone.R;
+import smartloc.utils.debugTools.DebugSettings;
 
 import static smartloc.info.infoForPhoneUser.view.dialogs.DialogParams.addButton;
 
-public class DialogFrag_InfoAuthStatus extends DialogFrag_AskProblemMultiFix {
+/**
+ * This dialog serves as progress-bar for {@link AuthenticationChecker}.
+ * Only show this dialog while <tt>AutenticationChecker</tt> is working - trying to get Firebase or Password
+ * <br><br>
+ * {@link DialogFrag#showDialog()} will not show it in case the app is not showing at the moment.
+ * <br><br>
+ * {@link AuthenticationChecker} is only triggered by {@link MainLoop} which works in background
+ * thread. Hence scenario is possible where at the moment <tt>AuthenticationChecker</tt> starts
+ * its job the app is not visible, but is opened while the job is under way. In such a case
+ * <tt>DialogFrag_InfoAuthStatus</tt> should be shown immediately.
+ * <br>It should only not show if another dialog is showing at the moment. In such a case
+ * <tt>DialogFrag_InfoAuthStatus</tt> should be shown next no matter whether other dialogs are
+ * waiting in {@link Dialogs#dialogQueue} at the moment.
+ */
+public class DialogFrag_InfoAuthStatus extends DialogFrag {
 
-    @Nullable  private ProblemArr problems;
+    private ImageView iconFirebase;
+    private ProgressBar progressFirebase;
+    private ImageView iconPassword;
+    private ProgressBar progressPassword;
+
+    private final DebugSettings debugSettings;
 
     public DialogFrag_InfoAuthStatus(
+            @NonNull DebugSettings debugSettings,
             @NotNull Main main,
             @NotNull AppState appState,
-            @NotNull Dialogs dialogs,
-            @NotNull ProblemFixer problemFixer,
-            @org.jetbrains.annotations.Nullable ProblemArr problems,
-            @NotNull Callable<ProblemArr> checkProblemArrCall) {
+            @NotNull Dialogs dialogs) {
 
-        super(main, appState, dialogs, problemFixer, problems, 0, checkProblemArrCall);
+        super(main, appState, dialogs);
+        this.debugSettings = debugSettings;
     }
-
-    // TODO finish this -
 
     @Override
     @NotNull
     DialogParams makeDialogParams() {
-            return DialogParams.builder(
-                    R.layout.dialog_auth_status,
-                    getString(R.string.dialog_auth_connected_succesfully))
-                    .buttonYes(addButton(
-                            getString(R.string.button_exit),
-                            v -> main.exitNoLocationSave()))
-                    .buttonCancel(addButton(
-                            getString(R.string.button_ok),
-                            null))
-                    .build();
-//            return DialogParams.builder(
-//                    R.layout.dialog_auth_status,
-//                    getString(R.string.dialog_info_auth_in_progres))
-//                    .buttonYes(addButton(
-//                            getString(R.string.button_exit),
-//                            v -> main.exitNoLocationSave()))
-//                    .build();
+        return DialogParams.builder(
+                R.layout.dialog_auth_progres,
+                getString(R.string.dialog_info_auth_in_progres))
+                .buttonYes(addButton(
+                        getString(R.string.button_close_window),
+                        null))
+                .build();
     }
 
     @Override
     protected void prepViewCustom(@NotNull View view) {
+        // TODO bind both widgets - Firebase and Password - with LiveData controlled by
+        //  appState.hasPassword() and appState.hasFirebase()
+
+        iconFirebase = ((ImageView) view.findViewById(R.id.auth_firebase_icon));
+        progressFirebase = ((ProgressBar) view.findViewById(R.id.auth_firebase_progressbar));
+
+        iconPassword = ((ImageView) view.findViewById(R.id.auth_password_icon));
+        progressFirebase = ((ProgressBar) view.findViewById(R.id.auth_password_progressbar));
+
 //        if (appState.hasFirebase())
 //            //     … show FirebaseView: hasFireb ?  GREEN : RED;
-//
 //            if (appState.hasPassword())
         //     … show PasswordView: hasPass ?  GREEN : RED;
 
@@ -69,7 +84,7 @@ public class DialogFrag_InfoAuthStatus extends DialogFrag_AskProblemMultiFix {
         //     … show PasswordView GREEN;
         //     button: Ok;
         //     else
-        //         say "Wait.\n\nSmartloc is establishing connection with the server.";
+        //         say "Smartloc is establishing connection with the server...\n\nYou may close this window - SmartLoc will continue. You can always check status of server connection by tapping server icon in top-right corner of the app.";
         //     … show FirebaseView: hasFireb ?  GREEN : RED;
         //     … show PasswordView: hasPass ?  GREEN : RED;
         //     … show "waiting" gif with moving circle etc;
@@ -79,5 +94,14 @@ public class DialogFrag_InfoAuthStatus extends DialogFrag_AskProblemMultiFix {
         // BUT_Exit_app_dlgInfoAuthStatus () {
         //     MAIN.exitNoAsk;
         //     THIS.dismissDialog;
+    }
+
+    @Override
+    public void showDialog() {
+        // TODO remove DEBUG_SETTINGS from here after tests
+        if (appState.isAuthCheckerWorking() || debugSettings.DEBUG_SESSION)
+            super.showDialog();
+        else
+            dialogs.showNextDialog();
     }
 }
