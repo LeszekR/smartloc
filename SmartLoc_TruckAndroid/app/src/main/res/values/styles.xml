@@ -47,6 +47,11 @@
         <item name="android:padding">@dimen/offset_small_4</item>
     </style>
 
+    <style name="dialog_inner_window">
+        <item name="android:layout_margin">@dimen/offset_small_1</item>
+        <item name="android:background">@color/dialog_background</item>
+    </style>
+
     <style name="dialog_button">
         <item name="android:textSize">@dimen/font_size_03</item>
         <item name="android:background">@drawable/state_list_button_dialog</item>
@@ -67,7 +72,7 @@
 
     <style name="dialog_field_label">
         <item name="android:gravity">center</item>
-        <item name="android:textSize">@dimen/font_size_03</item>
+        <item name="android:textSize">@dimen/font_size_04</item>
     </style>
 
 

@@ -1,5 +1,6 @@
 package smartloc.info.infoForPhoneUser.view.dialogs;
 
+import android.os.Bundle;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.ProgressBar;
@@ -50,7 +51,7 @@ public class a_DialogFrag_ProgressAuth extends DialogFrag {
 
     @Override
     @NotNull
-    DialogParams makeDialogParams() {
+    protected DialogParams makeDialogParams() {
         return DialogParams.builder(
                 R.layout.dialog_auth_progres,
                 getString(R.string.dialog_info_auth_in_progres))
@@ -61,9 +62,9 @@ public class a_DialogFrag_ProgressAuth extends DialogFrag {
     }
 
     @Override
-    protected void prepViewCustom(@NotNull View view) {
-        // TODO bind both widgets - Firebase and Password - with LiveData controlled by
-        //  appState.hasPassword() and appState.hasFirebase()
+    protected void prepViewCustom(@NotNull View view, Bundle savedInstanceState) {
+        // TODO bind both widgets - Firebase and Password - with LiveData controlled by AuthenticationChecker
+        //  or by appState.hasPassword() and appState.hasFirebase()
 
         iconFirebase = ((ImageView) view.findViewById(R.id.auth_firebase_icon));
         progressFirebase = ((ProgressBar) view.findViewById(R.id.auth_firebase_progressbar));

@@ -1,5 +1,6 @@
 package smartloc.info.infoForPhoneUser.view.dialogs;
 
+import android.os.Bundle;
 import android.view.View;
 
 import org.jetbrains.annotations.NotNull;
@@ -39,7 +40,7 @@ public final class a_DialogFrag_AskDoExit extends DialogFrag {
     }
 
     @Override
-    protected void prepViewCustom(@NotNull View view) {
+    protected void prepViewCustom(@NotNull View view, Bundle savedInstanceState) {
         // does not need any special setting
     }
 }

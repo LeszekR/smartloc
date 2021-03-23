@@ -12,9 +12,12 @@ import javax.inject.Singleton;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import lombok.Getter;
+import smartloc.features.tracking.controller.LocActivator;
+import smartloc.features.tracking.controller.TrackingAutoActivator;
 import smartloc.globals.components.problemList.ProblemArr;
 import smartloc.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.info.infoForPhoneUser.controller.problems.ProblemFixer;
+import smartloc.info.infoForServer.EventReport;
 import smartloc.main.controller.main.AppState;
 import smartloc.main.controller.main.Main;
 import smartloc.main.model.ReqsStorage;
@@ -34,6 +37,9 @@ public class Dialogs {
     private final AppState appState;
     private final ReqsStorage reqsStorage;
     private final ProblemFixer problemFixer;
+    protected final EventReport eventReport;
+    protected final LocActivator locActivator;
+    protected final TrackingAutoActivator trackingAutoActivator;
 
     private final ConcurrentLinkedQueue<DialogFrag> dialogQueue = new ConcurrentLinkedQueue<>();
 
@@ -49,13 +55,19 @@ public class Dialogs {
             @NonNull Main main,
             @NonNull AppState appState,
             @NotNull ReqsStorage reqsStorage,
-            @NonNull ProblemFixer problemFixer) {
+            @NonNull ProblemFixer problemFixer,
+            @NonNull EventReport eventReport,
+            @NonNull LocActivator locActivator,
+            @NonNull TrackingAutoActivator trackingAutoActivator) {
 
         this.debugSettings = debugSettings;
         this.main = main;
         this.appState = appState;
         this.reqsStorage = reqsStorage;
         this.problemFixer = problemFixer;
+        this.eventReport = eventReport;
+        this.locActivator = locActivator;
+        this.trackingAutoActivator = trackingAutoActivator;
     }
 
 
@@ -140,11 +152,13 @@ public class Dialogs {
     // TRACKING DIALOGS
     // =============================================================================================
     public synchronized void locTrackerStart() {
-        scheduleDialogLast(new DialogFrag_LocTrackerStart(main, appState, this));
+        scheduleDialogLast(new DialogFrag_LocTrackerStart(main, appState, this,
+                eventReport, locActivator, trackingAutoActivator));
     }
 
     public synchronized void locTrackerStop() {
-        scheduleDialogLast(new DialogFrag_LocTrackerStop(main, appState, this));
+        scheduleDialogLast(new DialogFrag_LocTrackerStop(main, appState, this,
+                eventReport, locActivator, trackingAutoActivator));
     }
 
     public synchronized void askEnableTracking(@NotNull String txt, @Nullable ProblemArr problems, boolean butStop) {

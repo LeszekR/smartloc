@@ -31,7 +31,6 @@ import smartloc.globals.utils.UtilsTime;
 import smartloc.info.infoForPhoneUser.controller.Info;
 import smartloc.info.infoForPhoneUser.controller.problems.ProblemFixer;
 import smartloc.info.infoForPhoneUser.controller.reminders.Reminders;
-import smartloc.info.infoForPhoneUser.view.dialogs.DlgLocTrackerStartFrag;
 import smartloc.info.infoForServer.EventReport;
 import smartloc.main.controller.main.AppState;
 import smartloc.main.controller.main.Main;
@@ -180,6 +179,5 @@ public interface AppGraph {
     void inject(ActvOrderCurrent actvOrderCurrent);
     void inject(ActvOrdersAll actvOrdersAll);
     void inject(ActvDebug actvDebug);
-    void inject(DlgLocTrackerStartFrag dlgLocTrackerStartFrag);
     void inject(ActvProblemList actvProblemList);
 }

@@ -1,51 +1,60 @@
 package smartloc.info.infoForPhoneUser.view.dialogs;
 
-import android.view.View;
-
 import org.jetbrains.annotations.NotNull;
 
-import smartloc.exceptions.EProdException;
-import smartloc.exceptions.MException;
+import smartloc.features.tracking.controller.LocActivator;
+import smartloc.features.tracking.controller.TrackingAutoActivator;
+import smartloc.info.infoForServer.EEventReport;
+import smartloc.info.infoForServer.EventReport;
 import smartloc.main.controller.main.AppState;
 import smartloc.main.controller.main.Main;
+import smartloc.truckPhone.R;
 
-public class DialogFrag_LocTrackerStart extends DialogFrag {
+import static smartloc.info.infoForPhoneUser.view.dialogs.DialogParams.addButton;
+
+public class DialogFrag_LocTrackerStart extends DialogFrag_LocTracker {
 
     public DialogFrag_LocTrackerStart(
             @NotNull Main main,
             @NotNull AppState appState,
-            @NotNull Dialogs dialogs) {
+            @NotNull Dialogs dialogs,
+            @NotNull EventReport eventReport,
+            @NotNull LocActivator locActivator,
+            @NotNull TrackingAutoActivator trackingAutoActivator) {
 
-        super(main, appState, dialogs);
-    }
-
-    @NotNull
-    DialogParams makeDialogParams() {
-//        return DialogParams.builder(
-//                getString(R.string....))
-//                .buttonYes(addButton(
-//                        getString(R.string....),
-//                        ...)
-//                .build();
-        throw MException.get(EProdException.UNIMPLEMENTED_METHOD, "unimplemented");
+        super(main, appState, dialogs, eventReport,locActivator, trackingAutoActivator);
     }
 
     @Override
-    protected void prepViewCustom(@NotNull View view) {
-        // does not need any special setting
+    protected DialogParams finishDialogParams(DialogParams.DialogParamsBuilder builder) {
+        return builder
+                .message(getString(R.string.dialog_tracking_on_message))
+                .buttonYes(addButton(
+                        getString(R.string.dialog_tracking_button_start_now),
+                        v -> butStartNowOnClick()))
+                .buttonNo(addButton(
+                        getString(R.string.dialog_tracking_button_start_delayed),
+                        v -> butStartDelayedOnClick()))
+                .buttonCancel(addButton(
+                        getString(R.string.button_cancel),
+                        null))
+                .build();
     }
 
-    private void dlgLocTrackerStart() {
-        // ::PICK_spinner_LOCSTSART_dlgLocTrackerStart () {
-        //     … set time of restart;
-        // BUT_Start_now_dlgLocTrackerStart () {
-        //     MAIN_SERVICE.mainEnableTracking;
-        //     THIS.dismissDialog;
-        // BUT_Start_later_dlgLocTrackerStart () {
-        //     MAIN_SERVICE.mainSetTrackingDelay (THIS.spinner.value);
-        //     THIS.dismissDialog;
-        // BUT_Cancel_dlgLocTrackerStart () {
-        //     THIS.dismissDialog;
+    private void butStartNowOnClick() {
+        trackingAutoActivator.disable();
+        // TODO make sure passing null here is in line with app docs
+        locActivator.enableTracking(null);
+        eventReport.sendEventPosition(EEventReport.TRACKING_ON);
     }
 
+    private void butStartDelayedOnClick() {
+        int hours = hoursPicker.getValue();
+        int minutes = minutesPicker.getValue();
+
+        trackingAutoActivator.activateAfter(hours, minutes);
+
+        hoursPicker.setValue(0);
+        minutesPicker.setValue(0);
+    }
 }

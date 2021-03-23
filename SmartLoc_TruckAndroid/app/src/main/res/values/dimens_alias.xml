@@ -23,4 +23,13 @@
     <!--.............................................................-->
     <dimen name="dialog_auth_status_progress_top_margin">@dimen/offset_big_18</dimen>
 
+
+    <!--LOC TRACKING TOGGLE DIALOG -->
+    <!--.............................................................-->
+    <dimen name="dialog_track_toggle_font_size_labels">@dimen/font_size_04</dimen>
+    <dimen name="dialog_track_toggle_margin_bottom_labels">@dimen/offset_small_2</dimen>
+    <dimen name="dialog_track_toggle_padding_spinners">@dimen/offset_small_4</dimen>
+    <dimen name="dialog_track_toggle_margin_bottom_message">@dimen/offset_small_2</dimen>
+    <dimen name="dialog_track_toggle_margin_bottom_spinners">@dimen/offset_big_01</dimen>
+
 </resources>

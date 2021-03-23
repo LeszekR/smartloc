@@ -53,7 +53,7 @@ public class a_DialogFrag_AskPhoneNo extends DialogFrag implements AdapterView.O
     }
 
     @NotNull
-    DialogParams makeDialogParams() {
+    protected DialogParams makeDialogParams() {
         if (!appState.hasPhoneNo())
             return DialogParams.builder(
                     R.layout.dialog_phone,
@@ -79,7 +79,7 @@ public class a_DialogFrag_AskPhoneNo extends DialogFrag implements AdapterView.O
     }
 
     @Override
-    void prepViewCustom(@NotNull View view) {
+    protected void prepViewCustom(@NotNull View view, Bundle savedInstanceState) {
 
         // Country code spinner
         // ...............................................
@@ -121,9 +121,6 @@ public class a_DialogFrag_AskPhoneNo extends DialogFrag implements AdapterView.O
     private View.OnClickListener makeYesOnClickListener() {
         return (a) -> {
             // TODO stop OK if phone is empty
-//            countryCodes = CountryCodes.getInstance();
-//            String countryCode = countryCodes.getPhoneNumber(spinner.getSelectedItem().toString());
-//            String countryCode = CountryCodes.getPhoneNumber(spinner.getSelectedItem().toString());
             String countryCode = countryCodes.get(spinner.getSelectedItem().toString());
             reqsStorage.setPhoneNo(countryCode + PHONE_NUMBER);
         };

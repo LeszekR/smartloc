@@ -130,7 +130,7 @@ public class ActvDebug extends BaseActivity {
         );
     }
 
-    public void buttonEnableTrackingNoStopClick(View view) {
+    public void buttonEnableTrackingClick(View view) {
         // TODO pass some problems to the method
         UtilStatic.showToast(this, "Method not implemented");
 //        dialogs.askEnableTracking("start", null, false);
@@ -185,13 +185,11 @@ public class ActvDebug extends BaseActivity {
     }
 
     public void buttonLocTrackerStartOnClick(View view) {
-        UtilStatic.showToast(this, "Method not implemented");
-//        dialogs.locTrackerStart();
+        dialogs.locTrackerStart();
     }
 
     public void buttonLocTrackerStopOnClick(View view) {
-        UtilStatic.showToast(this, "Method not implemented");
-//        dialogs.locTrackerStart();
+        dialogs.locTrackerStop();
     }
 
 //    public void button-Click(View view) {

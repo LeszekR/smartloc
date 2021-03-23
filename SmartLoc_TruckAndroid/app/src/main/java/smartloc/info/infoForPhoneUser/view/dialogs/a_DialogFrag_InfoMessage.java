@@ -1,5 +1,6 @@
 package smartloc.info.infoForPhoneUser.view.dialogs;
 
+import android.os.Bundle;
 import android.view.View;
 
 import org.jetbrains.annotations.NotNull;
@@ -40,7 +41,7 @@ public class a_DialogFrag_InfoMessage extends DialogFrag {
 //    }
 
     @NotNull
-    DialogParams makeDialogParams() {
+    protected DialogParams makeDialogParams() {
         return DialogParams.builder(
                 R.layout.dialog_info,
                 getString(messageId))
@@ -49,7 +50,7 @@ public class a_DialogFrag_InfoMessage extends DialogFrag {
     }
 
     @Override
-    protected void prepViewCustom(@NotNull View view) {
+    protected void prepViewCustom(@NotNull View view, Bundle savedInstanceState) {
         // does not need any special setting
     }
 }

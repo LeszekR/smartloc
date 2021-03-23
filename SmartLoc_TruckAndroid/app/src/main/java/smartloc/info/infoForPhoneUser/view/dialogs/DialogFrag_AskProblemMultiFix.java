@@ -1,5 +1,6 @@
 package smartloc.info.infoForPhoneUser.view.dialogs;
 
+import android.os.Bundle;
 import android.view.View;
 
 import org.jetbrains.annotations.NotNull;
@@ -54,13 +55,13 @@ public class DialogFrag_AskProblemMultiFix extends DialogFrag {
     }
 
     @Override
-    protected void prepViewCustom(@NotNull View view) {
+    protected void prepViewCustom(@NotNull View view, Bundle savedInstanceState) {
         // does not need any special setting
         // this view is provided by ProblemList
     }
 
     @NotNull
-    DialogParams makeDialogParams() {
+    protected DialogParams makeDialogParams() {
         // TODO finish this, use ProblemList or else
 //        return DialogParams.builder(
 //                getString(R.string.dialog_problems_files))

@@ -111,8 +111,13 @@
     <string name="gps_ok_button_text">Włącz GPS</string>
 
     <!--DIALOG TURN ON TRACKING-->
-    <string name="dialog_tracking_on_title">Włącz zapis trasy</string>
-    <string name="dialog_tracking_on_prompt">Chcesz włączyć zapis trasy?</string>
+    <string name="dialog_tracking_on_message">Włączas zapis trasy:\n\n- włącz od razu\n- lub ustaw kiedy ma się włączyć sam.</string>
+    <string name="dialog_tracking_button_start_now">Włącz teraz</string>
+    <string name="dialog_tracking_button_start_delayed">Włącz później</string>
+
+    <!--DIALOG TURN OFF TRACKING-->
+    <string name="dialog_tracking_off_message">Wyłączasz zapis trasy.\n\nMusisz ustawić czas, po którym automatycznie włączy się ponownie.</string>
+    <string name="dialog_tracking_button_stop">Stop tracking</string>
 
     <!--text messages activity-->
     <string name="button_quick_messages">Szybkie wiadomości</string>

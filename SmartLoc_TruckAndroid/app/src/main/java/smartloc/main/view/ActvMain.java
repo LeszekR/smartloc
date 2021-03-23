@@ -19,7 +19,6 @@ import smartloc.features.tracking.controller.TrackingAutoActivator;
 import smartloc.globals.components.activityComponents.BaseActivity;
 import smartloc.globals.utils.Util;
 import smartloc.info.infoForPhoneUser.view.dialogs.Dialogs;
-import smartloc.info.infoForPhoneUser.view.dialogs.DlgLocTrackerStartFrag;
 import smartloc.main.controller.language.LanguageCodes;
 import smartloc.main.controller.main.AppState;
 import smartloc.main.controller.main.Main;
@@ -36,7 +35,7 @@ public class ActvMain extends BaseActivity {
     private static final String EXIT_DIALOG_TAG = "EXIT_DIALOG";
     private static final String TRACKING_DIALOG_TAG = "tracking_time_dialog_fragment";
     private static final String DIALOG_TURN_TRACKING_ON_TAG = "dialog_turn_tracking_on";
-    private DlgLocTrackerStartFrag trackingDialogFragment;
+//    private DlgLocTrackerStartFrag trackingDialogFragment;
 
     @Override
     protected int getLayoutID() {
@@ -71,10 +70,10 @@ public class ActvMain extends BaseActivity {
 
     @Override
     protected void onPause() {
-        if (trackingDialogFragment != null) {
-            trackingDialogFragment.dismiss();
-            trackingDialogFragment = null;
-        }
+//        if (trackingDialogFragment != null) {
+//            trackingDialogFragment.dismiss();
+//            trackingDialogFragment = null;
+//        }
         super.onPause();
     }
 
@@ -156,14 +155,15 @@ public class ActvMain extends BaseActivity {
     }
 
     private void toggleTracking() {
-        if (appState.isTrackingOn()) {
-            trackingDialogFragment = new DlgLocTrackerStartFrag();
-            trackingDialogFragment.setCancelable(false);
-            trackingDialogFragment.setActivity(this);
-            trackingDialogFragment.setRetainInstance(true);
-            trackingDialogFragment.show(getSupportFragmentManager(), TRACKING_DIALOG_TAG);
-        }
-        else
+//        if (appState.isTrackingOn()) {
+//            trackingDialogFragment = new DlgLocTrackerStartFrag();
+//            trackingDialogFragment.setCancelable(false);
+//            trackingDialogFragment.setActivity(this);
+//            trackingDialogFragment.setRetainInstance(true);
+//            trackingDialogFragment.show(getSupportFragmentManager(), TRACKING_DIALOG_TAG);
+//        }
+//        else
+        if (!appState.isTrackingOn())
             // TODO this is only TEMPORARY MOCK! the params here must be set properly in MainLoop
             dialogs.askEnableTracking("", null, false);
     }

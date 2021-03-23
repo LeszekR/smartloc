@@ -26,7 +26,7 @@ abstract class DialogFrag extends DialogFragment {
     private final String TAG = getClass().getSimpleName();
 
     @NotNull
-    abstract DialogParams makeDialogParams();
+    abstract protected DialogParams makeDialogParams();
 
     /**
      * Allows customising the view defined in {@link DialogParams#layoutId}: setting listeners,
@@ -41,8 +41,9 @@ abstract class DialogFrag extends DialogFragment {
      * @param view Do NOT pass any {@link View} here - this <tt>View</tt> will be created automatically,
      *             with buttons set according to <tt>DialogParams</tt> (...in <tt>makeDialogParams()</tt>
      *             that you must implement...) and passed here automatically in <tt>onCreateView()</tt>.
+     * @param savedInstanceState
      */
-    abstract void prepViewCustom(@NotNull View view);
+    abstract protected void prepViewCustom(@NotNull View view, Bundle savedInstanceState);
 
     protected final Main main;
     protected final AppState appState;
@@ -68,7 +69,7 @@ abstract class DialogFrag extends DialogFragment {
 
         View view = LayoutInflater.from(requireContext()).inflate(dialogParams.layoutId, null);
         prepViewButtons(view, dialogParams);
-        prepViewCustom(view);
+        prepViewCustom(view, savedInstanceState);
         setCancelable(dialogParams.cancelable);
 
         return new AlertDialog.Builder(requireContext())

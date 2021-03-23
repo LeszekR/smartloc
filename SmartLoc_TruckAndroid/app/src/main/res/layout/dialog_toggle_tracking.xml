@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/dialog_info_view"
+    style="@style/dialog_window"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <!-- TU PRZERWAŁEM -->
+<!--    TODO finish layout - buttons now get wrong size, text wraps, etc -->
+
+    <include
+        android:id="@+id/dialog_text_message"
+        layout="@layout/merge_dialog_message"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/dialog_track_toggle_margin_bottom_message" />
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        style="@style/dialog_inner_window"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/dialog_background">
+
+        <TextView
+            android:id="@+id/dialog_tracking_label_hours"
+            android:gravity="center"
+            android:textSize="@dimen/dialog_track_toggle_font_size_labels"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/dialog_track_toggle_margin_bottom_labels"
+            android:text="@string/hours"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toTopOf="@id/dialog_tracking_spinner_hours"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/dialog_tracking_label_minutes"
+            app:layout_constraintHorizontal_bias="0.5"
+            />
+
+        <TextView
+            android:id="@+id/dialog_tracking_label_minutes"
+            style="@style/dialog_field_label"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="@string/minutes"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.5"
+            app:layout_constraintStart_toEndOf="@id/dialog_tracking_label_hours"
+            app:layout_constraintTop_toTopOf="@id/dialog_tracking_label_hours" />
+
+        <NumberPicker
+            android:id="@+id/dialog_tracking_spinner_hours"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/dialog_track_toggle_padding_spinners"
+            android:layout_marginRight="@dimen/dialog_track_toggle_padding_spinners"
+            android:layout_marginBottom="@dimen/dialog_track_toggle_margin_bottom_spinners"
+            android:theme="@style/number_picker"
+            app:layout_constraintTop_toBottomOf="@id/dialog_tracking_label_hours"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/dialog_tracking_spinner_minutes"
+            app:layout_constraintHorizontal_bias="0.5"
+            />
+
+        <NumberPicker
+            android:id="@+id/dialog_tracking_spinner_minutes"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:theme="@style/number_picker"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.5"
+            app:layout_constraintStart_toEndOf="@id/dialog_tracking_spinner_hours"
+            app:layout_constraintTop_toTopOf="@id/dialog_tracking_spinner_hours" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <include
+        android:id="@+id/dialog_button_bar"
+        layout="@layout/merge_dialog_button_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+</LinearLayout>

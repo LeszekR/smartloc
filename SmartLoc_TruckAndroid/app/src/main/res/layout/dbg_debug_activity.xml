@@ -136,7 +136,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:layout_weight="1"
-                    android:onClick="buttonEnableTrackingNoStopClick"
+                    android:onClick="buttonEnableTrackingClick"
                     android:text="dialog:\nAskEnableTracking(false)" />
                 <Button
                     android:id="@+id/but_ask_enable_tracking_has_stop"

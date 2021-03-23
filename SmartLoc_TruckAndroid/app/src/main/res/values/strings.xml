@@ -45,7 +45,6 @@
     <string name="turn_on_gps_yes">Settings</string>
     <string name="turn_on_gps_no">Cancel</string>
     <string name="order_ferry">FERRY</string>
-    <string name="turn_off_tracking_how_long">How long should it be disabled?</string>
     <string name="hours">Hours</string>
     <string name="minutes">Minutes</string>
     <string name="tracking_auto_activated">Tracking activated.</string>
@@ -122,8 +121,13 @@
     <string name="gps_ok_button_text">Enable GPS</string>
 
     <!--DIALOG TURN ON TRACKING-->
-    <string name="dialog_tracking_on_title">Turn on tracking</string>
-    <string name="dialog_tracking_on_prompt">Do you want to turn on tracking?</string>
+    <string name="dialog_tracking_on_message">You are turning on tracking:\n\n- start it right away\n- or set the delay here.</string>
+    <string name="dialog_tracking_button_start_now">Start now</string>
+    <string name="dialog_tracking_button_start_delayed">Start after delay</string>
+
+    <!--DIALOG TURN OFF TRACKING-->
+    <string name="dialog_tracking_off_message">You are turning off tracking.\n\nYou must set time, when it will start again.</string>
+    <string name="dialog_tracking_button_stop">Stop tracking</string>
 
     <!--TEXT MESSAGES ACTIVITY-->
     <string name="button_quick_messages">Quick messages</string>
