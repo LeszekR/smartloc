@@ -18,19 +18,18 @@ import static smartloc.info.infoForPhoneUser.view.dialogs.DialogParams.addButton
 
 /**
  * This dialog serves as progress-bar for {@link AuthenticationChecker}.
- * Only show this dialog while <tt>AutenticationChecker</tt> is working - trying to get Firebase or Password
+ * Should only show while <tt>AutenticationChecker</tt> is working (trying to get Firebase and/or Password).
  * <br><br>
  * {@link DialogFrag#showDialog()} will not show it in case the app is not showing at the moment.
  * <br><br>
- * {@link AuthenticationChecker} is only triggered by {@link MainLoop} which works in background
- * thread. Hence scenario is possible where at the moment <tt>AuthenticationChecker</tt> starts
+ * {@link AuthenticationChecker} is only triggered by {@link MainLoop} which runs in background
+ * thread.
+ * <br>Hence scenario is possible under which at the moment <tt>AuthenticationChecker</tt> starts
  * its job the app is not visible, but is opened while the job is under way. In such a case
- * <tt>DialogFrag_InfoAuthStatus</tt> should be shown immediately.
- * <br>It should only not show if another dialog is showing at the moment. In such a case
- * <tt>DialogFrag_InfoAuthStatus</tt> should be shown next no matter whether other dialogs are
- * waiting in {@link Dialogs#dialogQueue} at the moment.
+ * <tt>a_DialogFrag_ProgressAuth</tt> should be shown immediately.
+ * <br><br>
  */
-public class DialogFrag_InfoAuthStatus extends DialogFrag {
+public class a_DialogFrag_ProgressAuth extends DialogFrag {
 
     private ImageView iconFirebase;
     private ProgressBar progressFirebase;
@@ -39,7 +38,7 @@ public class DialogFrag_InfoAuthStatus extends DialogFrag {
 
     private final DebugSettings debugSettings;
 
-    public DialogFrag_InfoAuthStatus(
+    public a_DialogFrag_ProgressAuth(
             @NonNull DebugSettings debugSettings,
             @NotNull Main main,
             @NotNull AppState appState,
@@ -70,7 +69,7 @@ public class DialogFrag_InfoAuthStatus extends DialogFrag {
         progressFirebase = ((ProgressBar) view.findViewById(R.id.auth_firebase_progressbar));
 
         iconPassword = ((ImageView) view.findViewById(R.id.auth_password_icon));
-        progressFirebase = ((ProgressBar) view.findViewById(R.id.auth_password_progressbar));
+        progressPassword = ((ProgressBar) view.findViewById(R.id.auth_password_progressbar));
 
 //        if (appState.hasFirebase())
 //            //     … show FirebaseView: hasFireb ?  GREEN : RED;

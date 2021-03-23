@@ -14,6 +14,9 @@ import android.widget.Spinner;
 
 import org.jetbrains.annotations.NotNull;
 
+import java.util.HashMap;
+import java.util.Map;
+
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import smartloc.main.controller.main.AppState;
@@ -32,7 +35,7 @@ public class a_DialogFrag_AskPhoneNo extends DialogFrag implements AdapterView.O
     private Spinner spinner;
     private EditText editText;
     private Button button;
-    private CountryCodes countryCodes;
+    private final Map<String, String> countryCodes;
 
     private final ReqsStorage reqsStorage;
 
@@ -45,6 +48,8 @@ public class a_DialogFrag_AskPhoneNo extends DialogFrag implements AdapterView.O
 
         super(main, appState, dialogs);
         this.reqsStorage = reqsStorage;
+        countryCodes = new HashMap<>();
+        loadCountryCodes();
     }
 
     @NotNull
@@ -116,8 +121,10 @@ public class a_DialogFrag_AskPhoneNo extends DialogFrag implements AdapterView.O
     private View.OnClickListener makeYesOnClickListener() {
         return (a) -> {
             // TODO stop OK if phone is empty
-            countryCodes = CountryCodes.getInstance();
-            String countryCode = countryCodes.getPhoneNumber(spinner.getSelectedItem().toString());
+//            countryCodes = CountryCodes.getInstance();
+//            String countryCode = countryCodes.getPhoneNumber(spinner.getSelectedItem().toString());
+//            String countryCode = CountryCodes.getPhoneNumber(spinner.getSelectedItem().toString());
+            String countryCode = countryCodes.get(spinner.getSelectedItem().toString());
             reqsStorage.setPhoneNo(countryCode + PHONE_NUMBER);
         };
     }
@@ -185,5 +192,59 @@ public class a_DialogFrag_AskPhoneNo extends DialogFrag implements AdapterView.O
             button.setEnabled(false);
             button.setTextColor(getResources().getColor(android.R.color.darker_gray));
         }
+    }
+
+
+    private void loadCountryCodes() {
+        countryCodes.put("AD", "376");
+        countryCodes.put("AL", "355");
+        countryCodes.put("AM", "374");
+        countryCodes.put("AT", "43");
+        countryCodes.put("AZ", "994");
+        countryCodes.put("BA", "387");
+        countryCodes.put("BE", "32");
+        countryCodes.put("BG", "359");
+        countryCodes.put("BY", "375");
+        countryCodes.put("CH", "41");
+        countryCodes.put("CY", "357");
+        countryCodes.put("CZ", "420");
+        countryCodes.put("DE", "49");
+        countryCodes.put("DK", "45");
+        countryCodes.put("EE", "372");
+        countryCodes.put("EL", "30");
+        countryCodes.put("ES", "34");
+        countryCodes.put("FI", "358");
+        countryCodes.put("FR", "33");
+        countryCodes.put("GE", "995");
+        countryCodes.put("HR", "385");
+        countryCodes.put("HU", "36");
+        countryCodes.put("IE", "44");
+        countryCodes.put("IS", "354");
+        countryCodes.put("IT", "39");
+        countryCodes.put("KZ", "7");
+        countryCodes.put("LI", "423");
+        countryCodes.put("LT", "370");
+        countryCodes.put("LU", "352");
+        countryCodes.put("LV", "371");
+        countryCodes.put("MC", "377");
+        countryCodes.put("MD", "373");
+        countryCodes.put("ME", "382");
+        countryCodes.put("MK", "389");
+        countryCodes.put("MT", "356");
+        countryCodes.put("NL", "31");
+        countryCodes.put("NO", "47");
+        countryCodes.put("PL", "");
+        countryCodes.put("PT", "351");
+        countryCodes.put("RO", "40");
+        countryCodes.put("RS", "381");
+        countryCodes.put("RU", "7");
+        countryCodes.put("SE", "46");
+        countryCodes.put("SI", "386");
+        countryCodes.put("SK", "421");
+        countryCodes.put("SM", "378");
+        countryCodes.put("TR", "90");
+        countryCodes.put("UA", "380");
+        countryCodes.put("UK", "44");
+        countryCodes.put("XK", "383");
     }
 }

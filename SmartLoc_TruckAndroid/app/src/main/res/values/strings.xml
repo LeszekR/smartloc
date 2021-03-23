@@ -9,11 +9,11 @@
         <item>CY</item><item>CZ</item><item>DE</item><item>DK</item><item>EE</item>
         <item>EL</item><item>ES</item><item>FI</item><item>FR</item><item>GE</item>
         <item>HR</item><item>HU</item><item>IE</item><item>IS</item><item>IT</item>
-        <item>KZ</item><item>LI</item><item>LT</item><item>LU</item><item>LV</item><item>MC</item>
-        <item>MD</item><item>ME</item><item>MK</item><item>MT</item><item>NL</item>
-        <item>NO</item><item>PL</item><item>PT</item><item>RO</item><item>RS</item>
-        <item>RU</item><item>SE</item><item>SI</item><item>SK</item><item>SM</item>
-        <item>TR</item><item>UA</item><item>UK</item><item>XK</item>
+        <item>KZ</item><item>LI</item><item>LT</item><item>LU</item><item>LV</item>
+        <item>MC</item><item>MD</item><item>ME</item><item>MK</item><item>MT</item>
+        <item>NL</item><item>NO</item><item>PL</item><item>PT</item><item>RO</item>
+        <item>RS</item><item>RU</item><item>SE</item><item>SI</item><item>SK</item>
+        <item>SM</item><item>TR</item><item>UA</item><item>UK</item><item>XK</item>
     </string-array>
 
     <!-- MISC -->

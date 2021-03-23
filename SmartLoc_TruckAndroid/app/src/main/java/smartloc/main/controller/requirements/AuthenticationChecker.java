@@ -74,7 +74,7 @@ public class AuthenticationChecker {
     private void checkPassword() {
 
         // TODO
-        //  - control DialogFrag_InfoAuthStatus to show progress - getting password, getting Firebase
+        //  - control a_DialogFrag_ProgressAuth to show progress - getting password, getting Firebase
         //  - preferably do it with LiveData - the the app may not be showing at the moment since
         //    AuthenticationChecker is triggered only by MainLoop from background thread.
 

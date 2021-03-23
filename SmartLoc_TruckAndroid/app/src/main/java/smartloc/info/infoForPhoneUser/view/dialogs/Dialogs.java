@@ -129,7 +129,7 @@ public class Dialogs {
     }
 
     public synchronized void showAuthProgres() {
-        scheduleDialogLast(new DialogFrag_InfoAuthStatus(debugSettings, main, appState, this));
+        scheduleDialogLast(new a_DialogFrag_ProgressAuth(debugSettings, main, appState, this));
     }
 
     public synchronized void infoServerStatus() {
