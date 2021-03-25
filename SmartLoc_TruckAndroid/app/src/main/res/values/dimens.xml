@@ -40,7 +40,7 @@
     <dimen name="offset_big_17">94dp</dimen>
     <dimen name="offset_big_18">98dp</dimen>
     <dimen name="offset_big_19">102dp</dimen>
-   <dimen name="offset_big_20">106dp</dimen>
+    <dimen name="offset_big_20">106dp</dimen>
     <dimen name="offset_big_21">110dp</dimen>
     <dimen name="offset_big_22">114dp</dimen>
     <dimen name="offset_big_23">118dp</dimen>
@@ -68,23 +68,19 @@
     <dimen name="icon_size_med">36dp</dimen>
     <dimen name="icon_size_big">42dp</dimen>
 
-
     <!--ACTIVITY TITLE-->
     <!--.............................................................-->
     <dimen name="icon_home_alpha_fill">0.3</dimen>
-
 
     <!--ACTIVITY TEXT MESSAGES-->
     <!--.............................................................-->
     <dimen name="height_min_msgs_list">200dp</dimen>
     <dimen name="width_button_send_msg">68dp</dimen>
 
-
     <!--ACTIVITY MAIN-->
     <!--.............................................................-->
     <dimen name="main_icon_alpha_stroke">1</dimen>
     <dimen name="main_icon_alpha_fill">1</dimen>
-
 
     <!--DIALOG TELEPHONE NO-->
     <!--.............................................................-->

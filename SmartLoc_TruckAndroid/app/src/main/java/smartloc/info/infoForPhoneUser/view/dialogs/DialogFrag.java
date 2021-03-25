@@ -11,7 +11,6 @@ import android.widget.Button;
 import android.widget.TextView;
 
 import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 
 import androidx.fragment.app.DialogFragment;
 import smartloc.exceptions.EProdException;
@@ -54,6 +53,8 @@ abstract class DialogFrag extends DialogFragment {
     protected final AppState appState;
     protected final Dialogs dialogs;
 
+    protected Button buttonYes;
+
 
     public DialogFrag(
             @NotNull Main main,
@@ -88,48 +89,48 @@ abstract class DialogFrag extends DialogFragment {
         dialogs.showNextDialog();
     }
 
-
     private void prepViewButtons(@NotNull View view, @NotNull DialogParams dialogParams) {
 
         if (dialogParams.buttonYes == null)
             throw MException.get(EProdException.DIALOG_BUTTON_YES_NOT_DEFINED, TAG);
 
-        ((TextView) view.findViewById(R.id.dialog_text_message))
-                .setText(dialogParams.message);
+        setMessage(view, dialogParams.message);
+
+        buttonYes = view.findViewById(R.id.dialog_button_yes);
+        buttonYes.setText(dialogParams.buttonYes.caption);
+        setMyOnClickListener(buttonYes, dialogParams.buttonYes.listener);
 
         Button button;
-        button = view.findViewById(R.id.dialog_button_yes);
-        button.setText(dialogParams.buttonYes.caption);
-        button.setOnClickListener(makeButtonListener(this, dialogParams.buttonYes.listener));
 
         if (dialogParams.buttonNo != null) {
             button = inflateButton(view, R.id.dialog_button_no);
             button.setText(dialogParams.buttonNo.caption);
-            button.setOnClickListener(makeButtonListener(this, dialogParams.buttonNo.listener));
+            setMyOnClickListener(button, dialogParams.buttonNo.listener);
         }
 
         if (dialogParams.buttonCancel != null) {
             button = inflateButton(view, R.id.dialog_button_cancel);
             button.setText(dialogParams.buttonCancel.caption);
-            button.setOnClickListener(makeButtonListener(this, dialogParams.buttonCancel.listener));
+            setMyOnClickListener(button, dialogParams.buttonCancel.listener);
         }
+    }
+
+    protected void setMessage(@NotNull View view, @NotNull String message) {
+        ((TextView) view.findViewById(R.id.dialog_text_message))
+                .setText(message);
+    }
+
+    protected void setMyOnClickListener(Button button, View.OnClickListener listener) {
+        button.setOnClickListener(v -> {
+            if (listener != null)
+                listener.onClick(v);
+            dismiss();
+        });
     }
 
     private Button inflateButton(@NotNull View view, int p) {
         final View viewFound = view.findViewById(p);
         return (Button) (viewFound instanceof Button ? viewFound : ((ViewStub) viewFound).inflate());
-    }
-
-    private static View.OnClickListener makeButtonListener(
-            @NotNull DialogFrag dialogFrag,
-            @Nullable View.OnClickListener listener) {
-
-        return v -> {
-            if (listener != null)
-                listener.onClick(v);
-
-            dialogFrag.dismiss();
-        };
     }
 
     /**
@@ -140,7 +141,7 @@ abstract class DialogFrag extends DialogFragment {
      *      <li>and by being called in each <tt>DialogFrag</tt> waiting in {@link Dialogs#dialogQueue}
      *      will remove all waiting dialogs from the <tt>dialogQueue</tt> and none of them will show,
      *      even when the user comes back to the app - e.g. from Settings =>
-     *      make sure this is the desired behaviour.,</li>
+     *      make sure this is the desired behaviour.</li>
      * </ul>
      */
     public void showDialog() {

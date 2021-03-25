@@ -242,5 +242,9 @@
     <string name="dialog_auth_password">Password</string>
     <string name="dialog_info_auth_in_progres">Smartloc is establishing connection with the server...\n\nYou may close this window - SmartLoc will continue. You can always check status of server connection by tapping server icon in top-right corner of the app.</string>
     <string name="dialog_auth_connected_succesfully">Smartloc has successfully connected to the server.</string>
+    <string name="dialog_problems_network_ok">Problems fixed, network is available now.</string>
+    <string name="dialog_problems_camera_ok">Problems fixed - you can now add new photo.</string>
+    <string name="dialog_problems_files_ok">You can now add photo from gallery</string>
+    <string name="dialog_problems_auth_ok">Server connection is now established.</string>
 
 </resources>

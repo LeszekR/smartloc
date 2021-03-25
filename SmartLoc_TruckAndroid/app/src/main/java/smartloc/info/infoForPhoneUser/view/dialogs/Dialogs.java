@@ -11,6 +11,7 @@ import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.core.util.Consumer;
 import lombok.Getter;
 import smartloc.features.tracking.controller.LocActivator;
 import smartloc.features.tracking.controller.TrackingAutoActivator;
@@ -196,24 +197,32 @@ public class Dialogs {
     public synchronized void askEnableNetwork(@Nullable ProblemArr problems) {
         scheduleProblemMultiFix(problems,
                 R.string.dialog_problems_network,
+                R.string.dialog_problems_network_ok,
+                this::askEnableNetwork,
                 appState::checkForNetwork);
     }
 
     public synchronized void askEnableCamera(@Nullable ProblemArr problems) {
         scheduleProblemMultiFix(problems,
                 R.string.dialog_problems_camera,
+                R.string.dialog_problems_camera_ok,
+                this::askEnableCamera,
                 appState::checkForCamera);
     }
 
     public synchronized void askEnableGallery(@Nullable ProblemArr problems) {
         scheduleProblemMultiFix(problems,
                 R.string.dialog_problems_files,
+                R.string.dialog_problems_files_ok,
+                this::askEnableGallery,
                 appState::checkForFiles);
     }
 
     public synchronized void askEnableAuth(@Nullable ProblemArr problems) {
         scheduleProblemMultiFix(problems,
                 R.string.dialog_problems_auth,
+                R.string.dialog_problems_auth_ok,
+                this::askEnableAuth,
                 appState::checkForAuth);
     }
 
@@ -248,21 +257,23 @@ public class Dialogs {
      * @param problems {@link EProblem}s found by object calling <tt>Dialogs.askEnableAuth()</tt>;
      *                 <tt>null</tt> if this <tt>dialogQueue</tt> is not empty
      *                 <br><br>
-     * @see DialogFrag_AskProblemMultiFix#DialogFrag_AskProblemMultiFix(Main, AppState, Dialogs, ProblemFixer, ProblemArr, int, Callable)
+     * @see DialogFrag_AskProblemMultiFix#DialogFrag_AskProblemMultiFix(Main, AppState, Dialogs, ProblemFixer, Consumer, Callable, int, int, ProblemArr)
      */
     private void scheduleProblemMultiFix(
             @Nullable ProblemArr problems,
-            int messageId,
+            int messageFixProblemsId,
+            int messageAllFixedId,
+            @NotNull Consumer<ProblemArr> parentDialogCall,
             @NotNull Callable<ProblemArr> checkProblemsCall) {
-
-        // TODO use ProblemList call here - ?
 
         if (!isDialogQueueEmpty())
             problems = null;
 
         scheduleDialogLast(new DialogFrag_AskProblemMultiFix(
                 main, appState, this, problemFixer,
-                problems, messageId, checkProblemsCall
+                parentDialogCall,checkProblemsCall,
+                messageFixProblemsId, messageAllFixedId,
+                problems
         ));
     }
 

@@ -15,6 +15,7 @@
     <!--.............................................................-->
     <integer name="dialog_message_max_lines">14</integer>
     <dimen name="dialog_message_height_max">320dp</dimen>
+    <dimen name="dialog_message_margin_bottom">@dimen/offset_big_03</dimen>
     <dimen name="dialog_button_padding">@dimen/offset_small_3</dimen>
     <dimen name="dialog_button_margin_between">@dimen/offset_small_3</dimen>
 
@@ -37,5 +38,10 @@
     <dimen name="dialog_track_start_spinners_margin_bottom">@dimen/offset_small_2</dimen>
     <dimen name="dialog_track_spinner_font_size">@dimen/font_size_08</dimen>
     <dimen name="dialog_track_spinner_height">@dimen/offset_big_26</dimen>
+
+
+    <!--DIALOG PROBLEM MULTI FIX -->
+    <!--.............................................................-->
+    <dimen name="dialog_problem_multi_scrollview_margin_bottom">@dimen/offset_small_5</dimen>
 
 </resources>

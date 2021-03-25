@@ -2,28 +2,31 @@ package smartloc.info.infoForPhoneUser.view.dialogs;
 
 import android.os.Bundle;
 import android.view.View;
+import android.widget.LinearLayout;
 
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.concurrent.Callable;
 
-import smartloc.exceptions.EProdException;
-import smartloc.exceptions.MException;
+import androidx.core.util.Consumer;
 import smartloc.globals.components.problemList.ProblemArr;
 import smartloc.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.info.infoForPhoneUser.controller.problems.ProblemFixer;
 import smartloc.main.controller.main.AppState;
 import smartloc.main.controller.main.Main;
+import smartloc.truckPhone.R;
+
+import static smartloc.info.infoForPhoneUser.view.dialogs.DialogParams.addButton;
 
 public class DialogFrag_AskProblemMultiFix extends DialogFrag {
 
     @NotNull protected final ProblemFixer problemFixer;
-
-    @Nullable protected ProblemArr problems;
-
-    private final int messageId;
+    private final Consumer<ProblemArr> parentDialogCall;
     @NotNull private final Callable<ProblemArr> checkProblemArrCall;
+    private final int messageFixProblemsId;
+    private final int messageAllFixedId;
+    @Nullable protected ProblemArr problems;
 
     /**
      * @param checkProblemArrCall should be {@link AppState}'s method that returns <tt>@Nullable ProblemArr</tt>
@@ -43,66 +46,66 @@ public class DialogFrag_AskProblemMultiFix extends DialogFrag {
                                          @NotNull AppState appState,
                                          @NotNull Dialogs dialogs,
                                          @NotNull ProblemFixer problemFixer,
-                                         @Nullable ProblemArr problems,
-                                         int messageId,
-                                         @NotNull Callable<ProblemArr> checkProblemArrCall) {
+                                         @NotNull Consumer<ProblemArr> parentDialogCall,
+                                         @NotNull Callable<ProblemArr> checkProblemArrCall,
+                                         int messageFixProblemsId,
+                                         int messageAllFixedId,
+                                         @Nullable ProblemArr problems) {
 
         super(main, appState, dialogs);
         this.problemFixer = problemFixer;
-        this.problems = problems;
-        this.messageId = messageId;
+        this.parentDialogCall = parentDialogCall;
         this.checkProblemArrCall = checkProblemArrCall;
-    }
-
-    @Override
-    protected void prepViewCustom(@NotNull View view, Bundle savedInstanceState) {
-        // does not need any special setting
-        // this view is provided by ProblemList
+        this.messageFixProblemsId = messageFixProblemsId;
+        this.messageAllFixedId = messageAllFixedId;
+        this.problems = problems;
     }
 
     @NotNull
     protected DialogParams makeDialogParams() {
-        // TODO finish this, use ProblemList or else
-//        return DialogParams.builder(
-//                getString(R.string.dialog_problems_files))
-//                .buttonYes(addButton(
-//                        getString(R.string....),
-//                        ...)
-//                .build();
+        return DialogParams.builder(
+                R.layout.dialog_problem_multi_fix,
+                getString(messageFixProblemsId))
+                .buttonYes(addButton(
+                        getString(R.string.button_cancel),
+                        null))
+                .build();
+    }
 
+    @Override
+    protected void prepViewCustom(@NotNull View view, Bundle savedInstanceState) {
+        // problems == null when this dialog has had to wait in Dialogs.dialogQueue.
+        // I such a case before it shows it must check the problems again, since the problem list
+        // may have changed or even no problems may be left unfixed.
+        if (problems == null)
+            refreshProblems();
 
-        // // Fix () {
-        //     // (… each PROBLEM_LIST_FRAG has Fix button);
-        //     THIS.dismissDialog;
-        // BUT_Cancel_askFixProblems () {
-        //     THIS.dismissDialog;
+        if (problems == null) {
+            setMessage(requireView(), getString(messageAllFixedId));
+            buttonYes.setText(getString(R.string.button_ok));
+            setMyOnClickListener(buttonYes, null);
 
-        throw MException.get(EProdException.UNIMPLEMENTED_METHOD, "unimplemented");
+        } else {
+            LinearLayout problemList = view.findViewById(R.id.dialog_multi_fix_problem_list);
+            for (EProblem problem : problems)
+                problemList.addView(new DialogButtonProblem(
+                        requireContext(), dialogs, problemFixer,
+                        parentDialogCall, problem));
+        }
     }
 
     @Override
     public void showDialog() {
-        // problems == null when this dialog has had to wait in Dialogs.dialogQueue.
-        // I such a case before it shows it must check the problems again, since the problem list
-        // may have changed or even no problems may be left unfixed.
-        if (problems == null) {
-            try {
-                problems = checkProblemArrCall.call();
-            } catch (Exception e) {
-                e.printStackTrace();
-            }
+        super.show(
+                appState.getCurrActivity().getSupportFragmentManager(),
+                this.getClass().getSimpleName());
+    }
+
+    private void refreshProblems() {
+        try {
+            problems = checkProblemArrCall.call();
+        } catch (Exception e) {
+            e.printStackTrace();
         }
-
-        // If no problems are found now - do not show the dialog and call next dialog from
-        // Dialogs.dialogQueue instead
-        if (problems == null)
-            dialogs.showNextDialog();
-
-            // Some problems persist - show the dialog.
-            // dialogs.showNextDialog() will be called in onDestroy()
-        else
-            super.show(
-                    appState.getCurrActivity().getSupportFragmentManager(),
-                    this.getClass().getSimpleName());
     }
 }
