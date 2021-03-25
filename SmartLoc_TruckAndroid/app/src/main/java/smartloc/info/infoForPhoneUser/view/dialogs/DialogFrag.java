@@ -38,9 +38,9 @@ abstract class DialogFrag extends DialogFragment {
      * If the <tt>layout</tt> needs no such tweaking - leave the method empty.
      * <br><br>
      *
-     * @param view Do NOT pass any {@link View} here - this <tt>View</tt> will be created automatically,
-     *             with buttons set according to <tt>DialogParams</tt> (...in <tt>makeDialogParams()</tt>
-     *             that you must implement...) and passed here automatically in <tt>onCreateView()</tt>.
+     * @param view               Do NOT pass any {@link View} here - this <tt>View</tt> will be created automatically,
+     *                           with buttons set according to <tt>DialogParams</tt> (...in <tt>makeDialogParams()</tt>
+     *                           that you must implement...) and passed here automatically in <tt>onCreateView()</tt>.
      * @param savedInstanceState
      */
     abstract protected void prepViewCustom(@NotNull View view, Bundle savedInstanceState);
@@ -98,16 +98,21 @@ abstract class DialogFrag extends DialogFragment {
         button.setOnClickListener(makeButtonListener(this, dialogParams.buttonYes.listener));
 
         if (dialogParams.buttonNo != null) {
-            button = (Button) ((ViewStub) view.findViewById(R.id.dialog_button_no)).inflate();
+            button = inflateButton(view, R.id.dialog_button_no);
             button.setText(dialogParams.buttonNo.caption);
             button.setOnClickListener(makeButtonListener(this, dialogParams.buttonNo.listener));
         }
 
         if (dialogParams.buttonCancel != null) {
-            button = (Button) ((ViewStub) view.findViewById(R.id.dialog_button_cancel)).inflate();
+            button = inflateButton(view, R.id.dialog_button_cancel);
             button.setText(dialogParams.buttonCancel.caption);
             button.setOnClickListener(makeButtonListener(this, dialogParams.buttonCancel.listener));
         }
+    }
+
+    private Button inflateButton(@NotNull View view, int p) {
+        final View viewFound = view.findViewById(p);
+        return (Button) (viewFound instanceof Button ? viewFound : ((ViewStub) viewFound).inflate());
     }
 
     private static View.OnClickListener makeButtonListener(

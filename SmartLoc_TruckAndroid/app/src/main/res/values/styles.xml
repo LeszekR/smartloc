@@ -72,7 +72,7 @@
 
     <style name="dialog_field_label">
         <item name="android:gravity">center</item>
-        <item name="android:textSize">@dimen/font_size_04</item>
+        <item name="android:textSize">@dimen/font_size_02</item>
     </style>
 
 

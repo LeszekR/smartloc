@@ -10,12 +10,8 @@
 
     <include
         android:id="@+id/dialog_text_message"
-        layout="@layout/merge_dialog_message"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content" />
-    <!--        android:layout_marginBottom="@dimen/offset_big_01"-->
+        layout="@layout/merge_dialog_message" />
 
-<!--    style="@style/dialog_window"-->
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/dialog_phone_number"
         android:background="@color/dialog_background"
@@ -83,9 +79,6 @@
     </androidx.constraintlayout.widget.ConstraintLayout>
 
     <include
-        android:id="@+id/dialog_button_bar"
-        layout="@layout/merge_dialog_button_bar"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content" />
+        layout="@layout/merge_dialog_button_bar"/>
 
 </LinearLayout>

@@ -1,15 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="@dimen/offset_big_04"
+    android:layout_height="@dimen/dialog_button_bar_height"
     android:orientation="horizontal">
 
     <include
         android:id="@+id/dialog_button_yes"
         layout="@layout/dialog_button_view"
-        android:layout_width="@dimen/offset_big_03"
+        android:layout_width="wrap_content"
         android:layout_height="match_parent"
         android:layout_weight="1"
         android:layout_gravity="end"
@@ -21,8 +20,8 @@
         android:layout_width="wrap_content"
         android:layout_height="match_parent"
         android:layout_weight="1"
-        android:layout_marginStart="@dimen/offset_small_4"
-        android:layout_marginLeft="@dimen/offset_small_4"
+        android:layout_marginStart="@dimen/dialog_button_margin_between"
+        android:layout_marginLeft="@dimen/dialog_button_margin_between"
         android:layout_gravity="end" />
 
     <ViewStub
@@ -30,8 +29,8 @@
         android:layout="@layout/dialog_button_view"
         android:layout_width="wrap_content"
         android:layout_height="match_parent"
-        android:layout_marginStart="@dimen/offset_small_4"
-        android:layout_marginLeft="@dimen/offset_small_4"
+        android:layout_marginStart="@dimen/dialog_button_margin_between"
+        android:layout_marginLeft="@dimen/dialog_button_margin_between"
         android:layout_weight="1"
         android:layout_gravity="end"
         />

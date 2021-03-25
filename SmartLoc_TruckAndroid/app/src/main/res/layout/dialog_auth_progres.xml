@@ -103,32 +103,8 @@
 
     </LinearLayout>
 
-
-<!--    <ImageView-->
-<!--        android:id="@+id/auth_all_icon"-->
-<!--        android:layout_width="match_parent"-->
-<!--        android:layout_height="@dimen/offset_big_17"-->
-<!--        android:layout_marginBottom="@dimen/offset_big_01"-->
-<!--        android:gravity="center"-->
-<!--        android:scaleType="center"-->
-<!--        android:src="@drawable/main_but_order_curr"-->
-<!--        android:visibility="gone"/>-->
-
-<!--    <ProgressBar-->
-<!--        android:id="@+id/auth_all_progressbar"-->
-<!--        style="?android:attr/progressBarStyle"-->
-<!--        android:layout_width="match_parent"-->
-<!--        android:layout_height="@dimen/offset_big_15"-->
-<!--        android:layout_marginBottom="@dimen/offset_big_01"-->
-<!--        android:indeterminate="true"-->
-<!--        android:indeterminateTint="@color/icon_menu_button_filling"-->
-<!--        android:indeterminateTintMode="src_atop" />-->
-
     <include
-        android:id="@+id/dialog_button_bar"
-        layout="@layout/merge_dialog_button_bar"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content" />
+        layout="@layout/merge_dialog_button_bar"/>
 
 
 </LinearLayout>

@@ -56,7 +56,7 @@ public class a_DialogFrag_ProgressAuth extends DialogFrag {
                 R.layout.dialog_auth_progres,
                 getString(R.string.dialog_info_auth_in_progres))
                 .buttonYes(addButton(
-                        getString(R.string.button_close_window),
+                        getString(R.string.button_close_window_smartloc_continues),
                         null))
                 .build();
     }

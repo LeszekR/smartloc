@@ -30,6 +30,7 @@ public class LocStorage extends TaskRunnerStorage {
         TIMEOUT_FAST_TRACKING,
         TIMEOUT_WAIT_FOR_FRESH_LOCATION,
         TRACKING_AUTO_ACTIVATOR_DATE,
+        TRACKING_AUTO_DEACTIVATOR_DATE,
         TRACKING_ENABLED,
     }
 
@@ -110,6 +111,11 @@ public class LocStorage extends TaskRunnerStorage {
     }
 
     public void setTrackingAutoActivatorDate(@Nullable Date date) {
+        long value = date != null ? date.getTime() : Long.MIN_VALUE;
+        commitLong(ELocStorage.TRACKING_AUTO_ACTIVATOR_DATE, value);
+    }
+
+    public void setTrackingAutoDeactivatorDate(@Nullable Date date) {
         long value = date != null ? date.getTime() : Long.MIN_VALUE;
         commitLong(ELocStorage.TRACKING_AUTO_ACTIVATOR_DATE, value);
     }

@@ -77,6 +77,17 @@ public class TrackingAutoActivator {
         locStorage.setTrackingAutoActivatorDate(activateDate);
     }
 
+    public void deactivateAfter(int hours, int minutes) {
+        Date activateDate = new Date();
+
+        activateDate.setTime(activateDate.getTime()
+                + minutes * 1000 * 60
+                + hours * 1000 * 60 * 60);
+
+        // TODO make it WORK - now only temp mock/fix/totally untested, necessary for LocTrackerStop Dialog
+        locStorage.setTrackingAutoDeactivatorDate(activateDate);
+    }
+
     /**
      * Disables this TrackingAutoActivator while the user chooses new tracking auto-startTracking time.
      */

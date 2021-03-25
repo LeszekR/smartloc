@@ -99,12 +99,11 @@
     <string name="button_next">Next</string>
     <string name="button_back">Back</string>
     <string name="button_close_window">Close window</string>
+    <string name="button_close_window_smartloc_continues">Close only window\nbut continue connecting...</string>
     <string name="button_exit">Exit</string>
     <string name="button_quit_smartloc">Quit SmartLoc</string>
 
     <!-- RODO SECTION -->
-<!--    <string name="rodo_dialog_title">RODO</string>-->
-<!--    <string name="rodo_check_box_text">I accept</string>-->
     <string name="rodo_dialog_message">According to RODO regulations your personal data passed here will be managed by Rudniccy-Magetra.  You can withdraw your consent to processing them at any moment. \n\nHow to do it and all the details of your RODO rights are on our webpage: www.rudniccy-magetra.pl.</string>
     <string name="rodo_accept_button_text">Accept</string>
     <string name="rodo_reject_button_text">Reject and close</string>
@@ -121,13 +120,18 @@
     <string name="gps_ok_button_text">Enable GPS</string>
 
     <!--DIALOG TURN ON TRACKING-->
-    <string name="dialog_tracking_on_message">You are turning on tracking:\n\n- start it right away\n- or set the delay here.</string>
+    <string name="dialog_tracking_on_message">Turn on tracking</string>
     <string name="dialog_tracking_button_start_now">Start now</string>
-    <string name="dialog_tracking_button_start_delayed">Start after delay</string>
+    <string name="dialog_tracking_button_start_delayed">Start later</string>
+    <string name="dialog_tracking_string_start_now">...start tracking now...</string>
+    <string name="dialog_tracking_string_start_later">...or set time and start tracking later...</string>
 
     <!--DIALOG TURN OFF TRACKING-->
-    <string name="dialog_tracking_off_message">You are turning off tracking.\n\nYou must set time, when it will start again.</string>
-    <string name="dialog_tracking_button_stop">Stop tracking</string>
+    <string name="dialog_tracking_off_message">Turn off tracking.\n\nYou must set time, when it will start again.</string>
+    <string name="dialog_tracking_button_stop_now">Stop now</string>
+    <string name="dialog_tracking_button_stop_delayed">Stop later</string>
+    <string name="dialog_tracking_string_stop_now">...stop tracking now...</string>
+    <string name="dialog_tracking_string_stop_later">...or set time and stop tracking later...</string>
 
     <!--TEXT MESSAGES ACTIVITY-->
     <string name="button_quick_messages">Quick messages</string>

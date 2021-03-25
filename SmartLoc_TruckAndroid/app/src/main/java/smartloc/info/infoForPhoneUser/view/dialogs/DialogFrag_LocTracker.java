@@ -64,7 +64,7 @@ public abstract class DialogFrag_LocTracker extends DialogFrag {
     }
 
     @Override
-    final protected void prepViewCustom(@NotNull View view, Bundle savedInstanceState) {
+    protected void prepViewCustom(@NotNull View view, Bundle savedInstanceState) {
         hoursPicker = view.findViewById(R.id.dialog_tracking_spinner_hours);
         hoursPicker.setMinValue(0);
         hoursPicker.setMaxValue(99);

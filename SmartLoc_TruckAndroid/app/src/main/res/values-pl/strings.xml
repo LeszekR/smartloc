@@ -88,7 +88,8 @@
     <string name="button_cancel">Anuluj</string>
     <string name="button_next">Dalej</string>
     <string name="button_back">Wróć</string>
-    <string name="button_close_window">Close window</string>
+    <string name="button_close_window">Zamknij okno</string>
+    <string name="button_close_window_smartloc_continues">Zamknij tylko okno\nale kontynuuj łączenie...</string>
     <string name="button_exit">Zamknij</string>
     <string name="button_quit_smartloc">Zamknij SmartLoc</string>
 
@@ -114,10 +115,15 @@
     <string name="dialog_tracking_on_message">Włączas zapis trasy:\n\n- włącz od razu\n- lub ustaw kiedy ma się włączyć sam.</string>
     <string name="dialog_tracking_button_start_now">Włącz teraz</string>
     <string name="dialog_tracking_button_start_delayed">Włącz później</string>
+    <string name="dialog_tracking_string_start_now">...włącz lokalizację teraz...</string>
+    <string name="dialog_tracking_string_start_later">...lub ustaw czas i włącz później...</string>
 
     <!--DIALOG TURN OFF TRACKING-->
     <string name="dialog_tracking_off_message">Wyłączasz zapis trasy.\n\nMusisz ustawić czas, po którym automatycznie włączy się ponownie.</string>
-    <string name="dialog_tracking_button_stop">Stop tracking</string>
+    <string name="dialog_tracking_button_stop_now">Wyłącz teraz</string>
+    <string name="dialog_tracking_button_stop_delayed">Wyłącz później</string>
+    <string name="dialog_tracking_string_stop_now">...wyłącz lokalizację teraz...</string>
+    <string name="dialog_tracking_string_stop_later">...lub ustaw czas i wyłącz później...</string>
 
     <!--text messages activity-->
     <string name="button_quick_messages">Szybkie wiadomości</string>

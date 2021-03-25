@@ -6,15 +6,48 @@
     android:layout_height="wrap_content"
     android:orientation="vertical">
 
-    <!-- TU PRZERWAŁEM -->
-<!--    TODO finish layout - buttons now get wrong size, text wraps, etc -->
-
-    <include
+    <TextView
         android:id="@+id/dialog_text_message"
-        layout="@layout/merge_dialog_message"
+        style="@style/dialog_text"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="@dimen/dialog_track_toggle_margin_bottom_message" />
+        android:layout_marginBottom="@dimen/dialog_track_toggle_margin_bottom_message"
+        android:text="@string/dialog_tracking_on_message" />
+
+
+    <!-- TU PRZERWAŁEM - zrobić inny dialog dla STOP - tylko ustaw czas i stop lub cancel -->
+
+    <!--    START NOW-->
+    <!-- ...................................................... -->
+    <TextView
+        android:id="@+id/dialog_textview_tracking_toggle_now"
+        style="@style/dialog_text"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:text="@string/dialog_tracking_string_start_now" />
+
+    <!-- This button must have id="dialog_button_yes" for DialogFrag to find it -->
+    <Button
+        android:id="@+id/dialog_button_yes"
+        style="@style/dialog_button"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/dialog_button_bar_height"
+        android:layout_gravity="end"
+        android:layout_marginBottom="@dimen/dialog_track_toggle_margin_bottom_message"
+        android:layout_weight="1"
+        android:text="@string/dialog_tracking_button_start_now" />
+
+
+    <!--    START LATER-->
+    <!-- ...................................................... -->
+    <TextView
+        android:id="@+id/dialog_textview_tracking_toggle_later"
+        style="@style/dialog_text"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:text="@string/dialog_tracking_string_start_later" />
 
     <androidx.constraintlayout.widget.ConstraintLayout
         style="@style/dialog_inner_window"
@@ -24,18 +57,17 @@
 
         <TextView
             android:id="@+id/dialog_tracking_label_hours"
-            android:gravity="center"
-            android:textSize="@dimen/dialog_track_toggle_font_size_labels"
+            style="@style/dialog_field_label"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginBottom="@dimen/dialog_track_toggle_margin_bottom_labels"
+            android:gravity="center"
             android:text="@string/hours"
-            app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toTopOf="@id/dialog_tracking_spinner_hours"
-            app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toStartOf="@id/dialog_tracking_label_minutes"
             app:layout_constraintHorizontal_bias="0.5"
-            />
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
 
         <TextView
             android:id="@+id/dialog_tracking_label_minutes"
@@ -56,12 +88,11 @@
             android:layout_marginRight="@dimen/dialog_track_toggle_padding_spinners"
             android:layout_marginBottom="@dimen/dialog_track_toggle_margin_bottom_spinners"
             android:theme="@style/number_picker"
-            app:layout_constraintTop_toBottomOf="@id/dialog_tracking_label_hours"
             app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toStartOf="@id/dialog_tracking_spinner_minutes"
             app:layout_constraintHorizontal_bias="0.5"
-            />
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/dialog_tracking_label_hours" />
 
         <NumberPicker
             android:id="@+id/dialog_tracking_spinner_minutes"
@@ -75,10 +106,27 @@
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
-    <include
-        android:id="@+id/dialog_button_bar"
-        layout="@layout/merge_dialog_button_bar"
+    <!-- This button must have id="dialog_button_no" for DialogFrag to find it -->
+    <Button
+        android:id="@+id/dialog_button_no"
+        style="@style/dialog_button"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content" />
+        android:layout_height="@dimen/dialog_button_bar_height"
+        android:layout_gravity="end"
+        android:layout_marginBottom="@dimen/dialog_track_toggle_margin_bottom_message"
+        android:layout_weight="1"
+        android:text="@string/dialog_tracking_button_start_delayed" />
+
+
+    <!-- CANCEL -->
+    <!-- ...................................................... -->
+    <Button
+        android:id="@+id/dialog_button_cancel"
+        style="@style/dialog_button"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_gravity="end"
+        android:layout_weight="1"
+        android:text="@string/button_cancel" />
 
 </LinearLayout>
