@@ -37,7 +37,7 @@
     <string name="hours">Godziny</string>
     <string name="tracking_auto_activated">Lokalizowanie włączone.</string>
     <string name="dialog_quit">Zakończyć SmartLoc?</string>
-    <string name="dialog_really_quit">Uwaga, masz obowiązek utrzymywać SmartLoc włączony z aktywnym gps przez cały czas realizacji zlecenia!</string>
+    <string name="dialog_really_quit">Jesteś w trakcie zlecenia.\n\nMasz obowiązek trzymać SmartLoc i GPS włączone dopóki nie zakończysz zlecenia.\n\n\nCzy na pewno chcesz zamknąć SmartLoc?</string>
     <string name="shipowner">Przewoźnik</string>
     <string name="ferry_from">Z miejsca</string>
     <string name="ferry_to">Do</string>
@@ -90,6 +90,7 @@
     <string name="button_back">Wróć</string>
     <string name="button_close_window">Zamknij okno</string>
     <string name="button_close_window_smartloc_continues">Zamknij tylko okno\nale kontynuuj łączenie...</string>
+    <string name="button_dont_exit">Nie zamykaj</string>
     <string name="button_exit">Zamknij</string>
     <string name="button_quit_smartloc">Zamknij SmartLoc</string>
 
@@ -121,6 +122,7 @@
     <!--DIALOG TURN OFF TRACKING-->
     <string name="dialog_tracking_off_message">Aby wyłączyć zapis trasy musisz ustawić czas, po którym zostanie włączony automatycznie.\n\n(Jeśli ustawicz czas zerowy - włączy się znów od razu.)</string>
     <string name="dialog_tracking_button_stop">Wyłącz lokalizację</string>
+    <string name="dialog_tracking_button_cancel">Nie wyłączaj</string>
 
     <!--text messages activity-->
     <string name="button_quick_messages">Szybkie wiadomości</string>

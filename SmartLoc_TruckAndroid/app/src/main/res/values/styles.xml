@@ -3,6 +3,9 @@
     <style name="number_picker">
         <item name="android:textSize">@dimen/dialog_track_spinner_font_size</item>
         <item name="android:background">@color/text_view_background</item>
+        <item name="android:unselectedAlpha">0</item>
+<!--        <item name="android:colorFocusedHighlight">@color/spinner_background_focus</item>-->
+<!--        <item name="android:focusable">false</item>-->
         <!--<item id="android:scaleX">1.1</item>-->
         <!--<item id="android:scaleY">1.1</item>-->
     </style>
@@ -53,6 +56,8 @@
 
     <style name="dialog_button">
         <item name="android:textSize">@dimen/font_size_03</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:textColor">@color/text_color_green_dark</item>
         <item name="android:background">@drawable/state_list_button_dialog</item>
     </style>
 

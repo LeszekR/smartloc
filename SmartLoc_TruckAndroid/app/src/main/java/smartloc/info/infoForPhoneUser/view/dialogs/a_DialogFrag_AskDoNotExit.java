@@ -27,7 +27,7 @@ public class a_DialogFrag_AskDoNotExit extends DialogFrag {
                 R.layout.dialog_info,
                 getString(R.string.dialog_really_quit))
                 .buttonYes(addButton(
-                        getString(R.string.button_back),
+                        getString(R.string.button_dont_exit),
                         null))
                 .buttonNo(addButton(
                         getString(R.string.button_quit_smartloc),

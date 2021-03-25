@@ -34,7 +34,7 @@ public class a_DialogFrag_LocTrackerStop extends a_DialogFrag_LocTracker {
                         getString(R.string.dialog_tracking_button_stop),
                         v -> butStopTrackingOnClick()))
                 .buttonCancel(addButton(
-                        getString(R.string.button_cancel),
+                        getString(R.string.dialog_tracking_button_cancel),
                         null))
                 .build();
     }

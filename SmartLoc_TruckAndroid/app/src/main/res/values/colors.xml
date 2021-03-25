@@ -27,10 +27,12 @@
     <color name="button_background_red_light">#facdb3</color>
     <color name="text_color_red">#dc1f11</color>
     <color name="text_color_green">#259d0d</color>
+    <color name="text_color_green_dark">#155708</color>
 
     <!--dialogs-->
     <color name="dialog_background">#FBFBFB</color>
     <color name="text_view_background">#ffffff</color>
+    <color name="spinner_background_focus">#B8DDAF</color>
 
     <color name="but_dialog_gray_press">#999999</color>
     <color name="but_dialog_gray_focus">#b0b0b0</color>

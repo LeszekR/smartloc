@@ -31,7 +31,7 @@ public final class a_DialogFrag_AskDoExit extends DialogFrag {
                 R.layout.dialog_info,
                 getString(R.string.dialog_quit))
                 .buttonYes(addButton(
-                        getString(R.string.button_back),
+                        getString(R.string.button_dont_exit),
                         null))
                 .buttonNo(addButton(
                         getString(R.string.button_quit_smartloc),
