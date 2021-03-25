@@ -32,7 +32,7 @@
     <string name="turn_on_gps_yes">Ustawienia</string>
     <string name="turn_on_gps_no">Anuluj</string>
     <string name="order_ferry">PROM</string>
-    <string name="turn_off_tracking_how_long">Na jak długo wyłączyć rejestrację pozycji?</string>
+    <string name="days">Dni</string>
     <string name="minutes">Minuty</string>
     <string name="hours">Godziny</string>
     <string name="tracking_auto_activated">Lokalizowanie włączone.</string>
@@ -119,11 +119,8 @@
     <string name="dialog_tracking_string_start_later">...lub ustaw czas i włącz później...</string>
 
     <!--DIALOG TURN OFF TRACKING-->
-    <string name="dialog_tracking_off_message">Wyłączasz zapis trasy.\n\nMusisz ustawić czas, po którym automatycznie włączy się ponownie.</string>
-    <string name="dialog_tracking_button_stop_now">Wyłącz teraz</string>
-    <string name="dialog_tracking_button_stop_delayed">Wyłącz później</string>
-    <string name="dialog_tracking_string_stop_now">...wyłącz lokalizację teraz...</string>
-    <string name="dialog_tracking_string_stop_later">...lub ustaw czas i wyłącz później...</string>
+    <string name="dialog_tracking_off_message">Aby wyłączyć zapis trasy musisz ustawić czas, po którym zostanie włączony automatycznie.\n\n(Jeśli ustawicz czas zerowy - włączy się znów od razu.)</string>
+    <string name="dialog_tracking_button_stop">Wyłącz lokalizację</string>
 
     <!--text messages activity-->
     <string name="button_quick_messages">Szybkie wiadomości</string>

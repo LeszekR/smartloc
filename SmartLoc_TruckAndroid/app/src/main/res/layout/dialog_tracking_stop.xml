@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/dialog_info_view"
+    style="@style/dialog_window"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <TextView
+        android:id="@+id/dialog_text_message"
+        style="@style/dialog_text"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/dialog_track_toggle_margin_bottom_message"
+        android:text="@string/dialog_tracking_off_message" />
+
+    <include
+        layout="@layout/merge_dialog_tracking_spinners"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/dialog_track_toggle_margin_bottom_message" />
+
+    <include
+        android:id="@+id/dialog_button_bar"
+        layout="@layout/merge_dialog_button_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+</LinearLayout>

@@ -13,7 +13,7 @@ import smartloc.main.controller.main.AppState;
 import smartloc.main.controller.main.Main;
 import smartloc.truckPhone.R;
 
-public abstract class DialogFrag_LocTracker extends DialogFrag {
+public abstract class a_DialogFrag_LocTracker extends DialogFrag {
 
     /**
      * Do NOT pass a new <tt>DialogParams.DialogParamsBuilder</tt> here - it will be passed
@@ -22,6 +22,7 @@ public abstract class DialogFrag_LocTracker extends DialogFrag {
      */
     abstract protected DialogParams finishDialogParams(DialogParams.DialogParamsBuilder builder);
 
+    protected NumberPicker daysPicker;
     protected NumberPicker hoursPicker;
     protected NumberPicker minutesPicker;
 
@@ -29,26 +30,31 @@ public abstract class DialogFrag_LocTracker extends DialogFrag {
     protected final LocActivator locActivator;
     protected final TrackingAutoActivator trackingAutoActivator;
 
+    private final String BUNDLE_DAYS_ID = "DIALOG_FRAG_LOCTRACKER_DAYS";
     private final String BUNDLE_HOURS_ID = "DIALOG_FRAG_LOCTRACKER_HOURS";
     private final String BUNDLE_MINUTES_ID = "DIALOG_FRAG_LOCTRACKER_MINUTES";
+    private final int layoutId;
 
 
-    public DialogFrag_LocTracker(
+    public a_DialogFrag_LocTracker(
             @NotNull Main main,
             @NotNull AppState appState,
             @NotNull Dialogs dialogs,
             @NotNull EventReport eventReport,
             @NotNull LocActivator locActivator,
-            @NotNull TrackingAutoActivator trackingAutoActivator) {
+            @NotNull TrackingAutoActivator trackingAutoActivator,
+            int layoutId) {
 
         super(main, appState, dialogs);
         this.eventReport = eventReport;
         this.locActivator = locActivator;
         this.trackingAutoActivator = trackingAutoActivator;
+        this.layoutId = layoutId;
     }
 
     @Override
     public void onSaveInstanceState(Bundle outState) {
+        outState.putInt(BUNDLE_DAYS_ID, daysPicker.getValue());
         outState.putInt(BUNDLE_HOURS_ID, hoursPicker.getValue());
         outState.putInt(BUNDLE_MINUTES_ID, minutesPicker.getValue());
     }
@@ -59,15 +65,19 @@ public abstract class DialogFrag_LocTracker extends DialogFrag {
         // => see docs for: finishDialogParams(builder)
         return finishDialogParams(
                 DialogParams.builder(
-                        R.layout.dialog_toggle_tracking,
+                        layoutId,
                         ""));
     }
 
     @Override
     protected void prepViewCustom(@NotNull View view, Bundle savedInstanceState) {
+        daysPicker = view.findViewById(R.id.dialog_tracking_spinner_days);
+        daysPicker.setMinValue(0);
+        daysPicker.setMaxValue(7);
+
         hoursPicker = view.findViewById(R.id.dialog_tracking_spinner_hours);
         hoursPicker.setMinValue(0);
-        hoursPicker.setMaxValue(99);
+        hoursPicker.setMaxValue(23);
 
         minutesPicker = view.findViewById(R.id.dialog_tracking_spinner_minutes);
         minutesPicker.setMinValue(0);
@@ -75,6 +85,7 @@ public abstract class DialogFrag_LocTracker extends DialogFrag {
 
         // TODO is it working at all?
         if (savedInstanceState != null) {
+            daysPicker.setValue(savedInstanceState.getInt(BUNDLE_DAYS_ID));
             hoursPicker.setValue(savedInstanceState.getInt(BUNDLE_HOURS_ID));
             minutesPicker.setValue(savedInstanceState.getInt(BUNDLE_MINUTES_ID));
         }

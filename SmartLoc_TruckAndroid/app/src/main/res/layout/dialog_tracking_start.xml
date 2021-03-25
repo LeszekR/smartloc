@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/dialog_info_view"
+    style="@style/dialog_window"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <!-- here we do NOT use text-message (not needed, dialog is self-explanatory) -->
+    <TextView
+        android:id="@+id/dialog_text_message"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        tools:ignore="Suspicious0dp" />
+
+
+    <!-- START NOW-->
+    <!-- ...................................................... -->
+    <!-- This button must have id="dialog_button_yes" for DialogFrag to find it -->
+    <Button
+        android:id="@+id/dialog_button_yes"
+        style="@style/dialog_button"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/dialog_button_bar_height"
+        android:layout_gravity="end"
+        android:layout_marginBottom="@dimen/dialog_track_toggle_margin_bottom_message"
+        android:layout_weight="1"
+        android:text="@string/dialog_tracking_button_start_now" />
+
+
+    <!-- START LATER-->
+    <!-- ...................................................... -->
+    <TextView
+        android:id="@+id/dialog_textview_tracking_toggle_later"
+        style="@style/dialog_text"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:text="@string/dialog_tracking_string_start_later" />
+
+    <include
+        layout="@layout/merge_dialog_tracking_spinners"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/dialog_track_start_spinners_margin_bottom" />
+
+    <!-- This button must have id="dialog_button_no" for DialogFrag to find it -->
+    <Button
+        android:id="@+id/dialog_button_no"
+        style="@style/dialog_button"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/dialog_button_bar_height"
+        android:layout_gravity="end"
+        android:layout_marginBottom="@dimen/dialog_track_toggle_margin_bottom_message"
+        android:layout_weight="1"
+        android:text="@string/dialog_tracking_button_start_delayed" />
+
+
+    <!-- CANCEL -->
+    <!-- ...................................................... -->
+    <!-- This button must have id="dialog_button_cancel" for DialogFrag to find it -->
+    <Button
+        android:id="@+id/dialog_button_cancel"
+        style="@style/dialog_button"
+        android:layout_width="@dimen/width_dialog_button_solo_3"
+        android:layout_height="@dimen/dialog_button_bar_height"
+        android:layout_gravity="end"
+        android:layout_weight="1"
+        android:text="@string/button_cancel" />
+
+</LinearLayout>

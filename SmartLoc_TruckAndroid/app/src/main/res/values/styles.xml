@@ -1,7 +1,7 @@
 <resources>
 
     <style name="number_picker">
-        <item name="android:textSize">@dimen/font_size_10</item>
+        <item name="android:textSize">@dimen/dialog_track_spinner_font_size</item>
         <item name="android:background">@color/text_view_background</item>
         <!--<item id="android:scaleX">1.1</item>-->
         <!--<item id="android:scaleY">1.1</item>-->
@@ -48,7 +48,6 @@
     </style>
 
     <style name="dialog_inner_window">
-        <item name="android:layout_margin">@dimen/offset_small_1</item>
         <item name="android:background">@color/dialog_background</item>
     </style>
 

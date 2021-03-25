@@ -152,12 +152,12 @@ public class Dialogs {
     // TRACKING DIALOGS
     // =============================================================================================
     public synchronized void locTrackerStart() {
-        scheduleDialogLast(new DialogFrag_LocTrackerStart(main, appState, this,
+        scheduleDialogLast(new a_DialogFrag_LocTrackerStart(main, appState, this,
                 eventReport, locActivator, trackingAutoActivator));
     }
 
     public synchronized void locTrackerStop() {
-        scheduleDialogLast(new DialogFrag_LocTrackerStop(main, appState, this,
+        scheduleDialogLast(new a_DialogFrag_LocTrackerStop(main, appState, this,
                 eventReport, locActivator, trackingAutoActivator));
     }
 

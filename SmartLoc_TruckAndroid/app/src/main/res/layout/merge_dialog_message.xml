@@ -7,4 +7,6 @@
     style="@style/dialog_text"
     android:maxLines="@integer/dialog_message_max_lines"
     app:layout_constraintHeight_max="@dimen/dialog_message_height_max"
-    tools:text="@tools:sample/lorem/random" />
+    tools:text="@tools:sample/lorem/random"
+
+    tools:showIn="@layout/dialog_phone"/>

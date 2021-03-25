@@ -39,6 +39,17 @@
     <dimen name="offset_big_16">90dp</dimen>
     <dimen name="offset_big_17">94dp</dimen>
     <dimen name="offset_big_18">98dp</dimen>
+    <dimen name="offset_big_19">102dp</dimen>
+   <dimen name="offset_big_20">106dp</dimen>
+    <dimen name="offset_big_21">110dp</dimen>
+    <dimen name="offset_big_22">114dp</dimen>
+    <dimen name="offset_big_23">118dp</dimen>
+    <dimen name="offset_big_24">122dp</dimen>
+    <dimen name="offset_big_25">126dp</dimen>
+    <dimen name="offset_big_26">130dp</dimen>
+    <dimen name="offset_big_27">134dp</dimen>
+    <dimen name="offset_big_28">138dp</dimen>
+    <dimen name="offset_big_29">142dp</dimen>
 
     <!--BUTTONS-->
     <dimen name="corner_radius_button">0dp</dimen>

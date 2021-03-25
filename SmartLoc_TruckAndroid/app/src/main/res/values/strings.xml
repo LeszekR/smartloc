@@ -45,6 +45,7 @@
     <string name="turn_on_gps_yes">Settings</string>
     <string name="turn_on_gps_no">Cancel</string>
     <string name="order_ferry">FERRY</string>
+    <string name="days">Days</string>
     <string name="hours">Hours</string>
     <string name="minutes">Minutes</string>
     <string name="tracking_auto_activated">Tracking activated.</string>
@@ -121,17 +122,14 @@
 
     <!--DIALOG TURN ON TRACKING-->
     <string name="dialog_tracking_on_message">Turn on tracking</string>
-    <string name="dialog_tracking_button_start_now">Start now</string>
-    <string name="dialog_tracking_button_start_delayed">Start later</string>
+    <string name="dialog_tracking_button_start_now">Start tracking now</string>
+    <string name="dialog_tracking_button_start_delayed">Set time and start tracking later</string>
     <string name="dialog_tracking_string_start_now">...start tracking now...</string>
-    <string name="dialog_tracking_string_start_later">...or set time and start tracking later...</string>
+    <string name="dialog_tracking_string_start_later">...or start later...</string>
 
     <!--DIALOG TURN OFF TRACKING-->
-    <string name="dialog_tracking_off_message">Turn off tracking.\n\nYou must set time, when it will start again.</string>
-    <string name="dialog_tracking_button_stop_now">Stop now</string>
-    <string name="dialog_tracking_button_stop_delayed">Stop later</string>
-    <string name="dialog_tracking_string_stop_now">...stop tracking now...</string>
-    <string name="dialog_tracking_string_stop_later">...or set time and stop tracking later...</string>
+    <string name="dialog_tracking_off_message">To turn off tracking you must set time, when it will start again.\n\n(If you set zero-time it will restart immediately.)</string>
+    <string name="dialog_tracking_button_stop">Stop tracking</string>
 
     <!--TEXT MESSAGES ACTIVITY-->
     <string name="button_quick_messages">Quick messages</string>
