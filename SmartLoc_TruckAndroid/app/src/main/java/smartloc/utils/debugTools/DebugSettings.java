@@ -23,7 +23,10 @@ import smartloc.netGsmComm.model.packet.PacketToServer;
 
 public class DebugSettings {
 
-    public final boolean DEBUG_SESSION = true;
+    // TODO preferably - remove DEBUG_SETTINGS from everywhere here after tests
+
+    // not final for tests and ActvDebug to access and set it
+    public static boolean DEBUG_SESSION = false;
 
     public final boolean USE_LAN_SERVER = false;
     public final boolean USE_FAKE_PHONE_NUMBER = false;

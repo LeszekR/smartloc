@@ -173,65 +173,92 @@
     <string name="info_title_tracking">SmartLoc needs to get your location but it can\'t because of the following problems:</string>
     <string name="ask_track_text_single_position">Server requests fresh position, but location is unavailable - please fix those problems</string>
 
-    <!--    EProblems-->
+    
+    <!-- EPROBLEM MESSAGES -->
+    <!-- .......................................................................... -->
     <string name="problem_msg_new_notif">SmartLoc has new message</string>
-    <string name="problem_msg_new_remind">You have a new message</string>
+    <string name="problem_msg_new_remind">You have a message</string>
+    <!-- .......................................................................... -->
     <string name="problem_order_new_notif">SmartLoc has new or updated order</string>
     <string name="problem_order_new_remind">You have new or updated order</string>
+    <!-- .......................................................................... -->
     <string name="problem_order_on_tracking_off_dialog">You are doing a transport order - turn tracking on.</string>
     <string name="problem_order_on_tracking_off_notif">You are doing a transport order - turn tracking on for SmartLoc.</string>
-    <string name="problem_order_on_tracking_off_remind">You are doing a transport order - turn tracking on.</string>
+    <string name="problem_order_on_tracking_off_remind">Turn tracking on.\nYou are doing a transport order.</string>
+    <!-- .......................................................................... -->
     <string name="problem_permissions_any_off_dialog">SmartLoc needs permissions. Tap here to grant them.</string>
     <string name="problem_permissions_any_off_notif">SmartLoc needs permissions. Tap here to grant them.</string>
-    <string name="problem_permissions_any_off_remind">SmartLoc needs permissions. Tap here to grant them.</string>
+    <string name="problem_permissions_any_off_remind">Grant necessary permissions.</string>
+    <!-- .......................................................................... -->
     <string name="problem_permission_camera_off_dialog">To add new photo you must grant permission for camera.</string>
-    <string name="problem_permission_camera_off_remind">To add new photo you must grant permission for camera.</string>
+    <string name="problem_permission_camera_off_remind">Grant permission for camera</string>
+    <!-- .......................................................................... -->
     <string name="problem_permission_files_off_dialog">To add photo from gallery you must grant permission for files.</string>
-    <string name="problem_permission_files_off_remind">To add photo from gallery you must grant permission for files.</string>
+    <string name="problem_permission_files_off_remind">Grant permission for files</string>
+    <!-- .......................................................................... -->
     <string name="problem_data_wiped_notif">SmartLoc needs some info which is missing. Tap here to open it and fill the data when you are asked.</string>
-    <string name="problem_rodo_denied_remind">You must accept RODO to use SmartLoc. Tap here to open RODO dialog.</string>
-    <string name="problem_phone_missing_remind">SmartLoc needs your phone No (to register your account on server),. Tap here to fill it.</string>
-    <string name="problem_password_missing_notif">SmartLoc needs to getCompositeTo password from server. Tap here to fix it.</string>
-    <string name="problem_password_missing_remind">Password for communication with SmartLoc server is missing. Please wait, it will be established automatically.</string>
-    <string name="problem_firebase_missing_notif">SmartLoc needs to get Firebase Id from Google. Tap here to fix it.</string>
-    <string name="problem_firebase_missing_remind">Firebase Id for receiving msgs from server is missing. Tap here to make sure Google Services is on and then wait, Firebase will be established automatically.</string>
+    <string name="problem_rodo_denied_remind">Accept RODO</string>
+    <!-- .......................................................................... -->
+    <string name="problem_phone_missing_remind">Fill your phone No</string>
+    <!-- .......................................................................... -->
+    <string name="problem_password_missing_notif">SmartLoc needs to get password from server. Tap here.</string>
+    <string name="problem_password_missing_remind">Get server connection password.</string>
+    <!-- .......................................................................... -->
+    <string name="problem_firebase_missing_notif">SmartLoc needs to get Firebase Id from Google. Tap here.</string>
+    <string name="problem_firebase_missing_remind">Get Firebase Id\n(for messages from server).</string>
+    <!-- .......................................................................... -->
     <string name="problem_network_off_dialog">Network has long been off and SmartLoc needs to connect to server. Tap here to turn it on.</string>
     <string name="problem_network_off_notif">SmartLoc needs network. Tap here to turn it on.</string>
-    <string name="problem_network_off_remind">Access to network is needed but it is off. Tap here to turn it on.</string>
-    <string name="problem_server_out_notif">SmartLoc server is out, you may have pending messages. Tap here to fix it.</string>
-    <string name="problem_server_out_remind">SmartLoc server is out of reach. You may have pending messages. Tap here to fix it.</string>
-    <string name="problem_server_sms_only_notif">Smartloc uses sms because net is off or unavailable. You may have pending messages sent over net. Tap here to fix it.</string>
-    <string name="problem_server_sms_only_remind">Smartloc uses sms because net is off or unavailable. You may have pending messages sent over net. Tap here to fix it.</string>
+    <string name="problem_network_off_remind">Turn on network</string>
+    <!-- .......................................................................... -->
+    <string name="problem_server_out_notif">SmartLoc server is out, you may have pending messages. Tap here.</string>
+    <string name="problem_server_out_remind">Server is out of reach.\nYou may have pending messages.</string>
+    <!-- .......................................................................... -->
+    <string name="problem_server_sms_only_notif">Smartloc uses sms because net is off or unavailable. You may have pending messages sent over net. Tap here.</string>
+    <string name="problem_server_sms_only_remind">Server is out of reach.\nYou may have pending messages.</string>
+    <!-- .......................................................................... -->
     <string name="problem_signal_lost_notif">SmartLoc needs locProviderNet but there is no signal here where you are now.</string>
-    <string name="problem_signal_lost_remind">No gsm signal. To restore it move where your phone detects gsm locProviderNet.</string>
+    <string name="problem_signal_lost_remind">No gsm signal.\nMove where your phone can catch it.</string>
+    <!-- .......................................................................... -->
     <string name="problem_http_conn_timeout_remind">Timeout in waiting for server. If it persists please call the office for support.</string>
     <string name="problem_http_serv_not_found_remind">SmartLoc server could not be found, it may be off. Please call the office for support.</string>
-    <string name="problem_http_serv_internal_err_remind">SmartLoc server returned internal error. Please call the office for support.</string>
-    <string name="problem_serv_phone_unknonwn_to_server_remind">The phone number you entered is not registered in SmartLoc database. Check the phone, fix it or if it\'s correct call the office for support. Tap here to check the phone.</string>
-    <string name="problem_serv_activate_window_expired_remind">Time for registering your phone expired. Call the office and ask for opening activation window again.</string>
-    <string name="problem_serv_password_reject_remind">Server rejected your phone password, you need to repeat SmartLoc account activation. Call the office and ask for opening activation window again.</string>
+    <string name="problem_http_serv_internal_err_remind">Call the office.\nSmartLoc server returned error.</string>
+    <!-- .......................................................................... -->
+    <string name="problem_serv_phone_unknonwn_to_server_remind">Check the phone No.\nThe number you entered is unknown to SmartLoc. Correct the phone or call the office for support</string>
+    <string name="problem_serv_activate_window_expired_remind">Call the office.\nTime for registering your phone expired.</string>
+    <string name="problem_serv_password_reject_remind">Call the office to repeat activation.\nServer rejected your login.</string>
+    <!-- .......................................................................... -->
     <string name="problem_tracking_off_dialog">During order drive you should keep tracking on. It is off at the moment. Tap here to turn it on.</string>
     <string name="problem_tracking_off_notif">SmartLoc transport order is under way. Tap here to turn on tracking.</string>
-    <string name="problem_tracking_off_remind">Transport order is under way. You should have tracking on but it is off. Tap here to turn it on.</string>
+    <string name="problem_tracking_off_remind">Turn tracking on.\nYou have order under way.</string>
+    <!-- .......................................................................... -->
     <string name="problem_gps_off_dialog">Tracking needs GPS but it is off. Tap here to turn it on.</string>
-    <string name="problem_gps_off_notif">SmartLoc needs GPS. Tap here to turn it on.</string>
-    <string name="problem_gps_off_remind">Tracking needs GPS which is off. Tap here to turn it on.</string>
+    <string name="problem_gps_off_notif">SmartLoc needs GPS.\nTurn it on.</string>
+    <string name="problem_gps_off_remind">Turn GPS on.</string>
+    <!-- .......................................................................... -->
     <string name="problem_switch_to_gps_dialog">Smartloc needs location which now comes from net only. GPS is better (no transfer, better loc), but it is off. Tap here to turn it on.</string>
-    <string name="problem_switch_to_gps_notif">SmartLoc needs GPS. Tap here to turn it on.</string>
-    <string name="problem_switch_to_gps_remind">Tracking needs GPS which is off. Tap here to turn it on.</string>
+    <string name="problem_switch_to_gps_notif">SmartLoc needs GPS.\nTurn it on.</string>
+    <string name="problem_switch_to_gps_remind">Turn GPS on.</string>
+    <!-- .......................................................................... -->
     <string name="problem_google_missing_dialog">SmartLoc needs Google Services to receive messages from server but it is not installed. Please install it.</string>
     <string name="problem_google_missing_notif">SmartLoc needs Google Services. Please install it.</string>
-    <string name="problem_google_missing_remind">To receive messages from server SmartLoc needs Google Servies but it is off. Please install it.</string>
+    <string name="problem_google_missing_remind">Install Google Services.</string>
+    <!-- .......................................................................... -->
     <string name="problem_google_off_dialog">SmartLoc needs Google Services to receive messages from server but it is off. Tap here to turn it on.</string>
     <string name="problem_google_off_notif">SmartLoc needs Google Services. Tap here to turn it on.</string>
-    <string name="problem_google_off_remind">To receive messages from server SmartLoc needs Google Servies but it is off. Tap here to turn it on.</string>
+    <string name="problem_google_off_remind">Turn on Google Services.</string>
+    <!-- .......................................................................... -->
     <string name="rodo_title">RODO</string>
 
     <!-- DIALOG MESSAGES -->
     <string name="dialog_problems_auth">Password needs to be received from server but to make it possible you must fix the following problems:</string>
+    <string name="dialog_problems_auth_ok">Server connection is now established.</string>
     <string name="dialog_problems_files">To add photo from gallery now you must fix the following  problems:</string>
+    <string name="dialog_problems_files_ok">You can now add photo from gallery</string>
     <string name="dialog_problems_camera">To add new photo now you must fix the following  problems:</string>
+    <string name="dialog_problems_camera_ok">Problems fixed - you can now add new photo.</string>
     <string name="dialog_problems_network">SmarLoc needs network to communicate with server but it is off because of the following problems:</string>
+    <string name="dialog_problems_network_ok">Problems fixed, network is available now.</string>
     <string name="dialog_info_zero_curr_orders">You have no current order.</string>
     <string name="dialog_info_cant_copy_unread_order">To be able to copy coords read the whole order first.</string>
     <string name="dialog_problem_camera_permissions">To add new photo you must grant permissions:</string>
@@ -242,9 +269,5 @@
     <string name="dialog_auth_password">Password</string>
     <string name="dialog_info_auth_in_progres">Smartloc is establishing connection with the server...\n\nYou may close this window - SmartLoc will continue. You can always check status of server connection by tapping server icon in top-right corner of the app.</string>
     <string name="dialog_auth_connected_succesfully">Smartloc has successfully connected to the server.</string>
-    <string name="dialog_problems_network_ok">Problems fixed, network is available now.</string>
-    <string name="dialog_problems_camera_ok">Problems fixed - you can now add new photo.</string>
-    <string name="dialog_problems_files_ok">You can now add photo from gallery</string>
-    <string name="dialog_problems_auth_ok">Server connection is now established.</string>
 
 </resources>

@@ -49,6 +49,9 @@ public class Dialogs {
     // TODO dodać notę prawną? oraz PrivacyPolicy? do przeczytania w telefonie - uzupełnią RODO
     //  (notuję byle gdzie, żeby nie zapomnieć - to nie ma związku z Dialogs)
 
+    // TODO dodać public method usuwanie dialogu
+    // TODO dodać nie dodawanie dialogu jeśli już jest w kolejce - żeby nie było duplikatów
+
 
     @Inject
     public Dialogs(
@@ -90,7 +93,10 @@ public class Dialogs {
             dialogShowingNow = dialogFrag;
             dialogFrag.showDialog();
 
-        } else if (highPriority) {
+        } else if (isScheduledAlready(dialogFrag))
+            return;
+
+        if (highPriority) {
             ArrayDeque<DialogFrag> deque = new ArrayDeque<>(dialogQueue);
             dialogQueue.clear();
             dialogQueue.add(dialogFrag);
@@ -100,12 +106,30 @@ public class Dialogs {
             dialogQueue.add(dialogFrag);
     }
 
+    private boolean isScheduledAlready(@NonNull DialogFrag dialogFrag) {
+        for (DialogFrag dialog : dialogQueue)
+            if (dialog.getClass() == dialogFrag.getClass())
+                return true;
+        return false;
+    }
+
     private void scheduleDialogLast(@NonNull DialogFrag dialogFrag) {
         scheduleDialog(dialogFrag, false);
     }
 
     private void scheduleDialogFirst(@NonNull DialogFrag dialogFrag) {
         scheduleDialog(dialogFrag, true);
+    }
+
+    /**
+     * When {@link Info} needs to stop previously scheduled dialog. If such dialog is not found
+     * then it will not affect <tt>dialogQueue</tt>.
+     * @param dialogClass class of dialog that no longer needs to be shown
+     */
+    public void dropDialog(Class<?> dialogClass) {
+        for (DialogFrag dialog : dialogQueue)
+            if (dialog.getClass() == dialogClass)
+                dialogQueue.remove(dialog);
     }
 
     /**
@@ -142,7 +166,7 @@ public class Dialogs {
     }
 
     public synchronized void showAuthProgres() {
-        scheduleDialogLast(new a_DialogFrag_ProgressAuth(debugSettings, main, appState, this));
+        scheduleDialogLast(new a_DialogFrag_ProgressAuth(main, appState, this));
     }
 
     public synchronized void infoServerStatus() {
@@ -271,7 +295,7 @@ public class Dialogs {
 
         scheduleDialogLast(new DialogFrag_AskProblemMultiFix(
                 main, appState, this, problemFixer,
-                parentDialogCall,checkProblemsCall,
+                parentDialogCall, checkProblemsCall,
                 messageFixProblemsId, messageAllFixedId,
                 problems
         ));

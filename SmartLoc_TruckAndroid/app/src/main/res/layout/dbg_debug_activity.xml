@@ -36,20 +36,20 @@
                 <Button
                     android:id="@+id/butHttpsTest"
                     style="@style/but_debug"
-                    android:layout_width="0dp"
+                    android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:layout_weight="1"
                     android:onClick="buttonHttpsTestOnClick"
                     android:text="Https test" />
 
-<!--                <Button-->
-<!--                    android:id="@+id/butAskRodo"-->
-<!--                    style="@style/but_debug"-->
-<!--                    android:layout_width="match_parent"-->
-<!--                    android:layout_height="match_parent"-->
-<!--                    android:layout_weight="1"-->
-<!--                    android:onClick="buttonAskRodoOnClick"-->
-<!--                    android:text="dialog:\nAsk RODO" />-->
+                <Button
+                    android:id="@+id/butMultiProblems"
+                    style="@style/but_debug"
+                    android:layout_height="match_parent"
+                    android:layout_width="match_parent"
+                    android:layout_weight="1"
+                    android:onClick="buttonAskMultiProblems"
+                    android:text="dialog:\nAsk multi-problems" />
 
             </LinearLayout>
 

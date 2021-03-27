@@ -50,6 +50,9 @@
     <dimen name="offset_big_27">134dp</dimen>
     <dimen name="offset_big_28">138dp</dimen>
     <dimen name="offset_big_29">142dp</dimen>
+    <dimen name="offset_big_64">282dp</dimen>
+    <dimen name="offset_big_69">302dp</dimen>
+    <dimen name="offset_big_94">402dp</dimen>
 
     <!--BUTTONS-->
     <dimen name="corner_radius_button">0dp</dimen>

@@ -217,7 +217,7 @@ public enum EProblem {
     }
 
     /**
-     * (<tt>public</tt> for test purposes only.)
+     * (This array is <tt>public</tt> for test purposes only.)
      * <br><br>
      * This will be order of problems from top to bottom in {@link ActvProblemList}
      * The user should see problem more critical to app operation above problem less critical -

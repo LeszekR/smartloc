@@ -13,7 +13,7 @@
 
     <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="@dimen/dialog_problem_multi_scrollview_height"
         android:layout_marginTop="@dimen/dialog_message_margin_bottom"
         android:layout_marginBottom="@dimen/dialog_problem_multi_scrollview_margin_bottom"
         >
@@ -22,11 +22,9 @@
             android:id="@+id/dialog_multi_fix_problem_list"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal" />
+            android:orientation="vertical" />
 
     </ScrollView>
-
-    <!-- TU PRZERWAŁEM - ask for auth does not show CANCEL button, others need style fixing    -->
 
     <include
         android:id="@+id/dialog_button_bar"

@@ -7,7 +7,6 @@ import android.widget.ProgressBar;
 
 import org.jetbrains.annotations.NotNull;
 
-import androidx.annotation.NonNull;
 import smartloc.main.controller.main.AppState;
 import smartloc.main.controller.main.Main;
 import smartloc.main.controller.main.mainLoop.MainLoop;
@@ -37,16 +36,12 @@ public class a_DialogFrag_ProgressAuth extends DialogFrag {
     private ImageView iconPassword;
     private ProgressBar progressPassword;
 
-    private final DebugSettings debugSettings;
-
     public a_DialogFrag_ProgressAuth(
-            @NonNull DebugSettings debugSettings,
             @NotNull Main main,
             @NotNull AppState appState,
             @NotNull Dialogs dialogs) {
 
         super(main, appState, dialogs);
-        this.debugSettings = debugSettings;
     }
 
     @Override
@@ -99,7 +94,7 @@ public class a_DialogFrag_ProgressAuth extends DialogFrag {
     @Override
     public void showDialog() {
         // TODO remove DEBUG_SETTINGS from here after tests
-        if (appState.isAuthCheckerWorking() || debugSettings.DEBUG_SESSION)
+        if (appState.isAuthCheckerWorking() || DebugSettings.DEBUG_SESSION)
             super.showDialog();
         else
             dialogs.showNextDialog();

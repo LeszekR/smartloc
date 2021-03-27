@@ -159,6 +159,21 @@ public class ActvDebug extends BaseActivity {
         dialogs.askRodo();
     }
 
+    public void buttonAskMultiProblems(View view) {
+        dialogs.askEnableNetwork(makeProblemArr(
+                EProblem.PERMISSION_NET_OFF,
+                EProblem.NETWORK_OFF,
+                EProblem.PERMISSION_FILES_OFF,
+                EProblem.PERMISSION_CAMERA_OFF,
+                EProblem.PERMISSION_FILES_OFF,
+                EProblem.FIREBASE_MISSING,
+                EProblem.PASSWORD_MISSING,
+                EProblem.HTTP_CONN_TIMEOUT,
+                EProblem.HTTP_SERV_NOT_FOUND,
+                EProblem.ORDER_ON_TRACKING_OFF
+        ));
+    }
+
     public void buttonGetGoogleMissingClick(View view) {
         dialogs.askInstallGoogle();
     }
@@ -176,6 +191,7 @@ public class ActvDebug extends BaseActivity {
     }
 
     public void buttonShowAuthProgres(View view) {
+        DebugSettings.DEBUG_SESSION = true;
         dialogs.showAuthProgres();
     }
 

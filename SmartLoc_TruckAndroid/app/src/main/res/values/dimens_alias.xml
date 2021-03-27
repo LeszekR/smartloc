@@ -42,6 +42,7 @@
 
     <!--DIALOG PROBLEM MULTI FIX -->
     <!--.............................................................-->
+    <dimen name="dialog_problem_multi_scrollview_height">@dimen/offset_big_64</dimen>
     <dimen name="dialog_problem_multi_scrollview_margin_bottom">@dimen/offset_small_5</dimen>
 
 </resources>

@@ -216,9 +216,9 @@
 
     <!-- DIALOG MESSAGES -->
     <string name="dialog_problems_auth">SmartLoc potrzebuje otworzyć dostęp do swojego serwera - w tym celu musisz naprawić poniższe problemy:</string>
-    <string name="dialog_problems_files">To add photo from gallery now you must fix the following  problems:</string>
-    <string name="dialog_problems_camera">To add new photo now you must fix the following  problems:</string>
-    <string name="dialog_problems_network">SmarLoc needs network to communicate with server but it is off because of the following problems:</string>
+    <string name="dialog_problems_files">To add photo from gallery now fix the following problems:</string>
+    <string name="dialog_problems_camera">To add new photo now fix the following  problems:</string>
+    <string name="dialog_problems_network">SmarLoc needs network to communicate with server.\nFix the following problems:</string>
     <string name="dialog_info_zero_curr_orders">You have no current order.</string>
     <string name="dialog_info_cant_copy_unread_order">To be able to copy coords read the whole order first.</string>
     <string name="dialog_problem_camera_permissions">To add new photo you must grant permissions:</string>
