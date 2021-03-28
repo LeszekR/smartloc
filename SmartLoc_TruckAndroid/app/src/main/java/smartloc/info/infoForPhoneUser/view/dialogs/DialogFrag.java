@@ -2,6 +2,7 @@ package smartloc.info.infoForPhoneUser.view.dialogs;
 
 import android.app.AlertDialog;
 import android.app.Dialog;
+import android.content.DialogInterface;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -83,8 +84,8 @@ abstract class DialogFrag extends DialogFragment {
     }
 
     @Override
-    public void onDetach() {
-        super.onDetach();
+    public void onDismiss(@NotNull DialogInterface dialogInterface) {
+        super.onDismiss(dialogInterface);
         dialogs.showNextDialog();
     }
 
