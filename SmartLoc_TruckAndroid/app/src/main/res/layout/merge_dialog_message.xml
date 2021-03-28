@@ -7,6 +7,6 @@
     style="@style/dialog_text"
     android:maxLines="@integer/dialog_message_max_lines"
     app:layout_constraintHeight_max="@dimen/dialog_message_height_max"
-1)     tools:text="By the sea marshes stretched. Jack waded purposefully hour after hour. So far the wolves were nowhere to be seen. Jack didn't relax though. He knew."
+    tools:text="By the sea marshes stretched. Jack waded purposefully hour after hour. So far the wolves were nowhere to be seen. Jack didn't relax though. He knew."
 
     tools:showIn="@layout/dialog_phone"/>
