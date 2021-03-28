@@ -89,14 +89,14 @@ public class Dialogs {
     //  - dialog is NOT shown immediately
     //  - is shown when all previous dialogs have been shown and dismissed
     private void scheduleDialog(@NonNull DialogFrag dialogFrag, boolean highPriority) {
-         if (isScheduledAlready(dialogFrag))
-            return;
-
         if (isDialogQueueEmpty()) {
             dialogShowingNow = dialogFrag;
             dialogFrag.showDialog();
 
-        } else if (highPriority) {
+        } else if (isScheduledAlready(dialogFrag))
+            return;
+
+        if (highPriority) {
             ArrayDeque<DialogFrag> deque = new ArrayDeque<>(dialogQueue);
             dialogQueue.clear();
             dialogQueue.add(dialogFrag);
