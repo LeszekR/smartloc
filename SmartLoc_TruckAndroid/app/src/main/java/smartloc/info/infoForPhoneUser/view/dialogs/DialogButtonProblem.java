@@ -43,10 +43,10 @@ public class DialogButtonProblem extends androidx.appcompat.widget.AppCompatButt
      * <ul>
      *     <li>first: will calle {@link ProblemFixer#fix(EProblem)} to fix whatever the problem
      *     associated with <tt>this.problem,</tt></li>
-     *     <li>then, after fixing the problem: will show back its parent-{@link DialogFrag_AskProblemMultiFix}
+     *     <li>then, after fixing the problem: will show back its parent-{@link a_DialogFrag_AskProblemMultiFix}
      *     where this <tt>DialogButtonProblem</tt> was tapped - either to present the user with th
      *     e remaining problems or with message that all the problems have been fixed and the
-     *     user may now close parent  {@link DialogFrag_AskProblemMultiFix}</li>
+     *     user may now close parent  {@link a_DialogFrag_AskProblemMultiFix}</li>
      * </ul>
      */
     public void fixOnClick() {

@@ -19,7 +19,7 @@ import smartloc.truckPhone.R;
 
 import static smartloc.info.infoForPhoneUser.view.dialogs.DialogParams.addButton;
 
-public class DialogFrag_AskProblemMultiFix extends DialogFrag {
+public class a_DialogFrag_AskProblemMultiFix extends DialogFrag {
 
     @NotNull protected final ProblemFixer problemFixer;
     private final Consumer<ProblemArr> parentDialogCall;
@@ -42,15 +42,15 @@ public class DialogFrag_AskProblemMultiFix extends DialogFrag {
      *                              it will call <tt>Dialogs.showNextDialog()</tt> immediately.</li>
      *                            </ul>
      */
-    public DialogFrag_AskProblemMultiFix(@NotNull Main main,
-                                         @NotNull AppState appState,
-                                         @NotNull Dialogs dialogs,
-                                         @NotNull ProblemFixer problemFixer,
-                                         @NotNull Consumer<ProblemArr> parentDialogCall,
-                                         @NotNull Callable<ProblemArr> checkProblemArrCall,
-                                         int messageFixProblemsId,
-                                         int messageAllFixedId,
-                                         @Nullable ProblemArr problems) {
+    public a_DialogFrag_AskProblemMultiFix(@NotNull Main main,
+                                           @NotNull AppState appState,
+                                           @NotNull Dialogs dialogs,
+                                           @NotNull ProblemFixer problemFixer,
+                                           @NotNull Consumer<ProblemArr> parentDialogCall,
+                                           @NotNull Callable<ProblemArr> checkProblemArrCall,
+                                           int messageFixProblemsId,
+                                           int messageAllFixedId,
+                                           @Nullable ProblemArr problems) {
 
         super(main, appState, dialogs);
         this.problemFixer = problemFixer;

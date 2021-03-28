@@ -132,7 +132,7 @@ public class Dialogs {
      * its problem(s) has been fixed - in {@link DialogFrag#showDialog()}.
      * <br>
      *
-     * @see DialogFrag_AskProblemMultiFix#DialogFrag_AskProblemMultiFix(Main, AppState, Dialogs, ProblemFixer, ProblemArr, int, Callable)
+     * @see a_DialogFrag_AskProblemMultiFix#DialogFrag_AskProblemMultiFix(Main, AppState, Dialogs, ProblemFixer, ProblemArr, int, Callable)
      * @see a_DialogFrag_AskProblemSingleFix#a_DialogFrag_AskProblemSingleFix(Main, AppState, Dialogs, ProblemFixer, EProblem, Callable, boolean)
      */
     public synchronized void showNextDialog() {
@@ -262,10 +262,10 @@ public class Dialogs {
      * Can be called by <tt>Dialogs</tt> :
      * <ul>
      *     <li>immediately - when <tt>dialogQueue</tt> is empty; in such a case
-     *     {@link DialogFrag_AskProblemMultiFix}, will show not-null {@link EProblem} list
+     *     {@link a_DialogFrag_AskProblemMultiFix}, will show not-null {@link EProblem} list
      *     passed here,</li>
      *     <li>with some delay - when the <tt>dialogQueue</tt> is not empty; in such a case
-     *     <tt>null problems</tt> will be passed here and {@link DialogFrag_AskProblemMultiFix} will check
+     *     <tt>null problems</tt> will be passed here and {@link a_DialogFrag_AskProblemMultiFix} will check
      *     again before showing the list of problems, and will either show current list of problems
      *     or not show at all if the list is empty
      *     by then.</li>
@@ -274,7 +274,7 @@ public class Dialogs {
      * @param problems {@link EProblem}s found by object calling <tt>Dialogs.askEnableAuth()</tt>;
      *                 <tt>null</tt> if this <tt>dialogQueue</tt> is not empty
      *                 <br><br>
-     * @see DialogFrag_AskProblemMultiFix#DialogFrag_AskProblemMultiFix(Main, AppState, Dialogs, ProblemFixer, Consumer, Callable, int, int, ProblemArr)
+     * @see a_DialogFrag_AskProblemMultiFix#a_DialogFrag_AskProblemMultiFix(Main, AppState, Dialogs, ProblemFixer, Consumer, Callable, int, int, ProblemArr)
      */
     private void scheduleProblemMultiFix(
             @Nullable ProblemArr problems,
@@ -286,7 +286,7 @@ public class Dialogs {
         if (!isDialogQueueEmpty())
             problems = null;
 
-        scheduleDialogLast(new DialogFrag_AskProblemMultiFix(
+        scheduleDialogLast(new a_DialogFrag_AskProblemMultiFix(
                 main, appState, this, problemFixer,
                 parentDialogCall, checkProblemsCall,
                 messageFixProblemsId, messageAllFixedId,
