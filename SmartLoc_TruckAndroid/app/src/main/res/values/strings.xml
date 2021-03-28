@@ -196,6 +196,12 @@
     <string name="problem_permission_files_off_dialog">To add photo from gallery you must grant permission for files.</string>
     <string name="problem_permission_files_off_remind">Grant permission for files</string>
     <!-- .......................................................................... -->
+    <string name="problem_permission_network_off_remind">Grant permission for network</string>
+    <!-- .......................................................................... -->
+    <string name="problem_permission_sms_off_remind">Grant permissions for text-messages</string>
+    <!-- .......................................................................... -->
+    <string name="problem_permission_location_off_remind">Grant permissions for location</string>
+    <!-- .......................................................................... -->
     <string name="problem_data_wiped_notif">SmartLoc needs some info which is missing. Tap here to open it and fill the data when you are asked.</string>
     <string name="problem_rodo_denied_remind">Accept RODO</string>
     <!-- .......................................................................... -->

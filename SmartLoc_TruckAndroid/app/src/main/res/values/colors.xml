@@ -28,6 +28,7 @@
     <color name="text_color_red">#dc1f11</color>
     <color name="text_color_green">#259d0d</color>
     <color name="text_color_green_dark">#155708</color>
+    <color name="text_color_black">#000000</color>
 
     <!--dialogs-->
     <color name="dialog_background">#FBFBFB</color>
@@ -37,6 +38,7 @@
     <color name="but_dialog_gray_press">#999999</color>
     <color name="but_dialog_gray_focus">#b0b0b0</color>
     <color name="but_dialog_gray_idle">#d0d0d0</color>
-
+    <color name="reminder_button_background_pressed">#E0FAE1</color>
+    <color name="button_background_color_red">#EEFFBDBD</color>
 
 </resources>

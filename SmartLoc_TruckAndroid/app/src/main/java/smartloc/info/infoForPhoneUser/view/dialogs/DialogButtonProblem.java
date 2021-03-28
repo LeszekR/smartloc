@@ -1,6 +1,7 @@
 package smartloc.info.infoForPhoneUser.view.dialogs;
 
 import android.content.Context;
+import android.view.ContextThemeWrapper;
 
 import org.jetbrains.annotations.NotNull;
 
@@ -8,6 +9,7 @@ import androidx.core.util.Consumer;
 import smartloc.globals.components.problemList.ProblemArr;
 import smartloc.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.info.infoForPhoneUser.controller.problems.ProblemFixer;
+import smartloc.truckPhone.R;
 
 public class DialogButtonProblem extends androidx.appcompat.widget.AppCompatButton {
 
@@ -24,7 +26,8 @@ public class DialogButtonProblem extends androidx.appcompat.widget.AppCompatButt
             @NotNull Consumer<ProblemArr> parentDialogCall,
             @NotNull EProblem problem) {
 
-        super(context);
+//        super(context);
+        super(new ContextThemeWrapper(context, R.style.reminder_button_style), null, R.style.reminder_button_style);
         this.dialogs = dialogs;
         this.problemFixer = problemFixer;
         this.parentDialogCall = parentDialogCall;
@@ -32,6 +35,7 @@ public class DialogButtonProblem extends androidx.appcompat.widget.AppCompatButt
 
         this.setText(problem.problemListTxt);
         this.setOnClickListener(v -> fixOnClick());
+        this.setBackgroundResource(R.drawable.reminder_button_drawable);
     }
 
     /**

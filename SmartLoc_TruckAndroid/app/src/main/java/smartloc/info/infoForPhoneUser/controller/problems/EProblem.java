@@ -58,9 +58,20 @@ public enum EProblem {
             null,
             getString(R.string.problem_permission_files_off_remind)),
 
-    PERMISSION_NET_OFF(null, null, null),
-    PERMISSION_SMS_OFF(null, null, null),
-    PERMISSION_LOC_OFF(null, null, null),
+    PERMISSION_NET_OFF(
+            null,
+            null,
+            getString(R.string.problem_permission_network_off_remind)),
+
+    PERMISSION_SMS_OFF(
+            null,
+            null,
+            getString(R.string.problem_permission_sms_off_remind)),
+
+    PERMISSION_LOC_OFF(
+            null,
+            null,
+            getString(R.string.problem_permission_location_off_remind)),
 
 
     /**

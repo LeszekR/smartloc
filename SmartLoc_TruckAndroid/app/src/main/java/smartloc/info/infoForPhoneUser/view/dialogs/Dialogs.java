@@ -23,7 +23,6 @@ import smartloc.main.controller.main.AppState;
 import smartloc.main.controller.main.Main;
 import smartloc.main.model.ReqsStorage;
 import smartloc.truckPhone.R;
-import smartloc.utils.debugTools.DebugSettings;
 
 import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.PERMISSIONS_ANY_OFF;
 
@@ -33,7 +32,6 @@ public class Dialogs {
 
     private final String TAG = getClass().getSimpleName();
 
-    private final DebugSettings debugSettings;
     private final Main main;
     private final AppState appState;
     private final ReqsStorage reqsStorage;
@@ -49,13 +47,9 @@ public class Dialogs {
     // TODO dodać notę prawną? oraz PrivacyPolicy? do przeczytania w telefonie - uzupełnią RODO
     //  (notuję byle gdzie, żeby nie zapomnieć - to nie ma związku z Dialogs)
 
-    // TODO dodać public method usuwanie dialogu
-    // TODO dodać nie dodawanie dialogu jeśli już jest w kolejce - żeby nie było duplikatów
-
 
     @Inject
     public Dialogs(
-            @NonNull DebugSettings debugSettings,
             @NonNull Main main,
             @NonNull AppState appState,
             @NotNull ReqsStorage reqsStorage,
@@ -64,7 +58,6 @@ public class Dialogs {
             @NonNull LocActivator locActivator,
             @NonNull TrackingAutoActivator trackingAutoActivator) {
 
-        this.debugSettings = debugSettings;
         this.main = main;
         this.appState = appState;
         this.reqsStorage = reqsStorage;

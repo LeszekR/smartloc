@@ -1,4 +1,4 @@
-<resources>
+<resources    >
 
     <style name="number_picker">
         <item name="android:textSize">@dimen/dialog_track_spinner_font_size</item>
@@ -61,6 +61,19 @@
         <item name="android:background">@drawable/state_list_button_dialog</item>
     </style>
 
+<!--        <item name="android:background">@color/text_view_background</item>-->
+    <style name="reminder_button_style">
+        <item name="android:textSize">@dimen/font_size_03</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:textColor">@color/text_color_black</item>
+        <item name="android:padding">@dimen/dialog_button_padding</item>
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">@dimen/dialog_button_bar_height</item>
+        <item name="android:minHeight">@dimen/dialog_button_bar_height</item>
+        <item name="android:layout_marginBottom">@dimen/dialog_problem_multi_problem_margin_bottom</item>
+        <item name="android:gravity">start</item>
+    </style>
+
     <style name="dialog_text">
         <item name="android:textSize">@dimen/font_size_03</item>
         <item name="android:textColor">@color/colorBlack</item>
@@ -106,7 +119,6 @@
     <!-- AlertDialog theme. -->
     <!-- TODO finish this - not working now:
     https://stackoverflow.com/questions/27965662/how-can-i-change-default-dialog-button-text-color-in-android-5-->
-<!--    <style name="AlertDialogTheme" parent="ThemeOverlay.AppCompat.Dialog.Alert">-->
     <style name="AlertDialogTheme" parent="Theme.AppCompat.Light.Dialog.Alert">
             <item name="buttonBarNeutralButtonStyle">@style/NeutralButtonStyle</item>
             <item name="buttonBarNegativeButtonStyle">@style/NegativeButtonStyle</item>
