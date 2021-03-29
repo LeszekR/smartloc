@@ -26,8 +26,9 @@ public class DialogButtonProblem extends androidx.appcompat.widget.AppCompatButt
             @NotNull Consumer<ProblemArr> parentDialogCall,
             @NotNull EProblem problem) {
 
-//        super(context);
         super(new ContextThemeWrapper(context, R.style.reminder_button_style), null, R.style.reminder_button_style);
+        this.setBackgroundResource(R.drawable.reminder_button_drawable);
+
         this.dialogs = dialogs;
         this.problemFixer = problemFixer;
         this.parentDialogCall = parentDialogCall;
@@ -35,13 +36,12 @@ public class DialogButtonProblem extends androidx.appcompat.widget.AppCompatButt
 
         this.setText(problem.problemListTxt);
         this.setOnClickListener(v -> fixOnClick());
-        this.setBackgroundResource(R.drawable.reminder_button_drawable);
     }
 
     /**
-     * Here:
+     * Fixes the problem and brings back the parent-dialog to front:
      * <ul>
-     *     <li>first: will calle {@link ProblemFixer#fix(EProblem)} to fix whatever the problem
+     *     <li>first: will call {@link ProblemFixer#fix(EProblem)} to fix whatever the problem
      *     associated with <tt>this.problem,</tt></li>
      *     <li>then, after fixing the problem: will show back its parent-{@link a_DialogFrag_AskProblemMultiFix}
      *     where this <tt>DialogButtonProblem</tt> was tapped - either to present the user with th

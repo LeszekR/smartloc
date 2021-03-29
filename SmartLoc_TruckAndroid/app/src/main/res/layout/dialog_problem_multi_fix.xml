@@ -11,6 +11,7 @@
         layout="@layout/merge_dialog_message"/>
 
     <ScrollView
+        android:id="@+id/dialog_multi_fix_scrollview"
         android:layout_width="match_parent"
         android:layout_height="@dimen/dialog_problem_multi_scrollview_height"
         android:layout_marginTop="@dimen/dialog_message_margin_bottom"

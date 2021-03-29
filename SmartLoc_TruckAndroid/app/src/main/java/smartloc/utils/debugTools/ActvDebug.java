@@ -42,6 +42,22 @@ import smartloc.netGsmComm.model.packet.PacketToServerUtil;
 import smartloc.truckPhone.R;
 import smartloc.trySome.HttpsTester;
 
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.GOOGLE_MISSING;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.GOOGLE_OFF;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.HTTP_CONN_TIMEOUT;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.HTTP_SERV_NOT_FOUND;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.NETWORK_OFF;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.PASSWORD_MISSING;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.PERMISSION_NET_OFF;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.PERMISSION_SMS_OFF;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.PHONE_MISSING;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.RODO_DENIED;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.SERV_ACTIVATE_WINDOW_EXPIRED;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.SERV_INTERNAL_ERR;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.SERV_PASSWORD_REJECT;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.SERV_PHONE_UNKNOWN_TO_SERVER;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.SIGNAL_LOST;
+
 
 @Singleton
 public class ActvDebug extends BaseActivity {
@@ -195,9 +211,45 @@ public class ActvDebug extends BaseActivity {
         dialogs.showAuthProgres();
     }
 
-    public void buttonInfoServerStatusClick(View view) {
-        UtilStatic.showToast(this, "Method not implemented");
-//        dialogs.infoServerStatus();
+    public void buttonInfoServerStatusOk(View view) {
+        DebugSettings.NO_PROBLEMS = true;
+        DebugSettings.SERVER_LONG_OUT = 0;
+        dialogs.infoServerStatus(null);
+    }
+
+    public void buttonInfoServerStatusOut(View view) {
+        DebugSettings.NO_PROBLEMS = false;
+        DebugSettings.SERVER_LONG_OUT = 0;
+        dialogs.infoServerStatus(makeProblemArr(
+                RODO_DENIED,
+                PHONE_MISSING,
+                PASSWORD_MISSING,
+                SIGNAL_LOST,
+                SERV_PHONE_UNKNOWN_TO_SERVER,
+                SERV_ACTIVATE_WINDOW_EXPIRED,
+                SERV_PASSWORD_REJECT,
+                PERMISSION_NET_OFF,
+                PERMISSION_SMS_OFF,
+                NETWORK_OFF,
+                HTTP_CONN_TIMEOUT,
+                HTTP_SERV_NOT_FOUND,
+                SERV_INTERNAL_ERR,
+                GOOGLE_MISSING,
+                GOOGLE_OFF
+        ));
+    }
+
+    public void buttonInfoServerStatusLongOut(View view) {
+        DebugSettings.NO_PROBLEMS = false;
+        DebugSettings.SERVER_LONG_OUT = 236280;
+        dialogs.infoServerStatus(makeProblemArr(
+                SIGNAL_LOST,
+                PERMISSION_NET_OFF,
+                NETWORK_OFF,
+                GOOGLE_MISSING,
+                GOOGLE_OFF,
+                PERMISSION_SMS_OFF
+        ));
     }
 
     public void buttonLocTrackerStartOnClick(View view) {

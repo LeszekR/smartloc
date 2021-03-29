@@ -16,6 +16,8 @@ import lombok.Getter;
 import smartloc.features.tracking.controller.LocActivator;
 import smartloc.features.tracking.controller.TrackingAutoActivator;
 import smartloc.globals.components.problemList.ProblemArr;
+import smartloc.globals.utils.UtilsTime;
+import smartloc.info.infoForPhoneUser.controller.Info;
 import smartloc.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.info.infoForPhoneUser.controller.problems.ProblemFixer;
 import smartloc.info.infoForServer.EventReport;
@@ -34,6 +36,7 @@ public class Dialogs {
 
     private final Main main;
     private final AppState appState;
+    private final UtilsTime utilsTime;
     private final ReqsStorage reqsStorage;
     private final ProblemFixer problemFixer;
     protected final EventReport eventReport;
@@ -52,6 +55,7 @@ public class Dialogs {
     public Dialogs(
             @NonNull Main main,
             @NonNull AppState appState,
+            @NonNull UtilsTime utilsTime,
             @NotNull ReqsStorage reqsStorage,
             @NonNull ProblemFixer problemFixer,
             @NonNull EventReport eventReport,
@@ -60,6 +64,7 @@ public class Dialogs {
 
         this.main = main;
         this.appState = appState;
+        this.utilsTime = utilsTime;
         this.reqsStorage = reqsStorage;
         this.problemFixer = problemFixer;
         this.eventReport = eventReport;
@@ -132,7 +137,7 @@ public class Dialogs {
      * its problem(s) has been fixed - in {@link DialogFrag#showDialog()}.
      * <br>
      *
-     * @see a_DialogFrag_AskProblemMultiFix#DialogFrag_AskProblemMultiFix(Main, AppState, Dialogs, ProblemFixer, ProblemArr, int, Callable)
+     * @see a_DialogFrag_AskProblemMultiFix#a_DialogFrag_AskProblemMultiFix(Main, AppState, Dialogs, ProblemFixer, Consumer, Callable, int, int, ProblemArr)
      * @see a_DialogFrag_AskProblemSingleFix#a_DialogFrag_AskProblemSingleFix(Main, AppState, Dialogs, ProblemFixer, EProblem, Callable, boolean)
      */
     public synchronized void showNextDialog() {
@@ -162,8 +167,9 @@ public class Dialogs {
         scheduleDialogLast(new a_DialogFrag_ProgressAuth(main, appState, this));
     }
 
-    public synchronized void infoServerStatus() {
-        scheduleDialogLast(new DialogFrag_InfoServerStatus(main, appState, this));
+    public synchronized void infoServerStatus(@Nullable ProblemArr problems) {
+        scheduleDialogLast(new a_DialogFrag_InfoServerStatus(main, appState, this,
+                problemFixer, problems, reqsStorage, utilsTime));
     }
 
 

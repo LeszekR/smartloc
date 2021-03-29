@@ -16,6 +16,7 @@ import smartloc.info.infoForPhoneUser.controller.problems.ProblemFixer;
 import smartloc.main.controller.main.AppState;
 import smartloc.main.controller.main.Main;
 import smartloc.truckPhone.R;
+import smartloc.utils.debugTools.DebugSettings;
 
 import static smartloc.info.infoForPhoneUser.view.dialogs.DialogParams.addButton;
 
@@ -80,12 +81,14 @@ public class a_DialogFrag_AskProblemMultiFix extends DialogFrag {
         if (problems == null)
             refreshProblems();
 
-        if (problems == null) {
-            setMessage(requireView(), getString(messageAllFixedId));
+        if (problems == null || DebugSettings.NO_PROBLEMS) {
+            setMessage(view, getString(messageAllFixedId));
+            view.findViewById(R.id.dialog_multi_fix_scrollview).getLayoutParams().height = 0;
             buttonYes.setText(getString(R.string.button_ok));
             setMyOnClickListener(buttonYes, null);
 
         } else {
+            setMessage(view, getString(messageFixProblemsId));
             LinearLayout problemList = view.findViewById(R.id.dialog_multi_fix_problem_list);
             for (EProblem problem : problems)
                 problemList.addView(new DialogButtonProblem(

@@ -1,7 +1,11 @@
 package smartloc.globals.utils;
 
+import org.jetbrains.annotations.Nullable;
+
+import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.Date;
+import java.util.Locale;
 
 import javax.inject.Inject;
 
@@ -57,4 +61,31 @@ public class UtilsTime {
 //        // TODO implement it
 //        // TODO: restore => throw MException.getCompositeTo(EProdException.NOT_IMPLEMENTED_METHOD, TAG);
 //    }
+
+    public String secondsToTimestampString(long timestampSeconds) {
+        return new SimpleDateFormat("yyyy-MM-dd HH:mm:ss z", Locale.getDefault())
+                .format(new Date(timestampSeconds * 1000L));
+    }
+
+    public String stringRoundDaysHrsMinutes(@Nullable Long seconds) {
+        if (seconds == null)
+            return "";
+
+        final long minute = 60;
+        final long hour = minute * 60;
+        final long day = hour * 24;
+
+        long minutes = seconds % day % hour / minute;
+        long hours = seconds % day / hour;
+        long days = seconds / day;
+
+        if (days > 0)
+            return days + " days" + ", " + hours + " hours";
+
+        else if (hours > 0)
+            return hours + " hours" + ", " + minutes + " minutes";
+
+        else
+            return minutes + " minutes";
+    }
 }

@@ -53,12 +53,86 @@
 
             </LinearLayout>
 
-            <!-- DIALOGS-->
+
+            <!-- DIALOGS SPECIALIZED -->
+            <TextView
+                android:id="@+id/dbg_dialogs_loc_tracker"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Dialogs - SPECIALIZED" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+                <Button
+                    android:id="@+id/but_info_auth_status"
+                    style="@style/but_debug"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:onClick="buttonShowAuthProgres"
+                    android:text="dialog:\nShow Auth Progres" />
+                <Button
+                    android:id="@+id/but_info_server_status_ok"
+                    style="@style/but_debug"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:onClick="buttonInfoServerStatusOk"
+                    android:text="dialog:\nInfo Serv Status OK" />
+            </LinearLayout>
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+                <Button
+                    android:id="@+id/but_info_auth_status_out"
+                    style="@style/but_debug"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:onClick="buttonInfoServerStatusOut"
+                    android:text="dialog:\nShow Auth Progres OUT" />
+                <Button
+                    android:id="@+id/but_info_server_status_long"
+                    style="@style/but_debug"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:onClick="buttonInfoServerStatusLongOut"
+                    android:text="dialog:\nInfo Serv Status LONG OUT" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+                <Button
+                    android:id="@+id/but_loc_tracker_start"
+                    style="@style/but_debug"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:onClick="buttonLocTrackerStartOnClick"
+                    android:text="dialog:\nLoc Tracker Start" />
+                <Button
+                    android:id="@+id/but_loc_tracker_stop"
+                    style="@style/but_debug"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:onClick="buttonLocTrackerStopOnClick"
+                    android:text="dialog:\nLoc Tracker Stop" />
+            </LinearLayout>
+
+
+            <!-- DIALOGS MISC -->
             <TextView
                 android:id="@+id/dbg_dialogs"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Dialogs" />
+                android:text="Dialogs MISCELLANEOUS" />
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -235,50 +309,6 @@
                     android:layout_weight="1"
                     android:onClick="buttonInfoZeroCurrOrdersClick"
                     android:text="dialog:\nInfo Zero Curr Ord" />
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal">
-                <Button
-                    android:id="@+id/but_info_auth_status"
-                    style="@style/but_debug"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1"
-                    android:onClick="buttonShowAuthProgres"
-                    android:text="dialog:\nShow Auth Progres" />
-                <Button
-                    android:id="@+id/but_info_server_status"
-                    style="@style/but_debug"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1"
-                    android:onClick="buttonInfoServerStatusClick"
-                    android:text="dialog:\nInfo Serv Status" />
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal">
-                <Button
-                    android:id="@+id/but_loc_tracker_start"
-                    style="@style/but_debug"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1"
-                    android:onClick="buttonLocTrackerStartOnClick"
-                    android:text="dialog:\nLocTrackerStart" />
-                <Button
-                    android:id="@+id/but_loc_tracker_stop"
-                    style="@style/but_debug"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1"
-                    android:onClick="buttonLocTrackerStopOnClick"
-                    android:text="dialog:\nLocTrackerStop" />
             </LinearLayout>
 <!--            <LinearLayout-->
 <!--                android:layout_width="match_parent"-->

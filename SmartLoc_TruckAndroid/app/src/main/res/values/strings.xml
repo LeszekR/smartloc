@@ -100,7 +100,7 @@
     <string name="button_next">Next</string>
     <string name="button_back">Back</string>
     <string name="button_close_window">Close window</string>
-    <string name="button_close_window_smartloc_continues">Close only window\nbut continue connecting...</string>
+    <string name="button_close_window_smartloc_continues">Close this window\n(SmartLoc will continue connecting...)</string>
     <string name="button_dont_exit">Do NOT quit</string>
     <string name="button_exit">Exit</string>
     <string name="button_quit_smartloc">Quit SmartLoc</string>
@@ -259,12 +259,20 @@
     <!-- DIALOG MESSAGES -->
     <string name="dialog_problems_auth">Password needs to be received from server but to make it possible you must fix the following problems:</string>
     <string name="dialog_problems_auth_ok">Server connection is now established.</string>
+    <!-- .......................................................................... -->
     <string name="dialog_problems_files">To add photo from gallery now you must fix the following  problems:</string>
     <string name="dialog_problems_files_ok">You can now add photo from gallery</string>
+    <!-- .......................................................................... -->
     <string name="dialog_problems_camera">To add new photo now you must fix the following  problems:</string>
     <string name="dialog_problems_camera_ok">Problems fixed - you can now add new photo.</string>
+    <!-- .......................................................................... -->
     <string name="dialog_problems_network">SmarLoc needs network to communicate with server but it is off because of the following problems:</string>
     <string name="dialog_problems_network_ok">Problems fixed, network is available now.</string>
+    <!-- .......................................................................... -->
+    <string name="dialog_problems_server_out">Server is unreachable.\nFix the following problems:</string>
+    <string name="dialog_problems_server_out_long">Server has been unreachable now for\n   ~.\n\nYou may have pending messages.\n\nFix the following problems:</string>
+    <string name="dialog_problems_server_ok">Server connection is OK</string>
+    <!-- .......................................................................... -->
     <string name="dialog_info_zero_curr_orders">You have no current order.</string>
     <string name="dialog_info_cant_copy_unread_order">To be able to copy coords read the whole order first.</string>
     <string name="dialog_problem_camera_permissions">To add new photo you must grant permissions:</string>
