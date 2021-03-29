@@ -11,7 +11,6 @@ import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.core.util.Consumer;
 import lombok.Getter;
 import smartloc.features.tracking.controller.LocActivator;
 import smartloc.features.tracking.controller.TrackingAutoActivator;
@@ -86,15 +85,15 @@ public class Dialogs {
     // TODO test when queue NOT empty
     //  - dialog is NOT shown immediately
     //  - is shown when all previous dialogs have been shown and dismissed
-    private void scheduleDialog(@NonNull DialogFrag dialogFrag, boolean highPriority) {
-         if (isScheduledAlready(dialogFrag))
+    private void scheduleDialog(boolean priority, @NotNull DialogFrag dialogFrag) {
+        if (isScheduledAlready(dialogFrag))
             return;
 
         if (isDialogQueueEmpty()) {
             dialogShowingNow = dialogFrag;
             dialogFrag.showDialog();
 
-        } else if (highPriority) {
+        } else if (priority) {
             ArrayDeque<DialogFrag> deque = new ArrayDeque<>(dialogQueue);
             dialogQueue.clear();
             dialogQueue.add(dialogFrag);
@@ -111,17 +110,18 @@ public class Dialogs {
         return false;
     }
 
-    private void scheduleDialogLast(@NonNull DialogFrag dialogFrag) {
-        scheduleDialog(dialogFrag, false);
+    private void scheduleDialogLAST(@NonNull DialogFrag dialogFrag) {
+        scheduleDialog(false, dialogFrag);
     }
 
-    private void scheduleDialogFirst(@NonNull DialogFrag dialogFrag) {
-        scheduleDialog(dialogFrag, true);
+    private void scheduleDialogFIRST(@NonNull DialogFrag dialogFrag) {
+        scheduleDialog(true, dialogFrag);
     }
 
     /**
      * When {@link Info} needs to stop previously scheduled dialog. If such dialog is not found
      * then it will not affect <tt>dialogQueue</tt>.
+     *
      * @param dialogClass class of dialog that no longer needs to be shown
      */
     public void dropDialog(Class<?> dialogClass) {
@@ -137,7 +137,7 @@ public class Dialogs {
      * its problem(s) has been fixed - in {@link DialogFrag#showDialog()}.
      * <br>
      *
-     * @see a_DialogFrag_AskProblemMultiFix#a_DialogFrag_AskProblemMultiFix(Main, AppState, Dialogs, ProblemFixer, Consumer, Callable, int, int, ProblemArr)
+     * @see a_DialogFrag_Problems_AskFix#a_DialogFrag_Problems_AskFix(Main, AppState, Dialogs, ProblemFixer, Runnable, Callable, int, int, ProblemArr)
      * @see a_DialogFrag_AskProblemSingleFix#a_DialogFrag_AskProblemSingleFix(Main, AppState, Dialogs, ProblemFixer, EProblem, Callable, boolean)
      */
     public synchronized void showNextDialog() {
@@ -154,51 +154,161 @@ public class Dialogs {
     // INFO DIALOGS
     // =============================================================================================
     public synchronized void cantCopyFromUnreadOrd() {
-        scheduleDialogLast(new a_DialogFrag_InfoMessage(main, appState, this,
+        scheduleDialogLAST(new a_DialogFrag_InfoMessage(main, appState, this,
                 R.string.dialog_info_cant_copy_unread_order));
     }
 
     public synchronized void infoZeroCurrOrders() {
-        scheduleDialogLast(new a_DialogFrag_InfoMessage(main, appState, this,
+        scheduleDialogLAST(new a_DialogFrag_InfoMessage(main, appState, this,
                 R.string.dialog_info_zero_curr_orders));
     }
 
     public synchronized void showAuthProgres() {
-        scheduleDialogLast(new a_DialogFrag_ProgressAuth(main, appState, this));
+        scheduleDialogLAST(new a_DialogFrag_ProgressAuth(main, appState, this));
     }
 
     public synchronized void infoServerStatus(@Nullable ProblemArr problems) {
-        scheduleDialogLast(new a_DialogFrag_InfoServerStatus(main, appState, this,
+        scheduleDialogLAST(new a_DialogFrag_Problems_ServerStatus(main, appState, this,
                 problemFixer, problems, reqsStorage, utilsTime));
+    }
+
+    public synchronized void repeatInfoServerStatus() {
+        infoServerStatus(null);
     }
 
 
     // TRACKING DIALOGS
     // =============================================================================================
     public synchronized void locTrackerStart() {
-        scheduleDialogLast(new a_DialogFrag_LocTrackerStart(main, appState, this,
+        scheduleDialogLAST(new a_DialogFrag_LocTrackerStart(main, appState, this,
                 eventReport, locActivator, trackingAutoActivator));
     }
 
     public synchronized void locTrackerStop() {
-        scheduleDialogLast(new a_DialogFrag_LocTrackerStop(main, appState, this,
+        scheduleDialogLAST(new a_DialogFrag_LocTrackerStop(main, appState, this,
                 eventReport, locActivator, trackingAutoActivator));
     }
 
-    public synchronized void askEnableTracking(@NotNull String txt, @Nullable ProblemArr problems, boolean butStop) {
-        scheduleDialogLast(new DialogFrag_AskEnableTracking(main, appState, this));
+    public synchronized void askEnableTracking(int messageFixProblemsId,
+                                               int messageAllFixedId,
+                                               boolean butStop,
+                                               @Nullable ProblemArr problems) {
+
+        // We store custom elements of this dialog in reqsStorage because some problem fixes
+        // navigate the user to Settings. While Settings are on the screen the app can get killed.
+        // Since DialogFrag_MultiProblem calls itself back to front after a fix (see docs and code there)
+        // we want to make sure that custom message and cancel-button requirement are observed
+        // while we must not depend on RAM holding the params.
+        reqsStorage.saveAskTrackingMsgId_FixProblems(messageFixProblemsId);
+        reqsStorage.saveAskTrackingMsgId_AllFixed(messageAllFixedId);
+        reqsStorage.saveAskTrackingShowCancel(butStop);
+
+        scheduleDialogLAST(new DialogFrag_Problems_EnableTracking(main, appState, this,
+                problemFixer, messageFixProblemsId, messageAllFixedId, butStop, problems));
     }
+
+    public void repeatAskEnableTracking() {
+        // We store custom elements of this dialog in reqsStorage because some problem fixes
+        // navigate the user to Settings. While Settings are on the screen the app can get killed.
+        // Since DialogFrag_MultiProblem calls itself back to front after a fix (see docs and code there)
+        // we want to make sure that custom message and cancel-button requirement are observed
+        // while we must not depend on RAM holding the params.
+        Integer messageFixProblemsId = reqsStorage.readAskTrackingMsgId_FixProblems();
+        Integer messageAllFixedId = reqsStorage.readAskTrackingMsgId_AllFixed();
+        boolean withCancelButton = reqsStorage.isAskTrackingCancelButton();
+
+        assert messageFixProblemsId != null;
+        assert messageAllFixedId != null;
+
+        scheduleDialogFIRST(new DialogFrag_Problems_EnableTracking(main, appState, this,
+                problemFixer, messageFixProblemsId, messageAllFixedId, withCancelButton, null));
+    }
+
+
+    // DIALOGS ASKING FOR MULTI PROBLEMS FIX
+    // =============================================================================================
+    public synchronized void askEnableNetwork(@Nullable ProblemArr problems) {
+        scheduleAskEnableNetwork(false, problems);
+    }
+
+    public void repeatAskEnableNetwork() {
+        scheduleAskEnableNetwork(true, null);
+    }
+
+    private void scheduleAskEnableNetwork(boolean priority, @Nullable ProblemArr problems) {
+        scheduleProblemMultiFix(priority,
+                problems,
+                R.string.dialog_problems_network,
+                R.string.dialog_problems_network_ok,
+                this::repeatAskEnableNetwork,
+                appState::checkForNetwork);
+    }
+
+    // ---------------------------------------------------------------------------------------------
+    public synchronized void askEnableCamera(@Nullable ProblemArr problems) {
+        scheduleAskEnableCamera(false, problems);
+    }
+
+    public void repeatAskEnableCamera() {
+        scheduleAskEnableCamera(true, null);
+    }
+
+    private void scheduleAskEnableCamera(boolean priority, @Nullable ProblemArr problems) {
+        scheduleProblemMultiFix(priority,
+                problems,
+                R.string.dialog_problems_camera,
+                R.string.dialog_problems_camera_ok,
+                this::repeatAskEnableCamera,
+                appState::checkForCamera);
+    }
+
+    // ---------------------------------------------------------------------------------------------
+    public synchronized void askEnableGallery(@Nullable ProblemArr problems) {
+        scheduleAskEnableGallery(false, problems);
+    }
+
+    public void repeatAskEnableGallery() {
+        scheduleAskEnableGallery(true, null);
+    }
+
+    private void scheduleAskEnableGallery(boolean priority, @Nullable ProblemArr problems) {
+        scheduleProblemMultiFix(priority,
+                problems,
+                R.string.dialog_problems_files,
+                R.string.dialog_problems_files_ok,
+                this::repeatAskEnableGallery,
+                appState::checkForFiles);
+    }
+
+    // ---------------------------------------------------------------------------------------------
+    public synchronized void askEnableAuth(@Nullable ProblemArr problems) {
+        scheduleAskEnableAuth(false, problems);
+    }
+
+    public void repeatAskEnableAuth() {
+        scheduleAskEnableAuth(true, null);
+    }
+
+    private void scheduleAskEnableAuth(boolean priority, @Nullable ProblemArr problems) {
+        scheduleProblemMultiFix(priority,
+                problems,
+                R.string.dialog_problems_auth,
+                R.string.dialog_problems_auth_ok,
+                this::repeatAskEnableAuth,
+                appState::checkForAuth);
+    }
+
 
 
     // DIALOGS ASKING FOR DECISION OR PROBLEMS FIX
     // =============================================================================================
     public synchronized void askRodo() {
-        scheduleDialogLast(new a_DialogFrag_AskRodo(main, appState, this,
+        scheduleDialogLAST(new a_DialogFrag_AskRodo(main, appState, this,
                 reqsStorage));
     }
 
     public synchronized void askPhoneNo() {
-        scheduleDialogLast(new a_DialogFrag_AskPhoneNo(main, appState, this,
+        scheduleDialogLAST(new a_DialogFrag_AskPhoneNo(main, appState, this,
                 reqsStorage));
         // TODO after PHONE-NO first-time save | change saved-No to new number => immediately call AuthChecker
         //  to get new Firebase and password. Do NOT rely on MainLoop.checkRequirements() with this
@@ -217,38 +327,6 @@ public class Dialogs {
                 appState::isGoogleOn);
     }
 
-    public synchronized void askEnableNetwork(@Nullable ProblemArr problems) {
-        scheduleProblemMultiFix(problems,
-                R.string.dialog_problems_network,
-                R.string.dialog_problems_network_ok,
-                this::askEnableNetwork,
-                appState::checkForNetwork);
-    }
-
-    public synchronized void askEnableCamera(@Nullable ProblemArr problems) {
-        scheduleProblemMultiFix(problems,
-                R.string.dialog_problems_camera,
-                R.string.dialog_problems_camera_ok,
-                this::askEnableCamera,
-                appState::checkForCamera);
-    }
-
-    public synchronized void askEnableGallery(@Nullable ProblemArr problems) {
-        scheduleProblemMultiFix(problems,
-                R.string.dialog_problems_files,
-                R.string.dialog_problems_files_ok,
-                this::askEnableGallery,
-                appState::checkForFiles);
-    }
-
-    public synchronized void askEnableAuth(@Nullable ProblemArr problems) {
-        scheduleProblemMultiFix(problems,
-                R.string.dialog_problems_auth,
-                R.string.dialog_problems_auth_ok,
-                this::askEnableAuth,
-                appState::checkForAuth);
-    }
-
     public synchronized void askPermissionsAll() {
         scheduleProblemSingleFix(
                 PERMISSIONS_ANY_OFF,
@@ -256,22 +334,25 @@ public class Dialogs {
     }
 
     public synchronized void askDoExit() {
-        scheduleDialogLast(new a_DialogFrag_AskDoExit(main, appState, this));
+        scheduleDialogLAST(new a_DialogFrag_AskDoExit(main, appState, this));
     }
 
     public synchronized void askDoNotExit() {
-        scheduleDialogLast(new a_DialogFrag_AskDoNotExit(main, appState, this));
+        scheduleDialogLAST(new a_DialogFrag_AskDoNotExit(main, appState, this));
     }
 
+
+    // TU PRZERWAŁEM TODO correct javadoc - now multifix shows positive message on null-problems
+    //                  possibly - make showing positive message an option? by passing null messageId?
 
     /**
      * Can be called by <tt>Dialogs</tt> :
      * <ul>
      *     <li>immediately - when <tt>dialogQueue</tt> is empty; in such a case
-     *     {@link a_DialogFrag_AskProblemMultiFix}, will show not-null {@link EProblem} list
+     *     {@link a_DialogFrag_Problems_AskFix}, will show not-null {@link EProblem} list
      *     passed here,</li>
      *     <li>with some delay - when the <tt>dialogQueue</tt> is not empty; in such a case
-     *     <tt>null problems</tt> will be passed here and {@link a_DialogFrag_AskProblemMultiFix} will check
+     *     <tt>null problems</tt> will be passed here and {@link a_DialogFrag_Problems_AskFix} will check
      *     again before showing the list of problems, and will either show current list of problems
      *     or not show at all if the list is empty
      *     by then.</li>
@@ -280,25 +361,60 @@ public class Dialogs {
      * @param problems {@link EProblem}s found by object calling <tt>Dialogs.askEnableAuth()</tt>;
      *                 <tt>null</tt> if this <tt>dialogQueue</tt> is not empty
      *                 <br><br>
-     * @see a_DialogFrag_AskProblemMultiFix#a_DialogFrag_AskProblemMultiFix(Main, AppState, Dialogs, ProblemFixer, Consumer, Callable, int, int, ProblemArr)
+     * @see a_DialogFrag_Problems_AskFix#a_DialogFrag_Problems_AskFix(Main, AppState, Dialogs, ProblemFixer, Runnable, Callable, int, int, ProblemArr)
      */
     private void scheduleProblemMultiFix(
+            boolean priority,
             @Nullable ProblemArr problems,
             int messageFixProblemsId,
             int messageAllFixedId,
-            @NotNull Consumer<ProblemArr> parentDialogCall,
+            @NotNull Runnable parentDialogCall,
             @NotNull Callable<ProblemArr> checkProblemsCall) {
 
+        // see javadoc for this method for "why"
         if (!isDialogQueueEmpty())
             problems = null;
 
-        scheduleDialogLast(new a_DialogFrag_AskProblemMultiFix(
-                main, appState, this, problemFixer,
-                parentDialogCall, checkProblemsCall,
-                messageFixProblemsId, messageAllFixedId,
-                problems
-        ));
+        scheduleDialog(
+                priority,
+                new a_DialogFrag_Problems_AskFix(
+                        main, appState, this, problemFixer,
+                        parentDialogCall, checkProblemsCall,
+                        messageFixProblemsId, messageAllFixedId,
+                        problems
+                ));
     }
+
+//    /**
+//     * Show the {@link a_DialogFrag_Problems_AskFix} again on return
+//     * from {@link DialogButtonProblem#fixOnClick()} - only to be used for this purpose.
+//     * <p>
+//     * Will reopen just shown {@link a_DialogFrag_Problems_AskFix} and force it to check its
+//     * current list of {@link EProblem}s.
+//     * <p><br>
+//     * Reason: <tt>DialogFrag_AskProblemMultiFix</tt> should show back once the user fixes one of
+//     * the {@link EProblem}s on the list we need to provide way to recall it.
+//     * <br>Once all problems have been fixed the dialog will only show success message for the user
+//     * to know that they can proceed with whatever caused showing this list of problems.
+//     * @param messageFixProblemsId Some of {@link a_DialogFrag_Problems_AskFix} inheriting classes
+//     *                             may need customized messages or other elements (e.g.
+//     *                            {@link DialogFrag_Problems_EnableTracking}, hence we need to save the
+//     *                             custom elements in phone storage and restore them to show
+//     *                             the dialog back with the desired message and layout.
+//     */
+//    private void repeatProblemMultiFix(
+//            @NotNull Runnable parentDialogCall,
+//            @NotNull Callable<ProblemArr> checkProblemsCall) {
+//        int messageFixProblemsId;
+//        int messageAllFixedId;
+//
+//        scheduleDialogFIRST(new a_DialogFrag_Problems_AskFix(
+//                main, appState, this, problemFixer,
+//                parentDialogCall, checkProblemsCall,
+//                messageFixProblemsId, messageAllFixedId,
+//                null
+//        ));
+//    }
 
     /**
      * Can be called by <tt>Dialogs</tt> :
@@ -318,7 +434,7 @@ public class Dialogs {
             @NotNull EProblem problem,
             @NotNull Callable<Boolean> isProblemFixedCall) {
 
-        scheduleDialogLast(new a_DialogFrag_AskProblemSingleFix(
+        scheduleDialogLAST(new a_DialogFrag_AskProblemSingleFix(
                 main, appState, this, problemFixer,
                 problem, isProblemFixedCall, !isDialogQueueEmpty()
         ));
@@ -332,7 +448,7 @@ public class Dialogs {
     // OLD METHODS - REVIEW THEM
     // ==============================================================================================
 //    public synchronized void showTurnOnGps() {
-//        scheduleDialogLast(TurnOnGps);
+//        scheduleDialogLAST(TurnOnGps);
 //    }
 //
 //    private void askTurnOnGps() {
@@ -396,7 +512,7 @@ public class Dialogs {
 ////                null,
 ////                getString(R.string.button_ok));
 //
-//        dialogFragFactory.scheduleDialogLast(
+//        dialogFragFactory.scheduleDialogLAST(
 //                fragmentActivity,
 //                "NETWORK_ERROR_DIALOG",
 //                message,

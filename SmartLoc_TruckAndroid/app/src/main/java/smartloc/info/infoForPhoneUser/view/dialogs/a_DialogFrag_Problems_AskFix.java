@@ -9,7 +9,6 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.concurrent.Callable;
 
-import androidx.core.util.Consumer;
 import smartloc.globals.components.problemList.ProblemArr;
 import smartloc.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.info.infoForPhoneUser.controller.problems.ProblemFixer;
@@ -20,16 +19,17 @@ import smartloc.utils.debugTools.DebugSettings;
 
 import static smartloc.info.infoForPhoneUser.view.dialogs.DialogParams.addButton;
 
-public class a_DialogFrag_AskProblemMultiFix extends DialogFrag {
+public class a_DialogFrag_Problems_AskFix extends DialogFrag {
 
     @NotNull protected final ProblemFixer problemFixer;
-    private final Consumer<ProblemArr> parentDialogCall;
+    private final Runnable parentDialogCall;
     @NotNull private final Callable<ProblemArr> checkProblemArrCall;
     private final int messageFixProblemsId;
     private final int messageAllFixedId;
     @Nullable protected ProblemArr problems;
 
     /**
+     * @param parentDialogCall
      * @param checkProblemArrCall should be {@link AppState}'s method that returns <tt>@Nullable ProblemArr</tt>
      *                            with {@link EProblem}s that this dialog is supposed to ask the user
      *                            to get fixed.
@@ -41,17 +41,16 @@ public class a_DialogFrag_AskProblemMultiFix extends DialogFrag {
      *                              will be called in {@link DialogFrag#onDestroy()} ),</li>
      *                              <li>will not show if all the problems have been fixed - instead
      *                              it will call <tt>Dialogs.showNextDialog()</tt> immediately.</li>
-     *                            </ul>
      */
-    public a_DialogFrag_AskProblemMultiFix(@NotNull Main main,
-                                           @NotNull AppState appState,
-                                           @NotNull Dialogs dialogs,
-                                           @NotNull ProblemFixer problemFixer,
-                                           @NotNull Consumer<ProblemArr> parentDialogCall,
-                                           @NotNull Callable<ProblemArr> checkProblemArrCall,
-                                           int messageFixProblemsId,
-                                           int messageAllFixedId,
-                                           @Nullable ProblemArr problems) {
+    public a_DialogFrag_Problems_AskFix(@NotNull Main main,
+                                        @NotNull AppState appState,
+                                        @NotNull Dialogs dialogs,
+                                        @NotNull ProblemFixer problemFixer,
+                                        @NotNull Runnable parentDialogCall,
+                                        @NotNull Callable<ProblemArr> checkProblemArrCall,
+                                        int messageFixProblemsId,
+                                        int messageAllFixedId,
+                                        @Nullable ProblemArr problems) {
 
         super(main, appState, dialogs);
         this.problemFixer = problemFixer;
@@ -92,7 +91,7 @@ public class a_DialogFrag_AskProblemMultiFix extends DialogFrag {
             LinearLayout problemList = view.findViewById(R.id.dialog_multi_fix_problem_list);
             for (EProblem problem : problems)
                 problemList.addView(new DialogButtonProblem(
-                        requireContext(), dialogs, problemFixer,
+                        requireContext(), problemFixer,
                         parentDialogCall, problem));
         }
     }

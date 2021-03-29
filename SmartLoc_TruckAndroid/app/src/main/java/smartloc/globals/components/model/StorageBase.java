@@ -31,7 +31,7 @@ public class StorageBase {
 
 
     /** CHECK IF ENTRY EXISTS */
-    protected boolean hasEntry(@NotNull Enum<?> key) {
+    public boolean hasEntry(@NotNull Enum<?> key) {
         return sharedPreferences.contains(key.name());
     }
 

@@ -34,17 +34,18 @@ abstract class DialogFrag extends DialogFragment {
      * set in xml).
      * <br><br>
      * If no custom <tt>layout</tt> is used in the implementation or the <tt>layout</tt> needs
-     * no such tweaking - implement the method just empty.
+     * no such tweaking - implement the method but leave it empty.
      * <br><br>
      * This method might be declared <tt>non-abstract</tt> but it is made <tt>abstract</tt> on purpose
-     * - to force developers to implement it (even empty) and this way learn that path to preparing
-     * custom views for their dialogs has already been built for them to use.
+     * - to force developers to implement it (even empty) and this way force them to learn that
+     * path to preparing their custom views for their dialogs has already been built for them to use.
      * <br>
      *
      * @param view Do NOT pass any {@link View} here - this <tt>View</tt> will be created automatically,
      *             with buttons set according to <tt>DialogParams</tt> (...in <tt>makeDialogParams()</tt>
      *             that you must implement...) and passed here automatically in <tt>onCreateView()</tt>.
-     * @param savedInstanceState will also be passed here automatically
+     * @param savedInstanceState do NOT ass anything here - {@link Bundle} provided by OS will be
+     *                           passed here automatically
      */
     abstract protected void prepViewCustom(@NotNull View view, Bundle savedInstanceState);
 

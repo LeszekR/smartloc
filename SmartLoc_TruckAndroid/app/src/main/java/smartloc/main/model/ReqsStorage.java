@@ -39,6 +39,9 @@ public class ReqsStorage extends StorageBase {
         RODO_AGREEMENT,
         FIRST_TIME_ASKING_PERMISSIONS,
         EVER_HAD_PASSWORD,
+        ASK_TRACKING_MESSAGE_FIX_PROBLEMS,
+        ASK_TRACKING_MESSAGE_ALL_FIXED,
+        ASK_TRACKING_SHOW_CANCEL_BUTTON
     }
 
     private final JsonEntry<LastNetworkRequestStatus> lastNetworkRequestStatusData;
@@ -167,6 +170,35 @@ public class ReqsStorage extends StorageBase {
 
     public boolean hasRodoInStorage() {
         return hasEntry(EReqsStorage.RODO_AGREEMENT);
+    }
+
+
+    /**
+     * LOC-TRACKER PROBLEMS DIALOG
+     */
+    // =============================================================================================
+    public void saveAskTrackingMsgId_FixProblems(int messageId) {
+        commitInt(EReqsStorage.ASK_TRACKING_MESSAGE_FIX_PROBLEMS, messageId);
+    }
+
+    public int readAskTrackingMsgId_FixProblems() {
+        return readInt(EReqsStorage.ASK_TRACKING_MESSAGE_FIX_PROBLEMS, 0);
+    }
+
+    public void saveAskTrackingMsgId_AllFixed(int messageId) {
+        commitInt(EReqsStorage.ASK_TRACKING_MESSAGE_ALL_FIXED, messageId);
+    }
+
+    public int readAskTrackingMsgId_AllFixed() {
+        return readInt(EReqsStorage.ASK_TRACKING_MESSAGE_ALL_FIXED, 0);
+    }
+
+    public void saveAskTrackingShowCancel(boolean showCancelButton) {
+        commitBool(EReqsStorage.ASK_TRACKING_SHOW_CANCEL_BUTTON, showCancelButton);
+    }
+
+    public boolean isAskTrackingCancelButton() {
+        return readBool(EReqsStorage.ASK_TRACKING_SHOW_CANCEL_BUTTON, false);
     }
 
 

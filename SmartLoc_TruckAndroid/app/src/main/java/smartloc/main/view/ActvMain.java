@@ -51,12 +51,11 @@ public class ActvMain extends BaseActivity {
     @Inject protected DebugSettings debugSettings;
 
 
-
     // ACTIVITY LIFE CYCLE
     //==============================================================================================
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-        ((Main)getApplicationContext()).appGraph.inject(this);
+        ((Main) getApplicationContext()).appGraph.inject(this);
         super.onCreate(savedInstanceState);
         addDebugButton();
         MyLog.v(LOG_TAG, "ActvMain created.");
@@ -155,17 +154,10 @@ public class ActvMain extends BaseActivity {
     }
 
     private void toggleTracking() {
-//        if (appState.isTrackingOn()) {
-//            trackingDialogFragment = new DlgLocTrackerStartFrag();
-//            trackingDialogFragment.setCancelable(false);
-//            trackingDialogFragment.setActivity(this);
-//            trackingDialogFragment.setRetainInstance(true);
-//            trackingDialogFragment.show(getSupportFragmentManager(), TRACKING_DIALOG_TAG);
-//        }
-//        else
-        if (!appState.isTrackingOn())
-            // TODO this is only TEMPORARY MOCK! the params here must be set properly in MainLoop
-            dialogs.askEnableTracking("", null, false);
+        if (appState.isTrackingOn())
+            dialogs.locTrackerStop();
+        else
+            dialogs.locTrackerStart();
     }
 
     private void addDebugButton() {

@@ -358,22 +358,21 @@ public class Main extends Application implements Application.ActivityLifecycleCa
         // RODO
         if (!appState.isRodoAccepted()) {
             locActivator.disableTracking();
-            if (activity != null)
+            if (appState.isAppVisible())
                 dialogs.askRodo();
             return true;
         }
 
         // CHECK IF GPS IS TURNED OFF
         if (!appState.isGpsOn()) {
-            if (activity != null)
-                // TODO this is only TEMPORARY MOCK! the params here must be set properly in MainLoop
-                dialogs.askEnableTracking("", null, false);
+            if (appState.isAppVisible())
+                dialogs.locTrackerStart();
             return true;
         }
 
         // PHONE NO
         if (reqsStorage.getPhoneNo() == null) {
-            if (activity != null)
+            if (appState.isAppVisible())
                 dialogs.askPhoneNo();
             return true;
         }

@@ -15,24 +15,24 @@ import smartloc.main.model.ReqsStorage;
 import smartloc.truckPhone.R;
 import smartloc.utils.debugTools.DebugSettings;
 
-public class a_DialogFrag_InfoServerStatus extends a_DialogFrag_AskProblemMultiFix {
+public class a_DialogFrag_Problems_ServerStatus extends a_DialogFrag_Problems_AskFix {
 
     private final ReqsStorage reqsStorage;
     private final UtilsTime utilsTime;
 
-    public a_DialogFrag_InfoServerStatus(@NotNull Main main,
-                                         @NotNull AppState appState,
-                                         @NotNull Dialogs dialogs,
-                                         @NotNull ProblemFixer problemFixer,
-                                         @Nullable ProblemArr problems,
-                                         @NotNull ReqsStorage reqsStorage,
-                                         @Nullable UtilsTime utilsTime) {
+    public a_DialogFrag_Problems_ServerStatus(@NotNull Main main,
+                                              @NotNull AppState appState,
+                                              @NotNull Dialogs dialogs,
+                                              @NotNull ProblemFixer problemFixer,
+                                              @Nullable ProblemArr problems,
+                                              @NotNull ReqsStorage reqsStorage,
+                                              @Nullable UtilsTime utilsTime) {
 
         super(main,
                 appState,
                 dialogs,
                 problemFixer,
-                dialogs::infoServerStatus,
+                dialogs::repeatInfoServerStatus,
                 appState::checkForServer,
                 R.string.dialog_problems_server_out,
                 R.string.dialog_problems_server_ok,

@@ -8,18 +8,37 @@ import org.jetbrains.annotations.NotNull;
 import androidx.annotation.Nullable;
 import smartloc.exceptions.EProdException;
 import smartloc.exceptions.MException;
+import smartloc.globals.components.problemList.ProblemArr;
 import smartloc.info.infoForPhoneUser.controller.problems.EProblem;
+import smartloc.info.infoForPhoneUser.controller.problems.ProblemFixer;
 import smartloc.main.controller.main.AppState;
 import smartloc.main.controller.main.Main;
 
-public class DialogFrag_AskEnableTracking extends DialogFrag {
+public class DialogFrag_Problems_EnableTracking extends a_DialogFrag_Problems_AskFix {
 
-    public DialogFrag_AskEnableTracking(
+    private boolean withCancelButton;
+
+    public DialogFrag_Problems_EnableTracking(
             @NotNull Main main,
             @NotNull AppState appState,
-            @NotNull Dialogs dialogs) {
+            @NotNull Dialogs dialogs,
+            @NotNull ProblemFixer problemFixer,
+            int messageFixProblemsId,
+            int messageAllFixedId,
+            boolean withCancelButton,
+            @Nullable ProblemArr problems) {
 
-        super(main, appState, dialogs);
+        super(main,
+                appState,
+                dialogs,
+                problemFixer,
+                dialogs::repeatAskEnableTracking,
+                appState::checkForTracking,
+                messageFixProblemsId,
+                messageAllFixedId,
+                problems);
+
+        this.withCancelButton = withCancelButton;
     }
 
     @NotNull

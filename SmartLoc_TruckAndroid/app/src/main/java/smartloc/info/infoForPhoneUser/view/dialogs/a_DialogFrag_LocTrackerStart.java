@@ -29,8 +29,7 @@ public class a_DialogFrag_LocTrackerStart extends a_DialogFrag_LocTracker {
     @Override
     protected DialogParams finishDialogParams(DialogParams.DialogParamsBuilder builder) {
         return builder
-                .message("")
-//                .message(getString(R.string.dialog_tracking_on_message))
+                .message("")   // exception fro the rule: here we do not need message - buttons say everything
                 .buttonYes(addButton(
                         getString(R.string.dialog_tracking_button_start_now),
                         v -> butStartNowOnClick()))

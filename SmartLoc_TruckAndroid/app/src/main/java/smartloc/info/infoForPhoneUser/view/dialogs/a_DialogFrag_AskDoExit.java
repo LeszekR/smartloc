@@ -35,7 +35,7 @@ public final class a_DialogFrag_AskDoExit extends DialogFrag {
                         null))
                 .buttonNo(addButton(
                         getString(R.string.button_quit_smartloc),
-                (a) -> main.exitWithLocationSave()))
+                        (a) -> main.exitWithLocationSave()))
                 .build();
     }
 
