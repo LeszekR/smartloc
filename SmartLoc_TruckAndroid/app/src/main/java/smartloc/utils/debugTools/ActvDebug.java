@@ -44,10 +44,13 @@ import smartloc.trySome.HttpsTester;
 
 import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.GOOGLE_MISSING;
 import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.GOOGLE_OFF;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.GPS_OFF;
 import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.HTTP_CONN_TIMEOUT;
 import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.HTTP_SERV_NOT_FOUND;
 import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.NETWORK_OFF;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.ORDER_ON_TRACKING_OFF;
 import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.PASSWORD_MISSING;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.PERMISSION_LOC_OFF;
 import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.PERMISSION_NET_OFF;
 import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.PERMISSION_SMS_OFF;
 import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.PHONE_MISSING;
@@ -57,6 +60,8 @@ import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.SERV_I
 import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.SERV_PASSWORD_REJECT;
 import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.SERV_PHONE_UNKNOWN_TO_SERVER;
 import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.SIGNAL_LOST;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.SWITCH_TO_GPS;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.TRACKING_OFF;
 
 
 @Singleton
@@ -147,15 +152,119 @@ public class ActvDebug extends BaseActivity {
     }
 
     public void buttonEnableTrackingClick(View view) {
-        // TODO pass some problems to the method
-        UtilStatic.showToast(this, "Method not implemented");
-//        dialogs.askEnableTracking("start", null, false);
+        DebugSettings.NO_PROBLEMS = true;
+        dialogs.askEnableTracking(
+                R.string.dialog_enable_tracking_you_have_order,
+                R.string.dialog_enable_tracking_all_fixed,
+                false,
+        null);
+        DebugSettings.NO_PROBLEMS = false;
+
+        dialogs.askEnableTracking(
+                R.string.dialog_enable_tracking_you_have_order,
+                R.string.dialog_enable_tracking_all_fixed,
+                false,
+                makeProblemArr(
+                        PERMISSION_LOC_OFF,
+                        RODO_DENIED,
+                        NETWORK_OFF,
+                        SIGNAL_LOST,
+                        ORDER_ON_TRACKING_OFF,
+                        TRACKING_OFF,
+                        GPS_OFF,
+                        SWITCH_TO_GPS
+                ));
+
+        dialogs.askEnableTracking(
+                R.string.dialog_enable_tracking_wont_start_until_fix,
+                R.string.dialog_enable_tracking_all_fixed,
+                false,
+                makeProblemArr(
+                        PERMISSION_LOC_OFF,
+                        RODO_DENIED,
+                        ORDER_ON_TRACKING_OFF,
+                        TRACKING_OFF,
+                        GPS_OFF
+                ));
+
+        dialogs.askEnableTracking(
+                R.string.dialog_enable_tracking_smartloc_needs_location,
+                R.string.dialog_enable_tracking_all_fixed,
+                false,
+                makeProblemArr(
+                        PERMISSION_LOC_OFF,
+                        RODO_DENIED,
+                        NETWORK_OFF,
+                        SWITCH_TO_GPS
+                ));
+
+        dialogs.askEnableTracking(
+                R.string.dialog_enable_tracking_on_but_doesnt_work,
+                R.string.dialog_enable_tracking_all_fixed,
+                false,
+                makeProblemArr(
+                        TRACKING_OFF,
+                        GPS_OFF,
+                        SWITCH_TO_GPS
+                ));
     }
 
     public void buttonEnableTrackingHasStopClick(View view) {
-        // TODO pass some problems to the method
-        UtilStatic.showToast(this, "Method not implemented");
-//        dialogs.askEnableTracking("start", null, true);
+        DebugSettings.NO_PROBLEMS = true;
+        dialogs.askEnableTracking(
+                R.string.dialog_enable_tracking_you_have_order,
+                R.string.dialog_enable_tracking_all_fixed,
+                false,
+                null);
+        DebugSettings.NO_PROBLEMS = false;
+
+        dialogs.askEnableTracking(
+                R.string.dialog_enable_tracking_you_have_order,
+                R.string.dialog_enable_tracking_all_fixed,
+                true,
+                makeProblemArr(
+                        PERMISSION_LOC_OFF,
+                        RODO_DENIED,
+                        NETWORK_OFF,
+                        SIGNAL_LOST,
+                        ORDER_ON_TRACKING_OFF,
+                        TRACKING_OFF,
+                        GPS_OFF,
+                        SWITCH_TO_GPS
+                ));
+
+        dialogs.askEnableTracking(
+                R.string.dialog_enable_tracking_wont_start_until_fix,
+                R.string.dialog_enable_tracking_all_fixed,
+                true,
+                makeProblemArr(
+                        PERMISSION_LOC_OFF,
+                        RODO_DENIED,
+                        ORDER_ON_TRACKING_OFF,
+                        TRACKING_OFF,
+                        GPS_OFF
+                ));
+
+        dialogs.askEnableTracking(
+                R.string.dialog_enable_tracking_smartloc_needs_location,
+                R.string.dialog_enable_tracking_all_fixed,
+                true,
+                makeProblemArr(
+                        PERMISSION_LOC_OFF,
+                        RODO_DENIED,
+                        NETWORK_OFF,
+                        SWITCH_TO_GPS
+                ));
+
+        dialogs.askEnableTracking(
+                R.string.dialog_enable_tracking_on_but_doesnt_work,
+                R.string.dialog_enable_tracking_all_fixed,
+                true,
+                makeProblemArr(
+                        TRACKING_OFF,
+                        GPS_OFF,
+                        SWITCH_TO_GPS
+                ));
     }
 
 

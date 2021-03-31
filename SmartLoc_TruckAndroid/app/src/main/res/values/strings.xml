@@ -283,5 +283,11 @@
     <string name="dialog_auth_password">Password</string>
     <string name="dialog_info_auth_in_progres">Smartloc is establishing connection with the server...\n\nYou may close this window - SmartLoc will continue. You can always check status of server connection by tapping server icon in top-right corner of the app.</string>
     <string name="dialog_auth_connected_succesfully">Smartloc has successfully connected to the server.</string>
+    <string name="dialog_enable_tracking_button_start_tracking">Keep tracking</string>
+    <string name="dialog_enable_tracking_you_have_order">You are carrying an order.\nTracking is obligatory during order drive.\n\nIt will not start until you fix the following problems:</string>
+    <string name="dialog_enable_tracking_wont_start_until_fix">When tracking starts it will not work until you fix the following problems:</string>
+    <string name="dialog_enable_tracking_smartloc_needs_location">SmartLoc needs to get your location, but it can\'t now.\n\nFix the following problems:</string>
+    <string name="dialog_enable_tracking_on_but_doesnt_work">Tracking is on but it will not work until you fix the following problems:</string>
+    <string name="dialog_enable_tracking_all_fixed">All problems fixed.\n\nYou can turn on tracking now.</string>
 
 </resources>

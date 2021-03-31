@@ -2,32 +2,31 @@ package smartloc.info.infoForPhoneUser.view.dialogs;
 
 import android.os.Bundle;
 import android.view.View;
+import android.widget.Button;
 
 import org.jetbrains.annotations.NotNull;
 
 import androidx.annotation.Nullable;
-import smartloc.exceptions.EProdException;
-import smartloc.exceptions.MException;
 import smartloc.globals.components.problemList.ProblemArr;
-import smartloc.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.info.infoForPhoneUser.controller.problems.ProblemFixer;
 import smartloc.main.controller.main.AppState;
 import smartloc.main.controller.main.Main;
+import smartloc.truckPhone.R;
 
-public class DialogFrag_Problems_EnableTracking extends a_DialogFrag_Problems_AskFix {
+import static smartloc.info.infoForPhoneUser.view.dialogs.DialogParams.addButton;
 
-    private boolean withCancelButton;
+public class DialogFrag_Problems_EnableTracking extends a_DialogFrag_Problems {
 
-    public DialogFrag_Problems_EnableTracking(
-            @NotNull Main main,
-            @NotNull AppState appState,
-            @NotNull Dialogs dialogs,
-            @NotNull ProblemFixer problemFixer,
-            int messageFixProblemsId,
-            int messageAllFixedId,
-            boolean withCancelButton,
-            @Nullable ProblemArr problems) {
+    private final boolean withButtonStopTracking;
 
+    public DialogFrag_Problems_EnableTracking(@NotNull Main main,
+                                              @NotNull AppState appState,
+                                              @NotNull Dialogs dialogs,
+                                              @NotNull ProblemFixer problemFixer,
+                                              int messageFixProblemsId,
+                                              @Nullable Integer messageAllFixedId,
+                                              boolean withButtonStopTracking,
+                                              @Nullable ProblemArr problems) {
         super(main,
                 appState,
                 dialogs,
@@ -38,27 +37,39 @@ public class DialogFrag_Problems_EnableTracking extends a_DialogFrag_Problems_As
                 messageAllFixedId,
                 problems);
 
-        this.withCancelButton = withCancelButton;
+        this.withButtonStopTracking = withButtonStopTracking;
     }
 
     @NotNull
     protected DialogParams makeDialogParams() {
-//        return DialogParams.builder(
-//                getString(R.string....))
-//                .buttonYes(addButton(
-//                        getString(R.string....),
-//                        ...)
-//                .build();
-        throw MException.get(EProdException.UNIMPLEMENTED_METHOD, "unimplemented");
+        DialogParams.DialogParamsBuilder builder = DialogParams.builder(
+                R.layout.dialog_problem_multi_fix,
+                getString(messageFixProblemsId))
+                .buttonYes(addButton(
+                        getString(R.string.button_cancel),
+                        null));
+
+        if (withButtonStopTracking)
+            builder.buttonCancel(addButton(
+                    getString(R.string.dialog_tracking_button_stop),
+                    v -> dialogs.locTrackerStop()));
+
+        return builder.build();
     }
+
+
     @Override
     protected void prepViewCustom(@NotNull View view, Bundle savedInstanceState) {
-        // does not need any special setting
-    }
+        if (problems != null)
+            return;
 
+        super.prepViewCustom(view, savedInstanceState);
 
+        ((Button) view.findViewById(R.id.dialog_button_yes))
+                .setText(withButtonStopTracking ?
+                        R.string.dialog_enable_tracking_button_start_tracking :
+                        R.string.button_ok);
 
-    private void dlgAskEnableTracking(@NotNull String txt, @Nullable EProblem[] problems, boolean withButStop) {
         //     if butStop
         //         ... add button Stop tracking to existing implementation …;
         //     … initially set button text: "Cancel"\;
@@ -89,6 +100,5 @@ public class DialogFrag_Problems_EnableTracking extends a_DialogFrag_Problems_As
 //        dialogFragFactory.setCancelable(true);
 ////            dialogFragFactory.setNegativeButtonListener(v -> dialogFragFactory.dismiss());
 //        dialogFragFactory.show(getSupportFragmentManager(), DIALOG_TURN_TRACKING_ON_TAG);
-
     }
 }

@@ -1,0 +1,142 @@
+package smartloc.info.infoForPhoneUser.view.dialogs;
+
+import android.os.Bundle;
+import android.view.View;
+import android.widget.LinearLayout;
+
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+
+import java.util.concurrent.Callable;
+
+import smartloc.globals.components.problemList.ProblemArr;
+import smartloc.info.infoForPhoneUser.controller.problems.EProblem;
+import smartloc.info.infoForPhoneUser.controller.problems.ProblemFixer;
+import smartloc.main.controller.main.AppState;
+import smartloc.main.controller.main.Main;
+import smartloc.truckPhone.R;
+import smartloc.utils.debugTools.DebugSettings;
+
+import static smartloc.info.infoForPhoneUser.view.dialogs.DialogParams.addButton;
+
+public class a_DialogFrag_Problems extends DialogFrag {
+
+    @NotNull protected final ProblemFixer problemFixer;
+    private final Runnable parentDialogCall;
+    @NotNull private final Callable<ProblemArr> checkProblemArrCall;
+    protected final int messageFixProblemsId;
+    @Nullable private final Integer messageAllFixedId;
+    @Nullable protected ProblemArr problems;
+
+    /**
+     * @param parentDialogCall    Method of {@link Dialogs} which shows this dialog. It is then passed
+     *                            to <tt>onClickListeners</tt> of the dialog {@link DialogButtonProblem}s
+     *                            and they call it in their  {@link DialogButtonProblem#fixOnClick()}.
+     *                            This way after fixing a problem this dialog comes back for the user
+     *                            to fix next problem (unless all problems have been fixed and
+     *                            <tt>messageAllFixedId==0</tt>, when the dialog will not show again)<br><br>
+     * @param checkProblemArrCall Method of {@link AppState} that returns <tt>@Nullable ProblemArr</tt>
+     *                            with {@link EProblem}s that this dialog is supposed to ask the user
+     *                            to get fixed.
+     *                            <br>By the time this dialog comes to front of {@link Dialogs#dialogQueue}
+     *                            and its {@link DialogFrag#showDialog()} is called it will call
+     *                            <tt>checkProblemArrCall.call()</tt> and:
+     *                            <ul>
+     *                              <li>if any of the problems persist - it will show with message for
+     *                              <tt>messageFixProblemsId</tt>  (and then {@link Dialogs#showNextDialog()}
+     *                              will be called in {@link DialogFrag#onDestroy()} ), </li>
+     *                              <li>if all the problems have been fixed - it will show with message
+     *                              for <tt>messageAllFixedId</tt>, unless <tt>messageAllFixedId==-1</tt>
+     *                              when it will not show at all  (and then  {@link Dialogs#showNextDialog()}
+     *                              will be called immediately)
+     *                            </ul?
+     * @param messageAllFixedId   If <tt>null</tt> then once all problems are fixed the dialog will
+     *                            NOT show.
+     *                            <p>If not <tt>null</tt> then onc all problems are fixed the dialog
+     *                            will show success message, which should tell the user that they
+     *                            can proceed with whatever they wanted to do, when this dialog appeared
+     *                            presenting them with problems to fix.
+     */
+    public a_DialogFrag_Problems(@NotNull Main main,
+                                 @NotNull AppState appState,
+                                 @NotNull Dialogs dialogs,
+                                 @NotNull ProblemFixer problemFixer,
+                                 @NotNull Runnable parentDialogCall,
+                                 @NotNull Callable<ProblemArr> checkProblemArrCall,
+                                 int messageFixProblemsId,
+                                 @Nullable Integer messageAllFixedId,
+                                 @Nullable ProblemArr problems) {
+
+        super(main, appState, dialogs);
+        this.problemFixer = problemFixer;
+        this.parentDialogCall = parentDialogCall;
+        this.checkProblemArrCall = checkProblemArrCall;
+        this.messageFixProblemsId = messageFixProblemsId;
+        this.messageAllFixedId = messageAllFixedId;
+        this.problems = problems;
+    }
+
+    @NotNull
+    protected DialogParams makeDialogParams() {
+        return DialogParams.builder(
+                R.layout.dialog_problem_multi_fix,
+                getString(messageFixProblemsId))
+                .buttonYes(addButton(
+                        getString(R.string.button_cancel),
+                        null))
+                .build();
+    }
+
+    @Override
+    protected void prepViewCustom(@NotNull View view, Bundle savedInstanceState) {
+
+        // here problems have just been refreshed in showDialog()
+        if (problems == null || DebugSettings.NO_PROBLEMS) {
+
+            // This must be taken care of in showDialog() here:
+            // if problems==null and messageAllFixedId==null the dialog should NOT show at all
+            assert messageAllFixedId != null;
+
+            setMessage(view, getString(messageAllFixedId));
+            view.findViewById(R.id.dialog_multi_fix_scrollview).getLayoutParams().height = 0;
+            buttonYes.setText(getString(R.string.button_ok));
+            setMyOnClickListener(buttonYes, null);
+
+        } else {
+            setMessage(view, getString(messageFixProblemsId));
+            LinearLayout problemList = view.findViewById(R.id.dialog_multi_fix_problem_list);
+            for (EProblem problem : problems)
+                problemList.addView(new DialogButtonProblem(
+                        requireContext(), problemFixer, parentDialogCall, problem));
+        }
+    }
+
+    @Override
+    public void showDialog() {
+        // 1. problems == null when this dialog has had to wait in Dialogs.dialogQueue. I such a
+        // case before it shows it must check the problems again, since the problem list may have
+        // changed or even no problems may be left unfixed.
+        //
+        // 2. This dialog also has to check problems when coming back to front after the user just
+        // fixed one of problems under this dialog buttons (see constructor's javadoc here)
+        //
+        if (problems == null)
+            refreshProblems();
+
+        if (problems == null && messageAllFixedId == null)
+            dialogs.showNextDialog();
+
+        else
+            super.show(
+                    appState.getCurrActivity().getSupportFragmentManager(),
+                    this.getClass().getSimpleName());
+    }
+
+    private void refreshProblems() {
+        try {
+            problems = checkProblemArrCall.call();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+}

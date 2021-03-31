@@ -15,7 +15,7 @@ import smartloc.main.model.ReqsStorage;
 import smartloc.truckPhone.R;
 import smartloc.utils.debugTools.DebugSettings;
 
-public class a_DialogFrag_Problems_ServerStatus extends a_DialogFrag_Problems_AskFix {
+public class a_DialogFrag_Problems_ServerStatus extends a_DialogFrag_Problems {
 
     private final ReqsStorage reqsStorage;
     private final UtilsTime utilsTime;
@@ -27,7 +27,6 @@ public class a_DialogFrag_Problems_ServerStatus extends a_DialogFrag_Problems_As
                                               @Nullable ProblemArr problems,
                                               @NotNull ReqsStorage reqsStorage,
                                               @Nullable UtilsTime utilsTime) {
-
         super(main,
                 appState,
                 dialogs,

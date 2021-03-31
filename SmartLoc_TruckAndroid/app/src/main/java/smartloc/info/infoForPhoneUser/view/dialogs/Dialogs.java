@@ -137,7 +137,7 @@ public class Dialogs {
      * its problem(s) has been fixed - in {@link DialogFrag#showDialog()}.
      * <br>
      *
-     * @see a_DialogFrag_Problems_AskFix#a_DialogFrag_Problems_AskFix(Main, AppState, Dialogs, ProblemFixer, Runnable, Callable, int, int, ProblemArr)
+     * @see a_DialogFrag_Problems#a_DialogFrag_Problems(Main, AppState, Dialogs, ProblemFixer, Runnable, Callable, int, Integer, ProblemArr)
      * @see a_DialogFrag_AskProblemSingleFix#a_DialogFrag_AskProblemSingleFix(Main, AppState, Dialogs, ProblemFixer, EProblem, Callable, boolean)
      */
     public synchronized void showNextDialog() {
@@ -197,8 +197,8 @@ public class Dialogs {
         // We store custom elements of this dialog in reqsStorage because some problem fixes
         // navigate the user to Settings. While Settings are on the screen the app can get killed.
         // Since DialogFrag_MultiProblem calls itself back to front after a fix (see docs and code there)
-        // we want to make sure that custom message and cancel-button requirement are observed
-        // while we must not depend on RAM holding the params.
+        // we want to make sure that custom message and cancel-button requirement are observed on the
+        // comeback, while we must not depend on RAM holding the params.
         reqsStorage.saveAskTrackingMsgId_FixProblems(messageFixProblemsId);
         reqsStorage.saveAskTrackingMsgId_AllFixed(messageAllFixedId);
         reqsStorage.saveAskTrackingShowCancel(butStop);
@@ -211,8 +211,8 @@ public class Dialogs {
         // We store custom elements of this dialog in reqsStorage because some problem fixes
         // navigate the user to Settings. While Settings are on the screen the app can get killed.
         // Since DialogFrag_MultiProblem calls itself back to front after a fix (see docs and code there)
-        // we want to make sure that custom message and cancel-button requirement are observed
-        // while we must not depend on RAM holding the params.
+        // we want to make sure that custom message and cancel-button requirement are observed on the
+        // comeback, while we must not depend on RAM holding the params.
         Integer messageFixProblemsId = reqsStorage.readAskTrackingMsgId_FixProblems();
         Integer messageAllFixedId = reqsStorage.readAskTrackingMsgId_AllFixed();
         boolean withCancelButton = reqsStorage.isAskTrackingCancelButton();
@@ -349,10 +349,10 @@ public class Dialogs {
      * Can be called by <tt>Dialogs</tt> :
      * <ul>
      *     <li>immediately - when <tt>dialogQueue</tt> is empty; in such a case
-     *     {@link a_DialogFrag_Problems_AskFix}, will show not-null {@link EProblem} list
+     *     {@link a_DialogFrag_Problems}, will show not-null {@link EProblem} list
      *     passed here,</li>
      *     <li>with some delay - when the <tt>dialogQueue</tt> is not empty; in such a case
-     *     <tt>null problems</tt> will be passed here and {@link a_DialogFrag_Problems_AskFix} will check
+     *     <tt>null problems</tt> will be passed here and {@link a_DialogFrag_Problems} will check
      *     again before showing the list of problems, and will either show current list of problems
      *     or not show at all if the list is empty
      *     by then.</li>
@@ -361,7 +361,7 @@ public class Dialogs {
      * @param problems {@link EProblem}s found by object calling <tt>Dialogs.askEnableAuth()</tt>;
      *                 <tt>null</tt> if this <tt>dialogQueue</tt> is not empty
      *                 <br><br>
-     * @see a_DialogFrag_Problems_AskFix#a_DialogFrag_Problems_AskFix(Main, AppState, Dialogs, ProblemFixer, Runnable, Callable, int, int, ProblemArr)
+     * @see a_DialogFrag_Problems#a_DialogFrag_Problems(Main, AppState, Dialogs, ProblemFixer, Runnable, Callable, int, Integer, ProblemArr)
      */
     private void scheduleProblemMultiFix(
             boolean priority,
@@ -377,7 +377,7 @@ public class Dialogs {
 
         scheduleDialog(
                 priority,
-                new a_DialogFrag_Problems_AskFix(
+                new a_DialogFrag_Problems(
                         main, appState, this, problemFixer,
                         parentDialogCall, checkProblemsCall,
                         messageFixProblemsId, messageAllFixedId,
@@ -386,17 +386,17 @@ public class Dialogs {
     }
 
 //    /**
-//     * Show the {@link a_DialogFrag_Problems_AskFix} again on return
+//     * Show the {@link a_DialogFrag_Problems} again on return
 //     * from {@link DialogButtonProblem#fixOnClick()} - only to be used for this purpose.
 //     * <p>
-//     * Will reopen just shown {@link a_DialogFrag_Problems_AskFix} and force it to check its
+//     * Will reopen just shown {@link a_DialogFrag_Problems} and force it to check its
 //     * current list of {@link EProblem}s.
 //     * <p><br>
 //     * Reason: <tt>DialogFrag_AskProblemMultiFix</tt> should show back once the user fixes one of
 //     * the {@link EProblem}s on the list we need to provide way to recall it.
 //     * <br>Once all problems have been fixed the dialog will only show success message for the user
 //     * to know that they can proceed with whatever caused showing this list of problems.
-//     * @param messageFixProblemsId Some of {@link a_DialogFrag_Problems_AskFix} inheriting classes
+//     * @param messageFixProblemsId Some of {@link a_DialogFrag_Problems} inheriting classes
 //     *                             may need customized messages or other elements (e.g.
 //     *                            {@link DialogFrag_Problems_EnableTracking}, hence we need to save the
 //     *                             custom elements in phone storage and restore them to show
@@ -408,7 +408,7 @@ public class Dialogs {
 //        int messageFixProblemsId;
 //        int messageAllFixedId;
 //
-//        scheduleDialogFIRST(new a_DialogFrag_Problems_AskFix(
+//        scheduleDialogFIRST(new a_DialogFrag_Problems(
 //                main, appState, this, problemFixer,
 //                parentDialogCall, checkProblemsCall,
 //                messageFixProblemsId, messageAllFixedId,
