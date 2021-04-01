@@ -12,7 +12,7 @@ import smartloc.truckPhone.R;
 
 import static smartloc.info.infoForPhoneUser.view.dialogs.DialogParams.addButton;
 
-public class DialogFrag_LocTrackerStart extends DialogFrag_LocTracker {
+public class DialogFrag_LocTrackerStart extends DialogFragBaseLocTracker {
 
     public DialogFrag_LocTrackerStart(
             @NotNull Main main,
@@ -24,6 +24,11 @@ public class DialogFrag_LocTrackerStart extends DialogFrag_LocTracker {
 
         super(main, appState, dialogs, eventReport,locActivator, trackingAutoActivator,
                 R.layout.dialog_tracking_start);
+    }
+
+    @Override
+    public boolean dismissWaitingBrothers() {
+        return true;
     }
 
     @Override

@@ -7,6 +7,7 @@ import android.widget.ProgressBar;
 
 import org.jetbrains.annotations.NotNull;
 
+import lombok.Getter;
 import smartloc.main.controller.main.AppState;
 import smartloc.main.controller.main.Main;
 import smartloc.main.controller.main.mainLoop.MainLoop;
@@ -31,10 +32,11 @@ import static smartloc.info.infoForPhoneUser.view.dialogs.DialogParams.addButton
  */
 public class DialogFrag_ProgressAuth extends DialogFragBase {
 
-    private ImageView iconFirebase;
-    private ProgressBar progressFirebase;
-    private ImageView iconPassword;
-    private ProgressBar progressPassword;
+    @Getter private ImageView iconFirebase;
+    @Getter private ProgressBar progressFirebase;
+    @Getter private ImageView iconPassword;
+    @Getter private ProgressBar progressPassword;
+
 
     public DialogFrag_ProgressAuth(
             @NotNull Main main,
@@ -42,6 +44,10 @@ public class DialogFrag_ProgressAuth extends DialogFragBase {
             @NotNull Dialogs dialogs) {
 
         super(main, appState, dialogs);
+    }
+    @Override
+    public boolean dismissWaitingBrothers() {
+        return false;
     }
 
     @Override
@@ -58,7 +64,8 @@ public class DialogFrag_ProgressAuth extends DialogFragBase {
 
     @Override
     protected void prepViewCustom(@NotNull View view, Bundle savedInstanceState) {
-        // TODO bind both widgets - Firebase and Password - with LiveData controlled by AuthenticationChecker
+        // TODO control icons and progress-bars from outside in line with actual progress of authentication process
+        //  => ? bind both widgets - Firebase and Password - with LiveData controlled by AuthenticationChecker
         //  or by appState.hasPassword() and appState.hasFirebase()
 
         iconFirebase = ((ImageView) view.findViewById(R.id.auth_firebase_icon));

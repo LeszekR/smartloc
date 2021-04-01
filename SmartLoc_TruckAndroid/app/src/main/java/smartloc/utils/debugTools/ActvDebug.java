@@ -157,14 +157,14 @@ public class ActvDebug extends BaseActivity {
         dialogs.askEnableTracking(
                 R.string.dialog_enable_tracking_you_have_order,
                 R.string.dialog_enable_tracking_all_fixed,
-                false,
-        null);
+                false, false,
+                null);
         DebugSettings.NO_PROBLEMS = false;
 
         dialogs.askEnableTracking(
                 R.string.dialog_enable_tracking_you_have_order,
                 R.string.dialog_enable_tracking_all_fixed,
-                false,
+                false, false,
                 makeProblemArr(
                         PERMISSION_LOC_OFF,
                         RODO_DENIED,
@@ -179,7 +179,7 @@ public class ActvDebug extends BaseActivity {
         dialogs.askEnableTracking(
                 R.string.dialog_enable_tracking_wont_start_until_fix,
                 R.string.dialog_enable_tracking_all_fixed,
-                false,
+                false, false,
                 makeProblemArr(
                         PERMISSION_LOC_OFF,
                         RODO_DENIED,
@@ -191,7 +191,7 @@ public class ActvDebug extends BaseActivity {
         dialogs.askEnableTracking(
                 R.string.dialog_enable_tracking_smartloc_needs_location,
                 R.string.dialog_enable_tracking_all_fixed,
-                false,
+                false, false,
                 makeProblemArr(
                         PERMISSION_LOC_OFF,
                         RODO_DENIED,
@@ -202,7 +202,7 @@ public class ActvDebug extends BaseActivity {
         dialogs.askEnableTracking(
                 R.string.dialog_enable_tracking_on_but_doesnt_work,
                 R.string.dialog_enable_tracking_all_fixed,
-                false,
+                false, false,
                 makeProblemArr(
                         TRACKING_OFF,
                         GPS_OFF,
@@ -211,18 +211,11 @@ public class ActvDebug extends BaseActivity {
     }
 
     public void buttonEnableTrackingHasStopClick(View view) {
-        DebugSettings.NO_PROBLEMS = true;
-        dialogs.askEnableTracking(
-                R.string.dialog_enable_tracking_you_have_order,
-                R.string.dialog_enable_tracking_all_fixed,
-                false,
-                null);
-        DebugSettings.NO_PROBLEMS = false;
 
         dialogs.askEnableTracking(
                 R.string.dialog_enable_tracking_you_have_order,
                 R.string.dialog_enable_tracking_all_fixed,
-                true,
+                true, false, 
                 makeProblemArr(
                         PERMISSION_LOC_OFF,
                         RODO_DENIED,
@@ -237,7 +230,7 @@ public class ActvDebug extends BaseActivity {
         dialogs.askEnableTracking(
                 R.string.dialog_enable_tracking_wont_start_until_fix,
                 R.string.dialog_enable_tracking_all_fixed,
-                true,
+                true, false, 
                 makeProblemArr(
                         PERMISSION_LOC_OFF,
                         RODO_DENIED,
@@ -249,7 +242,7 @@ public class ActvDebug extends BaseActivity {
         dialogs.askEnableTracking(
                 R.string.dialog_enable_tracking_smartloc_needs_location,
                 R.string.dialog_enable_tracking_all_fixed,
-                true,
+                true, false, 
                 makeProblemArr(
                         PERMISSION_LOC_OFF,
                         RODO_DENIED,
@@ -260,12 +253,21 @@ public class ActvDebug extends BaseActivity {
         dialogs.askEnableTracking(
                 R.string.dialog_enable_tracking_on_but_doesnt_work,
                 R.string.dialog_enable_tracking_all_fixed,
-                true,
+                true, false, 
                 makeProblemArr(
                         TRACKING_OFF,
                         GPS_OFF,
                         SWITCH_TO_GPS
                 ));
+
+        // should show as second dialog because of attr: showFirst=true
+        DebugSettings.NO_PROBLEMS = true;
+        dialogs.askEnableTracking(
+                R.string.dialog_enable_tracking_you_have_order,
+                R.string.dialog_enable_tracking_all_fixed,
+                false, true,
+                null);
+        DebugSettings.NO_PROBLEMS = false;
     }
 
 

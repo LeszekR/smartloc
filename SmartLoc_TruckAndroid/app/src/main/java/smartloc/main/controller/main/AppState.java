@@ -361,9 +361,6 @@ public class AppState {
                 problems.add(problem);
             }
 
-        if (problems == null)
-            return null;
-
         return problems;
     }
 

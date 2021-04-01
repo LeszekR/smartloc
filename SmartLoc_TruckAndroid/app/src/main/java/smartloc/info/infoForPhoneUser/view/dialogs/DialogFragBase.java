@@ -27,6 +27,37 @@ abstract class DialogFragBase extends DialogFragment {
     abstract protected DialogParams makeDialogParams();
 
     /**
+     * Tells {@link Dialogs#showNextDialog()} whether to remove other dialogs of this implementation
+     * class-type from <tt>Dialogs.dialogQueue</tt> that may have been put there waiting for showing
+     * and not show them at all.
+     * <br><br>
+     * (Method made <tt>abstract</tt> to force the developer to implement it and this way to learn
+     * the use of it. It could be just overloaded but then during the app lifetime some devs might not
+     * find out its existence and try and create unnecessary alternative solutions.)
+     * <br><br>
+     * EXAMPLE USES:
+     * <ul>
+     *     <li>In dialogs asking for fixing problems when such implementation of <tt>DialogFragBase</tt>
+     *     has just been shown and now it calls {@link Dialogs#showNextDialog()}, and ALL problems
+     *     it asked for fixing are fixed now - <tt>dismissWaitingBrothers</tt> should return <tt>true</tt>
+     *     because they would only confirm that the problem/problems is/are fixed, so showing them
+     *     time and again makes no sense now.</li>
+     *
+     *     <li>In dialogs asking for fixing problems when such implementation of <tt>DialogFragBase</tt>
+     *     has just been shown and now it calls {@link Dialogs#showNextDialog()}, and NOT ALL
+     *     problems it asked for fixing are fixed now - <tt>dismissWaitingBrothers</tt> should return
+     *     <tt>false</tt> because the user should be asked again to fix the problem/problems, so
+     *     the brother-dialogs should actually be shown.</li>
+     *
+     *     <li>Should return <tt>false</tt> for {@link DialogFrag_InfoMessage} on assumption that
+     *     various messages may be waiting for the user to see, and they should see them all,
+     *     regardless of the fact that they all represent the same <tt>DialogFragBase</tt>
+     *     implementation.</li>
+     * </ul>
+     */
+    abstract public boolean dismissWaitingBrothers();
+
+    /**
      * Allows customising the view defined in {@link DialogParams#layoutId}: setting listeners,
      * button texts and all. By default <tt>DialogFragBase</tt> only takes care of 3 standard buttons:
      * positive, negative and neutral (cancel). If any other widgets are defined in the layout -
@@ -41,9 +72,9 @@ abstract class DialogFragBase extends DialogFragment {
      * path to preparing their custom views for their dialogs has already been built for them to use.
      * <br>
      *
-     * @param view Do NOT pass any {@link View} here - this <tt>View</tt> will be created automatically,
-     *             with buttons set according to <tt>DialogParams</tt> (...in <tt>makeDialogParams()</tt>
-     *             that you must implement...) and passed here automatically in <tt>onCreateView()</tt>.
+     * @param view               Do NOT pass any {@link View} here - this <tt>View</tt> will be created automatically,
+     *                           with buttons set according to <tt>DialogParams</tt> (...in <tt>makeDialogParams()</tt>
+     *                           that you must implement...) and passed here automatically in <tt>onCreateView()</tt>.
      * @param savedInstanceState do NOT ass anything here - {@link Bundle} provided by OS will be
      *                           passed here automatically
      */

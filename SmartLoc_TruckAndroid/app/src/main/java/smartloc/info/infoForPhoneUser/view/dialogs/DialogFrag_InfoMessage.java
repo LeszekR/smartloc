@@ -25,20 +25,17 @@ public class DialogFrag_InfoMessage extends DialogFragBase {
         this.messageId = messageId;
     }
 
-    // TODO use below overrides to set custom layout
-//    @NotNull
-//    @Override
-//    public View onCreateView (@NotNull LayoutInflater inflater,
-//                              ViewGroup container,
-//                              Bundle savedInstanceState){
-//        return inflater.inflate(R.layout...[layout id].., container);
-//    }
-
-//    @NotNull
-//    @Override
-//    public Dialog onCreateDialog(Bundle savedInstanceState) {
-//        return new Dialog(appState.getCurrActivity());
-//    }
+    /**
+     * Always returns <tt>true</tt> because other <tt>DialogFrag_InfoMessages</tt> in
+     * {@link Dialogs#dialogQueue} usually will carry different messages to this one.
+     * <br><br>In case any of them happens to carry the same message as this one it will show it -
+     * preventing that does not seem worth coding effort since it is expected to be extremely rare.
+     * If it happens otherwise - refactor this.
+     */
+    @Override
+    public boolean dismissWaitingBrothers() {
+        return false;
+    }
 
     @NotNull
     protected DialogParams makeDialogParams() {

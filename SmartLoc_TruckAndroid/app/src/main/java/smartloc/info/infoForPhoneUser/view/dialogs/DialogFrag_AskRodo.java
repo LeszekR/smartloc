@@ -26,6 +26,11 @@ public class DialogFrag_AskRodo extends DialogFragBase {
     }
 
     @Override
+    public boolean dismissWaitingBrothers() {
+        return appState.isRodoAccepted();
+    }
+
+    @Override
     protected void prepViewCustom(@NotNull View view, Bundle savedInstanceState) {
         // does not need any special setting
     }

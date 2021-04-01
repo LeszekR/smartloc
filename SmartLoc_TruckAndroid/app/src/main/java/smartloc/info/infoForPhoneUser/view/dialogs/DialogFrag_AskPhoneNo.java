@@ -52,6 +52,11 @@ public class DialogFrag_AskPhoneNo extends DialogFragBase implements AdapterView
         loadCountryCodes();
     }
 
+    @Override
+    public boolean dismissWaitingBrothers() {
+        return appState.hasPhoneNo();
+    }
+
     @NotNull
     protected DialogParams makeDialogParams() {
         if (!appState.hasPhoneNo())

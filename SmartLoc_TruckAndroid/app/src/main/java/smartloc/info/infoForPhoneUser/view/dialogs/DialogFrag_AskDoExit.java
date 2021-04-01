@@ -40,6 +40,11 @@ public final class DialogFrag_AskDoExit extends DialogFragBase {
     }
 
     @Override
+    public boolean dismissWaitingBrothers() {
+        return true;
+    }
+
+    @Override
     protected void prepViewCustom(@NotNull View view, Bundle savedInstanceState) {
         // does not need any special setting
     }

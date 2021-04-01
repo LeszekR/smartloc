@@ -30,8 +30,8 @@ public class DialogFrag_Problems extends DialogFragBase {
 
     /**
      * @param parentDialogCall    Method of {@link Dialogs} which shows this dialog. It is then passed
-     *                            to <tt>onClickListeners</tt> of the dialog {@link ButtonProblem}s
-     *                            and they call it in their  {@link ButtonProblem#fixOnClick()}.
+     *                            to <tt>onClickListeners</tt> of the dialog {@link ProblemFixButton}s
+     *                            and they call it in their  {@link ProblemFixButton#fixOnClick()}.
      *                            This way after fixing a problem this dialog comes back for the user
      *                            to fix next problem (unless all problems have been fixed and
      *                            <tt>messageAllFixedId==0</tt>, when the dialog will not show again)<br><br>
@@ -76,6 +76,17 @@ public class DialogFrag_Problems extends DialogFragBase {
         this.problems = problems;
     }
 
+    /**
+     * This method should only be called in {@link Dialogs#showNextDialog()} what happens AFTER this
+     * dialog is closed.
+     * <br>By that time this dialog will have checked the state of its problems and its
+     * <tt>problems</tt> array will either be set to <tt>null</tt> or <tt>non-null</tt>.
+     */
+    @Override
+    public boolean dismissWaitingBrothers() {
+        return problems == null;
+    }
+
     @NotNull
     protected DialogParams makeDialogParams() {
         return DialogParams.builder(
@@ -106,7 +117,7 @@ public class DialogFrag_Problems extends DialogFragBase {
             setMessage(view, getString(messageFixProblemsId));
             LinearLayout problemList = view.findViewById(R.id.dialog_multi_fix_problem_list);
             for (EProblem problem : problems)
-                problemList.addView(new ButtonProblem(
+                problemList.addView(new ProblemFixButton(
                         requireContext(), problemFixer, parentDialogCall, problem));
         }
     }

@@ -13,7 +13,7 @@ import smartloc.main.controller.main.AppState;
 import smartloc.main.controller.main.Main;
 import smartloc.truckPhone.R;
 
-public abstract class DialogFrag_LocTracker extends DialogFragBase {
+public abstract class DialogFragBaseLocTracker extends DialogFragBase {
 
     /**
      * Do NOT pass a new <tt>DialogParams.DialogParamsBuilder</tt> here - it will be passed
@@ -36,7 +36,7 @@ public abstract class DialogFrag_LocTracker extends DialogFragBase {
     private final int layoutId;
 
 
-    public DialogFrag_LocTracker(
+    public DialogFragBaseLocTracker(
             @NotNull Main main,
             @NotNull AppState appState,
             @NotNull Dialogs dialogs,
