@@ -9,14 +9,14 @@ import smartloc.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.info.infoForPhoneUser.controller.problems.ProblemFixer;
 import smartloc.truckPhone.R;
 
-public class DialogButtonProblem extends androidx.appcompat.widget.AppCompatButton {
+public class ButtonProblem extends androidx.appcompat.widget.AppCompatButton {
 
     private final ProblemFixer problemFixer;
     private final Runnable parentDialogCall;
     private final EProblem problem;
 
 
-    public DialogButtonProblem(
+    public ButtonProblem(
             @NotNull Context context,
             @NotNull ProblemFixer problemFixer,
             @NotNull Runnable parentDialogCall,
@@ -38,10 +38,10 @@ public class DialogButtonProblem extends androidx.appcompat.widget.AppCompatButt
      * <ul>
      *     <li>first: will call {@link ProblemFixer#fix(EProblem)} to fix whatever the problem
      *     associated with <tt>this.problem,</tt></li>
-     *     <li>then, after fixing the problem: will show back its parent-{@link a_DialogFrag_Problems}
-     *     where this <tt>DialogButtonProblem</tt> was tapped - either to present the user with th
+     *     <li>then, after fixing the problem: will show back its parent-{@link DialogFrag_Problems}
+     *     where this <tt>ButtonProblem</tt> was tapped - either to present the user with th
      *     e remaining problems or with message that all the problems have been fixed and the
-     *     user may now close parent  {@link a_DialogFrag_Problems}</li>
+     *     user may now close parent  {@link DialogFrag_Problems}</li>
      * </ul>
      */
     public void fixOnClick() {

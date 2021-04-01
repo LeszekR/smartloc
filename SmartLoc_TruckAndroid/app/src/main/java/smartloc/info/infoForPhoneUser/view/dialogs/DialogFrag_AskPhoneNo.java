@@ -26,7 +26,7 @@ import smartloc.truckPhone.R;
 
 import static smartloc.info.infoForPhoneUser.view.dialogs.DialogParams.addButton;
 
-public class a_DialogFrag_AskPhoneNo extends DialogFrag implements AdapterView.OnItemSelectedListener {
+public class DialogFrag_AskPhoneNo extends DialogFragBase implements AdapterView.OnItemSelectedListener {
 
     private static final String LOG_TAG = "PHONE_DIALOG";
     private static String PHONE_NUMBER = "";
@@ -40,7 +40,7 @@ public class a_DialogFrag_AskPhoneNo extends DialogFrag implements AdapterView.O
     private final ReqsStorage reqsStorage;
 
 
-    public a_DialogFrag_AskPhoneNo(
+    public DialogFrag_AskPhoneNo(
             @NotNull Main main,
             @NotNull AppState appState,
             @NotNull Dialogs dialogs,

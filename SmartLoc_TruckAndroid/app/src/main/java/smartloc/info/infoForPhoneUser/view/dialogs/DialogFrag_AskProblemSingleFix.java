@@ -15,7 +15,7 @@ import smartloc.truckPhone.R;
 
 import static smartloc.info.infoForPhoneUser.view.dialogs.DialogParams.addButton;
 
-public class a_DialogFrag_AskProblemSingleFix extends DialogFrag {
+public class DialogFrag_AskProblemSingleFix extends DialogFragBase {
 
     @NotNull protected final ProblemFixer problemFixer;
 
@@ -33,11 +33,11 @@ public class a_DialogFrag_AskProblemSingleFix extends DialogFrag {
      * (or by the time the dialog comes to front of {@link Dialogs#dialogQueue} it will not show
      * while the problem persists, and show when it is fixed - which is opposite to desired behaviour).
      * <br>By the time this dialog comes to front of {@link Dialogs#dialogQueue}
-     * and its {@link DialogFrag#showDialog()} is called it will call
+     * and its {@link DialogFragBase#showDialog()} is called it will call
      * <tt>isProblemFixedCall.call()</tt> and:
      *     <ul>
      *        <li>will only show if the problem persists (and {@link Dialogs#showNextDialog()}
-     *        will be called in {@link DialogFrag#onDestroy()} ),</li>
+     *        will be called in {@link DialogFragBase#onDestroy()} ),</li>
      *        <li>will not show if the problem has been fixed - instead
      *        it will call <tt>Dialogs.showNextDialog()</tt> immediately.</li>
      *      </ul>
@@ -55,13 +55,13 @@ public class a_DialogFrag_AskProblemSingleFix extends DialogFrag {
      *     user to fix the problem.</li>
      * </ul>
      */
-    public a_DialogFrag_AskProblemSingleFix(@NotNull Main main,
-                                            @NotNull AppState appState,
-                                            @NotNull Dialogs dialogs,
-                                            @NotNull ProblemFixer problemFixer,
-                                            @NotNull EProblem problem,
-                                            @NotNull Callable<Boolean> isProblemFixedCall,
-                                            boolean checkBeforeShow) {
+    public DialogFrag_AskProblemSingleFix(@NotNull Main main,
+                                          @NotNull AppState appState,
+                                          @NotNull Dialogs dialogs,
+                                          @NotNull ProblemFixer problemFixer,
+                                          @NotNull EProblem problem,
+                                          @NotNull Callable<Boolean> isProblemFixedCall,
+                                          boolean checkBeforeShow) {
 
         super(main, appState, dialogs);
         this.problemFixer = problemFixer;

@@ -18,7 +18,7 @@ import smartloc.main.controller.main.AppState;
 import smartloc.main.controller.main.Main;
 import smartloc.truckPhone.R;
 
-abstract class DialogFrag extends DialogFragment {
+abstract class DialogFragBase extends DialogFragment {
 
 
     private final String TAG = getClass().getSimpleName();
@@ -28,7 +28,7 @@ abstract class DialogFrag extends DialogFragment {
 
     /**
      * Allows customising the view defined in {@link DialogParams#layoutId}: setting listeners,
-     * button texts and all. By default <tt>DialogFrag</tt> only takes care of 3 standard buttons:
+     * button texts and all. By default <tt>DialogFragBase</tt> only takes care of 3 standard buttons:
      * positive, negative and neutral (cancel). If any other widgets are defined in the layout -
      * here is the place where you must set at least their listeners (unless they have already been
      * set in xml).
@@ -56,7 +56,7 @@ abstract class DialogFrag extends DialogFragment {
     protected Button buttonYes;
 
 
-    public DialogFrag(
+    public DialogFragBase(
             @NotNull Main main,
             @NotNull AppState appState,
             @NotNull Dialogs dialogs) {
@@ -138,7 +138,7 @@ abstract class DialogFrag extends DialogFragment {
      * Settings to come back afterwards- then it:
      * <ul>
      *      <li>will not show the dialog,</li>
-     *      <li>and by being called in each <tt>DialogFrag</tt> waiting in {@link Dialogs#dialogQueue}
+     *      <li>and by being called in each <tt>DialogFragBase</tt> waiting in {@link Dialogs#dialogQueue}
      *      will remove all waiting dialogs from the <tt>dialogQueue</tt> and none of them will show,
      *      even when the user comes back to the app - e.g. from Settings =>
      *      make sure this is the desired behaviour.</li>

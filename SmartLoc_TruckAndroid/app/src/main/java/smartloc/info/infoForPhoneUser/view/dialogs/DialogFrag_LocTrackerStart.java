@@ -12,9 +12,9 @@ import smartloc.truckPhone.R;
 
 import static smartloc.info.infoForPhoneUser.view.dialogs.DialogParams.addButton;
 
-public class a_DialogFrag_LocTrackerStop extends a_DialogFrag_LocTracker {
+public class DialogFrag_LocTrackerStart extends DialogFrag_LocTracker {
 
-    public a_DialogFrag_LocTrackerStop(
+    public DialogFrag_LocTrackerStart(
             @NotNull Main main,
             @NotNull AppState appState,
             @NotNull Dialogs dialogs,
@@ -23,31 +23,39 @@ public class a_DialogFrag_LocTrackerStop extends a_DialogFrag_LocTracker {
             @NotNull TrackingAutoActivator trackingAutoActivator) {
 
         super(main, appState, dialogs, eventReport,locActivator, trackingAutoActivator,
-                R.layout.dialog_tracking_stop);
+                R.layout.dialog_tracking_start);
     }
 
     @Override
     protected DialogParams finishDialogParams(DialogParams.DialogParamsBuilder builder) {
         return builder
-                .message(getString(R.string.dialog_tracking_off_message))
+                .message("")   // exception fro the rule: here we do not need message - buttons say everything
                 .buttonYes(addButton(
-                        getString(R.string.dialog_tracking_button_stop),
-                        v -> butStopTrackingOnClick()))
+                        getString(R.string.dialog_tracking_button_start_now),
+                        v -> butStartNowOnClick()))
+                .buttonNo(addButton(
+                        getString(R.string.dialog_tracking_button_start_delayed),
+                        v -> butStartLaterOnClick()))
                 .buttonCancel(addButton(
-                        getString(R.string.dialog_tracking_button_cancel),
+                        getString(R.string.button_cancel),
                         null))
                 .build();
     }
 
-    protected void butStopTrackingOnClick() {
-        // TODO refactor stop-tracking - old methods, all need corrections
+    private void butStartNowOnClick() {
+        trackingAutoActivator.disable();
+        // TODO make sure passing null here is in line with app docs
+        locActivator.enableTracking(null);
+        // TODO make sure the event should not be sent by LocActivator
+        eventReport.sendEventPosition(EEventReport.TRACKING_ON);
+    }
+
+    private void butStartLaterOnClick() {
         int days = daysPicker.getValue();
         int hours = hoursPicker.getValue();
         int minutes = minutesPicker.getValue();
 
-        locActivator.disableTracking();
         trackingAutoActivator.activateAfter(days, hours, minutes);
-        eventReport.sendEventPosition(EEventReport.TRACKING_OFF);
 
         hoursPicker.setValue(0);
         minutesPicker.setValue(0);

@@ -126,6 +126,28 @@
                     android:text="dialog:\nLoc Tracker Stop" />
             </LinearLayout>
 
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+                <Button
+                    android:id="@+id/but_ask_enable_tracking_no_stop"
+                    style="@style/but_debug"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:onClick="buttonEnableTrackingClick"
+                    android:text="dialog:\nAskEnableTracking(false)" />
+                <Button
+                    android:id="@+id/but_ask_enable_tracking_has_stop"
+                    style="@style/but_debug"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:onClick="buttonEnableTrackingHasStopClick"
+                    android:text="dialog:\nAskEnableTracking(true)" />
+            </LinearLayout>
+
 
             <!-- DIALOGS MISC -->
             <TextView
@@ -198,28 +220,6 @@
                     android:layout_weight="1"
                     android:onClick="buttonAskEnableNetworkClick"
                     android:text="dialog:\nAskEnableNetwork" />
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal">
-                <Button
-                    android:id="@+id/but_ask_enable_tracking_no_stop"
-                    style="@style/but_debug"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1"
-                    android:onClick="buttonEnableTrackingClick"
-                    android:text="dialog:\nAskEnableTracking(false)" />
-                <Button
-                    android:id="@+id/but_ask_enable_tracking_has_stop"
-                    style="@style/but_debug"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1"
-                    android:onClick="buttonEnableTrackingHasStopClick"
-                    android:text="dialog:\nAskEnableTracking(true)" />
             </LinearLayout>
 
             <LinearLayout

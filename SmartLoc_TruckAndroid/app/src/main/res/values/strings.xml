@@ -100,21 +100,21 @@
     <string name="button_next">Next</string>
     <string name="button_back">Back</string>
     <string name="button_close_window">Close window</string>
-    <string name="button_close_window_smartloc_continues">Close this window\n(SmartLoc will continue connecting...)</string>
+    <string name="button_close_window_smartloc_continues">Close this window\nbut keep connecting…</string>
     <string name="button_dont_exit">Do NOT quit</string>
     <string name="button_exit">Exit</string>
     <string name="button_quit_smartloc">Quit SmartLoc</string>
 
-    <!-- RODO SECTION -->
-    <string name="rodo_dialog_message">According to RODO regulations your personal data passed here will be managed by Rudniccy-Magetra.  You can withdraw your consent to processing them at any moment. \n\nHow to do it and all the details of your RODO rights are on our webpage: www.rudniccy-magetra.pl.</string>
+    <!-- GDPR SECTION -->
+    <string name="rodo_dialog_message">According to GDPR regulations your personal data passed here will be managed by Rudniccy-Magetra.  You can withdraw your consent to processing them at any moment. \n\nHow to do it and all the details of your GDPR rights are on our webpage: www.rudniccy-magetra.pl.</string>
     <string name="rodo_accept_button_text">Accept</string>
     <string name="rodo_reject_button_text">Reject and close</string>
 
-    <!-- RODO NOTIFICATION DIALOG SECTION -->
+    <!-- GDPR NOTIFICATION DIALOG SECTION -->
     <string name="rodo_notification_title">CAUTION</string>
-    <string name="rodo_notification_message">SmartLoc  will not run until you accept RODO agreement.</string>
-    <string name="rodo_refused_message">RODO permissions have not been accepted. Please close SmartLoc.</string>
-    <string name="buton_back_to_rodo">Back to RODO</string>
+    <string name="rodo_notification_message">SmartLoc  will not run until you accept GDPR agreement.</string>
+    <string name="rodo_refused_message">GDPR permissions have not been accepted. Please close SmartLoc.</string>
+    <string name="buton_back_to_rodo">Back to GDPR</string>
 
     <!-- GPS SECTION -->
     <string name="gps_dialog_title">GPS</string>
@@ -203,7 +203,7 @@
     <string name="problem_permission_location_off_remind">Grant permissions for location</string>
     <!-- .......................................................................... -->
     <string name="problem_data_wiped_notif">SmartLoc needs some info which is missing. Tap here to open it and fill the data when you are asked.</string>
-    <string name="problem_rodo_denied_remind">Accept RODO</string>
+    <string name="problem_rodo_denied_remind">Accept GDPR</string>
     <!-- .......................................................................... -->
     <string name="problem_phone_missing_remind">Fill your phone No</string>
     <!-- .......................................................................... -->
@@ -254,7 +254,7 @@
     <string name="problem_google_off_notif">SmartLoc needs Google Services. Tap here to turn it on.</string>
     <string name="problem_google_off_remind">Turn on Google Services.</string>
     <!-- .......................................................................... -->
-    <string name="rodo_title">RODO</string>
+    <string name="rodo_title">GDPR</string>
 
     <!-- DIALOG MESSAGES -->
     <string name="dialog_problems_auth">Password needs to be received from server but to make it possible you must fix the following problems:</string>

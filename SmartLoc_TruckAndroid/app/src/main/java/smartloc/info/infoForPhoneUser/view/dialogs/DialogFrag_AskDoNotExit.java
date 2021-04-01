@@ -11,9 +11,9 @@ import smartloc.truckPhone.R;
 
 import static smartloc.info.infoForPhoneUser.view.dialogs.DialogParams.addButton;
 
-public class a_DialogFrag_AskDoNotExit extends DialogFrag {
+public class DialogFrag_AskDoNotExit extends DialogFragBase {
 
-    public a_DialogFrag_AskDoNotExit(
+    public DialogFrag_AskDoNotExit(
             @NotNull Main main,
             @NotNull AppState appState,
             @NotNull Dialogs dialogs) {

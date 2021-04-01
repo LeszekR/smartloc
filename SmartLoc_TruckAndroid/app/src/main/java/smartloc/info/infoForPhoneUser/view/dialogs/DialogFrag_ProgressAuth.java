@@ -20,23 +20,23 @@ import static smartloc.info.infoForPhoneUser.view.dialogs.DialogParams.addButton
  * This dialog serves as progress-bar for {@link AuthenticationChecker}.
  * Should only show while <tt>AutenticationChecker</tt> is working (trying to get Firebase and/or Password).
  * <br><br>
- * {@link DialogFrag#showDialog()} will not show it in case the app is not showing at the moment.
+ * {@link DialogFragBase#showDialog()} will not show it in case the app is not showing at the moment.
  * <br><br>
  * {@link AuthenticationChecker} is only triggered by {@link MainLoop} which runs in background
  * thread.
  * <br>Hence scenario is possible under which at the moment <tt>AuthenticationChecker</tt> starts
  * its job the app is not visible, but is opened while the job is under way. In such a case
- * <tt>a_DialogFrag_ProgressAuth</tt> should be shown immediately.
+ * <tt>DialogFrag_ProgressAuth</tt> should be shown immediately.
  * <br><br>
  */
-public class a_DialogFrag_ProgressAuth extends DialogFrag {
+public class DialogFrag_ProgressAuth extends DialogFragBase {
 
     private ImageView iconFirebase;
     private ProgressBar progressFirebase;
     private ImageView iconPassword;
     private ProgressBar progressPassword;
 
-    public a_DialogFrag_ProgressAuth(
+    public DialogFrag_ProgressAuth(
             @NotNull Main main,
             @NotNull AppState appState,
             @NotNull Dialogs dialogs) {

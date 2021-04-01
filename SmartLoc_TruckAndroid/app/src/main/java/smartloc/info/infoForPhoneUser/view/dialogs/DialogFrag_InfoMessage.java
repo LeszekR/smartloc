@@ -11,11 +11,11 @@ import smartloc.truckPhone.R;
 
 import static smartloc.info.infoForPhoneUser.view.dialogs.DialogParams.addButton;
 
-public class a_DialogFrag_InfoMessage extends DialogFrag {
+public class DialogFrag_InfoMessage extends DialogFragBase {
 
     private final int messageId;
 
-    public a_DialogFrag_InfoMessage(
+    public DialogFrag_InfoMessage(
             @NotNull Main main,
             @NotNull AppState appState,
             @NotNull Dialogs dialogs,

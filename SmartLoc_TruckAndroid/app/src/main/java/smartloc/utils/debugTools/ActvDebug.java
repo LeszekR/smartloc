@@ -112,6 +112,7 @@ public class ActvDebug extends BaseActivity {
         httpsTesterLazy.get().execute();
     }
 
+
     // DIALOGS
     // ============================================================================================
     public void buttonAskDoNotExitClick(View view) {

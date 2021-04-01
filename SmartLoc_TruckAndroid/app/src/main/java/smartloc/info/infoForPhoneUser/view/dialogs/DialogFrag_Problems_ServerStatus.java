@@ -15,18 +15,18 @@ import smartloc.main.model.ReqsStorage;
 import smartloc.truckPhone.R;
 import smartloc.utils.debugTools.DebugSettings;
 
-public class a_DialogFrag_Problems_ServerStatus extends a_DialogFrag_Problems {
+public class DialogFrag_Problems_ServerStatus extends DialogFrag_Problems {
 
     private final ReqsStorage reqsStorage;
     private final UtilsTime utilsTime;
 
-    public a_DialogFrag_Problems_ServerStatus(@NotNull Main main,
-                                              @NotNull AppState appState,
-                                              @NotNull Dialogs dialogs,
-                                              @NotNull ProblemFixer problemFixer,
-                                              @Nullable ProblemArr problems,
-                                              @NotNull ReqsStorage reqsStorage,
-                                              @Nullable UtilsTime utilsTime) {
+    public DialogFrag_Problems_ServerStatus(@NotNull Main main,
+                                            @NotNull AppState appState,
+                                            @NotNull Dialogs dialogs,
+                                            @NotNull ProblemFixer problemFixer,
+                                            @Nullable ProblemArr problems,
+                                            @NotNull ReqsStorage reqsStorage,
+                                            @Nullable UtilsTime utilsTime) {
         super(main,
                 appState,
                 dialogs,

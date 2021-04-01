@@ -10,12 +10,12 @@ import smartloc.main.controller.main.Main;
 import smartloc.main.model.ReqsStorage;
 import smartloc.truckPhone.R;
 
-public class a_DialogFrag_AskRodo extends DialogFrag {
+public class DialogFrag_AskRodo extends DialogFragBase {
 
     private final ReqsStorage reqsStorage;
 
 
-    public a_DialogFrag_AskRodo(
+    public DialogFrag_AskRodo(
             @NotNull Main main,
             @NotNull AppState appState,
             @NotNull Dialogs dialogs,

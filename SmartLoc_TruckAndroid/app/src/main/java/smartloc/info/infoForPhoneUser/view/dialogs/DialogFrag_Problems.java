@@ -19,7 +19,7 @@ import smartloc.utils.debugTools.DebugSettings;
 
 import static smartloc.info.infoForPhoneUser.view.dialogs.DialogParams.addButton;
 
-public class a_DialogFrag_Problems extends DialogFrag {
+public class DialogFrag_Problems extends DialogFragBase {
 
     @NotNull protected final ProblemFixer problemFixer;
     private final Runnable parentDialogCall;
@@ -30,8 +30,8 @@ public class a_DialogFrag_Problems extends DialogFrag {
 
     /**
      * @param parentDialogCall    Method of {@link Dialogs} which shows this dialog. It is then passed
-     *                            to <tt>onClickListeners</tt> of the dialog {@link DialogButtonProblem}s
-     *                            and they call it in their  {@link DialogButtonProblem#fixOnClick()}.
+     *                            to <tt>onClickListeners</tt> of the dialog {@link ButtonProblem}s
+     *                            and they call it in their  {@link ButtonProblem#fixOnClick()}.
      *                            This way after fixing a problem this dialog comes back for the user
      *                            to fix next problem (unless all problems have been fixed and
      *                            <tt>messageAllFixedId==0</tt>, when the dialog will not show again)<br><br>
@@ -39,12 +39,12 @@ public class a_DialogFrag_Problems extends DialogFrag {
      *                            with {@link EProblem}s that this dialog is supposed to ask the user
      *                            to get fixed.
      *                            <br>By the time this dialog comes to front of {@link Dialogs#dialogQueue}
-     *                            and its {@link DialogFrag#showDialog()} is called it will call
+     *                            and its {@link DialogFragBase#showDialog()} is called it will call
      *                            <tt>checkProblemArrCall.call()</tt> and:
      *                            <ul>
      *                              <li>if any of the problems persist - it will show with message for
      *                              <tt>messageFixProblemsId</tt>  (and then {@link Dialogs#showNextDialog()}
-     *                              will be called in {@link DialogFrag#onDestroy()} ), </li>
+     *                              will be called in {@link DialogFragBase#onDestroy()} ), </li>
      *                              <li>if all the problems have been fixed - it will show with message
      *                              for <tt>messageAllFixedId</tt>, unless <tt>messageAllFixedId==-1</tt>
      *                              when it will not show at all  (and then  {@link Dialogs#showNextDialog()}
@@ -57,15 +57,15 @@ public class a_DialogFrag_Problems extends DialogFrag {
      *                            can proceed with whatever they wanted to do, when this dialog appeared
      *                            presenting them with problems to fix.
      */
-    public a_DialogFrag_Problems(@NotNull Main main,
-                                 @NotNull AppState appState,
-                                 @NotNull Dialogs dialogs,
-                                 @NotNull ProblemFixer problemFixer,
-                                 @NotNull Runnable parentDialogCall,
-                                 @NotNull Callable<ProblemArr> checkProblemArrCall,
-                                 int messageFixProblemsId,
-                                 @Nullable Integer messageAllFixedId,
-                                 @Nullable ProblemArr problems) {
+    public DialogFrag_Problems(@NotNull Main main,
+                               @NotNull AppState appState,
+                               @NotNull Dialogs dialogs,
+                               @NotNull ProblemFixer problemFixer,
+                               @NotNull Runnable parentDialogCall,
+                               @NotNull Callable<ProblemArr> checkProblemArrCall,
+                               int messageFixProblemsId,
+                               @Nullable Integer messageAllFixedId,
+                               @Nullable ProblemArr problems) {
 
         super(main, appState, dialogs);
         this.problemFixer = problemFixer;
@@ -106,7 +106,7 @@ public class a_DialogFrag_Problems extends DialogFrag {
             setMessage(view, getString(messageFixProblemsId));
             LinearLayout problemList = view.findViewById(R.id.dialog_multi_fix_problem_list);
             for (EProblem problem : problems)
-                problemList.addView(new DialogButtonProblem(
+                problemList.addView(new ButtonProblem(
                         requireContext(), problemFixer, parentDialogCall, problem));
         }
     }

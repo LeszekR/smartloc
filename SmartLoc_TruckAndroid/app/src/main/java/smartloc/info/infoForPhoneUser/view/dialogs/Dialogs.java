@@ -42,9 +42,9 @@ public class Dialogs {
     protected final LocActivator locActivator;
     protected final TrackingAutoActivator trackingAutoActivator;
 
-    private final ConcurrentLinkedQueue<DialogFrag> dialogQueue = new ConcurrentLinkedQueue<>();
+    private final ConcurrentLinkedQueue<DialogFragBase> dialogQueue = new ConcurrentLinkedQueue<>();
 
-    @Getter private DialogFrag dialogShowingNow;
+    @Getter private DialogFragBase dialogShowingNow;
 
     // TODO dodać notę prawną? oraz PrivacyPolicy? do przeczytania w telefonie - uzupełnią RODO
     //  (notuję byle gdzie, żeby nie zapomnieć - to nie ma związku z Dialogs)
@@ -77,7 +77,7 @@ public class Dialogs {
      * guards multithreaded access to <tt>Dialogs</tt> queueing dialog requests and showing
      * them one-after-another in FIFO.
      *
-     * @param dialogFrag DialogFrag implementation to be shown
+     * @param dialogFragBase DialogFragBase implementation to be shown
      */
     // TODO test when queue empty - getDialogDeque() returns empty
     // TODO test when queue empty - dialog is shown immediately
@@ -85,37 +85,37 @@ public class Dialogs {
     // TODO test when queue NOT empty
     //  - dialog is NOT shown immediately
     //  - is shown when all previous dialogs have been shown and dismissed
-    private void scheduleDialog(boolean priority, @NotNull DialogFrag dialogFrag) {
-        if (isScheduledAlready(dialogFrag))
+    private void scheduleDialog(boolean priority, @NotNull DialogFragBase dialogFragBase) {
+        if (isScheduledAlready(dialogFragBase))
             return;
 
         if (isDialogQueueEmpty()) {
-            dialogShowingNow = dialogFrag;
-            dialogFrag.showDialog();
+            dialogShowingNow = dialogFragBase;
+            dialogFragBase.showDialog();
 
         } else if (priority) {
-            ArrayDeque<DialogFrag> deque = new ArrayDeque<>(dialogQueue);
+            ArrayDeque<DialogFragBase> deque = new ArrayDeque<>(dialogQueue);
             dialogQueue.clear();
-            dialogQueue.add(dialogFrag);
+            dialogQueue.add(dialogFragBase);
             dialogQueue.addAll(deque);
 
         } else
-            dialogQueue.add(dialogFrag);
+            dialogQueue.add(dialogFragBase);
     }
 
-    private boolean isScheduledAlready(@NonNull DialogFrag dialogFrag) {
-        for (DialogFrag dialog : dialogQueue)
-            if (dialog.getClass() == dialogFrag.getClass())
+    private boolean isScheduledAlready(@NonNull DialogFragBase dialogFragBase) {
+        for (DialogFragBase dialog : dialogQueue)
+            if (dialog.getClass() == dialogFragBase.getClass())
                 return true;
         return false;
     }
 
-    private void scheduleDialogLAST(@NonNull DialogFrag dialogFrag) {
-        scheduleDialog(false, dialogFrag);
+    private void scheduleDialogLAST(@NonNull DialogFragBase dialogFragBase) {
+        scheduleDialog(false, dialogFragBase);
     }
 
-    private void scheduleDialogFIRST(@NonNull DialogFrag dialogFrag) {
-        scheduleDialog(true, dialogFrag);
+    private void scheduleDialogFIRST(@NonNull DialogFragBase dialogFragBase) {
+        scheduleDialog(true, dialogFragBase);
     }
 
     /**
@@ -125,7 +125,7 @@ public class Dialogs {
      * @param dialogClass class of dialog that no longer needs to be shown
      */
     public void dropDialog(Class<?> dialogClass) {
-        for (DialogFrag dialog : dialogQueue)
+        for (DialogFragBase dialog : dialogQueue)
             if (dialog.getClass() == dialogClass)
                 dialogQueue.remove(dialog);
     }
@@ -134,19 +134,19 @@ public class Dialogs {
      * If <tt>dialogQueue</tt> is not empty then it immediately shows next dialog waiting in the queue.
      * <br><br>
      * Should be called by every dialog in its <tt>onDismiss()</tt> or in case it will not show because
-     * its problem(s) has been fixed - in {@link DialogFrag#showDialog()}.
+     * its problem(s) has been fixed - in {@link DialogFragBase#showDialog()}.
      * <br>
      *
-     * @see a_DialogFrag_Problems#a_DialogFrag_Problems(Main, AppState, Dialogs, ProblemFixer, Runnable, Callable, int, Integer, ProblemArr)
-     * @see a_DialogFrag_AskProblemSingleFix#a_DialogFrag_AskProblemSingleFix(Main, AppState, Dialogs, ProblemFixer, EProblem, Callable, boolean)
+     * @see DialogFrag_Problems#DialogFrag_Problems(Main, AppState, Dialogs, ProblemFixer, Runnable, Callable, int, Integer, ProblemArr)
+     * @see DialogFrag_AskProblemSingleFix#DialogFrag_AskProblemSingleFix(Main, AppState, Dialogs, ProblemFixer, EProblem, Callable, boolean)
      */
     public synchronized void showNextDialog() {
         if (dialogQueue.isEmpty())
             dialogShowingNow = null;
         else {
-            DialogFrag dialogFrag = dialogQueue.poll();
-            dialogShowingNow = dialogFrag;
-            dialogFrag.showDialog();
+            DialogFragBase dialogFragBase = dialogQueue.poll();
+            dialogShowingNow = dialogFragBase;
+            dialogFragBase.showDialog();
         }
     }
 
@@ -154,21 +154,21 @@ public class Dialogs {
     // INFO DIALOGS
     // =============================================================================================
     public synchronized void cantCopyFromUnreadOrd() {
-        scheduleDialogLAST(new a_DialogFrag_InfoMessage(main, appState, this,
+        scheduleDialogLAST(new DialogFrag_InfoMessage(main, appState, this,
                 R.string.dialog_info_cant_copy_unread_order));
     }
 
     public synchronized void infoZeroCurrOrders() {
-        scheduleDialogLAST(new a_DialogFrag_InfoMessage(main, appState, this,
+        scheduleDialogLAST(new DialogFrag_InfoMessage(main, appState, this,
                 R.string.dialog_info_zero_curr_orders));
     }
 
     public synchronized void showAuthProgres() {
-        scheduleDialogLAST(new a_DialogFrag_ProgressAuth(main, appState, this));
+        scheduleDialogLAST(new DialogFrag_ProgressAuth(main, appState, this));
     }
 
     public synchronized void infoServerStatus(@Nullable ProblemArr problems) {
-        scheduleDialogLAST(new a_DialogFrag_Problems_ServerStatus(main, appState, this,
+        scheduleDialogLAST(new DialogFrag_Problems_ServerStatus(main, appState, this,
                 problemFixer, problems, reqsStorage, utilsTime));
     }
 
@@ -180,12 +180,12 @@ public class Dialogs {
     // TRACKING DIALOGS
     // =============================================================================================
     public synchronized void locTrackerStart() {
-        scheduleDialogLAST(new a_DialogFrag_LocTrackerStart(main, appState, this,
+        scheduleDialogLAST(new DialogFrag_LocTrackerStart(main, appState, this,
                 eventReport, locActivator, trackingAutoActivator));
     }
 
     public synchronized void locTrackerStop() {
-        scheduleDialogLAST(new a_DialogFrag_LocTrackerStop(main, appState, this,
+        scheduleDialogLAST(new DialogFrag_LocTrackerStop(main, appState, this,
                 eventReport, locActivator, trackingAutoActivator));
     }
 
@@ -303,12 +303,12 @@ public class Dialogs {
     // DIALOGS ASKING FOR DECISION OR PROBLEMS FIX
     // =============================================================================================
     public synchronized void askRodo() {
-        scheduleDialogLAST(new a_DialogFrag_AskRodo(main, appState, this,
+        scheduleDialogLAST(new DialogFrag_AskRodo(main, appState, this,
                 reqsStorage));
     }
 
     public synchronized void askPhoneNo() {
-        scheduleDialogLAST(new a_DialogFrag_AskPhoneNo(main, appState, this,
+        scheduleDialogLAST(new DialogFrag_AskPhoneNo(main, appState, this,
                 reqsStorage));
         // TODO after PHONE-NO first-time save | change saved-No to new number => immediately call AuthChecker
         //  to get new Firebase and password. Do NOT rely on MainLoop.checkRequirements() with this
@@ -334,11 +334,11 @@ public class Dialogs {
     }
 
     public synchronized void askDoExit() {
-        scheduleDialogLAST(new a_DialogFrag_AskDoExit(main, appState, this));
+        scheduleDialogLAST(new DialogFrag_AskDoExit(main, appState, this));
     }
 
     public synchronized void askDoNotExit() {
-        scheduleDialogLAST(new a_DialogFrag_AskDoNotExit(main, appState, this));
+        scheduleDialogLAST(new DialogFrag_AskDoNotExit(main, appState, this));
     }
 
 
@@ -349,10 +349,10 @@ public class Dialogs {
      * Can be called by <tt>Dialogs</tt> :
      * <ul>
      *     <li>immediately - when <tt>dialogQueue</tt> is empty; in such a case
-     *     {@link a_DialogFrag_Problems}, will show not-null {@link EProblem} list
+     *     {@link DialogFrag_Problems}, will show not-null {@link EProblem} list
      *     passed here,</li>
      *     <li>with some delay - when the <tt>dialogQueue</tt> is not empty; in such a case
-     *     <tt>null problems</tt> will be passed here and {@link a_DialogFrag_Problems} will check
+     *     <tt>null problems</tt> will be passed here and {@link DialogFrag_Problems} will check
      *     again before showing the list of problems, and will either show current list of problems
      *     or not show at all if the list is empty
      *     by then.</li>
@@ -361,7 +361,7 @@ public class Dialogs {
      * @param problems {@link EProblem}s found by object calling <tt>Dialogs.askEnableAuth()</tt>;
      *                 <tt>null</tt> if this <tt>dialogQueue</tt> is not empty
      *                 <br><br>
-     * @see a_DialogFrag_Problems#a_DialogFrag_Problems(Main, AppState, Dialogs, ProblemFixer, Runnable, Callable, int, Integer, ProblemArr)
+     * @see DialogFrag_Problems#DialogFrag_Problems(Main, AppState, Dialogs, ProblemFixer, Runnable, Callable, int, Integer, ProblemArr)
      */
     private void scheduleProblemMultiFix(
             boolean priority,
@@ -377,7 +377,7 @@ public class Dialogs {
 
         scheduleDialog(
                 priority,
-                new a_DialogFrag_Problems(
+                new DialogFrag_Problems(
                         main, appState, this, problemFixer,
                         parentDialogCall, checkProblemsCall,
                         messageFixProblemsId, messageAllFixedId,
@@ -386,17 +386,17 @@ public class Dialogs {
     }
 
 //    /**
-//     * Show the {@link a_DialogFrag_Problems} again on return
-//     * from {@link DialogButtonProblem#fixOnClick()} - only to be used for this purpose.
+//     * Show the {@link DialogFrag_Problems} again on return
+//     * from {@link ButtonProblem#fixOnClick()} - only to be used for this purpose.
 //     * <p>
-//     * Will reopen just shown {@link a_DialogFrag_Problems} and force it to check its
+//     * Will reopen just shown {@link DialogFrag_Problems} and force it to check its
 //     * current list of {@link EProblem}s.
 //     * <p><br>
 //     * Reason: <tt>DialogFrag_AskProblemMultiFix</tt> should show back once the user fixes one of
 //     * the {@link EProblem}s on the list we need to provide way to recall it.
 //     * <br>Once all problems have been fixed the dialog will only show success message for the user
 //     * to know that they can proceed with whatever caused showing this list of problems.
-//     * @param messageFixProblemsId Some of {@link a_DialogFrag_Problems} inheriting classes
+//     * @param messageFixProblemsId Some of {@link DialogFrag_Problems} inheriting classes
 //     *                             may need customized messages or other elements (e.g.
 //     *                            {@link DialogFrag_Problems_EnableTracking}, hence we need to save the
 //     *                             custom elements in phone storage and restore them to show
@@ -408,7 +408,7 @@ public class Dialogs {
 //        int messageFixProblemsId;
 //        int messageAllFixedId;
 //
-//        scheduleDialogFIRST(new a_DialogFrag_Problems(
+//        scheduleDialogFIRST(new DialogFrag_Problems(
 //                main, appState, this, problemFixer,
 //                parentDialogCall, checkProblemsCall,
 //                messageFixProblemsId, messageAllFixedId,
@@ -420,28 +420,29 @@ public class Dialogs {
      * Can be called by <tt>Dialogs</tt> :
      * <ul>
      *     <li>immediately - when <tt>dialogQueue</tt> is empty; in such a case
-     *     {@link a_DialogFrag_AskProblemSingleFix}, will ask for fixing {@link EProblem} passed here
+     *     {@link DialogFrag_AskProblemSingleFix}, will ask for fixing {@link EProblem} passed here
      *     right away,</li>
      *     <li>with some delay - when the <tt>dialogQueue</tt> is not empty; in such a case
-     *     <tt>{@link a_DialogFrag_AskProblemSingleFix#checkBeforeShow}=true</tt> will be passed here ,
-     *     <tt>a_DialogFrag_AskProblemSingleFix</tt> will check if the problem still persists before
+     *     <tt>{@link DialogFrag_AskProblemSingleFix#checkBeforeShow}=true</tt> will be passed here ,
+     *     <tt>DialogFrag_AskProblemSingleFix</tt> will check if the problem still persists before
      *     asking the user for fixing it, and will not show if the problem has been fixed by then.</li>.
      * </ul>
      *
-     * @see a_DialogFrag_AskProblemSingleFix#a_DialogFrag_AskProblemSingleFix(Main, AppState, Dialogs, ProblemFixer, EProblem, Callable, boolean)
+     * @see DialogFrag_AskProblemSingleFix#DialogFrag_AskProblemSingleFix(Main, AppState, Dialogs, ProblemFixer, EProblem, Callable, boolean)
      */
     private void scheduleProblemSingleFix(
             @NotNull EProblem problem,
             @NotNull Callable<Boolean> isProblemFixedCall) {
 
-        scheduleDialogLAST(new a_DialogFrag_AskProblemSingleFix(
+        scheduleDialogLAST(new DialogFrag_AskProblemSingleFix(
                 main, appState, this, problemFixer,
                 problem, isProblemFixedCall, !isDialogQueueEmpty()
         ));
     }
 
     private boolean isDialogQueueEmpty() {
-        return dialogQueue.size() == 0;
+        return dialogShowingNow == null;
+//        return dialogQueue.size() == 0;
     }
 
 
