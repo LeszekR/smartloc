@@ -72,15 +72,6 @@ public class Dialogs {
         this.trackingAutoActivator = trackingAutoActivator;
     }
 
-
-    // TODO test when queue empty - getDialogDeque() returns empty
-    // TODO test when queue empty - dialog is shown immediately
-    // TODO test when queue NOT empty - getDialogDeque() returns its size
-    // TODO test when queue NOT empty
-    //  - dialog is NOT shown immediately
-    //  - is shown when all previous dialogs have been shown and dismissed
-    // TODO test if after fixing all problems brother dialogs in queue do not show (they should detect
-
     /**
      * Middle-stop between the call <tt>showFragment()</tt> and actual showing the dialog. This method
      * guards multithreaded access to <tt>Dialogs</tt> queueing dialog requests and showing
@@ -88,13 +79,12 @@ public class Dialogs {
      *
      * @param dialogFragBase DialogFragBase implementation to be shown
      */
-    private void scheduleDialog(boolean showFirst, @NotNull DialogFragBase dialogFragBase) {
-
+    private void scheduleDialog(boolean showImmediately, @NotNull DialogFragBase dialogFragBase) {
         if (noDialogOnTop()) {
             dialogShowingNow = dialogFragBase;
             dialogFragBase.showDialog();
 
-        } else if (showFirst) {
+        } else if (showImmediately) {
             ArrayDeque<DialogFragBase> deque = new ArrayDeque<>(dialogQueue);
             dialogQueue.clear();
             dialogQueue.add(dialogFragBase);
