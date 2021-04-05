@@ -34,7 +34,9 @@ public class DialogFrag_Problems extends DialogFragBase {
      *                            and they call it in their  {@link ProblemFixButton#fixOnClick()}.
      *                            This way after fixing a problem this dialog comes back for the user
      *                            to fix next problem (unless all problems have been fixed and
-     *                            <tt>messageAllFixedId==0</tt>, when the dialog will not show again)<br><br>
+     *                            <tt>messageAllFixedId==null</tt>, when the dialog will not show again)
+     *                            <br><br>
+     *
      * @param checkProblemArrCall Method of {@link AppState} that returns <tt>@Nullable ProblemArr</tt>
      *                            with {@link EProblem}s that this dialog is supposed to ask the user
      *                            to get fixed.
@@ -42,14 +44,19 @@ public class DialogFrag_Problems extends DialogFragBase {
      *                            and its {@link DialogFragBase#showDialog()} is called it will call
      *                            <tt>checkProblemArrCall.call()</tt> and:
      *                            <ul>
-     *                              <li>if any of the problems persist - it will show with message for
-     *                              <tt>messageFixProblemsId</tt>  (and then {@link Dialogs#showNextDialog()}
-     *                              will be called in {@link DialogFragBase#onDestroy()} ), </li>
-     *                              <li>if all the problems have been fixed - it will show with message
-     *                              for <tt>messageAllFixedId</tt>, unless <tt>messageAllFixedId==-1</tt>
-     *                              when it will not show at all  (and then  {@link Dialogs#showNextDialog()}
-     *                              will be called immediately)
+     *
+     *                            <li>if any of the problems persist - it wĄill show with message for
+     *                              <tt>messageFixProblemsId</tt>.<br>
+     *                              In such a case {@link Dialogs#showNextDialog()} will be called
+     *                              in {@link DialogFragBase#onDestroy()}, </li>
+     *
+     *                            <li>if all the problems have been fixed - it will show with message
+     *                              for <tt>messageAllFixedId</tt>, unless <tt>messageAllFixedId==null</tt>
+     *                              when it will not show at all.<br>
+     *                              In such a case {@link Dialogs#showNextDialog()} will be called immediately.
+     *
      *                            </ul?
+     *
      * @param messageAllFixedId   If <tt>null</tt> then once all problems are fixed the dialog will
      *                            NOT show.
      *                            <p>If not <tt>null</tt> then onc all problems are fixed the dialog
