@@ -20,6 +20,7 @@ import org.jetbrains.annotations.Nullable;
 import java.util.Arrays;
 import java.util.List;
 
+import javax.inject.Inject;
 import javax.inject.Singleton;
 
 import androidx.fragment.app.FragmentActivity;
@@ -120,7 +121,7 @@ public class AppState {
 
     // CONSTRUCTOR
     // ==============================================================================================
-//    @Inject
+    @Inject
     public AppState(
             @NotNull TelephonyManager telephonyManager,
             @NotNull LocationManager locationManager,

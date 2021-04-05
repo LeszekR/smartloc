@@ -15,8 +15,8 @@ int minutesSinceEpoch = System.currentTimeMillis() / MILLIS_IN_MINUTE
 
 android {
     compileSdkVersion rootProject.ext.compileSdkVersion
-
     defaultConfig {
+//        applicationId "smartloc"
         applicationId "smartloc.truckPhone"
         minSdkVersion 15
         // The targetSdkVersion attribute does not prevent your app from being installed on
@@ -32,14 +32,7 @@ android {
         targetSdkVersion 28
 //        targetSdkVersion rootProject.ext.targetSdkVersion
         versionName rootProject.ext.versionName
-
-        // Custom test runner for mocking in Android instrumented tests
-        // sources:
-        // https://medium.com/appunite-edu-collection/ui-testing-on-android-with-dagger-espresso-and-mockito-12d37e5f613d
-        // https://www.vogella.com/tutorials/AndroidTesting/article.html
-        testInstrumentationRunner "smartloc.testToolsInstrumented.testImplementations.MockTestRunner"
-//        testInstrumentationRunnerRunner "androidx.test.runner.AndroidJUnitRunner"
-
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary = true
 
         javaCompileOptions {

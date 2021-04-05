@@ -2,6 +2,7 @@ package smartloc.info.infoForPhoneUser.controller.problems;
 
 import android.content.Intent;
 
+import javax.inject.Inject;
 import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
@@ -24,7 +25,7 @@ public class ProblemFixer {
     private final AppState appState;
 
 
-//    @Inject
+    @Inject
     public ProblemFixer(
             @NonNull Main main,
             @NonNull AppState appState) {

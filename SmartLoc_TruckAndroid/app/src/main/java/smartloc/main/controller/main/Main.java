@@ -124,7 +124,7 @@ public class Main extends Application implements Application.ActivityLifecycleCa
     public void onCreate() {
         super.onCreate();
         mainContext = this;
-        appGraph = createAppGraph();
+        appGraph = DaggerAppGraph.builder().mainModule(new MainModule(this)).build();
         appGraph.inject(this);
 
         locTracker.setMainLoop(appGraph.mainLoop());
@@ -133,13 +133,6 @@ public class Main extends Application implements Application.ActivityLifecycleCa
         registerActivityLifecycleCallbacks(this);
         init();
         MyLog.i(TAG, "Application instance created.");
-    }
-
-
-    protected AppGraph createAppGraph() {
-        return DaggerAppGraph.builder()
-                .mainModule(new MainModule(this))
-                .build();
     }
 
 
