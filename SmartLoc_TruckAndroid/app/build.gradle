@@ -37,7 +37,7 @@ android {
         // sources:
         // https://medium.com/appunite-edu-collection/ui-testing-on-android-with-dagger-espresso-and-mockito-12d37e5f613d
         // https://www.vogella.com/tutorials/AndroidTesting/article.html
-        testInstrumentationRunner "smartloc.testToolsInstrumented.testImplementations.MockTestRunner"
+        testInstrumentationRunner "smartloc.testInstrImplementations.MockTestRunner"
 //        testInstrumentationRunnerRunner "androidx.test.runner.AndroidJUnitRunner"
 
         vectorDrawables.useSupportLibrary = true

@@ -1,0 +1,117 @@
+package smartloc.testInstrImplementations;
+
+import android.location.LocationManager;
+import android.net.ConnectivityManager;
+import android.net.wifi.WifiManager;
+import android.telephony.TelephonyManager;
+
+import com.google.android.gms.common.GoogleApiAvailability;
+
+import org.jetbrains.annotations.NotNull;
+
+import smartloc.features.geofencing.model.GeofStorage;
+import smartloc.features.messages.model.MessagesStorage;
+import smartloc.features.orders.model.OrdersStorage;
+import smartloc.features.tracking.model.LocStorage;
+import smartloc.globals.components.problemList.ProblemArr;
+import smartloc.globals.configuration.Config;
+import smartloc.globals.utils.UtilsTime;
+import smartloc.info.infoForPhoneUser.controller.problems.EProblem;
+import smartloc.main.controller.main.AppState;
+import smartloc.main.controller.main.Main;
+import smartloc.main.controller.main.VisibilityChecker;
+import smartloc.main.controller.requirements.Permissions;
+import smartloc.main.model.MainStorage;
+import smartloc.main.model.ReqsStorage;
+import smartloc.netGsmComm.model.SendStorage;
+import smartloc.utils.debugTools.DebugSettings;
+
+import static org.mockito.Mockito.doReturn;
+
+/**
+ * Extension of {@link AppState} with sole purpose of making {@link AppState#hasProblem} public for tests.
+ */
+public class MockAppState extends AppState {
+
+    public MockAppState(@NotNull TelephonyManager telephonyManager,
+                        @NotNull LocationManager locationManager,
+                        @NotNull WifiManager wifiManager,
+                        @NotNull ConnectivityManager connectivityManager,
+                        @NotNull GoogleApiAvailability googleApiAvailability,
+
+                        @NotNull Main main,
+                        @NotNull Config config,
+                        @NotNull UtilsTime utilsTime,
+
+                        @NotNull MainStorage mainStorage,
+                        @NotNull ReqsStorage reqsStorage,
+                        @NotNull LocStorage locStorage,
+                        @NotNull SendStorage sendStorage,
+                        @NotNull MessagesStorage messagesStorage,
+                        @NotNull OrdersStorage ordersStorage,
+                        @NotNull GeofStorage geofStorage,
+
+                        @NotNull Permissions permissions,
+                        @NotNull VisibilityChecker visibilityChecker,
+                        @NotNull DebugSettings debugSettings) {
+
+        super(
+                telephonyManager, locationManager, wifiManager, connectivityManager, googleApiAvailability,
+                main, config, utilsTime,
+                mainStorage, reqsStorage, locStorage, sendStorage, messagesStorage, ordersStorage, geofStorage,
+                permissions, visibilityChecker, debugSettings);
+    }
+
+    public void killProblemsAll() {
+        for (EProblem problem : PROBLEM_FIXER_PROBLEMS)
+            killProblem(problem);
+    }
+
+    public void prepProblems(@NotNull ProblemArr problemArr) {
+        killProblemsAll();
+        for (EProblem problem : problemArr)
+            makeProblem(problem);
+    }
+
+    public void killProblem(@NotNull EProblem problem) {
+        doReturn(false).when(this).hasProblem(problem);
+    }
+
+    public void makeProblem(@NotNull EProblem problem) {
+        doReturn(true).when(this).hasProblem(problem);
+    }
+
+
+    private final EProblem[] PROBLEM_FIXER_PROBLEMS = new EProblem[]{
+            EProblem.MSG_NEW,
+            EProblem.ORDER_NEW,
+            EProblem.ORDER_ON_TRACKING_OFF,
+            EProblem.PERMISSIONS_ANY_OFF,
+            EProblem.PERMISSION_NET_OFF,
+            EProblem.PERMISSION_SMS_OFF,
+            EProblem.PERMISSION_LOC_OFF,
+            EProblem.PERMISSION_FILES_OFF,
+            EProblem.PERMISSION_CAMERA_OFF,
+            EProblem.DATA_WIPED,
+            EProblem.RODO_DENIED,
+            EProblem.RODO_MISSING,
+            EProblem.PHONE_MISSING,
+            EProblem.PASSWORD_MISSING,
+            EProblem.FIREBASE_MISSING,
+            EProblem.NETWORK_OFF,
+            EProblem.SERVER_OUT,
+            EProblem.SERVER_SMS_ONLY,
+            EProblem.SIGNAL_LOST,
+            EProblem.HTTP_CONN_TIMEOUT,
+            EProblem.HTTP_SERV_NOT_FOUND,
+            EProblem.SERV_INTERNAL_ERR,
+            EProblem.SERV_PHONE_UNKNOWN_TO_SERVER,
+            EProblem.SERV_ACTIVATE_WINDOW_EXPIRED,
+            EProblem.SERV_PASSWORD_REJECT,
+            EProblem.TRACKING_OFF,
+            EProblem.GPS_OFF,
+            EProblem.SWITCH_TO_GPS,
+            EProblem.GOOGLE_MISSING,
+            EProblem.GOOGLE_OFF
+    };
+}

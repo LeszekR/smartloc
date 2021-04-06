@@ -3,10 +3,11 @@ package smartloc.info.infoForPhoneUser.view.dialogs;
 import org.junit.Test;
 
 import smartloc.exceptions.MException;
+import smartloc.globals.components.problemList.ProblemArr;
 import smartloc.info.infoForPhoneUser.controller.problems.EProblem;
-import smartloc.testToolsInstrumented.instrumentedTestTools.DialogsTestBase;
-import smartloc.testToolsInstrumented.instrumentedTestTools.EInstrTestException;
+import smartloc.testInstrImplementations.DialogsTestBase;
 import smartloc.truckPhone.R;
+import smartloc.utils.EInstrTestException;
 
 import static androidx.test.espresso.Espresso.onView;
 import static androidx.test.espresso.action.ViewActions.click;
@@ -19,26 +20,34 @@ import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 import static org.mockito.Mockito.doNothing;
 import static org.mockito.Mockito.when;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.GOOGLE_MISSING;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.GOOGLE_OFF;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.NETWORK_OFF;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.PERMISSIONS_ANY_OFF;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.PERMISSION_NET_OFF;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.PERMISSION_SMS_OFF;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.SIGNAL_LOST;
+import static smartloc.utils.InstrTestUtils.makeProblemArr;
 
 public class DialogsTest_AllDialogs extends DialogsTestBase {
 
     @Test
     public void a03_androidDaggerMocking() {
-        doNothing().when(problemFixer).fix(EProblem.GOOGLE_MISSING);
+        doNothing().when(mockProblemFixer).fix(EProblem.GOOGLE_MISSING);
 
-        when(appState.isRodoAccepted()).thenReturn(true);
-        assertTrue(appState.isRodoAccepted());
+        when(mockAppState.isRodoAccepted()).thenReturn(true);
+        assertTrue(mockAppState.isRodoAccepted());
 
-        when(appState.isRodoAccepted()).thenReturn(false);
-        assertFalse(appState.isRodoAccepted());
+        when(mockAppState.isRodoAccepted()).thenReturn(false);
+        assertFalse(mockAppState.isRodoAccepted());
 
-        problemFixer.fix((EProblem.GOOGLE_MISSING));
+        mockProblemFixer.fix((EProblem.GOOGLE_MISSING));
     }
 
     @Test
     public void cantCopyFromUnreadOrd() {
-        String message = main.getString(R.string.dialog_info_cant_copy_unread_order);
-        String buttonText = main.getString(R.string.button_ok);
+        String message = mockMain.getString(R.string.dialog_info_cant_copy_unread_order);
+        String buttonText = mockMain.getString(R.string.button_ok);
 
         dialogs.cantCopyFromUnreadOrd();
 
@@ -49,8 +58,8 @@ public class DialogsTest_AllDialogs extends DialogsTestBase {
 
     @Test
     public void infoZeroCurrOrders() {
-        String message = main.getString(R.string.dialog_info_zero_curr_orders);
-        String buttonText = main.getString(R.string.button_ok);
+        String message = mockMain.getString(R.string.dialog_info_zero_curr_orders);
+        String buttonText = mockMain.getString(R.string.button_ok);
 
         dialogs.infoZeroCurrOrders();
 
@@ -61,29 +70,65 @@ public class DialogsTest_AllDialogs extends DialogsTestBase {
 
     @Test
     public void showAuthProgres() {
-        when(appState.isAuthCheckerWorking()).thenReturn(true);
-
-        String message = main.getString(R.string.dialog_info_auth_in_progres);
-        String buttonText = main.getString(R.string.button_auth_close_window_smartloc_continues);
+        when(mockAppState.isAuthCheckerWorking()).thenReturn(true);
 
         dialogs.showAuthProgres();
 
-        onView(withId(R.string.dialog_info_auth_in_progres)).check(matches(isDisplayed()));
-//        onView(withText(message)).check(matches(isDisplayed()));
-        onView(withText(R.string.dialog_auth_firebase_id)).check(matches(isDisplayed()));
-        onView(withText(R.string.dialog_auth_password)).check(matches(isDisplayed()));
+        onView(withText(stringRes(R.string.dialog_info_auth_in_progres))).check(matches(isDisplayed()));
+//        onView(withId(R.id.dialog_text_message)).check(matches(isDisplayed()));
+        onView(withText(stringRes(R.string.dialog_auth_firebase_id))).check(matches(isDisplayed()));
+        onView(withText(stringRes(R.string.dialog_auth_password))).check(matches(isDisplayed()));
 
         // TODO adjust when icons and progressbars get bound with actual state of auth
         onView(withId(R.id.auth_firebase_icon)).check(matches(isDisplayed()));
         onView(withId(R.id.auth_password_progressbar)).check(matches(isDisplayed()));
 
-        onView(withText(buttonText)).check(matches(isDisplayed())).perform(click());
+        onView(withText(stringRes(R.string.button_auth_close_window_smartloc_continues)))
+                .check(matches(isDisplayed()))
+                .perform(click());
         onView(withId(R.layout.dialog_auth_progres)).check(doesNotExist());
     }
 
     @Test
     public void infoServerStatus() {
-        throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
+        ProblemArr problemArr = makeProblemArr(
+                SIGNAL_LOST,
+                PERMISSION_NET_OFF,
+                NETWORK_OFF,
+                GOOGLE_MISSING,
+                GOOGLE_OFF,
+                PERMISSION_SMS_OFF
+        );
+
+        mockAppState.prepProblems(problemArr);
+        dialogs.infoServerStatus(mockAppState.checkForServer());
+
+        onView(withText(stringRes(R.string.dialog_problems_server_out))).check(matches(isDisplayed()));
+        onView(withText(stringRes(R.string.button_cancel))).check(matches(isDisplayed()));
+
+        // should have been replaced with umbrella: PERMISSIONS_ANY_OFF
+        onView(withText(PERMISSION_NET_OFF.problemListTxt)).check(doesNotExist());
+
+        // should be shown as umbrella for any permission-off, here: replacing PERMISSION_NET_OFF
+        onView(withText(PERMISSIONS_ANY_OFF.problemListTxt)).perform(click());
+        onView(withText(PERMISSIONS_ANY_OFF.problemListTxt)).check(doesNotExist());
+
+        onView(withText(NETWORK_OFF.problemListTxt)).perform(click());
+        onView(withText(NETWORK_OFF.problemListTxt)).check(doesNotExist());
+
+        onView(withText(SIGNAL_LOST.problemListTxt)).perform(click());
+        onView(withText(SIGNAL_LOST.problemListTxt)).check(doesNotExist());
+
+        onView(withText(GOOGLE_MISSING.problemListTxt)).perform(click());
+        onView(withText(GOOGLE_MISSING.problemListTxt)).check(doesNotExist());
+
+        onView(withText(GOOGLE_OFF.problemListTxt)).perform(click());
+        onView(withText(GOOGLE_OFF.problemListTxt)).check(doesNotExist());
+
+        onView(withText(stringRes(R.string.dialog_problems_server_ok))).check(matches(isDisplayed()));
+        onView(withText(R.string.button_ok)).perform(click());
+
+        onView(withId(R.layout.dialog_problem_multi_fix)).check(doesNotExist());
     }
 
     @Test

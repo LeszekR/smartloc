@@ -13,7 +13,9 @@ import smartloc.main.controller.main.AppState;
 import smartloc.main.controller.main.Main;
 import smartloc.main.view.ActvMain;
 
-
+/**
+ * All fix-methods are <tt>protected</tt> only for <tt>MockProblemFixer</tt> to mock them for tests.
+ */
 @Singleton
 public class ProblemFixer {
 
@@ -21,10 +23,10 @@ public class ProblemFixer {
     private final String TAG = getClass().getSimpleName();
 
     private final Main main;
-    private final AppState appState;
+    protected final AppState appState;
 
 
-//    @Inject
+    //    @Inject
     public ProblemFixer(
             @NonNull Main main,
             @NonNull AppState appState) {
@@ -89,7 +91,7 @@ public class ProblemFixer {
                 break;
             case SIGNAL_LOST:
                 // user cannot fix it from within the app
-                // fix_SIGNAL_LOST();
+                 fix_SIGNAL_LOST();
                 break;
             case HTTP_CONN_TIMEOUT:
                 // user cannot fix it from within the app
@@ -142,8 +144,7 @@ public class ProblemFixer {
 
 
     // MESSAGE EVENT
-
-    private void fix_MSG_NEW() {
+    protected void fix_MSG_NEW() {
         if (!appState.isAppVisible()) {
             Intent intent = main.getPackageManager().getLaunchIntentForPackage("smartloc.truckPhone")
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
@@ -159,8 +160,7 @@ public class ProblemFixer {
     }
 
     // ORDER EVENT
-
-    private void fix_ORDER_NEW() {
+    protected void fix_ORDER_NEW() {
         if (!appState.isAppVisible()) {
             Intent intent = main.getPackageManager().getLaunchIntentForPackage("smartloc.truckPhone")
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
@@ -178,17 +178,17 @@ public class ProblemFixer {
 
     // PERMISSIONS
 
-    private void fix_PERMISSIONS_OFF() {
+    protected void fix_PERMISSIONS_OFF() {
         throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
         //     PERMISSIONS.grantPermissions (null);
     }
 
-    private void fix_PERMIS_CAMERA_OFF() {
+    protected void fix_PERMIS_CAMERA_OFF() {
         throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
         //     PERMISSIONS.grantPermissions ({PERM_FILES});
     }
 
-    private void fix_PERMIS_FILES_OFF() {
+    protected void fix_PERMIS_FILES_OFF() {
         throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
         //     PERMISSIONS.grantPermissions ({PERM_CAMERA});
     }
@@ -196,7 +196,7 @@ public class ProblemFixer {
 
     // APP PERSISTENT DATA STATE
 
-    private void fix_DATA_WIPED() {
+    protected void fix_DATA_WIPED() {
         throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
         //     // BaseActv.onResume will open rodo and phone dialogs
         //     ... if not APP_ST.isAppVisible
@@ -205,22 +205,22 @@ public class ProblemFixer {
         //         ... return to app
     }
 
-    private void fix_RODO_MISSING() {
+    protected void fix_RODO_MISSING() {
         throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
         //     THIS.fix_DATA_WIPED;
     }
 
-    private void fix_PHONE_MISSING() {
+    protected void fix_PHONE_MISSING() {
         throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
         //     THIS.fix_DATA_WIPED;
     }
 
-    private void fix_PASSWORD_MISSING() {
+    protected void fix_PASSWORD_MISSING() {
         throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
         //     THIS.fix_DATA_WIPED;
     }
 
-    private void fix_FIREBASE_MISSING() {
+    protected void fix_FIREBASE_MISSING() {
         throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
         //     UTILS.openSettings (Google);
     }
@@ -228,45 +228,45 @@ public class ProblemFixer {
 
     // SERVER AND CONNECTIVITY
 
-    private void fix_SERVER_OUT() {
+    protected void fix_SERVER_OUT() {
         throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
         //     ... if not APP_ST.isAppVisible  => ... open app
         //     EProblem problems[] = APP_ST.checkForServer;
         //     INFO.showServerStatus(problems);
     }
 
-    private void fix_SERVER_SMS_ONLY() {
+    protected void fix_SERVER_SMS_ONLY() {
         throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
         //     ... if not APP_ST.isAppVisible  => ... open app
         //     problems[] = APP_ST.checkForServer;
         //     INFO.showServerStatus;
     }
 
-//    private void fix_SIGNAL_LOST() {
+    protected void fix_SIGNAL_LOST() {
+        //     user cannot fix it from within the app
+    }
+//    protected void fix_CONN_TIMEOUT() {
 //        //     user cannot fix it from within the app
 //    }
-//    private void fix_CONN_TIMEOUT() {
+//    protected void fix_SERV_NOT_FOUND() {
 //        //     user cannot fix it from within the app
 //    }
-//    private void fix_SERV_NOT_FOUND() {
-//        //     user cannot fix it from within the app
-//    }
-//    private void fix_SERV_INTERNAL_ERR() {
+//    protected void fix_SERV_INTERNAL_ERR() {
 //        //     user cannot fix it from within the app
 //    }
 
-    private void fix_PHONE_UNKNOWN() {
+    protected void fix_PHONE_UNKNOWN() {
         throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
         //     INFO.askPhone;
         //     // VERIFY CORRECTION: bool hasPhone = APP_ST.hasPhoneNo
         //     // VERIFY CORRECTION: DIALOGS.dlgAskPhoneNo (hasPhone)
     }
 
-//    private void fix_ACTIV_WINDOW_EXPIRED() {
+//    protected void fix_ACTIV_WINDOW_EXPIRED() {
 //        //     user cannot fix it from within the app
 //    }
 
-    private void fix_PASSWORD_REJECT() {
+    protected void fix_PASSWORD_REJECT() {
         throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
         //     AUTH_CHECKER.refreshPassword;
     }
@@ -274,7 +274,7 @@ public class ProblemFixer {
 
     // TRACKING
 
-    private void fix_TRACKING_OFF() {
+    protected void fix_TRACKING_OFF() {
         if (!appState.isAppVisible()) {
             Intent intent = main.getPackageManager().getLaunchIntentForPackage("smartloc.truckPhone")
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
@@ -289,31 +289,30 @@ public class ProblemFixer {
         //     ... show MainActivity;
     }
 
-    private void fix_GPS_OFF() {
+    protected void fix_GPS_OFF() {
         throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
         //     UTILS.openSettings (GPS);
     }
 
-    private void fix_SWITCH_TO_GPS() {
+    protected void fix_SWITCH_TO_GPS() {
         throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
         //     UTILS.openSettings (GPS);
     }
 
-    private void fix_NETWORK_OFF() {
+    protected void fix_NETWORK_OFF() {
         throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
         //     UTILS.openSettings (WIFI, GSM_DATA);
     }
 
 
     // GOOGLE
-
-    private void fix_GOOGLE_MISSING() {
+    protected void fix_GOOGLE_MISSING() {
         throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
         //     ... go to GooglePlay ...
         //     ... if possible - open GooglePlay on GoogleServices / install;
     }
 
-    private void fix_GOOGLE_OFF() {
+    protected void fix_GOOGLE_OFF() {
         throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
         //     UTILS.openSettings / Applications (GOOGLE);
     }

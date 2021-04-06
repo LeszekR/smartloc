@@ -23,7 +23,7 @@ import smartloc.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.info.infoForPhoneUser.controller.problems.ProblemFixer;
 import smartloc.main.controller.main.Main;
 import smartloc.main.controller.main.AppState;
-import smartloc.utils.TestUtil;
+import smartloc.utils.InstrTestUtils;
 
 import static androidx.test.platform.app.InstrumentationRegistry.getInstrumentation;
 import static org.junit.Assert.assertNotNull;
@@ -73,7 +73,7 @@ public class FixTrackingOffTest {
         context.startActivity(intent);
 
         // Wait for activity to appear
-        device.wait(Until.hasObject(By.pkg(PACKAGE_NAME).depth(0)), TestUtil.waitTime(LAUNCH_TIMEOUT));
+        device.wait(Until.hasObject(By.pkg(PACKAGE_NAME).depth(0)), InstrTestUtils.waitTime(LAUNCH_TIMEOUT));
     }
 
     @Test

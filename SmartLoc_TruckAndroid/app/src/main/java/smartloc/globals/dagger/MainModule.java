@@ -11,10 +11,13 @@ public class MainModule {
 
     private final Main main;
 
-    public MainModule (Main main) {
+    public MainModule(Main main) {
         this.main = main;
     }
 
-    @Singleton @Provides
-    Main main() {return main;}
+    @Singleton
+    @Provides
+    Main main() {
+        return main;
+    }
 }

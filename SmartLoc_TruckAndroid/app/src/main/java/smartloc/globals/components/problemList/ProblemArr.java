@@ -86,6 +86,7 @@ public final class ProblemArr extends ArrayList<EProblem> {
      *         group ={{@link EProblem#PERMISSION_NET_OFF}, {@link EProblem#PERMISSION_NET_OFF}}
      *         <br>umbrella = {@link EProblem#PERMISSIONS_ANY_OFF}
      * </ul>
+     *
      * @return
      */
     private ProblemArr replaceUmbrellas() {
@@ -99,9 +100,13 @@ public final class ProblemArr extends ArrayList<EProblem> {
             if (umbrellaToShowToUser == null)
                 continue;
 
-            if (!this.contains(umbrellaToShowToUser)) {
-                if (umbrellas == null)
-                    umbrellas = new ProblemArr();
+            if (umbrellas == null)
+                umbrellas = new ProblemArr();
+
+            if (!umbrellas.contains(umbrellaToShowToUser)) {
+//            if (!this.contains(umbrellaToShowToUser)) {
+//                if (umbrellas == null)
+//                    umbrellas = new ProblemArr();
                 umbrellas.add(umbrellaToShowToUser);
             }
 

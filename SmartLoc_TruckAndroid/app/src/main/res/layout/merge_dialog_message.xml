@@ -4,6 +4,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
 
+    android:id="@+id/dialog_text_message"
     style="@style/dialog_text"
     android:maxLines="@integer/dialog_message_max_lines"
     app:layout_constraintHeight_max="@dimen/dialog_message_height_max"

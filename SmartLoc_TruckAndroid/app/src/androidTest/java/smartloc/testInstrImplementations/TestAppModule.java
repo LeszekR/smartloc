@@ -1,4 +1,4 @@
-package smartloc.testToolsInstrumented.testImplementations;
+package smartloc.testInstrImplementations;
 
 import android.location.LocationManager;
 import android.net.ConnectivityManager;
@@ -30,34 +30,35 @@ import smartloc.main.model.ReqsStorage;
 import smartloc.netGsmComm.model.SendStorage;
 import smartloc.utils.debugTools.DebugSettings;
 
-class TestAppModule extends AppModule {
+public class TestAppModule extends AppModule {
 
     @Override
     @Singleton
     @Provides
     protected AppState provideAppState(@NotNull TelephonyManager telephonyManager,
-                             @NotNull LocationManager locationManager,
-                             @NotNull WifiManager wifiManager,
-                             @NotNull ConnectivityManager connectivityManager,
-                             @NotNull GoogleApiAvailability googleApiAvailability,
+                                       @NotNull LocationManager locationManager,
+                                       @NotNull WifiManager wifiManager,
+                                       @NotNull ConnectivityManager connectivityManager,
+                                       @NotNull GoogleApiAvailability googleApiAvailability,
 
-                             @NotNull Main main,
-                             @NotNull Config config,
-                             @NotNull UtilsTime utilsTime,
+                                       @NotNull Main main,
+                                       @NotNull Config config,
+                                       @NotNull UtilsTime utilsTime,
 
-                             @NotNull MainStorage mainStorage,
-                             @NotNull ReqsStorage reqsStorage,
-                             @NotNull LocStorage locStorage,
-                             @NotNull SendStorage sendStorage,
-                             @NotNull MessagesStorage messagesStorage,
-                             @NotNull OrdersStorage ordersStorage,
-                             @NotNull GeofStorage geofStorage,
+                                       @NotNull MainStorage mainStorage,
+                                       @NotNull ReqsStorage reqsStorage,
+                                       @NotNull LocStorage locStorage,
+                                       @NotNull SendStorage sendStorage,
+                                       @NotNull MessagesStorage messagesStorage,
+                                       @NotNull OrdersStorage ordersStorage,
+                                       @NotNull GeofStorage geofStorage,
 
-                             @NotNull Permissions permissions,
-                             @NotNull VisibilityChecker visibilityChecker,
-                             @NotNull DebugSettings debugSettings) {
+                                       @NotNull Permissions permissions,
+                                       @NotNull VisibilityChecker visibilityChecker,
+                                       @NotNull DebugSettings debugSettings) {
 
-        return Mockito.spy(new AppState(
+//        return Mockito.mock(MockAppState.class);
+        return Mockito.spy(new MockAppState(
                 telephonyManager, locationManager, wifiManager, connectivityManager, googleApiAvailability,
                 main, config, utilsTime,
                 mainStorage, reqsStorage, locStorage, sendStorage, messagesStorage, ordersStorage, geofStorage,
@@ -68,6 +69,6 @@ class TestAppModule extends AppModule {
     @Singleton
     @Provides
     protected ProblemFixer provideProblemFixer(Main main, AppState appState) {
-        return Mockito.spy(new ProblemFixer(main, appState));
+        return Mockito.spy(new MockProblemFixer(main, appState));
     }
 }

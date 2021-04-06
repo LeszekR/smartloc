@@ -1,4 +1,4 @@
-package smartloc.testToolsInstrumented.testImplementations;
+package smartloc.testInstrImplementations;
 
 import android.app.Application;
 import android.content.Context;
@@ -24,6 +24,6 @@ public class MockTestRunner extends AndroidJUnitRunner {
     public Application newApplication(ClassLoader cl, String className, Context context)
             throws InstantiationException, IllegalAccessException, ClassNotFoundException {
 
-        return super.newApplication(cl, TestMain.class.getName(), context);
+        return super.newApplication(cl, MockMain.class.getName(), context);
     }
 }

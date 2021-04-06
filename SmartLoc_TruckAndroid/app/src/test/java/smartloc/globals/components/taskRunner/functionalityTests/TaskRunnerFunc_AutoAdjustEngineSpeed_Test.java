@@ -12,8 +12,8 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static smartloc.test_helpers.waiting_counters.WaitingUtils.joinWaitingThread;
 import static smartloc.test_helpers.waiting_counters.WaitingUtils.justStartWaiting;
-import static smartloc.unitTestTools.TestUtils.prepTask;
-import static smartloc.unitTestTools.TestUtils.prepTaskWithInterval;
+import static smartloc.unitTestTools.UnitTestUtils.prepTask;
+import static smartloc.unitTestTools.UnitTestUtils.prepTaskWithInterval;
 
 
 public class TaskRunnerFunc_AutoAdjustEngineSpeed_Test extends TaskRunnerTestBase {

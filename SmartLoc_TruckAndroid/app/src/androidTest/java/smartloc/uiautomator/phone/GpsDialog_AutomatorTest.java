@@ -24,7 +24,7 @@ import androidx.test.uiautomator.UiScrollable;
 import androidx.test.uiautomator.UiSelector;
 import androidx.test.uiautomator.Until;
 import smartloc.truckPhone.R;
-import smartloc.utils.TestUtil;
+import smartloc.utils.InstrTestUtils;
 
 import static androidx.test.platform.app.InstrumentationRegistry.getInstrumentation;
 import static org.hamcrest.Matchers.hasSize;
@@ -83,7 +83,7 @@ public class GpsDialog_AutomatorTest {
         context.startActivity(intent);
 
         // Wait for activity to appear
-        device.wait(Until.hasObject(By.pkg(PACKAGE_NAME).depth(0)), TestUtil.waitTime(LAUNCH_TIMEOUT));
+        device.wait(Until.hasObject(By.pkg(PACKAGE_NAME).depth(0)), InstrTestUtils.waitTime(LAUNCH_TIMEOUT));
     }
 
     @Test
@@ -101,8 +101,8 @@ public class GpsDialog_AutomatorTest {
 
         try {
             // Back to application
-            TestUtil.returnToApplication(device, APP_NAME, TestUtil.waitTime(LAUNCH_TIMEOUT));
-            device.wait(Until.hasObject(By.text("GPS")), TestUtil.waitTime(LAUNCH_TIMEOUT));
+            InstrTestUtils.returnToApplication(device, APP_NAME, InstrTestUtils.waitTime(LAUNCH_TIMEOUT));
+            device.wait(Until.hasObject(By.text("GPS")), InstrTestUtils.waitTime(LAUNCH_TIMEOUT));
 
             objects = device.findObjects(By.text(InstrumentationRegistry.getTargetContext().getString(R.string.gps_ok_button_text)));
             assertThat(objects, hasSize(1));
@@ -119,11 +119,11 @@ public class GpsDialog_AutomatorTest {
         objects = device.findObjects(By.text(InstrumentationRegistry.getTargetContext().getString(R.string.gps_ok_button_text)));
 
         objects.get(0).click();
-        device.wait(Until.hasObject(By.pkg("com.android.settings")), TestUtil.waitTime(LAUNCH_TIMEOUT));
+        device.wait(Until.hasObject(By.pkg("com.android.settings")), InstrTestUtils.waitTime(LAUNCH_TIMEOUT));
 
         device.pressBack();
 
-        device.wait(Until.hasObject(By.text("GPS")), TestUtil.waitTime(LAUNCH_TIMEOUT));
+        device.wait(Until.hasObject(By.text("GPS")), InstrTestUtils.waitTime(LAUNCH_TIMEOUT));
 
         objects = device.findObjects(By.text(InstrumentationRegistry.getTargetContext().getString(R.string.gps_ok_button_text)));
 
@@ -138,7 +138,7 @@ public class GpsDialog_AutomatorTest {
 
         objects.get(0).click();
 
-        device.wait(Until.hasObject(By.pkg("com.android.settings")), TestUtil.waitTime(LAUNCH_TIMEOUT));
+        device.wait(Until.hasObject(By.pkg("com.android.settings")), InstrTestUtils.waitTime(LAUNCH_TIMEOUT));
 
         objects = device.findObjects(By.clazz("android.widget.Switch"));
 
@@ -152,7 +152,7 @@ public class GpsDialog_AutomatorTest {
 
         // Check if dialog is not visible
         final String launcherPackage = device.getLauncherPackageName();
-        device.wait(Until.hasObject(By.pkg(launcherPackage).depth(0)), TestUtil.waitTime(LAUNCH_TIMEOUT));
+        device.wait(Until.hasObject(By.pkg(launcherPackage).depth(0)), InstrTestUtils.waitTime(LAUNCH_TIMEOUT));
 
         objects = device.findObjects(By.text("GPS"));
         assertThat(objects, hasSize(0));
@@ -168,7 +168,7 @@ public class GpsDialog_AutomatorTest {
 
 
         objects.get(0).click();
-        device.wait(Until.hasObject(By.clazz("android.widget.TextView")), TestUtil.waitTime(LAUNCH_TIMEOUT));
+        device.wait(Until.hasObject(By.clazz("android.widget.TextView")), InstrTestUtils.waitTime(LAUNCH_TIMEOUT));
 
         try {
             UiScrollable scrollable = new UiScrollable(new UiSelector().scrollable(true));

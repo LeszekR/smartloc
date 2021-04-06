@@ -154,15 +154,6 @@ public class Dialogs {
         scheduleDialog(false, new DialogFrag_ProgressAuth(main, appState, this));
     }
 
-    public synchronized void infoServerStatus(@Nullable ProblemArr problems) {
-        scheduleDialog(false, new DialogFrag_Problems_ServerStatus(main, appState, this,
-                problemFixer, problems, reqsStorage, utilsTime));
-    }
-
-    public synchronized void repeatInfoServerStatus() {
-        infoServerStatus(null);
-    }
-
 
     // TRACKING DIALOGS
     // =============================================================================================
@@ -179,6 +170,21 @@ public class Dialogs {
 
     // DIALOGS ASKING FOR MULTI PROBLEMS FIX
     // =============================================================================================
+    public synchronized void infoServerStatus(@Nullable ProblemArr problems) {
+        scheduleInfoServerStatus(false, problems);
+    }
+
+    public synchronized void repeatInfoServerStatus() {
+        scheduleInfoServerStatus(true, null);
+    }
+
+    private void scheduleInfoServerStatus(boolean priority, @Nullable ProblemArr problems) {
+        scheduleDialog(priority, new DialogFrag_Problems_ServerStatus(main, appState, this,
+                problemFixer, problems, reqsStorage, utilsTime));
+    }
+
+
+    // ---------------------------------------------------------------------------------------------
     public synchronized void askEnableTracking(int messageFixProblemsId,
                                                int messageAllFixedId,
                                                boolean butStop,

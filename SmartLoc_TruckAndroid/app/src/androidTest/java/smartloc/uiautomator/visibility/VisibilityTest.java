@@ -20,7 +20,7 @@
 //import androidx.test.uiautomator.UiSelector;
 //import androidx.test.uiautomator.Until;
 //import smartloc.main.controller.main.Main;
-//import smartloc.utils.TestUtil;
+//import smartloc.utils.InstrTestUtils;
 //import smartloc.main.controller.main.VisibilityChecker;
 //
 //import static androidx.test.platform.app.InstrumentationRegistry.getInstrumentation;
@@ -73,7 +73,7 @@
 //        context.startActivity(intent);
 //
 //        // Wait for activity to appear
-//        device.wait(Until.hasObject(By.pkg(PACKAGE_NAME).depth(0)), TestUtil.waitTime(LAUNCH_TIMEOUT));
+//        device.wait(Until.hasObject(By.pkg(PACKAGE_NAME).depth(0)), InstrTestUtils.waitTime(LAUNCH_TIMEOUT));
 //
 //        visibilityChecker = ((Main)getInstrumentation().getTargetContext()).appGraph.visibilityChecker();
 //    }

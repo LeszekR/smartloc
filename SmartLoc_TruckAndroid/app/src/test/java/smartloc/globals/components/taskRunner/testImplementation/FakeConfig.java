@@ -1,7 +1,7 @@
 package smartloc.globals.components.taskRunner.testImplementation;
 
 import smartloc.globals.configuration.Config;
-import smartloc.unitTestTools.TestUtils;
+import smartloc.unitTestTools.UnitTestUtils;
 
 public class FakeConfig extends Config {
 
@@ -20,7 +20,7 @@ public class FakeConfig extends Config {
 
 //    public static Config getFakeConfig() {
 //        Config config = new Config();
-//        TestUtils.updateFinalField(config, "INTERVAL_MARGIN", UNIT_1);
+//        UnitTestUtils.updateFinalField(config, "INTERVAL_MARGIN", UNIT_1);
 //        return config;
 //    }
 
@@ -31,8 +31,8 @@ public class FakeConfig extends Config {
         assert DELAY_INSTANT_RUN_ONCE == UNIT / 4;
 //        INTERVAL_MARGIN = UNIT;
 //        DELAY_INSTANT_RUN_ONCE = UNIT * 2;
-//        TestUtils.updateFinalField(this, 1, "INTERVAL_MARGIN", UNIT);
-//        TestUtils.updateFinalField(this, 1, "DELAY_INSTANT_RUN_ONCE", UNIT * 2);
+//        UnitTestUtils.updateFinalField(this, 1, "INTERVAL_MARGIN", UNIT);
+//        UnitTestUtils.updateFinalField(this, 1, "DELAY_INSTANT_RUN_ONCE", UNIT * 2);
 //
 //        final String tx = "FakeConfig constructor INTERVAL_MARGIN: " + INTERVAL_MARGIN;
 //        System.out.println(tx);
@@ -40,10 +40,10 @@ public class FakeConfig extends Config {
     }
 
     public void fakeConfigPrep() {
-        TestUtils.updateFinalField(this, 1, "INTERVAL_BASE", UNIT);
-        TestUtils.updateFinalField(this, 1, "INTERVAL_MARGIN", UNIT / 8);
-        TestUtils.updateFinalField(this, 1, "DELAY_INSTANT_RUN_ONCE", UNIT / 4);
-//        TestUtils.updateFinalField(this, 1, "TASK_INTERVAL_MAX_EXTENSION", 0.3);
+        UnitTestUtils.updateFinalField(this, 1, "INTERVAL_BASE", UNIT);
+        UnitTestUtils.updateFinalField(this, 1, "INTERVAL_MARGIN", UNIT / 8);
+        UnitTestUtils.updateFinalField(this, 1, "DELAY_INSTANT_RUN_ONCE", UNIT / 4);
+//        UnitTestUtils.updateFinalField(this, 1, "TASK_INTERVAL_MAX_EXTENSION", 0.3);
 //        Whitebox.setInternalState(this, "INTERVAL_MARGIN", UNIT);
 //        Whitebox.setInternalState(this, "DELAY_INSTANT_RUN_ONCE", UNIT);
     }

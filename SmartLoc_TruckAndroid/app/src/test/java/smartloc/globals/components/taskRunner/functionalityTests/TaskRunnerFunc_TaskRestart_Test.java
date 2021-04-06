@@ -11,8 +11,8 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static smartloc.test_helpers.waiting_counters.WaitingUtils.joinWaitingThread;
 import static smartloc.test_helpers.waiting_counters.WaitingUtils.justStartWaiting;
-import static smartloc.unitTestTools.TestUtils.prepTask;
-import static smartloc.unitTestTools.TestUtils.printCaseSeparator;
+import static smartloc.unitTestTools.UnitTestUtils.prepTask;
+import static smartloc.unitTestTools.UnitTestUtils.printCaseSeparator;
 
 
 public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextRun_Test {

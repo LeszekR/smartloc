@@ -1,4 +1,4 @@
-package smartloc.testToolsInstrumented.instrumentedTestTools;
+package smartloc.testInstrImplementations;
 
 import org.junit.Before;
 import org.junit.FixMethodOrder;
@@ -6,9 +6,7 @@ import org.junit.Rule;
 import org.junit.runners.MethodSorters;
 
 import androidx.test.rule.ActivityTestRule;
-import smartloc.info.infoForPhoneUser.controller.problems.ProblemFixer;
 import smartloc.info.infoForPhoneUser.view.dialogs.Dialogs;
-import smartloc.main.controller.main.AppState;
 import smartloc.main.controller.main.Main;
 import smartloc.main.view.ActvMain;
 
@@ -17,9 +15,9 @@ public class DialogsTestBase {
 
     protected final String TAG = getClass().getSimpleName();
 
-    protected Main main;
-    protected AppState appState;
-    protected ProblemFixer problemFixer;
+    protected MockMain mockMain;
+    protected MockAppState mockAppState;
+    protected MockProblemFixer mockProblemFixer;
     protected Dialogs dialogs;
 
     @Rule
@@ -41,11 +39,15 @@ public class DialogsTestBase {
 
     @Before
     public void setUp() {
-        main = Main.getMainContext();
+        mockMain = (MockMain) Main.getMainContext();
         // TODO probably remove appState() and problemFixer() from AppGraph and replace with
         //  getters from legal app class
-        appState = main.appGraph.appState();
-        problemFixer = main.appGraph.problemFixer();
-        dialogs = main.appGraph.dialogs();
+        mockAppState = (MockAppState) mockMain.appGraph.appState();
+        mockProblemFixer = (MockProblemFixer) mockMain.appGraph.problemFixer();
+        dialogs = mockMain.appGraph.dialogs();
+    }
+
+    protected String stringRes(int stringId) {
+        return mockMain.getString(stringId);
     }
 }

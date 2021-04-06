@@ -13,9 +13,9 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static smartloc.test_helpers.waiting_counters.WaitingUtils.joinWaitingThread;
 import static smartloc.test_helpers.waiting_counters.WaitingUtils.justStartWaiting;
-import static smartloc.unitTestTools.TestUtils.prepTask;
-import static smartloc.unitTestTools.TestUtils.prepTaskWithInterval;
-import static smartloc.unitTestTools.TestUtils.printCaseSeparator;
+import static smartloc.unitTestTools.UnitTestUtils.prepTask;
+import static smartloc.unitTestTools.UnitTestUtils.prepTaskWithInterval;
+import static smartloc.unitTestTools.UnitTestUtils.printCaseSeparator;
 
 
 public class TaskRunnerFunc_nReps_Test extends TaskRunnerTestBase {

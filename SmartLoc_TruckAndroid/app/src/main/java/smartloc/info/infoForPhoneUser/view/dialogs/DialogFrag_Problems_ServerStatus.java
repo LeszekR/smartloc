@@ -26,7 +26,7 @@ public class DialogFrag_Problems_ServerStatus extends DialogFrag_Problems {
                                             @NotNull ProblemFixer problemFixer,
                                             @Nullable ProblemArr problems,
                                             @NotNull ReqsStorage reqsStorage,
-                                            @Nullable UtilsTime utilsTime) {
+                                            @NotNull UtilsTime utilsTime) {
         super(main,
                 appState,
                 dialogs,

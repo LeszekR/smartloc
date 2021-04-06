@@ -25,8 +25,8 @@ import static org.mockito.Mockito.spy;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static smartloc.globals.components.taskRunner.TaskRunnerStorage.makeStorageId_timeNextRun;
-import static smartloc.unitTestTools.TestUtils.prepTask;
-import static smartloc.unitTestTools.TestUtils.printCaseSeparator;
+import static smartloc.unitTestTools.UnitTestUtils.prepTask;
+import static smartloc.unitTestTools.UnitTestUtils.printCaseSeparator;
 
 
 public class TaskRunnerMeth_runAllTasks_Test extends TaskRunnerTestBase {

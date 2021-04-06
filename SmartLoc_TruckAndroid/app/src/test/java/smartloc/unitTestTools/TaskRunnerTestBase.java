@@ -29,7 +29,7 @@ import smartloc.globals.utils.UtilsTime;
 import smartloc.test_helpers.waiting_counters.WaitingThread;
 
 import static org.mockito.Mockito.spy;
-import static smartloc.unitTestTools.TestUtils.prepTask;
+import static smartloc.unitTestTools.UnitTestUtils.prepTask;
 
 @RunWith(RobolectricTestRunner.class)
 @FixMethodOrder(MethodSorters.NAME_ASCENDING)

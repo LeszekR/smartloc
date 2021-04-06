@@ -26,7 +26,7 @@ import androidx.test.uiautomator.UiObjectNotFoundException;
 import androidx.test.uiautomator.UiScrollable;
 import androidx.test.uiautomator.UiSelector;
 import androidx.test.uiautomator.Until;
-import smartloc.utils.TestUtil;
+import smartloc.utils.InstrTestUtils;
 
 import static androidx.test.platform.app.InstrumentationRegistry.getInstrumentation;
 import static org.hamcrest.Matchers.hasSize;
@@ -96,7 +96,7 @@ public class PhoneNoDialog_AutomatorTest {
         context.startActivity(intent);
 
         // Wait for activity to appear
-        device.wait(Until.hasObject(By.pkg(PACKAGE_NAME).depth(0)), TestUtil.waitTime(LAUNCH_TIMEOUT));
+        device.wait(Until.hasObject(By.pkg(PACKAGE_NAME).depth(0)), InstrTestUtils.waitTime(LAUNCH_TIMEOUT));
     }
 
 
@@ -109,7 +109,7 @@ public class PhoneNoDialog_AutomatorTest {
 
         // After accepting RODO next phone-No dialog should appear
         // ..........................................................................
-        device.wait(Until.hasObject(By.res("smartloc.truckPhone:id/phone_number_title")), TestUtil.waitTime(LAUNCH_TIMEOUT));
+        device.wait(Until.hasObject(By.res("smartloc.truckPhone:id/phone_number_title")), InstrTestUtils.waitTime(LAUNCH_TIMEOUT));
         objectList = device.findObjects(By.res("smartloc.truckPhone:id/phone_number_title"));
         assertThat(objectList, hasSize(1));
         objectList.clear();
@@ -140,7 +140,7 @@ public class PhoneNoDialog_AutomatorTest {
             // ..........................................................................
             // Close spinner
             countryCode.clickAndWaitForNewWindow();
-            device.wait(Until.hasObject(By.res("phone_number_edit_text")), TestUtil.waitTime(LAUNCH_TIMEOUT));
+            device.wait(Until.hasObject(By.res("phone_number_edit_text")), InstrTestUtils.waitTime(LAUNCH_TIMEOUT));
 //            editText = device.findObject(new UiSelector().resourceId("smartloc:id/phone_number_edit_text"));
 //            HOW TO CHECK FOCUS?? assertThat(...);
 //            assertThat(editText,hasFocus());
@@ -172,8 +172,8 @@ public class PhoneNoDialog_AutomatorTest {
 
             // Simulate unexpected behavior
             device.pressHome();
-            TestUtil.returnToApplication(device, APP_NAME, TestUtil.waitTime(LAUNCH_TIMEOUT));
-            device.wait(Until.hasObject(By.res(PACKAGE_NAME)), TestUtil.waitTime(LAUNCH_TIMEOUT));
+            InstrTestUtils.returnToApplication(device, APP_NAME, InstrTestUtils.waitTime(LAUNCH_TIMEOUT));
+            device.wait(Until.hasObject(By.res(PACKAGE_NAME)), InstrTestUtils.waitTime(LAUNCH_TIMEOUT));
 
             // Check if there is only one instance of DlgAskPhoneFrag
             objectList = device.findObjects(By.res("smartloc.truckPhone:id/phone_number_title"));
@@ -203,8 +203,8 @@ public class PhoneNoDialog_AutomatorTest {
 
             // Simulate unexpected behavior
             device.pressHome();
-            TestUtil.returnToApplication(device, APP_NAME, TestUtil.waitTime(LAUNCH_TIMEOUT));
-            device.wait(Until.hasObject(By.res(PACKAGE_NAME)), TestUtil.waitTime(LAUNCH_TIMEOUT));
+            InstrTestUtils.returnToApplication(device, APP_NAME, InstrTestUtils.waitTime(LAUNCH_TIMEOUT));
+            device.wait(Until.hasObject(By.res(PACKAGE_NAME)), InstrTestUtils.waitTime(LAUNCH_TIMEOUT));
 
             // Check if phone number is preserved
             editText = device.findObject(new UiSelector().resourceId("smartloc:id/phone_number_edit_text"));
@@ -245,7 +245,7 @@ public class PhoneNoDialog_AutomatorTest {
             positiveButton.click();
 
             // Check that no phone dialog_window is displayed
-            device.wait(Until.hasObject(By.text(COUNTRY_SYMBOL)), TestUtil.waitTime(LAUNCH_TIMEOUT));
+            device.wait(Until.hasObject(By.text(COUNTRY_SYMBOL)), InstrTestUtils.waitTime(LAUNCH_TIMEOUT));
             objectList = device.findObjects(By.res("smartloc.truckPhone:id/phone_number_edit_text"));
             assertThat(objectList, hasSize(0));
 

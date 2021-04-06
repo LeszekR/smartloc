@@ -21,9 +21,9 @@ import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static smartloc.test_helpers.waiting_counters.WaitingUtils.joinWaitingThread;
-import static smartloc.unitTestTools.TestUtils.prepTask;
-import static smartloc.unitTestTools.TestUtils.prepTaskWithInterval;
-import static smartloc.unitTestTools.TestUtils.printCaseSeparator;
+import static smartloc.unitTestTools.UnitTestUtils.prepTask;
+import static smartloc.unitTestTools.UnitTestUtils.prepTaskWithInterval;
+import static smartloc.unitTestTools.UnitTestUtils.printCaseSeparator;
 
 
 public class TaskRunnerMeth_adjustEngineSpeed_Test extends TaskRunnerTestBase {
@@ -220,9 +220,9 @@ public class TaskRunnerMeth_adjustEngineSpeed_Test extends TaskRunnerTestBase {
         prepTask(fConfig, true, 100, timeNow + expInterval, void_3_nReps_1);
         prepTask(fConfig, true, 100, timeNow + interval4, void_4_nReps_3_runSetter);
 //        expInterval = 2;
-//        TestUtils.prepTask(false, null, 0, 1, void_1, fConfig);
-//        TestUtils.prepTask(true, 100, 0, expInterval, void_3_nReps_1_storeTime, fConfig);
-//        TestUtils.prepTask(true, null, 0, 3, void_4_nReps_3_storeTime_runSetter, fConfig);
+//        UnitTestUtils.prepTask(false, null, 0, 1, void_1, fConfig);
+//        UnitTestUtils.prepTask(true, 100, 0, expInterval, void_3_nReps_1_storeTime, fConfig);
+//        UnitTestUtils.prepTask(true, null, 0, 3, void_4_nReps_3_storeTime_runSetter, fConfig);
 
         runnerVoid.adjustEngineSpeedIfShould(noEngineRestart, problems, 100L);
 

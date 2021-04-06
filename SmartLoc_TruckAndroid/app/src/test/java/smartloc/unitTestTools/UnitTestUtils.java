@@ -19,7 +19,7 @@ import smartloc.globals.components.taskRunner.testImplementation.FakeConfig;
 
 import static org.mockito.Mockito.when;
 
-public final class TestUtils {
+public final class UnitTestUtils {
 
     /**
      * THIS DOES NOT WORK FOR FINAL FIELDS HERE - TESTED ON CONFIG - field.value remains unchanged
@@ -149,10 +149,10 @@ public final class TestUtils {
 
     public static void prepTaskWithInterval(@NotNull FakeConfig fConfig, boolean active, @Nullable Integer nReps, long timeNextRun, long interval, LoopTask task) {
         if (interval < fConfig.DELAY_INSTANT_RUN_ONCE)
-            throw MException.get(EProdException.BAD_TASK_INTERVAL_TOO_SHORT, "(task: " + task.id + ", interval: " + interval + ", delayInstant: " + fConfig.DELAY_INSTANT_RUN_ONCE + ")", "TestUtils");
+            throw MException.get(EProdException.BAD_TASK_INTERVAL_TOO_SHORT, "(task: " + task.id + ", interval: " + interval + ", delayInstant: " + fConfig.DELAY_INSTANT_RUN_ONCE + ")", "UnitTestUtils");
 
         if (task.nextRunSetter != null && interval != task.successInterval)
-            throw MException.get(EUnitTestException.BAD_TASK_INTERVAL_FOR_SUCCESS, "(task: " + task.id + ", interval: " + interval + ", successInterval: " + task.successInterval + ")", "TestUtils");
+            throw MException.get(EUnitTestException.BAD_TASK_INTERVAL_FOR_SUCCESS, "(task: " + task.id + ", interval: " + interval + ", successInterval: " + task.successInterval + ")", "UnitTestUtils");
 
         task.setActive(active);
         task.setNReps(nReps);
@@ -166,10 +166,10 @@ public final class TestUtils {
 
     public static void prepTaskWithInterval(@NotNull FakeConfig fConfig, boolean active, long timeNextRun, long interval, LoopTask task) {
         if (interval < fConfig.DELAY_INSTANT_RUN_ONCE)
-            throw MException.get(EProdException.BAD_TASK_INTERVAL_TOO_SHORT, "(task: " + task.id + ", interval: " + interval + ", delayInstant: " + fConfig.DELAY_INSTANT_RUN_ONCE + ")", "TestUtils");
+            throw MException.get(EProdException.BAD_TASK_INTERVAL_TOO_SHORT, "(task: " + task.id + ", interval: " + interval + ", delayInstant: " + fConfig.DELAY_INSTANT_RUN_ONCE + ")", "UnitTestUtils");
 
         if (task.nextRunSetter != null && interval != task.successInterval)
-            throw MException.get(EUnitTestException.BAD_TASK_INTERVAL_FOR_SUCCESS, "(task: " + task.id + ", interval: " + interval + ", successInterval: " + task.successInterval + ")", "TestUtils");
+            throw MException.get(EUnitTestException.BAD_TASK_INTERVAL_FOR_SUCCESS, "(task: " + task.id + ", interval: " + interval + ", successInterval: " + task.successInterval + ")", "UnitTestUtils");
 
         task.setActive(active);
         task.setTimeNextRun(timeNextRun);

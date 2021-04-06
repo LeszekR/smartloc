@@ -22,7 +22,7 @@ import androidx.test.uiautomator.UiObjectNotFoundException;
 import androidx.test.uiautomator.UiSelector;
 import androidx.test.uiautomator.Until;
 import smartloc.truckPhone.R;
-import smartloc.utils.TestUtil;
+import smartloc.utils.InstrTestUtils;
 
 import static androidx.test.platform.app.InstrumentationRegistry.getInstrumentation;
 import static org.hamcrest.MatcherAssert.assertThat;
@@ -107,8 +107,8 @@ public class ActvMainFirstRunPermissionsTest {
             // Because we want to simulate situations when activity goes to the background, we don't use "for" loop
 
             for (int i = 0; i < 5; i++) {
-                negativeButton = TestUtil.findButtonByResourceId(device, "com.android.packageinstaller:id/permission_deny_button");
-                positiveButton = TestUtil.findButtonByResourceId(device, "com.android.packageinstaller:id/permission_allow_button");
+                negativeButton = InstrTestUtils.findButtonByResourceId(device, "com.android.packageinstaller:id/permission_deny_button");
+                positiveButton = InstrTestUtils.findButtonByResourceId(device, "com.android.packageinstaller:id/permission_allow_button");
 
                 // Location denied
                 if (i == 0 || i == 2 || i == 3 || i == 4) {
@@ -125,7 +125,7 @@ public class ActvMainFirstRunPermissionsTest {
                     device.pressHome();
                     device.pressRecentApps();
                     device.wait(Until.hasObject(By.res("com.android.systemui:id/recent_item")), LAUNCH_TIMEOUT);
-                    TestUtil.findAppInRecentApps(device, APP_NAME).click();
+                    InstrTestUtils.findAppInRecentApps(device, APP_NAME).click();
                     device.wait(Until.hasObject(By.res("com.android.packageinstaller:id/permission_message")), LAUNCH_TIMEOUT);
 
                     // Check if there is no rationale dialog_window instance
@@ -153,8 +153,8 @@ public class ActvMainFirstRunPermissionsTest {
             // 3. File access -> don't ask again
 
             for (int i = 0; i < 4; i++) {
-                negativeButton = TestUtil.findButtonByResourceId(device, "com.android.packageinstaller:id/permission_deny_button");
-                positiveButton = TestUtil.findButtonByResourceId(device, "com.android.packageinstaller:id/permission_allow_button");
+                negativeButton = InstrTestUtils.findButtonByResourceId(device, "com.android.packageinstaller:id/permission_deny_button");
+                positiveButton = InstrTestUtils.findButtonByResourceId(device, "com.android.packageinstaller:id/permission_allow_button");
                 checkBox = device.findObject(new UiSelector()
                         .resourceId("com.android.packageinstaller:id/do_not_ask_checkbox")
                         .className("android.widget.CheckBox"));
@@ -177,7 +177,7 @@ public class ActvMainFirstRunPermissionsTest {
                     device.pressHome();
                     device.pressRecentApps();
                     device.wait(Until.hasObject(By.res("com.android.systemui:id/recent_item")), LAUNCH_TIMEOUT);
-                    TestUtil.findAppInRecentApps(device, APP_NAME).click();
+                    InstrTestUtils.findAppInRecentApps(device, APP_NAME).click();
                     device.wait(Until.hasObject(By.res("com.android.packageinstaller:id/permission_message")),
                             LAUNCH_TIMEOUT);
 
@@ -204,7 +204,7 @@ public class ActvMainFirstRunPermissionsTest {
             device.wait(Until.hasObject(By.pkg("com.android.settings")), LAUNCH_TIMEOUT);
 
             // Find and click Permissions Linear Layout (SUCCESS FOR THE VERY FIRST TIME YAYAYAYYAYAAY!!!!!!!!!!!!!!!!!!!!!!!!!)
-            TestUtil.openPermissions(device).click();
+            InstrTestUtils.openPermissions(device).click();
 
             // Now we have three non granted permissions at indexes 1, 2, 3 and we check indexes 1 and 3
             device.wait(Until.hasObject(By.text("SmartLoc")), LAUNCH_TIMEOUT);
@@ -227,7 +227,7 @@ public class ActvMainFirstRunPermissionsTest {
             objectList.clear();
 
             // Return to the application
-            TestUtil.returnToApplication(device, APP_NAME, LAUNCH_TIMEOUT);
+            InstrTestUtils.returnToApplication(device, APP_NAME, LAUNCH_TIMEOUT);
             device.wait(Until.hasObject(By.res("android:id/alertTitle")), LAUNCH_TIMEOUT);
 
             // Check if there is only one instance of android:id/alertTitle
@@ -239,14 +239,14 @@ public class ActvMainFirstRunPermissionsTest {
             // ..........................................................................
             // Open permissions and wait
             device.findObject(new UiSelector().text(context.getString(R.string.disabled_permission_positive_button_text)).className("android.widget.Button")).click();
-            TestUtil.openPermissions(device).click();
+            InstrTestUtils.openPermissions(device).click();
             device.wait(Until.hasObject(By.text("SmartLoc")), LAUNCH_TIMEOUT);
 
             // Get all switch widgets and enable the last unchecked (at index 2) and return to the activity
             objectList = device.findObjects(By.res("com.android.packageinstaller:id/switchWidget"));
             objectList.get(2).click();
             objectList.clear();
-            TestUtil.returnToApplication(device, APP_NAME, LAUNCH_TIMEOUT);
+            InstrTestUtils.returnToApplication(device, APP_NAME, LAUNCH_TIMEOUT);
             device.wait(Until.hasObject(By.res("smartloc.truckPhone:id/main_content")), LAUNCH_TIMEOUT);
 
             // Check if there is no rationale dialog_window or settings dialog_window

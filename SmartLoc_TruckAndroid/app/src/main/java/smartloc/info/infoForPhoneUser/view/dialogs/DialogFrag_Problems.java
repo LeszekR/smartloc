@@ -36,7 +36,6 @@ public class DialogFrag_Problems extends DialogFragBase {
      *                            to fix next problem (unless all problems have been fixed and
      *                            <tt>messageAllFixedId==null</tt>, when the dialog will not show again)
      *                            <br><br>
-     *
      * @param checkProblemArrCall Method of {@link AppState} that returns <tt>@Nullable ProblemArr</tt>
      *                            with {@link EProblem}s that this dialog is supposed to ask the user
      *                            to get fixed.
@@ -54,9 +53,8 @@ public class DialogFrag_Problems extends DialogFragBase {
      *                              for <tt>messageAllFixedId</tt>, unless <tt>messageAllFixedId==null</tt>
      *                              when it will not show at all.<br>
      *                              In such a case {@link Dialogs#showNextDialog()} will be called immediately.
-     *
+     *                            <p>
      *                            </ul?
-     *
      * @param messageAllFixedId   If <tt>null</tt> then once all problems are fixed the dialog will
      *                            NOT show.
      *                            <p>If not <tt>null</tt> then onc all problems are fixed the dialog
@@ -122,10 +120,12 @@ public class DialogFrag_Problems extends DialogFragBase {
 
         } else {
             setMessage(view, getString(messageFixProblemsId));
+
+            ProblemArr problemsToShow =  problems.prepForProblemList();
             LinearLayout problemList = view.findViewById(R.id.dialog_multi_fix_problem_list);
-            for (EProblem problem : problems)
-                problemList.addView(new ProblemFixButton(
-                        requireContext(), problemFixer, parentDialogCall, problem));
+
+            for (EProblem problem : problemsToShow)
+                problemList.addView(new ProblemFixButton(requireContext(), this, problem));
         }
     }
 
@@ -148,6 +148,12 @@ public class DialogFrag_Problems extends DialogFragBase {
             super.show(
                     appState.getCurrActivity().getSupportFragmentManager(),
                     this.getClass().getSimpleName());
+    }
+
+    public void fixSingleProblem(@NotNull EProblem problem) {
+        problemFixer.fix(problem);  // if its a dialog - it will be scheduled as first in Dialogs.dialogQueue
+        dismiss();                  // this will trigger parent.onDetach() -> Dialogs.showNextDialog() - here fix-dialog will show
+        parentDialogCall.run();     // this will schedule parent as first in Dialogs.dialogQueue -> it will show right after fix-dialog
     }
 
     private void refreshProblems() {

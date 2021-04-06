@@ -11,22 +11,25 @@ import smartloc.truckPhone.R;
 
 public class ProblemFixButton extends androidx.appcompat.widget.AppCompatButton {
 
-    private final ProblemFixer problemFixer;
-    private final Runnable parentDialogCall;
+//    private final ProblemFixer problemFixer;
+    private final DialogFrag_Problems parentDialog;
+//    private final Runnable parentDialogCall;
     private final EProblem problem;
 
 
     public ProblemFixButton(
             @NotNull Context context,
-            @NotNull ProblemFixer problemFixer,
-            @NotNull Runnable parentDialogCall,
+//            @NotNull ProblemFixer problemFixer,
+            @NotNull DialogFrag_Problems parentDialog,
+//            @NotNull Runnable parentDialogCall,
             @NotNull EProblem problem) {
 
         super(new ContextThemeWrapper(context, R.style.reminder_button_style), null, R.style.reminder_button_style);
         this.setBackgroundResource(R.drawable.reminder_button_drawable);
 
-        this.problemFixer = problemFixer;
-        this.parentDialogCall = parentDialogCall;
+//        this.problemFixer = problemFixer;
+        this.parentDialog = parentDialog;
+//        this.parentDialogCall = parentDialogCall;
         this.problem = problem;
 
         this.setText(problem.problemListTxt);
@@ -45,7 +48,9 @@ public class ProblemFixButton extends androidx.appcompat.widget.AppCompatButton 
      * </ul>
      */
     public void fixOnClick() {
-        problemFixer.fix(problem);
-        parentDialogCall.run();
+        parentDialog.fixSingleProblem(problem);
+//        problemFixer.fix(problem); // if its a dialog - it should be scheduled as first in Dialogs.dialogQueue
+//        parentDialog.dismiss();    // this will trigger the parent.onDetach() -> Dialogs.showNextDialog() - fix-dialog will show
+//        parentDialogCall.run();    // this will schedule parent as first in Dialogs.dialogQueue -> it will show right after fix-dialog
     }
 }

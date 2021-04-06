@@ -11,9 +11,9 @@ import static org.junit.Assert.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyLong;
 import static org.mockito.Mockito.doNothing;
-import static smartloc.unitTestTools.TestUtils.prepTask;
-import static smartloc.unitTestTools.TestUtils.prepTaskWithInterval;
-import static smartloc.unitTestTools.TestUtils.restoreTaskSuccessInterval;
+import static smartloc.unitTestTools.UnitTestUtils.prepTask;
+import static smartloc.unitTestTools.UnitTestUtils.prepTaskWithInterval;
+import static smartloc.unitTestTools.UnitTestUtils.restoreTaskSuccessInterval;
 
 public class TaskRunnerMeth_setTasksNrepsIntervalTime_Test extends TaskRunnerTestBase {
 

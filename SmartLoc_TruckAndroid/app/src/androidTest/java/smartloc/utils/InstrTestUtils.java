@@ -2,9 +2,11 @@ package smartloc.utils;
 
 import android.os.RemoteException;
 
+import java.util.Arrays;
 import java.util.LinkedList;
 import java.util.List;
 
+import androidx.annotation.Nullable;
 import androidx.test.uiautomator.By;
 import androidx.test.uiautomator.UiDevice;
 import androidx.test.uiautomator.UiObject;
@@ -12,7 +14,9 @@ import androidx.test.uiautomator.UiObject2;
 import androidx.test.uiautomator.UiObjectNotFoundException;
 import androidx.test.uiautomator.UiSelector;
 import androidx.test.uiautomator.Until;
+import smartloc.globals.components.problemList.ProblemArr;
 import smartloc.globals.utils.Util;
+import smartloc.info.infoForPhoneUser.controller.problems.EProblem;
 
 
 /**
@@ -22,9 +26,15 @@ import smartloc.globals.utils.Util;
  * @version 1.0
  * @since 2019-02-22
  */
-public class TestUtil {
+public class InstrTestUtils {
 
-    private TestUtil() {}
+
+    public static ProblemArr makeProblemArr(@Nullable EProblem... problems) {
+        ProblemArr problemArr = new ProblemArr();
+        if (problems != null)
+            problemArr.addAll(Arrays.asList(problems));
+        return problemArr;
+    }
 
     /**
      * Method for finding application by its id in Recent Apps. Useful when simulating unexpected

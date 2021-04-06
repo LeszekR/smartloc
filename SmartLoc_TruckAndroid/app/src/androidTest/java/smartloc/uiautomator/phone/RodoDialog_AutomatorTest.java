@@ -23,7 +23,7 @@ import androidx.test.uiautomator.UiObject2;
 import androidx.test.uiautomator.UiObjectNotFoundException;
 import androidx.test.uiautomator.UiSelector;
 import androidx.test.uiautomator.Until;
-import smartloc.utils.TestUtil;
+import smartloc.utils.InstrTestUtils;
 
 import static androidx.test.platform.app.InstrumentationRegistry.getInstrumentation;
 import static org.hamcrest.Matchers.hasSize;
@@ -89,7 +89,7 @@ public class RodoDialog_AutomatorTest {
         context.startActivity(intent);
 
         // Wait for activity to appear
-        device.wait(Until.hasObject(By.pkg(PACKAGE_NAME).depth(0)), TestUtil.waitTime(LAUNCH_TIMEOUT));
+        device.wait(Until.hasObject(By.pkg(PACKAGE_NAME).depth(0)), InstrTestUtils.waitTime(LAUNCH_TIMEOUT));
 
         // Find and click RODO next state_list_button_main
         try {
@@ -129,8 +129,8 @@ public class RodoDialog_AutomatorTest {
             device.pressHome();
 
             // return to the app
-            TestUtil.returnToApplication(device, APP_NAME, TestUtil.waitTime(LAUNCH_TIMEOUT));
-            device.wait(Until.hasObject(By.res(PACKAGE_NAME)), TestUtil.waitTime(LAUNCH_TIMEOUT));
+            InstrTestUtils.returnToApplication(device, APP_NAME, InstrTestUtils.waitTime(LAUNCH_TIMEOUT));
+            device.wait(Until.hasObject(By.res(PACKAGE_NAME)), InstrTestUtils.waitTime(LAUNCH_TIMEOUT));
 
             // Check if there is only one instance of RodoNotificationDialog class
             objectList = device.findObjects(By.res("smartloc.truckPhone:id/dialog_text_view"));

@@ -2,7 +2,7 @@ package smartloc.utils;
 
 import smartloc.exceptions.IException;
 
-public enum EInstrumentedTestException implements IException {
+public enum EInstrTestException implements IException {
 
     UNIMPLEMENTED_TEST("This test is not implemented yet"),
     UNIMPLEMENTED_UIAUTOMATOR_TEST("This test needs UI_AUTOMATOR and is not implemented yet");
@@ -10,7 +10,7 @@ public enum EInstrumentedTestException implements IException {
 
     public final String message;
 
-    EInstrumentedTestException(String exceptionType) {
+    EInstrTestException(String exceptionType) {
         message = exceptionType;
     }
 

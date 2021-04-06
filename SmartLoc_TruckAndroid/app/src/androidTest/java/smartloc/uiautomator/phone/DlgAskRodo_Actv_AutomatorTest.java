@@ -25,7 +25,7 @@
 //import androidx.test.uiautomator.UiSelector;
 //import androidx.test.uiautomator.Until;
 //import smartloc.truckPhone.R;
-//import smartloc.utils.TestUtil;
+//import smartloc.utils.InstrTestUtils;
 //
 //import static androidx.test.platform.app.InstrumentationRegistry.getInstrumentation;
 //import static org.hamcrest.Matchers.comparesEqualTo;
@@ -89,7 +89,7 @@
 //        context.startActivity(intent);
 //
 //        // Wait for activity to appear
-//        device.wait(Until.hasObject(By.pkg(PACKAGE_NAME).depth(0)), TestUtil.waitTime(LAUNCH_TIMEOUT));
+//        device.wait(Until.hasObject(By.pkg(PACKAGE_NAME).depth(0)), InstrTestUtils.waitTime(LAUNCH_TIMEOUT));
 //    }
 //
 //
@@ -120,7 +120,7 @@
 //            // ..........................................................................
 //            device.pressRecentApps();
 //            device.wait(Until.hasObject(By.res("com.android.systemui:id/recent_item")), LAUNCH_TIMEOUT);
-//            TestUtil.findAppInRecentApps(device, APP_NAME).click();
+//            InstrTestUtils.findAppInRecentApps(device, APP_NAME).click();
 //            device.wait(Until.hasObject(By.res(PACKAGE_NAME)), LAUNCH_TIMEOUT);
 //
 //            // Check if there is only one instance of DlgAskRodoActv class
@@ -148,8 +148,8 @@
 //            device.pressHome();
 //
 //            // Start application from Recent Apps
-//            TestUtil.returnToApplication(device, APP_NAME, TestUtil.waitTime(LAUNCH_TIMEOUT));
-//            device.wait(Until.hasObject(By.res(PACKAGE_NAME)), TestUtil.waitTime(LAUNCH_TIMEOUT));
+//            InstrTestUtils.returnToApplication(device, APP_NAME, InstrTestUtils.waitTime(LAUNCH_TIMEOUT));
+//            device.wait(Until.hasObject(By.res(PACKAGE_NAME)), InstrTestUtils.waitTime(LAUNCH_TIMEOUT));
 //            UiObject rodoTextView = device.findObject(new UiSelector().resourceId("com.android.systemui:id/rodo_text_view"));
 //            rodoTextView.waitForExists(LAUNCH_TIMEOUT);
 //

@@ -8,7 +8,7 @@
 //import org.junit.runners.MethodSorters;
 //import org.robolectric.RobolectricTestRunner;
 //
-//import smartloc.unitTestTools.TestUtils;
+//import smartloc.unitTestTools.UnitTestUtils;
 //
 //import static org.junit.Assert.assertEquals;
 //
@@ -41,7 +41,7 @@
 ////        assertNotEquals(55, getX(b));
 //
 ////        Whitebox.setInternalState(b, "x", 55L);
-//        TestUtils.updateFinalField(b,1,"x", 55L);
+//        UnitTestUtils.updateFinalField(b,1,"x", 55L);
 //        assertEquals(55, b.x);
 //        assertEquals(55, ((A)b).x);
 //        assertEquals(55, getX(b));
