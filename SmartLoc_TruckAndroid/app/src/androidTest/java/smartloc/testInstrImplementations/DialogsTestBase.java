@@ -6,7 +6,9 @@ import org.junit.Rule;
 import org.junit.runners.MethodSorters;
 
 import androidx.test.rule.ActivityTestRule;
+import smartloc.features.tracking.controller.LocActivator;
 import smartloc.info.infoForPhoneUser.view.dialogs.Dialogs;
+import smartloc.info.infoForServer.EventReport;
 import smartloc.main.controller.main.Main;
 import smartloc.main.view.ActvMain;
 
@@ -16,9 +18,11 @@ public class DialogsTestBase {
     protected final String TAG = getClass().getSimpleName();
 
     protected MockMain mockMain;
-    protected MockAppState mockAppState;
-    protected MockProblemFixer mockProblemFixer;
-    protected Dialogs dialogs;
+    protected SpyAppState appStateSpy;
+    protected SpyProblemFixer problemFixerSpy;
+    protected Dialogs dialogsSpy;
+    protected EventReport eventReportSpy;
+    protected LocActivator locActivatorMock;
 
     @Rule
     public ActivityTestRule<ActvMain> activityTestRule = new ActivityTestRule<ActvMain>(ActvMain.class, false, true) {
@@ -42,9 +46,11 @@ public class DialogsTestBase {
         mockMain = (MockMain) Main.getMainContext();
         // TODO probably remove appState() and problemFixer() from AppGraph and replace with
         //  getters from legal app class
-        mockAppState = (MockAppState) mockMain.appGraph.appState();
-        mockProblemFixer = (MockProblemFixer) mockMain.appGraph.problemFixer();
-        dialogs = mockMain.appGraph.dialogs();
+        appStateSpy = (SpyAppState) mockMain.appGraph.appState();
+        problemFixerSpy = (SpyProblemFixer) mockMain.appGraph.problemFixer();
+        eventReportSpy = (EventReport) mockMain.appGraph.eventReport();
+        locActivatorMock = (LocActivator) mockMain.appGraph.locActivator();
+        dialogsSpy = (Dialogs) mockMain.appGraph.dialogs();
     }
 
     protected String stringRes(int stringId) {

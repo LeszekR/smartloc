@@ -1,12 +1,19 @@
 package smartloc.utils;
 
 import android.os.RemoteException;
+import android.view.View;
+import android.widget.NumberPicker;
+
+import org.hamcrest.Matcher;
 
 import java.util.Arrays;
 import java.util.LinkedList;
 import java.util.List;
 
 import androidx.annotation.Nullable;
+import androidx.test.espresso.UiController;
+import androidx.test.espresso.ViewAction;
+import androidx.test.espresso.matcher.ViewMatchers;
 import androidx.test.uiautomator.By;
 import androidx.test.uiautomator.UiDevice;
 import androidx.test.uiautomator.UiObject;
@@ -28,6 +35,33 @@ import smartloc.info.infoForPhoneUser.controller.problems.EProblem;
  */
 public class InstrTestUtils {
 
+
+
+    /**
+     * WARNING: This <tt>ViewAction</tt> does NOT fire value change listeners
+     * <br>source:
+     * https://stackoverflow.com/questions/24074495/automating-number-picker-in-android-using-espresso
+     * <br><br>
+     * If you need value-change listeners to fire use alternative explained here:
+     * <br>https://spin.atomicobject.com/2017/10/10/android-numberpicker-espresso/
+     */
+    public static ViewAction setNumber(final int num) {
+        return new ViewAction() {
+            @Override
+            public void perform(UiController uiController, View view) {
+                NumberPicker np = (NumberPicker) view;
+                np.setValue(num);
+            }
+            @Override
+            public String getDescription() {
+                return "Set the passed number into the NumberPicker";
+            }
+            @Override
+            public Matcher<View> getConstraints() {
+                return ViewMatchers.isAssignableFrom(NumberPicker.class);
+            }
+        };
+    }
 
     public static ProblemArr makeProblemArr(@Nullable EProblem... problems) {
         ProblemArr problemArr = new ProblemArr();

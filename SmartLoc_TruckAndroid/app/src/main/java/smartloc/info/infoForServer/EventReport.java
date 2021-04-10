@@ -1,6 +1,5 @@
 package smartloc.info.infoForServer;
 
-import javax.inject.Inject;
 import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
@@ -13,9 +12,7 @@ public class EventReport {
     private final SchedulerPositioned schedulerPositioned;
 
 
-    // CONSTRUCTOR
-    //==============================================================================================
-    @Inject
+//    @Inject
     public EventReport(
             @NonNull SchedulerPositioned schedulerPositioned,
             @NonNull LocTracker locTracker) {

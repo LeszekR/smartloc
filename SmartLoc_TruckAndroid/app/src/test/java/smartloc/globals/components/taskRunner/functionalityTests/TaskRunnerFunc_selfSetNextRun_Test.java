@@ -46,7 +46,7 @@ public class TaskRunnerFunc_selfSetNextRun_Test extends TaskRunnerTestBase {
         // This is for test purposes only. Actualy disabling hasSuccess-dependant task is done by TaskRunner
         // immediately AFTER the task is run, by checking with task's owner whether the task succeeded.
         // It is done in adjustEngineSpeed() called immediately after running all active tasks.
-        // This test does NOT actually disable the task on "x" but changes its should-run answer to
+        // This test does NOT actually disableAutoActivation the task on "x" but changes its should-run answer to
         // "false" in the task's test-double owner. That results in correct behaviour of TaskRunner -
         // the task is run one last time and disabled.
         // ...........................................................

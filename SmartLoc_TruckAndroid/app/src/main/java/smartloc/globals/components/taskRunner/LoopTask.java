@@ -79,7 +79,7 @@ public abstract class LoopTask {
 
     /**
      * If <tt>true</tt> - then this <tt>LoopTask</tt> must ALWAYS run when the app runs.
-     * <br>Hence it is illegal to try and disable this task.
+     * <br>Hence it is illegal to try and disableAutoActivation this task.
      * <br><br>
      * EXAMPLES:
      * <ul>

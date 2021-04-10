@@ -3,7 +3,6 @@ package smartloc.info.infoForPhoneUser.view.dialogs;
 import org.jetbrains.annotations.NotNull;
 
 import smartloc.features.tracking.controller.LocActivator;
-import smartloc.features.tracking.controller.TrackingAutoActivator;
 import smartloc.info.infoForServer.EEventReport;
 import smartloc.info.infoForServer.EventReport;
 import smartloc.main.controller.main.AppState;
@@ -19,10 +18,9 @@ public class DialogFrag_LocTrackerStop extends DialogFragBaseLocTracker {
             @NotNull AppState appState,
             @NotNull Dialogs dialogs,
             @NotNull EventReport eventReport,
-            @NotNull LocActivator locActivator,
-            @NotNull TrackingAutoActivator trackingAutoActivator) {
+            @NotNull LocActivator locActivator) {
 
-        super(main, appState, dialogs, eventReport,locActivator, trackingAutoActivator,
+        super(main, appState, dialogs, eventReport,locActivator,
                 R.layout.dialog_tracking_stop);
     }
 
@@ -51,7 +49,7 @@ public class DialogFrag_LocTrackerStop extends DialogFragBaseLocTracker {
         int minutes = minutesPicker.getValue();
 
         locActivator.disableTracking();
-        trackingAutoActivator.activateAfter(days, hours, minutes);
+        locActivator.activateAfter(days, hours, minutes);
         eventReport.sendEventPosition(EEventReport.TRACKING_OFF);
 
         hoursPicker.setValue(0);

@@ -31,29 +31,29 @@ import static org.mockito.Mockito.doReturn;
 /**
  * Extension of {@link AppState} with sole purpose of making {@link AppState#hasProblem} public for tests.
  */
-public class MockAppState extends AppState {
+public class SpyAppState extends AppState {
 
-    public MockAppState(@NotNull TelephonyManager telephonyManager,
-                        @NotNull LocationManager locationManager,
-                        @NotNull WifiManager wifiManager,
-                        @NotNull ConnectivityManager connectivityManager,
-                        @NotNull GoogleApiAvailability googleApiAvailability,
+    public SpyAppState(@NotNull TelephonyManager telephonyManager,
+                       @NotNull LocationManager locationManager,
+                       @NotNull WifiManager wifiManager,
+                       @NotNull ConnectivityManager connectivityManager,
+                       @NotNull GoogleApiAvailability googleApiAvailability,
 
-                        @NotNull Main main,
-                        @NotNull Config config,
-                        @NotNull UtilsTime utilsTime,
+                       @NotNull Main main,
+                       @NotNull Config config,
+                       @NotNull UtilsTime utilsTime,
 
-                        @NotNull MainStorage mainStorage,
-                        @NotNull ReqsStorage reqsStorage,
-                        @NotNull LocStorage locStorage,
-                        @NotNull SendStorage sendStorage,
-                        @NotNull MessagesStorage messagesStorage,
-                        @NotNull OrdersStorage ordersStorage,
-                        @NotNull GeofStorage geofStorage,
+                       @NotNull MainStorage mainStorage,
+                       @NotNull ReqsStorage reqsStorage,
+                       @NotNull LocStorage locStorage,
+                       @NotNull SendStorage sendStorage,
+                       @NotNull MessagesStorage messagesStorage,
+                       @NotNull OrdersStorage ordersStorage,
+                       @NotNull GeofStorage geofStorage,
 
-                        @NotNull Permissions permissions,
-                        @NotNull VisibilityChecker visibilityChecker,
-                        @NotNull DebugSettings debugSettings) {
+                       @NotNull Permissions permissions,
+                       @NotNull VisibilityChecker visibilityChecker,
+                       @NotNull DebugSettings debugSettings) {
 
         super(
                 telephonyManager, locationManager, wifiManager, connectivityManager, googleApiAvailability,

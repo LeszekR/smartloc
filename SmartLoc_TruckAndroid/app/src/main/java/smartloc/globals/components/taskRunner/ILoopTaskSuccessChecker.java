@@ -8,7 +8,7 @@ import smartloc.netGsmComm.controller.sendReceive.sendReceive.scheduler.Schedule
 // TODO correct the docs moved here from TaskRunner
 /**
  * Necessary to properly adjust <tt>interval</tt> if given {@link TaskRunner} implementation runs
- * any non-permament {@link LoopTask}s that do not automatically disable (check out Example below).
+ * any non-permament {@link LoopTask}s that do not automatically disableAutoActivation (check out Example below).
  * <br>
  * Such implementation must run specific checks on <tt>{@link LoopTask}s</tt> that only should
  * be active if some special conditions are satisfied.

@@ -6,7 +6,8 @@ import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
 
-import javax.inject.Inject;
+import java.util.Date;
+
 import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
@@ -18,16 +19,12 @@ import smartloc.globals.components.problemList.ProblemArr;
 import smartloc.globals.utils.Util;
 import smartloc.info.infoForServer.EEventReport;
 import smartloc.info.infoForServer.EventReport;
+import smartloc.main.controller.main.AppState;
 import smartloc.main.controller.main.Main;
 import smartloc.main.controller.main.mainLoop.EMainTask;
 import smartloc.main.controller.main.mainLoop.MainLoop;
-import smartloc.main.controller.main.AppState;
 import smartloc.main.view.ActvMain;
 import smartloc.truckPhone.R;
-import smartloc.utils.debugTools.MyLog;
-//import smartloc.features.tracking.trackingService.LocationReadSave_service;
-//import smartloc.features.tracking.trackingService.LocationSend_service;
-
 
 /**
  * Starts and stops tracking locations and updates TrackingButton accordingly.
@@ -48,9 +45,7 @@ public class LocActivator {
     @Setter private MainLoop mainLoop;
 
     
-    // CONSTRUCTOR
-    // ==============================================================================================
-    @Inject
+//    @Inject
     public LocActivator(
             @NonNull Main main,
             @NonNull AppState appState,
@@ -71,8 +66,6 @@ public class LocActivator {
     // PUBLIC
     //==============================================================================================
     public void enableTracking(ProblemArr problems) {
-        MyLog.i(LOG_TAG, "Starting tracking.");
-        
         if (problems == null)
             problems = appState.checkForTracking();
 
@@ -89,8 +82,6 @@ public class LocActivator {
     }
 
     public void disableTracking() {
-        MyLog.i(LOG_TAG, "Stopping tracking.");
-
         locStorage.setTrackingEnabled(false);
         locTracker.stopTaskLoop();
         eventReport.sendEventPosition(EEventReport.TRACKING_OFF);
@@ -103,6 +94,65 @@ public class LocActivator {
 //
 //        // remove status bar icon
 //        ((NotificationManager) main.getSystemService(Context.NOTIFICATION_SERVICE)).cancel(NOTIFICATION_ID);
+    }
+
+    /** Starts tracking if the period of waiting expired. */
+    public void update() {
+
+        // TODO rebuild / remove class with new implementation
+        if  (true) return;
+
+        Date activateDate = locStorage.getTrackingAutoActivateDate();
+
+        if( activateDate != null ) {
+
+            Date now = new Date();
+
+            if( activateDate.before(now) ) {
+                enableTracking(null);
+                disableAutoActivation();
+//
+//                // update tracking state_list_button_main
+//                BaseActivity currentActivity = BaseActivity.getCurrentActivity();
+//                if (currentActivity instanceof ActvMain)
+//                    ((ActvMain)currentActivity).updateTrackingButton();
+            }
+        }
+    }
+
+    /**
+     * Records the period of time after which the tracking will automatically startTracking again.
+     */
+    public void activateAfter(int days, int hours, int minutes) {
+        Date activateDate = new Date();
+
+        activateDate.setTime(activateDate.getTime()
+                + days * 24 * 60 * 60 * 1000
+                + hours * 60 * 60 * 1000
+                + minutes * 60 * 1000
+        );
+
+        locStorage.setTrackingAutoActivateDate(activateDate);
+    }
+
+//    public void deactivateAfter(int hours, int minutes) {
+//        Date activateDate = new Date();
+//
+//        activateDate.setTime(activateDate.getTime()
+//                + days * 24 * 60 * 60 * 1000
+//            + hours * 60 * 60 * 1000
+//            + minutes * 60 * 1000
+//            );
+//
+//        // TODO make it WORK - now only temp mock/fix/totally untested, necessary for LocTrackerStop Dialog
+//        locStorage.setTrackingAutoDeactivatorDate(activateDate);
+//    }
+
+    /**
+     * Disables this tracking auto-activation while the user chooses new tracking auto-startTracking time.
+     */
+    public void disableAutoActivation() {
+        locStorage.setTrackingAutoActivateDate(null);
     }
 
 
@@ -132,4 +182,6 @@ public class LocActivator {
         if (currentActivity instanceof ActvMain)
             ((ActvMain)currentActivity).updateTrackingButton();
     }
+
+
 }

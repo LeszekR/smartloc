@@ -23,7 +23,6 @@ import smartloc.features.messages.model.MessagesStorage;
 import smartloc.features.orders.model.OrdersStorage;
 import smartloc.features.tracking.controller.LocActivator;
 import smartloc.features.tracking.controller.LocTracker;
-import smartloc.features.tracking.controller.TrackingAutoActivator;
 import smartloc.features.tracking.model.LocStorage;
 import smartloc.globals.components.activityComponents.BaseActivity;
 import smartloc.globals.configuration.Config;
@@ -81,7 +80,6 @@ public class Main extends Application implements Application.ActivityLifecycleCa
     @Inject protected Receiver receiver;
     @Inject protected GlobalJavascriptInterface javascriptInterface;
     @Inject protected AuthenticationChecker authenticationChecker;
-    @Inject protected TrackingAutoActivator trackingAutoActivator;
 
     // late-created
     // .............................................................................................
@@ -330,7 +328,7 @@ public class Main extends Application implements Application.ActivityLifecycleCa
 
         // Checks if the period of tracking  to remain inactive has passed (period chosen by the user),
         // if yes - activates tracking.
-        trackingAutoActivator.update();
+        locActivator.update();
 
         // Checks if we have server-access password; if not - requests a new one from the server.
         // First however checks if enough time passed from the last try.

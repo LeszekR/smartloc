@@ -7,14 +7,12 @@ import java.util.ArrayList;
 import java.util.concurrent.Callable;
 import java.util.concurrent.ConcurrentLinkedQueue;
 
-import javax.inject.Inject;
 import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import lombok.Getter;
 import smartloc.features.tracking.controller.LocActivator;
-import smartloc.features.tracking.controller.TrackingAutoActivator;
 import smartloc.globals.components.problemList.ProblemArr;
 import smartloc.globals.utils.UtilsTime;
 import smartloc.info.infoForPhoneUser.controller.Info;
@@ -41,7 +39,6 @@ public class Dialogs {
     private final ProblemFixer problemFixer;
     protected final EventReport eventReport;
     protected final LocActivator locActivator;
-    protected final TrackingAutoActivator trackingAutoActivator;
 
     private final ConcurrentLinkedQueue<DialogFragBase> dialogQueue = new ConcurrentLinkedQueue<>();
 
@@ -51,7 +48,7 @@ public class Dialogs {
     //  (notuję byle gdzie, żeby nie zapomnieć - to nie ma związku z Dialogs)
 
 
-    @Inject
+//    @Inject
     public Dialogs(
             @NonNull Main main,
             @NonNull AppState appState,
@@ -59,8 +56,7 @@ public class Dialogs {
             @NotNull ReqsStorage reqsStorage,
             @NonNull ProblemFixer problemFixer,
             @NonNull EventReport eventReport,
-            @NonNull LocActivator locActivator,
-            @NonNull TrackingAutoActivator trackingAutoActivator) {
+            @NonNull LocActivator locActivator) {
 
         this.main = main;
         this.appState = appState;
@@ -69,7 +65,6 @@ public class Dialogs {
         this.problemFixer = problemFixer;
         this.eventReport = eventReport;
         this.locActivator = locActivator;
-        this.trackingAutoActivator = trackingAutoActivator;
     }
 
     /**
@@ -159,12 +154,12 @@ public class Dialogs {
     // =============================================================================================
     public synchronized void locTrackerStart() {
         scheduleDialog(true, new DialogFrag_LocTrackerStart(main, appState, this,
-                eventReport, locActivator, trackingAutoActivator));
+                eventReport, locActivator));
     }
 
     public synchronized void locTrackerStop() {
         scheduleDialog(true, new DialogFrag_LocTrackerStop(main, appState, this,
-                eventReport, locActivator, trackingAutoActivator));
+                eventReport, locActivator));
     }
 
 

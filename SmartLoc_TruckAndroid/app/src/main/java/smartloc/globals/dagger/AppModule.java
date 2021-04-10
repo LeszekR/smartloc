@@ -19,16 +19,22 @@ import dagger.Provides;
 import smartloc.features.geofencing.model.GeofStorage;
 import smartloc.features.messages.model.MessagesStorage;
 import smartloc.features.orders.model.OrdersStorage;
+import smartloc.features.tracking.controller.LocActivator;
+import smartloc.features.tracking.controller.LocTracker;
 import smartloc.features.tracking.model.LocStorage;
 import smartloc.globals.configuration.Config;
+import smartloc.globals.utils.Util;
 import smartloc.globals.utils.UtilsTime;
 import smartloc.info.infoForPhoneUser.controller.problems.ProblemFixer;
+import smartloc.info.infoForPhoneUser.view.dialogs.Dialogs;
+import smartloc.info.infoForServer.EventReport;
 import smartloc.main.controller.main.AppState;
 import smartloc.main.controller.main.Main;
 import smartloc.main.controller.main.VisibilityChecker;
 import smartloc.main.controller.requirements.Permissions;
 import smartloc.main.model.MainStorage;
 import smartloc.main.model.ReqsStorage;
+import smartloc.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerPositioned;
 import smartloc.netGsmComm.model.SendStorage;
 import smartloc.utils.debugTools.DebugSettings;
 
@@ -69,26 +75,26 @@ public class AppModule {
     @Singleton
     @Provides
     protected AppState provideAppState(@NotNull TelephonyManager telephonyManager,
-                             @NotNull LocationManager locationManager,
-                             @NotNull WifiManager wifiManager,
-                             @NotNull ConnectivityManager connectivityManager,
-                             @NotNull GoogleApiAvailability googleApiAvailability,
+                                       @NotNull LocationManager locationManager,
+                                       @NotNull WifiManager wifiManager,
+                                       @NotNull ConnectivityManager connectivityManager,
+                                       @NotNull GoogleApiAvailability googleApiAvailability,
 
-                             @NotNull Main main,
-                             @NotNull Config config,
-                             @NotNull UtilsTime utilsTime,
+                                       @NotNull Main main,
+                                       @NotNull Config config,
+                                       @NotNull UtilsTime utilsTime,
 
-                             @NotNull MainStorage mainStorage,
-                             @NotNull ReqsStorage reqsStorage,
-                             @NotNull LocStorage locStorage,
-                             @NotNull SendStorage sendStorage,
-                             @NotNull MessagesStorage messagesStorage,
-                             @NotNull OrdersStorage ordersStorage,
-                             @NotNull GeofStorage geofStorage,
+                                       @NotNull MainStorage mainStorage,
+                                       @NotNull ReqsStorage reqsStorage,
+                                       @NotNull LocStorage locStorage,
+                                       @NotNull SendStorage sendStorage,
+                                       @NotNull MessagesStorage messagesStorage,
+                                       @NotNull OrdersStorage ordersStorage,
+                                       @NotNull GeofStorage geofStorage,
 
-                             @NotNull Permissions permissions,
-                             @NotNull VisibilityChecker visibilityChecker,
-                             @NotNull DebugSettings debugSettings) {
+                                       @NotNull Permissions permissions,
+                                       @NotNull VisibilityChecker visibilityChecker,
+                                       @NotNull DebugSettings debugSettings) {
 
         return new AppState(
                 telephonyManager, locationManager, wifiManager, connectivityManager, googleApiAvailability,
@@ -101,5 +107,38 @@ public class AppModule {
     @Provides
     protected ProblemFixer provideProblemFixer(Main main, AppState appState) {
         return new ProblemFixer(main, appState);
+    }
+
+    @Singleton
+    @Provides
+    protected LocActivator provideLocActivator(
+            @NonNull Main main,
+            @NonNull AppState appState,
+            @NonNull LocTracker locTracker,
+            @NonNull EventReport eventReport,
+            @NonNull LocStorage locStorage,
+            @NonNull Util util) {
+        return new LocActivator(main, appState, locTracker, eventReport, locStorage, util);
+    }
+
+    @Singleton
+    @Provides
+    protected EventReport provideEventReport(
+            @NonNull SchedulerPositioned schedulerPositioned,
+            @NonNull LocTracker locTracker) {
+        return new EventReport(schedulerPositioned, locTracker);
+    }
+
+    @Singleton
+    @Provides
+    protected Dialogs provideDialogs(
+            @NonNull Main main,
+            @NonNull AppState appState,
+            @NonNull UtilsTime utilsTime,
+            @NotNull ReqsStorage reqsStorage,
+            @NonNull ProblemFixer problemFixer,
+            @NonNull EventReport eventReport,
+            @NonNull LocActivator locActivator) {
+        return new Dialogs(main, appState, utilsTime, reqsStorage, problemFixer, eventReport,locActivator);
     }
 }

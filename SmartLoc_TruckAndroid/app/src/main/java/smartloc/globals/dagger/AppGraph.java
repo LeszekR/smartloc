@@ -17,7 +17,6 @@ import smartloc.features.orders.view.ActvOrderCurrent;
 import smartloc.features.orders.view.ActvOrdersAll;
 import smartloc.features.tracking.controller.LocActivator;
 import smartloc.features.tracking.controller.LocTracker;
-import smartloc.features.tracking.controller.TrackingAutoActivator;
 import smartloc.features.tracking.controller.locProvider.LocProvider;
 import smartloc.features.tracking.controller.locProvider.LocProviderGps;
 import smartloc.features.tracking.controller.locProvider.LocProviderNet;
@@ -149,7 +148,6 @@ public interface AppGraph {
     LocProviderGps locProviderGps();
     LocProviderNet locProviderNet();
     LocActivator locActivator();
-    TrackingAutoActivator trackingAutoActivator();
 
     PositionFactory positionFactory();
     PositionsCompressor positionsCompressor();

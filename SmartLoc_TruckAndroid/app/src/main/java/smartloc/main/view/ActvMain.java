@@ -15,7 +15,6 @@ import smartloc.features.messages.view.ActvMessagesQuick;
 import smartloc.features.orders.view.ActvOrderCurrent;
 import smartloc.features.orders.view.ActvOrdersAll;
 import smartloc.features.tracking.controller.LocActivator;
-import smartloc.features.tracking.controller.TrackingAutoActivator;
 import smartloc.globals.components.activityComponents.BaseActivity;
 import smartloc.globals.utils.Util;
 import smartloc.info.infoForPhoneUser.view.dialogs.Dialogs;
@@ -45,7 +44,6 @@ public class ActvMain extends BaseActivity {
     @Inject protected AppState appState;
     @Inject protected Dialogs dialogs;
     @Inject protected LocActivator locActivator;
-    @Inject protected TrackingAutoActivator trackingAutoActivator;
     @Inject protected MessageUIUtility messageUIUtility;
     @Inject protected Util util;
     @Inject protected DebugSettings debugSettings;

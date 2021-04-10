@@ -64,7 +64,7 @@ public class TaskRunnerMeth_adjustEngineSpeed_Test extends TaskRunnerTestBase {
         // ...........................................................
         // takes to calculation tasks which have no nReps
         // and sets interval to nReps=null task because it is shortest here
-        // (=> DO NOT ASSERT THIS - after refactoring nReps only affect loopInterval through enable/disable task):
+        // (=> DO NOT ASSERT THIS - after refactoring nReps only affect loopInterval through enable/disableAutoActivation task):
 //        prepTask(fConfig, false, 5, timeNow + interval1, interval1, void_1);
 //        prepTask(fConfig, true, 100, timeNow + interval2, interval2, void_3_nReps_1_storeTime);
 //        prepTask(fConfig, true, 5, timeNow + interval4, interval4, void_4_nReps_3_storeTime_runSetter);

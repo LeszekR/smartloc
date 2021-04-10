@@ -3,8 +3,6 @@ package smartloc.info.infoForPhoneUser.view.dialogs;
 import org.jetbrains.annotations.NotNull;
 
 import smartloc.features.tracking.controller.LocActivator;
-import smartloc.features.tracking.controller.TrackingAutoActivator;
-import smartloc.info.infoForServer.EEventReport;
 import smartloc.info.infoForServer.EventReport;
 import smartloc.main.controller.main.AppState;
 import smartloc.main.controller.main.Main;
@@ -19,10 +17,9 @@ public class DialogFrag_LocTrackerStart extends DialogFragBaseLocTracker {
             @NotNull AppState appState,
             @NotNull Dialogs dialogs,
             @NotNull EventReport eventReport,
-            @NotNull LocActivator locActivator,
-            @NotNull TrackingAutoActivator trackingAutoActivator) {
+            @NotNull LocActivator locActivator) {
 
-        super(main, appState, dialogs, eventReport,locActivator, trackingAutoActivator,
+        super(main, appState, dialogs, eventReport,locActivator,
                 R.layout.dialog_tracking_start);
     }
 
@@ -48,11 +45,11 @@ public class DialogFrag_LocTrackerStart extends DialogFragBaseLocTracker {
     }
 
     private void butStartNowOnClick() {
-        trackingAutoActivator.disable();
+        locActivator.disableAutoActivation();
         // TODO make sure passing null here is in line with app docs
         locActivator.enableTracking(null);
         // TODO make sure the event should not be sent by LocActivator
-        eventReport.sendEventPosition(EEventReport.TRACKING_ON);
+//        eventReport.sendEventPosition(EEventReport.TRACKING_ON);
     }
 
     private void butStartLaterOnClick() {
@@ -60,8 +57,9 @@ public class DialogFrag_LocTrackerStart extends DialogFragBaseLocTracker {
         int hours = hoursPicker.getValue();
         int minutes = minutesPicker.getValue();
 
-        trackingAutoActivator.activateAfter(days, hours, minutes);
+        locActivator.activateAfter(days, hours, minutes);
 
+        daysPicker.setValue(0);
         hoursPicker.setValue(0);
         minutesPicker.setValue(0);
     }

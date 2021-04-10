@@ -95,7 +95,7 @@ import static smartloc.test_helpers.TestUtils.getTimeNs;
  * </ul>
  * <br>
  * EXAMPLES of time-scenarios while enabling tasks.
- * <br>(Here are some basic variations. Combining start loop, stop loop, enable task, disable task -
+ * <br>(Here are some basic variations. Combining start loop, stop loop, enable task, disableAutoActivation task -
  * result in more variations but all governed by the same rules.)
  * <br>(See also scearios in <tt>..test.java.smartloc.globals.components.taskRunner.functionalityTests</tt> and <tt>....methodTests</tt>)
  * <br>

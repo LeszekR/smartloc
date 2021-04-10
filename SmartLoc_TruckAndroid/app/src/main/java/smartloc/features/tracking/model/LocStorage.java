@@ -29,7 +29,7 @@ public class LocStorage extends TaskRunnerStorage {
         PACKETS_WAITING_FOR_POSITION,
         TIMEOUT_FAST_TRACKING,
         TIMEOUT_WAIT_FOR_FRESH_LOCATION,
-        TRACKING_AUTO_ACTIVATOR_DATE,
+        TRACKING_AUTO_ACTIVATE_TIME,
         TRACKING_AUTO_DEACTIVATOR_DATE,
         TRACKING_ENABLED,
     }
@@ -105,19 +105,19 @@ public class LocStorage extends TaskRunnerStorage {
     /** OLD IMPLEMENTATION - REMOVE? REPLACE? LEAVE? */
     // TODO replace after refactoring with new app flow ********************************************
     @Nullable
-    public Date getTrackingAutoActivatorDate() {
-        long value = readLong(ELocStorage.TRACKING_AUTO_ACTIVATOR_DATE, 0);
+    public Date getTrackingAutoActivateDate() {
+        long value = readLong(ELocStorage.TRACKING_AUTO_ACTIVATE_TIME, 0);
         return value != Long.MIN_VALUE ? new Date(value) : null;
     }
 
-    public void setTrackingAutoActivatorDate(@Nullable Date date) {
+    public void setTrackingAutoActivateDate(@Nullable Date date) {
         long value = date != null ? date.getTime() : Long.MIN_VALUE;
-        commitLong(ELocStorage.TRACKING_AUTO_ACTIVATOR_DATE, value);
+        commitLong(ELocStorage.TRACKING_AUTO_ACTIVATE_TIME, value);
     }
 
     public void setTrackingAutoDeactivatorDate(@Nullable Date date) {
         long value = date != null ? date.getTime() : Long.MIN_VALUE;
-        commitLong(ELocStorage.TRACKING_AUTO_ACTIVATOR_DATE, value);
+        commitLong(ELocStorage.TRACKING_AUTO_ACTIVATE_TIME, value);
     }
     // **********************************************************************************************
 }
