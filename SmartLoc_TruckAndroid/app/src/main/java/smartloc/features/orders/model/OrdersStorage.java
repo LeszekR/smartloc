@@ -16,6 +16,7 @@ import smartloc.exceptions.MException;
 import smartloc.globals.components.model.StorageBase;
 import smartloc.globals.components.model.JsonEntry;
 import smartloc.main.controller.main.Main;
+import smartloc.utils.debugTools.MyLog;
 
 @Singleton
 public class OrdersStorage extends StorageBase {
@@ -97,6 +98,9 @@ public class OrdersStorage extends StorageBase {
     //     orders[] = THIS.getOrdersAll (now, 1 year back);
     //     currOrders [] = … pick only current ones …;
     //     return currOrders;
-        throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
+        // TODO implement getCurrentOrders() - mocked null now
+        MyLog.d(TAG, EProdException.UNIMPLEMENTED_METHOD.name());
+        return null;
+//        throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
     }
 }

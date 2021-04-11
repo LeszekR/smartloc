@@ -2,7 +2,6 @@ package smartloc.main.controller.main.mainLoop;
 
 import org.jetbrains.annotations.NotNull;
 
-import javax.inject.Inject;
 import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
@@ -37,7 +36,7 @@ public class MainLoop extends TaskRunner<Void> {
     private final ProblemArr trackProblems = null;
 
 
-    @Inject
+//    @Inject
     public MainLoop(
             @NonNull Config config,
             @NotNull UtilsTime utilsTime,

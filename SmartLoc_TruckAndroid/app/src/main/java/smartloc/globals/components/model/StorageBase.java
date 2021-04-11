@@ -29,7 +29,6 @@ public class StorageBase {
         sharedPreferences = main.getSharedPreferences(sharedPrefsId, MODE_PRIVATE);
     }
 
-
     /** CHECK IF ENTRY EXISTS */
     public boolean hasEntry(@NotNull Enum<?> key) {
         return sharedPreferences.contains(key.name());

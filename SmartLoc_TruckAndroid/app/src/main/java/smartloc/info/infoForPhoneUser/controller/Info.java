@@ -1,20 +1,33 @@
 package smartloc.info.infoForPhoneUser.controller;
 
+import org.jetbrains.annotations.NotNull;
+
 import javax.inject.Inject;
 import javax.inject.Singleton;
 
 import smartloc.globals.components.problemList.ProblemArr;
+import smartloc.info.infoForPhoneUser.view.notifications.Notifications;
+import smartloc.main.controller.main.AppState;
+import smartloc.main.view.ActvMain;
 
 @Singleton
 public class Info {
 
     private final String TAG = getClass().getSimpleName();
 
+    private final AppState appState;
+    private final Notifications notifications;
+
 
     // CONSTRUCTOR
     //==============================================================================================
     @Inject
-    public Info() {}
+    public Info(
+            @NotNull AppState appState,
+            @NotNull Notifications notifications) {
+        this.appState = appState;
+        this.notifications = notifications;
+    }
 
     // <= extends OBSERVABLE () {
     // }
@@ -162,37 +175,55 @@ public class Info {
 
     // TRACKING
 
-     public void askTrackingUpdateStatus (String txt, ProblemArr problems, boolean buttStop) {
-         // TODO - if:
-         //  - tracking is off while should be on (order under way) - ask user for turning on and solving problems.
-         //  - tracking is off while does not have to be on - do NOT ask the user for tracking and solving
-         //  - tracking is on but problems stop it - ask user to solve the problems
-         //  (follow "track_status" sheet in SmartLoc_project_01.xls)
-         // TODO: restore => throw MException.getCompositeTo(EProdException.NOT_IMPLEMENTED_METHOD,"checkForTracking", TAG);
-    //     APP_ST.setLastTrackProblems (problems);
-    //     APP_ST.isTrackingOn;
-    //     APP_ST.isOrderUnderWay;
-    //     APP_ST.isGpsOn;
-    //     APP_ST.isNetAvailable;
-    //     APP_ST.hasPermisLoc;
-    //     APP_ST.isRodoAccepted;
-    //     APP_ST.isAppVisible;
-    //     APP_ST.isMainActvVisible;
-    //     APP_ST.hasStatusIcon (other);
-    //     APP_ST.apstHasNotification (type);
-    //     APP_ST.hasReminder;
-    //     APP_ST.isDialogShowing;
-    //     (follow "track_status" sheet);
-    //         ... DIALOGS.dlgAskEnableTracking ... txt, buttStop ... ...;
-    //     (follow "track_status" sheet);
-    //         ICONS.switchStatusIcon ... TRACKING_ON ..._OFF ...;
-    //     (follow "track_status" sheet);
-    //         ... for each problem if shouldNOTIFICATIONS.showNotification (problem)  ||NOTIFICATION.clearNotification (problem)  ...;
-    //     (follow "track_status" sheet);
-    //         ... for each problem if should REMINDERS.enableReminders (problems[])  || REMINDERS.disableReminders (problems[])  ...;
-    //     (follow "track_status" sheet);
-    //         ... THIS.updateButtonTracking  ...;
-     }
+    /**
+     * TODO: implement properly along "Smartloc_projekt_UNKNOWN/track_status"
+     *   remove arg "trackActive"
+     * @param trackActive ONLY MOCKING TRUE ACTION
+     */
+    public void askTrackingUpdateStatus(boolean trackActive, String txt, ProblemArr problems, boolean buttStop) {
+//        // if ActvMain is on top now then update tracking button
+//        updateTrackingButton();
+
+        // TODO
+        //  - circular dependency dialogs-> LocActitor - set it out of constructor
+        if (appState.isMainActvVisible())
+            ((ActvMain) appState.getCurrActivity()).updateTrackingButton();
+
+        if (trackActive)
+            notifications.showTrackingOn();
+        else
+            notifications.cancelTrackingOn();
+
+        // TODO - if:
+        //  - tracking is off while should be on (order under way) - ask user for turning on and solving problems.
+        //  - tracking is off while does not have to be on - do NOT ask the user for tracking and solving
+        //  - tracking is on but problems stop it - ask user to solve the problems
+        //  (follow "track_status" sheet in SmartLoc_project_01.xls)
+        // TODO: restore => throw MException.getCompositeTo(EProdException.NOT_IMPLEMENTED_METHOD,"checkForTracking", TAG);
+        //     APP_ST.setLastTrackProblems (problems);
+        //     APP_ST.isTrackingOn;
+        //     APP_ST.isOrderUnderWay;
+        //     APP_ST.isGpsOn;
+        //     APP_ST.isNetAvailable;
+        //     APP_ST.hasPermisLoc;
+        //     APP_ST.isRodoAccepted;
+        //     APP_ST.isAppVisible;
+        //     APP_ST.isMainActvVisible;
+        //     APP_ST.hasStatusIcon (other);
+        //     APP_ST.apstHasNotification (type);
+        //     APP_ST.hasReminder;
+        //     APP_ST.isDialogShowing;
+        //     (follow "track_status" sheet);
+        //         ... DIALOGS.dlgAskEnableTracking ... txt, buttStop ... ...;
+        //     (follow "track_status" sheet);
+        //         ICONS.switchStatusIcon ... TRACKING_ON ..._OFF ...;
+        //     (follow "track_status" sheet);
+        //         ... for each problem if shouldNOTIFICATIONS.showNotification (problem)  ||NOTIFICATION.clearNotification (problem)  ...;
+        //     (follow "track_status" sheet);
+        //         ... for each problem if should REMINDERS.enableReminders (problems[])  || REMINDERS.disableReminders (problems[])  ...;
+        //     (follow "track_status" sheet);
+        //         ... THIS.updateButtonTracking  ...;
+    }
 
 
     // askLocTrackerStart () {

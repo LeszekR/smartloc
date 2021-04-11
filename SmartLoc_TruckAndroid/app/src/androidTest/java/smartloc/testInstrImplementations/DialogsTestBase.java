@@ -8,9 +8,14 @@ import org.mockito.ArgumentCaptor;
 
 import androidx.test.rule.ActivityTestRule;
 import smartloc.features.tracking.controller.LocActivator;
+import smartloc.features.tracking.controller.LocTracker;
+import smartloc.features.tracking.model.LocStorage;
+import smartloc.globals.dagger.AppGraph;
 import smartloc.info.infoForPhoneUser.view.dialogs.Dialogs;
+import smartloc.info.infoForPhoneUser.view.notifications.Notifications;
 import smartloc.info.infoForServer.EventReport;
 import smartloc.main.controller.main.Main;
+import smartloc.main.controller.main.mainLoop.MainLoop;
 import smartloc.main.view.ActvMain;
 
 @FixMethodOrder(MethodSorters.NAME_ASCENDING)
@@ -18,15 +23,20 @@ public class DialogsTestBase {
 
     protected final String TAG = getClass().getSimpleName();
 
+    protected AppGraph appGraph;
     protected MockMain mockMain;
     protected SpyAppState appStateSpy;
     protected SpyProblemFixer problemFixerSpy;
     protected Dialogs dialogsSpy;
+    protected Notifications notificationsSpy;
     protected EventReport eventReportSpy;
     protected LocActivator locActivatorMock;
+    protected LocTracker locTrackerSpy;
+    protected MainLoop mainLoopSpy;
+
+    protected LocStorage locStorage;
 
     protected ArgumentCaptor<Integer> acInt = ArgumentCaptor.forClass(Integer.class);
-
 
     @Rule
     public ActivityTestRule<ActvMain> activityTestRule = new ActivityTestRule<ActvMain>(ActvMain.class, false, true) {
@@ -48,13 +58,17 @@ public class DialogsTestBase {
     @Before
     public void setUp() {
         mockMain = (MockMain) Main.getMainContext();
-        // TODO probably remove appState() and problemFixer() from AppGraph and replace with
-        //  getters from legal app class
-        appStateSpy = (SpyAppState) mockMain.appGraph.appState();
-        problemFixerSpy = (SpyProblemFixer) mockMain.appGraph.problemFixer();
-        eventReportSpy = (EventReport) mockMain.appGraph.eventReport();
-        locActivatorMock = (LocActivator) mockMain.appGraph.locActivator();
-        dialogsSpy = (Dialogs) mockMain.appGraph.dialogs();
+        appGraph = mockMain.appGraph;
+        appStateSpy = (SpyAppState) appGraph.appState();
+        problemFixerSpy = (SpyProblemFixer) appGraph.problemFixer();
+        eventReportSpy = appGraph.eventReport();
+        locActivatorMock = appGraph.locActivator();
+        dialogsSpy = appGraph.dialogs();
+        notificationsSpy = appGraph.notifications();
+        locTrackerSpy = appGraph.locTracker();
+        mainLoopSpy = appGraph.mainLoop();
+
+        locStorage = appGraph.locStorage();
     }
 
     protected String stringRes(int stringId) {

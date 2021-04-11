@@ -20,6 +20,10 @@
     <!--main activity state_list_button_main special colors-->
     <color name="font_color_exit_button">#900</color>
 
+    <!--main activity TOGGLE TRACKING button -->
+    <color name="background_button_tracking_on">#DBFDC8</color>
+    <color name="background_button_tracking_off">#FFC4C4</color>
+
     <!--activity backgrounds-->
     <color name="activity_title_background">#99cc00</color>
     <color name="button_language_pressed">#6f9401</color>

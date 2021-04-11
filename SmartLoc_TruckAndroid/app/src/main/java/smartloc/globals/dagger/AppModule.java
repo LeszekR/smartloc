@@ -21,20 +21,29 @@ import smartloc.features.messages.model.MessagesStorage;
 import smartloc.features.orders.model.OrdersStorage;
 import smartloc.features.tracking.controller.LocActivator;
 import smartloc.features.tracking.controller.LocTracker;
+import smartloc.features.tracking.controller.locProvider.LocProvider;
 import smartloc.features.tracking.model.LocStorage;
+import smartloc.features.tracking.model.PositionFactory;
 import smartloc.globals.configuration.Config;
-import smartloc.globals.utils.Util;
 import smartloc.globals.utils.UtilsTime;
+import smartloc.info.infoForPhoneUser.controller.Info;
 import smartloc.info.infoForPhoneUser.controller.problems.ProblemFixer;
+import smartloc.info.infoForPhoneUser.controller.reminders.Reminders;
 import smartloc.info.infoForPhoneUser.view.dialogs.Dialogs;
+import smartloc.info.infoForPhoneUser.view.notifications.Notifications;
 import smartloc.info.infoForServer.EventReport;
 import smartloc.main.controller.main.AppState;
 import smartloc.main.controller.main.Main;
 import smartloc.main.controller.main.VisibilityChecker;
+import smartloc.main.controller.main.mainLoop.MainLoop;
+import smartloc.main.controller.main.mainLoop.MainLoopEngine;
 import smartloc.main.controller.requirements.Permissions;
 import smartloc.main.model.MainStorage;
 import smartloc.main.model.ReqsStorage;
+import smartloc.netGsmComm.controller.sendReceive.sendReceive.Sender;
+import smartloc.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerMailbox;
 import smartloc.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerPositioned;
+import smartloc.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerPositionedWaitingRoom;
 import smartloc.netGsmComm.model.SendStorage;
 import smartloc.utils.debugTools.DebugSettings;
 
@@ -117,8 +126,8 @@ public class AppModule {
             @NonNull LocTracker locTracker,
             @NonNull EventReport eventReport,
             @NonNull LocStorage locStorage,
-            @NonNull Util util) {
-        return new LocActivator(main, appState, locTracker, eventReport, locStorage, util);
+            @NonNull Info info) {
+        return new LocActivator(main, appState, locTracker, eventReport, locStorage, info);
     }
 
     @Singleton
@@ -139,6 +148,50 @@ public class AppModule {
             @NonNull ProblemFixer problemFixer,
             @NonNull EventReport eventReport,
             @NonNull LocActivator locActivator) {
-        return new Dialogs(main, appState, utilsTime, reqsStorage, problemFixer, eventReport,locActivator);
+        return new Dialogs(main, appState, utilsTime, reqsStorage, problemFixer, eventReport, locActivator);
+    }
+
+    @Singleton
+    @Provides
+    protected Notifications provideNotifications(@NonNull Main main) {
+        return new Notifications(main);
+    }
+
+    @Singleton
+    @Provides
+    protected LocTracker provideLocTracker(
+            @NonNull Main main,
+            @NonNull Config config,
+            @NotNull UtilsTime utilsTime,
+            @NonNull AppState appState,
+            @NonNull Info info,
+            @NonNull LocStorage locStorage,
+            @NonNull LocProvider locProvider,
+            @NonNull PositionFactory positionFactory,
+            @NonNull SchedulerMailbox schedulerMailbox,
+            @NonNull SchedulerPositionedWaitingRoom waitingRoom) {
+
+        return new LocTracker(
+                main, config, utilsTime, appState, info, locStorage, locProvider,
+                positionFactory, schedulerMailbox, waitingRoom);
+    }
+
+    @Singleton
+    @Provides
+    protected MainLoop provideMainLoop(
+            @NonNull Config config,
+            @NotNull UtilsTime utilsTime,
+            @NonNull AppState appState,
+            @NonNull MainStorage mainStorage,
+            @NonNull MainLoopEngine mainLoopEngine,
+            @NonNull LocTracker locTracker,
+            @NonNull LocActivator locActivator,
+            @NonNull Reminders reminders,
+            @NonNull SchedulerPositionedWaitingRoom waitingRoom,
+            @NonNull Sender sender) {
+
+        return new MainLoop(
+                config, utilsTime, appState, mainStorage, mainLoopEngine, locTracker, locActivator,
+                reminders, waitingRoom, sender);
     }
 }

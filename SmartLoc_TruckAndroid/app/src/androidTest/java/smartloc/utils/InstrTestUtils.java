@@ -5,6 +5,7 @@ import android.view.View;
 import android.widget.NumberPicker;
 
 import org.hamcrest.Matcher;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.Arrays;
 import java.util.LinkedList;
@@ -14,6 +15,7 @@ import androidx.annotation.Nullable;
 import androidx.test.espresso.UiController;
 import androidx.test.espresso.ViewAction;
 import androidx.test.espresso.matcher.ViewMatchers;
+import androidx.test.platform.app.InstrumentationRegistry;
 import androidx.test.uiautomator.By;
 import androidx.test.uiautomator.UiDevice;
 import androidx.test.uiautomator.UiObject;
@@ -36,6 +38,9 @@ import smartloc.info.infoForPhoneUser.controller.problems.EProblem;
 public class InstrTestUtils {
 
 
+    public static void mainThread(@NotNull Runnable runnable) {
+        InstrumentationRegistry.getInstrumentation().runOnMainSync(runnable);
+    }
 
     /**
      * WARNING: This <tt>ViewAction</tt> does NOT fire value change listeners

@@ -1,7 +1,6 @@
 package smartloc.main.view;
 
 import android.content.Intent;
-import android.graphics.Color;
 import android.graphics.PorterDuff;
 import android.os.Bundle;
 import android.view.View;
@@ -9,6 +8,7 @@ import android.widget.Button;
 
 import javax.inject.Inject;
 
+import androidx.core.content.ContextCompat;
 import smartloc.features.drivingStyle.view.ActvDrivingStyle;
 import smartloc.features.messages.controller.MessageUIUtility;
 import smartloc.features.messages.view.ActvMessagesQuick;
@@ -59,20 +59,26 @@ public class ActvMain extends BaseActivity {
         MyLog.v(LOG_TAG, "ActvMain created.");
     }
 
+//    @Override
+//    protected void onStart() {
+//        super.onStart();
+//        updateTrackingButton();
+//    }
+
     @Override
-    protected void onStart() {
-        super.onStart();
+    public void onResume() {
+        super.onResume();
         updateTrackingButton();
     }
 
-    @Override
-    protected void onPause() {
-//        if (trackingDialogFragment != null) {
-//            trackingDialogFragment.dismiss();
-//            trackingDialogFragment = null;
-//        }
-        super.onPause();
-    }
+//    @Override
+//    protected void onPause() {
+////        if (trackingDialogFragment != null) {
+////            trackingDialogFragment.dismiss();
+////            trackingDialogFragment = null;
+////        }
+//        super.onPause();
+//    }
 
 
     // LANGUAGE BUTTONS ONCLICK
@@ -132,10 +138,14 @@ public class ActvMain extends BaseActivity {
 
         if (appState.isTrackingOn()) {
             trackingButton.setText(R.string.button_tracking_disable);
-            trackingButton.getBackground().setColorFilter(Color.argb(255, 220, 255, 220), PorterDuff.Mode.MULTIPLY);
+            trackingButton.getBackground().setColorFilter(
+                    ContextCompat.getColor(main, R.color.background_button_tracking_on),
+                    PorterDuff.Mode.MULTIPLY);
         } else {
             trackingButton.setText(R.string.button_tracking_enable);
-            trackingButton.getBackground().setColorFilter(Color.argb(255, 255, 220, 220), PorterDuff.Mode.MULTIPLY);
+            trackingButton.getBackground().setColorFilter(
+                    ContextCompat.getColor(main, R.color.background_button_tracking_off),
+                    PorterDuff.Mode.MULTIPLY);
         }
     }
 
@@ -148,7 +158,6 @@ public class ActvMain extends BaseActivity {
 
         util.setLocale(lang);
         util.refreshActivity(this, R.id.main_content, R.layout.activity_main);
-        updateTrackingButton();
     }
 
     private void toggleTracking() {

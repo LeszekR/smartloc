@@ -31,6 +31,7 @@ import smartloc.info.infoForPhoneUser.controller.Info;
 import smartloc.info.infoForPhoneUser.controller.problems.ProblemFixer;
 import smartloc.info.infoForPhoneUser.controller.reminders.Reminders;
 import smartloc.info.infoForPhoneUser.view.dialogs.Dialogs;
+import smartloc.info.infoForPhoneUser.view.notifications.Notifications;
 import smartloc.info.infoForServer.EventReport;
 import smartloc.main.controller.main.AppState;
 import smartloc.main.controller.main.Main;
@@ -103,6 +104,7 @@ public interface AppGraph {
     Info info();
     Dialogs dialogs();
     Reminders reminders();
+    Notifications notifications();
 
     GlobalJavascriptInterface javascriptInterface();
 

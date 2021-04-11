@@ -211,7 +211,7 @@ public class AppState {
         return checkForFeature(REQUIREMENTS_SERVER_ALL);
     }
 
-    // This array is created in constructor by combining all three following server-conn arrays
+    // This array is created in constructor by combining all three following server-connect-problem arrays
     private final EProblem[] REQUIREMENTS_SERVER_ALL;
 
     private final EProblem[] REQUIREMENTS_SERVER_COMMON = {

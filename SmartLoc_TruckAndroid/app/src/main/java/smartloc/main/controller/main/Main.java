@@ -328,7 +328,7 @@ public class Main extends Application implements Application.ActivityLifecycleCa
 
         // Checks if the period of tracking  to remain inactive has passed (period chosen by the user),
         // if yes - activates tracking.
-        locActivator.update();
+//        locActivator.update();
 
         // Checks if we have server-access password; if not - requests a new one from the server.
         // First however checks if enough time passed from the last try.

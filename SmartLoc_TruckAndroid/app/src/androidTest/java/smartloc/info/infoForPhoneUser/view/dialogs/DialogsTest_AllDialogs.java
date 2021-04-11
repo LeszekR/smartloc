@@ -7,6 +7,8 @@ import java.util.List;
 import smartloc.exceptions.MException;
 import smartloc.globals.components.problemList.ProblemArr;
 import smartloc.info.infoForPhoneUser.controller.problems.EProblem;
+import smartloc.info.infoForServer.EEventReport;
+import smartloc.main.controller.main.mainLoop.EMainTask;
 import smartloc.testInstrImplementations.DialogsTestBase;
 import smartloc.truckPhone.R;
 import smartloc.utils.EInstrTestException;
@@ -21,10 +23,13 @@ import static androidx.test.espresso.matcher.ViewMatchers.withText;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyBoolean;
 import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.ArgumentMatchers.isNull;
 import static org.mockito.Mockito.doNothing;
+import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
@@ -36,6 +41,8 @@ import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.PERMIS
 import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.PERMISSION_NET_OFF;
 import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.PERMISSION_SMS_OFF;
 import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.SIGNAL_LOST;
+import static smartloc.testInstrImplementations.ColorMatcher.matchesBackgroundColor;
+import static smartloc.utils.InstrTestUtils.mainThread;
 import static smartloc.utils.InstrTestUtils.makeProblemArr;
 import static smartloc.utils.InstrTestUtils.setNumber;
 
@@ -149,9 +156,15 @@ public class DialogsTest_AllDialogs extends DialogsTestBase {
 
     @Test
     public void locTrackerStart() {
-        doNothing().when(locActivatorMock).disableAutoActivation();
-        doNothing().when(locActivatorMock).enableTracking((ProblemArr) isNull());
-        doNothing().when(locActivatorMock).activateAfter(anyInt(), anyInt(), anyInt());
+        doReturn(null).when(appStateSpy).checkForTracking();
+
+        // prepare app with tracking disabled
+        locStorage.setTrackingEnabled(false);
+        mainThread(() -> appGraph.info().askTrackingUpdateStatus(false, "", null, false));
+        assertFalse(appStateSpy.isTrackingOn());
+        assertFalse(notificationsSpy.isShowing(R.id.notif_tracking_on));
+        onView(withId(R.id.button_tracking)).check(matches(matchesBackgroundColor(R.color.background_button_tracking_off)));
+
 
         // Cancel
         // ...........................................................
@@ -162,13 +175,11 @@ public class DialogsTest_AllDialogs extends DialogsTestBase {
         verify(locActivatorMock, never()).enableTracking((ProblemArr) isNull());
         verify(locActivatorMock, never()).activateAfter(acInt.capture(), acInt.capture(), acInt.capture());
 
-        // Start immediately
-        // ...........................................................
-        dialogsSpy.locTrackerStart();
-        onView(withText(stringRes(R.string.dialog_tracking_button_start_now))).perform(click());
-        onView(withText(stringRes(R.string.dialog_tracking_button_start_now))).check(doesNotExist());
-        verify(locActivatorMock, times(1)).disableAutoActivation();
-        verify(locActivatorMock, times(1)).enableTracking((ProblemArr) isNull());
+        // app state after cancel
+        assertFalse(appStateSpy.isTrackingOn());
+        assertFalse(notificationsSpy.isShowing(R.id.notif_tracking_on));
+        onView(withId(R.id.button_tracking)).check(matches(matchesBackgroundColor(R.color.background_button_tracking_off)));
+
 
         // Start delayed
         // ...........................................................
@@ -181,10 +192,11 @@ public class DialogsTest_AllDialogs extends DialogsTestBase {
         onView(withId(R.id.dialog_tracking_spinner_hours)).perform(setNumber(hoursExpect));
         onView(withId(R.id.dialog_tracking_spinner_minutes)).perform(setNumber(minutesExpect));
         onView(withText(stringRes(R.string.dialog_tracking_button_start_delayed))).perform(click());
-
         onView(withText(stringRes(R.string.dialog_tracking_button_start_delayed))).check(doesNotExist());
-        verify(locActivatorMock, times(1)).disableAutoActivation();
-        verify(locActivatorMock, times(1)).enableTracking((ProblemArr) isNull());
+
+        // resulting method calls
+        verify(locActivatorMock, never()).disableAutoActivation();
+        verify(locActivatorMock, never()).enableTracking(isNull());
         verify(locActivatorMock, times(1)).activateAfter(acInt.capture(), acInt.capture(), acInt.capture());
         List<Integer> ints = acInt.getAllValues();
         int days = ints.get(0);
@@ -193,11 +205,52 @@ public class DialogsTest_AllDialogs extends DialogsTestBase {
         assertEquals(daysExpect, days);
         assertEquals(hoursExpect, hours);
         assertEquals(minutesExpect, minutes);
+
+        // app state after DELAYED start
+        assertFalse(appStateSpy.isTrackingOn());
+        verify(locTrackerSpy, never()).startTaskLoop(any(ProblemArr.class));
+        verify(locTrackerSpy, never()).startTaskLoop(isNull());
+        verify(eventReportSpy, never()).sendEventPosition(eq(EEventReport.TRACKING_ON));
+        assertFalse(notificationsSpy.isShowing(R.id.notif_tracking_on));
+        onView(withId(R.id.button_tracking)).check(matches(matchesBackgroundColor(R.color.background_button_tracking_off)));
+
+
+        // Start immediately
+        // ...........................................................
+        doNothing().when(locTrackerSpy).startTaskLoop(any(ProblemArr.class));
+        doNothing().when(locTrackerSpy).startTaskLoop(isNull());
+        doNothing().when(eventReportSpy).sendEventPosition(eq(EEventReport.TRACKING_ON));
+
+        dialogsSpy.locTrackerStart();
+        onView(withText(stringRes(R.string.dialog_tracking_button_start_now))).perform(click());
+        onView(withText(stringRes(R.string.dialog_tracking_button_start_now))).check(doesNotExist());
+
+        // resulting method calls
+        verify(appStateSpy, times(1)).checkForTracking();
+        verify(locActivatorMock, times(1)).disableAutoActivation();
+        verify(locActivatorMock, times(1)).enableTracking(isNull());
+        // n times remains unchanged here (1 call was made in previous section)
+        verify(locActivatorMock, times(1)).activateAfter(acInt.capture(), acInt.capture(), acInt.capture());
+
+        // app state after start
+        assertTrue(appStateSpy.isTrackingOn());
+        verify(locTrackerSpy, times(1)).startTaskLoop(isNull());  // we mocked appState to return null
+        verify(eventReportSpy, times(1)).sendEventPosition(eq(EEventReport.TRACKING_ON));
+        assertTrue(notificationsSpy.isShowing(R.id.notif_tracking_on));
+        onView(withId(R.id.button_tracking)).check(matches(matchesBackgroundColor(R.color.background_button_tracking_on)));
     }
 
     @Test
     public void locTrackerStop() {
         doNothing().when(locActivatorMock).activateAfter(anyInt(), anyInt(), anyInt());
+
+        // prepare app with tracking disabled
+        locStorage.setTrackingEnabled(true);
+        mainThread(() -> appGraph.info().askTrackingUpdateStatus(true, "", null, false));
+        assertTrue(appStateSpy.isTrackingOn());
+        assertTrue(notificationsSpy.isShowing(R.id.notif_tracking_on));
+        onView(withId(R.id.button_tracking)).check(matches(matchesBackgroundColor(R.color.background_button_tracking_on)));
+
 
         // Do not stop
         // ...........................................................
@@ -208,9 +261,20 @@ public class DialogsTest_AllDialogs extends DialogsTestBase {
         verify(locActivatorMock, never()).enableTracking(isNull());
         verify(locActivatorMock, never()).activateAfter(acInt.capture(), acInt.capture(), acInt.capture());
 
+        // app state after cancel
+        assertTrue(appStateSpy.isTrackingOn());
+        verify(locTrackerSpy, never()).stopTaskLoop();
+        assertTrue(notificationsSpy.isShowing(R.id.notif_tracking_on));
+        onView(withId(R.id.button_tracking)).check(matches(matchesBackgroundColor(R.color.background_button_tracking_on)));
+        verify(eventReportSpy, never()).sendEventPosition(eq(EEventReport.TRACKING_OFF));
+
 
         // Stop tracking
         // ...........................................................
+        doNothing().when(locTrackerSpy).stopTaskLoop();
+        doNothing().when(mainLoopSpy).enableTaskSingleRun(eq(EMainTask.AUTOSTART_TRACKING), anyBoolean(), anyBoolean());
+        doNothing().when(eventReportSpy).sendEventPosition(eq(EEventReport.TRACKING_OFF));
+
         int daysExpect = 7;
         int hoursExpect = 23;
         int minutesExpect = 59;
@@ -220,10 +284,10 @@ public class DialogsTest_AllDialogs extends DialogsTestBase {
         onView(withId(R.id.dialog_tracking_spinner_hours)).perform(setNumber(hoursExpect));
         onView(withId(R.id.dialog_tracking_spinner_minutes)).perform(setNumber(minutesExpect));
         onView(withText(stringRes(R.string.dialog_tracking_button_stop))).perform(click());
-
         onView(withText(stringRes(R.string.dialog_tracking_button_stop))).check(doesNotExist());
+
+        // resulting method calls
         verify(locActivatorMock, times(1)).disableTracking();
-        verify(locActivatorMock, never()).enableTracking(isNull());
         verify(locActivatorMock, times(1)).activateAfter(acInt.capture(), acInt.capture(), acInt.capture());
         List<Integer> ints = acInt.getAllValues();
         int days = ints.get(0);
@@ -232,17 +296,20 @@ public class DialogsTest_AllDialogs extends DialogsTestBase {
         assertEquals(daysExpect, days);
         assertEquals(hoursExpect, hours);
         assertEquals(minutesExpect, minutes);
+
+        // app state after stop tracking
+        assertFalse(appStateSpy.isTrackingOn());
+        verify(locTrackerSpy, times(1)).stopTaskLoop();
+        verify(mainLoopSpy, times(1)).enableTaskSingleRun(eq(EMainTask.AUTOSTART_TRACKING), eq(false), eq(false));
+        verify(eventReportSpy, times(1)).sendEventPosition(eq(EEventReport.TRACKING_OFF));
+        assertFalse(notificationsSpy.isShowing(R.id.notif_tracking_on));
+        onView(withId(R.id.button_tracking)).check(matches(matchesBackgroundColor(R.color.background_button_tracking_off)));
     }
 
     @Test
     public void askEnableTracking() {
         throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
     }
-//
-//    @Test
-//    public void repeatAskEnableTracking() {
-//        throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
-//    }
 
     @Test
     public void askEnableNetwork() {
