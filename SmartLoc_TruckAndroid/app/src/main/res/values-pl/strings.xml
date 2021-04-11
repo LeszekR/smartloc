@@ -121,7 +121,7 @@
 
     <!--DIALOG TURN OFF TRACKING-->
     <string name="dialog_tracking_off_message">Aby wyłączyć zapis trasy musisz ustawić czas, po którym zostanie włączony automatycznie.\n\n(Jeśli ustawicz czas zerowy - włączy się znów od razu.)</string>
-    <string name="dialog_tracking_button_stop">Wyłącz lokalizację</string>
+    <string name="dialog_enable_tracking_button_stop">Wyłącz lokalizację</string>
     <string name="dialog_tracking_button_cancel">Nie wyłączaj</string>
 
     <!--text messages activity-->

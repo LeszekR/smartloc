@@ -36,11 +36,17 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.GOOGLE_MISSING;
 import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.GOOGLE_OFF;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.GPS_OFF;
 import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.NETWORK_OFF;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.ORDER_ON_TRACKING_OFF;
 import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.PERMISSIONS_ANY_OFF;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.PERMISSION_LOC_OFF;
 import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.PERMISSION_NET_OFF;
 import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.PERMISSION_SMS_OFF;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.RODO_DENIED;
 import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.SIGNAL_LOST;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.SWITCH_TO_GPS;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.TRACKING_OFF;
 import static smartloc.testInstrImplementations.ColorMatcher.matchesBackgroundColor;
 import static smartloc.utils.InstrTestUtils.mainThread;
 import static smartloc.utils.InstrTestUtils.makeProblemArr;
@@ -283,8 +289,8 @@ public class DialogsTest_AllDialogs extends DialogsTestBase {
         onView(withId(R.id.dialog_tracking_spinner_days)).perform(setNumber(daysExpect));
         onView(withId(R.id.dialog_tracking_spinner_hours)).perform(setNumber(hoursExpect));
         onView(withId(R.id.dialog_tracking_spinner_minutes)).perform(setNumber(minutesExpect));
-        onView(withText(stringRes(R.string.dialog_tracking_button_stop))).perform(click());
-        onView(withText(stringRes(R.string.dialog_tracking_button_stop))).check(doesNotExist());
+        onView(withText(stringRes(R.string.dialog_enable_tracking_button_stop))).perform(click());
+        onView(withText(stringRes(R.string.dialog_enable_tracking_button_stop))).check(doesNotExist());
 
         // resulting method calls
         verify(locActivatorMock, times(1)).disableTracking();
@@ -308,6 +314,60 @@ public class DialogsTest_AllDialogs extends DialogsTestBase {
 
     @Test
     public void askEnableTracking() {
+
+        // no button stop-tracking, no problems
+        // ...........................................................
+        appStateSpy.killProblemsAll();
+        dialogsSpy.askEnableTracking(
+                R.string.dialog_enable_tracking_smartloc_needs_location,
+                R.string.dialog_enable_tracking_all_fixed,
+                false, false,
+                appStateSpy.checkForTracking());
+        onView(withText(stringRes(R.string.dialog_enable_tracking_smartloc_needs_location))).check(doesNotExist());
+        onView(withText(stringRes(R.string.dialog_enable_tracking_all_fixed))).check(matches(isDisplayed()));
+        onView(withText(stringRes(R.string.dialog_enable_tracking_button_stop))).check(doesNotExist());
+        onView(withText(stringRes(R.string.button_cancel))).check(doesNotExist());
+        onView(withText(stringRes(R.string.button_ok))).perform(click());
+
+
+        // with button stop-tracking, with problems
+        // ...........................................................
+        final ProblemArr problemArr = makeProblemArr(
+                PERMISSION_LOC_OFF,
+                RODO_DENIED,
+                NETWORK_OFF,
+                SIGNAL_LOST,
+                ORDER_ON_TRACKING_OFF,
+                TRACKING_OFF,
+                GPS_OFF,
+                SWITCH_TO_GPS
+        );
+        appStateSpy.prepProblems(problemArr);
+        dialogsSpy.askEnableTracking(
+                R.string.dialog_enable_tracking_smartloc_needs_location,
+                R.string.dialog_enable_tracking_all_fixed,
+                true, false,
+                problemArr);
+
+        onView(withText(stringRes(R.string.dialog_enable_tracking_smartloc_needs_location))).check(matches(isDisplayed()));
+        onView(withText(stringRes(R.string.dialog_enable_tracking_all_fixed))).check(doesNotExist());
+        onView(withText(stringRes(R.string.dialog_enable_tracking_button_stop))).check(matches(isDisplayed()));
+        onView(withText(stringRes(R.string.button_cancel))).check(matches(isDisplayed()));
+
+        // TU PRZERWAŁEM - TERAZ PO KOLEI FIXOWAĆ PROBLEMY I SPRAWDZAĆ
+
+//        // should have been replaced with umbrella: PERMISSIONS_ANY_OFF
+//        onView(withText(PERMISSION_NET_OFF.problemListTxt)).check(doesNotExist());
+//        onView(withText(PERMISSION_SMS_OFF.problemListTxt)).check(doesNotExist());
+//        // should be shown as umbrella for any permission-off, here: replacing PERMISSION_NET_OFF, PERMISSION_SMS_OFF
+//        onView(withText(PERMISSIONS_ANY_OFF.problemListTxt)).perform(click());
+//        verify(problemFixerSpy, times(1)).fix(eq(PERMISSIONS_ANY_OFF));
+//        verify(dialogsSpy, times(1)).repeatInfoServerStatus();
+//        onView(withText(PERMISSIONS_ANY_OFF.problemListTxt)).check(doesNotExist());
+    }
+
+    @Test
+    public void repeatAskEnableTracking() {
         throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
     }
 
@@ -315,11 +375,6 @@ public class DialogsTest_AllDialogs extends DialogsTestBase {
     public void askEnableNetwork() {
         throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
     }
-//
-//    @Test
-//    public void repeatAskEnableNetwork() {
-//        throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
-//    }
 
     @Test
     public void askEnableCamera() {
