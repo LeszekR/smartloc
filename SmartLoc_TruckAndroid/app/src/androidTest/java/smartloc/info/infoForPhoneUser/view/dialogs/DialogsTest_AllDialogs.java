@@ -1,7 +1,6 @@
 package smartloc.info.infoForPhoneUser.view.dialogs;
 
 import org.junit.Test;
-import org.mockito.ArgumentCaptor;
 
 import java.util.List;
 
@@ -150,8 +149,6 @@ public class DialogsTest_AllDialogs extends DialogsTestBase {
 
     @Test
     public void locTrackerStart() {
-        ArgumentCaptor<Integer> acInt = ArgumentCaptor.forClass(Integer.class);
-
         doNothing().when(locActivatorMock).disableAutoActivation();
         doNothing().when(locActivatorMock).enableTracking((ProblemArr) isNull());
         doNothing().when(locActivatorMock).activateAfter(anyInt(), anyInt(), anyInt());
@@ -200,7 +197,41 @@ public class DialogsTest_AllDialogs extends DialogsTestBase {
 
     @Test
     public void locTrackerStop() {
-        throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
+        doNothing().when(locActivatorMock).activateAfter(anyInt(), anyInt(), anyInt());
+
+        // Do not stop
+        // ...........................................................
+        dialogsSpy.locTrackerStop();
+        onView(withText(stringRes(R.string.dialog_tracking_button_cancel))).perform(click());
+        onView(withText(stringRes(R.string.dialog_tracking_button_cancel))).check(doesNotExist());
+        verify(locActivatorMock, never()).disableAutoActivation();
+        verify(locActivatorMock, never()).enableTracking(isNull());
+        verify(locActivatorMock, never()).activateAfter(acInt.capture(), acInt.capture(), acInt.capture());
+
+
+        // Stop tracking
+        // ...........................................................
+        int daysExpect = 7;
+        int hoursExpect = 23;
+        int minutesExpect = 59;
+
+        dialogsSpy.locTrackerStop();
+        onView(withId(R.id.dialog_tracking_spinner_days)).perform(setNumber(daysExpect));
+        onView(withId(R.id.dialog_tracking_spinner_hours)).perform(setNumber(hoursExpect));
+        onView(withId(R.id.dialog_tracking_spinner_minutes)).perform(setNumber(minutesExpect));
+        onView(withText(stringRes(R.string.dialog_tracking_button_stop))).perform(click());
+
+        onView(withText(stringRes(R.string.dialog_tracking_button_stop))).check(doesNotExist());
+        verify(locActivatorMock, times(1)).disableTracking();
+        verify(locActivatorMock, never()).enableTracking(isNull());
+        verify(locActivatorMock, times(1)).activateAfter(acInt.capture(), acInt.capture(), acInt.capture());
+        List<Integer> ints = acInt.getAllValues();
+        int days = ints.get(0);
+        int hours = ints.get(1);
+        int minutes = ints.get(2);
+        assertEquals(daysExpect, days);
+        assertEquals(hoursExpect, hours);
+        assertEquals(minutesExpect, minutes);
     }
 
     @Test

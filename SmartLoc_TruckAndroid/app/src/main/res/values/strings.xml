@@ -129,7 +129,7 @@
     <string name="dialog_tracking_string_start_later">...or start later...</string>
 
     <!--DIALOG TURN OFF TRACKING-->
-    <string name="dialog_tracking_off_message">To turn off tracking you must set time, when it will start again.\n\n(If you set zero-time it will restart immediately.)</string>
+    <string name="dialog_tracking_off_message">To turn off tracking you must set time, when it will start again.\n\n(If you don not set it tracking will not stop.)</string>
     <string name="dialog_tracking_button_stop">Stop tracking</string>
     <string name="dialog_tracking_button_cancel">Do NOT stop</string>
 

@@ -7,7 +7,6 @@ import android.widget.NumberPicker;
 import org.jetbrains.annotations.NotNull;
 
 import smartloc.features.tracking.controller.LocActivator;
-import smartloc.info.infoForServer.EventReport;
 import smartloc.main.controller.main.AppState;
 import smartloc.main.controller.main.Main;
 import smartloc.truckPhone.R;
@@ -25,7 +24,6 @@ public abstract class DialogFragBaseLocTracker extends DialogFragBase {
     protected NumberPicker hoursPicker;
     protected NumberPicker minutesPicker;
 
-    protected final EventReport eventReport;
     protected final LocActivator locActivator;
 
     private final String BUNDLE_DAYS_ID = "DIALOG_FRAG_LOCTRACKER_DAYS";
@@ -38,12 +36,10 @@ public abstract class DialogFragBaseLocTracker extends DialogFragBase {
             @NotNull Main main,
             @NotNull AppState appState,
             @NotNull Dialogs dialogs,
-            @NotNull EventReport eventReport,
             @NotNull LocActivator locActivator,
             int layoutId) {
 
         super(main, appState, dialogs);
-        this.eventReport = eventReport;
         this.locActivator = locActivator;
         this.layoutId = layoutId;
     }

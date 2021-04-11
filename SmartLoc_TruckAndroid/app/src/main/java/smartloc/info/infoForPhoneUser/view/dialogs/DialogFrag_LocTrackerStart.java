@@ -19,7 +19,7 @@ public class DialogFrag_LocTrackerStart extends DialogFragBaseLocTracker {
             @NotNull EventReport eventReport,
             @NotNull LocActivator locActivator) {
 
-        super(main, appState, dialogs, eventReport,locActivator,
+        super(main, appState, dialogs, locActivator,
                 R.layout.dialog_tracking_start);
     }
 

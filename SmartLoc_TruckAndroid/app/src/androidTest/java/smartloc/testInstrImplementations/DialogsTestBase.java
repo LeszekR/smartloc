@@ -4,6 +4,7 @@ import org.junit.Before;
 import org.junit.FixMethodOrder;
 import org.junit.Rule;
 import org.junit.runners.MethodSorters;
+import org.mockito.ArgumentCaptor;
 
 import androidx.test.rule.ActivityTestRule;
 import smartloc.features.tracking.controller.LocActivator;
@@ -23,6 +24,9 @@ public class DialogsTestBase {
     protected Dialogs dialogsSpy;
     protected EventReport eventReportSpy;
     protected LocActivator locActivatorMock;
+
+    protected ArgumentCaptor<Integer> acInt = ArgumentCaptor.forClass(Integer.class);
+
 
     @Rule
     public ActivityTestRule<ActvMain> activityTestRule = new ActivityTestRule<ActvMain>(ActvMain.class, false, true) {
