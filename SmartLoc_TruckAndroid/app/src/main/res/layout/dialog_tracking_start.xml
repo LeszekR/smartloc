@@ -20,7 +20,7 @@
     <!-- This button must have id="dialog_button_yes" for DialogFrag to find it -->
     <Button
         android:id="@+id/dialog_button_yes"
-        style="@style/dialog_button_enabled"
+        style="@style/dialog_button"
         android:layout_width="match_parent"
         android:layout_height="@dimen/dialog_button_bar_height"
         android:layout_gravity="end"
@@ -48,7 +48,7 @@
     <!-- This button must have id="dialog_button_no" for DialogFrag to find it -->
     <Button
         android:id="@+id/dialog_button_no"
-        style="@style/dialog_button_enabled"
+        style="@style/dialog_button"
         android:layout_width="match_parent"
         android:layout_height="@dimen/dialog_button_bar_height"
         android:layout_gravity="end"
@@ -62,7 +62,7 @@
     <!-- This button must have id="dialog_button_cancel" for DialogFrag to find it -->
     <Button
         android:id="@+id/dialog_button_cancel"
-        style="@style/dialog_button_enabled"
+        style="@style/dialog_button"
         android:layout_width="@dimen/width_dialog_button_solo_3"
         android:layout_height="@dimen/dialog_button_bar_height"
         android:layout_gravity="end"

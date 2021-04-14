@@ -46,7 +46,7 @@
     <color name="button_background_color_red">#EEFFBDBD</color>
 
     <!--dialog Phone No-->
-    <color name="dialog_button_enabled_text">@android:color/holo_green_dark</color>
-    <color name="dialog_button_disabled_text">@android:color/darker_gray</color>
+    <color name="dialog_button_enabled_text">@color/text_color_green_dark</color>
+    <color name="dialog_button_disabled_text">@color/but_focus_grad_gray_start</color>
 
 </resources>

@@ -57,7 +57,7 @@ import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.SIGNAL
 import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.SWITCH_TO_GPS;
 import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.TRACKING_OFF;
 import static smartloc.testInstrImplementations.ColorMatcherBackground.matchesBackgroundColor;
-import static smartloc.testInstrImplementations.ColorMatcherText.matchesTextColor;
+import static smartloc.testInstrImplementations.ColorMatcherText.withTextColor;
 import static smartloc.utils.InstrTestUtils.isShowing;
 import static smartloc.utils.InstrTestUtils.mainThread;
 import static smartloc.utils.InstrTestUtils.makeProblemArr;
@@ -558,16 +558,22 @@ public class DialogsTest_AllDialogs extends DialogsTestBase {
 
         reqsStorage.setPhoneNo(null);
 
-        // text for first phone
-        // click "Cancel"
+        // Tapped CANCEL
+        // ...........................................................
         dialogsSpy.askPhoneNo();
+
         viewWithTextId(R.string.dialog_phone_first_declare).check(isShowing());
+        viewWithTextId(R.string.button_ok).check(matches(withTextColor(R.color.dialog_button_disabled_text)));
+        viewWithTextId(R.string.button_quit_smartloc).check(matches(withTextColor(R.color.dialog_button_enabled_text)));
 
         viewWithTextId(R.string.button_quit_smartloc).perform(click());
         assertNull(reqsStorage.getPhoneNo());
         verify(mockMain, times(1)).exitNoLocationSave();
         viewWithTextId(R.string.dialog_phone_first_declare).check(doesNotExist());
 
+
+        // FIRST TIME entered phone No
+        // ...........................................................
         // text for first phone
         // set country
         // set phone
@@ -576,13 +582,14 @@ public class DialogsTest_AllDialogs extends DialogsTestBase {
         // click "OK": check reqsStorage for phone No
         dialogsSpy.askPhoneNo();
         viewWithTextId(R.string.dialog_phone_first_declare).check(isShowing());
+        viewWithTextId(R.string.button_ok).check(matches(withTextColor(R.color.dialog_button_disabled_text)));
+        viewWithTextId(R.string.button_quit_smartloc).check(matches(withTextColor(R.color.dialog_button_enabled_text)));
 
-        // TU PRZERWAŁEM - zastosować ColorStateList w przyciskach dialogów
-        // https://developer.android.com/reference/android/content/res/ColorStateList#getColorForState(int[],%20int)
-        // focused, pressed, not enabled
-        //  wtedy dostsować matcher
-        viewWithTextId(R.string.button_ok).check(matches(matchesTextColor(R.color.dialog_button_disabled_text)));
 
+
+
+        // CHANGES saved phone No
+        // ...........................................................
         // text for phone change
     }
 

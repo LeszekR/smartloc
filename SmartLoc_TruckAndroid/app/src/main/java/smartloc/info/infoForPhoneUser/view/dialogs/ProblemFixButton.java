@@ -25,7 +25,7 @@ public class ProblemFixButton extends androidx.appcompat.widget.AppCompatButton 
             @NotNull EProblem problem) {
 
         super(new ContextThemeWrapper(context, R.style.reminder_button_style), null, R.style.reminder_button_style);
-        this.setBackgroundResource(R.drawable.reminder_button_drawable);
+        this.setBackgroundResource(R.drawable.button_problem_background);
 
 //        this.problemFixer = problemFixer;
         this.parentDialog = parentDialog;

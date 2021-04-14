@@ -1,64 +1,47 @@
 package smartloc.testInstrImplementations;
 
-import android.content.res.Resources;
 import android.view.View;
-import android.widget.Button;
+import android.widget.TextView;
 
 import org.hamcrest.Description;
 import org.hamcrest.Matcher;
+import org.jetbrains.annotations.NotNull;
 
-import androidx.core.content.res.ResourcesCompat;
+import androidx.annotation.ColorRes;
 import androidx.test.espresso.matcher.BoundedMatcher;
 
 /**
  * source:
- * https://stackoverflow.com/questions/28742495/testing-background-color-espresso-android
+ * https://gist.github.com/Aracem/a596c40f9750f02f4e606dad170925e7
  */
-public class ColorMatcherText extends BoundedMatcher<View, View> {
+public class ColorMatcherText extends BoundedMatcher<View, TextView> {
 
-    int actualColor;
-    int expectedColor;
-    String message;
     final int expectedResourceId;
 
-    public static Matcher<View> matchesTextColor(final int colorId) {
-        return new ColorMatcherText(colorId);
+    public static Matcher<View> withTextColor(@ColorRes int textColor) {
+        return new ColorMatcherText(textColor);
     }
 
+    // =============================================================================================
     private ColorMatcherText(final int colorId) {
-        super(View.class);
-        this.expectedResourceId = colorId;
+        super(TextView.class);
+        this.expectedResourceId  = colorId;
     }
 
     @Override
-    protected boolean matchesSafely(View view) {
-        if (!(view instanceof Button))
-            throw new RuntimeException("Matching text-color for views other than Button not implemented yet - IMPLEMENT it");
+    public boolean matchesSafely(@NotNull final TextView textView) {
+        int color = textView.getResources().getColor(expectedResourceId);
+        return color == textView.getCurrentTextColor();
+    }
 
-        Button button = (Button) view;
-
-        if (button.getText() == null) {
-            message = button.getId() + " does not have text";
-            return false;
-        }
-        Resources resources = view.getContext().getResources();
-        expectedColor = ResourcesCompat.getColor(resources, expectedResourceId, null);
-
-        try {
-            return expectedColor == button.getTextColors().getDefaultColor();
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-        return false;
+    @Override
+    public void describeMismatch(Object item, Description mismatchDescription) {
+        mismatchDescription.appendText("TextView with text color: " +
+                ((TextView) item).getCurrentTextColor() + ", expected: ");
     }
 
     @Override
     public void describeTo(Description description) {
-        if (actualColor != 0) {
-            message = "Text color did not match: Expected "
-                    + String.format("#%06X", (0xFFFFFF & expectedColor))
-                    + " was " + String.format("#%06X", (0xFFFFFF & actualColor));
-        }
-        description.appendText(message);
+        description.appendText("with text color ");
     }
 }

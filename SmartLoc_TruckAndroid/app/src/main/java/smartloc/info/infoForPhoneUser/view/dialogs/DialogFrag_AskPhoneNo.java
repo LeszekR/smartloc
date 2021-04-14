@@ -34,7 +34,7 @@ public class DialogFrag_AskPhoneNo extends DialogFragBase implements AdapterView
 
     private Spinner spinner;
     private EditText editText;
-    private Button button;
+    private Button buttonOk;
     private final Map<String, String> countryCodes;
 
     private final ReqsStorage reqsStorage;
@@ -105,7 +105,7 @@ public class DialogFrag_AskPhoneNo extends DialogFragBase implements AdapterView
             @Override
             public void onTextChanged(CharSequence s, int start, int before, int count) {
                 PHONE_NUMBER = editText.getText().toString();
-                setButtonTextColor();
+                setButtonEnabledAndColor();
             }
 
             @Override
@@ -119,13 +119,16 @@ public class DialogFrag_AskPhoneNo extends DialogFragBase implements AdapterView
 
         // Button
         // ...............................................
-        button = view.findViewById(R.id.dialog_button_yes);
+        buttonOk = view.findViewById(R.id.dialog_button_yes);
+        setButtonEnabledAndColor();
     }
 
+    /** If the phone No is empty or incorrect then the button "OK" is disabled (in setButtonEnabledAndColor()  )
+     * hence this listener will not be called
+     */
     @NotNull
     private View.OnClickListener makeYesOnClickListener() {
         return (a) -> {
-            // TODO stop OK if phone is empty
             String countryCode = countryCodes.get(spinner.getSelectedItem().toString());
             reqsStorage.setPhoneNo(countryCode + PHONE_NUMBER);
         };
@@ -153,7 +156,7 @@ public class DialogFrag_AskPhoneNo extends DialogFragBase implements AdapterView
         if (COUNTRY_POSITION != -1) {
             spinner.setSelection(COUNTRY_POSITION);
         }
-        setButtonTextColor();
+//        setButtonEnabledAndColor();
     }
 
     @Override
@@ -186,14 +189,10 @@ public class DialogFrag_AskPhoneNo extends DialogFragBase implements AdapterView
         return PHONE_NUMBER.matches(pattern);
     }
 
-    private void setButtonTextColor() {
-        if (isPhoneValid()) {
-            button.setEnabled(true);
-            button.setTextColor(getResources().getColor(R.color.dialog_button_enabled_text));
-        } else {
-            button.setEnabled(false);
-            button.setTextColor(getResources().getColor(R.color.dialog_button_disabled_text));
-        }
+    /** This will also set button style via button-style -> @color/button_dialog_text_color (state-list)
+     */
+    private void setButtonEnabledAndColor() {
+        buttonOk.setEnabled(isPhoneValid());
     }
 
 
