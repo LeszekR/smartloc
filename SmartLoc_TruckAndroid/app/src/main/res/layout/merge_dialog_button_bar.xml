@@ -12,7 +12,7 @@
 <!--        layout="@layout/dialog_button_view"-->
     <Button
         android:id="@+id/dialog_button_yes"
-        style="@style/dialog_button"
+        style="@style/dialog_button_enabled"
         android:layout_width="wrap_content"
         android:layout_height="match_parent"
         android:maxWidth="@dimen/width_dialog_button_solo_3"

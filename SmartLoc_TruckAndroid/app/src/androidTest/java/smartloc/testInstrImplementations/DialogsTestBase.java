@@ -16,6 +16,7 @@ import smartloc.info.infoForPhoneUser.view.notifications.Notifications;
 import smartloc.info.infoForServer.EventReport;
 import smartloc.main.controller.main.Main;
 import smartloc.main.controller.main.mainLoop.MainLoop;
+import smartloc.main.model.ReqsStorage;
 import smartloc.main.view.ActvMain;
 
 @FixMethodOrder(MethodSorters.NAME_ASCENDING)
@@ -34,6 +35,7 @@ public class DialogsTestBase {
     protected LocTracker locTrackerSpy;
     protected MainLoop mainLoopSpy;
 
+    protected ReqsStorage reqsStorage;
     protected LocStorage locStorage;
 
     protected ArgumentCaptor<Integer> acInt = ArgumentCaptor.forClass(Integer.class);
@@ -57,8 +59,9 @@ public class DialogsTestBase {
 
     @Before
     public void setUp() {
-        mockMain = (MockMain) Main.getMainContext();
-        appGraph = mockMain.appGraph;
+        appGraph = ((MockMain) Main.getMainContext()).appGraph;
+
+        mockMain = (MockMain) appGraph.main();
         appStateSpy = (SpyAppState) appGraph.appState();
         problemFixerSpy = (SpyProblemFixer) appGraph.problemFixer();
         eventReportSpy = appGraph.eventReport();
@@ -68,6 +71,7 @@ public class DialogsTestBase {
         locTrackerSpy = appGraph.locTracker();
         mainLoopSpy = appGraph.mainLoop();
 
+        reqsStorage = appGraph.reqsStorage();
         locStorage = appGraph.locStorage();
     }
 

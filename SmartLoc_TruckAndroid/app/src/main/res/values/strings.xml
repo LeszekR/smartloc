@@ -36,7 +36,7 @@
     <string name="no_current_order">No current order</string>
     <string name="no_orders">No orders</string>
     <string name="phone_number_dialog_title">Phone number required</string>
-    <string name="phone_number_dialog_message">Please enter your phone number</string>
+<!--    <string name="phone_number_dialog_message">Please enter your phone number</string>-->
     <string name="today">Today</string>
     <string name="yesterday">Yesterday</string>
     <string name="select_picture">Select picture</string>
@@ -129,7 +129,7 @@
     <string name="dialog_tracking_string_start_later">...or start later...</string>
 
     <!--DIALOG TURN OFF TRACKING-->
-    <string name="dialog_tracking_off_message">To turn off tracking you must set time, when it will start again.\n\n(If you don not set it tracking will not stop.)</string>
+    <string name="dialog_tracking_off_message">To turn off tracking you must set time, when it will start again.\n\n(If you don\'t set it tracking will not stop.)</string>
     <string name="dialog_enable_tracking_button_stop">Stop tracking</string>
     <string name="dialog_tracking_button_cancel">Do NOT stop</string>
 
@@ -171,7 +171,7 @@
 
     <!-- TRACKING DIALOG -->
     <string name="info_title_tracking">SmartLoc needs to get your location but it can\'t because of the following problems:</string>
-    <string name="ask_track_text_single_position">Server requests fresh position, but location is unavailable - please fix those problems</string>
+    <string name="ask_track_text_single_position">Server requests fresh position, but location is unavailable.\n\nTap each of the following problems to fix it:</string>
 
     
     <!-- EPROBLEM MESSAGES -->
@@ -236,7 +236,7 @@
     <!-- .......................................................................... -->
     <string name="problem_tracking_off_dialog">During order drive you should keep tracking on. It is off at the moment. Tap here to turn it on.</string>
     <string name="problem_tracking_off_notif">SmartLoc transport order is under way. Tap here to turn on tracking.</string>
-    <string name="problem_tracking_off_remind">Turn tracking on.\nYou have order under way.</string>
+    <string name="problem_tracking_off_remind">Turn tracking on.</string>
     <!-- .......................................................................... -->
     <string name="problem_gps_off_dialog">Tracking needs GPS but it is off. Tap here to turn it on.</string>
     <string name="problem_gps_off_notif">SmartLoc needs GPS.\nTurn it on.</string>
@@ -244,7 +244,7 @@
     <!-- .......................................................................... -->
     <string name="problem_switch_to_gps_dialog">Smartloc needs location which now comes from net only. GPS is better (no transfer, better loc), but it is off. Tap here to turn it on.</string>
     <string name="problem_switch_to_gps_notif">SmartLoc needs GPS.\nTurn it on.</string>
-    <string name="problem_switch_to_gps_remind">Turn GPS on.</string>
+    <string name="problem_switch_to_gps_remind">Tracking is on but GPS off.\nTurn GPS on.</string>
     <!-- .......................................................................... -->
     <string name="problem_google_missing_dialog">SmartLoc needs Google Services to receive messages from server but it is not installed. Please install it.</string>
     <string name="problem_google_missing_notif">SmartLoc needs Google Services. Please install it.</string>
@@ -257,20 +257,20 @@
     <string name="rodo_title">GDPR</string>
 
     <!-- DIALOG MESSAGES -->
-    <string name="dialog_problems_auth">Password needs to be received from server but to make it possible you must fix the following problems:</string>
+    <string name="dialog_problems_auth">Password needs to be received from server bu it is not possible now.\n\nTap each of the following problems to fix it:</string>
     <string name="dialog_problems_auth_ok">Server connection is now established.</string>
     <!-- .......................................................................... -->
-    <string name="dialog_problems_files">To add photo from gallery now you must fix the following  problems:</string>
+    <string name="dialog_problems_files">To add photo from gallery now tap each of the following problems to fix it:</string>
     <string name="dialog_problems_files_ok">You can now add photo from gallery</string>
     <!-- .......................................................................... -->
-    <string name="dialog_problems_camera">To add new photo now you must fix the following  problems:</string>
+    <string name="dialog_problems_camera">To add new photo now tap each of the following problems to fix it:</string>
     <string name="dialog_problems_camera_ok">Problems fixed - you can now add new photo.</string>
     <!-- .......................................................................... -->
-    <string name="dialog_problems_network">SmarLoc needs network to communicate with server but it is off because of the following problems:</string>
+    <string name="dialog_problems_network">SmarLoc needs network to communicate with server but network is not available now.\n\nTap each of the following problems to fix it:</string>
     <string name="dialog_problems_network_ok">Problems fixed, network is available now.</string>
     <!-- .......................................................................... -->
-    <string name="dialog_problems_server_out">Server is unreachable.\nFix the following problems:</string>
-    <string name="dialog_problems_server_out_long">Server has been unreachable now for\n   ~.\n\nYou may have pending messages.\n\nFix the following problems:</string>
+    <string name="dialog_problems_server_out">Server is unreachable.\n\nTap each of the following problems to fix it:</string>
+    <string name="dialog_problems_server_out_long">Server has been unreachable now for\n   ~.\n\nYou may have pending messages.\n\nTap each of the following problems to fix it:</string>
     <string name="dialog_problems_server_ok">Server connection is OK</string>
     <!-- .......................................................................... -->
     <string name="dialog_info_zero_curr_orders">You have no current order.</string>
@@ -284,10 +284,10 @@
     <string name="dialog_info_auth_in_progres">Smartloc is establishing connection with the server...\n\nYou may close this window - SmartLoc will continue. You can always check status of server connection by tapping server icon in top-right corner of the app.</string>
     <string name="dialog_auth_connected_succesfully">Smartloc has successfully connected to the server.</string>
     <string name="dialog_enable_tracking_button_start_tracking">Keep tracking</string>
-    <string name="dialog_enable_tracking_you_have_order">You are carrying an order.\nTracking is obligatory during order drive.\n\nIt will not start until you fix the following problems:</string>
-    <string name="dialog_enable_tracking_wont_start_until_fix">When tracking starts it will not work until you fix the following problems:</string>
-    <string name="dialog_enable_tracking_smartloc_needs_location">SmartLoc needs to get your location, but it can\'t now.\n\nFix the following problems:</string>
-    <string name="dialog_enable_tracking_on_but_doesnt_work">Tracking is on but it will not work until you fix the following problems:</string>
-    <string name="dialog_enable_tracking_all_fixed">All problems fixed.\n\nYou can turn on tracking now.</string>
+    <string name="dialog_enable_tracking_you_have_order">You are carrying an order.\nTracking is obligatory during order drive but it can not start now.\n\nTap each of the following problems to fix it:</string>
+    <string name="dialog_enable_tracking_wont_start_until_fix">When tracking starts it will not work due to the problems shown below.\n\nTap each of the following problems to fix it:</string>
+    <string name="dialog_enable_tracking_smartloc_needs_location">SmartLoc needs to get your location, but it can\'t now.\n\nTap each of the following problems to fix it:</string>
+    <string name="dialog_enable_tracking_on_but_doesnt_work">Tracking is on but it will not work now.\n\nTap each of the following problems to fix it:</string>
+    <string name="dialog_enable_tracking_all_fixed">All problems fixed.\n\nTracking will work now.</string>
 
 </resources>

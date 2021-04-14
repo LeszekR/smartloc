@@ -189,10 +189,10 @@ public class DialogFrag_AskPhoneNo extends DialogFragBase implements AdapterView
     private void setButtonTextColor() {
         if (isPhoneValid()) {
             button.setEnabled(true);
-            button.setTextColor(getResources().getColor(android.R.color.holo_green_dark));
+            button.setTextColor(getResources().getColor(R.color.dialog_button_enabled_text));
         } else {
             button.setEnabled(false);
-            button.setTextColor(getResources().getColor(android.R.color.darker_gray));
+            button.setTextColor(getResources().getColor(R.color.dialog_button_disabled_text));
         }
     }
 

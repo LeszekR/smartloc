@@ -340,8 +340,8 @@ public class Dialogs {
     }
 
 
-    // TU PRZERWAŁEM TODO correct javadoc - now multifix shows positive message on null-problems
-    //                  possibly - make showing positive message an option? by passing null messageId?
+    // TODO correct javadoc - now multifix shows positive message on null-problems
+    //  possibly - make showing positive message an option? by passing null messageId?
 
     /**
      * Can be called by <tt>Dialogs</tt> :

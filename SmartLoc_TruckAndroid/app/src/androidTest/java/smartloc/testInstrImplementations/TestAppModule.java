@@ -49,9 +49,7 @@ import static org.mockito.Mockito.spy;
 
 public class TestAppModule extends AppModule {
 
-    @Override
-    @Singleton
-    @Provides
+    @Override @Singleton @Provides
     protected AppState provideAppState(@NotNull TelephonyManager telephonyManager,
                                        @NotNull LocationManager locationManager,
                                        @NotNull WifiManager wifiManager,
@@ -74,7 +72,6 @@ public class TestAppModule extends AppModule {
                                        @NotNull VisibilityChecker visibilityChecker,
                                        @NotNull DebugSettings debugSettings) {
 
-//        return Mockito.mock(SpyAppState.class);
         return spy(new SpyAppState(
                 telephonyManager, locationManager, wifiManager, connectivityManager, googleApiAvailability,
                 main, config, utilsTime,
@@ -88,32 +85,29 @@ public class TestAppModule extends AppModule {
     }
 
     @Override @Singleton @Provides
-    protected LocActivator provideLocActivator(
-            @NonNull Main main,
-            @NonNull AppState appState,
-            @NonNull LocTracker locTracker,
-            @NonNull EventReport eventReport,
-            @NonNull LocStorage locStorage,
-            @NonNull Info info) {
+    protected LocActivator provideLocActivator(@NonNull Main main,
+                                               @NonNull AppState appState,
+                                               @NonNull LocTracker locTracker,
+                                               @NonNull EventReport eventReport,
+                                               @NonNull LocStorage locStorage,
+                                               @NonNull Info info) {
         return spy(new LocActivator(main, appState, locTracker, eventReport, locStorage, info));
     }
 
     @Override @Singleton @Provides
-    protected EventReport provideEventReport(
-            @NonNull SchedulerPositioned schedulerPositioned,
-            @NonNull LocTracker locTracker) {
+    protected EventReport provideEventReport(@NonNull SchedulerPositioned schedulerPositioned,
+                                             @NonNull LocTracker locTracker) {
         return spy(new EventReport(schedulerPositioned, locTracker));
     }
 
     @Override @Singleton @Provides
-    protected Dialogs provideDialogs(
-            @NonNull Main main,
-            @NonNull AppState appState,
-            @NonNull UtilsTime utilsTime,
-            @NotNull ReqsStorage reqsStorage,
-            @NonNull ProblemFixer problemFixer,
-            @NonNull EventReport eventReport,
-            @NonNull LocActivator locActivator) {
+    protected Dialogs provideDialogs(@NonNull Main main,
+                                     @NonNull AppState appState,
+                                     @NonNull UtilsTime utilsTime,
+                                     @NotNull ReqsStorage reqsStorage,
+                                     @NonNull ProblemFixer problemFixer,
+                                     @NonNull EventReport eventReport,
+                                     @NonNull LocActivator locActivator) {
         return spy(new Dialogs(main, appState, utilsTime, reqsStorage, problemFixer, eventReport,locActivator));
     }
 
@@ -123,35 +117,32 @@ public class TestAppModule extends AppModule {
     }
 
     @Override @Singleton @Provides
-    protected LocTracker provideLocTracker(
-            @NonNull Main main,
-            @NonNull Config config,
-            @NotNull UtilsTime utilsTime,
-            @NonNull AppState appState,
-            @NonNull Info info,
-            @NonNull LocStorage locStorage,
-            @NonNull LocProvider locProvider,
-            @NonNull PositionFactory positionFactory,
-            @NonNull SchedulerMailbox schedulerMailbox,
-            @NonNull SchedulerPositionedWaitingRoom waitingRoom) {
-
+    protected LocTracker provideLocTracker(@NonNull Main main,
+                                           @NonNull Config config,
+                                           @NotNull UtilsTime utilsTime,
+                                           @NonNull AppState appState,
+                                           @NonNull Info info,
+                                           @NonNull LocStorage locStorage,
+                                           @NonNull LocProvider locProvider,
+                                           @NonNull PositionFactory positionFactory,
+                                           @NonNull SchedulerMailbox schedulerMailbox,
+                                           @NonNull SchedulerPositionedWaitingRoom waitingRoom) {
         return spy(new LocTracker(
                 main, config, utilsTime, appState, info, locStorage, locProvider,
                 positionFactory, schedulerMailbox, waitingRoom));
     }
 
     @Override @Singleton @Provides
-    protected MainLoop provideMainLoop(
-            @NonNull Config config,
-                                           @NotNull UtilsTime utilsTime,
-                                           @NonNull AppState appState,
-                                           @NonNull MainStorage mainStorage,
-                                           @NonNull MainLoopEngine mainLoopEngine,
-                                           @NonNull LocTracker locTracker,
-                                           @NonNull LocActivator locActivator,
-                                           @NonNull Reminders reminders,
-                                           @NonNull SchedulerPositionedWaitingRoom waitingRoom,
-                                           @NonNull Sender sender) {
+    protected MainLoop provideMainLoop(@NonNull Config config,
+                                       @NotNull UtilsTime utilsTime,
+                                       @NonNull AppState appState,
+                                       @NonNull MainStorage mainStorage,
+                                       @NonNull MainLoopEngine mainLoopEngine,
+                                       @NonNull LocTracker locTracker,
+                                       @NonNull LocActivator locActivator,
+                                       @NonNull Reminders reminders,
+                                       @NonNull SchedulerPositionedWaitingRoom waitingRoom,
+                                       @NonNull Sender sender) {
         return spy(new MainLoop(
                 config,utilsTime, appState, mainStorage, mainLoopEngine, locTracker, locActivator,
                 reminders, waitingRoom, sender));

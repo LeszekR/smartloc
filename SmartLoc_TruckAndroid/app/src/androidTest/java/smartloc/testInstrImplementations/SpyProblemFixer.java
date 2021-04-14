@@ -24,6 +24,33 @@ public class SpyProblemFixer extends ProblemFixer {
     }
 
 
+    public void fix(EProblem problem) {
+        super.fix(problem);
+
+
+    // TESTS ONLY! The user cannot solve those
+        switch (problem) {
+
+            // SERVER AND CONNECTIVITY
+            case HTTP_CONN_TIMEOUT:
+                // user cannot fix it from within the app
+                 fix_CONN_TIMEOUT();
+                break;
+            case HTTP_SERV_NOT_FOUND:
+                // user cannot fix it from within the app
+                 fix_SERV_NOT_FOUND();
+                break;
+            case SERV_INTERNAL_ERR:
+                // user cannot fix it from within the app
+                 fix_SERV_INTERNAL_ERR();
+                break;
+            case SERV_ACTIVATE_WINDOW_EXPIRED:
+                // user cannot fix it from within the app
+                 fix_ACTIV_WINDOW_EXPIRED();
+                break;
+        }
+    }
+
     // MESSAGE EVENT
     protected void fix_MSG_NEW() {
         spyAppState.killProblem(EProblem.MSG_NEW);
@@ -89,23 +116,29 @@ public class SpyProblemFixer extends ProblemFixer {
     }
 
 
-//    protected void fix_CONN_TIMEOUT() {
-//        //     user cannot fix it from within the app
-//    }
-//    protected void fix_SERV_NOT_FOUND() {
-//        //     user cannot fix it from within the app
-//    }
-//    protected void fix_SERV_INTERNAL_ERR() {
-//        //     user cannot fix it from within the app
-//    }
+    protected void fix_CONN_TIMEOUT() {
+        // TESTS ONLY!    user cannot fix it from within the app
+        spyAppState.killProblem(EProblem.HTTP_CONN_TIMEOUT);
+    }
+
+    protected void fix_SERV_NOT_FOUND() {
+        // TESTS ONLY!    user cannot fix it from within the app
+        spyAppState.killProblem(EProblem.HTTP_SERV_NOT_FOUND);
+    }
+
+    protected void fix_SERV_INTERNAL_ERR() {
+        // TESTS ONLY!    user cannot fix it from within the app
+        spyAppState.killProblem(EProblem.SERV_INTERNAL_ERR);
+    }
 
     protected void fix_PHONE_UNKNOWN() {
         spyAppState.killProblem(EProblem.SERV_PHONE_UNKNOWN_TO_SERVER);
     }
 
-//    protected void fix_ACTIV_WINDOW_EXPIRED() {
-//        //     user cannot fix it from within the app
-//    }
+    protected void fix_ACTIV_WINDOW_EXPIRED() {
+        // TESTS ONLY!    user cannot fix it from within the app
+        spyAppState.killProblem(EProblem.SERV_ACTIVATE_WINDOW_EXPIRED);
+    }
 
     protected void fix_PASSWORD_REJECT() {
         spyAppState.killProblem(EProblem.SERV_PASSWORD_REJECT);
@@ -115,6 +148,7 @@ public class SpyProblemFixer extends ProblemFixer {
     // TRACKING
     protected void fix_TRACKING_OFF() {
         spyAppState.killProblem(EProblem.TRACKING_OFF);
+        spyAppState.killProblem(EProblem.ORDER_ON_TRACKING_OFF);
     }
 
     protected void fix_GPS_OFF() {
@@ -123,6 +157,7 @@ public class SpyProblemFixer extends ProblemFixer {
 
     protected void fix_SWITCH_TO_GPS() {
         spyAppState.killProblem(EProblem.SWITCH_TO_GPS);
+        spyAppState.killProblem(EProblem.GPS_OFF);
     }
 
     protected void fix_NETWORK_OFF() {

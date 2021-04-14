@@ -43,7 +43,7 @@
     <string name="ferry_to">Do</string>
     <string name="i_have_read_order">Przeczytałem całe zlecenie</string>
     <string name="cant_open_messages_because_order_not_read">Najpierw musisz przeczytać aktualne zlecenie.</string>
-    <string name="phone_number_dialog_message">Wpisz swój numer telefonu</string>
+<!--    <string name="phone_number_dialog_message">Wpisz swój numer telefonu</string>-->
     <string name="phone_number_dialog_title">Numer telefonu wymagany</string>
     <string name="i_have_read_order_text_message">Zlecenie przeczytane</string>
     <string name="dialog_read_order_before_copying_coordinates_title">Najpierw przeczytaj zlecenie</string>
@@ -216,9 +216,9 @@
 
     <!-- DIALOG MESSAGES -->
     <string name="dialog_problems_auth">SmartLoc potrzebuje otworzyć dostęp do swojego serwera - w tym celu musisz naprawić poniższe problemy:</string>
-    <string name="dialog_problems_files">To add photo from gallery now fix the following problems:</string>
+    <string name="dialog_problems_files">To add photo from gallery now ,:</string>
     <string name="dialog_problems_camera">To add new photo now fix the following  problems:</string>
-    <string name="dialog_problems_network">SmarLoc needs network to communicate with server.\nFix the following problems:</string>
+    <string name="dialog_problems_network">SmarLoc needs network to communicate with server.\nTap each of the following problems to fix it:</string>
     <string name="dialog_info_zero_curr_orders">You have no current order.</string>
     <string name="dialog_info_cant_copy_unread_order">To be able to copy coords read the whole order first.</string>
     <string name="dialog_problem_camera_permissions">To add new photo you must grant permissions:</string>

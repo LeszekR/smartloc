@@ -9,7 +9,7 @@ import smartloc.main.controller.main.Main;
 @Module
 public class MainModule {
 
-    private final Main main;
+    protected final Main main;
 
     public MainModule(Main main) {
         this.main = main;
@@ -17,7 +17,7 @@ public class MainModule {
 
     @Singleton
     @Provides
-    Main main() {
+    protected Main main() {
         return main;
     }
 }

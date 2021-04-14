@@ -45,4 +45,8 @@
     <color name="reminder_button_background_pressed">#E0FAE1</color>
     <color name="button_background_color_red">#EEFFBDBD</color>
 
+    <!--dialog Phone No-->
+    <color name="dialog_button_enabled_text">@android:color/holo_green_dark</color>
+    <color name="dialog_button_disabled_text">@android:color/darker_gray</color>
+
 </resources>

@@ -250,7 +250,6 @@ public enum EProblem {
             PERMISSIONS_ANY_OFF,
 
             NETWORK_OFF,
-            SIGNAL_LOST,
             GOOGLE_MISSING,
             GOOGLE_OFF,
             FIREBASE_MISSING,
@@ -272,7 +271,9 @@ public enum EProblem {
             GPS_OFF,
 
             MSG_NEW,
-            ORDER_NEW
+            ORDER_NEW,
+
+            SIGNAL_LOST
     };
 
 
@@ -346,6 +347,7 @@ public enum EProblem {
         // TRACKING
         // ...........................................................
         ORDER_ON_TRACKING_OFF.setHidingParents(
+                TRACKING_OFF,
                 PERMISSION_LOC_OFF,
                 RODO_MISSING,
                 RODO_DENIED
@@ -359,6 +361,7 @@ public enum EProblem {
         );
 
         GPS_OFF.setHidingParents(
+                SWITCH_TO_GPS,
                 PERMISSION_LOC_OFF,
                 RODO_MISSING,
                 RODO_DENIED,

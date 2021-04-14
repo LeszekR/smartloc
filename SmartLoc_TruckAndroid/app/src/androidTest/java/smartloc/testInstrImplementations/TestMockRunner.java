@@ -7,7 +7,7 @@ import android.os.StrictMode;
 
 import androidx.test.runner.AndroidJUnitRunner;
 
-public class MockTestRunner extends AndroidJUnitRunner {
+public class TestMockRunner extends AndroidJUnitRunner {
 
     // source
     // https://medium.com/appunite-edu-collection/ui-testing-on-android-with-dagger-espresso-and-mockito-12d37e5f613d

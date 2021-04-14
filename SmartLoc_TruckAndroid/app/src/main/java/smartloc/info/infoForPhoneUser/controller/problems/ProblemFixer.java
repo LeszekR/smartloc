@@ -41,18 +41,16 @@ public class ProblemFixer {
         switch (problem) {
 
             // MESSAGE EVENT
-
             case MSG_NEW:
                 fix_MSG_NEW();
                 break;
-            // ORDER EVENT
 
+            // ORDER EVENT
             case ORDER_NEW:
                 fix_ORDER_NEW();
                 break;
 
             // PERMISSIONS
-
             case PERMISSIONS_ANY_OFF:
                 fix_PERMISSIONS_OFF();
                 break;
@@ -64,7 +62,6 @@ public class ProblemFixer {
                 break;
 
             // APP PERSISTENT DATA STATE
-
             case DATA_WIPED:
                 fix_DATA_WIPED();
                 break;
@@ -82,7 +79,6 @@ public class ProblemFixer {
                 break;
 
             // SERVER AND CONNECTIVITY
-
             case SERVER_OUT:
                 fix_SERVER_OUT();
                 break;
@@ -91,7 +87,7 @@ public class ProblemFixer {
                 break;
             case SIGNAL_LOST:
                 // user cannot fix it from within the app
-                 fix_SIGNAL_LOST();
+                fix_SIGNAL_LOST();
                 break;
             case HTTP_CONN_TIMEOUT:
                 // user cannot fix it from within the app
@@ -117,7 +113,6 @@ public class ProblemFixer {
                 break;
 
             // TRACKING
-
             case TRACKING_OFF:
                 fix_TRACKING_OFF();
                 break;
@@ -132,7 +127,6 @@ public class ProblemFixer {
                 break;
 
             // GOOGLE
-
             case GOOGLE_MISSING:
                 fix_GOOGLE_MISSING();
                 break;

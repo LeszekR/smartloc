@@ -18,7 +18,7 @@ import androidx.test.espresso.matcher.BoundedMatcher;
  * source:
  * https://stackoverflow.com/questions/28742495/testing-background-color-espresso-android
  */
-public class ColorMatcher extends BoundedMatcher<View, View> {
+public class ColorMatcherBackground extends BoundedMatcher<View, View> {
 
     int actualColor;
     int expectedColor;
@@ -26,10 +26,10 @@ public class ColorMatcher extends BoundedMatcher<View, View> {
     final int expectedResourceId;
 
     public static Matcher<View> matchesBackgroundColor(final int colorId) {
-        return new ColorMatcher(colorId);
+        return new ColorMatcherBackground(colorId);
     }
 
-    private ColorMatcher(final int colorId) {
+    private ColorMatcherBackground(final int colorId) {
         super(View.class);
         this.expectedResourceId = colorId;
     }

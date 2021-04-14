@@ -14,6 +14,8 @@ import java.util.List;
 import androidx.annotation.Nullable;
 import androidx.test.espresso.UiController;
 import androidx.test.espresso.ViewAction;
+import androidx.test.espresso.ViewAssertion;
+import androidx.test.espresso.ViewInteraction;
 import androidx.test.espresso.matcher.ViewMatchers;
 import androidx.test.platform.app.InstrumentationRegistry;
 import androidx.test.uiautomator.By;
@@ -26,6 +28,12 @@ import androidx.test.uiautomator.Until;
 import smartloc.globals.components.problemList.ProblemArr;
 import smartloc.globals.utils.Util;
 import smartloc.info.infoForPhoneUser.controller.problems.EProblem;
+
+import static androidx.test.espresso.Espresso.onView;
+import static androidx.test.espresso.assertion.ViewAssertions.matches;
+import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
+import static androidx.test.espresso.matcher.ViewMatchers.withId;
+import static androidx.test.espresso.matcher.ViewMatchers.withText;
 
 
 /**
@@ -162,5 +170,26 @@ public class InstrTestUtils {
 
     public static int waitTime (int waitTimeUnit) {
         return Util.isEmulator() ? waitTimeUnit * 3 : waitTimeUnit;
+    }
+
+    public static ViewInteraction viewWithId(int viewId) {
+        return onView(withId(viewId));
+    }
+
+    public static ViewInteraction viewWithText(String message) {
+        return onView(withText(message));
+    }
+
+    public static ViewInteraction viewWithTextId(int stringId) {
+        return onView(withText(stringId));
+    }
+
+    public static ViewInteraction viewWithProblem(EProblem problem) {
+        return viewWithText(problem.problemListTxt);
+    }
+
+    @NotNull
+    public static ViewAssertion isShowing() {
+        return matches(isDisplayed());
     }
 }
