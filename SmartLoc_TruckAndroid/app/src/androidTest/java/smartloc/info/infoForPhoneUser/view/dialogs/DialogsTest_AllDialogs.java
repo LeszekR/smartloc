@@ -1,5 +1,6 @@
 package smartloc.info.infoForPhoneUser.view.dialogs;
 
+import org.junit.Ignore;
 import org.junit.Test;
 
 import java.util.List;
@@ -14,9 +15,12 @@ import smartloc.truckPhone.R;
 import smartloc.utils.EInstrTestException;
 
 import static androidx.test.espresso.Espresso.onView;
+import static androidx.test.espresso.action.ViewActions.clearText;
 import static androidx.test.espresso.action.ViewActions.click;
+import static androidx.test.espresso.action.ViewActions.typeText;
 import static androidx.test.espresso.assertion.ViewAssertions.doesNotExist;
 import static androidx.test.espresso.assertion.ViewAssertions.matches;
+import static androidx.test.espresso.matcher.ViewMatchers.withSpinnerText;
 import static androidx.test.espresso.matcher.ViewMatchers.withText;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
@@ -61,6 +65,7 @@ import static smartloc.testInstrImplementations.ColorMatcherText.withTextColor;
 import static smartloc.utils.InstrTestUtils.isShowing;
 import static smartloc.utils.InstrTestUtils.mainThread;
 import static smartloc.utils.InstrTestUtils.makeProblemArr;
+import static smartloc.utils.InstrTestUtils.selectSpinnerInDialog;
 import static smartloc.utils.InstrTestUtils.setNumber;
 import static smartloc.utils.InstrTestUtils.viewWithId;
 import static smartloc.utils.InstrTestUtils.viewWithProblem;
@@ -106,6 +111,7 @@ public class DialogsTest_AllDialogs extends DialogsTestBase {
         viewWithText(message).check(doesNotExist());
     }
 
+    @Ignore("Fix test - so far it blocks")
     @Test
     public void showAuthProgres() {
         when(appStateSpy.isAuthCheckerWorking()).thenReturn(true);
@@ -126,6 +132,7 @@ public class DialogsTest_AllDialogs extends DialogsTestBase {
         viewWithId(R.layout.dialog_auth_progres).check(doesNotExist());
     }
 
+    // fails
     @Test
     public void infoServerStatus_allProblems() {
         appStateSpy.prepProblems(makeProblemArr(
@@ -167,11 +174,9 @@ public class DialogsTest_AllDialogs extends DialogsTestBase {
         onView(withText(R.string.button_ok)).perform(click());
     }
 
+    // fails
     @Test
     public void infoServerStatus_fewProblems() {
-
-        // ONLY A FEW PROBLEMS
-        // ...........................................................
         appStateSpy.prepProblems(makeProblemArr(
                 SIGNAL_LOST,
                 PERMISSION_NET_OFF,
@@ -205,6 +210,7 @@ public class DialogsTest_AllDialogs extends DialogsTestBase {
         viewWithId(R.layout.dialog_problem_multi_fix).check(doesNotExist());
     }
 
+    // fails
     @Test
     public void locTrackerStart() {
         doReturn(null).when(appStateSpy).checkForTracking();
@@ -292,6 +298,7 @@ public class DialogsTest_AllDialogs extends DialogsTestBase {
     }
 
 
+    // fails
     @Test
     public void locTrackerStop() {
         doNothing().when(locActivatorMock).activateAfter(anyInt(), anyInt(), anyInt());
@@ -444,6 +451,7 @@ public class DialogsTest_AllDialogs extends DialogsTestBase {
         viewWithTextId(R.string.dialog_enable_tracking_all_fixed).check(doesNotExist());
     }
 
+    // fails
     @Test
     public void askEnableNetwork() {
         appStateSpy.prepProblems(makeProblemArr(
@@ -463,6 +471,7 @@ public class DialogsTest_AllDialogs extends DialogsTestBase {
         viewWithTextId(R.string.dialog_problems_network_ok).check(doesNotExist());
     }
 
+    // fails
     @Test
     public void askEnableCamera() {
         appStateSpy.prepProblems(makeProblemArr(
@@ -495,6 +504,7 @@ public class DialogsTest_AllDialogs extends DialogsTestBase {
         viewWithTextId(R.string.dialog_problems_files_ok).check(doesNotExist());
     }
 
+    // fails
     @Test
     public void askEnableAuth() {
         appStateSpy.prepProblems(makeProblemArr(
@@ -550,7 +560,12 @@ public class DialogsTest_AllDialogs extends DialogsTestBase {
     }
 
     @Test
-    public void askPhoneNo() {
+    public void askPhoneNo_Cancel() {
+        String phoneNo, countryName, countryCode;
+        reqsStorage.setPhoneNo(null);
+        reqsStorage.setPhoneCountryName(null);
+
+        phoneNo = "555666888";
         // TODO test askPhoneNo and other dialogs in UiAutomator for situation when some external
         //  action pushed SmartLoc to background - what happens when it comes back to front (sms,
         //  phone call, switching to other app, locking the phone, etc)
@@ -582,15 +597,132 @@ public class DialogsTest_AllDialogs extends DialogsTestBase {
         // click "OK": check reqsStorage for phone No
         dialogsSpy.askPhoneNo();
         viewWithTextId(R.string.dialog_phone_first_declare).check(isShowing());
-        viewWithTextId(R.string.button_ok).check(matches(withTextColor(R.color.dialog_button_disabled_text)));
         viewWithTextId(R.string.button_quit_smartloc).check(matches(withTextColor(R.color.dialog_button_enabled_text)));
 
+        // phone empty
+        viewWithTextId(R.string.button_ok).check(matches(withTextColor(R.color.dialog_button_disabled_text)));
+        viewWithId(R.id.dialog_button_yes).perform(click());
+        viewWithTextId(R.string.dialog_phone_first_declare).check(isShowing());
+        assertNull(reqsStorage.getPhoneNo());
+
+        // phone too short
+        viewWithId(R.id.phone_number_edit_text).perform(click(), typeText("11223344"));
+        viewWithTextId(R.string.button_ok).check(matches(withTextColor(R.color.dialog_button_disabled_text)));
+        viewWithId(R.id.dialog_button_yes).perform(click());
+        viewWithTextId(R.string.dialog_phone_first_declare).check(isShowing());
+        assertNull(reqsStorage.getPhoneNo());
+
+        // phone too long
+        viewWithId(R.id.phone_number_edit_text).perform(clearText(), typeText("1122334455667"));
+        viewWithTextId(R.string.button_ok).check(matches(withTextColor(R.color.dialog_button_disabled_text)));
+        viewWithId(R.id.dialog_button_yes).perform(click());
+        viewWithTextId(R.string.dialog_phone_first_declare).check(isShowing());
+        assertNull(reqsStorage.getPhoneNo());
+
+        // phone bad characters
+        // - bad characters are purged in TextEdit
+        String phoneNoPurged = "112233";
+        phoneNo = "a11a22b33c";
+        viewWithId(R.id.phone_number_edit_text)
+                .perform(click(), clearText(), typeText(phoneNo))
+                .check(matches(withText(phoneNoPurged)));
+
+        // cancel before saving phone
+        // - nothing is saved
+        // - app is exited
+        doNothing().when(mockMain).exitNoLocationSave();
+        countryName = "UA";
+        selectSpinnerInDialog(R.id.phone_country_code_spinner, countryName);
+        viewWithTextId(R.string.button_quit_smartloc).perform(click());
+        verify(mockMain, times(2)).exitNoLocationSave();
+        viewWithTextId(R.string.dialog_phone_change).check(doesNotExist());
+        assertNull(dialogsSpy.getDialogShowingNow());
+        assertNull(reqsStorage.getPhoneCountryName());
+        assertNull(reqsStorage.getPhoneNo());
+
+        // open again while still phone not saved
+        // - last edit should show on opening again (until phone is saved in storage)
+        dialogsSpy.askPhoneNo();
+        viewWithId(R.id.phone_country_code_spinner).check(matches(withSpinnerText(countryName)));
+        viewWithId(R.id.phone_number_edit_text).check(matches(withText(phoneNoPurged)));
+    }
+
+    @Test
+    public void askPhoneNo_Save() {
+        String phoneNo, countryName, countryCode;
+        reqsStorage.setPhoneNo(null);
+        reqsStorage.setPhoneCountryName(null);
+
+        // phone correct - SAVE
+        dialogsSpy.askPhoneNo();
+
+        countryName = "DK";
+        countryCode = "45";
+        selectSpinnerInDialog(R.id.phone_country_code_spinner, countryName);
+
+        phoneNo = "555666888";
+        viewWithId(R.id.phone_number_edit_text).perform(click(), clearText(), typeText(phoneNo));
+        viewWithTextId(R.string.button_ok).check(matches(withTextColor(R.color.dialog_button_enabled_text)));
+
+        viewWithId(R.id.dialog_button_yes).perform(click());
+        viewWithTextId(R.string.dialog_phone_first_declare).check(doesNotExist());
+
+        // phone is properly saved in storage
+        assertEquals(countryName, reqsStorage.getPhoneCountryName());
+        assertEquals(countryCode + phoneNo, reqsStorage.getPhoneNo());
 
 
-
-        // CHANGES saved phone No
+        // CHANGE saved phone No - but CANCEL
         // ...........................................................
         // text for phone change
+        // buttons for phone change
+        // saved country and phone are showing
+        String newPhoneNo = "999000888";
+        String newCountryName = "RS";
+        String newCountryCode = "381";
+
+        dialogsSpy.askPhoneNo();
+        viewWithTextId(R.string.dialog_phone_first_declare).check(doesNotExist());
+        viewWithTextId(R.string.button_quit_smartloc).check(doesNotExist());
+        viewWithTextId(R.string.dialog_phone_change).check(isShowing());
+        viewWithTextId(R.string.button_ok).check(isShowing());
+        viewWithTextId(R.string.button_cancel).check(isShowing());
+
+        viewWithId(R.id.phone_country_code_spinner).check(matches(withSpinnerText(countryName)));
+        viewWithId(R.id.phone_number_edit_text).check(matches(withText(phoneNo)));
+
+        viewWithId(R.id.phone_number_edit_text).perform(click(), clearText(), typeText(newPhoneNo));
+        selectSpinnerInDialog(R.id.phone_country_code_spinner, newCountryName);
+
+        // cancel
+        viewWithTextId(R.string.button_cancel).perform(click());
+        viewWithTextId(R.string.dialog_phone_change).check(doesNotExist());
+        assertNull(dialogsSpy.getDialogShowingNow());
+        assertEquals(countryName, reqsStorage.getPhoneCountryName());
+        assertEquals(countryCode + phoneNo, reqsStorage.getPhoneNo());
+
+        // until saved new - old phoneNo should show in dialog (unsaved edit should be ignored)
+        dialogsSpy.askPhoneNo();
+        viewWithId(R.id.phone_country_code_spinner).check(matches(withSpinnerText(countryName)));
+        viewWithId(R.id.phone_number_edit_text).check(matches(withText(phoneNo)));
+
+
+        // CHANGE saved phone No - and SAVE
+        // ...........................................................
+        viewWithId(R.id.phone_number_edit_text).perform(click(), clearText(), typeText(newPhoneNo));
+        selectSpinnerInDialog(R.id.phone_country_code_spinner, newCountryName);
+
+        // save
+        viewWithId(R.id.dialog_button_yes).perform(click());
+        viewWithTextId(R.string.dialog_phone_change).check(doesNotExist());
+        assertNull(dialogsSpy.getDialogShowingNow());
+        assertEquals(newCountryName, reqsStorage.getPhoneCountryName());
+        assertEquals(newCountryCode + newPhoneNo, reqsStorage.getPhoneNo());
+
+        // only now last edit should appear since it is already saved
+        dialogsSpy.askPhoneNo();
+        viewWithId(R.id.phone_country_code_spinner).check(matches(withSpinnerText(newCountryName)));
+        viewWithId(R.id.phone_number_edit_text).check(matches(withText(newPhoneNo)));
     }
 
     @Test

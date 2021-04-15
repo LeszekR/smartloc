@@ -34,6 +34,7 @@ public class ReqsStorage extends StorageBase {
         FIREBASE_ID,
         PASSWORD,
         PHONE_NUMBER,
+        PHONE_COUNTRY_NAME,
         RODO_AGREEMENT,
         FIRST_TIME_ASKING_PERMISSIONS,
         EVER_HAD_PASSWORD,
@@ -159,6 +160,17 @@ public class ReqsStorage extends StorageBase {
 //        String phoneNo = readString(EReqsStorage.PHONE_NUMBER, null);
 //        boolean noPhone =  phoneNo == null || phoneNo.equals("");
 //        return noPhone ? null : phoneNo;
+    }
+
+    public void setPhoneCountryName(@Nullable String countryCode) {
+        commitString(EReqsStorage.PHONE_COUNTRY_NAME, countryCode);
+    }
+
+    @Nullable
+    public String getPhoneCountryName() {
+//        if (debugSettings.USE_FAKE_PHONE_NUMBER)
+//            return debugSettings.FAKE_PHONE_NUMBER;
+        return readString(EReqsStorage.PHONE_COUNTRY_NAME, null);
     }
 
     public void setRodoAccepted(boolean accept) {

@@ -29,11 +29,19 @@ import smartloc.globals.components.problemList.ProblemArr;
 import smartloc.globals.utils.Util;
 import smartloc.info.infoForPhoneUser.controller.problems.EProblem;
 
+import static androidx.test.espresso.Espresso.onData;
 import static androidx.test.espresso.Espresso.onView;
+import static androidx.test.espresso.action.ViewActions.click;
 import static androidx.test.espresso.assertion.ViewAssertions.matches;
+import static androidx.test.espresso.matcher.RootMatchers.isPlatformPopup;
 import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
+import static androidx.test.espresso.matcher.ViewMatchers.withSpinnerText;
 import static androidx.test.espresso.matcher.ViewMatchers.withText;
+import static org.hamcrest.Matchers.allOf;
+import static org.hamcrest.Matchers.containsString;
+import static org.hamcrest.Matchers.instanceOf;
+import static org.hamcrest.Matchers.is;
 
 
 /**
@@ -65,10 +73,12 @@ public class InstrTestUtils {
                 NumberPicker np = (NumberPicker) view;
                 np.setValue(num);
             }
+
             @Override
             public String getDescription() {
                 return "Set the passed number into the NumberPicker";
             }
+
             @Override
             public Matcher<View> getConstraints() {
                 return ViewMatchers.isAssignableFrom(NumberPicker.class);
@@ -86,12 +96,13 @@ public class InstrTestUtils {
     /**
      * Method for finding application by its id in Recent Apps. Useful when simulating unexpected
      * situation that causes activity go into background.
-     * @author Dominik Kreński
-     * @since 2019-02-22
-     * @param device test device instance
+     *
+     * @param device  test device instance
      * @param appName id of the application that should be finded
      * @return element found in Recent Apps
      * @throws UiObjectNotFoundException
+     * @author Dominik Kreński
+     * @since 2019-02-22
      */
     public static UiObject2 findAppInRecentApps(UiDevice device, String appName) throws UiObjectNotFoundException {
 
@@ -124,11 +135,12 @@ public class InstrTestUtils {
 
     /**
      * Method for opening Permissions activity
-     * @author Dominik Kreński
-     * @since 2019-02-22
+     *
      * @param device test device instance
      * @return App permissions activity
      * @throws UiObjectNotFoundException
+     * @author Dominik Kreński
+     * @since 2019-02-22
      */
     public static UiObject openPermissions(UiDevice device) throws UiObjectNotFoundException {
 
@@ -143,13 +155,14 @@ public class InstrTestUtils {
 
     /**
      * Method that allows returning to the application from Recent Apps
-     * @author Dominik Kreński
-     * @since 2019-02-22
-     * @param device test device instance
-     * @param appName id of the application
+     *
+     * @param device     test device instance
+     * @param appName    id of the application
      * @param launchTime time to wait for UI element to appear
      * @throws UiObjectNotFoundException
      * @throws RemoteException
+     * @author Dominik Kreński
+     * @since 2019-02-22
      */
     public static void returnToApplication(UiDevice device, String appName, int launchTime) throws UiObjectNotFoundException, RemoteException {
         device.pressRecentApps();
@@ -168,7 +181,7 @@ public class InstrTestUtils {
         return button;
     }
 
-    public static int waitTime (int waitTimeUnit) {
+    public static int waitTime(int waitTimeUnit) {
         return Util.isEmulator() ? waitTimeUnit * 3 : waitTimeUnit;
     }
 
@@ -191,5 +204,20 @@ public class InstrTestUtils {
     @NotNull
     public static ViewAssertion isShowing() {
         return matches(isDisplayed());
+    }
+
+    public static void selectSpinnerInDialog(int spinnerId, String selectText) {
+        viewWithId(spinnerId).perform(click());
+        onData(allOf(is(instanceOf(String.class)), is(selectText)))
+                .inRoot(isPlatformPopup())
+                .perform(click());
+        onView(withId(spinnerId)).check(matches(withSpinnerText(containsString(selectText))));
+    }
+
+    public static void selectSpinnerInActv(int spinnerId, String selectText) {
+        viewWithId(spinnerId).perform(click());
+        onData(allOf(is(instanceOf(String.class)), is(selectText)))
+                .perform(click());
+        onView(withId(spinnerId)).check(matches(withSpinnerText(containsString(selectText))));
     }
 }
