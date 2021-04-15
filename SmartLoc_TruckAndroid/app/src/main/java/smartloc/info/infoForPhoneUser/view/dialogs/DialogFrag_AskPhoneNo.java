@@ -80,7 +80,7 @@ public class DialogFrag_AskPhoneNo extends DialogFragBase implements AdapterView
                             getString(R.string.button_ok),
                             makeYesOnClickListener()))
                     .buttonCancel(addButton(
-                            getString(R.string.button_cancel),
+                            getString(R.string.dialog_button_cancel),
                             null))
                     .build();
     }

@@ -161,6 +161,7 @@ android {
             returnDefaultValues = true
             includeAndroidResources = true
         }
+        animationsDisabled = true
     }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_1_8

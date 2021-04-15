@@ -19,6 +19,9 @@ import smartloc.main.controller.main.mainLoop.MainLoop;
 import smartloc.main.model.ReqsStorage;
 import smartloc.main.view.ActvMain;
 
+import static android.content.Context.MODE_PRIVATE;
+import static org.mockito.Mockito.reset;
+
 @FixMethodOrder(MethodSorters.NAME_ASCENDING)
 public class DialogsTestBase {
 
@@ -42,18 +45,9 @@ public class DialogsTestBase {
 
     @Rule
     public ActivityTestRule<ActvMain> activityTestRule = new ActivityTestRule<ActvMain>(ActvMain.class, false, true) {
-
         @Override
         protected void beforeActivityLaunched() {
             super.beforeActivityLaunched();
-
-//            SharedPreferences preferences = getInstrumentation().getTargetContext().getSharedPreferences("smartloc.truckPhone", Context.MODE_PRIVATE);
-//            SharedPreferences.Editor editor = preferences.edit();
-//
-//            editor.putBoolean("firstRun", false);
-//            editor.putBoolean("rodoAgreement", true);
-//            editor.putString("phoneNumber", null);
-//            editor.apply();
         }
     };
 
@@ -73,6 +67,19 @@ public class DialogsTestBase {
 
         reqsStorage = appGraph.reqsStorage();
         locStorage = appGraph.locStorage();
+
+        reset(mockMain);
+        reset(appStateSpy);
+        reset(problemFixerSpy);
+        reset(eventReportSpy);
+        reset(locActivatorMock);
+        reset(dialogsSpy);
+        reset(notificationsSpy);
+        reset(locTrackerSpy);
+        reset(mainLoopSpy);
+
+        mockMain.getSharedPreferences(locStorage.sharedPrefsId, MODE_PRIVATE).edit().clear().commit();
+        mockMain.getSharedPreferences(reqsStorage.sharedPrefsId, MODE_PRIVATE).edit().clear().commit();
     }
 
     protected String stringRes(int stringId) {

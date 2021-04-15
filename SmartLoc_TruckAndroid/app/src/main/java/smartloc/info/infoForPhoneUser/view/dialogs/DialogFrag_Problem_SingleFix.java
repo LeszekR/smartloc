@@ -5,8 +5,6 @@ import android.view.View;
 
 import org.jetbrains.annotations.NotNull;
 
-import java.util.concurrent.Callable;
-
 import smartloc.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.info.infoForPhoneUser.controller.problems.ProblemFixer;
 import smartloc.main.controller.main.AppState;
@@ -25,25 +23,9 @@ public class DialogFrag_Problem_SingleFix extends DialogFragBase {
     private final boolean checkBeforeShow;
 
     @NotNull private final String message;
-    @NotNull private final Callable<Boolean> isProblemFixedCall;
+//    @NotNull private final Callable<Boolean> isProblemFixedCall;
 
     /**
-     * @param isProblemFixedCall the method passed here MUST return <tt>TRUE</tt> if the problem has been FIXED - never otherwise
-     *                           (or by the time the dialog comes to front of {@link Dialogs#dialogQueue} it will not show
-     *                           while the problem persists, and show when it is fixed - which is opposite to desired behaviour).
-     *                           <br>By the time this dialog comes to front of {@link Dialogs#dialogQueue}
-     *                           and its {@link DialogFragBase#showDialog()} is called it will call
-     *                           <tt>isProblemFixedCall.call()</tt> and:
-     *                               <ul>
-     *                                  <li>Will only show if the problem persists. <br>In this case
-     *                                  {@link Dialogs#showNextDialog()} will be called in
-     *                                  {@link DialogFragBase#onDestroy()} ),</li>
-     *
-     *                                  <li>Will not show if the problem has been fixed.
-     *                                  <br>In this case it will call <tt>Dialogs.showNextDialog()</tt>
-     *                                  immediately.</li>
-     *                                </ul>
-     *                           <br>
      * @param checkBeforeShow    options:
      *                           <ul>
      *                               <li><tt>true</tt> - this dialog will have to wait in {@link Dialogs#dialogQueue} for showing.
@@ -62,14 +44,13 @@ public class DialogFrag_Problem_SingleFix extends DialogFragBase {
                                         @NotNull Dialogs dialogs,
                                         @NotNull ProblemFixer problemFixer,
                                         @NotNull EProblem problem,
-                                        @NotNull Callable<Boolean> isProblemFixedCall,
                                         boolean checkBeforeShow) {
 
         super(main, appState, dialogs);
         this.problemFixer = problemFixer;
         this.problem = problem;
         this.message = problem.dialogTxt;
-        this.isProblemFixedCall = isProblemFixedCall;
+//        this.isProblemFixedCall = isProblemFixedCall;
         this.checkBeforeShow = checkBeforeShow;
     }
 
@@ -93,7 +74,7 @@ public class DialogFrag_Problem_SingleFix extends DialogFragBase {
                         getString(R.string.dialog_button_fix_problem),
                         v -> problemFixer.fix(problem)))
                 .buttonCancel(addButton(
-                        getString(R.string.button_cancel),
+                        getString(R.string.dialog_button_cancel),
                         null))
                 .build();
     }
@@ -127,11 +108,12 @@ public class DialogFrag_Problem_SingleFix extends DialogFragBase {
     }
 
     private boolean isProblemFixed() {
-        try {
-            return !isProblemFixedCall.call();
-        } catch (Exception e) {
-            e.printStackTrace();
-            return false;
-        }
+        return appState.hasProblem(problem);
+//        try {
+//            return !isProblemFixedCall.call();
+//        } catch (Exception e) {
+//            e.printStackTrace();
+//            return false;
+//        }
     }
 }

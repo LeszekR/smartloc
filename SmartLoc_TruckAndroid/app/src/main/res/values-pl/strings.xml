@@ -85,12 +85,12 @@
     <string name="button_yes">Tak</string>
     <string name="button_no">Nie</string>
     <string name="button_ok">Ok</string>
-    <string name="button_cancel">Anuluj</string>
+    <string name="dialog_button_cancel">Anuluj</string>
     <string name="button_next">Dalej</string>
     <string name="button_back">Wróć</string>
     <string name="button_close_window">Zamknij okno</string>
     <string name="button_auth_close_window_smartloc_continues">Zamknij tylko okno\nale kontynuuj łączenie...</string>
-    <string name="button_dont_exit">Nie zamykaj</string>
+    <string name="button_dont_quit">Nie zamykaj</string>
     <string name="button_exit">Zamknij</string>
     <string name="button_quit_smartloc">Zamknij SmartLoc</string>
 

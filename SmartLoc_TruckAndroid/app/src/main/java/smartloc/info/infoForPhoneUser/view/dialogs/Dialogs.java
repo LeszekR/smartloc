@@ -99,7 +99,7 @@ public class Dialogs {
      * <br>
      *
      * @see DialogFrag_Problems#DialogFrag_Problems(Main, AppState, Dialogs, ProblemFixer, Runnable, Callable, int, Integer, ProblemArr)
-     * @see DialogFrag_Problem_SingleFix#DialogFrag_Problem_SingleFix(Main, AppState, Dialogs, ProblemFixer, EProblem, Callable, boolean)
+     * @see DialogFrag_Problem_SingleFix#DialogFrag_Problem_SingleFix(Main, AppState, Dialogs, ProblemFixer, EProblem, boolean)
      */
     public synchronized void showNextDialog() {
         if (dialogQueue.isEmpty())
@@ -395,7 +395,7 @@ public class Dialogs {
      *     asking the user for fixing it, and will not show if the problem has been fixed by then.</li>.
      * </ul>
      *
-     * @see DialogFrag_Problem_SingleFix#DialogFrag_Problem_SingleFix(Main, AppState, Dialogs, ProblemFixer, EProblem, Callable, boolean)
+     * @see DialogFrag_Problem_SingleFix#DialogFrag_Problem_SingleFix(Main, AppState, Dialogs, ProblemFixer, EProblem, boolean)
      */
     private void scheduleProblemSingleFix(
             @NotNull EProblem problem,
@@ -403,7 +403,7 @@ public class Dialogs {
 
         scheduleDialog(false, new DialogFrag_Problem_SingleFix(
                 main, appState, this, problemFixer,
-                problem, isProblemFixedCall, !noDialogOnTop()
+                problem, !noDialogOnTop()
         ));
     }
 

@@ -39,7 +39,7 @@ public class DialogFrag_LocTrackerStart extends DialogFragBaseLocTracker {
                         getString(R.string.dialog_tracking_button_start_delayed),
                         v -> butStartLaterOnClick()))
                 .buttonCancel(addButton(
-                        getString(R.string.button_cancel),
+                        getString(R.string.dialog_button_cancel),
                         null))
                 .build();
     }

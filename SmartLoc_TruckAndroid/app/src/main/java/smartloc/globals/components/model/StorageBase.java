@@ -21,11 +21,16 @@ public class StorageBase {
     @Getter // TODO remove getter whon JsonEntry does not need it anymore
     private final SharedPreferences sharedPreferences;
 
+    /**
+     * Only for testing - never use in production app!
+     */
+    public final String sharedPrefsId;
 
     protected StorageBase(Main main, String sharedPrefsId) {
 //        Context main = Main.getInstance();
 //        String prefsId = main.getString(R.string.SHARED_PREFS_PULSE_MONITOR);
 //        sharedPreferences = main.getSharedPreferences(prefsId, MODE_PRIVATE);
+        this.sharedPrefsId = sharedPrefsId;
         sharedPreferences = main.getSharedPreferences(sharedPrefsId, MODE_PRIVATE);
     }
 

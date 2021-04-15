@@ -363,7 +363,7 @@ public class AppState {
         return problems;
     }
 
-    protected boolean hasProblem(EProblem problem) {
+    public boolean hasProblem(EProblem problem) {
         switch (problem) {
 
             // MESSAGE EVENT

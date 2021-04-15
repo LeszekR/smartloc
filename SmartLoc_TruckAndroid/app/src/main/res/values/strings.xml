@@ -96,12 +96,12 @@
     <string name="button_yes">Yes</string>
     <string name="button_no">No</string>
     <string name="button_ok">OK</string>
-    <string name="button_cancel">Cancel</string>
+    <string name="dialog_button_cancel">Cancel</string>
     <string name="button_next">Next</string>
     <string name="button_back">Back</string>
     <string name="button_close_window">Close window</string>
     <string name="button_auth_close_window_smartloc_continues">Close this window\nbut keep connecting…</string>
-    <string name="button_dont_exit">Do NOT quit</string>
+    <string name="button_dont_quit">Do NOT quit</string>
     <string name="button_exit">Exit</string>
     <string name="button_quit_smartloc">Quit SmartLoc</string>
 

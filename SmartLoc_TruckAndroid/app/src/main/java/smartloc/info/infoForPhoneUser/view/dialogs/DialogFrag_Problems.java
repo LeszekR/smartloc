@@ -98,7 +98,7 @@ public class DialogFrag_Problems extends DialogFragBase {
                 R.layout.dialog_problem_multi_fix,
                 getString(messageFixProblemsId))
                 .buttonYes(addButton(
-                        getString(R.string.button_cancel),
+                        getString(R.string.dialog_button_cancel),
                         null))
                 .build();
     }

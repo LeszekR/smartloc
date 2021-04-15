@@ -46,7 +46,7 @@ public class DialogFrag_Problems_EnableTracking extends DialogFrag_Problems {
                 R.layout.dialog_problem_multi_fix,
                 getString(messageFixProblemsId))
                 .buttonYes(addButton(
-                        getString(R.string.button_cancel),
+                        getString(R.string.dialog_button_cancel),
                         null));
 
         if (withButtonStopTracking)
