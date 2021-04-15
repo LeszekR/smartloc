@@ -26,7 +26,7 @@
         android:layout_gravity="end"
         android:layout_marginBottom="@dimen/dialog_track_toggle_margin_bottom_message"
         android:layout_weight="1"
-        android:text="@string/dialog_tracking_button_start_now" />
+        android:text="@string/dialog_tracking_start_button_start_now" />
 
 
     <!-- START LATER-->
@@ -37,7 +37,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center"
-        android:text="@string/dialog_tracking_string_start_later" />
+        android:text="@string/dialog_tracking_start_label_start_later" />
 
     <include
         layout="@layout/merge_dialog_tracking_spinners"
@@ -54,7 +54,7 @@
         android:layout_gravity="end"
         android:layout_marginBottom="@dimen/dialog_track_toggle_margin_bottom_message"
         android:layout_weight="1"
-        android:text="@string/dialog_tracking_button_start_delayed" />
+        android:text="@string/dialog_tracking_start_button_start_delayed" />
 
 
     <!-- CANCEL -->

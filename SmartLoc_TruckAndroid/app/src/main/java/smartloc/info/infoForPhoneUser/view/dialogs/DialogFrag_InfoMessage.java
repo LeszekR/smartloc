@@ -42,7 +42,7 @@ public class DialogFrag_InfoMessage extends DialogFragBase {
         return DialogParams.builder(
                 R.layout.dialog_info,
                 getString(messageId))
-                .buttonYes(addButton(getString(R.string.button_ok), null))
+                .buttonYes(addButton(getString(R.string.dialog_button_ok), null))
                 .build();
     }
 

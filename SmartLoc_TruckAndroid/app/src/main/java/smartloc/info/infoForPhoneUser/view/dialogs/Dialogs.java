@@ -74,30 +74,32 @@ public class Dialogs {
      * guards multithreaded access to <tt>Dialogs</tt> queueing dialog requests and showing
      * them one-after-another in FIFO.
      *
-     * @param dialogFragBase DialogFragBase implementation to be shown
+     * @param dialog DialogFragBase implementation to be shown
      */
-    private void scheduleDialog(boolean showImmediately, @NotNull DialogFragBase dialogFragBase) {
+    private void scheduleDialog(boolean showImmediately, @NotNull DialogFragBase dialog) {
         if (noDialogOnTop()) {
-            dialogShowingNow = dialogFragBase;
-            dialogFragBase.showDialog();
+            dialogShowingNow = dialog;
+            dialog.showDialog();
 
         } else if (showImmediately) {
             ArrayDeque<DialogFragBase> deque = new ArrayDeque<>(dialogQueue);
             dialogQueue.clear();
-            dialogQueue.add(dialogFragBase);
+            dialogQueue.add(dialog);
             dialogQueue.addAll(deque);
 
         } else
-            dialogQueue.add(dialogFragBase);
+            dialogQueue.add(dialog);
     }
 
     /**
      * If <tt>dialogQueue</tt> is not empty then it immediately shows next dialog waiting in the queue.
      * <br><br>
-     * Should be called by every dialog in its <tt>onDismiss()</tt> or in case it will not show because
-     * its problem(s) has been fixed - in {@link DialogFragBase#showDialog()}.
-     * <br>
-     *
+     * Should be called by every dialog both:
+     * <ul>
+     *     <li>in its {@link DialogFragBase#onDetach()}</li>
+     *     <li>in {@link DialogFragBase#showDialog()} if it will not show because its problems have
+     *     been fixed already.</li>
+     * </ul>
      * @see DialogFrag_Problems#DialogFrag_Problems(Main, AppState, Dialogs, ProblemFixer, Runnable, Callable, int, Integer, ProblemArr)
      * @see DialogFrag_Problem_SingleFix#DialogFrag_Problem_SingleFix(Main, AppState, Dialogs, ProblemFixer, EProblem, boolean)
      */
@@ -114,9 +116,9 @@ public class Dialogs {
                 return;
             }
 
-            DialogFragBase dialogFragBase = dialogQueue.poll();
-            dialogShowingNow = dialogFragBase;
-            dialogFragBase.showDialog();
+            DialogFragBase dialog = dialogQueue.poll();
+            dialogShowingNow = dialog;
+            dialog.showDialog();
         }
     }
 

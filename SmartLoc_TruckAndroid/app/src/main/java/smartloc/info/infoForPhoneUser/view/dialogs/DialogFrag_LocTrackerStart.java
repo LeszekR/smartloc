@@ -33,10 +33,10 @@ public class DialogFrag_LocTrackerStart extends DialogFragBaseLocTracker {
         return builder
                 .message("")   // exception fro the rule: here we do not need message - buttons say everything
                 .buttonYes(addButton(
-                        getString(R.string.dialog_tracking_button_start_now),
+                        getString(R.string.dialog_tracking_start_button_start_now),
                         v -> butStartNowOnClick()))
                 .buttonNo(addButton(
-                        getString(R.string.dialog_tracking_button_start_delayed),
+                        getString(R.string.dialog_tracking_start_button_start_delayed),
                         v -> butStartLaterOnClick()))
                 .buttonCancel(addButton(
                         getString(R.string.dialog_button_cancel),

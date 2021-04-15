@@ -95,7 +95,7 @@
     <!--BASIC BUTTON ANSWERS-->
     <string name="button_yes">Yes</string>
     <string name="button_no">No</string>
-    <string name="button_ok">OK</string>
+    <string name="dialog_button_ok">OK</string>
     <string name="dialog_button_cancel">Cancel</string>
     <string name="button_next">Next</string>
     <string name="button_back">Back</string>
@@ -122,16 +122,14 @@
     <string name="gps_ok_button_text">Enable GPS</string>
 
     <!--DIALOG TURN ON TRACKING-->
-    <string name="dialog_tracking_on_message">Turn on tracking</string>
-    <string name="dialog_tracking_button_start_now">Start tracking now</string>
-    <string name="dialog_tracking_button_start_delayed">Set time and start tracking later</string>
-    <string name="dialog_tracking_string_start_now">...start tracking now...</string>
-    <string name="dialog_tracking_string_start_later">...or start later...</string>
+    <string name="dialog_tracking_start_button_start_now">Start tracking now</string>
+    <string name="dialog_tracking_start_button_start_delayed">Set time and start tracking later</string>
+    <string name="dialog_tracking_start_label_start_later">...or start later...</string>
 
     <!--DIALOG TURN OFF TRACKING-->
-    <string name="dialog_tracking_off_message">To turn off tracking you must set time, when it will start again.\n\n(If you don\'t set it tracking will not stop.)</string>
-    <string name="dialog_enable_tracking_button_stop">Stop tracking</string>
-    <string name="dialog_tracking_button_cancel">Do NOT stop</string>
+    <string name="dialog_tracking_stop_message">To turn off tracking you must set time, when it will start again.\n\n(If you don\'t set it tracking will not stop.)</string>
+    <string name="dialog_tracking_stop_button_stop">Stop tracking</string>
+    <string name="dialog_tracking_stop_button_cancel">Do NOT stop</string>
 
     <!--TEXT MESSAGES ACTIVITY-->
     <string name="button_quick_messages">Quick messages</string>

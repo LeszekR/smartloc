@@ -66,7 +66,7 @@ public class DialogFrag_AskPhoneNo extends DialogFragBase implements AdapterView
                     R.layout.dialog_phone,
                     getString(R.string.dialog_phone_first_declare))
                     .buttonYes(addButton(
-                            getString(R.string.button_ok),
+                            getString(R.string.dialog_button_ok),
                             makeYesOnClickListener()))
                     .buttonNo(addButton(
                             getString(R.string.button_quit_smartloc),
@@ -77,7 +77,7 @@ public class DialogFrag_AskPhoneNo extends DialogFragBase implements AdapterView
                     R.layout.dialog_phone,
                     getString(R.string.dialog_phone_change))
                     .buttonYes(addButton(
-                            getString(R.string.button_ok),
+                            getString(R.string.dialog_button_ok),
                             makeYesOnClickListener()))
                     .buttonCancel(addButton(
                             getString(R.string.dialog_button_cancel),

@@ -51,7 +51,7 @@ public class DialogFrag_Problems_EnableTracking extends DialogFrag_Problems {
 
         if (withButtonStopTracking)
             builder.buttonCancel(addButton(
-                    getString(R.string.dialog_enable_tracking_button_stop),
+                    getString(R.string.dialog_tracking_stop_button_stop),
                     v -> dialogs.locTrackerStop()));
 
         return builder.build();
@@ -66,6 +66,6 @@ public class DialogFrag_Problems_EnableTracking extends DialogFrag_Problems {
             ((Button) view.findViewById(R.id.dialog_button_yes))
                     .setText(withButtonStopTracking ?
                             R.string.dialog_enable_tracking_button_start_tracking :
-                            R.string.button_ok);
+                            R.string.dialog_button_ok);
     }
 }

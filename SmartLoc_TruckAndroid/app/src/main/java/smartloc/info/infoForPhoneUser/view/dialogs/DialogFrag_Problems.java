@@ -115,7 +115,7 @@ public class DialogFrag_Problems extends DialogFragBase {
 
             setMessage(view, getString(messageAllFixedId));
             view.findViewById(R.id.dialog_multi_fix_scrollview).getLayoutParams().height = 0;
-            buttonYes.setText(getString(R.string.button_ok));
+            buttonYes.setText(getString(R.string.dialog_button_ok));
             setMyOnClickListener(buttonYes, null);
 
         } else {

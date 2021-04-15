@@ -11,7 +11,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginBottom="@dimen/dialog_track_toggle_margin_bottom_message"
-        android:text="@string/dialog_tracking_off_message" />
+        android:text="@string/dialog_tracking_stop_message" />
 
     <include
         layout="@layout/merge_dialog_tracking_spinners"

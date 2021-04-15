@@ -84,7 +84,7 @@
     <!--BASIC BUTTON ANSWERS-->
     <string name="button_yes">Tak</string>
     <string name="button_no">Nie</string>
-    <string name="button_ok">Ok</string>
+    <string name="dialog_button_ok">Ok</string>
     <string name="dialog_button_cancel">Anuluj</string>
     <string name="button_next">Dalej</string>
     <string name="button_back">Wróć</string>
@@ -113,16 +113,14 @@
     <string name="gps_ok_button_text">Włącz GPS</string>
 
     <!--DIALOG TURN ON TRACKING-->
-    <string name="dialog_tracking_on_message">Włączas zapis trasy:\n\n- włącz od razu\n- lub ustaw kiedy ma się włączyć sam.</string>
-    <string name="dialog_tracking_button_start_now">Włącz teraz</string>
-    <string name="dialog_tracking_button_start_delayed">Włącz później</string>
-    <string name="dialog_tracking_string_start_now">...włącz lokalizację teraz...</string>
-    <string name="dialog_tracking_string_start_later">...lub ustaw czas i włącz później...</string>
+    <string name="dialog_tracking_start_button_start_now">Włącz teraz</string>
+    <string name="dialog_tracking_start_button_start_delayed">Włącz później</string>
+    <string name="dialog_tracking_start_label_start_later">...lub ustaw czas i włącz później...</string>
 
     <!--DIALOG TURN OFF TRACKING-->
-    <string name="dialog_tracking_off_message">Aby wyłączyć zapis trasy musisz ustawić czas, po którym zostanie włączony automatycznie.\n\n(Jeśli ustawicz czas zerowy - włączy się znów od razu.)</string>
-    <string name="dialog_enable_tracking_button_stop">Wyłącz lokalizację</string>
-    <string name="dialog_tracking_button_cancel">Nie wyłączaj</string>
+    <string name="dialog_tracking_stop_message">Aby wyłączyć zapis trasy musisz ustawić czas, po którym zostanie włączony automatycznie.\n\n(Jeśli ustawicz czas zerowy - włączy się znów od razu.)</string>
+    <string name="dialog_tracking_stop_button_stop">Wyłącz lokalizację</string>
+    <string name="dialog_tracking_stop_button_cancel">Nie wyłączaj</string>
 
     <!--text messages activity-->
     <string name="button_quick_messages">Szybkie wiadomości</string>
