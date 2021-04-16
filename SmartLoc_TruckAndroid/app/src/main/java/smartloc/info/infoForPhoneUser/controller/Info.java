@@ -42,6 +42,7 @@ public class Info {
         this.notifications = notifications;
         this.reminders = reminders;
 
+        // Circular dependencies - must be done out of Dagger DI
         problemFixer.setInfo(this);
         locActivator.setInfo(this);
         locTracker.setInfo(this);

@@ -14,6 +14,7 @@ import org.jetbrains.annotations.NotNull;
 import androidx.fragment.app.DialogFragment;
 import smartloc.exceptions.EProdException;
 import smartloc.exceptions.MException;
+import smartloc.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.main.controller.main.AppState;
 import smartloc.main.controller.main.Main;
 import smartloc.truckPhone.R;
@@ -81,9 +82,9 @@ abstract class DialogFragBase extends DialogFragment {
     abstract protected void prepViewCustom(@NotNull View view, Bundle savedInstanceState);
 
     protected final Main main;
+
     protected final AppState appState;
     protected final Dialogs dialogs;
-
     protected Button buttonYes;
 
 
@@ -95,6 +96,20 @@ abstract class DialogFragBase extends DialogFragment {
         this.main = main;
         this.dialogs = dialogs;
         this.appState = appState;
+    }
+
+    /**
+     * Used in {@link Dialogs#showNextDialog()} to identify brothers of this implementation that
+     * should be removed from {@link Dialogs#dialogQueue} if <tt>dismissWaitingBrothers()</tt>
+     * returns <tt>true</tt>.
+     * @return <tt>String</tt> unique to this dialog  allowing to identify and remove all dialogs
+     *          asking to fix the same problem - <tt>SimpleClassName</tt> will suffice when
+     *          there is just one such dialog class, but concatenated with sth unique for classes
+     *          that can carry various dialogs (e.g.: {@link EProblem#name()} for
+     *          {@link DialogFrag_Problem_SingleFix} objects).
+     */
+    public String brothersName() {
+        return getClass().getSimpleName();
     }
 
     @NotNull

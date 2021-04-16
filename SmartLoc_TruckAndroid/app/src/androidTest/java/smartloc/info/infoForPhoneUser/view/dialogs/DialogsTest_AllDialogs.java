@@ -386,9 +386,9 @@ public class DialogsTest_AllDialogs extends DialogsTestBase {
         // ...........................................................
         appStateSpy.killProblemsAll();
         dialogsSpy.askEnableTracking(
-                R.string.dialog_enable_tracking_smartloc_needs_location,
+                false, R.string.dialog_enable_tracking_smartloc_needs_location,
                 R.string.dialog_enable_tracking_all_fixed,
-                false, false,
+                false,
                 appStateSpy.checkForTracking());
         viewWithTextId(R.string.dialog_enable_tracking_smartloc_needs_location).check(doesNotExist());
         viewWithTextId(R.string.dialog_enable_tracking_all_fixed).check(isShowing());
@@ -401,9 +401,9 @@ public class DialogsTest_AllDialogs extends DialogsTestBase {
         // ...........................................................
         appStateSpy.prepProblems(problemArr);
         dialogsSpy.askEnableTracking(
-                R.string.dialog_enable_tracking_smartloc_needs_location,
+                false, R.string.dialog_enable_tracking_smartloc_needs_location,
                 R.string.dialog_enable_tracking_all_fixed,
-                true, false,
+                true,
                 appStateSpy.checkForTracking());
 
         viewWithTextId(R.string.dialog_enable_tracking_smartloc_needs_location).check(isShowing());
@@ -416,9 +416,9 @@ public class DialogsTest_AllDialogs extends DialogsTestBase {
         // ...........................................................
         appStateSpy.prepProblems(problemArr);
         dialogsSpy.askEnableTracking(
-                R.string.dialog_enable_tracking_smartloc_needs_location,
+                false, R.string.dialog_enable_tracking_smartloc_needs_location,
                 R.string.dialog_enable_tracking_all_fixed,
-                true, false,
+                true,
                 appStateSpy.checkForTracking());
 
         viewWithTextId(R.string.dialog_tracking_stop_button_stop).perform(click());
@@ -435,9 +435,9 @@ public class DialogsTest_AllDialogs extends DialogsTestBase {
         // ...........................................................
         appStateSpy.prepProblems(problemArr);
         dialogsSpy.askEnableTracking(
-                R.string.dialog_enable_tracking_smartloc_needs_location,
+                false, R.string.dialog_enable_tracking_smartloc_needs_location,
                 R.string.dialog_enable_tracking_all_fixed,
-                true, false,
+                true,
                 appStateSpy.checkForTracking());
 
         viewWithTextId(R.string.dialog_enable_tracking_smartloc_needs_location).check(isShowing());

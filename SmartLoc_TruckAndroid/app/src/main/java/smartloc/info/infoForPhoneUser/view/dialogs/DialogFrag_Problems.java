@@ -92,6 +92,11 @@ public class DialogFrag_Problems extends DialogFragBase {
         return problems == null;
     }
 
+    @Override
+    public String brothersName() {
+        return super.brothersName() + "-" + messageAllFixedId;
+    }
+
     @NotNull
     protected DialogParams makeDialogParams() {
         return DialogParams.builder(
@@ -164,9 +169,7 @@ public class DialogFrag_Problems extends DialogFragBase {
         super.onDetach();
 
         // By now the fix-dialog has just been shown in super.onDetach() and polled from
-        // Dialogs.dialogQueue, hence this DialogFrag_Problems will be scheduled as first in
-        // the dialogQueue.
-        //
+        // Dialogs.dialogQueue.
         // Therefore this line will schedule this DialogFrag_Problems as first in Dialogs.dialogQueue ->
         // making it show again right after the fix-dialog (with new list of problems, or success
         // message, or not show at all - depending on DialogFrag_Problems implementation)

@@ -52,6 +52,11 @@ public class DialogFrag_Problem_SingleFix extends DialogFragBase {
     }
 
     @Override
+    public String brothersName() {
+        return super.brothersName() + "-" + problem.name();
+    }
+
+    @Override
     protected void prepViewCustom(@NotNull View view, Bundle savedInstanceState) {
         // does not need any special setting - basic view creation in DialogFragBase with
         // DialogParams provided here in makeDialogParams() suffices

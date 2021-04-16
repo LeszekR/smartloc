@@ -26,6 +26,8 @@ import smartloc.main.controller.main.Main;
 import smartloc.main.model.ReqsStorage;
 import smartloc.truckPhone.R;
 
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.GOOGLE_MISSING;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.GOOGLE_OFF;
 import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.PERMISSIONS_ANY_OFF;
 
 
@@ -50,7 +52,7 @@ public class Dialogs {
     //  (notuję byle gdzie, żeby nie zapomnieć - to nie ma związku z Dialogs)
 
 
-//    @Inject
+    //    @Inject
     public Dialogs(
             @NonNull Main main,
             @NonNull AppState appState,
@@ -100,6 +102,7 @@ public class Dialogs {
      *     <li>in {@link DialogFragBase#showDialog()} if it will not show because its problems have
      *     been fixed already.</li>
      * </ul>
+     *
      * @see DialogFrag_Problems#DialogFrag_Problems(Main, AppState, Dialogs, ProblemFixer, Runnable, Callable, int, Integer, ProblemArr)
      * @see DialogFrag_Problem_SingleFix#DialogFrag_Problem_SingleFix(Main, AppState, Dialogs, ProblemFixer, EProblem, boolean)
      */
@@ -109,7 +112,7 @@ public class Dialogs {
 
         else {
             if (dialogShowingNow.dismissWaitingBrothers())
-                dropDialog(dialogShowingNow.getClass());
+                dropDialog(dialogShowingNow.brothersName());
 
             if (dialogQueue.isEmpty()) {
                 dialogShowingNow = null;
@@ -126,12 +129,12 @@ public class Dialogs {
      * When {@link Info} needs to stop previously scheduled dialog. If such dialog is not found
      * then it will not affect <tt>dialogQueue</tt>.
      *
-     * @param dialogClass class of dialog that no longer needs to be shown
+     * @param brotherName class of dialog that no longer needs to be shown
      */
-    public void dropDialog(Class<?> dialogClass) {
+    public void dropDialog(String brotherName) {
         ArrayList<DialogFragBase> brothers = new ArrayList<>();
         for (DialogFragBase dialog : dialogQueue)
-            if (dialog.getClass() == dialogClass)
+            if (dialog.brothersName().equals(brotherName))
                 brothers.add(dialog);
         dialogQueue.removeAll(brothers);
     }
@@ -177,17 +180,17 @@ public class Dialogs {
         scheduleInfoServerStatus(true, null);
     }
 
-    private void scheduleInfoServerStatus(boolean priority, @Nullable ProblemArr problems) {
-        scheduleDialog(priority, new DialogFrag_Problems_ServerStatus(main, appState, this,
+    private void scheduleInfoServerStatus(boolean showFirst, @Nullable ProblemArr problems) {
+        scheduleDialog(showFirst, new DialogFrag_Problems_ServerStatus(main, appState, this,
                 problemFixer, problems, reqsStorage, utilsTime));
     }
 
 
     // ---------------------------------------------------------------------------------------------
-    public synchronized void askEnableTracking(int messageFixProblemsId,
+    public synchronized void askEnableTracking(boolean showFirst,
+                                               int messageFixProblemsId,
                                                int messageAllFixedId,
                                                boolean butStop,
-                                               boolean showFirst,
                                                @Nullable ProblemArr problems) {
 
         // We store custom elements of this dialog in reqsStorage because some problem fixes
@@ -199,7 +202,7 @@ public class Dialogs {
         reqsStorage.saveAskTrackingMsgId_AllFixed(messageAllFixedId);
         reqsStorage.saveAskTrackingShowCancel(butStop);
 
-        scheduleAskEnableTracking(messageFixProblemsId, messageAllFixedId, butStop, showFirst, problems);
+        scheduleAskEnableTracking(showFirst, messageFixProblemsId, messageAllFixedId, butStop, problems);
     }
 
     public void repeatAskEnableTracking() {
@@ -212,16 +215,16 @@ public class Dialogs {
         int messageAllFixedId = reqsStorage.readAskTrackingMsgId_AllFixed();
         boolean withCancelButton = reqsStorage.isAskTrackingCancelButton();
 
-        if( messageFixProblemsId == 0 || messageAllFixedId == 0)
+        if (messageFixProblemsId == 0 || messageAllFixedId == 0)
             throw MException.get(EProdException.FAILED_TO_READ_ASK_TRACKING_MESSAGE_IDS, TAG);
 
-        scheduleAskEnableTracking(messageFixProblemsId, messageAllFixedId, withCancelButton, true, null);
+        scheduleAskEnableTracking(true, messageFixProblemsId, messageAllFixedId, withCancelButton, null);
     }
 
-    private void scheduleAskEnableTracking(Integer messageFixProblemsId,
+    private void scheduleAskEnableTracking(boolean showFirst,
+                                           Integer messageFixProblemsId,
                                            Integer messageAllFixedId,
                                            boolean withCancelButton,
-                                           boolean showFirst,
                                            @Nullable ProblemArr problems) {
         scheduleDialog(showFirst, new DialogFrag_Problems_EnableTracking(main, appState, this,
                 problemFixer, messageFixProblemsId, messageAllFixedId, withCancelButton, problems));
@@ -236,8 +239,8 @@ public class Dialogs {
         scheduleAskEnableNetwork(true, null);
     }
 
-    private void scheduleAskEnableNetwork(boolean priority, @Nullable ProblemArr problems) {
-        scheduleProblemMultiFix(priority,
+    private void scheduleAskEnableNetwork(boolean showFirst, @Nullable ProblemArr problems) {
+        scheduleProblemMultiFix(showFirst,
                 problems,
                 R.string.dialog_problems_network,
                 R.string.dialog_problems_network_ok,
@@ -254,8 +257,8 @@ public class Dialogs {
         scheduleAskEnableCamera(true, null);
     }
 
-    private void scheduleAskEnableCamera(boolean priority, @Nullable ProblemArr problems) {
-        scheduleProblemMultiFix(priority,
+    private void scheduleAskEnableCamera(boolean showFirst, @Nullable ProblemArr problems) {
+        scheduleProblemMultiFix(showFirst,
                 problems,
                 R.string.dialog_problems_camera,
                 R.string.dialog_problems_camera_ok,
@@ -272,8 +275,8 @@ public class Dialogs {
         scheduleAskEnableGallery(true, null);
     }
 
-    private void scheduleAskEnableGallery(boolean priority, @Nullable ProblemArr problems) {
-        scheduleProblemMultiFix(priority,
+    private void scheduleAskEnableGallery(boolean showFirst, @Nullable ProblemArr problems) {
+        scheduleProblemMultiFix(showFirst,
                 problems,
                 R.string.dialog_problems_files,
                 R.string.dialog_problems_files_ok,
@@ -290,8 +293,8 @@ public class Dialogs {
         scheduleAskEnableAuth(true, null);
     }
 
-    private void scheduleAskEnableAuth(boolean priority, @Nullable ProblemArr problems) {
-        scheduleProblemMultiFix(priority,
+    private void scheduleAskEnableAuth(boolean showFirst, @Nullable ProblemArr problems) {
+        scheduleProblemMultiFix(showFirst,
                 problems,
                 R.string.dialog_problems_auth,
                 R.string.dialog_problems_auth_ok,
@@ -316,21 +319,15 @@ public class Dialogs {
     }
 
     public synchronized void askInstallGoogle() {
-        scheduleProblemSingleFix(
-                EProblem.GOOGLE_MISSING,
-                appState::isGoogleInstalled);
+        scheduleProblemSingleFix(GOOGLE_MISSING);
     }
 
     public synchronized void askTurnOnGoogle() {
-        scheduleProblemSingleFix(
-                EProblem.GOOGLE_OFF,
-                appState::isGoogleOn);
+        scheduleProblemSingleFix(GOOGLE_OFF);
     }
 
     public synchronized void askPermissionsAll() {
-        scheduleProblemSingleFix(
-                PERMISSIONS_ANY_OFF,
-                appState::hasPermissionsAll);
+        scheduleProblemSingleFix(PERMISSIONS_ANY_OFF);
     }
 
     public synchronized void askDoExit() {
@@ -340,10 +337,6 @@ public class Dialogs {
     public synchronized void askDoNotExit() {
         scheduleDialog(true, new DialogFrag_AskDoNotExit(main, appState, this));
     }
-
-
-    // TODO correct javadoc - now multifix shows positive message on null-problems
-    //  possibly - make showing positive message an option? by passing null messageId?
 
     /**
      * Can be called by <tt>Dialogs</tt> :
@@ -358,25 +351,26 @@ public class Dialogs {
      *     by then.</li>
      * </ul>
      *
-     * @param problems {@link EProblem}s found by object calling <tt>Dialogs.askEnableAuth()</tt>;
-     *                 <tt>null</tt> if this <tt>dialogQueue</tt> is not empty
-     *                 <br><br>
+     * @param problems          {@link EProblem}s found by object calling <tt>Dialogs.askEnableAuth()</tt>;
+     *                          <tt>null</tt> if this <tt>dialogQueue</tt> is not empty
+     * @param messageAllFixedId If <tt>null</tt> then once all problems are fixed the dialog will
+     *                          NOT show.
+     *                          <br><br>
      * @see DialogFrag_Problems#DialogFrag_Problems(Main, AppState, Dialogs, ProblemFixer, Runnable, Callable, int, Integer, ProblemArr)
      */
-    private void scheduleProblemMultiFix(
-            boolean priority,
-            @Nullable ProblemArr problems,
-            int messageFixProblemsId,
-            int messageAllFixedId,
-            @NotNull Runnable parentDialogCall,
-            @NotNull Callable<ProblemArr> checkProblemsCall) {
+    private void scheduleProblemMultiFix(boolean showFirst,
+                                         @Nullable ProblemArr problems,
+                                         int messageFixProblemsId,
+                                         @Nullable Integer messageAllFixedId,
+                                         @NotNull Runnable parentDialogCall,
+                                         @NotNull Callable<ProblemArr> checkProblemsCall) {
 
         // see javadoc for this method for "why"
         if (!noDialogOnTop())
             problems = null;
 
         scheduleDialog(
-                priority,
+                showFirst,
                 new DialogFrag_Problems(
                         main, appState, this, problemFixer,
                         parentDialogCall, checkProblemsCall,
@@ -399,10 +393,7 @@ public class Dialogs {
      *
      * @see DialogFrag_Problem_SingleFix#DialogFrag_Problem_SingleFix(Main, AppState, Dialogs, ProblemFixer, EProblem, boolean)
      */
-    private void scheduleProblemSingleFix(
-            @NotNull EProblem problem,
-            @NotNull Callable<Boolean> isProblemFixedCall) {
-
+    private void scheduleProblemSingleFix(@NotNull EProblem problem) {
         scheduleDialog(false, new DialogFrag_Problem_SingleFix(
                 main, appState, this, problemFixer,
                 problem, !noDialogOnTop()
