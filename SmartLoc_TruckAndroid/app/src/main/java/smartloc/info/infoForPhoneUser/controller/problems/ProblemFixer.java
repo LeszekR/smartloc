@@ -5,13 +5,14 @@ import android.content.Intent;
 import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
+import lombok.Setter;
 import smartloc.exceptions.EProdException;
 import smartloc.exceptions.MException;
 import smartloc.features.messages.view.ActvMessages;
 import smartloc.features.orders.view.ActvOrdersAll;
+import smartloc.info.infoForPhoneUser.controller.Info;
 import smartloc.main.controller.main.AppState;
 import smartloc.main.controller.main.Main;
-import smartloc.main.view.ActvMain;
 
 /**
  * All fix-methods are <tt>protected</tt> only for <tt>MockProblemFixer</tt> to mock them for tests.
@@ -24,13 +25,12 @@ public class ProblemFixer {
 
     private final Main main;
     protected final AppState appState;
+    @Setter protected Info info;
 
 
-    //    @Inject
     public ProblemFixer(
             @NonNull Main main,
             @NonNull AppState appState) {
-
         this.main = main;
         this.appState = appState;
     }
@@ -267,18 +267,19 @@ public class ProblemFixer {
 
 
     // TRACKING
-
     protected void fix_TRACKING_OFF() {
-        if (!appState.isAppVisible()) {
-            Intent intent = main.getPackageManager().getLaunchIntentForPackage("smartloc.truckPhone")
-                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-            main.startActivity(intent);
-        }
+        info.askTrackingUpdateStatus(true, "", null, false);
+//        if (!appState.isAppVisible()) {
+//            Intent intent = main.getPackageManager().getLaunchIntentForPackage("smartloc.truckPhone")
+//                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+//            main.startActivity(intent);
+//        }
+//
+//        if (!appState.isMainActvVisible()) {
+//            Intent intent = new Intent(main, ActvMain.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+//            main.startActivity(intent);
+//        }
 
-        if (!appState.isMainActvVisible()) {
-            Intent intent = new Intent(main, ActvMain.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-            main.startActivity(intent);
-        }
         //     ... if not APP_ST.isAppVisible  => open app
         //     ... show MainActivity;
     }

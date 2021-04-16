@@ -58,12 +58,13 @@ public class LocTracker extends TaskRunner<Location> {
 
     private final Main main;
     private final AppState appState;
-    private final Info info;
     private final LocStorage locStorage;
     private final LocProvider locProvider;
     private final PositionFactory positionFactory;
     private final SchedulerMailbox schedulerMailbox;
     private final SchedulerPositionedWaitingRoom waitingRoom;
+
+    @Setter private Info info;
 
     @Setter
     private MainLoop mainLoop;
@@ -77,7 +78,6 @@ public class LocTracker extends TaskRunner<Location> {
             @NonNull Config config,
             @NotNull UtilsTime utilsTime,
             @NonNull AppState appState,
-            @NonNull Info info,
             @NonNull LocStorage locStorage,
             @NonNull LocProvider locProvider,
             @NonNull PositionFactory positionFactory,
@@ -89,7 +89,6 @@ public class LocTracker extends TaskRunner<Location> {
         this.main = main;
         this.config = config;
         this.appState = appState;
-        this.info = info;
         this.locProvider = locProvider;
         this.locStorage = locStorage;
         this.schedulerMailbox = schedulerMailbox;

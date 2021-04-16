@@ -16,28 +16,22 @@ import static smartloc.info.infoForPhoneUser.view.dialogs.DialogParams.addButton
 public class DialogFrag_Problem_SingleFix extends DialogFragBase {
 
     @NotNull protected final ProblemFixer problemFixer;
-
     @NotNull protected EProblem problem;
-
-    // shouldShow = true when this dialog has had to wait in Dialogs.dialogQueue.
     private final boolean checkBeforeShow;
 
-    @NotNull private final String message;
-//    @NotNull private final Callable<Boolean> isProblemFixedCall;
-
     /**
-     * @param checkBeforeShow    options:
-     *                           <ul>
-     *                               <li><tt>true</tt> - this dialog will have to wait in {@link Dialogs#dialogQueue} for showing.
-     *                               By the time its <tt>showDialog()</tt> is called the <tt>problem</tt> passed here may have
-     *                               been solved, hence we need to tell the object to check it first. If the <tt>problem</tt>
-     *                               is fixed then <tt>show()</tt> will NOT show this dialog but will call {@link Dialogs#showNextDialog()}
-     *                               immediately.</li>
+     * @param checkBeforeShow options:
+     *                        <ul>
+     *                            <li><tt>true</tt> - this dialog will have to wait in {@link Dialogs#dialogQueue} for showing.
+     *                            By the time its <tt>showDialog()</tt> is called the <tt>problem</tt> passed here may have
+     *                            been solved, hence we need to tell the object to check it first. If the <tt>problem</tt>
+     *                            is fixed then <tt>show()</tt> will NOT show this dialog but will call {@link Dialogs#showNextDialog()}
+     *                            immediately.</li>
      *
-     *                               <li><tt>false</tt> - this dialog is showing immediately on call from some other object. In
-     *                               this case we do NOT check again that the problem exists - we show the dialog right away for the
-     *                               user to fix the problem.</li>
-     *                           </ul>
+     *                            <li><tt>false</tt> - this dialog is showing immediately on call from some other object. In
+     *                            this case we do NOT check again that the problem exists - we show the dialog right away for the
+     *                            user to fix the problem.</li>
+     *                        </ul>
      */
     public DialogFrag_Problem_SingleFix(@NotNull Main main,
                                         @NotNull AppState appState,
@@ -49,8 +43,6 @@ public class DialogFrag_Problem_SingleFix extends DialogFragBase {
         super(main, appState, dialogs);
         this.problemFixer = problemFixer;
         this.problem = problem;
-        this.message = problem.dialogTxt;
-//        this.isProblemFixedCall = isProblemFixedCall;
         this.checkBeforeShow = checkBeforeShow;
     }
 
@@ -61,8 +53,8 @@ public class DialogFrag_Problem_SingleFix extends DialogFragBase {
 
     @Override
     protected void prepViewCustom(@NotNull View view, Bundle savedInstanceState) {
-        // does not need any special setting
-        // this view is provided by ProblemList
+        // does not need any special setting - basic view creation in DialogFragBase with
+        // DialogParams provided here in makeDialogParams() suffices
     }
 
     @NotNull
@@ -79,10 +71,6 @@ public class DialogFrag_Problem_SingleFix extends DialogFragBase {
                 .build();
     }
 
-    private void fixProblem(@NotNull EProblem problem) {
-        problemFixer.fix(problem);
-    }
-
     @Override
     public void showDialog() {
 
@@ -94,14 +82,14 @@ public class DialogFrag_Problem_SingleFix extends DialogFragBase {
         if (checkBeforeShow)
             shouldShow = isProblemFixed();
 
-        // If the problem no longer persist - do not show the dialog and call next dialog from
-        // Dialogs.dialogQueue instead
         if (!shouldShow)
+            // The problem no longer persists - do not show the dialog
+            // and instead immediately call next dialog from Dialogs.dialogQueue
             dialogs.showNextDialog();
 
-            // the problem persists - show the dialog
-            // dialogs.showNextDialog() will be called in onDestroy()
         else
+            // the problem persists - show the dialog, then
+            // dialogs.showNextDialog() will be called in onDestroy()
             super.show(
                     appState.getCurrActivity().getSupportFragmentManager(),
                     this.getClass().getSimpleName());
@@ -109,11 +97,5 @@ public class DialogFrag_Problem_SingleFix extends DialogFragBase {
 
     private boolean isProblemFixed() {
         return appState.hasProblem(problem);
-//        try {
-//            return !isProblemFixedCall.call();
-//        } catch (Exception e) {
-//            e.printStackTrace();
-//            return false;
-//        }
     }
 }

@@ -26,7 +26,6 @@ import smartloc.features.tracking.model.LocStorage;
 import smartloc.features.tracking.model.PositionFactory;
 import smartloc.globals.configuration.Config;
 import smartloc.globals.utils.UtilsTime;
-import smartloc.info.infoForPhoneUser.controller.Info;
 import smartloc.info.infoForPhoneUser.controller.problems.ProblemFixer;
 import smartloc.info.infoForPhoneUser.controller.reminders.Reminders;
 import smartloc.info.infoForPhoneUser.view.dialogs.Dialogs;
@@ -80,6 +79,24 @@ public class AppModule {
         return GoogleApiAvailability.getInstance();
     }
 
+    @Singleton
+    @Provides
+    protected MainLoop provideMainLoop(
+            @NonNull Config config,
+            @NotNull UtilsTime utilsTime,
+            @NonNull AppState appState,
+            @NonNull MainStorage mainStorage,
+            @NonNull MainLoopEngine mainLoopEngine,
+            @NonNull LocTracker locTracker,
+            @NonNull LocActivator locActivator,
+            @NonNull Reminders reminders,
+            @NonNull SchedulerPositionedWaitingRoom waitingRoom,
+            @NonNull Sender sender) {
+
+        return new MainLoop(
+                config, utilsTime, appState, mainStorage, mainLoopEngine, locTracker, locActivator,
+                reminders, waitingRoom, sender);
+    }
 
     @Singleton
     @Provides
@@ -125,9 +142,26 @@ public class AppModule {
             @NonNull AppState appState,
             @NonNull LocTracker locTracker,
             @NonNull EventReport eventReport,
+            @NonNull LocStorage locStorage) {
+        return new LocActivator(main, appState, locTracker, eventReport, locStorage);
+    }
+
+    @Singleton
+    @Provides
+    protected LocTracker provideLocTracker(
+            @NonNull Main main,
+            @NonNull Config config,
+            @NotNull UtilsTime utilsTime,
+            @NonNull AppState appState,
             @NonNull LocStorage locStorage,
-            @NonNull Info info) {
-        return new LocActivator(main, appState, locTracker, eventReport, locStorage, info);
+            @NonNull LocProvider locProvider,
+            @NonNull PositionFactory positionFactory,
+            @NonNull SchedulerMailbox schedulerMailbox,
+            @NonNull SchedulerPositionedWaitingRoom waitingRoom) {
+
+        return new LocTracker(
+                main, config, utilsTime, appState, locStorage, locProvider,
+                positionFactory, schedulerMailbox, waitingRoom);
     }
 
     @Singleton
@@ -155,43 +189,5 @@ public class AppModule {
     @Provides
     protected Notifications provideNotifications(@NonNull Main main) {
         return new Notifications(main);
-    }
-
-    @Singleton
-    @Provides
-    protected LocTracker provideLocTracker(
-            @NonNull Main main,
-            @NonNull Config config,
-            @NotNull UtilsTime utilsTime,
-            @NonNull AppState appState,
-            @NonNull Info info,
-            @NonNull LocStorage locStorage,
-            @NonNull LocProvider locProvider,
-            @NonNull PositionFactory positionFactory,
-            @NonNull SchedulerMailbox schedulerMailbox,
-            @NonNull SchedulerPositionedWaitingRoom waitingRoom) {
-
-        return new LocTracker(
-                main, config, utilsTime, appState, info, locStorage, locProvider,
-                positionFactory, schedulerMailbox, waitingRoom);
-    }
-
-    @Singleton
-    @Provides
-    protected MainLoop provideMainLoop(
-            @NonNull Config config,
-            @NotNull UtilsTime utilsTime,
-            @NonNull AppState appState,
-            @NonNull MainStorage mainStorage,
-            @NonNull MainLoopEngine mainLoopEngine,
-            @NonNull LocTracker locTracker,
-            @NonNull LocActivator locActivator,
-            @NonNull Reminders reminders,
-            @NonNull SchedulerPositionedWaitingRoom waitingRoom,
-            @NonNull Sender sender) {
-
-        return new MainLoop(
-                config, utilsTime, appState, mainStorage, mainLoopEngine, locTracker, locActivator,
-                reminders, waitingRoom, sender);
     }
 }

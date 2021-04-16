@@ -24,7 +24,6 @@ import smartloc.features.tracking.model.PositionFactory;
 import smartloc.globals.configuration.Config;
 import smartloc.globals.dagger.AppModule;
 import smartloc.globals.utils.UtilsTime;
-import smartloc.info.infoForPhoneUser.controller.Info;
 import smartloc.info.infoForPhoneUser.controller.problems.ProblemFixer;
 import smartloc.info.infoForPhoneUser.controller.reminders.Reminders;
 import smartloc.info.infoForPhoneUser.view.dialogs.Dialogs;
@@ -89,9 +88,8 @@ public class TestAppModule extends AppModule {
                                                @NonNull AppState appState,
                                                @NonNull LocTracker locTracker,
                                                @NonNull EventReport eventReport,
-                                               @NonNull LocStorage locStorage,
-                                               @NonNull Info info) {
-        return spy(new LocActivator(main, appState, locTracker, eventReport, locStorage, info));
+                                               @NonNull LocStorage locStorage) {
+        return spy(new LocActivator(main, appState, locTracker, eventReport, locStorage));
     }
 
     @Override @Singleton @Provides
@@ -121,14 +119,13 @@ public class TestAppModule extends AppModule {
                                            @NonNull Config config,
                                            @NotNull UtilsTime utilsTime,
                                            @NonNull AppState appState,
-                                           @NonNull Info info,
                                            @NonNull LocStorage locStorage,
                                            @NonNull LocProvider locProvider,
                                            @NonNull PositionFactory positionFactory,
                                            @NonNull SchedulerMailbox schedulerMailbox,
                                            @NonNull SchedulerPositionedWaitingRoom waitingRoom) {
         return spy(new LocTracker(
-                main, config, utilsTime, appState, info, locStorage, locProvider,
+                main, config, utilsTime, appState, locStorage, locProvider,
                 positionFactory, schedulerMailbox, waitingRoom));
     }
 

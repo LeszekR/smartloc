@@ -97,6 +97,12 @@ public class ActvDebug extends BaseActivity {
         ((Main) getApplicationContext()).appGraph.inject(this);
         super.onCreate(savedInstanceState);
 
+        // TODO remove this line as soon as Info is actually used in any class - this line
+        //  only creates Info for ActvDebug not to crash on locTrackerStart()
+        //  This is due to circular deps between info and several other classes which are only
+        //  set in Info constructor - possibly better solution is possibles?
+        Main.getMainContext().appGraph.info();
+
         MyLog.v(LOG_TAG, "ActvDebug created.");
     }
 
@@ -217,14 +223,14 @@ public class ActvDebug extends BaseActivity {
                 R.string.dialog_enable_tracking_all_fixed,
                 true, false, 
                 makeProblemArr(
-                        PERMISSION_LOC_OFF,
-                        RODO_DENIED,
-                        NETWORK_OFF,
+//                        PERMISSION_LOC_OFF,
+//                        RODO_DENIED,
+//                        NETWORK_OFF,
                         SIGNAL_LOST,
-                        ORDER_ON_TRACKING_OFF,
-                        TRACKING_OFF,
-                        GPS_OFF,
-                        SWITCH_TO_GPS
+//                        ORDER_ON_TRACKING_OFF,
+                        TRACKING_OFF //,
+//                        GPS_OFF,
+//                        SWITCH_TO_GPS
                 ));
 
         dialogs.askEnableTracking(

@@ -5,10 +5,14 @@ import org.jetbrains.annotations.NotNull;
 import javax.inject.Inject;
 import javax.inject.Singleton;
 
+import smartloc.features.tracking.controller.LocActivator;
+import smartloc.features.tracking.controller.LocTracker;
 import smartloc.globals.components.problemList.ProblemArr;
+import smartloc.info.infoForPhoneUser.controller.problems.ProblemFixer;
+import smartloc.info.infoForPhoneUser.controller.reminders.Reminders;
+import smartloc.info.infoForPhoneUser.view.dialogs.Dialogs;
 import smartloc.info.infoForPhoneUser.view.notifications.Notifications;
 import smartloc.main.controller.main.AppState;
-import smartloc.main.view.ActvMain;
 
 @Singleton
 public class Info {
@@ -16,7 +20,9 @@ public class Info {
     private final String TAG = getClass().getSimpleName();
 
     private final AppState appState;
+    private final Dialogs dialogs;
     private final Notifications notifications;
+    private final Reminders reminders;
 
 
     // CONSTRUCTOR
@@ -24,9 +30,21 @@ public class Info {
     @Inject
     public Info(
             @NotNull AppState appState,
-            @NotNull Notifications notifications) {
+            @NotNull Dialogs dialogs,
+            @NotNull Notifications notifications,
+            @NotNull Reminders reminders,
+            @NotNull ProblemFixer problemFixer,
+            @NotNull LocActivator locActivator,
+            @NotNull LocTracker locTracker) {
+
         this.appState = appState;
+        this.dialogs = dialogs;
         this.notifications = notifications;
+        this.reminders = reminders;
+
+        problemFixer.setInfo(this);
+        locActivator.setInfo(this);
+        locTracker.setInfo(this);
     }
 
     // <= extends OBSERVABLE () {
@@ -181,18 +199,21 @@ public class Info {
      * @param trackActive ONLY MOCKING TRUE ACTION
      */
     public void askTrackingUpdateStatus(boolean trackActive, String txt, ProblemArr problems, boolean buttStop) {
+        // TODO replace temp mock with full implementation
+        dialogs.locTrackerStart();
+
 //        // if ActvMain is on top now then update tracking button
 //        updateTrackingButton();
 
         // TODO
         //  - circular dependency dialogs-> LocActitor - set it out of constructor
-        if (appState.isMainActvVisible())
-            ((ActvMain) appState.getCurrActivity()).updateTrackingButton();
-
-        if (trackActive)
-            notifications.showTrackingOn();
-        else
-            notifications.cancelTrackingOn();
+//        if (appState.isMainActvVisible())
+//            ((ActvMain) appState.getCurrActivity()).updateTrackingButton();
+//
+//        if (trackActive)
+//            notifications.showTrackingOn();
+//        else
+//            notifications.cancelTrackingOn();
 
         // TODO - if:
         //  - tracking is off while should be on (order under way) - ask user for turning on and solving problems.

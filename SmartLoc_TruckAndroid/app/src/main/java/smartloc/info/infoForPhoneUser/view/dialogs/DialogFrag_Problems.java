@@ -151,9 +151,26 @@ public class DialogFrag_Problems extends DialogFragBase {
     }
 
     public void fixSingleProblem(@NotNull EProblem problem) {
-        problemFixer.fix(problem);  // if its a dialog - it will be scheduled as first in Dialogs.dialogQueue
-        dismiss();                  // this will trigger parent.onDetach() -> Dialogs.showNextDialog() - here fix-dialog will show
-        parentDialogCall.run();     // this will schedule parent as first in Dialogs.dialogQueue -> it will show right after fix-dialog
+        // if fix opens a fix-dialog - it will be scheduled as first in Dialogs.dialogQueue
+        problemFixer.fix(problem);
+
+        // this will trigger onDetach() - where Dialogs.showNextDialog() will show the fix-dialog
+        dismiss();
+    }
+
+    @Override
+    public void onDetach() {
+        // this will trigger Dialogs.showNextDialog() - here fix-dialog will show
+        super.onDetach();
+
+        // By now the fix-dialog has just been shown in super.onDetach() and polled from
+        // Dialogs.dialogQueue, hence this DialogFrag_Problems will be scheduled as first in
+        // the dialogQueue.
+        //
+        // Therefore this line will schedule this DialogFrag_Problems as first in Dialogs.dialogQueue ->
+        // making it show again right after the fix-dialog (with new list of problems, or success
+        // message, or not show at all - depending on DialogFrag_Problems implementation)
+        parentDialogCall.run();
     }
 
     private void refreshProblems() {

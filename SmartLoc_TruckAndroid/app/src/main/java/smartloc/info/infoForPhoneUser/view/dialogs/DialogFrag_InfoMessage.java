@@ -15,11 +15,10 @@ public class DialogFrag_InfoMessage extends DialogFragBase {
 
     private final int messageId;
 
-    public DialogFrag_InfoMessage(
-            @NotNull Main main,
-            @NotNull AppState appState,
-            @NotNull Dialogs dialogs,
-            int messageId) {
+    public DialogFrag_InfoMessage(@NotNull Main main,
+                                  @NotNull AppState appState,
+                                  @NotNull Dialogs dialogs,
+                                  int messageId) {
 
         super(main, appState, dialogs);
         this.messageId = messageId;
