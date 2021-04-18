@@ -26,7 +26,7 @@ public class DialogFrag_AskRodo extends DialogFragBase {
     }
 
     @Override
-    public boolean dismissWaitingBrothers() {
+    public boolean dropWaitingBrothers() {
         return appState.isRodoAccepted();
     }
 

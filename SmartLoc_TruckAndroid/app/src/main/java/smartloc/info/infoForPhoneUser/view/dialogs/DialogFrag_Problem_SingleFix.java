@@ -47,7 +47,7 @@ public class DialogFrag_Problem_SingleFix extends DialogFragBase {
     }
 
     @Override
-    public boolean dismissWaitingBrothers() {
+    public boolean dropWaitingBrothers() {
         return isProblemFixed();
     }
 

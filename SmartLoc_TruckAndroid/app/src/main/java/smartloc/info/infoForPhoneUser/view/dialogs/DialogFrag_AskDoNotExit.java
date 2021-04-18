@@ -36,7 +36,7 @@ public class DialogFrag_AskDoNotExit extends DialogFragBase {
     }
 
     @Override
-    public boolean dismissWaitingBrothers() {
+    public boolean dropWaitingBrothers() {
         return true;
     }
 

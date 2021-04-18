@@ -40,13 +40,13 @@ abstract class DialogFragBase extends DialogFragment {
      * <ul>
      *     <li>In dialogs asking for fixing problems when such implementation of <tt>DialogFragBase</tt>
      *     has just been shown and now it calls {@link Dialogs#showNextDialog()}, and ALL problems
-     *     it asked for fixing are fixed now - <tt>dismissWaitingBrothers</tt> should return <tt>true</tt>
+     *     it asked for fixing are fixed now - <tt>dropWaitingBrothers</tt> should return <tt>true</tt>
      *     because they would only confirm that the problem/problems is/are fixed, so showing them
      *     time and again makes no sense now.</li>
      *
      *     <li>In dialogs asking for fixing problems when such implementation of <tt>DialogFragBase</tt>
      *     has just been shown and now it calls {@link Dialogs#showNextDialog()}, and NOT ALL
-     *     problems it asked for fixing are fixed now - <tt>dismissWaitingBrothers</tt> should return
+     *     problems it asked for fixing are fixed now - <tt>dropWaitingBrothers</tt> should return
      *     <tt>false</tt> because the user should be asked again to fix the problem/problems, so
      *     the brother-dialogs should actually be shown.</li>
      *
@@ -56,7 +56,7 @@ abstract class DialogFragBase extends DialogFragment {
      *     implementation.</li>
      * </ul>
      */
-    abstract public boolean dismissWaitingBrothers();
+    abstract public boolean dropWaitingBrothers();
 
     /**
      * Allows customising the view defined in {@link DialogParams#layoutId}: setting listeners,
@@ -100,7 +100,7 @@ abstract class DialogFragBase extends DialogFragment {
 
     /**
      * Used in {@link Dialogs#showNextDialog()} to identify brothers of this implementation that
-     * should be removed from {@link Dialogs#dialogQueue} if <tt>dismissWaitingBrothers()</tt>
+     * should be removed from {@link Dialogs#dialogQueue} if <tt>dropWaitingBrothers()</tt>
      * returns <tt>true</tt>.
      * @return <tt>String</tt> unique to this dialog  allowing to identify and remove all dialogs
      *          asking to fix the same problem - <tt>SimpleClassName</tt> will suffice when

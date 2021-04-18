@@ -88,7 +88,7 @@ public class DialogFrag_Problems extends DialogFragBase {
      * <tt>problems</tt> array will either be set to <tt>null</tt> or <tt>non-null</tt>.
      */
     @Override
-    public boolean dismissWaitingBrothers() {
+    public boolean dropWaitingBrothers() {
         return problems == null;
     }
 
@@ -149,10 +149,14 @@ public class DialogFrag_Problems extends DialogFragBase {
         if (problems == null && messageAllFixedId == null)
             dialogs.showNextDialog();
 
-        else
+        else {
+            int i;
+            if (appState == null || appState.getCurrActivity() == null)
+                i = 9;
             super.show(
                     appState.getCurrActivity().getSupportFragmentManager(),
                     this.getClass().getSimpleName());
+        }
     }
 
     public void fixSingleProblem(@NotNull EProblem problem) {
@@ -173,7 +177,8 @@ public class DialogFrag_Problems extends DialogFragBase {
         // Therefore this line will schedule this DialogFrag_Problems as first in Dialogs.dialogQueue ->
         // making it show again right after the fix-dialog (with new list of problems, or success
         // message, or not show at all - depending on DialogFrag_Problems implementation)
-        parentDialogCall.run();
+        if (problems != null)
+            parentDialogCall.run();
     }
 
     private void refreshProblems() {

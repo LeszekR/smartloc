@@ -55,7 +55,7 @@ public class DialogFrag_AskPhoneNo extends DialogFragBase implements AdapterView
     }
 
     @Override
-    public boolean dismissWaitingBrothers() {
+    public boolean dropWaitingBrothers() {
         return appState.hasPhoneNo();
     }
 

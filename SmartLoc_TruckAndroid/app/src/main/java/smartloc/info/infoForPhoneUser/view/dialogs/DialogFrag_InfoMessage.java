@@ -32,7 +32,7 @@ public class DialogFrag_InfoMessage extends DialogFragBase {
      * If it happens otherwise - refactor this.
      */
     @Override
-    public boolean dismissWaitingBrothers() {
+    public boolean dropWaitingBrothers() {
         return false;
     }
 

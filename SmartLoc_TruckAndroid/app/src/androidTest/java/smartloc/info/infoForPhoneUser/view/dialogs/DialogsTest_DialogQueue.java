@@ -101,32 +101,46 @@ public class DialogsTest_DialogQueue extends DialogsTestBase {
         // ask...() dialogs check if problem persists before show, and do not show if it doesn't
         appStateSpy.prepProblems(makeProblemArr(GOOGLE_MISSING, PERMISSIONS_ANY_OFF));
 
+        // 1
         dialogsSpy.askDoNotExit();          // should show
+        // 2
         dialogsSpy.askInstallGoogle();      // should show - and we click fix the problem here
+        // 3
         dialogsSpy.askPermissionsAll();     // should show
+        // 4
         dialogsSpy.askInstallGoogle();      // should NOT SHOW - the problem has been fixed by now
-        dialogsSpy.infoServerStatus(null);  // should show
+        // 5
+        dialogsSpy.infoServerStatus(null);  // should show - DialogFrag_Problems_ServerStatus has ok message, so will show alson on null problems
+        // 6
         dialogsSpy.askInstallGoogle();      // should NOT SHOW - the problem has been fixed by now
-        dialogsSpy.infoServerStatus(null);  // should NOT SHOW - first show should've removed brothers
+        // 7
+        dialogsSpy.infoServerStatus(null);  // should NOT SHOW - it has been dropped in Dialogs.showNextDialog() because prev instance returned true from dropWaitingBrothers()
 
+
+        // 1. should SHOW
         viewWithTextId(R.string.dialog_really_quit).check(matches(isDisplayed()));
         viewWithTextId(R.string.button_dont_quit).perform(click());
 
+        // 2. should SHOW
         viewWithText(GOOGLE_MISSING.dialogTxt).check(matches(isDisplayed()));
         viewWithTextId(R.string.dialog_button_fix_problem).perform(click());
 
+        // 3. should SHOW
         viewWithText(PERMISSIONS_ANY_OFF.dialogTxt).check(matches(isDisplayed()));
         viewWithTextId(R.string.dialog_button_cancel).perform(click());
 
+        // 4 should NOT show
         viewWithText(GOOGLE_MISSING.dialogTxt).check(doesNotExist());
 
-        // TU PRZERWAŁEM - linia 154 w DialogFrag_Problems się tu kładzie na NullPointerException
+        // 5. should SHOW
         viewWithTextId(R.string.dialog_problems_server_ok).check(matches(isDisplayed()));
-        viewWithTextId(R.string.dialog_button_cancel).perform(click());
+        viewWithTextId(R.string.dialog_button_ok).perform(click());
 
-//        viewWithText(GOOGLE_MISSING.dialogTxt).check(doesNotExist());
-//
-//        viewWithTextId(R.string.dialog_problems_server_ok).check(doesNotExist());
+        // 6. should NOT show
+        viewWithText(GOOGLE_MISSING.dialogTxt).check(doesNotExist());
+
+        // 7. should NOT show
+        viewWithTextId(R.string.dialog_problems_server_ok).check(doesNotExist());
     }
 
     @Test

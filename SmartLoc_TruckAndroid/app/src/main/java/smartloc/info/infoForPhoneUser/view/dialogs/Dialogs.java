@@ -111,7 +111,7 @@ public class Dialogs {
             dialogShowingNow = null;
 
         else {
-            if (dialogShowingNow.dismissWaitingBrothers())
+            if (dialogShowingNow.dropWaitingBrothers())
                 dropDialog(dialogShowingNow.brothersName());
 
             if (dialogQueue.isEmpty()) {

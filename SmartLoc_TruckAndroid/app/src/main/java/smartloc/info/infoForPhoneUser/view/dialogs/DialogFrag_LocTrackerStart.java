@@ -24,7 +24,7 @@ public class DialogFrag_LocTrackerStart extends DialogFragBaseLocTracker {
     }
 
     @Override
-    public boolean dismissWaitingBrothers() {
+    public boolean dropWaitingBrothers() {
         return true;
     }
 

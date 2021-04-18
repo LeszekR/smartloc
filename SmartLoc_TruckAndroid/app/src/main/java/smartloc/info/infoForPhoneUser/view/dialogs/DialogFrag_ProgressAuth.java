@@ -46,7 +46,7 @@ public class DialogFrag_ProgressAuth extends DialogFragBase {
         super(main, appState, dialogs);
     }
     @Override
-    public boolean dismissWaitingBrothers() {
+    public boolean dropWaitingBrothers() {
         return false;
     }
 
