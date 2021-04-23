@@ -30,7 +30,47 @@ import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.GOOGLE
 import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.GOOGLE_OFF;
 import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.PERMISSIONS_ANY_OFF;
 
-
+/**
+ * Central hub for showing all dialogs in the app.
+ * <br>Must ONLY be used by {@link Info} which is central hub for all UI elements providing
+ * communication with the user.
+ * <br><br>
+ * Rules of showing dialogs:
+ * <ul>
+ *     <li>"dialog" here must be implementation of {@link DialogFragBase},</li>
+ *     <li>multiple dialogs can be scheduled at any time, to be shown one by one (can also be
+ *     scheduled while some other dialog is just showing), what is achieved with the use of queue
+ *     (<tt>dialogsQueue</tt>) accepting any number of pending dialogs, </li>
+ *     <li>if <tt>dialogQueue</tt> is empty new dialog will be shown immediately (provided
+ *     the app is showing now, which can not be the case when dialog is called from background
+ *     service / thread, what is checked by {@link Info} class which is should be sole user of
+ *     <tt>Dialogs</tt> ),</li>
+ *     <li>if {@link Dialogs#dialogQueue} is not empty new dialog can be scheduled here either to be
+ *     shown immediately after currently showing dialog (at the <tt>dialogQueue</tt> front, to
+ *     be shown LIFO) or to be shown last, after all previously scheduled dialogs have been shown
+ *     (FIFO), </li>
+ *     <li>{@link DialogFragBase#onDetach()} calls {@link Dialogs#showNextDialog()} here - where
+ *     dialog waiting at the <tt>dialogsQueue</tt> front is polled from the queue and shown,</li>
+ *     <li>then if that implementation just running <tt>onDetach()</tt> returns <tt>true</tt>
+ *     from its {@link DialogFragBase#dropWaitingBrothers()} then if <tt>dialogQueue</tt> contains other
+ *     instances of the dialog-just-being-dismissed class returning the same <tt>String</tt> from
+ *     its {@link DialogFragBase#brothersName()} - all the instances are removed from
+ *     <tt>dialogQueue</tt> and never get shown,</li>
+ *     <li>one dialog type - {@link DialogFrag_Problems} - is designed to show a list of multiple
+ *     {@link EProblem}s as clickable views for the user to tap each of them and fix the problem;
+ *     after each such fix the <tt>DialogFrag_Problems</tt> must return to front from <tt>dialogQueue</tt>
+ *     LIFO style for the user to fix next problem; this is achieved in <tt>DialogFrag_Problems</tt>
+ *     by calling {@link DialogFrag_Problems#parentDialogCall} what schedules the same dialog here
+ *     FIFO, resulting in the dialog being called back immediately after the fix - then {@link EProblem}s
+ *     in the scope of that <tt>DialogFrag_Problems</tt> are checked immediately before showing the
+ *     dialog and the dialog is shown accordingly; once all such problems are fixed
+ *     {@link DialogFrag_Problems} implementation with non-null {@link DialogFrag_Problems#messageAllFixedId}
+ *     will show once (to tell the user that whatever was bloceked by the problems is now ready to
+ *     use), while implementation with <tt>null messageAllFixedId</tt> will never show again</li>
+ * </ul>
+ *     @see Info
+ *     @see DialogFrag_Problems
+ */
 @Singleton
 public class Dialogs {
 
@@ -279,7 +319,8 @@ public class Dialogs {
         scheduleProblemMultiFix(showFirst,
                 problems,
                 R.string.dialog_problems_files,
-                R.string.dialog_problems_files_ok,
+                null,
+//                R.string.dialog_problems_files_ok,
                 this::repeatAskEnableGallery,
                 appState::checkForFiles);
     }

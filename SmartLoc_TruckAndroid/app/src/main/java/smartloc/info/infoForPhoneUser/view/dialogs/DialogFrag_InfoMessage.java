@@ -33,7 +33,12 @@ public class DialogFrag_InfoMessage extends DialogFragBase {
      */
     @Override
     public boolean dropWaitingBrothers() {
-        return false;
+        return true;
+    }
+
+    @Override
+    public String brothersName() {
+        return super.brothersName() + "-" + messageId;
     }
 
     @NotNull

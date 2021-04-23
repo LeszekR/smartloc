@@ -1,48 +1,65 @@
 package smartloc.info.infoForPhoneUser.view.dialogs;
 
+import org.junit.Ignore;
 import org.junit.Test;
 
 import smartloc.exceptions.MException;
+import smartloc.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.testInstrImplementations.DialogsTestBase;
 import smartloc.truckPhone.R;
 import smartloc.utils.EInstrTestException;
 
+import static androidx.test.espresso.Espresso.onView;
 import static androidx.test.espresso.action.ViewActions.click;
 import static androidx.test.espresso.assertion.ViewAssertions.doesNotExist;
 import static androidx.test.espresso.assertion.ViewAssertions.matches;
 import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
+import static androidx.test.espresso.matcher.ViewMatchers.withText;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertTrue;
+import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
 import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.GOOGLE_MISSING;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.GOOGLE_OFF;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.NETWORK_OFF;
 import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.PERMISSIONS_ANY_OFF;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.PERMISSION_CAMERA_OFF;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.PERMISSION_FILES_OFF;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.PERMISSION_NET_OFF;
+import static smartloc.utils.InstrTestUtils.isShowing;
 import static smartloc.utils.InstrTestUtils.makeProblemArr;
+import static smartloc.utils.InstrTestUtils.viewWithProblem;
 import static smartloc.utils.InstrTestUtils.viewWithText;
 import static smartloc.utils.InstrTestUtils.viewWithTextId;
 
 public class DialogsTest_DialogQueue extends DialogsTestBase {
 
     // SCHEDULED AT QUEUE END
-    // dialogsSpy.askInstallGoogle();
-    // dialogsSpy.askTurnOnGoogle();
-    // dialogsSpy.askPermissionsAll();
-    // dialogsSpy.showAuthProgres();
-    // dialogsSpy.infoServerStatus(null);
-    // dialogs.askEnableNetwork(null)
-    // dialogs.askEnableCamera(null)
-    // dialogs.askEnableGallery(null)
-    // dialogs.askEnableAuth(null)
-    // dialogs.askEnableTracking(true, ...)
+    // dialogsSpy.askInstallGoogle();           2
+    // dialogsSpy.askTurnOnGoogle();            1
+    // dialogsSpy.askPermissionsAll();          2
+    // dialogsSpy.showAuthProgres();            1
+    // dialogsSpy.infoServerStatus(null);       1
+    // dialogsSpy.askEnableNetwork(null)        1
+    // dialogsSpy.askEnableCamera(null)         1
+    // dialogsSpy.askEnableGallery(null)        2
+    // dialogsSpy.askEnableAuth(null)           1
+    // dialogsSpy.askEnableTracking(true, ...)
 
     // SCHEDULED AT QUEUE FRONT
-    // dialogsSpy.askDoExit();
-    // dialogsSpy.askDoNotExit();
-    // dialogs.cantCopyFromUnreadOrd()
-    // dialogs.infoZeroCurrOrders()
-    // dialogs.locTrackerStart()
-    // dialogs.locTrackerStop()
-    // dialogs.askEnableTracking(false, ...)
-    // dialogs.askRodo()
-    // dialogs.askInstallGoogle()
-    // dialogs.askTurnOnGoogle()
-    // dialogs.askPermissionsAll()
+    // dialogsSpy.askDoExit();                  2
+    // dialogsSpy.askDoNotExit();               1
+    // dialogsSpy.cantCopyFromUnreadOrd()       1
+    // dialogsSpy.infoZeroCurrOrders()          1
+    // dialogsSpy.locTrackerStart()
+    // dialogsSpy.locTrackerStop()
+    // dialogsSpy.askEnableTracking(false, ...)
+    // dialogsSpy.askRodo()
+    // dialogsSpy.askInstallGoogle()
+    // dialogsSpy.askTurnOnGoogle()
+    // dialogsSpy.askPermissionsAll()
 
     // MULTIPLE DIALOGS
     // =============================================================================================
@@ -61,7 +78,6 @@ public class DialogsTest_DialogQueue extends DialogsTestBase {
     public void d10_withTwoDialogsScheduled__whenScheduleAnother_asLast__itShows_last() {
         // ask...() dialogs check if problem persists before show, and do not show if it doesn't
         appStateSpy.prepProblems(makeProblemArr(GOOGLE_MISSING, PERMISSIONS_ANY_OFF));
-
         dialogsSpy.askDoNotExit();          // Dialogs schedule it FIRST in dialogQueue
         dialogsSpy.askInstallGoogle();      // Dialogs schedule it LAST in dialogQueue
         dialogsSpy.askPermissionsAll();     // Dialogs schedule it LAST in dialogQueue
@@ -98,7 +114,36 @@ public class DialogsTest_DialogQueue extends DialogsTestBase {
     // =============================================================================================
     @Test
     public void f14_withSingleAskFix_dialogScheduled__whenProblemFixed__itNeverShows() {
+        appStateSpy.prepProblems(makeProblemArr(GOOGLE_OFF, PERMISSIONS_ANY_OFF));
+
+        // 1.
+        dialogsSpy.askDoExit();
+        // 2.
+        dialogsSpy.askTurnOnGoogle();
+        // 3.
+        dialogsSpy.askEnableNetwork(null);
+
+        // let's fix the problem befor askTurnOnGoogle() shows - so it should not show
+        assertTrue(appStateSpy.hasProblem(GOOGLE_OFF));
+        problemFixerSpy.fix(GOOGLE_OFF);
+        assertFalse(appStateSpy.hasProblem(GOOGLE_OFF));
+
+        // 1. should SHOW
+        viewWithTextId(R.string.dialog_quit).check(matches(isDisplayed()));
+        viewWithTextId(R.string.button_dont_quit).perform(click());
+
+        // 2. should NOT SHOW - the problem has been fixed by now
+        viewWithText(GOOGLE_OFF.dialogTxt).check(doesNotExist());
+
+        // 3. should SHOW
+        viewWithTextId(R.string.dialog_problems_network_ok).check(matches(isDisplayed()));
+        viewWithTextId(R.string.dialog_button_ok).perform(click());
+    }
+
+    @Test
+    public void f16_withMultiple_askFixDialog_Scheduled__whenProblemFixed__itNeverShowsAgain() {
         // ask...() dialogs check if problem persists before show, and do not show if it doesn't
+        // hence we must create the problems, otherwise the test will fail due to the dialogs not showing
         appStateSpy.prepProblems(makeProblemArr(GOOGLE_MISSING, PERMISSIONS_ANY_OFF));
 
         // 1
@@ -143,60 +188,168 @@ public class DialogsTest_DialogQueue extends DialogsTestBase {
         viewWithTextId(R.string.dialog_problems_server_ok).check(doesNotExist());
     }
 
-    @Test
-    public void f16_withMultipleAskFix_dialogsScheduled__whenProlemFixed__itNeverShows() {
-        throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
-    }
-
 
     // MULTI PROBLEM FIX DIALOG
     // =============================================================================================
     @Test
-    public void h18_whenProblemsFound__shows_theProblems_andRepeatsFirst_immediatelyOnDismiss() {
-        throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
+    public void h18_whenCancel__neverShowsAgain() {
+        appStateSpy.prepProblems(makeProblemArr(
+                PERMISSION_FILES_OFF,
+                PERMISSION_CAMERA_OFF
+        ));
+        dialogsSpy.askEnableCamera(null);
+
+        viewWithTextId(R.string.dialog_problems_camera).check(matches(isDisplayed()));
+        viewWithTextId(R.string.dialog_button_cancel).perform(click());
+
+        onView(withText(R.string.dialog_problems_camera)).check(doesNotExist());
+    }
+
+    @Test
+    public void h18_whenProblemsFound__shows_theProblems__andAfterProblemFix_returnsImmediately() {
+        appStateSpy.prepProblems(makeProblemArr(
+                PERMISSION_NET_OFF,
+                NETWORK_OFF
+        ));
+        dialogsSpy.askEnableAuth(null);
+
+        viewWithTextId(R.string.dialog_problems_auth).check(matches(isDisplayed()));
+        tapFixProblem(PERMISSIONS_ANY_OFF);
+
+        viewWithTextId(R.string.dialog_problems_auth).check(matches(isDisplayed()));
+        tapFixProblem(NETWORK_OFF);
+
+        viewWithTextId(R.string.dialog_problems_auth_ok).check(matches(isDisplayed()));
+        viewWithTextId(R.string.dialog_button_ok).perform(click());
+
+        onView(withText(R.string.dialog_problems_auth)).check(doesNotExist());
+        onView(withText(R.string.dialog_problems_auth_ok)).check(doesNotExist());
     }
 
     @Test
     public void h20_whenProblemsNotFound__shows_noProblemsVersion_andNeverCallsRepeat() {
-        throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
+        dialogsSpy.infoServerStatus(null);
+        viewWithTextId(R.string.dialog_problems_server_ok).check(matches(isDisplayed()));
+        viewWithTextId(R.string.dialog_button_ok).perform(click());
+
+        verify(dialogsSpy, never()).repeatInfoServerStatus();
+        viewWithTextId(R.string.dialog_problems_server_out).check(doesNotExist());
+        viewWithTextId(R.string.dialog_problems_server_ok).check(doesNotExist());
     }
 
     @Test
     public void h22_whenOneProblemFound__showsTheProblem__andWhenProblemFixed__shows_noProblemsVersion_immediately() {
-        throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
+        appStateSpy.prepProblems(makeProblemArr(
+                NETWORK_OFF
+        ));
+        dialogsSpy.infoServerStatus(null);
+
+        viewWithTextId(R.string.dialog_problems_server_out).check(isShowing());
+        viewWithText(NETWORK_OFF.problemListTxt).perform(click());
+
+        viewWithTextId(R.string.dialog_problems_server_ok).check(isShowing());
+        viewWithTextId(R.string.dialog_button_ok).perform(click());
+
+        viewWithTextId(R.string.dialog_problems_server_out).check(doesNotExist());
+        viewWithTextId(R.string.dialog_problems_server_ok).check(doesNotExist());
     }
 
     @Test
-    public void h24_whenLastProblemFixed__andNotNullStringAllFixed__shows_noProblemsVersion_immediately() {
-        throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
+    public void h24_whenNullProblemsFound__andNotNullStringAllFixed__shows_noProblemsVersion_immediately() {
+        dialogsSpy.askEnableAuth(null);
+        viewWithTextId(R.string.dialog_problems_auth_ok).check(isShowing());
+        viewWithTextId(R.string.dialog_button_ok).check(isShowing());
     }
 
     @Test
-    public void h26_whenLastProblemFixed__andNullStringAllFixed__neverShows_noProblemsVersion() {
-        throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
+    public void h26_whenNullProblemsFound__andNullStringAllFixed__neverShowsAgain() {
+        dialogsSpy.askEnableGallery(null);
+        viewWithTextId(R.string.dialog_problems_files).check(doesNotExist());
+        viewWithTextId(R.string.dialog_button_ok).check(doesNotExist());
     }
 
 
-    // MULTI PROBLEM FIX REMOVE BROTHERS
+    // REMOVE BROTHERS
     // =============================================================================================
     @Test
-    public void j28_with_noRemoveBrothersDialog_multipleScheduled__whenProblemsAllFixed__allShowAnyway() {
+    public void j28_with_infoMessageDialog_multipleScheduled__onlyFirstShows() {
+        dialogsSpy.cantCopyFromUnreadOrd();
+        dialogsSpy.infoZeroCurrOrders();
+        dialogsSpy.cantCopyFromUnreadOrd();
+        dialogsSpy.cantCopyFromUnreadOrd();
+        dialogsSpy.infoZeroCurrOrders();
+        dialogsSpy.infoZeroCurrOrders();
+
+        viewWithTextId(R.string.dialog_info_cant_copy_unread_order).check(isShowing());
+        viewWithTextId(R.string.dialog_button_ok).perform(click());
+
+        viewWithTextId(R.string.dialog_info_zero_curr_orders).check(isShowing());
+        viewWithTextId(R.string.dialog_button_ok).perform(click());
+
+        viewWithTextId(R.string.dialog_info_cant_copy_unread_order).check(doesNotExist());
+        viewWithTextId(R.string.dialog_info_zero_curr_orders).check(doesNotExist());
+    }
+
+    @Ignore("So far no DialogFrag_Problems with dropWaitingBrothers() ever returning false")
+    @Test
+    public void j30_with_notDropBrothersDialog_multipleScheduled__whenProblemsNotFixed__allShow() {
+        throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
+    }
+
+    @Ignore("So far no DialogFrag_Problems with dropWaitingBrothers() ever returning false")
+    @Test
+    public void j32_with_doDropBrothersDialog_multipleScheduled__whenProblemsAllFixed__neverShowsAgain() {
         throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
     }
 
     @Test
-    public void j30_with_noRemoveBrothersDialog_multipleScheduled__whenProblemsNotFixed__allShow() {
-        throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
-    }
+    public void j34_with_doDropBrothersDialog_multipleScheduled__whenProblemsNotFixed__allShow() {
+        // ask...() dialogs check if problem persists before show, and do not show if it doesn't
+        // hence we must create the problems, otherwise the test will fail due to the dialogs not showing
+        appStateSpy.prepProblems(makeProblemArr(GOOGLE_MISSING, PERMISSIONS_ANY_OFF));
 
-    @Test
-    public void j32_with_doRemoveBrothersDialog_multipleScheduled__whenProblemsAllFixed__neverShowsAgain() {
-        throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
-    }
+        // 1
+        dialogsSpy.askDoNotExit();          // should show
+        // 2
+        dialogsSpy.askInstallGoogle();      // should show - we click CANCEL
+        // 3
+        dialogsSpy.askPermissionsAll();     // should show
+        // 4
+        dialogsSpy.askInstallGoogle();      // should show - problems still not fixed (cancelled) - we click CANCEL
+        // 5
+        dialogsSpy.infoServerStatus(null);  // should show - DialogFrag_Problems_ServerStatus has ok message, so will show alson on null problems
+        // 6
+        dialogsSpy.askInstallGoogle();      // should show - problems still not fixed (cancelled) - we click FIX
+        // 7
+        dialogsSpy.infoServerStatus(null);  // should show - ok version - we just fixed GOOGLE_MISSING problem in askInstallGoogle() dialog above
 
-    @Test
-    public void j34_with_doRemoveBrothersDialog_multipleScheduled__whenProblemsNotFixed__allShow() {
-        throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
+
+        // 1. should SHOW
+        viewWithTextId(R.string.dialog_really_quit).check(matches(isDisplayed()));
+        viewWithTextId(R.string.button_dont_quit).perform(click());
+
+        // 2. should SHOW
+        viewWithText(GOOGLE_MISSING.dialogTxt).check(matches(isDisplayed()));
+        viewWithTextId(R.string.dialog_button_cancel).perform(click());
+
+        // 3. should SHOW
+        viewWithText(PERMISSIONS_ANY_OFF.dialogTxt).check(matches(isDisplayed()));
+        viewWithTextId(R.string.dialog_button_cancel).perform(click());
+
+        // 4 should SHOW
+        viewWithText(GOOGLE_MISSING.dialogTxt).check(matches(isDisplayed()));
+        viewWithTextId(R.string.dialog_button_cancel).perform(click());
+
+        // 5. should SHOW
+        viewWithTextId(R.string.dialog_problems_server_out).check(matches(isDisplayed()));
+        viewWithTextId(R.string.dialog_button_cancel).perform(click());
+
+        // 6. should SHOW
+        viewWithText(GOOGLE_MISSING.dialogTxt).check(matches(isDisplayed()));
+        viewWithTextId(R.string.dialog_button_fix_problem).perform(click());
+
+        // 7. should SHOW
+        viewWithTextId(R.string.dialog_problems_server_ok).check(isShowing());
     }
 
 
@@ -210,5 +363,13 @@ public class DialogsTest_DialogQueue extends DialogsTestBase {
     @Test
     public void l38_whenMultiProblemIsShowing_andOtherThreadFixesProblem__theDialogReturns_lessTheProblem() {
         throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
+    }
+
+
+    // ============================================================================================
+    private void tapFixProblem(EProblem problem) {
+        viewWithProblem(problem).perform(click());
+        verify(problemFixerSpy, times(1)).fix(eq(problem));
+        viewWithProblem(problem).check(doesNotExist());
     }
 }

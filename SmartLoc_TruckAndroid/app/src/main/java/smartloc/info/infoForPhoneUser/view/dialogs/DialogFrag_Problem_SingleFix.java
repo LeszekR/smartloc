@@ -85,7 +85,7 @@ public class DialogFrag_Problem_SingleFix extends DialogFragBase {
         boolean shouldShow = true;
 
         if (checkBeforeShow)
-            shouldShow = isProblemFixed();
+            shouldShow = !isProblemFixed();
 
         if (!shouldShow)
             // The problem no longer persists - do not show the dialog
@@ -101,6 +101,6 @@ public class DialogFrag_Problem_SingleFix extends DialogFragBase {
     }
 
     private boolean isProblemFixed() {
-        return appState.hasProblem(problem);
+        return !appState.hasProblem(problem);
     }
 }

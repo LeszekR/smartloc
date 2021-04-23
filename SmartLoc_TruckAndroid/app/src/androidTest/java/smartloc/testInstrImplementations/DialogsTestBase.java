@@ -80,6 +80,8 @@ public class DialogsTestBase {
 
         mockMain.getSharedPreferences(locStorage.sharedPrefsId, MODE_PRIVATE).edit().clear().commit();
         mockMain.getSharedPreferences(reqsStorage.sharedPrefsId, MODE_PRIVATE).edit().clear().commit();
+
+        appStateSpy.killProblemsAll();
     }
 
     protected String stringRes(int stringId) {

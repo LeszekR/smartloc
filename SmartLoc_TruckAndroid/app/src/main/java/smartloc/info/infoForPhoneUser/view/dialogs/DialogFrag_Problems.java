@@ -19,6 +19,22 @@ import smartloc.utils.debugTools.DebugSettings;
 
 import static smartloc.info.infoForPhoneUser.view.dialogs.DialogParams.addButton;
 
+/**
+ * Class creating dialog showing a list of multiple {@link EProblem}s as clickable views for the
+ * user to tap each of them and fix the problem
+ * <br><br>After each such fix the <tt>DialogFrag_Problems</tt> must return to front from
+ * {@link Dialogs#dialogQueue} LIFO style for the user to fix next problem. This is achieved in
+ * <tt>onDetach()</tt> by calling {@link DialogFrag_Problems#parentDialogCall} what schedules the
+ * same dialog {@link Dialogs#dialogQueue} FIFO, resulting in the dialog being
+ * called back immediately after the fix. At this point fresh list of {@link EProblem}s in the
+ * scope of this <tt>DialogFrag_Problems</tt> is checked immediately before showing the dialog and
+ * it is shown accordingly.
+ * <br><br>Once all the problems are fixed {@link DialogFrag_Problems} implementation
+ * with non-null {@link DialogFrag_Problems#messageAllFixedId} will show once (to tell the user that
+ * whatever was blocked by the problems is now ready to use), while implementation with <tt>null
+ * messageAllFixedId</tt> will never show again.
+ * @see Dialogs
+ */
 public class DialogFrag_Problems extends DialogFragBase {
 
     @NotNull protected final ProblemFixer problemFixer;
@@ -27,6 +43,8 @@ public class DialogFrag_Problems extends DialogFragBase {
     protected final int messageFixProblemsId;
     @Nullable private final Integer messageAllFixedId;
     @Nullable protected ProblemArr problems;
+
+    private boolean isCancel;
 
     /**
      * @param parentDialogCall    Method of {@link Dialogs} which shows this dialog. It is then passed
@@ -104,7 +122,7 @@ public class DialogFrag_Problems extends DialogFragBase {
                 getString(messageFixProblemsId))
                 .buttonYes(addButton(
                         getString(R.string.dialog_button_cancel),
-                        null))
+                        (v) -> butCancelOnClick()))
                 .build();
     }
 
@@ -150,9 +168,7 @@ public class DialogFrag_Problems extends DialogFragBase {
             dialogs.showNextDialog();
 
         else {
-            int i;
-            if (appState == null || appState.getCurrActivity() == null)
-                i = 9;
+            isCancel = false;
             super.show(
                     appState.getCurrActivity().getSupportFragmentManager(),
                     this.getClass().getSimpleName());
@@ -177,7 +193,7 @@ public class DialogFrag_Problems extends DialogFragBase {
         // Therefore this line will schedule this DialogFrag_Problems as first in Dialogs.dialogQueue ->
         // making it show again right after the fix-dialog (with new list of problems, or success
         // message, or not show at all - depending on DialogFrag_Problems implementation)
-        if (problems != null)
+        if (problems != null && !isCancel)
             parentDialogCall.run();
     }
 
@@ -187,5 +203,9 @@ public class DialogFrag_Problems extends DialogFragBase {
         } catch (Exception e) {
             e.printStackTrace();
         }
+    }
+
+    private void butCancelOnClick() {
+        isCancel = true;
     }
 }

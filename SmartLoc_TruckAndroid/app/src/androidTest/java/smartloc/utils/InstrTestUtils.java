@@ -186,14 +186,24 @@ public class InstrTestUtils {
     }
 
     public static ViewInteraction viewWithId(int viewId) {
+//        onView(withId(viewId)).check(matches(isDisplayed()));
         return onView(withId(viewId));
     }
 
     public static ViewInteraction viewWithText(String message) {
+//        onView(withText(message)).check(matches(isDisplayed()));
         return onView(withText(message));
+//        ViewInteraction viewInteraction = null;
+//        try {
+//            viewInteraction = onView(withText(message));
+//        } catch (Exception e) {
+//            throw MException.get(EInstrTestException.VIEW_NOT_FOUND, message + "\n" + e.toString() + "InstrumentedTEST");
+//        }
+//        return viewInteraction;
     }
 
     public static ViewInteraction viewWithTextId(int stringId) {
+//        onView(withText(stringId)).check(matches(isDisplayed()));
         return onView(withText(stringId));
     }
 
