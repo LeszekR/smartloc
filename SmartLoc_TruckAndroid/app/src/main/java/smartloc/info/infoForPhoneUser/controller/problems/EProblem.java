@@ -282,10 +282,16 @@ public enum EProblem {
         for (int i = 0; i < sortList.length; i++)
             sortList[i].sortOrder = i;
 
+        // If an EProblem has umbrella then this problem will never be shown in DialogFrag_Problems
+        // but its umbrella will show instead (umbrellas replace multiple problems)
+        setUmbrellas();
 
         // Problem will not be shown in ProblemArr if any of the problems in its hidingParents were found too
         // See: docs for ProblemArr
+        setHidingParentsAll();
+    }
 
+    private static void setUmbrellas() {
         // PERMISSIONS
         // ...........................................................
         PERMISSION_NET_OFF.setUmbrellaToShow(
@@ -297,8 +303,9 @@ public enum EProblem {
         PERMISSION_LOC_OFF.setUmbrellaToShow(
                 PERMISSIONS_ANY_OFF
         );
+    }
 
-
+    private static void setHidingParentsAll() {
         // STORAGE
         // ...........................................................
         PASSWORD_MISSING.setHidingParents(

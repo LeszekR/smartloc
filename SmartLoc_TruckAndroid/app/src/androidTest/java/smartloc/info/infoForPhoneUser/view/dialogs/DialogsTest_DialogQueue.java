@@ -26,11 +26,19 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.GOOGLE_MISSING;
 import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.GOOGLE_OFF;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.GPS_OFF;
 import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.NETWORK_OFF;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.ORDER_ON_TRACKING_OFF;
 import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.PERMISSIONS_ANY_OFF;
 import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.PERMISSION_CAMERA_OFF;
 import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.PERMISSION_FILES_OFF;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.PERMISSION_LOC_OFF;
 import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.PERMISSION_NET_OFF;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.RODO_DENIED;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.SIGNAL_LOST;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.SWITCH_TO_GPS;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.TRACKING_OFF;
+import static smartloc.utils.InstrTestUtils.isNotShowing;
 import static smartloc.utils.InstrTestUtils.isShowing;
 import static smartloc.utils.InstrTestUtils.makeProblemArr;
 import static smartloc.utils.InstrTestUtils.viewWithProblem;
@@ -362,6 +370,7 @@ public class DialogsTest_DialogQueue extends DialogsTestBase {
     public void l36_whenMultiThreadsScheduleDialogs_atTheSameMoment__allDialogsAreShown() {
         long timeStart = System.currentTimeMillis() + 100;
         long offset = 0;
+
         showDialogOnTime(timeStart + offset, () -> dialogsSpy.cantCopyFromUnreadOrd(), "cantCopyFromUnreadOrd");
         showDialogOnTime(timeStart + offset, () -> dialogsSpy.infoZeroCurrOrders(), "infoZeroCurrOrders");
         showDialogOnTime(timeStart + offset, () -> dialogsSpy.askDoExit(), "askDoExit");
@@ -385,7 +394,31 @@ public class DialogsTest_DialogQueue extends DialogsTestBase {
 
     @Test
     public void l38_whenMultiProblemIsShowing_andOtherThreadFixesProblem__theDialogReturns_lessTheProblem() {
-        throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
+        appStateSpy.prepProblems(makeProblemArr(
+                PERMISSION_LOC_OFF,
+                RODO_DENIED,
+                NETWORK_OFF,
+                SIGNAL_LOST,
+                ORDER_ON_TRACKING_OFF,
+                TRACKING_OFF,
+                GPS_OFF,
+                SWITCH_TO_GPS
+        ));
+
+        dialogsSpy.askEnableTracking(
+                false,
+                R.string.dialog_enable_tracking_you_have_order,
+                R.string.dialog_enable_tracking_all_fixed,
+                true,
+                null);
+
+        viewWithTextId(R.string.dialog_enable_tracking_you_have_order).check(isShowing());
+        viewWithText(NETWORK_OFF.problemListTxt).check(isShowing());
+
+        problemFixerSpy.fix(PERMISSION_LOC_OFF);
+        viewWithText(RODO_DENIED.problemListTxt).perform(click());
+
+        viewWithText(NETWORK_OFF.problemListTxt).check(isNotShowing());
     }
 
 

@@ -42,6 +42,7 @@ import static org.hamcrest.Matchers.allOf;
 import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.instanceOf;
 import static org.hamcrest.Matchers.is;
+import static org.hamcrest.Matchers.not;
 
 
 /**
@@ -214,6 +215,11 @@ public class InstrTestUtils {
     @NotNull
     public static ViewAssertion isShowing() {
         return matches(isDisplayed());
+    }
+
+    @NotNull
+    public static ViewAssertion isNotShowing() {
+        return matches(not(isDisplayed()));
     }
 
     public static void selectSpinnerInDialog(int spinnerId, String selectText) {

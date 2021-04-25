@@ -219,7 +219,8 @@ public class ActvDebug extends BaseActivity {
     public void buttonEnableTrackingHasStopClick(View view) {
 
         dialogs.askEnableTracking(
-                false, R.string.dialog_enable_tracking_you_have_order,
+                false,
+                R.string.dialog_enable_tracking_you_have_order,
                 R.string.dialog_enable_tracking_all_fixed,
                 true,
                 makeProblemArr(
@@ -234,7 +235,8 @@ public class ActvDebug extends BaseActivity {
                 ));
 
         dialogs.askEnableTracking(
-                false, R.string.dialog_enable_tracking_wont_start_until_fix,
+                false,
+                R.string.dialog_enable_tracking_wont_start_until_fix,
                 R.string.dialog_enable_tracking_all_fixed,
                 true,
                 makeProblemArr(
