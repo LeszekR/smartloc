@@ -24,12 +24,12 @@ public abstract class WaitingThread extends Thread {
 
     private final String TAG = "WaitingThread";
 
-    private final int TIMEOUT_NsMs_THRESHOLD = 50;
-    final int INTERVAL_NsMs_THRESHOLD = 100;
+    private final long TIMEOUT_NsMs_THRESHOLD = 50 * 1000000;   // 50 milliseconds
+//    private final long INTERVAL_NsMs_THRESHOLD = 100 * 1000000;
 
-    private int delay = 0;
-    private int interval = INTERVAL_NsMs_THRESHOLD;
-    private int timeout = 2000;
+    private long delayNs = 0;
+    private long intervalNs = 100 * 1000000;        //  100 milliseconds
+    private long timeoutNs = 2000 * 1000000;        // 2000 milliseconds
     private boolean result;
     private boolean throwOnFail = false;
     private long threadId = -1;
@@ -48,7 +48,12 @@ public abstract class WaitingThread extends Thread {
     public abstract boolean task();
 
 
-    // TODO docs
+    /**
+     * Sets flag {@link WaitingThread#keepRunning}<tt>=true</tt>. This flag controls the thread
+     * running. Once set to <tt>false</tt> the <tt>Thread.run()</tt> will be stopped.
+     * <br><br>
+     * Then it calls <tt>super.start()</tt>
+     */
     @Override
     public void start() {
         keepRunning = true;
@@ -108,14 +113,22 @@ public abstract class WaitingThread extends Thread {
     }
 
 
-    // TODO docs
+    /**
+     * Sets flag {@link WaitingThread#keepRunning}<tt>=false</tt>. This flag controls the thread
+     * running. Once set to <tt>false</tt> the <tt>Thread.run()</tt> will be stopped.
+     */
     public void stopRun() {
         UtilStatic.logNamePid(TAG, "[" + threadId + "]       ### THREAD-KILL ###");
         keepRunning = false;
     }
 
 
-    // TODO docs
+    /**
+     * @param throwOnFail if <tt>true</tt>: then if {@link WaitingThread#task()} still never returned
+     *                    <tt>true</tt> while {@link WaitingThread#threadJoin()} is called then
+     *                    <tt>threadJoin()</tt> throws <tt>RuntimeException</tt>,
+     *                    <br><tt>false</tt>: does not throw if <tt>task()</tt> never succeeded.
+     */
     public void setThrowOnFail(boolean throwOnFail) {
         this.throwOnFail = throwOnFail;
     }
@@ -129,53 +142,88 @@ public abstract class WaitingThread extends Thread {
 
 
     /**
-     * @param delay time in milliseconds by which <code>{@link WaitingThread}</code> will delay its
-     *              first call to its <code>task()</code>
-     *              <br><br>
-     *              COMMENT:
-     *              <br>stackoverflow.com/questions/11498585/how-to-suspend-a-java-thread-for-a-small-period-of-time-like-100-nanoseconds
-     *              <br>
-     *              The granularity of sleeps is generally bound by the thread scheduler's interrupt period.
-     *              In Linux, this interrupt period is generally 1ms in recent kernels.
-     *              In Windows, the scheduler's interrupt period is normally around 10 or 15 milliseconds.
-     *              <br><br>
-     *              LR: experimentally established minimum on LR's laptop = {@link WaitingThread#TIMEOUT_NsMs_THRESHOLD} ms
-     */
-    public WaitingThread(int delay) {
-        super();
-        checkMsMinimum("delay", delay, true);
-        this.delay = delay;
-    }
-
-
-    /**
-     * @param delay   time in milliseconds by which <code>{@link WaitingThread}</code> will delay its
+     * @param delayMs time in milliseconds by which <code>{@link WaitingThread}</code> will delay its
      *                first call to its <code>task()</code>
-     * @param timeout time in milliseconds after wchich loop repeating <code>task()</code>
-     *                (called in <code>Thread.run()</code>) will terminate
-     *                regardless of the <colde>task()</colde> result
+     *                <br><br>
+     *                COMMENT:
+     *                <br>stackoverflow.com/questions/11498585/how-to-suspend-a-java-thread-for-a-small-period-of-time-like-100-nanoseconds
+     *                <br>
+     *                The granularity of sleeps is generally bound by the thread scheduler's interrupt period.
+     *                In Linux, this interrupt period is generally 1ms in recent kernels.
+     *                In Windows, the scheduler's interrupt period is normally around 10 or 15 milliseconds.
+     *                <br><br>
+     *                LR: experimentally established minimum on LR's laptop = {@link WaitingThread#TIMEOUT_NsMs_THRESHOLD} ms
      */
-    public WaitingThread(int delay, int timeout) {
-        this(delay);
-        this.timeout = timeout;
-        checkIntervalFitsTimeout(timeout, interval);
+    public WaitingThread(int delayMs) {
+        super();
+        delayNs = delayMs * 1000000;
+        intervalNs = delayNs / 2;
+        checkWarnBusyWait("delay", delayNs, true);
     }
 
 
     /**
-     * @param delay    time in milliseconds by which <code>{@link WaitingThread}</code> will delay its
-     *                 first call to its <code>task()</code>
-     * @param timeout  time in milliseconds after wchich loop repeating <code>task()</code>
-     *                 (called in <code>Thread.run()</code>) will terminate
-     *                 regardless of the <colde>task()</colde> result
-     * @param interval interval in milliseconds between repeating the call to <code>task()</code>
+     * @param delayMs   time in milliseconds by which <code>{@link WaitingThread}</code> will delay its
+     *                  first call to its <code>task()</code>
+     * @param timeoutMs time in milliseconds after wchich loop repeating <code>task()</code>
+     *                  (called in <code>Thread.run()</code>) will terminate
+     *                  regardless of the <colde>task()</colde> result
      */
-    public WaitingThread(int delay, int timeout, int interval) {
-        this(delay);
-        this.timeout = timeout;
-        this.interval = interval;
-        checkMsMinimum("interval", interval, false);
-        checkIntervalFitsTimeout(timeout, interval);
+    public WaitingThread(int delayMs, int timeoutMs) {
+        this(delayMs);
+        timeoutNs = timeoutMs * 1000000;
+        throwOnIntervalGreaterThanTimeout(timeoutNs, intervalNs);
+    }
+
+    /**
+     * Here {@link WaitingThread#intervalNs} is always 0 - making
+     *
+     * @param endTimeMs  system time in NANOseconds at wchich loop repeating <code>task()</code>
+     *                   (called in <code>Thread.run()</code>) will terminate
+     *                   regardless of the <colde>task()</colde> result
+     * @param intervalMs <ul>
+     *                   <li> if set to 0 this <tt>WaitingThread</tt> wil use busy-wait in its sleeps;
+     *                   use zero-interval ONLY IN TESTS and with caution, busy-wait should be avoided;
+     *                   this possibility is designed to make tests run things at maximally precise moment
+     *                   in time - e.g. parallel call of the same method from multiple threads,
+     *                   </li>
+     *                   <li>
+     *                   can be a fraction of ms - <tt>WaitingThread</tt> will wait this fraction
+     *                   following ns granularity.
+     *                   </li>
+     *                   </ul>
+     */
+    public WaitingThread(final long endTimeMs, final double intervalMs) {
+        super();
+
+        delayNs = 0;
+        intervalNs = (long) Math.max(intervalMs * 1000000, 0);
+
+        long startNs = System.nanoTime();
+        long endNs = endTimeMs * 1000000;
+        if (endNs <= startNs)
+            throw new RuntimeException("WaitingThread endTime already passed - endTime: " + endTimeMs + ", currentTime: " + startNs);
+        timeoutNs = endNs - startNs;
+
+        throwOnIntervalGreaterThanTimeout(timeoutNs, intervalNs);
+        checkWarnBusyWait("interval", intervalNs, true);
+    }
+
+
+    /**
+     * @param delayMs     time in milliseconds by which <code>{@link WaitingThread}</code> will delay its
+     *                  first call to its <code>task()</code>
+     * @param timeoutMs time in milliseconds after wchich loop repeating <code>task()</code>
+     *                  (called in <code>Thread.run()</code>) will terminate
+     *                  regardless of the <colde>task()</colde> result
+     * @param intervalMs  interval in milliseconds between repeating the call to <code>task()</code>
+     */
+    public WaitingThread(int delayMs, int timeoutMs, int intervalMs) {
+        this(delayMs);
+        this.timeoutNs = timeoutMs * 1000000;
+        this.intervalNs = intervalMs * 1000000;
+        throwOnIntervalGreaterThanTimeout(timeoutNs, intervalNs);
+        checkWarnBusyWait("interval", intervalNs, false);
     }
 
 
@@ -192,14 +240,14 @@ public abstract class WaitingThread extends Thread {
         threadId = Thread.currentThread().getId();
         result = false;
 
-        int timeLeft = timeout;
+        long timeLeftNs = timeoutNs;
 
-        if (delay > 0)
-            doSleep(delay);
+        if (delayNs > 0)
+            doSleepNanoSecs(delayNs);
 
-        while (timeLeft > 0 && !result && keepRunning) {
-            doSleep(interval);
-            timeLeft -= interval;
+        while (timeLeftNs > 0 && !result && keepRunning) {
+            doSleepNanoSecs(intervalNs);
+            timeLeftNs -= intervalNs;
             result = task();
         }
     }
@@ -220,38 +268,39 @@ public abstract class WaitingThread extends Thread {
      * In Linux, this interrupt period is generally 1ms in recent kernels.
      * In Windows, the scheduler's interrupt period is normally around 10 or 15 milliseconds
      * <br><br>
-     * Here experimentally established minimum: {@link WaitingThread#TIMEOUT_NsMs_THRESHOLD} ms.
-     * Therefore below this threshold we use busy-wait.
+     * Here we use minimum: {@link WaitingThread#TIMEOUT_NsMs_THRESHOLD} ms - established
+     * experimentally for LR P17 machine as approx granularity of the machine's sleeps.
+     * Below this threshold we use busy-wait.
      */
-    private void doSleep(int waitMs) {
+    private void doSleepNanoSecs(long waitNs) {
         try {
-            if (waitMs >= TIMEOUT_NsMs_THRESHOLD && interval >= INTERVAL_NsMs_THRESHOLD)
-                sleep(waitMs);
+            if (waitNs >= TIMEOUT_NsMs_THRESHOLD)
+                sleep(waitNs / 1000000);
             else {
                 // CAREFUL! this is busy-waiting, use only when necessary
                 long startNs = System.nanoTime();
-                while (System.nanoTime() - startNs < waitMs * 1000000) ;
+                while (System.nanoTime() - startNs < waitNs) ;
             }
         } catch (InterruptedException e) {
             e.printStackTrace();
         }
     }
 
-    private void checkMsMinimum(String paramName, int waitMs, boolean zeroIsOk) {
-        if (!(waitMs == 0 && zeroIsOk) && waitMs < TIMEOUT_NsMs_THRESHOLD) {
-            interval = waitMs / 2;
+    private void checkWarnBusyWait(String paramName, long waitNs, boolean zeroIsOk) {
+        if (!(waitNs == 0 && zeroIsOk) && waitNs < TIMEOUT_NsMs_THRESHOLD) {
+//            interval = waitNs / 2;
             System.out.println(String.format(Locale.getDefault(),
-                    "WARNING => %s: %d ms => WaitingThread uses BUSY-WAIT for less than " + TIMEOUT_NsMs_THRESHOLD + " ms! <=",
-                    paramName, waitMs));
+                    "WARNING => %s: %f ms => WaitingThread uses BUSY-WAIT for less than " + TIMEOUT_NsMs_THRESHOLD / 1000000 + " ms! <=",
+                    paramName, waitNs / 1000000.0));
         }
     }
 
-    private void checkIntervalFitsTimeout(int timeout, int interval) {
-        if (timeout < interval) {
-            interval = timeout / 2;
+    private void throwOnIntervalGreaterThanTimeout(long timeoutNs, long intervalNs) {
+        if (timeoutNs < intervalNs) {
+//            intervalNs = timeoutNs / 2;
             throw new RuntimeException(String.format(Locale.getDefault(),
-                    "WaitingThread: timeout (%d) is smaller than interval (%d).",
-                    timeout, interval));
+                    "WaitingThread: timeoutNs (%d) is smaller than intervalNs (%d).",
+                    timeoutNs, intervalNs));
         }
     }
 

@@ -1,11 +1,14 @@
 package smartloc.info.infoForPhoneUser.view.dialogs;
 
+import org.jetbrains.annotations.NotNull;
 import org.junit.Ignore;
 import org.junit.Test;
 
+import lombok.AllArgsConstructor;
 import smartloc.exceptions.MException;
 import smartloc.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.testInstrImplementations.DialogsTestBase;
+import smartloc.test_helpers.waiting_counters.WaitingThread;
 import smartloc.truckPhone.R;
 import smartloc.utils.EInstrTestException;
 
@@ -357,7 +360,27 @@ public class DialogsTest_DialogQueue extends DialogsTestBase {
     // =============================================================================================
     @Test
     public void l36_whenMultiThreadsScheduleDialogs_atTheSameMoment__allDialogsAreShown() {
-        throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
+        long timeStart = System.currentTimeMillis() + 100;
+        long offset = 0;
+        showDialogOnTime(timeStart + offset, () -> dialogsSpy.cantCopyFromUnreadOrd(), "cantCopyFromUnreadOrd");
+        showDialogOnTime(timeStart + offset, () -> dialogsSpy.infoZeroCurrOrders(), "infoZeroCurrOrders");
+        showDialogOnTime(timeStart + offset, () -> dialogsSpy.askDoExit(), "askDoExit");
+
+        assertTrue(checkDialogShowing(
+                new DialogShowCheck(R.string.dialog_info_cant_copy_unread_order, R.string.dialog_button_ok),
+                new DialogShowCheck(R.string.dialog_info_zero_curr_orders, R.string.dialog_button_ok),
+                new DialogShowCheck(R.string.button_dont_quit, R.string.button_dont_quit)
+        ));
+        assertTrue(checkDialogShowing(
+                new DialogShowCheck(R.string.dialog_info_cant_copy_unread_order, R.string.dialog_button_ok),
+                new DialogShowCheck(R.string.dialog_info_zero_curr_orders, R.string.dialog_button_ok),
+                new DialogShowCheck(R.string.button_dont_quit, R.string.button_dont_quit)
+        ));
+        assertTrue(checkDialogShowing(
+                new DialogShowCheck(R.string.dialog_info_cant_copy_unread_order, R.string.dialog_button_ok),
+                new DialogShowCheck(R.string.dialog_info_zero_curr_orders, R.string.dialog_button_ok),
+                new DialogShowCheck(R.string.button_dont_quit, R.string.button_dont_quit)
+        ));
     }
 
     @Test
@@ -371,5 +394,39 @@ public class DialogsTest_DialogQueue extends DialogsTestBase {
         viewWithProblem(problem).perform(click());
         verify(problemFixerSpy, times(1)).fix(eq(problem));
         viewWithProblem(problem).check(doesNotExist());
+    }
+
+    private void showDialogOnTime(long timestamp, @NotNull Runnable dialogRun, @NotNull String dialogName) {
+        if (timestamp <= System.currentTimeMillis())
+            throw new RuntimeException("Too short time for showing: " + dialogName);
+
+        WaitingThread waitingThread = new WaitingThread(timestamp, 1.0) {
+            public boolean task() {
+                return true;
+            }
+        };
+        waitingThread.start();
+        waitingThread.threadJoin();
+        new Thread(dialogRun).start();
+    }
+
+    private boolean checkDialogShowing(DialogShowCheck... dialogShowChecks) {
+        for (DialogShowCheck dialog : dialogShowChecks)
+            try {
+                viewWithTextId(dialog.textId).check(isShowing());
+                viewWithTextId(dialog.buttonId).perform(click());
+                // if we got past this line then the dialog is showing;
+                return true;
+            } catch (Exception e) {
+                // dialog is not showing, try next one
+            }
+
+        return false;
+    }
+
+    @AllArgsConstructor
+    private static class DialogShowCheck {
+        final int textId;
+        final int buttonId;
     }
 }
