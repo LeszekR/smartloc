@@ -25,12 +25,14 @@ public abstract class WaitingThread extends Thread {
 
     private final String TAG = "WaitingThread";
 
-    private final long TIMEOUT_NsMs_THRESHOLD = 50 * 1000000;   // 50 milliseconds
-//    private final long INTERVAL_NsMs_THRESHOLD = 100 * 1000000;
+    private final long MS_NS_MULTIP = 1000000;
+    private final long TIMEOUT_NsMs_THRESHOLD = 50 * MS_NS_MULTIP;   // 50 milliseconds
+//    private final long INTERVAL_NsMs_THRESHOLD = 100 * MS_NS_MULTIP;
+    
 
     private long delayNs = 0;
-    private long intervalNs = 100 * 1000000;        //  100 milliseconds
-    private long timeoutNs = 2000 * 1000000;        // 2000 milliseconds
+    private long intervalNs = 100 * MS_NS_MULTIP;        //  100 milliseconds
+    private long timeoutNs = 2000 * MS_NS_MULTIP;        // 2000 milliseconds
     private boolean result;
     private boolean throwOnFail = false;
     private long threadId = -1;
@@ -158,7 +160,7 @@ public abstract class WaitingThread extends Thread {
      */
     public WaitingThread(int delayMs) {
         super();
-        delayNs = delayMs * 1000000;
+        delayNs = delayMs * MS_NS_MULTIP;
         intervalNs = delayNs / 2;
         checkWarnBusyWait("delay", delayNs, true);
     }
@@ -173,8 +175,8 @@ public abstract class WaitingThread extends Thread {
      */
     public WaitingThread(int delayMs, int timeoutMs) {
         this(delayMs);
-        timeoutNs = timeoutMs * 1000000;
-        throwOnIntervalGreaterThanTimeout(timeoutNs, intervalNs);
+        timeoutNs = timeoutMs * MS_NS_MULTIP;
+        intervalNs = Math.min(50000000L, timeoutNs / 10L);
     }
 
     /**
@@ -199,10 +201,10 @@ public abstract class WaitingThread extends Thread {
         super();
 
         delayNs = 0;
-        intervalNs = (long) Math.max(intervalMs * 1000000, 0);
+        intervalNs = (long) Math.max(intervalMs * MS_NS_MULTIP, 0);
 
         long startNs = System.nanoTime();
-        long endNs = endTimeMs * 1000000;
+        long endNs = endTimeMs * MS_NS_MULTIP;
         if (endNs <= startNs)
             throw new RuntimeException("WaitingThread endTime already passed - endTime: " + endTimeMs + ", currentTime: " + startNs);
         timeoutNs = endNs - startNs;
@@ -222,8 +224,8 @@ public abstract class WaitingThread extends Thread {
      */
     public WaitingThread(int delayMs, int timeoutMs, int intervalMs) {
         this(delayMs);
-        this.timeoutNs = timeoutMs * 1000000;
-        this.intervalNs = intervalMs * 1000000;
+        this.timeoutNs = timeoutMs * MS_NS_MULTIP;
+        this.intervalNs = intervalMs * MS_NS_MULTIP;
         throwOnIntervalGreaterThanTimeout(timeoutNs, intervalNs);
         checkWarnBusyWait("interval", intervalNs, false);
     }
@@ -278,9 +280,12 @@ public abstract class WaitingThread extends Thread {
      * Below this threshold we use busy-wait.
      */
     private void doSleepNanoSecs(long waitNs) {
+        if (waitNs == 0)
+            return;
+
         try {
             if (waitNs >= TIMEOUT_NsMs_THRESHOLD)
-                sleep(waitNs / 1000000);
+                sleep(waitNs / MS_NS_MULTIP);
             else {
                 // CAREFUL! this is busy-waiting, use only when necessary
                 long startNs = System.nanoTime();
@@ -293,10 +298,10 @@ public abstract class WaitingThread extends Thread {
 
     private void checkWarnBusyWait(String paramName, long waitNs, boolean zeroIsOk) {
         if (!(waitNs == 0 && zeroIsOk) && waitNs < TIMEOUT_NsMs_THRESHOLD) {
-//            interval = waitNs / 2;
+//            intervalNs = waitNs / 2;
             System.out.println(String.format(Locale.getDefault(),
-                    "WARNING => %s: %f ms => WaitingThread uses BUSY-WAIT for less than " + TIMEOUT_NsMs_THRESHOLD / 1000000 + " ms! <=",
-                    paramName, waitNs / 1000000.0));
+                    "WARNING => %s: %f ms => WaitingThread uses BUSY-WAIT for less than " + TIMEOUT_NsMs_THRESHOLD / MS_NS_MULTIP + " ms! <=",
+                    paramName, waitNs / MS_NS_MULTIP * 1.0));
         }
     }
 

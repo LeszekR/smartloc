@@ -218,7 +218,7 @@ public class DialogsTest_AllDialogs extends DialogsTestBase {
 
         // prepare app with tracking disabled
         locStorage.setTrackingEnabled(false);
-        mainThread(() -> appGraph.info().askTrackingUpdateStatus(false, "", null, false));
+        mainThread(() -> appGraph.info().askTrackingUpdateStatus("", null, false));
         assertFalse(appStateSpy.isTrackingOn());
         assertFalse(notificationsSpy.isShowing(R.id.notif_tracking_on));
         viewWithId(R.id.button_tracking).check(matches(matchesBackgroundColor(R.color.background_button_tracking_off)));
@@ -304,7 +304,7 @@ public class DialogsTest_AllDialogs extends DialogsTestBase {
 
         // prepare app with tracking disabled
         locStorage.setTrackingEnabled(true);
-        mainThread(() -> appGraph.info().askTrackingUpdateStatus(true, "", null, false));
+        mainThread(() -> appGraph.info().askTrackingUpdateStatus("", null, false));
         assertTrue(appStateSpy.isTrackingOn());
         assertTrue(notificationsSpy.isShowing(R.id.notif_tracking_on));
         viewWithId(R.id.button_tracking).check(matches(matchesBackgroundColor(R.color.background_button_tracking_on)));

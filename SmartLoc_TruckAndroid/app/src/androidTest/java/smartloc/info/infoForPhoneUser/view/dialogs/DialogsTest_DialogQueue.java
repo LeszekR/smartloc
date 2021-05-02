@@ -9,6 +9,7 @@ import smartloc.exceptions.MException;
 import smartloc.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.testInstrImplementations.DialogsTestBase;
 import smartloc.test_helpers.waiting_counters.WaitingThread;
+import smartloc.test_helpers.waiting_counters.WaitingUtils;
 import smartloc.truckPhone.R;
 import smartloc.utils.EInstrTestException;
 
@@ -223,13 +224,13 @@ public class DialogsTest_DialogQueue extends DialogsTestBase {
         ));
         dialogsSpy.askEnableAuth(null);
 
-        viewWithTextId(R.string.dialog_problems_auth).check(matches(isDisplayed()));
+        viewWithTextId(R.string.dialog_problems_auth).check(isShowing());
         tapFixProblem(PERMISSIONS_ANY_OFF);
 
-        viewWithTextId(R.string.dialog_problems_auth).check(matches(isDisplayed()));
+        viewWithTextId(R.string.dialog_problems_auth).check(isShowing());
         tapFixProblem(NETWORK_OFF);
 
-        viewWithTextId(R.string.dialog_problems_auth_ok).check(matches(isDisplayed()));
+        viewWithTextId(R.string.dialog_problems_auth_ok).check(isShowing());
         viewWithTextId(R.string.dialog_button_ok).perform(click());
 
         onView(withText(R.string.dialog_problems_auth)).check(doesNotExist());
@@ -391,7 +392,6 @@ public class DialogsTest_DialogQueue extends DialogsTestBase {
         ));
     }
 
-    @Ignore
     @Test
     public void l38_whenMultiProblemIsShowing_andOtherThreadFixesProblem__theDialogReturns_lessTheProblem() {
         appStateSpy.prepProblems(makeProblemArr(
@@ -414,12 +414,14 @@ public class DialogsTest_DialogQueue extends DialogsTestBase {
         viewWithTextId(R.string.dialog_enable_tracking_you_have_order).check(isShowing());
         viewWithText(PERMISSIONS_ANY_OFF.problemListTxt).check(isShowing());
 
-//        WaitingUtils.justStartWaiting(100, () -> problemFixerSpy.fix(PERMISSION_LOC_OFF)).start();
-//        WaitingUtils.justBlockAndWait(150, 25);
+        // Other thread fixes the problem
+        WaitingThread waitingThread = WaitingUtils.justStartWaiting(200);
+        new Thread(() -> problemFixerSpy.fix(PERMISSION_LOC_OFF)).start();
+        waitingThread.threadJoin();
 
+        // The user clicks anything - the problem fixed in other thread is gone
         viewWithText(RODO_DENIED.problemListTxt).perform(click());
-
-//        viewWithText(PERMISSIONS_ANY_OFF.problemListTxt).check(doesNotExist());
+        viewWithText(PERMISSIONS_ANY_OFF.problemListTxt).check(doesNotExist());
         viewWithTextId(R.string.dialog_button_cancel).perform(click());
     }
 

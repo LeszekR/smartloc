@@ -25,29 +25,34 @@ public class SpyProblemFixer extends ProblemFixer {
 
 
     public void fix(EProblem problem) {
-        super.fix(problem);
 
-
-    // TESTS ONLY! The user cannot solve those
+        // TESTS ONLY! The user cannot solve those
         switch (problem) {
 
             // SERVER AND CONNECTIVITY
             case HTTP_CONN_TIMEOUT:
                 // user cannot fix it from within the app
-                 fix_CONN_TIMEOUT();
+                fix_CONN_TIMEOUT();
                 break;
             case HTTP_SERV_NOT_FOUND:
                 // user cannot fix it from within the app
-                 fix_SERV_NOT_FOUND();
+                fix_SERV_NOT_FOUND();
                 break;
             case SERV_INTERNAL_ERR:
                 // user cannot fix it from within the app
-                 fix_SERV_INTERNAL_ERR();
+                fix_SERV_INTERNAL_ERR();
                 break;
             case SERV_ACTIVATE_WINDOW_EXPIRED:
                 // user cannot fix it from within the app
-                 fix_ACTIV_WINDOW_EXPIRED();
+                fix_ACTIV_WINDOW_EXPIRED();
                 break;
+            case PERMISSION_LOC_OFF:
+                spyAppState.killProblem(EProblem.PERMISSION_LOC_OFF);
+                break;
+
+            // REGULAR PROBLEMS - the user CAN solve those
+            default:
+                super.fix(problem);
         }
     }
 

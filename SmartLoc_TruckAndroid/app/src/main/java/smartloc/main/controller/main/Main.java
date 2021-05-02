@@ -330,13 +330,14 @@ public class Main extends Application implements Application.ActivityLifecycleCa
         // if yes - activates tracking.
 //        locActivator.update();
 
-        // Checks if we have server-access password; if not - requests a new one from the server.
-        // First however checks if enough time passed from the last try.
-        authenticationChecker.update();
+        // In the absence of net this stops instrumented test classes from finish - the app tries
+//        // Checks if we have server-access password; if not - requests a new one from the server.
+//        // First however checks if enough time passed from the last try.
+//        authenticationChecker.update();
 
-        // If there are any packets waiting for sending in MainStorage - tries to send them all.
-        // First however checks if enough time passed from the last try.
-        sender.update();
+//        // If there are any packets waiting for sending in MainStorage - tries to send them all.
+//        // First however checks if enough time passed from the last try.
+//        sender.update();
     }
 
 
@@ -394,9 +395,11 @@ public class Main extends Application implements Application.ActivityLifecycleCa
 //            }
 //        }
 
-        // FIREBASE
-        if (!appState.isGoogleOn())
-            provideGooglePlayServices(activity);
+        // In the absence of net this stops instrumented test classes from finish - the app tries
+        // for 1 min to get Firebase token
+//        // FIREBASE
+//        if (!appState.isGoogleOn())
+//            provideGooglePlayServices(activity);
 
 
         // All ok - do not wait any longer

@@ -88,7 +88,7 @@ public class WaitingUtils {
         return justStartWaiting(timeoutMs, null, null);
     }
 
-    public static WaitingThread justStartWaiting(int timeoutMs, @NotNull Runnable runAtTheEnd) {
+    public static WaitingThread waitAndRun(int timeoutMs, @NotNull Runnable runAtTheEnd) {
         return justStartWaiting(timeoutMs, null, runAtTheEnd);
     }
 
@@ -115,7 +115,7 @@ public class WaitingUtils {
             waitingThread.setRunAtTheEnd(runAtTheEnd);
 
         // TODO remove after tests
-        MyLog.d(TAG, "justStartWaiting() Start: " + getTimeMs() + ", (wait: " + timeoutMs + ")");
+        MyLog.d(TAG, "waitAndRun() Start: " + getTimeMs() + ", (wait: " + timeoutMs + ")");
 
         waitingThread.start();
         return waitingThread;

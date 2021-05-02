@@ -133,6 +133,9 @@ public class ProblemFixer {
             case GOOGLE_OFF:
                 fix_GOOGLE_OFF();
                 break;
+
+            default:
+                throw MException.get(EProdException.SWITCH_MISSING_CASE, problem.name());
         }
     }
 
@@ -268,7 +271,7 @@ public class ProblemFixer {
 
     // TRACKING
     protected void fix_TRACKING_OFF() {
-        info.askTrackingUpdateStatus(true, "", null, false);
+        info.askTrackingUpdateStatus("", null, false);
 //        if (!appState.isAppVisible()) {
 //            Intent intent = main.getPackageManager().getLaunchIntentForPackage("smartloc.truckPhone")
 //                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);

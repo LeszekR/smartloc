@@ -198,28 +198,19 @@ public class Info {
     /**
      * TODO: implement properly along "Smartloc_projekt_UNKNOWN/track_status"
      *   remove arg "trackActive"
-     * @param trackActive ONLY MOCKING TRUE ACTION
      */
-    public void askTrackingUpdateStatus(boolean trackActive, String txt, ProblemArr problems, boolean buttStop) {
+    public void askTrackingUpdateStatus(String txt, ProblemArr problems, boolean buttStop) {
         // TODO replace temp mock with full implementation
-        if (trackActive)
-            notifications.showTrackingOn();
-        else
-            notifications.cancelTrackingOn();
-//        dialogs.locTrackerStart();
-
-//        // if ActvMain is on top now then update tracking button
-//        updateTrackingButton();
 
         // TODO
         //  - circular dependency dialogs-> LocActitor - set it out of constructor
         if (appState.isMainActvVisible())
             ((ActvMain) appState.getCurrActivity()).updateTrackingButton();
-//
-//        if (trackActive)
-//            notifications.showTrackingOn();
-//        else
-//            notifications.cancelTrackingOn();
+
+        if (appState.isTrackingOn())
+            notifications.showTrackingOn();
+        else
+            notifications.cancelTrackingOn();
 
         // TODO - if:
         //  - tracking is off while should be on (order under way) - ask user for turning on and solving problems.
