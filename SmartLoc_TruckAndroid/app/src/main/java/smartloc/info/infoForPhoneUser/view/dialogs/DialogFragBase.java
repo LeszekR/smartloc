@@ -10,6 +10,7 @@ import android.widget.Button;
 import android.widget.TextView;
 
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import androidx.fragment.app.DialogFragment;
 import smartloc.exceptions.EProdException;
@@ -166,7 +167,7 @@ abstract class DialogFragBase extends DialogFragment {
                 .setText(message);
     }
 
-    protected void setMyOnClickListener(Button button, View.OnClickListener listener) {
+    protected void setMyOnClickListener(@NotNull Button button, @Nullable View.OnClickListener listener) {
         button.setOnClickListener(v -> {
             if (listener != null)
                 listener.onClick(v);

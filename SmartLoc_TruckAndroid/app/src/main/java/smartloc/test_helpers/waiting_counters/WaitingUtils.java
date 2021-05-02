@@ -1,7 +1,10 @@
 package smartloc.test_helpers.waiting_counters;
 
+import org.jetbrains.annotations.NotNull;
+
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import smartloc.utils.debugTools.MyLog;
 
 import static smartloc.test_helpers.TestUtils.getTimeMs;
 
@@ -63,45 +66,56 @@ public class WaitingUtils {
         return waitForIdle(delay, timeout, interval, waiters);
     }
 
-    public static void justBlockAndWait(int waitMs, int interval) {
-        WaitingThread waitingThread = new WaitingThread(0, waitMs, interval) {
+    public static void justBlockAndWait(int waitMs, int intervalMs) {
+        WaitingThread waitingThread = new WaitingThread(0, waitMs, intervalMs) {
             public boolean task() {
                 return false;
             }
         };
         // TODO remove after tests
         long start = getTimeMs();
-        System.out.println("WaitingUtils Start: " + start);
+        MyLog.d(TAG, "justBlockAndWait() Start: " + start);
 
         waitingThread.start();
         waitingThread.threadJoin();
 
         // TODO remove after tests
         long stop = getTimeMs();
-        System.out.println("WaitingUtils Stop: " + stop + " (" + (stop - start) + ")");
+        MyLog.d(TAG, "justBlockAndWait() Stop: " + stop + " (" + (stop - start) + ")");
     }
 
     public static WaitingThread justStartWaiting(int timeoutMs) {
-        WaitingThread waitingThread = new WaitingThread(0, timeoutMs) {
-            public boolean task() {
-                return false;
-            }
-        };
-        // TODO remove after tests
-        System.out.println("WaitingUtils Start: " + getTimeMs() + ", (wait: " + timeoutMs + ")");
-
-        waitingThread.start();
-        return waitingThread;
+        return justStartWaiting(timeoutMs, null, null);
     }
 
-    public static WaitingThread justStartWaiting(int timeoutMs, int intervalMs) {
-        WaitingThread waitingThread = new WaitingThread(0, timeoutMs, intervalMs) {
-            public boolean task() {
-                return false;
-            }
-        };
+    public static WaitingThread justStartWaiting(int timeoutMs, @NotNull Runnable runAtTheEnd) {
+        return justStartWaiting(timeoutMs, null, runAtTheEnd);
+    }
+
+        public static WaitingThread justStartWaiting(int timeoutMs, int intervalMs) {
+        return justStartWaiting(timeoutMs, intervalMs, null);
+    }
+
+    public static WaitingThread justStartWaiting(int timeoutMs, int intervalMs, @Nullable Runnable runAtTheEnd) {
+        return justStartWaiting(timeoutMs, Integer.valueOf(intervalMs), null);
+    }
+
+    private static WaitingThread justStartWaiting(int timeoutMs, @Nullable Integer intervalMs, @Nullable Runnable runAtTheEnd) {
+        WaitingThread waitingThread;
+        if (intervalMs != null)
+            waitingThread = new WaitingThread(0, timeoutMs, intervalMs) {
+                public boolean task() { return false; }
+            };
+        else
+            waitingThread = new WaitingThread(0, timeoutMs) {
+                public boolean task() { return false; }
+            };
+
+        if (runAtTheEnd != null)
+            waitingThread.setRunAtTheEnd(runAtTheEnd);
+
         // TODO remove after tests
-        System.out.println("WaitingUtils Start: " + getTimeMs() + ", (wait: " + timeoutMs + ", interval: " + intervalMs + ")");
+        MyLog.d(TAG, "justStartWaiting() Start: " + getTimeMs() + ", (wait: " + timeoutMs + ")");
 
         waitingThread.start();
         return waitingThread;

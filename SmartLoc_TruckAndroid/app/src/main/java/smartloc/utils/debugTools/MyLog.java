@@ -2,6 +2,8 @@ package smartloc.utils.debugTools;
 
 import android.util.Log;
 
+import org.jetbrains.annotations.NotNull;
+
 import static smartloc.utils.debugTools.DebugSettings.debugConf;
 
 
@@ -17,27 +19,27 @@ public final class MyLog {
     //==============================================================================================
     public static void d(String logTag, String text) {
         if (check(logTag))
-            Log.d(logTag, text);
+            Log.d(logTag + getThreadName(), text);
     }
 
     public static void i(String logTag, String text) {
         if (check(logTag))
-            Log.i(logTag, text);
+            Log.i(logTag + getThreadName(), text);
     }
 
     public static void v(String logTag, String text) {
         if (check(logTag))
-            Log.v(logTag, text);
+            Log.v(logTag + getThreadName(), text);
     }
 
     public static void e(String logTag, String text) {
         if (check(logTag) || debugConf.get("AllErrors"))
-            Log.e(logTag, text);
+            Log.e(logTag + getThreadName(), text);
     }
 
     public static void e(String logTag, String text, Exception e) {
         if (check(logTag) || debugConf.get("AllErrors"))
-            Log.e(logTag, text, e);
+            Log.e(logTag + getThreadName(), text, e);
     }
 
 
@@ -49,5 +51,10 @@ public final class MyLog {
 
         Boolean doLog = debugConf.get(logTag);
         return doLog != null && doLog.booleanValue();
+    }
+
+    @NotNull
+    private static String getThreadName() {
+        return " [" + Thread.currentThread().getId() + " - " + Thread.currentThread().getName() + "]";
     }
 }

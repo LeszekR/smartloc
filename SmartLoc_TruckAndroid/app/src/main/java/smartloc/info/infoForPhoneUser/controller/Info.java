@@ -201,7 +201,7 @@ public class Info {
      */
     public void askTrackingUpdateStatus(boolean trackActive, String txt, ProblemArr problems, boolean buttStop) {
         // TODO replace temp mock with full implementation
-        dialogs.locTrackerStart();
+//        dialogs.locTrackerStart();
 
 //        // if ActvMain is on top now then update tracking button
 //        updateTrackingButton();

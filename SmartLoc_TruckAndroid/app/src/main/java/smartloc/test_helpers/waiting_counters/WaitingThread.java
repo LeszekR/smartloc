@@ -2,6 +2,7 @@ package smartloc.test_helpers.waiting_counters;
 
 import java.util.Locale;
 
+import lombok.Setter;
 import smartloc.exceptions.MException;
 import smartloc.globals.utils.UtilStatic;
 
@@ -34,6 +35,7 @@ public abstract class WaitingThread extends Thread {
     private boolean throwOnFail = false;
     private long threadId = -1;
     private boolean keepRunning = true;
+    @Setter private Runnable runAtTheEnd = null;
 
 
     // API
@@ -211,12 +213,12 @@ public abstract class WaitingThread extends Thread {
 
 
     /**
-     * @param delayMs     time in milliseconds by which <code>{@link WaitingThread}</code> will delay its
-     *                  first call to its <code>task()</code>
-     * @param timeoutMs time in milliseconds after wchich loop repeating <code>task()</code>
-     *                  (called in <code>Thread.run()</code>) will terminate
-     *                  regardless of the <colde>task()</colde> result
-     * @param intervalMs  interval in milliseconds between repeating the call to <code>task()</code>
+     * @param delayMs    time in milliseconds by which <code>{@link WaitingThread}</code> will delay its
+     *                   first call to its <code>task()</code>
+     * @param timeoutMs  time in milliseconds after wchich loop repeating <code>task()</code>
+     *                   (called in <code>Thread.run()</code>) will terminate
+     *                   regardless of the <colde>task()</colde> result
+     * @param intervalMs interval in milliseconds between repeating the call to <code>task()</code>
      */
     public WaitingThread(int delayMs, int timeoutMs, int intervalMs) {
         this(delayMs);
@@ -250,6 +252,9 @@ public abstract class WaitingThread extends Thread {
             timeLeftNs -= intervalNs;
             result = task();
         }
+
+        if (runAtTheEnd != null)
+            runAtTheEnd.run();
     }
 
 

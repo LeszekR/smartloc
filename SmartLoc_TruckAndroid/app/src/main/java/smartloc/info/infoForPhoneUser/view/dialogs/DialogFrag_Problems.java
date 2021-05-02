@@ -117,13 +117,23 @@ public class DialogFrag_Problems extends DialogFragBase {
 
     @NotNull
     protected DialogParams makeDialogParams() {
+        return getDialogParamsBuilder()
+                .build();
+    }
+
+    /**
+     * Separate method for getting <tt>DialogParamsBuilder</tt> to make it possible for inheriting
+     * classes to add buttons.
+     * @see DialogFrag_Problems_EnableTracking
+     */
+    @NotNull
+    protected DialogParams.DialogParamsBuilder getDialogParamsBuilder() {
         return DialogParams.builder(
                 R.layout.dialog_problem_multi_fix,
                 getString(messageFixProblemsId))
                 .buttonYes(addButton(
                         getString(R.string.dialog_button_cancel),
-                        (v) -> butCancelOnClick()))
-                .build();
+                        (v) -> butCancelOnClick()));
     }
 
     @Override
@@ -139,6 +149,7 @@ public class DialogFrag_Problems extends DialogFragBase {
             setMessage(view, getString(messageAllFixedId));
             view.findViewById(R.id.dialog_multi_fix_scrollview).getLayoutParams().height = 0;
             buttonYes.setText(getString(R.string.dialog_button_ok));
+//            buttonYes.setOnClickListener(null);
             setMyOnClickListener(buttonYes, null);
 
         } else {

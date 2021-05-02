@@ -89,6 +89,7 @@ public class DebugSettings {
         setConf("AllErrors", true);
         setConf("Everything", true);
         setConf("ActvDebug", true);
+        setConf("WaitingUtils", true);
 
         setConf("Main", false);
 

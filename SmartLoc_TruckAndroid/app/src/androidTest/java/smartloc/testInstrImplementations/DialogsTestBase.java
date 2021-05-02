@@ -34,7 +34,7 @@ public class DialogsTestBase {
     protected Dialogs dialogsSpy;
     protected Notifications notificationsSpy;
     protected EventReport eventReportSpy;
-    protected LocActivator locActivatorMock;
+    protected LocActivator locActivatorSpy;
     protected LocTracker locTrackerSpy;
     protected MainLoop mainLoopSpy;
 
@@ -59,7 +59,7 @@ public class DialogsTestBase {
         appStateSpy = (SpyAppState) appGraph.appState();
         problemFixerSpy = (SpyProblemFixer) appGraph.problemFixer();
         eventReportSpy = appGraph.eventReport();
-        locActivatorMock = appGraph.locActivator();
+        locActivatorSpy = appGraph.locActivator();
         dialogsSpy = appGraph.dialogs();
         notificationsSpy = appGraph.notifications();
         locTrackerSpy = appGraph.locTracker();
@@ -72,7 +72,7 @@ public class DialogsTestBase {
         reset(appStateSpy);
         reset(problemFixerSpy);
         reset(eventReportSpy);
-        reset(locActivatorMock);
+        reset(locActivatorSpy);
         reset(dialogsSpy);
         reset(notificationsSpy);
         reset(locTrackerSpy);
@@ -82,6 +82,7 @@ public class DialogsTestBase {
         mockMain.getSharedPreferences(reqsStorage.sharedPrefsId, MODE_PRIVATE).edit().clear().commit();
 
         appStateSpy.killProblemsAll();
+        int i = 0;
     }
 
     protected String stringRes(int stringId) {

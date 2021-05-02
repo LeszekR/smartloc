@@ -230,7 +230,6 @@ public class Dialogs {
     public synchronized void askEnableTracking(boolean showFirst,
                                                int messageFixProblemsId,
                                                int messageAllFixedId,
-                                               boolean butStop,
                                                @Nullable ProblemArr problems) {
 
         // We store custom elements of this dialog in reqsStorage because some problem fixes
@@ -240,9 +239,9 @@ public class Dialogs {
         // comeback, while we must not depend on RAM holding the params.
         reqsStorage.saveAskTrackingMsgId_FixProblems(messageFixProblemsId);
         reqsStorage.saveAskTrackingMsgId_AllFixed(messageAllFixedId);
-        reqsStorage.saveAskTrackingShowCancel(butStop);
+//        reqsStorage.saveAskTrackingShowCancel(butStop);
 
-        scheduleAskEnableTracking(showFirst, messageFixProblemsId, messageAllFixedId, butStop, problems);
+        scheduleAskEnableTracking(showFirst, messageFixProblemsId, messageAllFixedId, problems);
     }
 
     public void repeatAskEnableTracking() {
@@ -258,16 +257,21 @@ public class Dialogs {
         if (messageFixProblemsId == 0 || messageAllFixedId == 0)
             throw MException.get(EProdException.FAILED_TO_READ_ASK_TRACKING_MESSAGE_IDS, TAG);
 
-        scheduleAskEnableTracking(true, messageFixProblemsId, messageAllFixedId, withCancelButton, null);
+        scheduleAskEnableTracking(true, messageFixProblemsId, messageAllFixedId, null);
     }
 
     private void scheduleAskEnableTracking(boolean showFirst,
                                            Integer messageFixProblemsId,
                                            Integer messageAllFixedId,
-                                           boolean withCancelButton,
                                            @Nullable ProblemArr problems) {
-        scheduleDialog(showFirst, new DialogFrag_Problems_EnableTracking(main, appState, this,
-                problemFixer, messageFixProblemsId, messageAllFixedId, withCancelButton, problems));
+//        scheduleDialog(showFirst, new DialogFrag_Problems_EnableTracking(main, appState, this,
+//                problemFixer, messageFixProblemsId, messageAllFixedId, problems));
+        scheduleProblemMultiFix(showFirst,
+                problems,
+                messageFixProblemsId,
+                messageAllFixedId,
+                this::repeatAskEnableTracking,
+                appState::checkForTracking);
     }
 
     // ---------------------------------------------------------------------------------------------

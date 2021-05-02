@@ -163,14 +163,12 @@ public class ActvDebug extends BaseActivity {
         dialogs.askEnableTracking(
                 false, R.string.dialog_enable_tracking_you_have_order,
                 R.string.dialog_enable_tracking_all_fixed,
-                false,
                 null);
         DebugSettings.NO_PROBLEMS = false;
 
         dialogs.askEnableTracking(
                 false, R.string.dialog_enable_tracking_you_have_order,
                 R.string.dialog_enable_tracking_all_fixed,
-                false,
                 makeProblemArr(
                         PERMISSION_LOC_OFF,
                         RODO_DENIED,
@@ -185,7 +183,6 @@ public class ActvDebug extends BaseActivity {
         dialogs.askEnableTracking(
                 false, R.string.dialog_enable_tracking_wont_start_until_fix,
                 R.string.dialog_enable_tracking_all_fixed,
-                false,
                 makeProblemArr(
                         PERMISSION_LOC_OFF,
                         RODO_DENIED,
@@ -197,7 +194,6 @@ public class ActvDebug extends BaseActivity {
         dialogs.askEnableTracking(
                 false, R.string.dialog_enable_tracking_smartloc_needs_location,
                 R.string.dialog_enable_tracking_all_fixed,
-                false,
                 makeProblemArr(
                         PERMISSION_LOC_OFF,
                         RODO_DENIED,
@@ -208,7 +204,6 @@ public class ActvDebug extends BaseActivity {
         dialogs.askEnableTracking(
                 false, R.string.dialog_enable_tracking_on_but_doesnt_work,
                 R.string.dialog_enable_tracking_all_fixed,
-                false,
                 makeProblemArr(
                         TRACKING_OFF,
                         GPS_OFF,
@@ -222,7 +217,6 @@ public class ActvDebug extends BaseActivity {
                 false,
                 R.string.dialog_enable_tracking_you_have_order,
                 R.string.dialog_enable_tracking_all_fixed,
-                true,
                 makeProblemArr(
 //                        PERMISSION_LOC_OFF,
 //                        RODO_DENIED,
@@ -238,7 +232,6 @@ public class ActvDebug extends BaseActivity {
                 false,
                 R.string.dialog_enable_tracking_wont_start_until_fix,
                 R.string.dialog_enable_tracking_all_fixed,
-                true,
                 makeProblemArr(
                         PERMISSION_LOC_OFF,
                         RODO_DENIED,
@@ -250,7 +243,6 @@ public class ActvDebug extends BaseActivity {
         dialogs.askEnableTracking(
                 false, R.string.dialog_enable_tracking_smartloc_needs_location,
                 R.string.dialog_enable_tracking_all_fixed,
-                true,
                 makeProblemArr(
                         PERMISSION_LOC_OFF,
                         RODO_DENIED,
@@ -261,7 +253,6 @@ public class ActvDebug extends BaseActivity {
         dialogs.askEnableTracking(
                 false, R.string.dialog_enable_tracking_on_but_doesnt_work,
                 R.string.dialog_enable_tracking_all_fixed,
-                true,
                 makeProblemArr(
                         TRACKING_OFF,
                         GPS_OFF,
@@ -273,7 +264,6 @@ public class ActvDebug extends BaseActivity {
         dialogs.askEnableTracking(
                 true, R.string.dialog_enable_tracking_you_have_order,
                 R.string.dialog_enable_tracking_all_fixed,
-                false,
                 null);
         DebugSettings.NO_PROBLEMS = false;
     }
