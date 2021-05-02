@@ -136,7 +136,6 @@ public class DialogsTest_AllDialogs extends DialogsTestBase {
         viewWithId(R.layout.dialog_auth_progres).check(doesNotExist());
     }
 
-    // fails
     @Test
     public void infoServerStatus_allProblems() {
         appStateSpy.prepProblems(makeProblemArr(
@@ -178,7 +177,6 @@ public class DialogsTest_AllDialogs extends DialogsTestBase {
         onView(withText(R.string.dialog_button_ok)).perform(click());
     }
 
-    // fails
     @Test
     public void infoServerStatus_fewProblems() {
         appStateSpy.prepProblems(makeProblemArr(
@@ -214,7 +212,6 @@ public class DialogsTest_AllDialogs extends DialogsTestBase {
         viewWithId(R.layout.dialog_problem_multi_fix).check(doesNotExist());
     }
 
-    // fails
     @Test
     public void locTrackerStart() {
         doReturn(null).when(appStateSpy).checkForTracking();
@@ -301,8 +298,6 @@ public class DialogsTest_AllDialogs extends DialogsTestBase {
         viewWithId(R.id.button_tracking).check(matches(matchesBackgroundColor(R.color.background_button_tracking_on)));
     }
 
-
-    // fails
     @Test
     public void locTrackerStop() {
         doNothing().when(locActivatorSpy).activateAfter(anyInt(), anyInt(), anyInt());
@@ -382,25 +377,9 @@ public class DialogsTest_AllDialogs extends DialogsTestBase {
                 SWITCH_TO_GPS
         );
 
-//        // no button stop-tracking, no problems
-//        // ...........................................................
-//        appStateSpy.killProblemsAll();
-//        dialogsSpy.askEnableTracking(
-//                false,
-//                R.string.dialog_enable_tracking_smartloc_needs_location,
-//                R.string.dialog_enable_tracking_all_fixed,
-//                appStateSpy.checkForTracking());
-//        viewWithTextId(R.string.dialog_enable_tracking_smartloc_needs_location).check(doesNotExist());
-//        viewWithTextId(R.string.dialog_enable_tracking_all_fixed).check(isShowing());
-////        viewWithTextId(R.string.dialog_tracking_stop_button_stop).check(doesNotExist());
-//        viewWithTextId(R.string.dialog_button_cancel).check(doesNotExist());
-//        viewWithTextId(R.string.dialog_button_ok).perform(click());
-
 
         // with problems, clicked CANCEL
-        // // // // with button stop-tracking, with problems, clicked CANCEL
         // ...........................................................
-//        doReturn(true).when(appStateSpy).isTrackingOn();
         appStateSpy.prepProblems(problemArr);
         dialogsSpy.askEnableTracking(
                 false, R.string.dialog_enable_tracking_smartloc_needs_location,
@@ -409,45 +388,11 @@ public class DialogsTest_AllDialogs extends DialogsTestBase {
 
         viewWithTextId(R.string.dialog_enable_tracking_smartloc_needs_location).check(isShowing());
         viewWithTextId(R.string.dialog_enable_tracking_all_fixed).check(doesNotExist());
-//        viewWithTextId(R.string.dialog_enable_tracking_button_stop_tracking).check(isShowing());
         viewWithTextId(R.string.dialog_button_cancel).perform(click());
         viewWithTextId(R.string.dialog_enable_tracking_smartloc_needs_location).check(doesNotExist());
 
 
-//        // with button stop-tracking, with problems, clicked STOP TRACKING
-//        // ...........................................................
-//        appStateSpy.prepProblems(problemArr);
-//        dialogsSpy.askEnableTracking(
-//                false,
-//                R.string.dialog_enable_tracking_smartloc_needs_location,
-//                R.string.dialog_enable_tracking_all_fixed,
-//                appStateSpy.checkForTracking());
-//
-//        viewWithTextId(R.string.dialog_enable_tracking_button_stop_tracking).perform(click());
-//
-//        // dialog "Stop tracking" should open now
-//        assertTrue(dialogsSpy.getDialogShowingNow() instanceof DialogFrag_LocTrackerStop);
-//        viewWithTextId(R.string.dialog_tracking_stop_message).check(isShowing());
-//        viewWithTextId(R.string.dialog_tracking_stop_button_dont_stop).perform(click());
-//        viewWithTextId(R.string.dialog_tracking_stop_button_dont_stop).check(doesNotExist());
-//
-//        // since the user did not stop tracking dialog askEnableTracking should return
-//        viewWithTextId(R.string.dialog_enable_tracking_smartloc_needs_location).check(isShowing());
-//        viewWithTextId(R.string.dialog_enable_tracking_button_stop_tracking).perform(click());
-//
-//        // dialog "Stop tracking" should open now
-//        doNothing().when(locActivatorSpy).disableTracking();
-//        doNothing().when(locActivatorSpy).activateAfter(anyInt(), anyInt(), anyInt());
-//        viewWithTextId(R.string.dialog_tracking_stop_message).check(isShowing());
-//        viewWithTextId(R.string.dialog_tracking_stop_button_stop).perform(click());
-//        viewWithTextId(R.string.dialog_tracking_stop_message).check(doesNotExist());
-//
-//        // TU PRZERWAŁEM - DIALOG SIĘ NIE CHOWA
-//        assertNull(dialogsSpy.getDialogShowingNow());
-
-
         // with problems, clicked each PROBLEM one-by-one
-        // // with button stop-tracking, with problems, clicked each PROBLEM one-by-one
         // ...........................................................
         appStateSpy.prepProblems(problemArr);
         dialogsSpy.askEnableTracking(
@@ -463,16 +408,18 @@ public class DialogsTest_AllDialogs extends DialogsTestBase {
         tapFixProblem(TRACKING_OFF);
         tapFixProblem(SWITCH_TO_GPS);
         tapFixProblem(SIGNAL_LOST);
+        // ...now all problems should have been fixed...
 
+
+        // ...with NO problems
+        // ...........................................................
         viewWithTextId(R.string.dialog_enable_tracking_smartloc_needs_location).check(doesNotExist());
         viewWithTextId(R.string.dialog_enable_tracking_all_fixed).check(isShowing());
-//        viewWithTextId(R.string.dialog_enable_tracking_button_start_tracking).perform(click());
         viewWithTextId(R.string.dialog_button_ok).perform(click());
         viewWithTextId(R.string.dialog_enable_tracking_smartloc_needs_location).check(doesNotExist());
         viewWithTextId(R.string.dialog_enable_tracking_all_fixed).check(doesNotExist());
     }
 
-    // fails
     @Test
     public void askEnableNetwork() {
         appStateSpy.prepProblems(makeProblemArr(
@@ -492,7 +439,6 @@ public class DialogsTest_AllDialogs extends DialogsTestBase {
         viewWithTextId(R.string.dialog_problems_network_ok).check(doesNotExist());
     }
 
-    // fails
     @Test
     public void askEnableCamera() {
         appStateSpy.prepProblems(makeProblemArr(
@@ -515,17 +461,23 @@ public class DialogsTest_AllDialogs extends DialogsTestBase {
         appStateSpy.prepProblems(makeProblemArr(
                 PERMISSION_FILES_OFF
         ));
+
+        // Cancel
+        // ...........................................................
+        dialogsSpy.askEnableGallery(appStateSpy.checkForFiles());
+        viewWithTextId(R.string.dialog_problems_files).check(isShowing());
+        onView(withText(R.string.dialog_button_cancel)).perform(click());
+        viewWithTextId(R.string.dialog_problems_files_ok).check(doesNotExist());
+
+        // Fix - no message, the dialog just disappears
+        // ...........................................................
         dialogsSpy.askEnableGallery(appStateSpy.checkForFiles());
         viewWithTextId(R.string.dialog_problems_files).check(isShowing());
 
         tapFixProblem(PERMISSION_FILES_OFF);
-
-        viewWithTextId(R.string.dialog_problems_files_ok).check(isShowing());
-        onView(withText(R.string.dialog_button_ok)).perform(click());
-        viewWithTextId(R.string.dialog_problems_files_ok).check(doesNotExist());
+        viewWithTextId(R.string.dialog_problems_files).check(doesNotExist());
     }
 
-    // fails
     @Test
     public void askEnableAuth() {
         appStateSpy.prepProblems(makeProblemArr(
@@ -589,7 +541,7 @@ public class DialogsTest_AllDialogs extends DialogsTestBase {
         phoneNo = "555666888";
         // TODO test askPhoneNo and other dialogs in UiAutomator for situation when some external
         //  action pushed SmartLoc to background - what happens when it comes back to front (sms,
-        //  phone call, switching to other app, locking the phone, etc)
+            //  phone call, switching to other app, locking the phone, etc)
         doNothing().when(mockMain).exitNoLocationSave();
 
         // clear saved dialog state from prev tests

@@ -13,6 +13,7 @@ import smartloc.info.infoForPhoneUser.controller.reminders.Reminders;
 import smartloc.info.infoForPhoneUser.view.dialogs.Dialogs;
 import smartloc.info.infoForPhoneUser.view.notifications.Notifications;
 import smartloc.main.controller.main.AppState;
+import smartloc.main.view.ActvMain;
 
 @Singleton
 public class Info {
@@ -201,6 +202,10 @@ public class Info {
      */
     public void askTrackingUpdateStatus(boolean trackActive, String txt, ProblemArr problems, boolean buttStop) {
         // TODO replace temp mock with full implementation
+        if (trackActive)
+            notifications.showTrackingOn();
+        else
+            notifications.cancelTrackingOn();
 //        dialogs.locTrackerStart();
 
 //        // if ActvMain is on top now then update tracking button
@@ -208,8 +213,8 @@ public class Info {
 
         // TODO
         //  - circular dependency dialogs-> LocActitor - set it out of constructor
-//        if (appState.isMainActvVisible())
-//            ((ActvMain) appState.getCurrActivity()).updateTrackingButton();
+        if (appState.isMainActvVisible())
+            ((ActvMain) appState.getCurrActivity()).updateTrackingButton();
 //
 //        if (trackActive)
 //            notifications.showTrackingOn();
