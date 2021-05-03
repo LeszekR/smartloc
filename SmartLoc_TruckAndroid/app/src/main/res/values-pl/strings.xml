@@ -176,7 +176,7 @@
     <string name="problem_data_wiped_notif">SmartLoc needs some info which is missing. Tap here to open it and fill the data when you are asked.</string>
     <string name="problem_rodo_denied_remind">You must accept RODO to use SmartLoc. Tap here to open RODO dialog.</string>
     <string name="problem_phone_missing_remind">SmartLoc needs your phone No (to register your account on server),. Tap here to fill it.</string>
-    <string name="problem_password_missing_notif">SmartLoc needs to getCompositeTo password from server. Tap here to fix it.</string>
+    <string name="problem_password_missing_notif">SmartLoc needs to get password from server. Tap here to fix it.</string>
     <string name="problem_password_missing_remind">Password for communication with SmartLoc server is missing. Please wait, it will be established automatically.</string>
     <string name="problem_firebase_missing_notif">SmartLoc needs to get Firebase Id from Google. Tap here to fix it.</string>
     <string name="problem_firebase_missing_remind">Firebase Id for receiving msgs from server is missing. Tap here to make sure Google Services is on and then wait, Firebase will be established automatically.</string>

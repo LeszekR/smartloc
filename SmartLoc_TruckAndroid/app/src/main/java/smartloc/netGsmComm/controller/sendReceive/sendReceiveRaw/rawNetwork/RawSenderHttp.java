@@ -344,11 +344,11 @@ public class RawSenderHttp {
             try {
                 inputStream = conn.getInputStream();
             } catch (Exception e) {
-                MyLog.e(LOG_TAG, "Could not getCompositeTo input stream from HTTP reseponse: " + util.exceptionToString(e));
+                MyLog.e(LOG_TAG, "Could not get input stream from HTTP reseponse: " + util.exceptionToString(e));
                 try {
                     inputStream = conn.getErrorStream();
                 } catch (Exception e2) {
-                    MyLog.e(LOG_TAG, "Could not getCompositeTo error stream from HTTP reseponse: " + util.exceptionToString(e));
+                    MyLog.e(LOG_TAG, "Could not get error stream from HTTP reseponse: " + util.exceptionToString(e));
                     inputStream = null;
                 }
             }

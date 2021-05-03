@@ -77,8 +77,8 @@ public class PacketToServerFactory {
     /**
      * <tt>PacketS</tt> with empty coordinates but with timestamp of their creation are put in
      * <tt>SchedulerPositionedWaitingRoom</tt>.
-     * <br><br>If they finally getCompositeTo non-null <tt>Position</tt> then
-     * empty coordinates getCompositeTo replaced with true ones in <tt>SchedulerPositionedWaitingRoom.scheduleAllPackets</tt>.
+     * <br><br>If they finally get non-null <tt>Position</tt> then
+     * empty coordinates get replaced with true ones in <tt>SchedulerPositionedWaitingRoom.scheduleAllPackets</tt>.
      * <br><br>If getting <tt>Location</tt> fails then they are sent to server with empty coordinates
      * but still with timestamp - (apart from <tt>singlePositionRequest PacketS</tt> which are then
      * removed since sending them with null <tt>Location</tt> does not make sense).

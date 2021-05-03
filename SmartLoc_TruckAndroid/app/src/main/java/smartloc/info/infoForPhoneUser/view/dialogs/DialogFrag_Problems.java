@@ -112,7 +112,11 @@ public class DialogFrag_Problems extends DialogFragBase {
 
     @Override
     public String brothersName() {
-        return super.brothersName() + "-" + messageAllFixedId;
+        return makeBrothersName(this.getClass().getSimpleName(), messageAllFixedId);
+    }
+
+    public static String makeProblemsBrothersName(@NotNull Integer messageId) {
+        return makeBrothersName(DialogFrag_Problems.class.getSimpleName(), messageId);
     }
 
     @NotNull
@@ -124,8 +128,6 @@ public class DialogFrag_Problems extends DialogFragBase {
                         getString(R.string.dialog_button_cancel),
                         (v) -> butCancelOnClick()))
                 .build();
-//        return getDialogParamsBuilder()
-//                .build();
     }
 
     /**

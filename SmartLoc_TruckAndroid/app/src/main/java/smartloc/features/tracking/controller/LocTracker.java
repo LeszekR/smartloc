@@ -178,9 +178,9 @@ public class LocTracker extends TaskRunner<Location> {
      * location - <tt>Location</tt> is considered fresh when its <tt>timestamp</tt> is no older than
      * <tt>{@link Config#MAX_AGE_LAST_LOC}</tt>.
      * <p><br>
-     * Else if has no fresh <tt>Location</tt> but can getCompositeTo one now:
+     * Else if has no fresh <tt>Location</tt> but can get one now:
      * <br>1. enables <tt>RELEASE_PACKETS_WITH_POSITION</tt> task,
-     * <br>2. speeds up <tt>LocProvider</tt> to getCompositeTo the new location as soon as possible,
+     * <br>2. speeds up <tt>LocProvider</tt> to get the new location as soon as possible,
      * <br>3. the moment fresh <tt>Location</tt> is delivered by the <tt>{@link LocProvider}</tt> calls
      * <tt>runAllTasks</tt> => which will call <tt>RELEASE_PACKETS_WITH_POSITION.callback</tt>
      * => which will set <tt>{@link Location}</tt> in every <tt>{@link smartloc.netGsmComm.model.packet.PacketToServer}</tt> waiting in
@@ -222,7 +222,7 @@ public class LocTracker extends TaskRunner<Location> {
             return;
         }
 
-        // No fresh location but we can getCompositeTo one.
+        // No fresh location but we can get one.
         // We activate waitForLocation for cases when before location is provided (asynchronously)
         // it became blocked by some problem (like switch-off or whatever). This way
         // we guarantee attempts to run tasks will continue.

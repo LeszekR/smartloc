@@ -16,7 +16,7 @@ public class Ferry extends Entry {
     private final String shipowner;
     private final Date departureDate;
 
-    // TODO replace this mock with true, tested implementation - for now this is only a patch to getCompositeTo
+    // TODO replace this mock with true, tested implementation - for now this is only a patch to get
     //  DaggerAppGraph created
     @Inject
     protected OrderUIUtility orderUIUtility;

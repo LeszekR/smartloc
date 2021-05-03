@@ -44,7 +44,7 @@ public class TaskRunnerFunc_nReps_Test extends TaskRunnerTestBase {
      */
 //    @Test
 //    public void c11_afterNReps__taskDeactivates() {
-//        throw MException.getCompositeTo(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
+//        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
 //    }
     @Test
     public void c12_withOnlySomeNRepsLeft__whenTaskRunnerRestarts__onlyRemainingRepsRun() {
@@ -101,7 +101,7 @@ public class TaskRunnerFunc_nReps_Test extends TaskRunnerTestBase {
 
         // then
         // - after pause only remaining nReps run for each task
-        // - finished nReps tasks getCompositeTo disabled
+        // - finished nReps tasks get disabled
         // - engine stops after last task finished -> when engine stops all tasks stop running
         nVoid1 += 4;
         nVoid3 += 2;
@@ -166,7 +166,7 @@ public class TaskRunnerFunc_nReps_Test extends TaskRunnerTestBase {
 
         // then
         // - after pause only remaining nReps run for each task
-        // - finished nReps tasks getCompositeTo disabled
+        // - finished nReps tasks get disabled
         // - engine stops after last task finished
         nVoid1 += 4;
         nVoid3 += 2;
@@ -241,7 +241,7 @@ public class TaskRunnerFunc_nReps_Test extends TaskRunnerTestBase {
 
         // then
         // - after pause only remaining nReps run for each task
-        // - finished nReps tasks getCompositeTo disabled
+        // - finished nReps tasks get disabled
         // - engine stops after last task finished
         nVoid1 += 2;
         nVoid3 += 2;
@@ -305,7 +305,7 @@ public class TaskRunnerFunc_nReps_Test extends TaskRunnerTestBase {
 
         // then
         // - after pause only remaining nReps run for each task
-        // - finished nReps tasks getCompositeTo disabled
+        // - finished nReps tasks get disabled
         // - engine stops after last task finished
         nVoid1 += 1;
         nVoid3 += 2;
@@ -384,7 +384,7 @@ public class TaskRunnerFunc_nReps_Test extends TaskRunnerTestBase {
 
         // then
         // - after pause only remaining nReps run for each task
-        // - finished nReps tasks getCompositeTo disabled
+        // - finished nReps tasks get disabled
         nVoid2 += 1;
         nVoid3 += 1;
         nStartLoop += 2;
@@ -449,7 +449,7 @@ public class TaskRunnerFunc_nReps_Test extends TaskRunnerTestBase {
         assertFalse(engineVoid.isRunning());
 
         // then
-        // - finished singleRun tasks getCompositeTo disabled
+        // - finished singleRun tasks get disabled
         nVoid3 += 1;
         verify(taskOwnerWithSuccess, times(nVoid2)).VOID_2_SINGLE_RUNSETTER_action();
         verify(taskOwner, times(nVoid3)).VOID_3_NREPS_1_action();
@@ -512,7 +512,7 @@ public class TaskRunnerFunc_nReps_Test extends TaskRunnerTestBase {
         assertFalse(engineInput.isRunning());
 
         // then
-        // - finished singleRun tasks getCompositeTo disabled
+        // - finished singleRun tasks get disabled
         nInput3 += 1;
         nStartLoop += 1;
         verify(taskOwnerWithSuccess, times(nInput2)).INPUT_2_SINGLE_RUNSETTER_action(any());

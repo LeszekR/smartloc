@@ -8,6 +8,7 @@ import org.junit.Test;
 import java.util.List;
 
 import androidx.core.content.ContextCompat;
+import smartloc.exceptions.MException;
 import smartloc.globals.components.problemList.ProblemArr;
 import smartloc.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.info.infoForServer.EEventReport;
@@ -16,6 +17,7 @@ import smartloc.testInstrImplementations.DialogsTestBase;
 import smartloc.test_helpers.waiting_counters.WaitingThread;
 import smartloc.test_helpers.waiting_counters.WaitingUtils;
 import smartloc.truckPhone.R;
+import smartloc.utils.EInstrTestException;
 
 import static androidx.test.espresso.Espresso.onView;
 import static androidx.test.espresso.action.ViewActions.clearText;
@@ -134,6 +136,20 @@ public class DialogsTest_AllDialogs extends DialogsTestBase {
 
         viewWithTextId(R.string.button_auth_close_window_smartloc_continues).perform(click());
         viewWithId(R.layout.dialog_auth_progres).check(doesNotExist());
+    }
+
+    // TODO test UiAutomator: test showing pending dialogs after the app went to background
+    //  - when some dialogs did not make it to top in time before going to back
+    //  - when some dialogs were scheduled while in background (e.g. Reminders, some HTTP response dialogs?)
+    @Test
+    public void whenComingFromBack__showPendingDialogs() {
+        throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
+    }
+
+    // TODO test: test Reminders dialog
+    @Test
+    public void askReminders() {
+        throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
     }
 
     @Test

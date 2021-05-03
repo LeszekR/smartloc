@@ -22,10 +22,10 @@ public class PacketToServerHandler_SmsMissingPartsRequest extends PacketToServer
 
     public PacketToServer build(String text, int textMessageID) {
         // TODO finsh implementation
-        // TODO: restore => throw MException.getCompositeTo(EProdException.NOT_IMPLEMENTED_METHOD, this.getClass().getSimpleName());
+        // TODO: restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, this.getClass().getSimpleName());
         // TODO remove temp stub!
         return null;
-//        return packetToServerFactory.getCompositeTo(
+//        return packetToServerFactory.get(
 //                EPacketTypeToServer.SMS_MISSING_PARTS_REQUEST,
 //                String.valueOf(textMessageID),
 //                text);

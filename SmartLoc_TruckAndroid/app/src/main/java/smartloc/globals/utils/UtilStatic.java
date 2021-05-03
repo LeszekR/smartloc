@@ -43,7 +43,7 @@ public class UtilStatic {
 //                logNamePid(context, "UtilStatic SERVICE EXISTS: " + serviceClass.getSimpleName());
 //                return true;
 //            default:
-//                throw MException.getCompositeTo(SERVICE_MULTI_INSTANCES, context.getClass().getSimpleName());
+//                throw MException.get(SERVICE_MULTI_INSTANCES, context.getClass().getSimpleName());
 //        }
 //    }
 

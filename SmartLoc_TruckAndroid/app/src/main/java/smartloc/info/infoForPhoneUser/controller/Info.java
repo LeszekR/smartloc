@@ -197,7 +197,7 @@ public class Info {
 
     /**
      * TODO: implement properly along "Smartloc_projekt_UNKNOWN/track_status"
-     *   remove arg "trackActive"
+     * remove arg "trackActive"
      */
     public void askTrackingUpdateStatus(String txt, ProblemArr problems, boolean buttStop) {
         // TODO replace temp mock with full implementation
@@ -217,7 +217,7 @@ public class Info {
         //  - tracking is off while does not have to be on - do NOT ask the user for tracking and solving
         //  - tracking is on but problems stop it - ask user to solve the problems
         //  (follow "track_status" sheet in SmartLoc_project_01.xls)
-        // TODO: restore => throw MException.getCompositeTo(EProdException.NOT_IMPLEMENTED_METHOD,"checkForTracking", TAG);
+        // TODO: restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD,"checkForTracking", TAG);
         //     APP_ST.setLastTrackProblems (problems);
         //     APP_ST.isTrackingOn;
         //     APP_ST.isOrderUnderWay;
@@ -375,10 +375,11 @@ public class Info {
 
     // REMINDERS
     // ==============================================================================================
-    // checkShowReminder () {
-    //     if APP_ST.shouldShowReminder
-    //         ANDROID.onStart_REMINDERS;
-    // }
+    // DONE directly in MainLoop -> Reminders - to keep both call to showReminders and
+    // Reminders successChecker in one place
+//    public void checkShowReminder() {
+//        dialogs.askReminders();
+//    }
 
 
     // infAskDoNotExit () {

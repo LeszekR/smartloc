@@ -60,13 +60,13 @@ public abstract class BaseActivity
     protected void onResume() {
         super.onResume();
         currentActivity = this;
-//        main.onActivityResumed(this);
+        main.onActivityResumed(this);
     }
 
     @Override
     protected void onPause() {
         super.onPause();
-//        main.onActivityPaused(this);
+        main.onActivityPaused(this);
         currentActivity = null;
     }
 

@@ -59,7 +59,7 @@ public class UtilsTime {
 
 //    public Date longToTime(long lDate) {
 //        // TODO implement it
-//        // TODO: restore => throw MException.getCompositeTo(EProdException.NOT_IMPLEMENTED_METHOD, TAG);
+//        // TODO: restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, TAG);
 //    }
 
     public String secondsToTimestampString(long timestampSeconds) {

@@ -103,14 +103,19 @@ abstract class DialogFragBase extends DialogFragment {
      * Used in {@link Dialogs#showNextDialog()} to identify brothers of this implementation that
      * should be removed from {@link Dialogs#dialogQueue} if <tt>dropWaitingBrothers()</tt>
      * returns <tt>true</tt>.
+     *
      * @return <tt>String</tt> unique to this dialog  allowing to identify and remove all dialogs
-     *          asking to fix the same problem - <tt>SimpleClassName</tt> will suffice when
-     *          there is just one such dialog class, but concatenated with sth unique for classes
-     *          that can carry various dialogs (e.g.: {@link EProblem#name()} for
-     *          {@link DialogFrag_Problem_SingleFix} objects).
+     * asking to fix the same problem - <tt>SimpleClassName</tt> will suffice when
+     * there is just one such dialog class, but concatenated with sth unique for classes
+     * that can carry various dialogs (e.g.: {@link EProblem#name()} for
+     * {@link DialogFrag_Problem_SingleFix} objects).
      */
     public String brothersName() {
-        return getClass().getSimpleName();
+        return  makeBrothersName(getClass().getSimpleName(), null);
+    }
+
+    public static String makeBrothersName(@NotNull String className, @Nullable Integer messageId) {
+        return className + (messageId == null ? "" : String.valueOf(messageId));
     }
 
     @NotNull
@@ -192,11 +197,11 @@ abstract class DialogFragBase extends DialogFragment {
      * </ul>
      */
     public void showDialog() {
-        // TODO if app is not visible - e.g. due to the user moving to Settings to come
-        //  back afterwards - this if will remove all waiting dialogs from Dialogs.dialogQueue.
-        //  Make sure this is the desired behaviour.
         if (!appState.isAppVisible()) {
-            dialogs.showNextDialog();
+//            // TODO if app is not visible - e.g. due to the user moving to Settings to come
+//            //  back afterwards - this if will remove all waiting dialogs from Dialogs.dialogQueue.
+//            //  Make sure this is the desired behaviour.
+//            dialogs.showNextDialog();
             return;
         }
         super.show(

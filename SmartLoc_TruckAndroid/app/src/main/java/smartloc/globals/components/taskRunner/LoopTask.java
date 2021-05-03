@@ -119,7 +119,7 @@ public abstract class LoopTask {
      * <br><br>If the <tt>callback</tt> needs some input data then the input must be set  prior to
      * calling <tt>callback</tt> in <tt>input</tt> variable of this <tt>LoopTask's</tt> parent
      * <tt>{@link TaskRunner}</tt>.
-     * <br><br>The <tt>callback</tt> must then getCompositeTo the <tt>input</tt> from its parent <tt>TaskRunner</tt>
+     * <br><br>The <tt>callback</tt> must then get the <tt>input</tt> from its parent <tt>TaskRunner</tt>
      * by itself. (This could be simplified with <tt>Java.callables</tt> but is impossible on old
      * versions of Android with low Java versions. Therefore we stick to old solution here.)
      * <br><br>The <tt>callback</tt> must support <tt>input=null</tt>
@@ -131,7 +131,7 @@ public abstract class LoopTask {
     /**
      * <tt>LoopTask</tt>s with <tt>nextRunSetter</tt> can fail.
      * {@link TaskRunner} should then
-     * try running such task frequently until the task succeeds - with interval
+     * try running such task frequently until the task succeeds - with interval =
      * {@link smartloc.globals.configuration.Config#INTERVAL_BASE}. Once such task succeeds its
      * <tt>interval</tt> should be restored to its originally intended one (i.e. <tt>successInterval</tt>)
      * - at which such task should run as long as it succeeds.

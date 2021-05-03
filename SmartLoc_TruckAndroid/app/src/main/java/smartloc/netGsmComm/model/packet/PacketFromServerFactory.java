@@ -95,7 +95,7 @@ public class PacketFromServerFactory {
         return packet;
     }
 
-//    public Packet getCompositeTo(EPacketToServer ePacketToServer, List<String> vars) {
+//    public Packet get(EPacketToServer ePacketToServer, List<String> vars) {
 //        Packet packet = new Packet(
 //                sendStorage.takeNextInternalPacketID(),
 //                false,

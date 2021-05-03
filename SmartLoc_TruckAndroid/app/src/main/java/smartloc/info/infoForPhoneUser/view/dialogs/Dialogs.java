@@ -20,6 +20,7 @@ import smartloc.globals.utils.UtilsTime;
 import smartloc.info.infoForPhoneUser.controller.Info;
 import smartloc.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.info.infoForPhoneUser.controller.problems.ProblemFixer;
+import smartloc.info.infoForPhoneUser.controller.reminders.Reminders;
 import smartloc.info.infoForServer.EventReport;
 import smartloc.main.controller.main.AppState;
 import smartloc.main.controller.main.Main;
@@ -83,6 +84,7 @@ public class Dialogs {
     private final ProblemFixer problemFixer;
     protected final EventReport eventReport;
     protected final LocActivator locActivator;
+    protected final Reminders reminders;
 
     private final ConcurrentLinkedQueue<DialogFragBase> dialogQueue = new ConcurrentLinkedQueue<>();
 
@@ -100,7 +102,8 @@ public class Dialogs {
             @NotNull ReqsStorage reqsStorage,
             @NonNull ProblemFixer problemFixer,
             @NonNull EventReport eventReport,
-            @NonNull LocActivator locActivator) {
+            @NonNull LocActivator locActivator,
+            @NonNull Reminders reminders) {
 
         this.main = main;
         this.appState = appState;
@@ -109,6 +112,7 @@ public class Dialogs {
         this.problemFixer = problemFixer;
         this.eventReport = eventReport;
         this.locActivator = locActivator;
+        this.reminders = reminders;
     }
 
     /**
@@ -119,7 +123,9 @@ public class Dialogs {
      * @param dialog DialogFragBase implementation to be shown
      */
     private void scheduleDialog(boolean showImmediately, @NotNull DialogFragBase dialog) {
-        if (noDialogOnTop()) {
+        if (noDialogOnTop() && appState.isAppVisible()) {
+            // 1. If the app is not on top now then dialog.showDialog() will return with no action.
+            // 2. Later, when the app comes back from background to top it will trigger Dialogs.showNextDialog().
             dialogShowingNow = dialog;
             dialog.showDialog();
 
@@ -212,6 +218,24 @@ public class Dialogs {
 
     // DIALOGS ASKING FOR MULTI PROBLEMS FIX
     // =============================================================================================
+    public synchronized void askReminders() {
+        scheduleReminders(false);
+    }
+
+    public synchronized void repeatReminders() {
+        scheduleReminders(true);
+    }
+
+    private void scheduleReminders(boolean showFirst) {
+        scheduleProblemMultiFix(showFirst,
+                null,
+                R.string.dialog_reminders,
+                null,
+                this::repeatReminders,
+                reminders::getProblems);
+    }
+
+
     public synchronized void infoServerStatus(@Nullable ProblemArr problems) {
         scheduleInfoServerStatus(false, problems);
     }

@@ -73,7 +73,7 @@
 ////    }
 ////
 ////    ////    public Set<TextMessage> getMessagesSet() {
-////        return textMessagesData.getCompositeTo();
+////        return textMessagesData.get();
 ////    }
 ////
 ////    ////    public void setMessageSet(Set<TextMessage> messages) {
@@ -82,11 +82,11 @@
 ////
 ////    ////    @Nullable
 ////    public String getPhotoForMessage(@NonNull TextMessage message) {
-////        return textMessagesPhotos.getCompositeTo().getCompositeTo(message.getUniqueTextMessageId());
+////        return textMessagesPhotos.get().get(message.getUniqueTextMessageId());
 ////    }
 ////
 ////    ////    public void setPhotoForMessage(@NonNull TextMessage message, @NonNull String photo) {
-////        Map<Integer, String> textMessagesPhotosMap = textMessagesPhotos.getCompositeTo();
+////        Map<Integer, String> textMessagesPhotosMap = textMessagesPhotos.get();
 ////        textMessagesPhotosMap.put(message.getUniqueTextMessageId(), photo);
 ////        textMessagesPhotos.set(textMessagesPhotosMap);
 ////    }

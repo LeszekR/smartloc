@@ -26,6 +26,20 @@ public final class ProblemArr extends ArrayList<EProblem> {
         return !containsAny(eProblemTemplate);
     }
 
+    public boolean equal(@Nullable ProblemArr otherProblemArr) {
+        if (otherProblemArr == null)
+            return false;
+
+        if (this.size() != otherProblemArr.size())
+            return false;
+
+        for (EProblem problem : otherProblemArr)
+            if (!this.contains(problem))
+                return false;
+
+        return true;
+    }
+
     public ProblemArr prepForProblemList() {
         return this
                 .removeDependantFromParents()

@@ -154,6 +154,15 @@ public class Main extends Application implements Application.ActivityLifecycleCa
     public void onActivityResumed(@NotNull Activity activity) {
         visibilityChecker.startVisibility((FragmentActivity) activity);
 
+        /* Triggers showing all pending dialogs on coming back from background.
+         * This may be necessary if some dialogs have been scheduled while the app was in background
+         * (like {@link Reminders}) or some dialogs did not make it to front from
+         * {@link Dialogs#dialogQueue} in time before the app went to background and now need to
+         * be shown as soon as the app comes back.
+         */
+        if (appState.isComingFromBackground())
+            dialogs.showNextDialog();
+
         // TODO do NOT remove, uncomment and refactor or remove while implementing new check-permissions-etc
         // Permissions, RODO, phone No and Google are checked regularly in Main.triggerUpdateOfEverything()
         // but in case an activity is resumed between that loop cycles here they are additionally
@@ -466,7 +475,7 @@ public class Main extends Application implements Application.ActivityLifecycleCa
         eventReport.sendEventPosition(EEventReport.APP_STOP);
         locActivator.disableTracking();
 
-        // Give EventReport a chance to getCompositeTo location and report app-kill.
+        // Give EventReport a chance to get location and report app-kill.
         WaitingThread waitingThread = WaitingUtils.justStartWaiting((int) (config.INTERVAL_CHECK_REQUIREMENTS_FAST * 2));
         waitingThread.threadJoin();
 

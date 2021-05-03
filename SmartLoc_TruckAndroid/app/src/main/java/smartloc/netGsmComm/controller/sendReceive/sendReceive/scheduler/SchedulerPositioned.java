@@ -28,10 +28,10 @@ import smartloc.netGsmComm.model.packetToServerHandlers.PacketToServerHandler_Me
 import smartloc.netGsmComm.model.packetToServerHandlers.PacketToServerHandler_PositionReport;
 
 /**
- * Schedules <tt>{@link PacketToServer}</tt>s that need to getCompositeTo fresh <tt>{@link Position}</tt> before being sent.
+ * Schedules <tt>{@link PacketToServer}</tt>s that need to get fresh <tt>{@link Position}</tt> before being sent.
  * <br><br>
  * First puts <tt>Packets</tt> in <tt>{@link LocStorage}</tt>, then activates <tt>{@link LocTracker}</tt>
- * task which will getCompositeTo fresh position immediately and release the packets, now complete,
+ * task which will get fresh position immediately and release the packets, now complete,
  * to <tt>{@link SchedulerOutbox}</tt>.
  * <br>_________________________________________________________________________________________<br>
  * <br>
@@ -39,10 +39,10 @@ import smartloc.netGsmComm.model.packetToServerHandlers.PacketToServerHandler_Po
  * <br><br>If <tt>LocTracker</tt> has fresh enough <tt>Location</tt> - then runs the
  * <tt>LoopTask.callback</tt> using this location.
  * <p><br>
- * If <tt>LocTracker</tt> has no fresh <tt>Location</tt> but can getCompositeTo one now:
+ * If <tt>LocTracker</tt> has no fresh <tt>Location</tt> but can get one now:
  * <br>1. enables <tt>RELEASE_PACKETS_WITH_POSITION</tt>
  * task
- * <br>2. speeds up <tt>LocProvider</tt> to getCompositeTo the new location as soon as possible,
+ * <br>2. speeds up <tt>LocProvider</tt> to get the new location as soon as possible,
  * <br>3. the moment fresh <tt>Location</tt> is delivered by the <tt>LocProvider</tt> it calls
  * <tt>runAllTasks</tt> => which will call <tt>RELEASE_PACKETS_WITH_POSITION.callback</tt>
  * => which will set <tt>Location</tt> in every task waiting in <tt>SchedulerPositionedWaitingRoom</tt>

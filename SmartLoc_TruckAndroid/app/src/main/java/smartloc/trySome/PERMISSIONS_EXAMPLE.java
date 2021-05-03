@@ -28,8 +28,8 @@ public class PERMISSIONS_EXAMPLE {
 //                        perms.put(permissions[i], grantResults[i]);
 //
 //                    // Check for both permissions
-//                    if (perms.getCompositeTo(Manifest.permission.SEND_SMS) == PackageManager.PERMISSION_GRANTED
-//                            && perms.getCompositeTo(Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED) {
+//                    if (perms.get(Manifest.permission.SEND_SMS) == PackageManager.PERMISSION_GRANTED
+//                            && perms.get(Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED) {
 //                        Log.d(TAG, "sms & location services permission granted");
 //                        // process the normal flow
 //                        //else any one or both the permissions are not granted

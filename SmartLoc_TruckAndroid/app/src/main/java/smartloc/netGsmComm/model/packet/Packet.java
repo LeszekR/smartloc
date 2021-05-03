@@ -113,20 +113,20 @@ class Packet {
 //    }
 //    public void setPositionWhenNoId(Position position) {
 //        if (vars.size() > 1)
-//            throw MException.getCompositeTo(EProdException.PACKET_ALREADY_HAS_POSITION, TAG);
+//            throw MException.get(EProdException.PACKET_ALREADY_HAS_POSITION, TAG);
 //        List<String> newVars = new ArrayList<>();
 //        addPositionToVars(newVars, position);
-//        newVars.add(vars.getCompositeTo(0));
+//        newVars.add(vars.get(0));
 //        vars = newVars;
 //    }
 //
 //    //    public void setPositionWhenHasId(Position position) {
 //        if (vars.size() > 2)
-//            throw MException.getCompositeTo(EProdException.PACKET_ALREADY_HAS_POSITION, TAG);
+//            throw MException.get(EProdException.PACKET_ALREADY_HAS_POSITION, TAG);
 //        List<String> newVars = new ArrayList<>();
-//        newVars.add(vars.getCompositeTo(0));
+//        newVars.add(vars.get(0));
 //        addPositionToVars(newVars, position);
-//        newVars.add(vars.getCompositeTo(1));
+//        newVars.add(vars.get(1));
 //        vars = newVars;
 //    }
 //
@@ -145,11 +145,11 @@ class Packet {
 //            // all non-positions packets
 //        else {
 //            if (vars.size() > 0) {
-//                sb.append(vars.getCompositeTo(0));
+//                sb.append(vars.get(0));
 //
 //                for (int i = 1; i < vars.size(); i++) {
 //                    sb.append(PacketFormat.VARIABLE_SEPARATOR);
-//                    sb.append(sanitize(vars.getCompositeTo(i)));
+//                    sb.append(sanitize(vars.get(i)));
 //                }
 //            }
 //        }

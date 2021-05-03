@@ -77,7 +77,7 @@ public class Sender implements ILoopTaskSuccessChecker {
     @Override
     public boolean hasSuccess(IELoopTask id) {
         // TODO return true if SEND_OLD_PACKETS was successful - all old packets have been sent
-        // TODO: restore => throw MException.getCompositeTo(EProdException.NOT_IMPLEMENTED_METHOD, TAG);
+        // TODO: restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, TAG);
         // TODO remove temp stub!
         return false;
     }
@@ -138,7 +138,7 @@ public class Sender implements ILoopTaskSuccessChecker {
 
         // ---SMS---
         // Sending via locProviderNet will have removed all successfully sent packets,
-        // hence we need to getCompositeTo new packetsToSend and check if there are any left.
+        // hence we need to get new packetsToSend and check if there are any left.
         // See : RawSenderHttp.handleAsyncHttpRequestResponse()
         packetsToSend = sendStorage.getPacketsToSend();
         if (packetsToSend.isEmpty())
@@ -228,9 +228,9 @@ public class Sender implements ILoopTaskSuccessChecker {
 
         for (PacketToServer packet : packets) {
 
-            // ... first, getCompositeTo all the packets which have to be sent individually
+            // ... first, get all the packets which have to be sent individually
             if (packet.getEPacketToServer().isHasToBeSentIndividually())
-                compositePackets.add(compositePacketFactory.getCompositeTo(packet));
+                compositePackets.add(compositePacketFactory.get(packet));
 
                 // ... then, merge the rest into one single composite packet
             else
@@ -239,7 +239,7 @@ public class Sender implements ILoopTaskSuccessChecker {
 
 
         if (!remainingPackets.isEmpty())
-            compositePackets.add(compositePacketFactory.getCompositeTo(remainingPackets));
+            compositePackets.add(compositePacketFactory.get(remainingPackets));
 
         return compositePackets;
     }

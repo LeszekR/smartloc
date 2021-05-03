@@ -56,7 +56,7 @@ public class UtilsCheckService {
 //            return MainServiceLocal.isCreated();
 ////        if (UtilStatic.sameClass(serviceClass, ServiceBaseMock.class))
 ////            return ServiceBaseMock.isCreated();
-//        throw MException.getCompositeTo(CLASS_NONEXISTENT, "in UtilStatic.isServiceCreated", TAG);
+//        throw MException.get(CLASS_NONEXISTENT, "in UtilStatic.isServiceCreated", TAG);
 //    }
 
 
@@ -79,7 +79,7 @@ public class UtilsCheckService {
 //            return MainServiceLocal.isStarted();
 ////        if (UtilStatic.sameClass(serviceClass, ServiceBaseMock.class))
 ////            return ServiceBaseMock.isStarted();
-//        throw MException.getCompositeTo(CLASS_NONEXISTENT, "in UtilStatic.isServiceCreated", TAG);
+//        throw MException.get(CLASS_NONEXISTENT, "in UtilStatic.isServiceCreated", TAG);
 //    }
 
 

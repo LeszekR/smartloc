@@ -127,7 +127,7 @@ public class Util {
                 intent.setAction(Settings.ACTION_SETTINGS);
                 break;
             case PERMISSIONS:
-                // TODO: restore => throw MException.getCompositeTo(EProdException.NOT_IMPLEMENTED_METHOD, TAG);
+                // TODO: restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, TAG);
                 break;
             case ROAMING:
                 intent.setAction(Settings.ACTION_DATA_ROAMING_SETTINGS);

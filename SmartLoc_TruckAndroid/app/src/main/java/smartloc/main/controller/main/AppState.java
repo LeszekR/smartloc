@@ -39,6 +39,7 @@ import smartloc.globals.components.problemList.ProblemArr;
 import smartloc.globals.configuration.Config;
 import smartloc.globals.utils.UtilsTime;
 import smartloc.info.infoForPhoneUser.controller.problems.EProblem;
+import smartloc.info.infoForPhoneUser.controller.reminders.Reminders;
 import smartloc.info.infoForPhoneUser.model.EServerStatus;
 import smartloc.main.controller.main.mainLoop.EMainTask;
 import smartloc.main.controller.requirements.Permissions;
@@ -113,6 +114,7 @@ public class AppState {
 
     private final Permissions permissions;
     private final VisibilityChecker visibilityChecker;
+    private final Reminders reminders;
     private final DebugSettings debugSettings;
 
     @Setter private boolean isAuthCheckerWorking;
@@ -142,6 +144,7 @@ public class AppState {
 
             @NotNull Permissions permissions,
             @NotNull VisibilityChecker visibilityChecker,
+            @NotNull Reminders reminders,
             @NotNull DebugSettings debugSettings) {
 
         this.locationManager = locationManager;
@@ -164,6 +167,7 @@ public class AppState {
 
         this.permissions = permissions;
         this.visibilityChecker = visibilityChecker;
+        this.reminders = reminders;
 
         this.debugSettings = debugSettings;
 
@@ -555,6 +559,10 @@ public class AppState {
      * WHAT IS VISIBLE ON TOP
      */
     // =============================================================================================
+    public boolean isComingFromBackground() {
+        return visibilityChecker.wasGoneToBackground();
+    }
+
     public boolean isAppVisible() {
         return visibilityChecker.isAppVisible();
     }

@@ -82,7 +82,7 @@ public class ActvLog extends ActvWebView {
                 }
             }
         } catch (IOException e) {
-            MyLog.e(LOG_TAG, "Could not getCompositeTo log.", e);
+            MyLog.e(LOG_TAG, "Could not get log.", e);
         }
 
         return sb.toString();

@@ -72,4 +72,86 @@ public class Notifications {
         NotificationManager mNotifyMgr = (NotificationManager) main.getSystemService(NOTIFICATION_SERVICE);
         mNotifyMgr.notify(R.id.notif_tracking_on, notification);
     }
+
+    // TAP_click () {
+    //     THIS.runProblemFix (problem);
+    // }
+
+    // SWIPE_swipe_out () {
+    //     THIS.clearNotification (…type);
+    // }
+
+
+    // SUBTITLE
+    // ----------------------------------------------------------------------------------------------
+    // showNotification (Enum.PROBLEMS problem) {
+    //     if not THIS.hasNotification (type)
+    //         … register that such notification is showing now ?or Android provides tools to check it?;
+    //     … set text: problem.notifTxt;
+    //     … set tap action: problem.Fix;
+    //     … show the notification;
+    //     … showStatusIcon (NOTIFIC_ALERT);
+    //     SOUND.playSound;
+    // }
+
+    // runProblemFix (problem) {
+    //     … run problem.Fix_ …;
+    //         Enum.PROBLEMS.Fix_MSG_NEW;
+    //     … run problem.Fix_ …;
+    //         Enum.PROBLEMS.Fix_ORDER_NEW;
+    //     … run problem.Fix_ …;
+    //         Enum.PROBLEMS.Fix_PERMISSIONS_OFF;
+    //     … run problem.Fix_ …;
+    //         Enum.PROBLEMS.Fix_PERMIS_CAMERA_OFF;
+    //     … run problem.Fix_ …;
+    //         Enum.PROBLEMS.Fix_PERMIS_FILES_OFF;
+    //     … run problem.Fix_ …;
+    //         Enum.PROBLEMS.Fix_DATA_WIPED;
+    //     … run problem.Fix_ …;
+    //         Enum.PROBLEMS.Fix_RODO_MISSING;
+    //     … run problem.Fix_ …;
+    //         Enum.PROBLEMS.Fix_PHONE_MISSING;
+    //     … run problem.Fix_ …;
+    //         Enum.PROBLEMS.Fix_PASSWORD_MISSING;
+    //     … run problem.Fix_ …;
+    //         Enum.PROBLEMS.Fix_FIREBASE_MISSING;
+    //     … run problem.Fix_ …;
+    //         Enum.PROBLEMS.Fix_SERVER_OUT;
+    //     … run problem.Fix_ …;
+    //         Enum.PROBLEMS.Fix_SERVER_SMS_ONLY;
+    //     … run problem.Fix_ …;
+    //         Enum.PROBLEMS.Fix_SIGNAL_LOST;
+    //     … run problem.Fix_ …;
+    //         Enum.PROBLEMS.Fix_CONN_TIMEOUT;
+    //     … run problem.Fix_ …;
+    //         Enum.PROBLEMS.Fix_SERV_NOT_FOUND;
+    //     … run problem.Fix_ …;
+    //         Enum.PROBLEMS.Fix_SERV_INTERNAL_ERR;
+    //     … run problem.Fix_ …;
+    //         Enum.PROBLEMS.Fix_PHONE_UNKNOWN;
+    //     … run problem.Fix_ …;
+    //         Enum.PROBLEMS.Fix_ACTIV_WINDOW_EXPIRED;
+    //     … run problem.Fix_ …;
+    //         Enum.PROBLEMS.Fix_PASSWORD_REJECT;
+    //     … run problem.Fix_ …;
+    //         Enum.PROBLEMS.Fix_TRACKING_OFF;
+    //     … run problem.Fix_ …;
+    //         Enum.PROBLEMS.Fix_GPS_OFF;
+    //     … run problem.Fix_ …;
+    //         Enum.PROBLEMS.Fix_SWITCH_TO_GPS;
+    //     … run problem.Fix_ …;
+    //         Enum.PROBLEMS.Fix_NETWORK_OFF;
+    //     … run problem.Fix_ …;
+    //         Enum.PROBLEMS.Fix_GOOGLE_MISSING;
+    //     … run problem.Fix_ …;
+    //         Enum.PROBLEMS.Fix_GOOGLE_OFF;
+    // }
+
+    // clearNotification (type) {
+    //     if THIS.hasNotification (type)
+    //         … register that such notification is NOT showing now ?or Android provides tools to check it?;
+    //     ... dismiss the notification;
+    //     if … no notification is showing …
+    //         … clearStatusIcon (NOTIFIC_ALERT);
+    // }
 }

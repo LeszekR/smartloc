@@ -160,7 +160,7 @@ public class DebugSettings {
 //            symbol = packet.getEPacketTypeToServer().getSymbol();
 //            if (symbol == 'p') {
 //                vars = packet.getVars();
-//                logText = " => n pozycji = " + vars.size() / 3 + ", time: " + vars.getCompositeTo(0) + ", lng: " + vars.getCompositeTo(1) + ", lat: " + vars.getCompositeTo(2);
+//                logText = " => n pozycji = " + vars.size() / 3 + ", time: " + vars.get(0) + ", lng: " + vars.get(1) + ", lat: " + vars.get(2);
 //            }
 //            else
 //                logText = " other - type: " + Character.valueOf(symbol).toString();

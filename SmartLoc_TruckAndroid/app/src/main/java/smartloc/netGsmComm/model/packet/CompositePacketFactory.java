@@ -28,7 +28,7 @@ public class CompositePacketFactory {
     }
 
 
-    public CompositePacketToServer getCompositeTo(@NonNull String sendableString) {
+    public CompositePacketToServer get(@NonNull String sendableString) {
         List<PacketToServer> packets = new ArrayList<>();
         String[] packetArr = sendableString.split(Pattern.quote(String.valueOf(PacketFormat.PACKET_SEPARATOR)), -1);
 
@@ -54,11 +54,11 @@ public class CompositePacketFactory {
         return new CompositePacketFromServer(packets);
     }
 
-    public CompositePacketToServer getCompositeTo(List<PacketToServer> packets) {
+    public CompositePacketToServer get(List<PacketToServer> packets) {
         return new CompositePacketToServer(packets);
     }
 
-    public CompositePacketToServer getCompositeTo(PacketToServer... packetsArgs) {
+    public CompositePacketToServer get(PacketToServer... packetsArgs) {
         List<PacketToServer> packets = new ArrayList<>();
         Collections.addAll(packets, packetsArgs);
         return new CompositePacketToServer(packets);
