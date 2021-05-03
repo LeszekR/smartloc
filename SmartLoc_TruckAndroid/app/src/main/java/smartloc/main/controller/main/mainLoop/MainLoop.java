@@ -11,7 +11,6 @@ import smartloc.globals.components.problemList.ProblemArr;
 import smartloc.globals.components.taskRunner.TaskRunner;
 import smartloc.globals.configuration.Config;
 import smartloc.globals.utils.UtilsTime;
-import smartloc.info.infoForPhoneUser.controller.Info;
 import smartloc.info.infoForPhoneUser.controller.reminders.Reminders;
 import smartloc.main.controller.main.AppState;
 import smartloc.main.model.MainStorage;
@@ -25,7 +24,6 @@ public class MainLoop extends TaskRunner<Void> {
     private final String TAG = "MainLoop";
 
     private final AppState appState;
-    private final Info info;
     private final LocTracker locTracker;
     private final LocActivator locActivator;
     private final Reminders reminders;
@@ -43,7 +41,6 @@ public class MainLoop extends TaskRunner<Void> {
             @NonNull Config config,
             @NotNull UtilsTime utilsTime,
             @NonNull AppState appState,
-            @NonNull Info info,
             @NonNull MainStorage mainStorage,
             @NonNull MainLoopEngine mainLoopEngine,
             @NonNull LocTracker locTracker,
@@ -55,7 +52,6 @@ public class MainLoop extends TaskRunner<Void> {
         super(config, mainStorage, utilsTime, mainLoopEngine, reminders, waitingRoom, sender);
 
         this.appState = appState;
-        this.info = info;
         this.locTracker = locTracker;
         this.locActivator = locActivator;
         this.reminders = reminders;

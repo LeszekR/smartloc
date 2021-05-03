@@ -120,13 +120,14 @@ public class AppModule {
 
                                        @NotNull Permissions permissions,
                                        @NotNull VisibilityChecker visibilityChecker,
+                                       @NotNull Reminders reminders,
                                        @NotNull DebugSettings debugSettings) {
 
         return new AppState(
                 telephonyManager, locationManager, wifiManager, connectivityManager, googleApiAvailability,
                 main, config, utilsTime,
                 mainStorage, reqsStorage, locStorage, sendStorage, messagesStorage, ordersStorage, geofStorage,
-                permissions, visibilityChecker, debugSettings);
+                permissions, visibilityChecker, reminders, debugSettings);
     }
 
     @Singleton
@@ -181,8 +182,9 @@ public class AppModule {
             @NotNull ReqsStorage reqsStorage,
             @NonNull ProblemFixer problemFixer,
             @NonNull EventReport eventReport,
-            @NonNull LocActivator locActivator) {
-        return new Dialogs(main, appState, utilsTime, reqsStorage, problemFixer, eventReport, locActivator);
+            @NonNull LocActivator locActivator,
+            @NonNull Reminders reminders) {
+        return new Dialogs(main, appState, utilsTime, reqsStorage, problemFixer, eventReport, locActivator, reminders);
     }
 
     @Singleton

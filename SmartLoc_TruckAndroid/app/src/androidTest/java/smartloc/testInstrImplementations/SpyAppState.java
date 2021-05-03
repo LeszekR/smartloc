@@ -17,6 +17,7 @@ import smartloc.globals.components.problemList.ProblemArr;
 import smartloc.globals.configuration.Config;
 import smartloc.globals.utils.UtilsTime;
 import smartloc.info.infoForPhoneUser.controller.problems.EProblem;
+import smartloc.info.infoForPhoneUser.controller.reminders.Reminders;
 import smartloc.main.controller.main.AppState;
 import smartloc.main.controller.main.Main;
 import smartloc.main.controller.main.VisibilityChecker;
@@ -53,13 +54,14 @@ public class SpyAppState extends AppState {
 
                        @NotNull Permissions permissions,
                        @NotNull VisibilityChecker visibilityChecker,
+                       @NotNull Reminders reminders,
                        @NotNull DebugSettings debugSettings) {
 
         super(
                 telephonyManager, locationManager, wifiManager, connectivityManager, googleApiAvailability,
                 main, config, utilsTime,
                 mainStorage, reqsStorage, locStorage, sendStorage, messagesStorage, ordersStorage, geofStorage,
-                permissions, visibilityChecker, debugSettings);
+                permissions, visibilityChecker, reminders, debugSettings);
     }
 
     public void killProblemsAll() {
