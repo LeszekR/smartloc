@@ -146,7 +146,6 @@ public class DialogsTest_AllDialogs extends DialogsTestBase {
         throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
     }
 
-    // TODO test: test Reminders dialog
     @Test
     public void askReminders() {
         doNothing().when(mainLoopSpy).enableTaskRepsUnlimited(eq(EMainTask.REMINDER), anyBoolean(), anyBoolean());
@@ -175,20 +174,20 @@ public class DialogsTest_AllDialogs extends DialogsTestBase {
 
         viewWithTextId(R.string.dialog_reminders).check(isShowing());
 
+        tapFixProblem(PHONE_MISSING);
         tapFixProblem(RODO_DENIED);
         tapFixProblem(PERMISSIONS_ANY_OFF);
-        tapFixProblem(PHONE_MISSING);
         tapFixProblem(NETWORK_OFF);
         tapFixProblem(SIGNAL_LOST);
         tapFixProblem(GOOGLE_MISSING);
         tapFixProblem(GOOGLE_OFF);
-        tapFixProblem(HTTP_CONN_TIMEOUT);
         tapFixProblem(HTTP_SERV_NOT_FOUND);
+        tapFixProblem(HTTP_CONN_TIMEOUT);
         tapFixProblem(SERV_INTERNAL_ERR);
         tapFixProblem(SERV_PHONE_UNKNOWN_TO_SERVER);
+        tapFixProblem(SERV_PASSWORD_REJECT);
         tapFixProblem(SERV_ACTIVATE_WINDOW_EXPIRED);
         tapFixProblem(PASSWORD_MISSING);
-        tapFixProblem(SERV_PASSWORD_REJECT);
 
         viewWithTextId(R.string.dialog_reminders).check(doesNotExist());
     }

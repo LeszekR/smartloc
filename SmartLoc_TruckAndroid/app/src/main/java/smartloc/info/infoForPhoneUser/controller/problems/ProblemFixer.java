@@ -39,10 +39,10 @@ public class ProblemFixer {
     // ==============================================================================================
     public void fix(EProblem problem) {
 
-        // By the time askFixProblems dialog appears (possibly after some waiting in Dialogs.dialogQueue)
-        // this problem may have been fixed - so we will just skip fixing it again
-        if (!appState.hasProblem(problem))
-            return;
+//        // By the time askFixProblems dialog appears (possibly after some waiting in Dialogs.dialogQueue)
+//        // this problem may have been fixed - so we will just skip fixing it again
+//        if (!appState.hasProblem(problem))
+//            return;
 
 
         switch (problem) {

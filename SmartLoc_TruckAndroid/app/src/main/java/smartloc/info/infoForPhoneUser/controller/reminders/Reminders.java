@@ -20,13 +20,6 @@ import static smartloc.info.infoForPhoneUser.view.dialogs.DialogFrag_Problems.ma
 @Singleton
 public class Reminders implements ILoopTaskSuccessChecker {
 
-    // TODO test: when all reminders inactive, and activate some,
-    //  - reminders are shown immediately
-    //  - with set of newProblems passed here
-    //  - EMainTask.REMINDER interval is initially short
-    //  - EMainTask.REMINDER interval becames long (1 hr) after first show of DialogFrag_Problems
-    //  - if other problemArr Reminder dialog is in Dialogs.dialogQueue then it is dropped and never shows, instead new problems show
-
     private final AppState appState;
     private final Dialogs dialogs;
 
@@ -47,14 +40,10 @@ public class Reminders implements ILoopTaskSuccessChecker {
         return success;
     }
 
-
     public boolean shouldRunOnStart(@NotNull ProblemArr newProblems){
         return problems == null || problems.hasNewElement(newProblems);
     }
 
-    // TODO test:
-    //  - when app visible - should show + return success + slow down reminders LoopTask in MainLoop
-    //  - when app not visible - should not show + return no success + speed up LoopTask in MainLoop
     public void showReminders(@Nullable ProblemArr newProblems) {
 
         // We assume that between check appState.isAppVisible() and showing the dialog

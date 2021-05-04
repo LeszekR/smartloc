@@ -334,6 +334,15 @@ public class MainLoop extends TaskRunner<Void> {
 
     /** REMINDERS */
     // ...........................................................................
+    // TODO test UiAutomator: when all reminders inactive, and activate some,
+    //  - reminders are shown immediately
+    //  - with set of newProblems passed here
+    //  - EMainTask.REMINDER interval is initially short
+    //  - EMainTask.REMINDER interval becomes long (1 hr) after first show of DialogFrag_Problems
+    //  - if other problemArr Reminder dialog is in Dialogs.dialogQueue then it is dropped and never shows, instead new problems show
+    // TODO test UiAutomator:
+    //  - when app visible - should show + return success + slow down reminders LoopTask in MainLoop
+    //  - when app not visible - should not show + return no success + speed up LoopTask in MainLoop
     private void reminder() {
         // reminderProblems have just been checked in checkRequirements - we just pass the
         // ProblemArr here to save resources and not repeat the check
