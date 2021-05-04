@@ -11,6 +11,7 @@ import smartloc.features.tracking.controller.LocActivator;
 import smartloc.features.tracking.controller.LocTracker;
 import smartloc.features.tracking.model.LocStorage;
 import smartloc.globals.dagger.AppGraph;
+import smartloc.info.infoForPhoneUser.controller.reminders.Reminders;
 import smartloc.info.infoForPhoneUser.view.dialogs.Dialogs;
 import smartloc.info.infoForPhoneUser.view.notifications.Notifications;
 import smartloc.info.infoForServer.EventReport;
@@ -37,6 +38,7 @@ public class DialogsTestBase {
     protected LocActivator locActivatorSpy;
     protected LocTracker locTrackerSpy;
     protected MainLoop mainLoopSpy;
+    protected Reminders remindersSpy;
 
     protected ReqsStorage reqsStorage;
     protected LocStorage locStorage;
@@ -64,6 +66,7 @@ public class DialogsTestBase {
         notificationsSpy = appGraph.notifications();
         locTrackerSpy = appGraph.locTracker();
         mainLoopSpy = appGraph.mainLoop();
+        remindersSpy = appGraph.reminders();
 
         reqsStorage = appGraph.reqsStorage();
         locStorage = appGraph.locStorage();
@@ -77,6 +80,7 @@ public class DialogsTestBase {
         reset(notificationsSpy);
         reset(locTrackerSpy);
         reset(mainLoopSpy);
+        reset(remindersSpy);
 
         mockMain.getSharedPreferences(locStorage.sharedPrefsId, MODE_PRIVATE).edit().clear().commit();
         mockMain.getSharedPreferences(reqsStorage.sharedPrefsId, MODE_PRIVATE).edit().clear().commit();

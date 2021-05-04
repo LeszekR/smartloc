@@ -39,7 +39,6 @@ import smartloc.globals.components.problemList.ProblemArr;
 import smartloc.globals.configuration.Config;
 import smartloc.globals.utils.UtilsTime;
 import smartloc.info.infoForPhoneUser.controller.problems.EProblem;
-import smartloc.info.infoForPhoneUser.controller.reminders.Reminders;
 import smartloc.info.infoForPhoneUser.model.EServerStatus;
 import smartloc.main.controller.main.mainLoop.EMainTask;
 import smartloc.main.controller.requirements.Permissions;
@@ -114,7 +113,6 @@ public class AppState {
 
     private final Permissions permissions;
     private final VisibilityChecker visibilityChecker;
-    private final Reminders reminders;
     private final DebugSettings debugSettings;
 
     @Setter private boolean isAuthCheckerWorking;
@@ -144,7 +142,6 @@ public class AppState {
 
             @NotNull Permissions permissions,
             @NotNull VisibilityChecker visibilityChecker,
-            @NotNull Reminders reminders,
             @NotNull DebugSettings debugSettings) {
 
         this.locationManager = locationManager;
@@ -167,7 +164,6 @@ public class AppState {
 
         this.permissions = permissions;
         this.visibilityChecker = visibilityChecker;
-        this.reminders = reminders;
 
         this.debugSettings = debugSettings;
 
@@ -202,6 +198,17 @@ public class AppState {
      * REQUIREMENTS
      */
     // =============================================================================================
+    public ProblemArr checkRequirementsBase() {
+        ProblemArr problems = new ProblemArr();
+        problems.addAllElements(checkForTracking());
+        problems.addAllElements(checkForAuth());
+        problems.addAllElements(checkForNetwork());
+        problems.addAllElements(checkForSending());
+        problems.addAllElements(checkForServer());
+        problems.addAllElements(checkForTracking());
+        return problems.isEmpty() ? null : problems;
+    }
+
     /**
      * Check problems that block tracking
      */

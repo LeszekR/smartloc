@@ -100,34 +100,34 @@ public class AppModule {
 
     @Singleton
     @Provides
-    protected AppState provideAppState(@NotNull TelephonyManager telephonyManager,
-                                       @NotNull LocationManager locationManager,
-                                       @NotNull WifiManager wifiManager,
-                                       @NotNull ConnectivityManager connectivityManager,
-                                       @NotNull GoogleApiAvailability googleApiAvailability,
+    protected AppState provideAppState(
+            @NotNull TelephonyManager telephonyManager,
+            @NotNull LocationManager locationManager,
+            @NotNull WifiManager wifiManager,
+            @NotNull ConnectivityManager connectivityManager,
+            @NotNull GoogleApiAvailability googleApiAvailability,
 
-                                       @NotNull Main main,
-                                       @NotNull Config config,
-                                       @NotNull UtilsTime utilsTime,
+            @NotNull Main main,
+            @NotNull Config config,
+            @NotNull UtilsTime utilsTime,
 
-                                       @NotNull MainStorage mainStorage,
-                                       @NotNull ReqsStorage reqsStorage,
-                                       @NotNull LocStorage locStorage,
-                                       @NotNull SendStorage sendStorage,
-                                       @NotNull MessagesStorage messagesStorage,
-                                       @NotNull OrdersStorage ordersStorage,
-                                       @NotNull GeofStorage geofStorage,
+            @NotNull MainStorage mainStorage,
+            @NotNull ReqsStorage reqsStorage,
+            @NotNull LocStorage locStorage,
+            @NotNull SendStorage sendStorage,
+            @NotNull MessagesStorage messagesStorage,
+            @NotNull OrdersStorage ordersStorage,
+            @NotNull GeofStorage geofStorage,
 
-                                       @NotNull Permissions permissions,
-                                       @NotNull VisibilityChecker visibilityChecker,
-                                       @NotNull Reminders reminders,
-                                       @NotNull DebugSettings debugSettings) {
+            @NotNull Permissions permissions,
+            @NotNull VisibilityChecker visibilityChecker,
+            @NotNull DebugSettings debugSettings) {
 
         return new AppState(
                 telephonyManager, locationManager, wifiManager, connectivityManager, googleApiAvailability,
                 main, config, utilsTime,
                 mainStorage, reqsStorage, locStorage, sendStorage, messagesStorage, ordersStorage, geofStorage,
-                permissions, visibilityChecker, reminders, debugSettings);
+                permissions, visibilityChecker, debugSettings);
     }
 
     @Singleton
@@ -182,14 +182,21 @@ public class AppModule {
             @NotNull ReqsStorage reqsStorage,
             @NonNull ProblemFixer problemFixer,
             @NonNull EventReport eventReport,
-            @NonNull LocActivator locActivator,
-            @NonNull Reminders reminders) {
-        return new Dialogs(main, appState, utilsTime, reqsStorage, problemFixer, eventReport, locActivator, reminders);
+            @NonNull LocActivator locActivator) {
+        return new Dialogs(main, appState, utilsTime, reqsStorage, problemFixer, eventReport, locActivator);
     }
 
     @Singleton
     @Provides
     protected Notifications provideNotifications(@NonNull Main main) {
         return new Notifications(main);
+    }
+
+    @Singleton
+    @Provides
+    public Reminders provideReminders(
+            @NotNull AppState appState,
+            @NotNull Dialogs dialogs) {
+        return new Reminders(appState, dialogs);
     }
 }

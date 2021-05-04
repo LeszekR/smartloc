@@ -30,7 +30,7 @@ public class MainLoop extends TaskRunner<Void> {
     private final SchedulerPositionedWaitingRoom waitingRoom;
     private final Sender sender;
 
-
+    private final ProblemArr reminderProblems = new ProblemArr();
     private final ProblemArr reqsProblems = null;
     private final ProblemArr serverProblems = null;
     private final ProblemArr trackProblems = null;
@@ -58,7 +58,6 @@ public class MainLoop extends TaskRunner<Void> {
         this.waitingRoom = waitingRoom;
         this.sender = sender;
 
-        reminders.setMainLoop(this);
 //        setCircularDependencies(locTracker, locActivator);
     }
 
@@ -219,9 +218,29 @@ public class MainLoop extends TaskRunner<Void> {
     // ...........................................................................
     private void checkRequirements() {
         // TODO: set ProblemArr reqsProblems = ...
+
         // TODO if reqsProblems prevent the rest of tasks from running - stop running remaining tasks here
-        // TODO reminders.enableReminders() or reminders.disableReminders() - depending on problems found
-        // TODO: restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "checkRequirements", TAG);
+
+        // TODO
+        //  - reminders.enableReminders() or reminders.disableReminders() - depending on problems found
+        //  - pass ProblemArr resulting from checking permanent requirements of the app
+        reminderProblems.clear();
+        reminderProblems.addAllElements(reqsProblems);
+        reminderProblems.addAllElements(serverProblems);
+        reminderProblems.addAllElements(trackProblems);
+
+        if (reminderProblems.isEmpty())
+            disableTask(EMainTask.REMINDER);
+        else {
+            // "runOnStart=true" achieves this: each new reminder makes reminder window appear
+            // immediately even if has been shown less than reminders-interval before in MainLoop;
+            //
+            // MainLoop (TaskRunner impl.) setSuccessDependantTask() will keep EMainTask.REMINDER
+            // interval short until Reminders dialog is shown successfully - when MainLoop will
+            // restore EMainTask.REMINDER to its LoopTask.successInterval
+            boolean runOnStart = reminders.shouldRunOnStart(reminderProblems);
+            enableTaskRepsUnlimited(EMainTask.REMINDER, runOnStart, true);
+        }
     }
 
     private void slowDownCheckReqs() {
@@ -316,7 +335,9 @@ public class MainLoop extends TaskRunner<Void> {
     /** REMINDERS */
     // ...........................................................................
     private void reminder() {
-        reminders.showReminders();
+        // reminderProblems have just been checked in checkRequirements - we just pass the
+        // ProblemArr here to save resources and not repeat the check
+        reminders.showReminders(reminderProblems);
     }
 
 

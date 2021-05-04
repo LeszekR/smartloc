@@ -121,6 +121,26 @@ public class ActvDebug extends BaseActivity {
 
     // DIALOGS
     // ============================================================================================
+    public void buttonAskReminders(View view) {
+        dialogs.askReminders(makeProblemArr(
+                RODO_DENIED,
+                PHONE_MISSING,
+                PASSWORD_MISSING,
+                SIGNAL_LOST,
+                SERV_PHONE_UNKNOWN_TO_SERVER,
+                SERV_ACTIVATE_WINDOW_EXPIRED,
+                SERV_PASSWORD_REJECT,
+                PERMISSION_NET_OFF,
+                NETWORK_OFF,
+                HTTP_CONN_TIMEOUT,
+                HTTP_SERV_NOT_FOUND,
+                SERV_INTERNAL_ERR,
+                GOOGLE_MISSING,
+                GOOGLE_OFF,
+                PERMISSION_SMS_OFF
+        ));
+    }
+
     public void buttonAskDoNotExitClick(View view) {
         dialogs.askDoNotExit();
     }

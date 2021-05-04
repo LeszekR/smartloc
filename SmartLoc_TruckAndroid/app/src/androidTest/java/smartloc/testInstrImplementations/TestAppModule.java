@@ -71,14 +71,13 @@ public class TestAppModule extends AppModule {
 
                                        @NotNull Permissions permissions,
                                        @NotNull VisibilityChecker visibilityChecker,
-                                       @NotNull Reminders reminders,
                                        @NotNull DebugSettings debugSettings) {
 
         return spy(new SpyAppState(
                 telephonyManager, locationManager, wifiManager, connectivityManager, googleApiAvailability,
                 main, config, utilsTime,
                 mainStorage, reqsStorage, locStorage, sendStorage, messagesStorage, ordersStorage, geofStorage,
-                permissions, visibilityChecker, reminders, debugSettings));
+                permissions, visibilityChecker, debugSettings));
     }
 
     @Override
@@ -116,9 +115,8 @@ public class TestAppModule extends AppModule {
                                      @NotNull ReqsStorage reqsStorage,
                                      @NonNull ProblemFixer problemFixer,
                                      @NonNull EventReport eventReport,
-                                     @NonNull LocActivator locActivator,
-                                     @NonNull Reminders reminders) {
-        return spy(new Dialogs(main, appState, utilsTime, reqsStorage, problemFixer, eventReport, locActivator, reminders));
+                                     @NonNull LocActivator locActivator) {
+        return spy(new Dialogs(main, appState, utilsTime, reqsStorage, problemFixer, eventReport, locActivator));
     }
 
     @Override
@@ -161,5 +159,13 @@ public class TestAppModule extends AppModule {
         return spy(new MainLoop(
                 config, utilsTime, appState, mainStorage, mainLoopEngine, locTracker, locActivator,
                 reminders, waitingRoom, sender));
+    }
+
+    @Override
+    @Singleton
+    @Provides
+    public Reminders provideReminders(@NotNull AppState appState,
+                                      @NotNull Dialogs dialogs) {
+        return spy(new Reminders(appState, dialogs));
     }
 }

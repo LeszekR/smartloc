@@ -66,6 +66,28 @@
                 android:layout_height="wrap_content"
                 android:orientation="horizontal">
                 <Button
+                    android:id="@+id/but_reminders"
+                    style="@style/but_debug"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:onClick="buttonAskReminders"
+                    android:text="dialog:\nReminders" />
+<!--                <Button-->
+<!--                    android:id="@+id/but_info_server_status_ok"-->
+<!--                    style="@style/but_debug"-->
+<!--                    android:layout_width="match_parent"-->
+<!--                    android:layout_height="match_parent"-->
+<!--                    android:layout_weight="1"-->
+<!--                    android:onClick="buttonInfoServerStatusOk"-->
+<!--                    android:text="dialog:\nInfo Serv Status OK" />-->
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+                <Button
                     android:id="@+id/but_info_auth_status"
                     style="@style/but_debug"
                     android:layout_width="match_parent"

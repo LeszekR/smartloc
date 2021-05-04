@@ -20,7 +20,6 @@ import smartloc.globals.utils.UtilsTime;
 import smartloc.info.infoForPhoneUser.controller.Info;
 import smartloc.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.info.infoForPhoneUser.controller.problems.ProblemFixer;
-import smartloc.info.infoForPhoneUser.controller.reminders.Reminders;
 import smartloc.info.infoForServer.EventReport;
 import smartloc.main.controller.main.AppState;
 import smartloc.main.controller.main.Main;
@@ -84,7 +83,6 @@ public class Dialogs {
     private final ProblemFixer problemFixer;
     protected final EventReport eventReport;
     protected final LocActivator locActivator;
-    protected final Reminders reminders;
 
     private final ConcurrentLinkedQueue<DialogFragBase> dialogQueue = new ConcurrentLinkedQueue<>();
 
@@ -102,8 +100,7 @@ public class Dialogs {
             @NotNull ReqsStorage reqsStorage,
             @NonNull ProblemFixer problemFixer,
             @NonNull EventReport eventReport,
-            @NonNull LocActivator locActivator,
-            @NonNull Reminders reminders) {
+            @NonNull LocActivator locActivator) {
 
         this.main = main;
         this.appState = appState;
@@ -112,7 +109,6 @@ public class Dialogs {
         this.problemFixer = problemFixer;
         this.eventReport = eventReport;
         this.locActivator = locActivator;
-        this.reminders = reminders;
     }
 
     /**
@@ -177,7 +173,7 @@ public class Dialogs {
      *
      * @param brotherName class of dialog that no longer needs to be shown
      */
-    public void dropDialog(String brotherName) {
+    public void dropDialog(@NotNull String brotherName) {
         ArrayList<DialogFragBase> brothers = new ArrayList<>();
         for (DialogFragBase dialog : dialogQueue)
             if (dialog.brothersName().equals(brotherName))
@@ -218,21 +214,21 @@ public class Dialogs {
 
     // DIALOGS ASKING FOR MULTI PROBLEMS FIX
     // =============================================================================================
-    public synchronized void askReminders() {
-        scheduleReminders(false);
+    public synchronized void askReminders(@Nullable ProblemArr problems) {
+        scheduleReminders(false, problems);
     }
 
     public synchronized void repeatReminders() {
-        scheduleReminders(true);
+        scheduleReminders(true, null);
     }
 
-    private void scheduleReminders(boolean showFirst) {
+    private void scheduleReminders(boolean showFirst,@Nullable ProblemArr problems) {
         scheduleProblemMultiFix(showFirst,
-                null,
+                problems,
                 R.string.dialog_reminders,
                 null,
                 this::repeatReminders,
-                reminders::getProblems);
+                appState::checkRequirementsBase);
     }
 
 

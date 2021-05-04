@@ -164,7 +164,7 @@ public class DialogFrag_Problems extends DialogFragBase {
         } else {
             setMessage(view, getString(messageFixProblemsId));
 
-            ProblemArr problemsToShow =  problems.prepForProblemList();
+            ProblemArr problemsToShow = problems.prepForProblemList();
             LinearLayout problemList = view.findViewById(R.id.dialog_multi_fix_problem_list);
 
             for (EProblem problem : problemsToShow)

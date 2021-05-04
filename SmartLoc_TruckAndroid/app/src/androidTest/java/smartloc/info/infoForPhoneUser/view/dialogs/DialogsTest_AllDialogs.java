@@ -149,7 +149,48 @@ public class DialogsTest_AllDialogs extends DialogsTestBase {
     // TODO test: test Reminders dialog
     @Test
     public void askReminders() {
-        throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
+        doNothing().when(mainLoopSpy).enableTaskRepsUnlimited(eq(EMainTask.REMINDER), anyBoolean(), anyBoolean());
+        doNothing().when(mainLoopSpy).runAllTasks(isNull());
+
+        ProblemArr problems = makeProblemArr(
+                RODO_DENIED,
+                PHONE_MISSING,
+                PASSWORD_MISSING,
+                SIGNAL_LOST,
+                SERV_PHONE_UNKNOWN_TO_SERVER,
+                SERV_ACTIVATE_WINDOW_EXPIRED,
+                SERV_PASSWORD_REJECT,
+                PERMISSION_NET_OFF,
+                NETWORK_OFF,
+                HTTP_CONN_TIMEOUT,
+                HTTP_SERV_NOT_FOUND,
+                SERV_INTERNAL_ERR,
+                GOOGLE_MISSING,
+                GOOGLE_OFF,
+                PERMISSION_SMS_OFF
+        );
+
+        appStateSpy.prepProblems(problems);
+        dialogsSpy.askReminders(problems);
+
+        viewWithTextId(R.string.dialog_reminders).check(isShowing());
+
+        tapFixProblem(RODO_DENIED);
+        tapFixProblem(PERMISSIONS_ANY_OFF);
+        tapFixProblem(PHONE_MISSING);
+        tapFixProblem(NETWORK_OFF);
+        tapFixProblem(SIGNAL_LOST);
+        tapFixProblem(GOOGLE_MISSING);
+        tapFixProblem(GOOGLE_OFF);
+        tapFixProblem(HTTP_CONN_TIMEOUT);
+        tapFixProblem(HTTP_SERV_NOT_FOUND);
+        tapFixProblem(SERV_INTERNAL_ERR);
+        tapFixProblem(SERV_PHONE_UNKNOWN_TO_SERVER);
+        tapFixProblem(SERV_ACTIVATE_WINDOW_EXPIRED);
+        tapFixProblem(PASSWORD_MISSING);
+        tapFixProblem(SERV_PASSWORD_REJECT);
+
+        viewWithTextId(R.string.dialog_reminders).check(doesNotExist());
     }
 
     @Test
@@ -557,7 +598,7 @@ public class DialogsTest_AllDialogs extends DialogsTestBase {
         phoneNo = "555666888";
         // TODO test askPhoneNo and other dialogs in UiAutomator for situation when some external
         //  action pushed SmartLoc to background - what happens when it comes back to front (sms,
-            //  phone call, switching to other app, locking the phone, etc)
+        //  phone call, switching to other app, locking the phone, etc)
         doNothing().when(mockMain).exitNoLocationSave();
 
         // clear saved dialog state from prev tests
@@ -828,7 +869,10 @@ public class DialogsTest_AllDialogs extends DialogsTestBase {
         DialogFrag_ProgressAuth dialog = ((DialogFrag_ProgressAuth) dialogsSpy.getDialogShowingNow());
         WaitingThread waitingThread = new WaitingThread(100, 2000) {
             ProgressBar progressBar;
-            public boolean task() { return dialog.getProgressPassword() != null; }
+
+            public boolean task() {
+                return dialog.getProgressPassword() != null;
+            }
         };
         waitingThread.start();
         WaitingUtils.joinWaitingThread(waitingThread);

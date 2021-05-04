@@ -3,6 +3,7 @@ package smartloc.globals.components.problemList;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.Collections;
 import java.util.Comparator;
 
@@ -10,6 +11,15 @@ import androidx.annotation.Nullable;
 import smartloc.info.infoForPhoneUser.controller.problems.EProblem;
 
 public final class ProblemArr extends ArrayList<EProblem> {
+
+    public void addAllElements(@Nullable Collection<? extends EProblem> problems) {
+        if (problems == null)
+            return;
+
+        for (EProblem problem : problems)
+            if (!contains(problem))
+                add(problem);
+    }
 
     public boolean containsAny(@Nullable EProblem[] eProblemTemplate) {
         if (eProblemTemplate == null)
@@ -26,19 +36,33 @@ public final class ProblemArr extends ArrayList<EProblem> {
         return !containsAny(eProblemTemplate);
     }
 
-    public boolean equal(@Nullable ProblemArr otherProblemArr) {
+    public boolean hasNewElement(@Nullable ProblemArr otherProblemArr) {
         if (otherProblemArr == null)
             return false;
 
-        if (this.size() != otherProblemArr.size())
-            return false;
+        if (otherProblemArr.size() > this.size())
+            return true;
 
         for (EProblem problem : otherProblemArr)
             if (!this.contains(problem))
-                return false;
+                return true;
 
-        return true;
+        return false;
     }
+
+//    public boolean equal(@Nullable ProblemArr otherProblemArr) {
+//        if (otherProblemArr == null)
+//            return false;
+//
+//        if (this.size() != otherProblemArr.size())
+//            return false;
+//
+//        for (EProblem problem : otherProblemArr)
+//            if (!this.contains(problem))
+//                return false;
+//
+//        return true;
+//    }
 
     public ProblemArr prepForProblemList() {
         return this

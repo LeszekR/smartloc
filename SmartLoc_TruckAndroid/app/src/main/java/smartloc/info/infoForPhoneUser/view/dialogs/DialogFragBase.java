@@ -115,7 +115,7 @@ abstract class DialogFragBase extends DialogFragment {
     }
 
     public static String makeBrothersName(@NotNull String className, @Nullable Integer messageId) {
-        return className + (messageId == null ? "" : String.valueOf(messageId));
+        return className + "-" + (messageId == null ? "" : String.valueOf(messageId));
     }
 
     @NotNull
