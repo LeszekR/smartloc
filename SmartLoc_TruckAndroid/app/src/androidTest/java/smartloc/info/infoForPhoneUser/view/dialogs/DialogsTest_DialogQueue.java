@@ -7,7 +7,7 @@ import org.junit.Test;
 import lombok.AllArgsConstructor;
 import smartloc.exceptions.MException;
 import smartloc.info.infoForPhoneUser.controller.problems.EProblem;
-import smartloc.testInstrImplementations.DialogsTestBase;
+import smartloc.testInstrImplementations.TestBaseDialogs;
 import smartloc.test_helpers.waiting_counters.WaitingThread;
 import smartloc.test_helpers.waiting_counters.WaitingUtils;
 import smartloc.truckPhone.R;
@@ -45,7 +45,7 @@ import static smartloc.utils.InstrTestUtils.viewWithProblem;
 import static smartloc.utils.InstrTestUtils.viewWithText;
 import static smartloc.utils.InstrTestUtils.viewWithTextId;
 
-public class DialogsTest_DialogQueue extends DialogsTestBase {
+public class DialogsTest_DialogQueue extends TestBaseDialogs {
 
     // SCHEDULED AT QUEUE END
     // dialogsSpy.askInstallGoogle();           2

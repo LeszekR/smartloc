@@ -24,7 +24,7 @@ import static android.content.Context.MODE_PRIVATE;
 import static org.mockito.Mockito.reset;
 
 @FixMethodOrder(MethodSorters.NAME_ASCENDING)
-public class DialogsTestBase {
+public class TestBaseDialogs {
 
     protected final String TAG = getClass().getSimpleName();
 

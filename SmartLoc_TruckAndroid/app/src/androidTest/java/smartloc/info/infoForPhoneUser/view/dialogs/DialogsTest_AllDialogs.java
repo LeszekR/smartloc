@@ -13,7 +13,7 @@ import smartloc.globals.components.problemList.ProblemArr;
 import smartloc.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.info.infoForServer.EEventReport;
 import smartloc.main.controller.main.mainLoop.EMainTask;
-import smartloc.testInstrImplementations.DialogsTestBase;
+import smartloc.testInstrImplementations.TestBaseDialogs;
 import smartloc.test_helpers.waiting_counters.WaitingThread;
 import smartloc.test_helpers.waiting_counters.WaitingUtils;
 import smartloc.truckPhone.R;
@@ -78,7 +78,7 @@ import static smartloc.utils.InstrTestUtils.viewWithProblem;
 import static smartloc.utils.InstrTestUtils.viewWithText;
 import static smartloc.utils.InstrTestUtils.viewWithTextId;
 
-public class DialogsTest_AllDialogs extends DialogsTestBase {
+public class DialogsTest_AllDialogs extends TestBaseDialogs {
 
     @Test
     public void a03_androidDaggerMocking() {
