@@ -12,6 +12,9 @@ public enum EProdException implements IException {
     UNIMPLEMENTED_METHOD("This method has not been implemented"),
     SWITCH_MISSING_CASE("Switch case missing"),
 
+    DIALOG_NON_INJECTABLE("This dialog does not need dependency injection"),
+    DIALOG_UNKNOWN("Unknown type of dialog"),
+
     NULL_TASK_RUNNER_LISTENER("TaskRunnerEngine.listener<TaskRunner> must not be NULL"),
     BAD_INPUT_FOR_TASK_RUNNER("Illegal input for this TaskRunner implementation"),
     FORBIDDEN_PERMANENT_TASK_TOGGLE_ACTIVE("LoopTaskPermanent must NEVER toggle its active field"),

@@ -1,27 +1,27 @@
 package smartloc.info.infoForPhoneUser.view.dialogs;
 
-import org.jetbrains.annotations.NotNull;
-
-import smartloc.features.tracking.controller.LocActivator;
-import smartloc.info.infoForServer.EventReport;
-import smartloc.main.controller.main.AppState;
-import smartloc.main.controller.main.Main;
 import smartloc.truckPhone.R;
 
 import static smartloc.info.infoForPhoneUser.view.dialogs.DialogParams.addButton;
 
 public class DialogFrag_LocTrackerStart extends DialogFragBaseLocTracker {
 
-    public DialogFrag_LocTrackerStart(
-            @NotNull Main main,
-            @NotNull AppState appState,
-            @NotNull Dialogs dialogs,
-            @NotNull EventReport eventReport,
-            @NotNull LocActivator locActivator) {
 
-        super(main, appState, dialogs, locActivator,
-                R.layout.dialog_tracking_start);
+    public DialogFrag_LocTrackerStart() {
+        super();
+        layoutId = R.layout.dialog_tracking_start;
+        locActivator = main.appGraph.locActivator();
     }
+
+    //    public DialogFrag_LocTrackerStart(
+//            @NotNull Main main,
+//            @NotNull AppState appState,
+//            @NotNull Dialogs dialogs,
+//            @NotNull LocActivator locActivator) {
+//
+//        super(main, appState, dialogs, locActivator,
+//                R.layout.dialog_tracking_start);
+//    }
 
     @Override
     public boolean dropWaitingBrothers() {

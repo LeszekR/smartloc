@@ -4,42 +4,56 @@ import android.os.Bundle;
 import android.view.View;
 
 import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 
-import smartloc.globals.components.problemList.ProblemArr;
+import lombok.Setter;
 import smartloc.globals.utils.UtilsTime;
-import smartloc.info.infoForPhoneUser.controller.problems.ProblemFixer;
-import smartloc.main.controller.main.AppState;
-import smartloc.main.controller.main.Main;
 import smartloc.main.model.ReqsStorage;
 import smartloc.truckPhone.R;
 import smartloc.utils.debugTools.DebugSettings;
 
 public class DialogFrag_Problems_ServerStatus extends DialogFrag_Problems {
 
-    private final ReqsStorage reqsStorage;
-    private final UtilsTime utilsTime;
+    @Setter private ReqsStorage reqsStorage;
+    @Setter private UtilsTime utilsTime;
+//    private final ReqsStorage reqsStorage;
+//    private final UtilsTime utilsTime;
 
-    public DialogFrag_Problems_ServerStatus(@NotNull Main main,
-                                            @NotNull AppState appState,
-                                            @NotNull Dialogs dialogs,
-                                            @NotNull ProblemFixer problemFixer,
-                                            @Nullable ProblemArr problems,
-                                            @NotNull ReqsStorage reqsStorage,
-                                            @NotNull UtilsTime utilsTime) {
-        super(main,
-                appState,
-                dialogs,
-                problemFixer,
-                dialogs::repeatInfoServerStatus,
-                appState::checkForServer,
-                R.string.dialog_problems_server_out,
-                R.string.dialog_problems_server_ok,
-                problems);
-
-        this.reqsStorage = reqsStorage;
-        this.utilsTime = utilsTime;
+    public DialogFrag_Problems_ServerStatus() {
+        super();
+        reqsStorage = main.appGraph.reqsStorage();
+        utilsTime = main.appGraph.utilsTime();
     }
+//    public DialogFrag_Problems_ServerStatus() {
+//        super();
+//        problemFixer, problems, reqsStorage, utilsTime
+//        this.parentDialogCall = parentDialogCall;
+//        this.checkProblemArrCall = checkProblemArrCall;
+//        this.messageFixProblemsId = messageFixProblemsId;
+//        this.messageAllFixedId = messageAllFixedId;
+//        this.problems = problems;
+//    }
+
+
+//    public DialogFrag_Problems_ServerStatus(@NotNull Main main,
+//                                            @NotNull AppState appState,
+//                                            @NotNull Dialogs dialogs,
+//                                            @NotNull ProblemFixer problemFixer,
+//                                            @Nullable ProblemArr problems,
+//                                            @NotNull ReqsStorage reqsStorage,
+//                                            @NotNull UtilsTime utilsTime) {
+//        super(main,
+//                appState,
+//                dialogs,
+//                problemFixer,
+//                dialogs::repeatInfoServerStatus,
+//                appState::checkForServer,
+//                R.string.dialog_problems_server_out,
+//                R.string.dialog_problems_server_ok,
+//                problems);
+//
+//        this.reqsStorage = reqsStorage;
+//        this.utilsTime = utilsTime;
+//    }
 
     @Override
     protected void prepViewCustom(@NotNull View view, Bundle savedInstanceState) {

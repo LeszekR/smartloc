@@ -8,8 +8,6 @@ import android.widget.ProgressBar;
 import org.jetbrains.annotations.NotNull;
 
 import lombok.Getter;
-import smartloc.main.controller.main.AppState;
-import smartloc.main.controller.main.Main;
 import smartloc.main.controller.main.mainLoop.MainLoop;
 import smartloc.main.controller.requirements.AuthenticationChecker;
 import smartloc.truckPhone.R;
@@ -38,13 +36,13 @@ public class DialogFrag_ProgressAuth extends DialogFragBase {
     @Getter private ProgressBar progressPassword;
 
 
-    public DialogFrag_ProgressAuth(
-            @NotNull Main main,
-            @NotNull AppState appState,
-            @NotNull Dialogs dialogs) {
-
-        super(main, appState, dialogs);
-    }
+//    public DialogFrag_ProgressAuth(
+//            @NotNull Main main,
+//            @NotNull AppState appState,
+//            @NotNull Dialogs dialogs) {
+//
+//        super(main, appState, dialogs);
+//    }
     @Override
     public boolean dropWaitingBrothers() {
         return false;

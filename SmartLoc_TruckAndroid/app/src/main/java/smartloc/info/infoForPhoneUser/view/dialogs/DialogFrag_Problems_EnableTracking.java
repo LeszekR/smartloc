@@ -1,22 +1,18 @@
-//package smartloc.info.infoForPhoneUser.view.dialogs;
-//
-//import android.os.Bundle;
-//import android.view.View;
-//import android.widget.Button;
-//
-//import org.jetbrains.annotations.NotNull;
-//
-//import androidx.annotation.Nullable;
-//import smartloc.globals.components.problemList.ProblemArr;
-//import smartloc.info.infoForPhoneUser.controller.problems.ProblemFixer;
-//import smartloc.main.controller.main.AppState;
-//import smartloc.main.controller.main.Main;
-//import smartloc.truckPhone.R;
-//
-//import static smartloc.info.infoForPhoneUser.view.dialogs.DialogParams.addButton;
-//
-//public class DialogFrag_Problems_EnableTracking extends DialogFrag_Problems {
-//
+package smartloc.info.infoForPhoneUser.view.dialogs;
+
+public class DialogFrag_Problems_EnableTracking extends DialogFrag_Problems {
+
+    // DO NOT REMOVE THIS CLASS - even though it only differs from its base class by name.
+    //
+    // REASON:
+    // This class is only abstracted for DialogsInflater.inject() to recognise it
+    // In case of other DialogFrag_Problems dialogs they get single messageFixProblemsId.
+    // askEnableTracking can get various messageFixProblemsIds so they cannot be used
+    // to identify the dialog at its creation / recreation. Creating specialised class
+    // allows for recognising it only by class name, leaving messages to inflate unbound
+    // to the "if" case.
+
+
 ////    private final boolean withButtonStopTracking;
 //
 //    public DialogFrag_Problems_EnableTracking(@NotNull Main main,
@@ -80,4 +76,4 @@
 ////                            R.string.dialog_enable_tracking_button_start_tracking :
 ////                            R.string.dialog_button_ok);
 //    }
-//}
+}

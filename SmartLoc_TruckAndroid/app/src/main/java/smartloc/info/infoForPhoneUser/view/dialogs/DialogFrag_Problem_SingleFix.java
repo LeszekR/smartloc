@@ -5,10 +5,9 @@ import android.view.View;
 
 import org.jetbrains.annotations.NotNull;
 
+import lombok.Setter;
 import smartloc.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.info.infoForPhoneUser.controller.problems.ProblemFixer;
-import smartloc.main.controller.main.AppState;
-import smartloc.main.controller.main.Main;
 import smartloc.truckPhone.R;
 
 import static smartloc.info.infoForPhoneUser.view.dialogs.DialogParams.addButton;
@@ -16,8 +15,8 @@ import static smartloc.info.infoForPhoneUser.view.dialogs.DialogParams.addButton
 public class DialogFrag_Problem_SingleFix extends DialogFragBase {
 
     @NotNull protected final ProblemFixer problemFixer;
-    @NotNull protected EProblem problem;
-    private final boolean checkBeforeShow;
+    @Setter @NotNull protected EProblem problem;
+//    private final boolean checkBeforeShow;
 
     /**
      * @param checkBeforeShow options:
@@ -33,18 +32,22 @@ public class DialogFrag_Problem_SingleFix extends DialogFragBase {
      *                            user to fix the problem.</li>
      *                        </ul>
      */
-    public DialogFrag_Problem_SingleFix(@NotNull Main main,
-                                        @NotNull AppState appState,
-                                        @NotNull Dialogs dialogs,
-                                        @NotNull ProblemFixer problemFixer,
-                                        @NotNull EProblem problem,
-                                        boolean checkBeforeShow) {
-
-        super(main, appState, dialogs);
-        this.problemFixer = problemFixer;
-        this.problem = problem;
-        this.checkBeforeShow = checkBeforeShow;
+    public DialogFrag_Problem_SingleFix(){
+        problemFixer = main.appGraph.problemFixer();
     }
+
+//    public DialogFrag_Problem_SingleFix(@NotNull Main main,
+//                                        @NotNull AppState appState,
+//                                        @NotNull Dialogs dialogs,
+//                                        @NotNull ProblemFixer problemFixer,
+//                                        @NotNull EProblem problem,
+//                                        boolean checkBeforeShow) {
+//
+//        super(main, appState, dialogs);
+//        this.problemFixer = problemFixer;
+//        this.problem = problem;
+//        this.checkBeforeShow = checkBeforeShow;
+//    }
 
     @Override
     public boolean dropWaitingBrothers() {
@@ -79,12 +82,12 @@ public class DialogFrag_Problem_SingleFix extends DialogFragBase {
     @Override
     public void showDialog() {
 
-        // checkBeforeShow = true when this dialog has had to wait in Dialogs.dialogQueue.
+        // checkBeforeShow=true when this dialog has had to wait in Dialogs.dialogQueue.
         // I such a case before it shows it must check the problems again, since the problem list
         // may have changed or even no problems may be left unfixed.
         boolean shouldShow = true;
 
-        if (checkBeforeShow)
+//        if (checkBeforeShow)
             shouldShow = !isProblemFixed();
 
         if (!shouldShow)
@@ -95,9 +98,10 @@ public class DialogFrag_Problem_SingleFix extends DialogFragBase {
         else
             // the problem persists - show the dialog, then
             // dialogs.showNextDialog() will be called in onDestroy()
-            super.show(
-                    appState.getCurrActivity().getSupportFragmentManager(),
-                    this.getClass().getSimpleName());
+            super.showDialog();
+//            super.show(
+//                    appState.getCurrActivity().getSupportFragmentManager(),
+//                    this.getClass().getSimpleName());
     }
 
     private boolean isProblemFixed() {

@@ -5,8 +5,6 @@ import android.view.View;
 
 import org.jetbrains.annotations.NotNull;
 
-import smartloc.main.controller.main.AppState;
-import smartloc.main.controller.main.Main;
 import smartloc.main.model.ReqsStorage;
 import smartloc.truckPhone.R;
 
@@ -15,15 +13,19 @@ public class DialogFrag_AskRodo extends DialogFragBase {
     private final ReqsStorage reqsStorage;
 
 
-    public DialogFrag_AskRodo(
-            @NotNull Main main,
-            @NotNull AppState appState,
-            @NotNull Dialogs dialogs,
-            @NotNull ReqsStorage reqsStorage) {
-
-        super(main, appState, dialogs);
-        this.reqsStorage = reqsStorage;
+    public DialogFrag_AskRodo() {
+        this.reqsStorage = main.appGraph.reqsStorage();
     }
+
+//    public DialogFrag_AskRodo(
+//            @NotNull Main main,
+//            @NotNull AppState appState,
+//            @NotNull Dialogs dialogs,
+//            @NotNull ReqsStorage reqsStorage) {
+//
+//        super(main, appState, dialogs);
+//        this.reqsStorage = reqsStorage;
+//    }
 
     @Override
     public boolean dropWaitingBrothers() {

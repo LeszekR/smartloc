@@ -7,8 +7,6 @@ import android.widget.NumberPicker;
 import org.jetbrains.annotations.NotNull;
 
 import smartloc.features.tracking.controller.LocActivator;
-import smartloc.main.controller.main.AppState;
-import smartloc.main.controller.main.Main;
 import smartloc.truckPhone.R;
 
 public abstract class DialogFragBaseLocTracker extends DialogFragBase {
@@ -20,29 +18,30 @@ public abstract class DialogFragBaseLocTracker extends DialogFragBase {
      */
     abstract protected DialogParams finishDialogParams(DialogParams.DialogParamsBuilder builder);
 
+//    private final int layoutId;
+//    protected final LocActivator locActivator;
+    protected LocActivator locActivator;
+    protected int layoutId;
+
     protected NumberPicker daysPicker;
     protected NumberPicker hoursPicker;
     protected NumberPicker minutesPicker;
 
-    protected final LocActivator locActivator;
-
     private final String BUNDLE_DAYS_ID = "DIALOG_FRAG_LOCTRACKER_DAYS";
     private final String BUNDLE_HOURS_ID = "DIALOG_FRAG_LOCTRACKER_HOURS";
     private final String BUNDLE_MINUTES_ID = "DIALOG_FRAG_LOCTRACKER_MINUTES";
-    private final int layoutId;
 
-
-    public DialogFragBaseLocTracker(
-            @NotNull Main main,
-            @NotNull AppState appState,
-            @NotNull Dialogs dialogs,
-            @NotNull LocActivator locActivator,
-            int layoutId) {
-
-        super(main, appState, dialogs);
-        this.locActivator = locActivator;
-        this.layoutId = layoutId;
-    }
+//    public DialogFragBaseLocTracker(
+//            @NotNull Main main,
+//            @NotNull AppState appState,
+//            @NotNull Dialogs dialogs,
+//            @NotNull LocActivator locActivator,
+//            int layoutId) {
+//
+//        super(main, appState, dialogs);
+//        this.locActivator = locActivator;
+//        this.layoutId = layoutId;
+//    }
 
     @Override
     public void onSaveInstanceState(Bundle outState) {

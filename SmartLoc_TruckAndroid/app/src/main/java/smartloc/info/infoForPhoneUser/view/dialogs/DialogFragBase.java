@@ -12,6 +12,7 @@ import android.widget.TextView;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
+import androidx.annotation.NonNull;
 import androidx.fragment.app.DialogFragment;
 import smartloc.exceptions.EProdException;
 import smartloc.exceptions.MException;
@@ -22,8 +23,9 @@ import smartloc.truckPhone.R;
 
 abstract class DialogFragBase extends DialogFragment {
 
+    protected final String TAG = getClass().getSimpleName();
 
-    private final String TAG = getClass().getSimpleName();
+    public static final String CONNECTOR = "~";
 
     @NotNull
     abstract protected DialogParams makeDialogParams();
@@ -83,21 +85,29 @@ abstract class DialogFragBase extends DialogFragment {
     abstract protected void prepViewCustom(@NotNull View view, Bundle savedInstanceState);
 
     protected final Main main;
-
     protected final AppState appState;
     protected final Dialogs dialogs;
+
     protected Button buttonYes;
 
 
-    public DialogFragBase(
-            @NotNull Main main,
-            @NotNull AppState appState,
-            @NotNull Dialogs dialogs) {
+    public DialogFragBase() {
+        this.main = Main.getMainContext();
+        this.dialogs = main.appGraph.dialogs();
+        this.appState = main.appGraph.appState();
 
-        this.main = main;
-        this.dialogs = dialogs;
-        this.appState = appState;
+        dialogs.getDialogsInflater().inject(this);
     }
+//
+//    public DialogFragBase(
+//            @NotNull Main main,
+//            @NotNull AppState appState,
+//            @NotNull Dialogs dialogs) {
+//
+//        this.main = main;
+//        this.dialogs = dialogs;
+//        this.appState = appState;
+//    }
 
     /**
      * Used in {@link Dialogs#showNextDialog()} to identify brothers of this implementation that
@@ -111,11 +121,29 @@ abstract class DialogFragBase extends DialogFragment {
      * {@link DialogFrag_Problem_SingleFix} objects).
      */
     public String brothersName() {
-        return  makeBrothersName(getClass().getSimpleName(), null);
+        return makeBrothersName(getClass());
     }
 
-    public static String makeBrothersName(@NotNull String className, @Nullable Integer messageId) {
-        return className + "-" + (messageId == null ? "" : String.valueOf(messageId));
+    public static String makeBrothersName(@NotNull String className, @Nullable Integer messageId1, @Nullable Integer messageId2) {
+        return className
+                + (messageId1 == null ? "" : CONNECTOR + String.valueOf(messageId1))
+                + (messageId2 == null ? "" : CONNECTOR + String.valueOf(messageId2));
+    }
+
+    public static String makeBrothersName(@NotNull Class<?> mClass, @Nullable Integer messageId) {
+        return makeBrothersName(mClass.getName(), messageId, null);
+    }
+
+    public static String makeBrothersName(@NotNull Class<?> mClass, @NotNull EProblem problem) {
+        return mClass.getName() + CONNECTOR + problem.name();
+    }
+
+    public static String makeBrothersName(@NotNull Class<?> mClass, @Nullable Integer messageId, @Nullable Integer messageId2) {
+        return makeBrothersName(mClass.getName(), messageId, messageId2);
+    }
+
+    public static String makeBrothersName(@NotNull Class<?> mClass) {
+        return makeBrothersName(mClass.getName(), null, null);
     }
 
     @NotNull
@@ -197,15 +225,22 @@ abstract class DialogFragBase extends DialogFragment {
      * </ul>
      */
     public void showDialog() {
-        if (!appState.isAppVisible()) {
-//            // TODO if app is not visible - e.g. due to the user moving to Settings to come
-//            //  back afterwards - this if will remove all waiting dialogs from Dialogs.dialogQueue.
-//            //  Make sure this is the desired behaviour.
-//            dialogs.showNextDialog();
+        if (!appState.isAppVisible())
             return;
-        }
+
         super.show(
                 appState.getCurrActivity().getSupportFragmentManager(),
                 this.getClass().getSimpleName());
+    }
+
+    /**
+     * This override is necessary for OS to show dialog when coming back from background after
+     * the app was killed. OS needs no args constructor then (that is why the constructor must
+     * inject the object from outside - not accept dependencies as args) plus show() accessible to OS.
+     * We ignore inherited args since we get them in our showDialog() method.
+     */
+    @Override
+    public void show(@NonNull androidx.fragment.app.FragmentManager manager, @Nullable String tag) {
+        this.showDialog();
     }
 }

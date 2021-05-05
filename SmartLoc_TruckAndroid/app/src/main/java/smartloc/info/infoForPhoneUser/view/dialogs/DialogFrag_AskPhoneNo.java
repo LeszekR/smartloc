@@ -21,8 +21,6 @@ import java.util.Map;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import smartloc.main.controller.main.AppState;
-import smartloc.main.controller.main.Main;
 import smartloc.main.model.ReqsStorage;
 import smartloc.truckPhone.R;
 
@@ -41,18 +39,23 @@ public class DialogFrag_AskPhoneNo extends DialogFragBase implements AdapterView
 
     private final ReqsStorage reqsStorage;
 
-
-    public DialogFrag_AskPhoneNo(
-            @NotNull Main main,
-            @NotNull AppState appState,
-            @NotNull Dialogs dialogs,
-            @NotNull ReqsStorage reqsStorage) {
-
-        super(main, appState, dialogs);
-        this.reqsStorage = reqsStorage;
+    public DialogFrag_AskPhoneNo() {
+        this.reqsStorage = main.appGraph.reqsStorage();
         countryCodes = new HashMap<>();
         loadCountryCodes();
     }
+
+//    public DialogFrag_AskPhoneNo(
+//            @NotNull Main main,
+//            @NotNull AppState appState,
+//            @NotNull Dialogs dialogs,
+//            @NotNull ReqsStorage reqsStorage) {
+//
+//        super(main, appState, dialogs);
+//        this.reqsStorage = reqsStorage;
+//        countryCodes = new HashMap<>();
+//        loadCountryCodes();
+//    }
 
     @Override
     public boolean dropWaitingBrothers() {

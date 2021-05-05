@@ -3,6 +3,7 @@ package smartloc.main.controller.main;
 import android.content.Intent;
 import android.provider.Settings;
 
+import org.junit.Ignore;
 import org.junit.Test;
 
 import java.util.List;
@@ -14,19 +15,20 @@ import androidx.test.uiautomator.UiObjectNotFoundException;
 import androidx.test.uiautomator.UiSelector;
 import androidx.test.uiautomator.Until;
 import smartloc.testInstrImplementations.SwitchState;
-import smartloc.testInstrImplementations.TestBaseUiAutomator;
+import smartloc.testInstrImplementations.TestBaseUiAuto_AppLaunched;
+import smartloc.utils.InstrTestUtils;
 
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
 
-public class AppStateInstrTest extends TestBaseUiAutomator {
+public class AppStateInstrTest extends TestBaseUiAuto_AppLaunched {
 
     @Test
     public void gpsOnTest() {
         try {
             gpsSwitch(SwitchState.ON);
-            assertTrue(appState.isGpsOn());
+            assertTrue(appStateSpy.isGpsOn());
         } catch (UiObjectNotFoundException ex) {
             System.out.println(ex.getMessage());
         }
@@ -36,7 +38,7 @@ public class AppStateInstrTest extends TestBaseUiAutomator {
     public void gpsOffTest() {
         try {
             gpsSwitch(SwitchState.OFF);
-            assertFalse(appState.isGpsOn());
+            assertFalse(appStateSpy.isGpsOn());
         } catch (UiObjectNotFoundException ex) {
             System.out.println(ex.getMessage());
         }
@@ -46,7 +48,7 @@ public class AppStateInstrTest extends TestBaseUiAutomator {
         Intent intent = new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         context.startActivity(intent);
 
-        device.wait(Until.hasObject(By.clazz("android.widget.Switch")), LAUNCH_TIMEOUT);
+        device.wait(Until.hasObject(By.clazz("android.widget.Switch")), InstrTestUtils.LAUNCH_TIMEOUT);
         UiObject button = device.findObject(new UiSelector().className("android.widget.Switch"));
 
         switch (switchState) {
@@ -60,7 +62,7 @@ public class AppStateInstrTest extends TestBaseUiAutomator {
         }
 
         device.pressBack();
-        device.wait(Until.hasObject(By.res("smartloc.truckPhone:id/button_current_order")), LAUNCH_TIMEOUT);
+        device.wait(Until.hasObject(By.res("smartloc.truckPhone:id/button_current_order")), InstrTestUtils.LAUNCH_TIMEOUT);
     }
 
 
@@ -69,7 +71,7 @@ public class AppStateInstrTest extends TestBaseUiAutomator {
     public void wifiOffTest() {
         try {
             wifiSwitch(SwitchState.OFF);
-            assertFalse(appState.isWifiOn());
+            assertFalse(appStateSpy.isWifiOn());
         } catch (UiObjectNotFoundException ex) {
             System.out.println(ex.getMessage());
         }
@@ -85,16 +87,28 @@ public class AppStateInstrTest extends TestBaseUiAutomator {
             wifiSwitch(SwitchState.ON);
             // FIXME WiFi tet works, WiFi is On, but appState returns incorrect result here
             //  possibly because "No Wi-Fi networks available" - in such a case the result is correct
-            assertTrue(appState.isWifiOn());
+            assertTrue(appStateSpy.isWifiOn());
         } catch (UiObjectNotFoundException ex) {
             System.out.println(ex.getMessage());
         }
     }
 
+    @Ignore("Only use with breakpoint to manually set the phone")
+    @Test
+    public void wifiOnButNotConnectedTest() {
+        assertFalse(appStateSpy.hasWifiSignal());
+    }
+
+    @Ignore("Only use with breakpoint to manually set the phone")
+    @Test
+    public void wifiOnAndConnectedToNetworkTest() {
+        assertTrue(appStateSpy.hasWifiSignal());
+    }
+
     private void wifiSwitch(SwitchState switchState) throws UiObjectNotFoundException {
         Intent intent = new Intent(Settings.ACTION_WIFI_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         context.startActivity(intent);
-        device.wait(Until.hasObject(By.clazz("android.widget.Switch")), LAUNCH_TIMEOUT);
+        device.wait(Until.hasObject(By.clazz("android.widget.Switch")), InstrTestUtils.LAUNCH_TIMEOUT);
         UiObject button = device.findObject(new UiSelector().className("android.widget.Switch"));
 
         switch (switchState) {
@@ -111,7 +125,7 @@ public class AppStateInstrTest extends TestBaseUiAutomator {
         }
 
         device.pressBack();
-        device.wait(Until.hasObject(By.res("smartloc.truckPhone:id/button_current_order")), LAUNCH_TIMEOUT);
+        device.wait(Until.hasObject(By.res("smartloc.truckPhone:id/button_current_order")), InstrTestUtils.LAUNCH_TIMEOUT);
     }
 
     // =============================================================================================
@@ -119,7 +133,7 @@ public class AppStateInstrTest extends TestBaseUiAutomator {
     public void gsmOffTest() {
         try {
             gsmSwitch(SwitchState.OFF);
-            assertFalse(appState.isGsmDataOn());
+            assertFalse(appStateSpy.isGsmDataOn());
         } catch (UiObjectNotFoundException ex) {
             System.out.println(ex.getMessage());
         }
@@ -129,7 +143,7 @@ public class AppStateInstrTest extends TestBaseUiAutomator {
     public void gsmOnTest() {
         try {
             gsmSwitch(SwitchState.ON);
-            assertTrue(appState.isGsmDataOn());
+            assertTrue(appStateSpy.isGsmDataOn());
         } catch (UiObjectNotFoundException ex) {
             System.out.println(ex.getMessage());
         }
@@ -139,7 +153,7 @@ public class AppStateInstrTest extends TestBaseUiAutomator {
         Intent intent = new Intent(Settings.ACTION_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         context.startActivity(intent);
 
-        device.wait(Until.hasObject(By.res("com.android.settings:id/switchWidget")), LAUNCH_TIMEOUT);
+        device.wait(Until.hasObject(By.res("com.android.settings:id/switchWidget")), InstrTestUtils.LAUNCH_TIMEOUT);
         List<UiObject2> listSwitch = device.findObjects(By.res("com.android.settings:id/switchWidget"));
 
         if (listSwitch.size() > 0)
@@ -170,7 +184,7 @@ public class AppStateInstrTest extends TestBaseUiAutomator {
             }
         }
         device.pressBack();
-        device.wait(Until.hasObject(By.res("smartloc.truckPhone:id/button_current_order")), LAUNCH_TIMEOUT);
+        device.wait(Until.hasObject(By.res("smartloc.truckPhone:id/button_current_order")), InstrTestUtils.LAUNCH_TIMEOUT);
     }
 }
 

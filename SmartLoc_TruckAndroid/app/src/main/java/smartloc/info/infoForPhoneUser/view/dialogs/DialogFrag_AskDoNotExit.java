@@ -5,21 +5,19 @@ import android.view.View;
 
 import org.jetbrains.annotations.NotNull;
 
-import smartloc.main.controller.main.AppState;
-import smartloc.main.controller.main.Main;
 import smartloc.truckPhone.R;
 
 import static smartloc.info.infoForPhoneUser.view.dialogs.DialogParams.addButton;
 
 public class DialogFrag_AskDoNotExit extends DialogFragBase {
 
-    public DialogFrag_AskDoNotExit(
-            @NotNull Main main,
-            @NotNull AppState appState,
-            @NotNull Dialogs dialogs) {
-
-        super(main, appState, dialogs);
-    }
+//    public DialogFrag_AskDoNotExit(
+//            @NotNull Main main,
+//            @NotNull AppState appState,
+//            @NotNull Dialogs dialogs) {
+//
+//        super(main, appState, dialogs);
+//    }
 
     @NotNull
     protected DialogParams makeDialogParams() {

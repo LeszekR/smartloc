@@ -54,6 +54,10 @@ import static org.hamcrest.Matchers.not;
  */
 public class InstrTestUtils {
 
+    public static final String PACKAGE_NAME = "smartloc.truckPhone";
+    public static final String APP_NAME = "SmartLoc";
+    public static final int LAUNCH_TIMEOUT = 2000;
+    //    protected static final String PREFERENCES_NAME = "smartloc.truckPhone";
 
     public static void mainThread(@NotNull Runnable runnable) {
         InstrumentationRegistry.getInstrumentation().runOnMainSync(runnable);
@@ -158,17 +162,17 @@ public class InstrTestUtils {
      * Method that allows returning to the application from Recent Apps
      *
      * @param device     test device instance
-     * @param appName    id of the application
-     * @param launchTime time to wait for UI element to appear
      * @throws UiObjectNotFoundException
      * @throws RemoteException
      * @author Dominik Kreński
      * @since 2019-02-22
      */
-    public static void returnToApplication(UiDevice device, String appName, int launchTime) throws UiObjectNotFoundException, RemoteException {
+    public static void returnToApplication(UiDevice device) throws UiObjectNotFoundException, RemoteException {
         device.pressRecentApps();
-        device.wait(Until.hasObject(By.res("com.android.systemui:id/recent_item")), launchTime);
-        findAppInRecentApps(device, appName).click();
+        device.wait(
+                Until.hasObject(By.res("com.android.systemui:id/recent_item")),
+                waitTime());
+        findAppInRecentApps(device, APP_NAME).click();
     }
 
     public static UiObject findButtonByResourceId(UiDevice device, String resourceId) throws UiObjectNotFoundException {
@@ -182,8 +186,8 @@ public class InstrTestUtils {
         return button;
     }
 
-    public static int waitTime(int waitTimeUnit) {
-        return Util.isEmulator() ? waitTimeUnit * 3 : waitTimeUnit;
+    public static int waitTime() {
+        return (Util.isEmulator() ? 3 : 1) * LAUNCH_TIMEOUT;
     }
 
     public static ViewInteraction viewWithId(int viewId) {

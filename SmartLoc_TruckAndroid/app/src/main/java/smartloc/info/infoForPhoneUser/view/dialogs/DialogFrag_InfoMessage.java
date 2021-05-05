@@ -5,24 +5,24 @@ import android.view.View;
 
 import org.jetbrains.annotations.NotNull;
 
-import smartloc.main.controller.main.AppState;
-import smartloc.main.controller.main.Main;
+import lombok.Setter;
 import smartloc.truckPhone.R;
 
 import static smartloc.info.infoForPhoneUser.view.dialogs.DialogParams.addButton;
 
 public class DialogFrag_InfoMessage extends DialogFragBase {
 
-    private final int messageId;
+    @Setter private int messageId;
+//    private final int messageId;
 
-    public DialogFrag_InfoMessage(@NotNull Main main,
-                                  @NotNull AppState appState,
-                                  @NotNull Dialogs dialogs,
-                                  int messageId) {
-
-        super(main, appState, dialogs);
-        this.messageId = messageId;
-    }
+//    public DialogFrag_InfoMessage(@NotNull Main main,
+//                                  @NotNull AppState appState,
+//                                  @NotNull Dialogs dialogs,
+//                                  int messageId) {
+//
+//        super(main, appState, dialogs);
+//        this.messageId = messageId;
+//    }
 
     /**
      * Always returns <tt>true</tt> because other <tt>DialogFrag_InfoMessages</tt> in

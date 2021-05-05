@@ -9,11 +9,11 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.concurrent.Callable;
 
+import lombok.Setter;
 import smartloc.globals.components.problemList.ProblemArr;
 import smartloc.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.info.infoForPhoneUser.controller.problems.ProblemFixer;
 import smartloc.main.controller.main.AppState;
-import smartloc.main.controller.main.Main;
 import smartloc.truckPhone.R;
 import smartloc.utils.debugTools.DebugSettings;
 
@@ -33,16 +33,24 @@ import static smartloc.info.infoForPhoneUser.view.dialogs.DialogParams.addButton
  * with non-null {@link DialogFrag_Problems#messageAllFixedId} will show once (to tell the user that
  * whatever was blocked by the problems is now ready to use), while implementation with <tt>null
  * messageAllFixedId</tt> will never show again.
+ *
  * @see Dialogs
  */
 public class DialogFrag_Problems extends DialogFragBase {
 
     @NotNull protected final ProblemFixer problemFixer;
-    private final Runnable parentDialogCall;
-    @NotNull private final Callable<ProblemArr> checkProblemArrCall;
-    protected final int messageFixProblemsId;
-    @Nullable private final Integer messageAllFixedId;
-    @Nullable protected ProblemArr problems;
+
+    @Setter private Runnable parentDialogCall;
+    @Setter private Callable<ProblemArr> checkProblemArrCall;
+    @Setter protected int messageFixProblemsId;
+    @Setter private Integer messageAllFixedId = null;
+
+    //    private final Runnable parentDialogCall;
+//    @NotNull private final Callable<ProblemArr> checkProblemArrCall;
+//    protected final int messageFixProblemsId;
+//    @Nullable private final Integer messageAllFixedId;
+
+    @Setter @Nullable protected ProblemArr problems = null;
 
     private boolean isCancel;
 
@@ -80,24 +88,29 @@ public class DialogFrag_Problems extends DialogFragBase {
      *                            can proceed with whatever they wanted to do, when this dialog appeared
      *                            presenting them with problems to fix.
      */
-    public DialogFrag_Problems(@NotNull Main main,
-                               @NotNull AppState appState,
-                               @NotNull Dialogs dialogs,
-                               @NotNull ProblemFixer problemFixer,
-                               @NotNull Runnable parentDialogCall,
-                               @NotNull Callable<ProblemArr> checkProblemArrCall,
-                               int messageFixProblemsId,
-                               @Nullable Integer messageAllFixedId,
-                               @Nullable ProblemArr problems) {
-
-        super(main, appState, dialogs);
-        this.problemFixer = problemFixer;
-        this.parentDialogCall = parentDialogCall;
-        this.checkProblemArrCall = checkProblemArrCall;
-        this.messageFixProblemsId = messageFixProblemsId;
-        this.messageAllFixedId = messageAllFixedId;
-        this.problems = problems;
+    public DialogFrag_Problems() {
+        super();
+        this.problemFixer = main.appGraph.problemFixer();
     }
+
+//    public DialogFrag_Problems(@NotNull Main main,
+//                               @NotNull AppState appState,
+//                               @NotNull Dialogs dialogs,
+//                               @NotNull ProblemFixer problemFixer,
+//                               @NotNull Runnable parentDialogCall,
+//                               @NotNull Callable<ProblemArr> checkProblemArrCall,
+//                               int messageFixProblemsId,
+//                               @Nullable Integer messageAllFixedId,
+//                               @Nullable ProblemArr problems) {
+//
+//        super(main, appState, dialogs);
+//        this.problemFixer = problemFixer;
+//        this.parentDialogCall = parentDialogCall;
+//        this.checkProblemArrCall = checkProblemArrCall;
+//        this.messageFixProblemsId = messageFixProblemsId;
+//        this.messageAllFixedId = messageAllFixedId;
+//        this.problems = problems;
+//    }
 
     /**
      * This method should only be called in {@link Dialogs#showNextDialog()} what happens AFTER this
@@ -112,11 +125,11 @@ public class DialogFrag_Problems extends DialogFragBase {
 
     @Override
     public String brothersName() {
-        return makeBrothersName(this.getClass().getSimpleName(), messageAllFixedId);
+        return makeBrothersName(this.getClass().getName(), messageFixProblemsId, messageAllFixedId);
     }
 
     public static String makeProblemsBrothersName(@NotNull Integer messageId) {
-        return makeBrothersName(DialogFrag_Problems.class.getSimpleName(), messageId);
+        return makeBrothersName(DialogFrag_Problems.class.getName(), messageId, null);
     }
 
     @NotNull
@@ -133,6 +146,7 @@ public class DialogFrag_Problems extends DialogFragBase {
     /**
      * Separate method for getting <tt>DialogParamsBuilder</tt> to make it possible for inheriting
      * classes to add buttons.
+     *
      * @see DialogFrag_Problems_EnableTracking
      */
     @NotNull
@@ -189,9 +203,10 @@ public class DialogFrag_Problems extends DialogFragBase {
 
         else {
             isCancel = false;
-            super.show(
-                    appState.getCurrActivity().getSupportFragmentManager(),
-                    this.getClass().getSimpleName());
+            super.showDialog();
+//            super.show(
+//                    appState.getCurrActivity().getSupportFragmentManager(),
+//                    this.getClass().getSimpleName());
         }
     }
 
