@@ -96,7 +96,7 @@ abstract class DialogFragBase extends DialogFragment {
         this.dialogs = main.appGraph.dialogs();
         this.appState = main.appGraph.appState();
 
-        dialogs.getDialogsInflater().inject(this);
+        dialogs.getDialogsInjector().inject(this);
     }
 //
 //    public DialogFragBase(
@@ -120,30 +120,24 @@ abstract class DialogFragBase extends DialogFragment {
      * that can carry various dialogs (e.g.: {@link EProblem#name()} for
      * {@link DialogFrag_Problem_SingleFix} objects).
      */
-    public String brothersName() {
-        return makeBrothersName(getClass());
-    }
+    public abstract String brothersId();
 
-    public static String makeBrothersName(@NotNull String className, @Nullable Integer messageId1, @Nullable Integer messageId2) {
+    protected static String makeBrothersId(@NotNull String className, @Nullable Integer messageId1, @Nullable Integer messageId2) {
         return className
-                + (messageId1 == null ? "" : CONNECTOR + String.valueOf(messageId1))
-                + (messageId2 == null ? "" : CONNECTOR + String.valueOf(messageId2));
+                + (messageId1 == null ? "" : CONNECTOR + messageId1)
+                + (messageId2 == null ? "" : CONNECTOR + messageId2);
     }
 
-    public static String makeBrothersName(@NotNull Class<?> mClass, @Nullable Integer messageId) {
-        return makeBrothersName(mClass.getName(), messageId, null);
+    protected static String makeBrothersId(@NotNull Class<?> mClass, @Nullable Integer messageId) {
+        return makeBrothersId(mClass.getName(), messageId, null);
     }
 
-    public static String makeBrothersName(@NotNull Class<?> mClass, @NotNull EProblem problem) {
-        return mClass.getName() + CONNECTOR + problem.name();
+    protected static String makeBrothersId(@NotNull Class<?> mClass, @NotNull EProblem problem) {
+        return mClass.getName() + CONNECTOR + problem.ordinal() + CONNECTOR + problem.name();
     }
 
-    public static String makeBrothersName(@NotNull Class<?> mClass, @Nullable Integer messageId, @Nullable Integer messageId2) {
-        return makeBrothersName(mClass.getName(), messageId, messageId2);
-    }
-
-    public static String makeBrothersName(@NotNull Class<?> mClass) {
-        return makeBrothersName(mClass.getName(), null, null);
+    protected static String makeBrothersId(@NotNull Class<?> mClass) {
+        return makeBrothersId(mClass.getName(), null, null);
     }
 
     @NotNull

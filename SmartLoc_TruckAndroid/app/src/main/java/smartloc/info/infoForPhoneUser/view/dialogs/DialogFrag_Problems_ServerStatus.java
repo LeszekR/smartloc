@@ -56,6 +56,19 @@ public class DialogFrag_Problems_ServerStatus extends DialogFrag_Problems {
 //    }
 
     @Override
+    public String brothersId() {
+        return brothersId_ServerStatus();
+    }
+
+    /**
+     * Static for Dialogs to create dialogId while scheduling the dialog in dialogQueue
+     */
+    @NotNull
+    public static String brothersId_ServerStatus() {
+        return makeBrothersId(DialogFrag_Problems_ServerStatus.class);
+    }
+
+    @Override
     protected void prepViewCustom(@NotNull View view, Bundle savedInstanceState) {
         super.prepViewCustom(view, savedInstanceState);
         if (appState.isServerLongOut() || DebugSettings.SERVER_LONG_OUT > 0) {

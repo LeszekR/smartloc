@@ -33,6 +33,19 @@ public class DialogFrag_AskRodo extends DialogFragBase {
     }
 
     @Override
+    public String brothersId() {
+        return brothersId_AskRodo();
+    }
+
+    /**
+     * Static for Dialogs to create dialogId while scheduling the dialog in dialogQueue
+     */
+    @NotNull
+    public static String brothersId_AskRodo() {
+        return makeBrothersId(DialogFrag_AskRodo.class);
+    }
+
+    @Override
     protected void prepViewCustom(@NotNull View view, Bundle savedInstanceState) {
         // does not need any special setting
     }

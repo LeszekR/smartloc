@@ -37,8 +37,16 @@ public class DialogFrag_InfoMessage extends DialogFragBase {
     }
 
     @Override
-    public String brothersName() {
-        return super.brothersName() + "-" + messageId;
+    public String brothersId() {
+        return brothersId_InfoMessage(messageId);
+    }
+
+    /**
+     * Static for Dialogs to create dialogId while scheduling the dialog in dialogQueue
+     */
+    @NotNull
+    public static String brothersId_InfoMessage(int messageId) {
+        return makeBrothersId(DialogFrag_InfoMessage.class, messageId);
     }
 
     @NotNull

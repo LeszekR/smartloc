@@ -62,6 +62,19 @@ public class DialogFrag_AskPhoneNo extends DialogFragBase implements AdapterView
         return appState.hasPhoneNo();
     }
 
+    @Override
+    public String brothersId() {
+        return brothersId_AskPhoneNo();
+    }
+
+    /**
+     * Static for Dialogs to create dialogId while scheduling the dialog in dialogQueue
+     */
+    @NotNull
+    public static String brothersId_AskPhoneNo() {
+        return makeBrothersId(DialogFrag_AskPhoneNo.class);
+    }
+
     @NotNull
     protected DialogParams makeDialogParams() {
         if (!appState.hasPhoneNo())

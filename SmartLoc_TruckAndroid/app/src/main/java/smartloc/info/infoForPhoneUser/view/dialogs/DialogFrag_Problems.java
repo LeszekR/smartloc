@@ -43,14 +43,16 @@ public class DialogFrag_Problems extends DialogFragBase {
     @Setter private Runnable parentDialogCall;
     @Setter private Callable<ProblemArr> checkProblemArrCall;
     @Setter protected int messageFixProblemsId;
-    @Setter private Integer messageAllFixedId = null;
+    @Setter protected Integer messageAllFixedId = null;
 
     //    private final Runnable parentDialogCall;
 //    @NotNull private final Callable<ProblemArr> checkProblemArrCall;
 //    protected final int messageFixProblemsId;
 //    @Nullable private final Integer messageAllFixedId;
 
-    @Setter @Nullable protected ProblemArr problems = null;
+    @Setter
+    @Nullable
+    protected ProblemArr problems = null;
 
     private boolean isCancel;
 
@@ -124,12 +126,12 @@ public class DialogFrag_Problems extends DialogFragBase {
     }
 
     @Override
-    public String brothersName() {
-        return makeBrothersName(this.getClass().getName(), messageFixProblemsId, messageAllFixedId);
+    public String brothersId() {
+        return brothersId_Problems(messageFixProblemsId, messageAllFixedId);
     }
 
-    public static String makeProblemsBrothersName(@NotNull Integer messageId) {
-        return makeBrothersName(DialogFrag_Problems.class.getName(), messageId, null);
+    public static String brothersId_Problems(int messageFixProblemsId, @Nullable Integer messageAllFixedId) {
+        return makeBrothersId(DialogFrag_Problems.class.getName(), messageFixProblemsId, messageAllFixedId);
     }
 
     @NotNull

@@ -42,6 +42,19 @@ public final class DialogFrag_AskDoExit extends DialogFragBase {
     }
 
     @Override
+    public String brothersId() {
+        return brothersId_AskDoExit();
+    }
+
+    /**
+     * Static for Dialogs to create dialogId while scheduling the dialog in dialogQueue
+     */
+    @NotNull
+    public static String brothersId_AskDoExit() {
+        return makeBrothersId(DialogFrag_AskDoExit.class);
+    }
+
+    @Override
     public boolean dropWaitingBrothers() {
         return true;
     }

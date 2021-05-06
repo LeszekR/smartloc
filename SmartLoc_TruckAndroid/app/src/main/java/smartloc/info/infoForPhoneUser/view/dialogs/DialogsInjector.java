@@ -1,20 +1,19 @@
 package smartloc.info.infoForPhoneUser.view.dialogs;
 
 import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
-
-import java.lang.reflect.InvocationTargetException;
 
 import androidx.annotation.NonNull;
+import smartloc.exceptions.EProdException;
+import smartloc.exceptions.MException;
 import smartloc.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.main.controller.main.AppState;
 import smartloc.truckPhone.R;
 import smartloc.utils.debugTools.MyLog;
 
+import static smartloc.globals.utils.UtilStatic.isStringNumeric;
 import static smartloc.info.infoForPhoneUser.view.dialogs.DialogFragBase.CONNECTOR;
-import static smartloc.info.infoForPhoneUser.view.dialogs.DialogFragBase.makeBrothersName;
 
-public class DialogsInflater {
+public class DialogsInjector {
 
 
     private final String TAG = getClass().getSimpleName();
@@ -27,7 +26,7 @@ public class DialogsInflater {
     private Integer messageAllFixedId;
 
 
-    public DialogsInflater(
+    public DialogsInjector(
             @NonNull Dialogs dialogs,
             @NonNull AppState appState) {
         this.dialogs = dialogs;
@@ -36,9 +35,14 @@ public class DialogsInflater {
 
     public void setDialogId(@NotNull String dialogId) {
         String[] dialogIdArr = dialogId.split(CONNECTOR);
+
         dialogClass = dialogIdArr[0];
-        messageFixProblemsId = dialogIdArr.length == 2 ? Integer.parseInt(dialogIdArr[1]) : 0;
-        messageAllFixedId = dialogIdArr.length == 3 ? Integer.parseInt(dialogIdArr[2]) : 0;
+        messageFixProblemsId = dialogIdArr.length > 1 ? Integer.parseInt(dialogIdArr[1]) : 0;
+
+        // 3-rd part may be not numeric when it holds EProblem.name()
+        messageAllFixedId =
+                dialogIdArr.length > 2 && isStringNumeric(dialogIdArr[2]) ?
+                        Integer.parseInt(dialogIdArr[2]) : 0;
     }
 
     public void inject(@NotNull DialogFragBase dialog) {
@@ -65,24 +69,23 @@ public class DialogsInflater {
                 dialogP.setParentDialogCall(dialogs::repeatReminders);
                 dialogP.setCheckProblemArrCall(appState::checkRequirementsBase);
 
-            } else if (messageFixProblemsId == R.string.dialog_problems_network){
+            } else if (messageFixProblemsId == R.string.dialog_problems_network) {
                 dialogP.setParentDialogCall(dialogs::repeatAskEnableNetwork);
                 dialogP.setCheckProblemArrCall(appState::checkForNetwork);
 
-            } else if (messageFixProblemsId == R.string.dialog_problems_camera){
+            } else if (messageFixProblemsId == R.string.dialog_problems_camera) {
                 dialogP.setParentDialogCall(dialogs::repeatAskEnableCamera);
                 dialogP.setCheckProblemArrCall(appState::checkForCamera);
 
-            } else if (messageFixProblemsId == R.string.dialog_problems_files){
+            } else if (messageFixProblemsId == R.string.dialog_problems_files) {
                 dialogP.setParentDialogCall(dialogs::repeatAskEnableGallery);
                 dialogP.setCheckProblemArrCall(appState::checkForFiles);
 
-            } else if (messageFixProblemsId == R.string.dialog_problems_auth){
+            } else if (messageFixProblemsId == R.string.dialog_problems_auth) {
                 dialogP.setParentDialogCall(dialogs::repeatAskEnableAuth);
                 dialogP.setCheckProblemArrCall(appState::checkForAuth);
             }
-        }
-        else
+        } else
             MyLog.d(TAG, "Dialog non-injectable: " + dialogClass);
 //            throw MException.get(EProdException.DIALOG_UNKNOWN, dialogClass);
     }
@@ -90,50 +93,9 @@ public class DialogsInflater {
     public DialogFragBase create() {
         try {
             return (DialogFragBase) Class.forName(dialogClass).getConstructor().newInstance();
-        } catch (IllegalAccessException e) {
-            e.printStackTrace();
-        } catch (InstantiationException e) {
-            e.printStackTrace();
-        } catch (InvocationTargetException e) {
-            e.printStackTrace();
-        } catch (NoSuchMethodException e) {
-            e.printStackTrace();
-        } catch (ClassNotFoundException e) {
+        } catch (Exception e) {
             e.printStackTrace();
         }
-        return null;
-//        return Class.forName(dialogClass).getConstructor();
-//
-//        boolean err = false;
-//        DialogFragBase dialogFrag = null;
-//
-//        // ...........................................................
-//        if (dialogClass.equals(DialogFrag_AskDoExit.class.getSimpleName()))
-//            dialogFrag = new DialogFrag_AskDoExit();
-//
-//            // ...........................................................
-//        else if (isType(DialogFrag_InfoMessage.class, R.string.dialog_info_cant_copy_unread_order))
-//            if (actionType == ActionType.CREATE)
-//                return new DialogFrag_InfoMessage();
-//            else
-//                ((DialogFrag_InfoMessage) dialog).setMessageId(R.string.dialog_info_cant_copy_unread_order);
-//
-//            // ...........................................................
-//        else if (isType(DialogFrag_InfoMessage.class, R.string.dialog_info_zero_curr_orders))
-//            if (actionType == ActionType.CREATE)
-//                return new DialogFrag_InfoMessage();
-//            else
-//                ((DialogFrag_InfoMessage) dialog).setMessageId(R.string.dialog_info_zero_curr_orders);
-//
-//            // ...........................................................
-//        else
-//            throw MException.get(EProdException.DIALOG_UNKNOWN, dialogId);
-//
-//        return dialogFrag;
-    }
-
-    private boolean isType(@NotNull Class<?> mClass, @Nullable Integer stringId) {
-        return makeBrothersName(mClass, stringId)
-                .equals(makeBrothersName(dialogClass, messageFixProblemsId, null));
+        throw MException.get(EProdException.DIALOG_UNKNOWN, dialogClass, TAG);
     }
 }

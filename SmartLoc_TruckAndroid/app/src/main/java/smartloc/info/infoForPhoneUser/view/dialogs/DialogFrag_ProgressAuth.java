@@ -49,6 +49,19 @@ public class DialogFrag_ProgressAuth extends DialogFragBase {
     }
 
     @Override
+    public String brothersId() {
+        return brothersId_ProgressAuth();
+    }
+
+    /**
+     * Static for Dialogs to create dialogId while scheduling the dialog in dialogQueue
+     */
+    @NotNull
+    public static String brothersId_ProgressAuth() {
+        return makeBrothersId(DialogFrag_ProgressAuth.class);
+    }
+
+    @Override
     @NotNull
     protected DialogParams makeDialogParams() {
         return DialogParams.builder(

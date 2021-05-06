@@ -14,7 +14,7 @@ import smartloc.info.infoForPhoneUser.view.dialogs.Dialogs;
 import smartloc.main.controller.main.AppState;
 import smartloc.truckPhone.R;
 
-import static smartloc.info.infoForPhoneUser.view.dialogs.DialogFrag_Problems.makeProblemsBrothersName;
+import static smartloc.info.infoForPhoneUser.view.dialogs.DialogFrag_Problems.brothersId_Problems;
 
 
 @Singleton
@@ -69,7 +69,7 @@ public class Reminders implements ILoopTaskSuccessChecker {
         // - stop them showing old set of problems
         // - guarantee only one reminders dialog will show in short sequence (dialogQueue shows all
         //   dialogs scheduled there in quick succession).
-        dialogs.dropDialog(makeProblemsBrothersName(R.string.dialog_reminders));
+        dialogs.dropDialog(brothersId_Problems(R.string.dialog_reminders, null));
         dialogs.askReminders(problems);
     }
 }

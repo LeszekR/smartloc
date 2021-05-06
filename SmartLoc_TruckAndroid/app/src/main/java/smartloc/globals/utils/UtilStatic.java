@@ -7,8 +7,11 @@ import android.os.Bundle;
 import android.util.Log;
 import android.widget.Toast;
 
+import org.jetbrains.annotations.Nullable;
+
 import java.math.BigDecimal;
 import java.math.RoundingMode;
+import java.util.regex.Pattern;
 
 import androidx.annotation.NonNull;
 import smartloc.exceptions.MException;
@@ -21,6 +24,13 @@ public class UtilStatic {
     // https://developer.android.com/guide/topics/manifest/uses-sdk-element.html?hl=ru
 
     private static final String TAG = "UtilStatic";
+
+    public static boolean isStringNumeric(@Nullable String str) {
+        final Pattern pattern = Pattern.compile("-?\\d+(\\.\\d+)?");
+        if (str == null)
+            return false;
+        return pattern.matcher(str).matches();
+    }
 
     public static boolean getIntentBooleanExtra(Intent intent, String key) {
         Bundle extras = intent.getExtras();
@@ -63,7 +73,9 @@ public class UtilStatic {
     }
 
 
-    /** ANDROID VERSION */
+    /**
+     * ANDROID VERSION
+     */
     // ==============================================================================================
     public static boolean minVersion_ICE_CREAM_SANDWICH() {
         return minVersion(Build.VERSION_CODES.ICE_CREAM_SANDWICH);
@@ -102,7 +114,9 @@ public class UtilStatic {
     }
 
 
-    /** LOG, TOAST */
+    /**
+     * LOG, TOAST
+     */
     // ==============================================================================================
     public static final String MY_PULSE = "MY_PULSE";
 
@@ -177,7 +191,9 @@ public class UtilStatic {
     }
 
 
-    /** MISC */
+    /**
+     * MISC
+     */
     // ==============================================================================================
     public static void threadSleep(int mSecs) {
         try {

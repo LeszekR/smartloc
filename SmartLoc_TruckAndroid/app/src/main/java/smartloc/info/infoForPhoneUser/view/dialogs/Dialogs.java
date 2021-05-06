@@ -29,7 +29,18 @@ import smartloc.truckPhone.R;
 import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.GOOGLE_MISSING;
 import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.GOOGLE_OFF;
 import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.PERMISSIONS_ANY_OFF;
-import static smartloc.info.infoForPhoneUser.view.dialogs.DialogFragBase.makeBrothersName;
+import static smartloc.info.infoForPhoneUser.view.dialogs.DialogFrag_AskDoExit.brothersId_AskDoExit;
+import static smartloc.info.infoForPhoneUser.view.dialogs.DialogFrag_AskDoNotExit.brothersId_AskDoNotExit;
+import static smartloc.info.infoForPhoneUser.view.dialogs.DialogFrag_AskPhoneNo.brothersId_AskPhoneNo;
+import static smartloc.info.infoForPhoneUser.view.dialogs.DialogFrag_AskRodo.brothersId_AskRodo;
+import static smartloc.info.infoForPhoneUser.view.dialogs.DialogFrag_InfoMessage.brothersId_InfoMessage;
+import static smartloc.info.infoForPhoneUser.view.dialogs.DialogFrag_LocTrackerStart.brothersId_LocTrackerStart;
+import static smartloc.info.infoForPhoneUser.view.dialogs.DialogFrag_LocTrackerStop.brothersId_LocTrackerStop;
+import static smartloc.info.infoForPhoneUser.view.dialogs.DialogFrag_Problem_SingleFix.brothersId_SingleFix;
+import static smartloc.info.infoForPhoneUser.view.dialogs.DialogFrag_Problems.brothersId_Problems;
+import static smartloc.info.infoForPhoneUser.view.dialogs.DialogFrag_Problems_EnableTracking.brothersId_EnableTracking;
+import static smartloc.info.infoForPhoneUser.view.dialogs.DialogFrag_Problems_ServerStatus.brothersId_ServerStatus;
+import static smartloc.info.infoForPhoneUser.view.dialogs.DialogFrag_ProgressAuth.brothersId_ProgressAuth;
 
 /**
  * Central hub for showing all dialogs in the app.
@@ -55,7 +66,7 @@ import static smartloc.info.infoForPhoneUser.view.dialogs.DialogFragBase.makeBro
  *     <li>then if that implementation just running <tt>onDetach()</tt> returns <tt>true</tt>
  *     from its {@link DialogFragBase#dropWaitingBrothers()} then if <tt>dialogQueue</tt> contains other
  *     instances of the dialog-just-being-dismissed class returning the same <tt>String</tt> from
- *     its {@link DialogFragBase#brothersName()} - all the instances are removed from
+ *     its {@link DialogFragBase#brothersId()} - all the instances are removed from
  *     <tt>dialogQueue</tt> and never get shown,</li>
  *     <li>one dialog type - {@link DialogFrag_Problems} - is designed to show a list of multiple
  *     {@link EProblem}s as clickable views for the user to tap each of them and fix the problem;
@@ -77,12 +88,12 @@ public class Dialogs {
 
     private final String TAG = getClass().getSimpleName();
 
-    @Getter private final DialogsInflater dialogsInflater;
-//    private final Main main;
+    @Getter private final DialogsInjector dialogsInjector;
+    //    private final Main main;
     private final AppState appState;
-//    private final UtilsTime utilsTime;
+    //    private final UtilsTime utilsTime;
     private final ReqsStorage reqsStorage;
-//    private final ProblemFixer problemFixer;
+    //    private final ProblemFixer problemFixer;
     protected final EventReport eventReport;
     protected final LocActivator locActivator;
 
@@ -117,7 +128,7 @@ public class Dialogs {
         this.eventReport = eventReport;
         this.locActivator = locActivator;
 
-        dialogsInflater = new DialogsInflater(this,  appState);
+        dialogsInjector = new DialogsInjector(this, appState);
     }
 
     /**
@@ -164,7 +175,7 @@ public class Dialogs {
 
         else {
             if (dialogShowingNow.dropWaitingBrothers())
-                dropDialog(dialogShowingNow.brothersName());
+                dropDialog(dialogShowingNow.brothersId());
 
             if (dialogQueue.isEmpty()) {
                 dialogShowingNow = null;
@@ -180,16 +191,20 @@ public class Dialogs {
     private void showDialogById(@NotNull String dialogId) {
 //    private void showDialogById(@NotNull DialogFragBase dialog) {
 
-        dialogsInflater.setDialogId(dialogId);
+        dialogsInjector.setDialogId(dialogId);
 
         // Here no-args constructor of DialogFragBase will inject itself by calling
-        // dialogsInflater.inflate(this).
+        // dialogsInjector.inflate(this).
         //
         // This is necessary for OS to reconstruct last seen dialog after the app had been
         // pushed to background, killed, and now is restored from recent-apps. OS must have
         // no-args constructor for this. This condition  forces inflating the dialog from
-        // its constructor based on savedInstanceState dialogId in DialogsInflater.
-        DialogFragBase dialog = dialogsInflater.create();
+        // its constructor based on savedInstanceState dialogId in DialogsInjector.
+        DialogFragBase dialog = dialogsInjector.create();
+
+        // TU PRZERWAŁEM - dialog has empty messageAllFixedId - even though it has just been filled in dialogsInjector.inject()
+        // because of that dialog askEnableNetwork from f14_withSingleAskFix_dialogScheduled__whenProblemFixed__itNeverShows()
+        // never shows - has null success message
 
         dialogShowingNow = dialog;
         dialog.showDialog();
@@ -215,25 +230,21 @@ public class Dialogs {
     // INFO DIALOGS
     // =============================================================================================
     public synchronized void cantCopyFromUnreadOrd() {
-        scheduleDialog(true, makeBrothersName(
-                DialogFrag_InfoMessage.class,
-                R.string.dialog_info_cant_copy_unread_order));
+        scheduleDialog(true, brothersId_InfoMessage(R.string.dialog_info_cant_copy_unread_order));
 
         //        scheduleDialog(true, new DialogFrag_InfoMessage(main, appState, this,
 //                R.string.dialog_info_cant_copy_unread_order));
     }
 
     public synchronized void infoZeroCurrOrders() {
-        scheduleDialog(true, makeBrothersName(
-                DialogFrag_InfoMessage.class,
-                R.string.dialog_info_zero_curr_orders));
+        scheduleDialog(true, brothersId_InfoMessage(R.string.dialog_info_zero_curr_orders));
 
 //        scheduleDialog(true, new DialogFrag_InfoMessage(main, appState, this,
 //                R.string.dialog_info_zero_curr_orders));
     }
 
     public synchronized void showAuthProgres() {
-        scheduleDialog(false, makeBrothersName(DialogFrag_ProgressAuth.class));
+        scheduleDialog(false, brothersId_ProgressAuth());
 
         //        scheduleDialog(false, new DialogFrag_ProgressAuth(main, appState, this));
     }
@@ -242,14 +253,14 @@ public class Dialogs {
     // TRACKING DIALOGS
     // =============================================================================================
     public synchronized void locTrackerStart() {
-        scheduleDialog(true, makeBrothersName(DialogFrag_LocTrackerStart.class));
+        scheduleDialog(true, brothersId_LocTrackerStart());
 
         //        scheduleDialog(true, new DialogFrag_LocTrackerStart(main, appState, this,
 //                eventReport, locActivator));
     }
 
     public synchronized void locTrackerStop() {
-        scheduleDialog(true, makeBrothersName(DialogFrag_LocTrackerStop.class));
+        scheduleDialog(true, brothersId_LocTrackerStop());
 
 //        scheduleDialog(true, new DialogFrag_LocTrackerStop(main, appState, this,
 //                eventReport, locActivator));
@@ -287,7 +298,7 @@ public class Dialogs {
     }
 
     private void scheduleInfoServerStatus(boolean showFirst, @Nullable ProblemArr problems) {
-        scheduleDialog(showFirst, makeBrothersName(DialogFrag_Problems_ServerStatus.class));
+        scheduleDialog(showFirst, brothersId_ServerStatus());
 
 //        scheduleDialog(showFirst, new DialogFrag_Problems_ServerStatus(main, appState, this,
 //                problemFixer, problems, reqsStorage, utilsTime));
@@ -335,7 +346,7 @@ public class Dialogs {
 
         scheduleDialog(
                 showFirst,
-                makeBrothersName(DialogFrag_Problems_EnableTracking.class, messageFixProblemsId, messageAllFixedId));
+                brothersId_EnableTracking(messageFixProblemsId, messageAllFixedId));
 
 //        scheduleProblemMultiFix(showFirst,
 //                problems,
@@ -442,14 +453,14 @@ public class Dialogs {
     // DIALOGS ASKING FOR DECISION OR DATA
     // =============================================================================================
     public synchronized void askRodo() {
-        scheduleDialog(true, makeBrothersName(DialogFrag_AskRodo.class));
+        scheduleDialog(true, brothersId_AskRodo());
 
 //        scheduleDialog(true, new DialogFrag_AskRodo(main, appState, this,
 //                reqsStorage));
     }
 
     public synchronized void askPhoneNo() {
-        scheduleDialog(true, makeBrothersName(DialogFrag_AskPhoneNo.class));
+        scheduleDialog(true, brothersId_AskPhoneNo());
 
 //        scheduleDialog(true, new DialogFrag_AskPhoneNo(main, appState, this,
 //                reqsStorage));
@@ -477,13 +488,13 @@ public class Dialogs {
     }
 
     public synchronized void askDoExit() {
-        scheduleDialog(true, makeBrothersName(DialogFrag_AskDoExit.class));
+        scheduleDialog(true, brothersId_AskDoExit());
 
         //        scheduleDialog(true, new DialogFrag_AskDoExit(main, appState, this));
     }
 
     public synchronized void askDoNotExit() {
-        scheduleDialog(true, makeBrothersName(DialogFrag_AskDoNotExit.class));
+        scheduleDialog(true, brothersId_AskDoNotExit());
 
         //        scheduleDialog(true, new DialogFrag_AskDoNotExit(main, appState, this));
     }
@@ -525,7 +536,7 @@ public class Dialogs {
 
         scheduleDialog(
                 showFirst,
-                makeBrothersName(DialogFrag_Problems.class, messageFixProblemsId, messageAllFixedId));
+                brothersId_Problems(messageFixProblemsId, messageAllFixedId));
 //                new DialogFrag_Problems(
 //                        main, appState, this, problemFixer,
 //                        parentDialogCall, checkProblemsCall,
@@ -550,7 +561,7 @@ public class Dialogs {
      * @see DialogFrag_Problem_SingleFix#DialogFrag_Problem_SingleFix(Main, AppState, Dialogs, ProblemFixer, EProblem, boolean)
      */
     private void scheduleProblemSingleFix(@NotNull EProblem problem) {
-        scheduleDialog(false, makeBrothersName(DialogFrag_Problem_SingleFix.class, problem.ordinal()));
+        scheduleDialog(false, brothersId_SingleFix(problem));
 //        scheduleDialog(false, new DialogFrag_Problem_SingleFix(
 //                main, appState, this, problemFixer,
 //                problem, !noDialogOnTop()

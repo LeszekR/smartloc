@@ -1,5 +1,7 @@
 package smartloc.info.infoForPhoneUser.view.dialogs;
 
+import org.jetbrains.annotations.NotNull;
+
 import smartloc.truckPhone.R;
 
 import static smartloc.info.infoForPhoneUser.view.dialogs.DialogParams.addButton;
@@ -26,6 +28,19 @@ public class DialogFrag_LocTrackerStart extends DialogFragBaseLocTracker {
     @Override
     public boolean dropWaitingBrothers() {
         return true;
+    }
+
+    @Override
+    public String brothersId() {
+        return brothersId_LocTrackerStart();
+    }
+
+    /**
+     * Static for Dialogs to create dialogId while scheduling the dialog in dialogQueue
+     */
+    @NotNull
+    public static String brothersId_LocTrackerStart() {
+        return makeBrothersId(DialogFrag_LocTrackerStart.class);
     }
 
     @Override

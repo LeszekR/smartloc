@@ -55,8 +55,13 @@ public class DialogFrag_Problem_SingleFix extends DialogFragBase {
     }
 
     @Override
-    public String brothersName() {
-        return super.brothersName() + "-" + problem.name();
+    public String brothersId() {
+        return brothersId_SingleFix(problem);
+    }
+
+    @NotNull
+    public static String brothersId_SingleFix(@NotNull EProblem problem) {
+        return makeBrothersId(DialogFrag_Problem_SingleFix.class, problem);
     }
 
     @Override

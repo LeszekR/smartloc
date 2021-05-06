@@ -19,6 +19,24 @@ public class DialogFrag_AskDoNotExit extends DialogFragBase {
 //        super(main, appState, dialogs);
 //    }
 
+    @Override
+    public boolean dropWaitingBrothers() {
+        return true;
+    }
+
+    @Override
+    public String brothersId() {
+        return brothersId_AskDoNotExit();
+    }
+
+    /**
+     * Static for Dialogs to create dialogId while scheduling the dialog in dialogQueue
+     */
+    @NotNull
+    public static String brothersId_AskDoNotExit() {
+        return makeBrothersId(DialogFrag_AskDoNotExit.class);
+    }
+
     @NotNull
     protected DialogParams makeDialogParams() {
         return DialogParams.builder(
@@ -31,11 +49,6 @@ public class DialogFrag_AskDoNotExit extends DialogFragBase {
                         getString(R.string.button_quit_smartloc),
                         (a) -> main.exitWithLocationSave()))
                 .build();
-    }
-
-    @Override
-    public boolean dropWaitingBrothers() {
-        return true;
     }
 
     @Override
