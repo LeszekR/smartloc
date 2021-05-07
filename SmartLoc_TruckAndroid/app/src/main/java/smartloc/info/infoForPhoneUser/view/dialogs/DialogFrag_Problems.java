@@ -31,90 +31,60 @@ import static smartloc.info.infoForPhoneUser.view.dialogs.DialogParams.addButton
  * it is shown accordingly.
  * <br><br>Once all the problems are fixed {@link DialogFrag_Problems} implementation
  * with non-null {@link DialogFrag_Problems#messageAllFixedId} will show once (to tell the user that
- * whatever was blocked by the problems is now ready to use), while implementation with <tt>null
+ * whatever was blocked by the problems is now ready to use)
+ * <br>Implementation with <tt>null
  * messageAllFixedId</tt> will never show again.
- *
+ * <br><br>
  * @see Dialogs
  */
 public class DialogFrag_Problems extends DialogFragBase {
 
     @NotNull protected final ProblemFixer problemFixer;
 
+    /**
+     * Method of {@link Dialogs} which shows this dialog. It is then passed to 
+     * <tt>onClickListeners</tt> of the dialog {@link ProblemFixButton}s and they call it in their  
+     * {@link ProblemFixButton#fixOnClick()}. This way after fixing a problem this dialog comes back 
+     * for the user to fix next problem (unless all problems have been fixed and 
+     * <tt>messageAllFixedId==null</tt>, when the dialog will not show again)
+     */
     @Setter private Runnable parentDialogCall;
-    @Setter private Callable<ProblemArr> checkProblemArrCall;
-    @Setter protected int messageFixProblemsId;
-    @Setter protected Integer messageAllFixedId;
-//    @Setter protected Integer messageAllFixedId = null;
-
-    //    private final Runnable parentDialogCall;
-//    @NotNull private final Callable<ProblemArr> checkProblemArrCall;
-//    protected final int messageFixProblemsId;
-//    @Nullable private final Integer messageAllFixedId;
-
-    @Setter
-    @Nullable
-    protected ProblemArr problems = null;
-
-    private boolean isCancel;
 
     /**
-     * @param parentDialogCall    Method of {@link Dialogs} which shows this dialog. It is then passed
-     *                            to <tt>onClickListeners</tt> of the dialog {@link ProblemFixButton}s
-     *                            and they call it in their  {@link ProblemFixButton#fixOnClick()}.
-     *                            This way after fixing a problem this dialog comes back for the user
-     *                            to fix next problem (unless all problems have been fixed and
-     *                            <tt>messageAllFixedId==null</tt>, when the dialog will not show again)
-     *                            <br><br>
-     * @param checkProblemArrCall Method of {@link AppState} that returns <tt>@Nullable ProblemArr</tt>
-     *                            with {@link EProblem}s that this dialog is supposed to ask the user
-     *                            to get fixed.
-     *                            <br>By the time this dialog comes to front of {@link Dialogs#dialogQueue}
-     *                            and its {@link DialogFragBase#showDialog()} is called it will call
-     *                            <tt>checkProblemArrCall.call()</tt> and:
-     *                            <ul>
-     *
-     *                            <li>if any of the problems persist - it wĄill show with message for
-     *                              <tt>messageFixProblemsId</tt>.<br>
-     *                              In such a case {@link Dialogs#showNextDialog()} will be called
-     *                              in {@link DialogFragBase#onDestroy()}, </li>
-     *
-     *                            <li>if all the problems have been fixed - it will show with message
-     *                              for <tt>messageAllFixedId</tt>, unless <tt>messageAllFixedId==null</tt>
-     *                              when it will not show at all.<br>
-     *                              In such a case {@link Dialogs#showNextDialog()} will be called immediately.
-     *                            <p>
-     *                            </ul?
-     * @param messageAllFixedId   If <tt>null</tt> then once all problems are fixed the dialog will
-     *                            NOT show.
-     *                            <p>If not <tt>null</tt> then onc all problems are fixed the dialog
-     *                            will show success message, which should tell the user that they
-     *                            can proceed with whatever they wanted to do, when this dialog appeared
-     *                            presenting them with problems to fix.
+     * Method of {@link AppState} that returns <tt>@Nullable ProblemArr</tt> with {@link EProblem}s 
+     * that this dialog is supposed to ask the user to get fixed. <br>By the time this dialog comes 
+     * to front of {@link Dialogs#dialogQueue} and its {@link DialogFragBase#showDialog()} is called 
+     * it will call <tt>checkProblemArrCall.call()</tt> and:
+     * <ul>
+     * <li>if any of the problems persist - it wĄill show with message for <tt>messageFixProblemsId</tt>.
+     *   <br> In such a case {@link Dialogs#showNextDialog()} will be called in {@link DialogFragBase#onDestroy()},
+     *   </li>
+     * <li>if all the problems have been fixed - it will show with message for <tt>messageAllFixedId</tt>,
+     *   unless <tt>messageAllFixedId==null</tt> when it will not show at all.<br> In such a case
+     *   {@link Dialogs#showNextDialog()} will be called immediately.
+     * <p>
+     * </ul?
      */
+    @Setter private Callable<ProblemArr> checkProblemArrCall;
+
+    @Setter protected int messageFixProblemsId;
+
+    /**
+     * If <tt>null</tt> then once all problems are fixed the dialog will NOT show. <p>If not
+     * <tt>null</tt> then onc all problems are fixed the dialog will show success message, which
+     * should tell the user that they can proceed with whatever they wanted to do, when this dialog
+     * appeared presenting them with problems to fix.
+     */
+    @Setter protected Integer messageAllFixedId;
+
+    @Setter @Nullable protected ProblemArr problems = null;
+    private boolean isCancel;
+
     public DialogFrag_Problems() {
         super();
         this.problemFixer = main.appGraph.problemFixer();
         dialogs.inject(this);
     }
-
-//    public DialogFrag_Problems(@NotNull Main main,
-//                               @NotNull AppState appState,
-//                               @NotNull Dialogs dialogs,
-//                               @NotNull ProblemFixer problemFixer,
-//                               @NotNull Runnable parentDialogCall,
-//                               @NotNull Callable<ProblemArr> checkProblemArrCall,
-//                               int messageFixProblemsId,
-//                               @Nullable Integer messageAllFixedId,
-//                               @Nullable ProblemArr problems) {
-//
-//        super(main, appState, dialogs);
-//        this.problemFixer = problemFixer;
-//        this.parentDialogCall = parentDialogCall;
-//        this.checkProblemArrCall = checkProblemArrCall;
-//        this.messageFixProblemsId = messageFixProblemsId;
-//        this.messageAllFixedId = messageAllFixedId;
-//        this.problems = problems;
-//    }
 
     @Override
     public boolean dropWaitingBrothers() {
@@ -202,12 +172,21 @@ public class DialogFrag_Problems extends DialogFragBase {
         else {
             isCancel = false;
             super.showDialog();
-//            super.show(
-//                    appState.getCurrActivity().getSupportFragmentManager(),
-//                    this.getClass().getSimpleName());
         }
     }
 
+    /**
+     * Fixes the problem and brings back this dialog to front:
+     * <ul>
+     *     <li>first: will call {@link ProblemFixer#fix(EProblem)} to fix whatever
+     *     <tt>problem</tt> is passed to this <tt>ProblemFixButton</tt></li>
+     *     <li>then, after fixing the problem: will show back this {@link DialogFrag_Problems}
+     *     where {@link ProblemFixButton} was tapped - either to present the user with the
+     *      remaining problems or with message that all the problems have been fixed and the
+     *     user may now close parent  {@link DialogFrag_Problems}, or will not show the
+     *     <tt>DialogFrag_Problems</tt> at all if its <tt>messageAllFixedId==null</tt></li>
+     * </ul>
+     */
     public void fixSingleProblem(@NotNull EProblem problem) {
         // if fix opens a fix-dialog - it will be scheduled as first in Dialogs.dialogQueue
         problemFixer.fix(problem);
@@ -229,8 +208,9 @@ public class DialogFrag_Problems extends DialogFragBase {
         // By now the fix-dialog has just been shown in super.onDetach() and polled from
         // Dialogs.dialogQueue.
         // Therefore this line will schedule this DialogFrag_Problems as first in Dialogs.dialogQueue ->
-        // making it show again right after the fix-dialog (with new list of problems, or success
-        // message, or not show at all - depending on DialogFrag_Problems implementation)
+        // making it show again right after the fix-dialog. 
+        // I will with show either new list of problems, or success message, or not show at all - 
+        // depending on DialogFrag_Problems implementation)
         if (problems != null && !isCancel)
             parentDialogCall.run();
     }

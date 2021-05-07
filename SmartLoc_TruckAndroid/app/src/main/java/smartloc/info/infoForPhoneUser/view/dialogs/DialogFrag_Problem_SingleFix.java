@@ -16,40 +16,12 @@ public class DialogFrag_Problem_SingleFix extends DialogFragBase {
 
     @NotNull protected final ProblemFixer problemFixer;
     @Setter @NotNull protected EProblem problem;
-//    private final boolean checkBeforeShow;
 
-    /**
-     * @param checkBeforeShow options:
-     *                        <ul>
-     *                            <li><tt>true</tt> - this dialog will have to wait in {@link Dialogs#dialogQueue} for showing.
-     *                            By the time its <tt>showDialog()</tt> is called the <tt>problem</tt> passed here may have
-     *                            been solved, hence we need to tell the object to check it first. If the <tt>problem</tt>
-     *                            is fixed then <tt>show()</tt> will NOT show this dialog but will call {@link Dialogs#showNextDialog()}
-     *                            immediately.</li>
-     *
-     *                            <li><tt>false</tt> - this dialog is showing immediately on call from some other object. In
-     *                            this case we do NOT check again that the problem exists - we show the dialog right away for the
-     *                            user to fix the problem.</li>
-     *                        </ul>
-     */
     public DialogFrag_Problem_SingleFix(){
         super();
         problemFixer = main.appGraph.problemFixer();
         dialogs.inject(this);
     }
-
-//    public DialogFrag_Problem_SingleFix(@NotNull Main main,
-//                                        @NotNull AppState appState,
-//                                        @NotNull Dialogs dialogs,
-//                                        @NotNull ProblemFixer problemFixer,
-//                                        @NotNull EProblem problem,
-//                                        boolean checkBeforeShow) {
-//
-//        super(main, appState, dialogs);
-//        this.problemFixer = problemFixer;
-//        this.problem = problem;
-//        this.checkBeforeShow = checkBeforeShow;
-//    }
 
     @Override
     public boolean dropWaitingBrothers() {
@@ -92,10 +64,7 @@ public class DialogFrag_Problem_SingleFix extends DialogFragBase {
         // checkBeforeShow=true when this dialog has had to wait in Dialogs.dialogQueue.
         // I such a case before it shows it must check the problems again, since the problem list
         // may have changed or even no problems may be left unfixed.
-        boolean shouldShow = true;
-
-//        if (checkBeforeShow)
-            shouldShow = !isProblemFixed();
+        boolean shouldShow = !isProblemFixed();
 
         if (!shouldShow)
             // The problem no longer persists - do not show the dialog
@@ -106,9 +75,6 @@ public class DialogFrag_Problem_SingleFix extends DialogFragBase {
             // the problem persists - show the dialog, then
             // dialogs.showNextDialog() will be called in onDestroy()
             super.showDialog();
-//            super.show(
-//                    appState.getCurrActivity().getSupportFragmentManager(),
-//                    this.getClass().getSimpleName());
     }
 
     private boolean isProblemFixed() {

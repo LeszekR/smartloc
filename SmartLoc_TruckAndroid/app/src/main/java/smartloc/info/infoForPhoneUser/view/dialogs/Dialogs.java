@@ -84,18 +84,11 @@ public class Dialogs {
 
     private final String TAG = getClass().getSimpleName();
 
-    //    @Getter private final DialogsInjector dialogsInjector;
-    //    private final Main main;
     private final AppState appState;
-    //    private final UtilsTime utilsTime;
     private final ReqsStorage reqsStorage;
-    //    private final ProblemFixer problemFixer;
-//    protected final EventReport eventReport;
-//    protected final LocActivator locActivator;
 
     // TODO 0: serialize queue when app gets killed by OS, deserialize it when the app is revived by OS
     private final ConcurrentLinkedQueue<String> dialogQueue = new ConcurrentLinkedQueue<>();
-//    private final ConcurrentLinkedQueue<DialogFragBase> dialogQueue = new ConcurrentLinkedQueue<>();
 
     @Getter private DialogFragBase dialogShowingNow;
     private String dialogClass;
@@ -110,21 +103,16 @@ public class Dialogs {
     //  - przypadek gdy wraca bez dialogu : wywołać
 
 
-    //    @Inject
     public Dialogs(@NonNull AppState appState,
                    @NotNull ReqsStorage reqsStorage) {
 
-//        this.main = main;
         this.appState = appState;
-//        this.dialogsInjector = dialogsInjector;
-//        this.utilsTime = utilsTime;
         this.reqsStorage = reqsStorage;
-//        this.problemFixer = problemFixer;
-//        this.eventReport = eventReport;
-//        this.locActivator = locActivator;
 
-//        dialogsInjector = new DialogsInjector(this, appState);
-//        dialogsInjector.setDialogs(this);
+        // When the app gets killed by OS and restored from recent-apps we must first set
+        // last dialog's params here. Otherwise, if the dialog requires injection and was showing
+        // while the app was in background and got killed, and now is being restored - it will get
+        // null params for its injection here in inject() (called from the dialog's constructor).
         setDialogId(reqsStorage.getDialogId());
     }
 
@@ -136,14 +124,12 @@ public class Dialogs {
      * @param dialogId DialogFragBase implementation to be shown
      */
     private void scheduleDialog(boolean showImmediately, @NotNull String dialogId) {
-//    private void scheduleDialog(boolean showImmediately, @NotNull DialogFragBase dialog) {
         if (noDialogOnTop() && appState.isAppVisible()) {
             // 1. If the app is not on top now then dialog.showDialogById() will return with no action.
             // 2. Later, when the app comes back from background to top it will trigger Dialogs.showNextDialog().
             showDialogById(dialogId);
 
         } else if (showImmediately) {
-//            ArrayDeque<DialogFragBase> deque = new ArrayDeque<>(dialogQueue);
             ArrayDeque<String> deque = new ArrayDeque<>(dialogQueue);
             dialogQueue.clear();
             dialogQueue.add(dialogId);
@@ -180,7 +166,6 @@ public class Dialogs {
             }
 
             String dialogId = dialogQueue.poll();
-//            DialogFraaagBase dialog = dialogQueue.poll();
             showDialogById(dialogId);
         }
     }
@@ -219,9 +204,7 @@ public class Dialogs {
      */
     public void dropDialog(@NotNull String brotherName) {
         ArrayList<String> brothers = new ArrayList<>();
-//        ArrayList<DialogFragBase> brothers = new ArrayList<>();
         for (String dialogId : dialogQueue)
-//        for (DialogFragBase dialog : dialogQueue)
             if (dialogId.equals(brotherName))
                 brothers.add(dialogId);
         dialogQueue.removeAll(brothers);
@@ -332,10 +315,6 @@ public class Dialogs {
      */
     private void scheduleProblemSingleFix(@NotNull EProblem problem) {
         scheduleDialog(false, brothersId_SingleFix(problem));
-//        scheduleDialog(false, new DialogFrag_Problem_SingleFix(
-//                main, appState, this, problemFixer,
-//                problem, !noDialogOnTop()
-//        ));
     }
 
     /**
@@ -351,8 +330,6 @@ public class Dialogs {
      *     by then.</li>
      * </ul>
      *
-     * @param problems          {@link EProblem}s found by object calling <tt>Dialogs.askEnableAuth()</tt>;
-     *                          <tt>null</tt> if this <tt>dialogQueue</tt> is not empty
      * @param messageAllFixedId If <tt>null</tt> then once all problems are fixed the dialog will
      *                          NOT show.
      *                          <br><br>
@@ -362,49 +339,23 @@ public class Dialogs {
                                          int messageFixProblemsId,
                                          @Nullable Integer messageAllFixedId) {
 
-        //    private void scheduleProblemMultiFix(boolean showFirst,
-//                                         @Nullable ProblemArr problems,
-//                                         int messageFixProblemsId,
-//                                         @Nullable Integer messageAllFixedId,
-//                                         @NotNull Runnable parentDialogCall,
-//                                         @NotNull Callable<ProblemArr> checkProblemsCall) {
-//
-//        // see javadoc for this method for "why"
-//        if (!noDialogOnTop())
-//            problems = null;
-
         scheduleDialog(
                 showFirst,
                 brothersId_Problems(messageFixProblemsId, messageAllFixedId));
-//                new DialogFrag_Problems(
-//                        main, appState, this, problemFixer,
-//                        parentDialogCall, checkProblemsCall,
-//                        messageFixProblemsId, messageAllFixedId,
-//                        problems
-//                )
-//        );
     }
 
     /** INFO DIALOGS */
     // =============================================================================================
     public synchronized void cantCopyFromUnreadOrd() {
         scheduleDialog(true, brothersId_InfoMessage(R.string.dialog_info_cant_copy_unread_order));
-
-        //        scheduleDialog(true, new DialogFrag_InfoMessage(main, appState, this,
-//                R.string.dialog_info_cant_copy_unread_order));
     }
 
     public synchronized void infoZeroCurrOrders() {
         scheduleDialog(true, brothersId_InfoMessage(R.string.dialog_info_zero_curr_orders));
-
-//        scheduleDialog(true, new DialogFrag_InfoMessage(main, appState, this,
-//                R.string.dialog_info_zero_curr_orders));
     }
 
     public synchronized void showAuthProgres() {
         scheduleDialog(false, brothersId_ProgressAuth());
-
-        //        scheduleDialog(false, new DialogFrag_ProgressAuth(main, appState, this));
     }
 
 
@@ -412,16 +363,10 @@ public class Dialogs {
     // =============================================================================================
     public synchronized void locTrackerStart() {
         scheduleDialog(true, brothersId_LocTrackerStart());
-
-        //        scheduleDialog(true, new DialogFrag_LocTrackerStart(main, appState, this,
-//                eventReport, locActivator));
     }
 
     public synchronized void locTrackerStop() {
         scheduleDialog(true, brothersId_LocTrackerStop());
-
-//        scheduleDialog(true, new DialogFrag_LocTrackerStop(main, appState, this,
-//                eventReport, locActivator));
     }
 
 
@@ -437,13 +382,6 @@ public class Dialogs {
 
     private void scheduleReminders(boolean showFirst, @Nullable ProblemArr problems) {
         scheduleProblemMultiFix(showFirst, R.string.dialog_reminders, null);
-
-//        scheduleProblemMultiFix(showFirst,
-//                problems,
-//                R.string.dialog_reminders,
-//                null,
-//                this::repeatReminders,
-//                appState::checkRequirementsBase);
     }
 
 
@@ -458,9 +396,6 @@ public class Dialogs {
 
     private void scheduleInfoServerStatus(boolean showFirst, @Nullable ProblemArr problems) {
         scheduleDialog(showFirst, brothersId_ServerStatus());
-
-//        scheduleDialog(showFirst, new DialogFrag_Problems_ServerStatus(main, appState, this,
-//                problemFixer, problems, reqsStorage, utilsTime));
     }
 
 
@@ -477,7 +412,6 @@ public class Dialogs {
         // comeback, while we must not depend on RAM holding the params.
         reqsStorage.saveAskTrackingMsgId_FixProblems(messageFixProblemsId);
         reqsStorage.saveAskTrackingMsgId_AllFixed(messageAllFixedId);
-//        reqsStorage.saveAskTrackingShowCancel(butStop);
 
         scheduleAskEnableTracking(showFirst, messageFixProblemsId, messageAllFixedId, problems);
     }
@@ -502,17 +436,9 @@ public class Dialogs {
                                            Integer messageFixProblemsId,
                                            Integer messageAllFixedId,
                                            @Nullable ProblemArr problems) {
-
         scheduleDialog(
                 showFirst,
                 brothersId_EnableTracking(messageFixProblemsId, messageAllFixedId));
-
-//        scheduleProblemMultiFix(showFirst,
-//                problems,
-//                messageFixProblemsId,
-//                messageAllFixedId,
-//                this::repeatAskEnableTracking,
-//                appState::checkForTracking);
     }
 
     // ---------------------------------------------------------------------------------------------
@@ -529,13 +455,6 @@ public class Dialogs {
                 showFirst,
                 R.string.dialog_problems_network,
                 R.string.dialog_problems_network_ok);
-
-        //        scheduleProblemMultiFix(showFirst,
-//                problems,
-//                R.string.dialog_problems_network,
-//                R.string.dialog_problems_network_ok,
-//                this::repeatAskEnableNetwork,
-//                appState::checkForNetwork);
     }
 
     // ---------------------------------------------------------------------------------------------
@@ -552,13 +471,6 @@ public class Dialogs {
                 showFirst,
                 R.string.dialog_problems_camera,
                 R.string.dialog_problems_camera_ok);
-
-        //        scheduleProblemMultiFix(showFirst,
-//                problems,
-//                R.string.dialog_problems_camera,
-//                R.string.dialog_problems_camera_ok,
-//                this::repeatAskEnableCamera,
-//                appState::checkForCamera);
     }
 
     // ---------------------------------------------------------------------------------------------
@@ -575,14 +487,6 @@ public class Dialogs {
                 showFirst,
                 R.string.dialog_problems_files,
                 null);
-
-//        scheduleProblemMultiFix(showFirst,
-//                problems,
-//                R.string.dialog_problems_files,
-//                null,
-////                R.string.dialog_problems_files_ok,
-//                this::repeatAskEnableGallery,
-//                appState::checkForFiles);
     }
 
     // ---------------------------------------------------------------------------------------------
@@ -599,29 +503,16 @@ public class Dialogs {
                 showFirst,
                 R.string.dialog_problems_auth,
                 R.string.dialog_problems_auth_ok);
-
-//        scheduleProblemMultiFix(showFirst,
-//                problems,
-//                R.string.dialog_problems_auth,
-//                R.string.dialog_problems_auth_ok,
-//                this::repeatAskEnableAuth,
-//                appState::checkForAuth);
     }
 
    /** DIALOGS ASKING FOR DECISION OR DATA */
     // =============================================================================================
     public synchronized void askRodo() {
         scheduleDialog(true, brothersId_AskRodo());
-
-//        scheduleDialog(true, new DialogFrag_AskRodo(main, appState, this,
-//                reqsStorage));
     }
 
     public synchronized void askPhoneNo() {
         scheduleDialog(true, brothersId_AskPhoneNo());
-
-//        scheduleDialog(true, new DialogFrag_AskPhoneNo(main, appState, this,
-//                reqsStorage));
 
         // TU PRZERWAŁEM
         // TODO get phone No automatically - maybe only country has to be enhrtered?
@@ -647,109 +538,9 @@ public class Dialogs {
 
     public synchronized void askDoExit() {
         scheduleDialog(true, brothersId_AskDoExit());
-
-        //        scheduleDialog(true, new DialogFrag_AskDoExit(main, appState, this));
     }
 
     public synchronized void askDoNotExit() {
         scheduleDialog(true, brothersId_AskDoNotExit());
-
-        //        scheduleDialog(true, new DialogFrag_AskDoNotExit(main, appState, this));
     }
-
 }
-
-
-// OLD METHODS - REVIEW THEM
-// ==============================================================================================
-//    public synchronized void showTurnOnGps() {
-//        scheduleDialog(false, TurnOnGps);
-//    }
-//
-//    private void askTurnOnGps() {
-//        DialogInterface.OnClickListener onClickListener = (dialog, which) -> {
-//            Intent intent = new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS);
-//            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-//            main.startActivity(intent);
-//        };
-//
-//        dialogFragFactory.showDialogById(fragmentActivity,
-//                "ASK_TURN_ON_GPS",
-//                getString(R.string.turn_on_gps),
-//                DialogParams.builder()
-//                        .txtCancel(getString(R.string.turn_on_gps_no))
-//                        .txtYes(getString(R.string.turn_on_gps_yes))
-//                        .listenerYes(onClickListener)
-//                        .build()
-//        );
-//    }
-
-
-//    /**
-//     * Method that is responsible for creating various kinds of dialogs describing locProviderNet errors.
-//     *
-//     * @param statusCode HTTP status code
-//     * @param response   Response from the server
-//     * @return New instance of DialogFragFactory
-//     * @author Dominik Kreński
-//     * @since 2019-02-15
-//     */
-//
-//    public void showNetworkErrorDialog(int statusCode, @Nullable String response) {
-//
-//        //        String title =  getString(R.string.error_title_network_default_err);
-//
-//        String message = getString(R.string.error_label_http_code) + ":   " + statusCode;
-//        message += "\n\n" + getString(R.string.error_label_response_text) + ":   ";
-//
-//        switch (statusCode) {
-//            case HttpURLConnection.HTTP_UNAUTHORIZED:
-//                message += getString(R.string.error_title_authentication);
-//                break;
-//            case HttpURLConnection.HTTP_BAD_REQUEST:
-//                message += getString(R.string.error_msg_authentication);
-//                break;
-//            case -1:
-//                message += getString(R.string.error_msg_network_server_unreachable);
-//                break;
-//            default:
-//                message += getString(R.string.error_msg_network_default);
-//        }
-//        if (response != null)
-//            message += getString(R.string.error_label_msg_from_server) + ":   " + response;
-//
-////        networkErrorDialog.setPositiveButtonListener(v -> networkErrorDialog.dismiss());
-////        networkErrorDialog.show(((BaseActivity) activity).getSupportFragmentManager(),
-////                "NETWORK_ERROR_DIALOG");
-////
-////        return dialogFragFactory.newInstance(
-////                message,
-////                null,
-////                getString(R.string.button_ok));
-//
-//        dialogFragFactory.scheduleDialog(false, 
-//                fragmentActivity,
-//                "NETWORK_ERROR_DIALOG",
-//                message,
-//                DialogParams.builder()
-//                        .txtYes(getString(R.string.button_ok))
-//                        .build());
-//    }
-
-
-//    public void showGpsDialog() {
-//        DialogFragFactory gpsDialog = dialogFragFactory.newInstance(
-//                getString(R.string.gps_text_view_text),
-//                null,
-//                getString(R.string.gps_ok_button_text)
-//        );
-//
-//        gpsDialog.setPositiveButtonListener(v -> {
-//            gpsDialog.dismiss();
-//            Intent gpsIntent = new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS);
-//            gpsIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-//            main.startActivity(gpsIntent);
-//        });
-//
-//        gpsDialog.show(fragmentActivity.getSupportFragmentManager(), TAG);
-//    }
