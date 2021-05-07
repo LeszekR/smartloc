@@ -4,7 +4,6 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;
-import java.util.concurrent.Callable;
 import java.util.concurrent.ConcurrentLinkedQueue;
 
 import javax.inject.Singleton;
@@ -44,8 +43,8 @@ import static smartloc.info.infoForPhoneUser.view.dialogs.DialogFrag_ProgressAut
 
 /**
  * Central hub for showing all dialogs in the app.
- * <br>Must ONLY be used by {@link Info} which is central hub for all UI elements providing
- * communication with the user.
+ * <br>Must ONLY be used by {@link Info} which is central hub for all UI elements other than
+ * <tt>Activities</tt> providing communication with the user.
  * <br><br>
  * Rules of showing dialogs:
  * <ul>
@@ -64,9 +63,9 @@ import static smartloc.info.infoForPhoneUser.view.dialogs.DialogFrag_ProgressAut
  *     <li>{@link DialogFragBase#onDetach()} calls {@link Dialogs#showNextDialog()} here - where
  *     dialog waiting at the <tt>dialogsQueue</tt> front is polled from the queue and shown,</li>
  *     <li>then if that implementation just running <tt>onDetach()</tt> returns <tt>true</tt>
- *     from its {@link DialogFragBase#dropWaitingBrothers()} then if <tt>dialogQueue</tt> contains other
- *     instances of the dialog-just-being-dismissed class returning the same <tt>String</tt> from
- *     its {@link DialogFragBase#brothersId()} - all the instances are removed from
+ *     from its {@link DialogFragBase#dropWaitingBrothers()} then if <tt>dialogQueue</tt> contains
+ *     other instances of the dialog-just-being-dismissed class returning the same <tt>String</tt>
+ *     from its {@link DialogFragBase#brothersId()} - all the instances are removed from
  *     <tt>dialogQueue</tt> and never get shown,</li>
  *     <li>one dialog type - {@link DialogFrag_Problems} - is designed to show a list of multiple
  *     {@link EProblem}s as clickable views for the user to tap each of them and fix the problem;
@@ -113,6 +112,7 @@ public class Dialogs {
 
     //    @Inject
     public Dialogs(@NonNull Main main,
+                   @NotNull DialogsInjector dialogsInjector,
                    @NonNull AppState appState,
                    @NonNull UtilsTime utilsTime,
                    @NotNull ReqsStorage reqsStorage,
@@ -122,13 +122,15 @@ public class Dialogs {
 
 //        this.main = main;
         this.appState = appState;
+        this.dialogsInjector = dialogsInjector;
 //        this.utilsTime = utilsTime;
         this.reqsStorage = reqsStorage;
 //        this.problemFixer = problemFixer;
         this.eventReport = eventReport;
         this.locActivator = locActivator;
 
-        dialogsInjector = new DialogsInjector(this, appState);
+//        dialogsInjector = new DialogsInjector(this, appState);
+        dialogsInjector.setDialogs(this);
     }
 
     /**
@@ -166,8 +168,8 @@ public class Dialogs {
      *     been fixed already.</li>
      * </ul>
      *
-     * @see DialogFrag_Problems#DialogFrag_Problems(Main, AppState, Dialogs, ProblemFixer, Runnable, Callable, int, Integer, ProblemArr)
-     * @see DialogFrag_Problem_SingleFix#DialogFrag_Problem_SingleFix(Main, AppState, Dialogs, ProblemFixer, EProblem, boolean)
+     * @see DialogFrag_Problems#DialogFrag_Problems()
+     * @see DialogFrag_Problem_SingleFix#DialogFrag_Problem_SingleFix()
      */
     public synchronized void showNextDialog() {
         if (dialogQueue.isEmpty())
@@ -194,7 +196,7 @@ public class Dialogs {
         dialogsInjector.setDialogId(dialogId);
 
         // Here no-args constructor of DialogFragBase will inject itself by calling
-        // dialogsInjector.inflate(this).
+        // dialogsInjector.inject(this).
         //
         // This is necessary for OS to reconstruct last seen dialog after the app had been
         // pushed to background, killed, and now is restored from recent-apps. OS must have
@@ -517,7 +519,7 @@ public class Dialogs {
      * @param messageAllFixedId If <tt>null</tt> then once all problems are fixed the dialog will
      *                          NOT show.
      *                          <br><br>
-     * @see DialogFrag_Problems#DialogFrag_Problems(Main, AppState, Dialogs, ProblemFixer, Runnable, Callable, int, Integer, ProblemArr)
+     * @see DialogFrag_Problems#DialogFrag_Problems()
      */
     private void scheduleProblemMultiFix(boolean showFirst,
                                          int messageFixProblemsId,
@@ -558,7 +560,7 @@ public class Dialogs {
      *     asking the user for fixing it, and will not show if the problem has been fixed by then.</li>.
      * </ul>
      *
-     * @see DialogFrag_Problem_SingleFix#DialogFrag_Problem_SingleFix(Main, AppState, Dialogs, ProblemFixer, EProblem, boolean)
+     * @see DialogFrag_Problem_SingleFix#DialogFrag_Problem_SingleFix()
      */
     private void scheduleProblemSingleFix(@NotNull EProblem problem) {
         scheduleDialog(false, brothersId_SingleFix(problem));

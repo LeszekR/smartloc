@@ -212,7 +212,12 @@ public class DialogFrag_Problems extends DialogFragBase {
         // if fix opens a fix-dialog - it will be scheduled as first in Dialogs.dialogQueue
         problemFixer.fix(problem);
 
-        // this will trigger onDetach() - where Dialogs.showNextDialog() will show the fix-dialog
+        // this will trigger onDetach() - where Dialogs.showNextDialog() will:
+        // 1. show the fix-dialog first (if such has been scheduled in the previoius line here)
+        //
+        // 2. call again this dialog (with unchanged set of problems yet - they will be checked
+        //    again in showDialog() and once problems=null this dialog will either show its
+        //    final "All OK" version or not if messageAllFixedId is null
         dismiss();
     }
 

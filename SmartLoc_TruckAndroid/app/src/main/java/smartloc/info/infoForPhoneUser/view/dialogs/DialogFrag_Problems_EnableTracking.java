@@ -2,15 +2,12 @@ package smartloc.info.infoForPhoneUser.view.dialogs;
 
 public class DialogFrag_Problems_EnableTracking extends DialogFrag_Problems {
 
-    // DO NOT REMOVE THIS CLASS - even though it only differs from its base class by name.
-    //
-    // REASON:
-    // This class is only abstracted for DialogsInjector.inject() to recognise it
-    // In case of other DialogFrag_Problems dialogs they get single messageFixProblemsId.
-    // askEnableTracking can get various messageFixProblemsIds so they cannot be used
-    // to identify the dialog at its creation / recreation. Creating specialised class
-    // allows for recognising it only by class name, leaving messages to inflate unbound
-    // to the "if" case.
+    public DialogFrag_Problems_EnableTracking() {
+        super();
+        setParentDialogCall(dialogs::repeatAskEnableTracking);
+        setCheckProblemArrCall(appState::checkForTracking);
+        dialogs.getDialogsInjector().inject(this);
+    }
 
     @Override
     public String brothersId() {

@@ -2,7 +2,10 @@ package smartloc.info.infoForPhoneUser.view.dialogs;
 
 import org.jetbrains.annotations.NotNull;
 
+import javax.inject.Inject;
+
 import androidx.annotation.NonNull;
+import lombok.Setter;
 import smartloc.exceptions.EProdException;
 import smartloc.exceptions.MException;
 import smartloc.info.infoForPhoneUser.controller.problems.EProblem;
@@ -42,7 +45,8 @@ public class DialogsInjector {
 
     private final String TAG = getClass().getSimpleName();
 
-    private final Dialogs dialogs;
+    @Setter private Dialogs dialogs;
+//    private final Dialogs dialogs;
     private final AppState appState;
 
     private String dialogClass;
@@ -50,10 +54,11 @@ public class DialogsInjector {
     private Integer messageAllFixedId;
 
 
+    @Inject
     public DialogsInjector(
-            @NonNull Dialogs dialogs,
-            @NonNull AppState appState) {
-        this.dialogs = dialogs;
+           /* @NonNull Dialogs dialogs,
+           */ @NonNull AppState appState) {
+//        this.dialogs = dialogs;
         this.appState = appState;
     }
 
@@ -121,8 +126,8 @@ public class DialogsInjector {
             ((DialogFrag_Problems_EnableTracking) dialog).setMessageFixProblemsId(messageFixProblemsId);
             ((DialogFrag_Problems_EnableTracking) dialog).setMessageAllFixedId(messageAllFixedId);
 
+
         } else
-//            MyLog.d(TAG, "Dialog non-injectable: " + dialogClass);
             throw MException.get(EProdException.DIALOG_UNKNOWN, dialogClass);
     }
 

@@ -29,6 +29,7 @@ import smartloc.globals.utils.UtilsTime;
 import smartloc.info.infoForPhoneUser.controller.problems.ProblemFixer;
 import smartloc.info.infoForPhoneUser.controller.reminders.Reminders;
 import smartloc.info.infoForPhoneUser.view.dialogs.Dialogs;
+import smartloc.info.infoForPhoneUser.view.dialogs.DialogsInjector;
 import smartloc.info.infoForPhoneUser.view.notifications.Notifications;
 import smartloc.info.infoForServer.EventReport;
 import smartloc.main.controller.main.AppState;
@@ -177,13 +178,14 @@ public class AppModule {
     @Provides
     protected Dialogs provideDialogs(
             @NonNull Main main,
+            @NotNull DialogsInjector dialogsInjector,
             @NonNull AppState appState,
             @NonNull UtilsTime utilsTime,
             @NotNull ReqsStorage reqsStorage,
             @NonNull ProblemFixer problemFixer,
             @NonNull EventReport eventReport,
             @NonNull LocActivator locActivator) {
-        return new Dialogs(main, appState, utilsTime, reqsStorage, problemFixer, eventReport, locActivator);
+        return new Dialogs(main, dialogsInjector, appState, utilsTime, reqsStorage, problemFixer, eventReport, locActivator);
     }
 
     @Singleton
