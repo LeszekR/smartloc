@@ -45,18 +45,6 @@ public class DialogFrag_AskPhoneNo extends DialogFragBase implements AdapterView
         loadCountryCodes();
     }
 
-//    public DialogFrag_AskPhoneNo(
-//            @NotNull Main main,
-//            @NotNull AppState appState,
-//            @NotNull Dialogs dialogs,
-//            @NotNull ReqsStorage reqsStorage) {
-//
-//        super(main, appState, dialogs);
-//        this.reqsStorage = reqsStorage;
-//        countryCodes = new HashMap<>();
-//        loadCountryCodes();
-//    }
-
     @Override
     public boolean dropWaitingBrothers() {
         return appState.hasPhoneNo();

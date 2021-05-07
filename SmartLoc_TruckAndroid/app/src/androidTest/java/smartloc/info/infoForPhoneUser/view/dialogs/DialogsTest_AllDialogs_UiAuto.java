@@ -44,6 +44,8 @@ public class DialogsTest_AllDialogs_UiAuto extends TestBaseUiAuto_AppLaunched {
                 GOOGLE_MISSING,
                 PERMISSIONS_ANY_OFF));
 
+
+        // TU PRZERWAŁEM - TODO add cases for dialogs that need injection
         // schedule multiple dialogs
         dialogsSpy.askDoExit();
         dialogsSpy.askInstallGoogle();

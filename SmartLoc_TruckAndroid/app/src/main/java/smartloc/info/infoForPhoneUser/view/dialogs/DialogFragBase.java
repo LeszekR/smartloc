@@ -101,16 +101,6 @@ abstract class DialogFragBase extends DialogFragment {
         this.dialogs = main.appGraph.dialogs();
         this.appState = main.appGraph.appState();
     }
-//
-//    public DialogFragBase(
-//            @NotNull Main main,
-//            @NotNull AppState appState,
-//            @NotNull Dialogs dialogs) {
-//
-//        this.main = main;
-//        this.dialogs = dialogs;
-//        this.appState = appState;
-//    }
 
     /**
      * Used in {@link Dialogs#showNextDialog()} to identify brothers of this implementation that
@@ -236,7 +226,7 @@ abstract class DialogFragBase extends DialogFragment {
      * <br><br>
      * This override is necessary for OS to show dialog when the app is coming back from background
      * after it was killed. OS needs no args constructor then (that is why the constructor must
-     * inject the object from outside - not accept dependencies as args) plus <tt>show()</tt>
+     * inject all objects from outside - not accept dependencies as args) plus <tt>show()</tt>
      * accessible to OS.
      * <br>We ignore inherited args since we get them in our <tt>showDialog()</tt> method.
      */

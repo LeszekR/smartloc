@@ -18,8 +18,6 @@ public abstract class DialogFragBaseLocTracker extends DialogFragBase {
      */
     abstract protected DialogParams finishDialogParams(DialogParams.DialogParamsBuilder builder);
 
-//    private final int layoutId;
-//    protected final LocActivator locActivator;
     protected LocActivator locActivator;
     protected int layoutId;
 
@@ -35,18 +33,6 @@ public abstract class DialogFragBaseLocTracker extends DialogFragBase {
     protected DialogFragBaseLocTracker() {
         locActivator = main.appGraph.locActivator();
     }
-
-//    public DialogFragBaseLocTracker(
-//            @NotNull Main main,
-//            @NotNull AppState appState,
-//            @NotNull Dialogs dialogs,
-//            @NotNull LocActivator locActivator,
-//            int layoutId) {
-//
-//        super(main, appState, dialogs);
-//        this.locActivator = locActivator;
-//        this.layoutId = layoutId;
-//    }
 
     @Override
     public void onSaveInstanceState(Bundle outState) {
@@ -86,31 +72,5 @@ public abstract class DialogFragBaseLocTracker extends DialogFragBase {
             hoursPicker.setValue(savedInstanceState.getInt(BUNDLE_HOURS_ID));
             minutesPicker.setValue(savedInstanceState.getInt(BUNDLE_MINUTES_ID));
         }
-    }
-
-
-    private void dlgLocTrackerStart() {
-        // LOC TRACKER START
-        // ::PICK_spinner_LOCSTSART_dlgLocTrackerStart () {
-        //     … set time of restart;
-        // BUT_Start_now_dlgLocTrackerStart () {
-        //     MAIN_SERVICE.mainEnableTracking;
-        //     THIS.dismissDialog;
-        // BUT_Start_later_dlgLocTrackerStart () {
-        //     MAIN_SERVICE.mainSetTrackingDelay (THIS.spinner.value);
-        //     THIS.dismissDialog;
-        // BUT_Cancel_dlgLocTrackerStart () {
-        //     THIS.dismissDialog;
-
-
-        // LOC TRACKER STOP
-        // ::PICK_spinner_LOCEND_dlgLocTrackerStop () {
-        //     … set time of restart;
-        // BUT_Stop_until_dlgLocTrackerStop () {
-        //     MAIN_SERVICE.mainDisableTracking;
-        //     MAIN_SERVICE.mainSetTrackingDelay (THIS.spinner.value);
-        //     THIS.dismissDialog;
-        // BUT_Cancel_dlgLocTrackerStop () {
-        //     THIS.dismissDialog;
     }
 }

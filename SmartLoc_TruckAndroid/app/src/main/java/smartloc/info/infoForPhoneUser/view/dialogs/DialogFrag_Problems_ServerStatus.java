@@ -15,8 +15,6 @@ public class DialogFrag_Problems_ServerStatus extends DialogFrag_Problems {
 
     @Setter private ReqsStorage reqsStorage;
     @Setter private UtilsTime utilsTime;
-//    private final ReqsStorage reqsStorage;
-//    private final UtilsTime utilsTime;
 
     public DialogFrag_Problems_ServerStatus() {
         super();
@@ -27,25 +25,6 @@ public class DialogFrag_Problems_ServerStatus extends DialogFrag_Problems {
         setParentDialogCall(dialogs::repeatInfoServerStatus);
         setCheckProblemArrCall(appState::checkForServer);
     }
-
-//    public DialogFrag_Problems_ServerStatus(@NotNull Main main,
-//                                            @NotNull AppState appState,
-//                                            @NotNull Dialogs dialogs,
-//                                            @NotNull ProblemFixer problemFixer,
-//                                            @Nullable ProblemArr problems,
-//                                            @NotNull ReqsStorage reqsStorage,
-//                                            @NotNull UtilsTime utilsTime) {
-//        super(main,
-//                appState,
-//                dialogs,
-//                problemFixer,
-//                R.string.dialog_problems_server_out,
-//                R.string.dialog_problems_server_ok,
-//                problems);
-//
-//        this.reqsStorage = reqsStorage;
-//        this.utilsTime = utilsTime;
-//    }
 
     @Override
     public String brothersId() {

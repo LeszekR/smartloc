@@ -11,14 +11,6 @@ import static smartloc.info.infoForPhoneUser.view.dialogs.DialogParams.addButton
 
 public class DialogFrag_AskDoNotExit extends DialogFragBase {
 
-//    public DialogFrag_AskDoNotExit(
-//            @NotNull Main main,
-//            @NotNull AppState appState,
-//            @NotNull Dialogs dialogs) {
-//
-//        super(main, appState, dialogs);
-//    }
-
     @Override
     public boolean dropWaitingBrothers() {
         return true;

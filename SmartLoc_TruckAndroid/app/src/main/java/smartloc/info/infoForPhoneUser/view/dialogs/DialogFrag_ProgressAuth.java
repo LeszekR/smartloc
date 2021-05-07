@@ -35,14 +35,6 @@ public class DialogFrag_ProgressAuth extends DialogFragBase {
     @Getter private ImageView iconPassword;
     @Getter private ProgressBar progressPassword;
 
-
-//    public DialogFrag_ProgressAuth(
-//            @NotNull Main main,
-//            @NotNull AppState appState,
-//            @NotNull Dialogs dialogs) {
-//
-//        super(main, appState, dialogs);
-//    }
     @Override
     public boolean dropWaitingBrothers() {
         return false;

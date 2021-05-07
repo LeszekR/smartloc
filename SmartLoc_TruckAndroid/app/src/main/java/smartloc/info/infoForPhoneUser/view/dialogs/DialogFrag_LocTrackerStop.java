@@ -13,18 +13,6 @@ public class DialogFrag_LocTrackerStop extends DialogFragBaseLocTracker {
         layoutId = R.layout.dialog_tracking_stop;
     }
 
-
-//    public DialogFrag_LocTrackerStop(
-//            @NotNull Main main,
-//            @NotNull AppState appState,
-//            @NotNull Dialogs dialogs,
-//            @NotNull EventReport eventReport,
-//            @NotNull LocActivator locActivator) {
-//
-//        super(main, appState, dialogs, locActivator,
-//                R.layout.dialog_tracking_stop);
-//    }
-
     @Override
     public boolean dropWaitingBrothers() {
         return true;

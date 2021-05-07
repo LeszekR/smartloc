@@ -17,16 +17,6 @@ public class DialogFrag_AskRodo extends DialogFragBase {
         this.reqsStorage = main.appGraph.reqsStorage();
     }
 
-//    public DialogFrag_AskRodo(
-//            @NotNull Main main,
-//            @NotNull AppState appState,
-//            @NotNull Dialogs dialogs,
-//            @NotNull ReqsStorage reqsStorage) {
-//
-//        super(main, appState, dialogs);
-//        this.reqsStorage = reqsStorage;
-//    }
-
     @Override
     public boolean dropWaitingBrothers() {
         return appState.isRodoAccepted();

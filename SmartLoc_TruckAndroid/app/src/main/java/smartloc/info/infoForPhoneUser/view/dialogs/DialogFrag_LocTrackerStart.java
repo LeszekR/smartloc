@@ -8,21 +8,10 @@ import static smartloc.info.infoForPhoneUser.view.dialogs.DialogParams.addButton
 
 public class DialogFrag_LocTrackerStart extends DialogFragBaseLocTracker {
 
-
     public DialogFrag_LocTrackerStart() {
         super();
         layoutId = R.layout.dialog_tracking_start;
     }
-
-    //    public DialogFrag_LocTrackerStart(
-//            @NotNull Main main,
-//            @NotNull AppState appState,
-//            @NotNull Dialogs dialogs,
-//            @NotNull LocActivator locActivator) {
-//
-//        super(main, appState, dialogs, locActivator,
-//                R.layout.dialog_tracking_start);
-//    }
 
     @Override
     public boolean dropWaitingBrothers() {
