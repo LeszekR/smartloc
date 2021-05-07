@@ -31,7 +31,12 @@ abstract class DialogFragBase extends DialogFragment {
     abstract protected DialogParams makeDialogParams();
 
     /**
-     * Tells {@link Dialogs#showNextDialog()} whether to remove other dialogs of this implementation
+     * This method should only be called in {@link Dialogs#showNextDialog()} what happens AFTER this
+     * dialog is closed.
+     * <br>By that time this dialog will have checked the state of its problems and its
+     * <tt>problems</tt> array will either be set to <tt>null</tt> or <tt>non-null</tt>.
+     * <br><br>
+     * It tells {@link Dialogs#showNextDialog()} whether to remove other dialogs of this implementation
      * class-type from <tt>Dialogs.dialogQueue</tt> that may have been put there waiting for showing
      * and not show them at all.
      * <br><br>
@@ -95,8 +100,6 @@ abstract class DialogFragBase extends DialogFragment {
         this.main = Main.getMainContext();
         this.dialogs = main.appGraph.dialogs();
         this.appState = main.appGraph.appState();
-
-        dialogs.getDialogsInjector().inject(this);
     }
 //
 //    public DialogFragBase(
@@ -228,10 +231,14 @@ abstract class DialogFragBase extends DialogFragment {
     }
 
     /**
-     * This override is necessary for OS to show dialog when coming back from background after
-     * the app was killed. OS needs no args constructor then (that is why the constructor must
-     * inject the object from outside - not accept dependencies as args) plus show() accessible to OS.
-     * We ignore inherited args since we get them in our showDialog() method.
+     * We want default <tt>show()</tt> to call our own <tt>showDialog()</tt> since in many
+     * implementations <tt>showDialog()</tt> does specific extra work before showing the dialog.
+     * <br><br>
+     * This override is necessary for OS to show dialog when the app is coming back from background
+     * after it was killed. OS needs no args constructor then (that is why the constructor must
+     * inject the object from outside - not accept dependencies as args) plus <tt>show()</tt>
+     * accessible to OS.
+     * <br>We ignore inherited args since we get them in our <tt>showDialog()</tt> method.
      */
     @Override
     public void show(@NonNull androidx.fragment.app.FragmentManager manager, @Nullable String tag) {

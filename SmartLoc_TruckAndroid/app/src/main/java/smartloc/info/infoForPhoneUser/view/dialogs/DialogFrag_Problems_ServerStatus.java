@@ -22,17 +22,11 @@ public class DialogFrag_Problems_ServerStatus extends DialogFrag_Problems {
         super();
         reqsStorage = main.appGraph.reqsStorage();
         utilsTime = main.appGraph.utilsTime();
+        this.messageFixProblemsId = R.string.dialog_problems_server_out;
+        this.messageAllFixedId = R.string.dialog_problems_server_ok;
+        setParentDialogCall(dialogs::repeatInfoServerStatus);
+        setCheckProblemArrCall(appState::checkForServer);
     }
-//    public DialogFrag_Problems_ServerStatus() {
-//        super();
-//        problemFixer, problems, reqsStorage, utilsTime
-//        this.parentDialogCall = parentDialogCall;
-//        this.checkProblemArrCall = checkProblemArrCall;
-//        this.messageFixProblemsId = messageFixProblemsId;
-//        this.messageAllFixedId = messageAllFixedId;
-//        this.problems = problems;
-//    }
-
 
 //    public DialogFrag_Problems_ServerStatus(@NotNull Main main,
 //                                            @NotNull AppState appState,
@@ -45,8 +39,6 @@ public class DialogFrag_Problems_ServerStatus extends DialogFrag_Problems {
 //                appState,
 //                dialogs,
 //                problemFixer,
-//                dialogs::repeatInfoServerStatus,
-//                appState::checkForServer,
 //                R.string.dialog_problems_server_out,
 //                R.string.dialog_problems_server_ok,
 //                problems);

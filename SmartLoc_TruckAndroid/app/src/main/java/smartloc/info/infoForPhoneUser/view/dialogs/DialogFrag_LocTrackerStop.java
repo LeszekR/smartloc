@@ -30,7 +30,6 @@ public class DialogFrag_LocTrackerStop extends DialogFragBaseLocTracker {
         return true;
     }
 
-
     @Override
     public String brothersId() {
         return brothersId_LocTrackerStop();

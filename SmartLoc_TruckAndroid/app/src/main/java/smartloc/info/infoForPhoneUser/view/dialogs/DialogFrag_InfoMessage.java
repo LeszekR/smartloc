@@ -24,6 +24,11 @@ public class DialogFrag_InfoMessage extends DialogFragBase {
 //        this.messageId = messageId;
 //    }
 
+    public DialogFrag_InfoMessage() {
+        super();
+        dialogs.getDialogsInjector().inject(this);
+    }
+
     /**
      * Always returns <tt>true</tt> because other <tt>DialogFrag_InfoMessages</tt> in
      * {@link Dialogs#dialogQueue} usually will carry different messages to this one.

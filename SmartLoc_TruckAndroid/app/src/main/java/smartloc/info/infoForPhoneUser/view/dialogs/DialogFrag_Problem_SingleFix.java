@@ -33,7 +33,9 @@ public class DialogFrag_Problem_SingleFix extends DialogFragBase {
      *                        </ul>
      */
     public DialogFrag_Problem_SingleFix(){
+        super();
         problemFixer = main.appGraph.problemFixer();
+        dialogs.getDialogsInjector().inject(this);
     }
 
 //    public DialogFrag_Problem_SingleFix(@NotNull Main main,

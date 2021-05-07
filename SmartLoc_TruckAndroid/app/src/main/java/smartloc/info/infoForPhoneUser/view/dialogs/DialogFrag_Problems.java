@@ -94,6 +94,7 @@ public class DialogFrag_Problems extends DialogFragBase {
     public DialogFrag_Problems() {
         super();
         this.problemFixer = main.appGraph.problemFixer();
+        dialogs.getDialogsInjector().inject(this);
     }
 
 //    public DialogFrag_Problems(@NotNull Main main,
@@ -115,12 +116,6 @@ public class DialogFrag_Problems extends DialogFragBase {
 //        this.problems = problems;
 //    }
 
-    /**
-     * This method should only be called in {@link Dialogs#showNextDialog()} what happens AFTER this
-     * dialog is closed.
-     * <br>By that time this dialog will have checked the state of its problems and its
-     * <tt>problems</tt> array will either be set to <tt>null</tt> or <tt>non-null</tt>.
-     */
     @Override
     public boolean dropWaitingBrothers() {
         return problems == null;
