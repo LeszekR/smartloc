@@ -76,8 +76,22 @@ public class DialogsTest_DialogQueue extends TestBaseDialogs {
     // =============================================================================================
     @Test
     public void d08_withOneDialogScheduled__whenScheduleAnother_itShows_immediatelyAfterFirst() {
+
+        // SCHEDULED AT QUEUE FRONT
+        // ...........................................................
         dialogsSpy.infoZeroCurrOrders();
         dialogsSpy.askDoExit();
+
+        viewWithTextId(R.string.dialog_info_zero_curr_orders).check(matches(isDisplayed()));
+        viewWithTextId(R.string.dialog_button_ok).perform(click());
+
+        viewWithTextId(R.string.dialog_quit).check(matches(isDisplayed()));
+
+
+        // SCHEDULED AT QUEUE END
+        // ...........................................................
+        dialogsSpy.infoZeroCurrOrders();
+        dialogsSpy.infoServerStatus(null);
 
         viewWithTextId(R.string.dialog_info_zero_curr_orders).check(matches(isDisplayed()));
         viewWithTextId(R.string.dialog_button_ok).perform(click());
@@ -203,7 +217,7 @@ public class DialogsTest_DialogQueue extends TestBaseDialogs {
     // MULTI PROBLEM FIX DIALOG
     // =============================================================================================
     @Test
-    public void h18_whenCancel__neverShowsAgain() {
+    public void h16_whenCancel__neverShowsAgain() {
         appStateSpy.prepProblems(makeProblemArr(
                 PERMISSION_FILES_OFF,
                 PERMISSION_CAMERA_OFF

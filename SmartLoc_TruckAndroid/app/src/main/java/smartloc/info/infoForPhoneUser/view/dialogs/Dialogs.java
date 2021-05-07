@@ -568,7 +568,7 @@ public class Dialogs {
 //        ));
     }
 
-    private boolean noDialogOnTop() {
+    public boolean noDialogOnTop() {
         return dialogShowingNow == null;
     }
 

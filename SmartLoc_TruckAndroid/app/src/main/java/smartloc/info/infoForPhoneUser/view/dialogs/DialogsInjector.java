@@ -37,12 +37,12 @@ public class DialogsInjector {
         String[] dialogIdArr = dialogId.split(CONNECTOR);
 
         dialogClass = dialogIdArr[0];
-        messageFixProblemsId = dialogIdArr.length > 1 ? Integer.parseInt(dialogIdArr[1]) : 0;
+        messageFixProblemsId = dialogIdArr.length > 1 ? Integer.parseInt(dialogIdArr[1]) : null;
 
         // 3-rd part may be not numeric when it holds EProblem.name()
         messageAllFixedId =
                 dialogIdArr.length > 2 && isStringNumeric(dialogIdArr[2]) ?
-                        Integer.parseInt(dialogIdArr[2]) : 0;
+                        Integer.parseInt(dialogIdArr[2]) : null;
     }
 
     public void inject(@NotNull DialogFragBase dialog) {

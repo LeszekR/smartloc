@@ -160,8 +160,8 @@ public class Main extends Application implements Application.ActivityLifecycleCa
          * {@link Dialogs#dialogQueue} in time before the app went to background and now need to
          * be shown as soon as the app comes back.
          */
-//        if (appState.isComingFromBackground())
-//            dialogs.showNextDialog();
+        if (appState.isComingFromBackground() && dialogs.noDialogOnTop() && appState.isAppVisible())
+            dialogs.showNextDialog();
 
         // TODO do NOT remove, uncomment and refactor or remove while implementing new check-permissions-etc
         // Permissions, RODO, phone No and Google are checked regularly in Main.triggerUpdateOfEverything()

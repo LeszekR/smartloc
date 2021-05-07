@@ -43,7 +43,8 @@ public class DialogFrag_Problems extends DialogFragBase {
     @Setter private Runnable parentDialogCall;
     @Setter private Callable<ProblemArr> checkProblemArrCall;
     @Setter protected int messageFixProblemsId;
-    @Setter protected Integer messageAllFixedId = null;
+    @Setter protected Integer messageAllFixedId;
+//    @Setter protected Integer messageAllFixedId = null;
 
     //    private final Runnable parentDialogCall;
 //    @NotNull private final Callable<ProblemArr> checkProblemArrCall;
