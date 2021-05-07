@@ -2,6 +2,8 @@ package smartloc.main.model;
 
 import com.google.gson.reflect.TypeToken;
 
+import org.jetbrains.annotations.NotNull;
+
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -33,6 +35,7 @@ public class ReqsStorage extends StorageBase {
         LAST_SERVER_ERROR,
         FIREBASE_ID,
         PASSWORD,
+        DIALOG_ID,
         PHONE_NUMBER,
         PHONE_COUNTRY_NAME,
         RODO_AGREEMENT,
@@ -142,6 +145,15 @@ public class ReqsStorage extends StorageBase {
     @Nullable
     public String getPassword() {
         return readString(EReqsStorage.PASSWORD, null);
+    }
+
+    public void setDialogId(@NotNull String dialogId) {
+        commitString(EReqsStorage.DIALOG_ID, dialogId);
+    }
+
+    @Nullable
+    public String getDialogId() {
+        return readString(EReqsStorage.DIALOG_ID, null);
     }
 
     public boolean hasPasswordInStorage() {

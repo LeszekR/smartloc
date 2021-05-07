@@ -6,7 +6,7 @@ public class DialogFrag_Problems_EnableTracking extends DialogFrag_Problems {
         super();
         setParentDialogCall(dialogs::repeatAskEnableTracking);
         setCheckProblemArrCall(appState::checkForTracking);
-        dialogs.getDialogsInjector().inject(this);
+        dialogs.inject(this);
     }
 
     @Override

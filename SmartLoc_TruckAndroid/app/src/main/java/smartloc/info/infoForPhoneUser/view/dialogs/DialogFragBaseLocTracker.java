@@ -31,6 +31,11 @@ public abstract class DialogFragBaseLocTracker extends DialogFragBase {
     private final String BUNDLE_HOURS_ID = "DIALOG_FRAG_LOCTRACKER_HOURS";
     private final String BUNDLE_MINUTES_ID = "DIALOG_FRAG_LOCTRACKER_MINUTES";
 
+
+    protected DialogFragBaseLocTracker() {
+        locActivator = main.appGraph.locActivator();
+    }
+
 //    public DialogFragBaseLocTracker(
 //            @NotNull Main main,
 //            @NotNull AppState appState,

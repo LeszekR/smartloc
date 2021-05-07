@@ -8,7 +8,6 @@ import org.junit.Test;
 import java.util.List;
 
 import androidx.core.content.ContextCompat;
-import smartloc.exceptions.MException;
 import smartloc.globals.components.problemList.ProblemArr;
 import smartloc.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.info.infoForServer.EEventReport;
@@ -17,7 +16,6 @@ import smartloc.testInstrImplementations.TestBaseDialogs;
 import smartloc.test_helpers.waiting_counters.WaitingThread;
 import smartloc.test_helpers.waiting_counters.WaitingUtils;
 import smartloc.truckPhone.R;
-import smartloc.utils.EInstrTestException;
 
 import static androidx.test.espresso.Espresso.onView;
 import static androidx.test.espresso.action.ViewActions.clearText;
@@ -136,14 +134,6 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
 
         viewWithTextId(R.string.button_auth_close_window_smartloc_continues).perform(click());
         viewWithId(R.layout.dialog_auth_progres).check(doesNotExist());
-    }
-
-    // TODO test UiAutomator: test showing pending dialogs after the app went to background
-    //  - when some dialogs did not make it to top in time before going to back
-    //  - when some dialogs were scheduled while in background (e.g. Reminders, some HTTP response dialogs?)
-    @Test
-    public void whenComingFromBack__showPendingDialogs() {
-        throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
     }
 
     @Test
@@ -603,7 +593,7 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
         // clear saved dialog state from prev tests
         dialogsSpy.askPhoneNo();
         viewWithId(R.id.phone_number_edit_text).perform(clearText());
-        viewWithTextId(R.string.button_quit_smartloc).perform(click());
+        viewWithTextId(R.string.dialog_button_quit_smartloc).perform(click());
 
 
         // Tapped CANCEL
@@ -612,9 +602,9 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
 
         viewWithTextId(R.string.dialog_phone_first_declare).check(isShowing());
         viewWithTextId(R.string.dialog_button_ok).check(matches(withTextColor(R.color.dialog_button_disabled_text)));
-        viewWithTextId(R.string.button_quit_smartloc).check(matches(withTextColor(R.color.dialog_button_enabled_text)));
+        viewWithTextId(R.string.dialog_button_quit_smartloc).check(matches(withTextColor(R.color.dialog_button_enabled_text)));
 
-        viewWithTextId(R.string.button_quit_smartloc).perform(click());
+        viewWithTextId(R.string.dialog_button_quit_smartloc).perform(click());
         assertNull(reqsStorage.getPhoneNo());
         verify(mockMain, times(2)).exitNoLocationSave();
         viewWithTextId(R.string.dialog_phone_first_declare).check(doesNotExist());
@@ -630,7 +620,7 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
         // click "OK": check reqsStorage for phone No
         dialogsSpy.askPhoneNo();
         viewWithTextId(R.string.dialog_phone_first_declare).check(isShowing());
-        viewWithTextId(R.string.button_quit_smartloc).check(matches(withTextColor(R.color.dialog_button_enabled_text)));
+        viewWithTextId(R.string.dialog_button_quit_smartloc).check(matches(withTextColor(R.color.dialog_button_enabled_text)));
 
         // phone empty
         viewWithTextId(R.string.dialog_button_ok).check(matches(withTextColor(R.color.dialog_button_disabled_text)));
@@ -666,7 +656,7 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
         doNothing().when(mockMain).exitNoLocationSave();
         countryName = "UA";
         selectSpinnerInDialog(R.id.phone_country_code_spinner, countryName);
-        viewWithTextId(R.string.button_quit_smartloc).perform(click());
+        viewWithTextId(R.string.dialog_button_quit_smartloc).perform(click());
         verify(mockMain, times(3)).exitNoLocationSave();
         viewWithTextId(R.string.dialog_phone_change).check(doesNotExist());
         assertNull(dialogsSpy.getDialogShowingNow());
@@ -714,7 +704,7 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
 
         dialogsSpy.askPhoneNo();
         viewWithTextId(R.string.dialog_phone_first_declare).check(doesNotExist());
-        viewWithTextId(R.string.button_quit_smartloc).check(doesNotExist());
+        viewWithTextId(R.string.dialog_button_quit_smartloc).check(doesNotExist());
         viewWithTextId(R.string.dialog_phone_change).check(isShowing());
         viewWithTextId(R.string.dialog_button_ok).check(isShowing());
         viewWithTextId(R.string.dialog_button_cancel).check(isShowing());
@@ -820,13 +810,13 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
         // Cancel
         dialogsSpy.askDoExit();
         viewWithTextId(R.string.dialog_quit).check(matches(isDisplayed()));
-        viewWithTextId(R.string.button_quit_smartloc).check(matches(isDisplayed()));
-        viewWithTextId(R.string.button_dont_quit).perform(click());
+        viewWithTextId(R.string.dialog_button_quit_smartloc).check(matches(isDisplayed()));
+        viewWithTextId(R.string.dialog_button_dont_quit).perform(click());
         verify(mockMain, never()).exitWithLocationSave();
 
         // Quit
         dialogsSpy.askDoExit();
-        viewWithTextId(R.string.button_quit_smartloc).perform(click());
+        viewWithTextId(R.string.dialog_button_quit_smartloc).perform(click());
         verify(mockMain, times(1)).exitWithLocationSave();
     }
 
@@ -837,13 +827,13 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
         // Cancel
         dialogsSpy.askDoNotExit();
         viewWithTextId(R.string.dialog_really_quit).check(matches(isDisplayed()));
-        viewWithTextId(R.string.button_quit_smartloc).check(matches(isDisplayed()));
-        viewWithTextId(R.string.button_dont_quit).perform(click());
+        viewWithTextId(R.string.dialog_button_quit_smartloc).check(matches(isDisplayed()));
+        viewWithTextId(R.string.dialog_button_dont_quit).perform(click());
         verify(mockMain, never()).exitWithLocationSave();
 
         // Quit
         dialogsSpy.askDoNotExit();
-        viewWithTextId(R.string.button_quit_smartloc).perform(click());
+        viewWithTextId(R.string.dialog_button_quit_smartloc).perform(click());
         verify(mockMain, times(1)).exitWithLocationSave();
     }
 

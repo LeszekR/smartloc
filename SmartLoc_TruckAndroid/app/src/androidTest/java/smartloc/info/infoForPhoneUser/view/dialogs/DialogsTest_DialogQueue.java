@@ -16,8 +16,6 @@ import smartloc.utils.EInstrTestException;
 import static androidx.test.espresso.Espresso.onView;
 import static androidx.test.espresso.action.ViewActions.click;
 import static androidx.test.espresso.assertion.ViewAssertions.doesNotExist;
-import static androidx.test.espresso.assertion.ViewAssertions.matches;
-import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
 import static androidx.test.espresso.matcher.ViewMatchers.withText;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
@@ -82,10 +80,12 @@ public class DialogsTest_DialogQueue extends TestBaseDialogs {
         dialogsSpy.infoZeroCurrOrders();
         dialogsSpy.askDoExit();
 
-        viewWithTextId(R.string.dialog_info_zero_curr_orders).check(matches(isDisplayed()));
+        viewWithTextId(R.string.dialog_info_zero_curr_orders).check(isShowing());
         viewWithTextId(R.string.dialog_button_ok).perform(click());
 
-        viewWithTextId(R.string.dialog_quit).check(matches(isDisplayed()));
+        viewWithTextId(R.string.dialog_quit).check(isShowing());
+        viewWithTextId(R.string.dialog_button_dont_quit).perform(click());
+        viewWithTextId(R.string.dialog_quit).check(doesNotExist());
 
 
         // SCHEDULED AT QUEUE END
@@ -93,10 +93,10 @@ public class DialogsTest_DialogQueue extends TestBaseDialogs {
         dialogsSpy.infoZeroCurrOrders();
         dialogsSpy.infoServerStatus(null);
 
-        viewWithTextId(R.string.dialog_info_zero_curr_orders).check(matches(isDisplayed()));
+        viewWithTextId(R.string.dialog_info_zero_curr_orders).check(isShowing());
         viewWithTextId(R.string.dialog_button_ok).perform(click());
 
-        viewWithTextId(R.string.dialog_quit).check(matches(isDisplayed()));
+        viewWithTextId(R.string.dialog_problems_server_ok).check(isShowing());
     }
 
     @Test
@@ -107,13 +107,13 @@ public class DialogsTest_DialogQueue extends TestBaseDialogs {
         dialogsSpy.askInstallGoogle();      // Dialogs schedule it LAST in dialogQueue
         dialogsSpy.askPermissionsAll();     // Dialogs schedule it LAST in dialogQueue
 
-        viewWithTextId(R.string.dialog_really_quit).check(matches(isDisplayed()));
-        viewWithTextId(R.string.button_dont_quit).perform(click());
+        viewWithTextId(R.string.dialog_really_quit).check(isShowing());
+        viewWithTextId(R.string.dialog_button_dont_quit).perform(click());
 
-        viewWithText(GOOGLE_MISSING.dialogTxt).check(matches(isDisplayed()));
+        viewWithText(GOOGLE_MISSING.dialogTxt).check(isShowing());
         viewWithTextId(R.string.dialog_button_cancel).perform(click());
 
-        viewWithText(PERMISSIONS_ANY_OFF.dialogTxt).check(matches(isDisplayed()));
+        viewWithText(PERMISSIONS_ANY_OFF.dialogTxt).check(isShowing());
     }
 
     @Test
@@ -125,13 +125,13 @@ public class DialogsTest_DialogQueue extends TestBaseDialogs {
         dialogsSpy.askPermissionsAll();     // Dialogs schedule it LAST in dialogQueue
         dialogsSpy.askDoNotExit();          // Dialogs schedule it FIRST in dialogQueue
 
-        viewWithText(GOOGLE_MISSING.dialogTxt).check(matches(isDisplayed()));
+        viewWithText(GOOGLE_MISSING.dialogTxt).check(isShowing());
         viewWithTextId(R.string.dialog_button_cancel).perform(click());
 
-        viewWithTextId(R.string.dialog_really_quit).check(matches(isDisplayed()));
-        viewWithTextId(R.string.button_dont_quit).perform(click());
+        viewWithTextId(R.string.dialog_really_quit).check(isShowing());
+        viewWithTextId(R.string.dialog_button_dont_quit).perform(click());
 
-        viewWithText(PERMISSIONS_ANY_OFF.dialogTxt).check(matches(isDisplayed()));
+        viewWithText(PERMISSIONS_ANY_OFF.dialogTxt).check(isShowing());
     }
 
 
@@ -154,14 +154,14 @@ public class DialogsTest_DialogQueue extends TestBaseDialogs {
         assertFalse(appStateSpy.hasProblem(GOOGLE_OFF));
 
         // 1. should SHOW
-        viewWithTextId(R.string.dialog_quit).check(matches(isDisplayed()));
-        viewWithTextId(R.string.button_dont_quit).perform(click());
+        viewWithTextId(R.string.dialog_quit).check(isShowing());
+        viewWithTextId(R.string.dialog_button_dont_quit).perform(click());
 
         // 2. should NOT SHOW - the problem has been fixed by now
         viewWithText(GOOGLE_OFF.dialogTxt).check(doesNotExist());
 
         // 3. should SHOW
-        viewWithTextId(R.string.dialog_problems_network_ok).check(matches(isDisplayed()));
+        viewWithTextId(R.string.dialog_problems_network_ok).check(isShowing());
         viewWithTextId(R.string.dialog_button_ok).perform(click());
     }
 
@@ -188,22 +188,22 @@ public class DialogsTest_DialogQueue extends TestBaseDialogs {
 
 
         // 1. should SHOW
-        viewWithTextId(R.string.dialog_really_quit).check(matches(isDisplayed()));
-        viewWithTextId(R.string.button_dont_quit).perform(click());
+        viewWithTextId(R.string.dialog_really_quit).check(isShowing());
+        viewWithTextId(R.string.dialog_button_dont_quit).perform(click());
 
         // 2. should SHOW
-        viewWithText(GOOGLE_MISSING.dialogTxt).check(matches(isDisplayed()));
+        viewWithText(GOOGLE_MISSING.dialogTxt).check(isShowing());
         viewWithTextId(R.string.dialog_button_fix_problem).perform(click());
 
         // 3. should SHOW
-        viewWithText(PERMISSIONS_ANY_OFF.dialogTxt).check(matches(isDisplayed()));
+        viewWithText(PERMISSIONS_ANY_OFF.dialogTxt).check(isShowing());
         viewWithTextId(R.string.dialog_button_cancel).perform(click());
 
         // 4 should NOT show
         viewWithText(GOOGLE_MISSING.dialogTxt).check(doesNotExist());
 
         // 5. should SHOW
-        viewWithTextId(R.string.dialog_problems_server_ok).check(matches(isDisplayed()));
+        viewWithTextId(R.string.dialog_problems_server_ok).check(isShowing());
         viewWithTextId(R.string.dialog_button_ok).perform(click());
 
         // 6. should NOT show
@@ -224,7 +224,7 @@ public class DialogsTest_DialogQueue extends TestBaseDialogs {
         ));
         dialogsSpy.askEnableCamera(null);
 
-        viewWithTextId(R.string.dialog_problems_camera).check(matches(isDisplayed()));
+        viewWithTextId(R.string.dialog_problems_camera).check(isShowing());
         viewWithTextId(R.string.dialog_button_cancel).perform(click());
 
         onView(withText(R.string.dialog_problems_camera)).check(doesNotExist());
@@ -254,7 +254,7 @@ public class DialogsTest_DialogQueue extends TestBaseDialogs {
     @Test
     public void h20_whenProblemsNotFound__shows_noProblemsVersion_andNeverCallsRepeat() {
         dialogsSpy.infoServerStatus(null);
-        viewWithTextId(R.string.dialog_problems_server_ok).check(matches(isDisplayed()));
+        viewWithTextId(R.string.dialog_problems_server_ok).check(isShowing());
         viewWithTextId(R.string.dialog_button_ok).perform(click());
 
         verify(dialogsSpy, never()).repeatInfoServerStatus();
@@ -350,27 +350,27 @@ public class DialogsTest_DialogQueue extends TestBaseDialogs {
 
 
         // 1. should SHOW
-        viewWithTextId(R.string.dialog_really_quit).check(matches(isDisplayed()));
-        viewWithTextId(R.string.button_dont_quit).perform(click());
+        viewWithTextId(R.string.dialog_really_quit).check(isShowing());
+        viewWithTextId(R.string.dialog_button_dont_quit).perform(click());
 
         // 2. should SHOW
-        viewWithText(GOOGLE_MISSING.dialogTxt).check(matches(isDisplayed()));
+        viewWithText(GOOGLE_MISSING.dialogTxt).check(isShowing());
         viewWithTextId(R.string.dialog_button_cancel).perform(click());
 
         // 3. should SHOW
-        viewWithText(PERMISSIONS_ANY_OFF.dialogTxt).check(matches(isDisplayed()));
+        viewWithText(PERMISSIONS_ANY_OFF.dialogTxt).check(isShowing());
         viewWithTextId(R.string.dialog_button_cancel).perform(click());
 
         // 4 should SHOW
-        viewWithText(GOOGLE_MISSING.dialogTxt).check(matches(isDisplayed()));
+        viewWithText(GOOGLE_MISSING.dialogTxt).check(isShowing());
         viewWithTextId(R.string.dialog_button_cancel).perform(click());
 
         // 5. should SHOW
-        viewWithTextId(R.string.dialog_problems_server_out).check(matches(isDisplayed()));
+        viewWithTextId(R.string.dialog_problems_server_out).check(isShowing());
         viewWithTextId(R.string.dialog_button_cancel).perform(click());
 
         // 6. should SHOW
-        viewWithText(GOOGLE_MISSING.dialogTxt).check(matches(isDisplayed()));
+        viewWithText(GOOGLE_MISSING.dialogTxt).check(isShowing());
         viewWithTextId(R.string.dialog_button_fix_problem).perform(click());
 
         // 7. should SHOW
@@ -392,17 +392,17 @@ public class DialogsTest_DialogQueue extends TestBaseDialogs {
         assertTrue(checkDialogShowing(
                 new DialogShowCheck(R.string.dialog_info_cant_copy_unread_order, R.string.dialog_button_ok),
                 new DialogShowCheck(R.string.dialog_info_zero_curr_orders, R.string.dialog_button_ok),
-                new DialogShowCheck(R.string.button_dont_quit, R.string.button_dont_quit)
+                new DialogShowCheck(R.string.dialog_button_dont_quit, R.string.dialog_button_dont_quit)
         ));
         assertTrue(checkDialogShowing(
                 new DialogShowCheck(R.string.dialog_info_cant_copy_unread_order, R.string.dialog_button_ok),
                 new DialogShowCheck(R.string.dialog_info_zero_curr_orders, R.string.dialog_button_ok),
-                new DialogShowCheck(R.string.button_dont_quit, R.string.button_dont_quit)
+                new DialogShowCheck(R.string.dialog_button_dont_quit, R.string.dialog_button_dont_quit)
         ));
         assertTrue(checkDialogShowing(
                 new DialogShowCheck(R.string.dialog_info_cant_copy_unread_order, R.string.dialog_button_ok),
                 new DialogShowCheck(R.string.dialog_info_zero_curr_orders, R.string.dialog_button_ok),
-                new DialogShowCheck(R.string.button_dont_quit, R.string.button_dont_quit)
+                new DialogShowCheck(R.string.dialog_button_dont_quit, R.string.dialog_button_dont_quit)
         ));
     }
 

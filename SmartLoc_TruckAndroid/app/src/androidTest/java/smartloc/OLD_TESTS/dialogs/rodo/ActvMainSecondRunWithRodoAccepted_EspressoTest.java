@@ -58,7 +58,7 @@ public class ActvMainSecondRunWithRodoAccepted_EspressoTest {
     @Test
     public void checkIfRodoRefusedDialogIsNotDisplayed() {
 
-        onView(withText(R.string.button_quit_smartloc))
+        onView(withText(R.string.dialog_button_quit_smartloc))
                 .check(doesNotExist());
     }
 }

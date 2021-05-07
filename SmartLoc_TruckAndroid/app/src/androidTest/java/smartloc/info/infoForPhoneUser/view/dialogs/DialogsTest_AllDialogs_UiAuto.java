@@ -50,7 +50,7 @@ public class DialogsTest_AllDialogs_UiAuto extends TestBaseUiAuto_AppLaunched {
         dialogsSpy.askPermissionsAll();
 
         // check first dialog shows
-        assertNotNull(device.findObject(byTextId(R.string.button_dont_quit)));
+        assertNotNull(device.findObject(byTextId(R.string.dialog_button_dont_quit)));
 
         // go to background, come back to top
         device.pressHome();
@@ -58,7 +58,7 @@ public class DialogsTest_AllDialogs_UiAuto extends TestBaseUiAuto_AppLaunched {
         device.wait(Until.hasObject(By.res(PACKAGE_NAME)), waitTime());
 
         // close previous dialog
-        device.findObject(byTextId(R.string.button_dont_quit)).click();
+        device.findObject(byTextId(R.string.dialog_button_dont_quit)).click();
 
         // check next dialog shows
         assertNotNull(device.findObject(byText(GOOGLE_MISSING.dialogTxt)));

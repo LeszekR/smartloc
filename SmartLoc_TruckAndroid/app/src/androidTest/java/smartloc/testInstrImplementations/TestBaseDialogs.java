@@ -71,8 +71,6 @@ public class TestBaseDialogs {
         reqsStorage = appGraph.reqsStorage();
         locStorage = appGraph.locStorage();
 
-        dialogsSpy.getDialogsInjector().setDialogs(dialogsSpy);
-
         reset(mockMain);
         reset(appStateSpy);
         reset(problemFixerSpy);
@@ -89,11 +87,6 @@ public class TestBaseDialogs {
 
         appStateSpy.killProblemsAll();
     }
-
-//    @After
-//    public void cleanUp() {
-//        int i = 0;
-//    }
 
     protected String stringRes(int stringId) {
         return mockMain.getString(stringId);

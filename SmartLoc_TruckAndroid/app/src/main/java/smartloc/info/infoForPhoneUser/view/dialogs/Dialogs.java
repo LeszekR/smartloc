@@ -13,21 +13,18 @@ import androidx.annotation.Nullable;
 import lombok.Getter;
 import smartloc.exceptions.EProdException;
 import smartloc.exceptions.MException;
-import smartloc.features.tracking.controller.LocActivator;
 import smartloc.globals.components.problemList.ProblemArr;
-import smartloc.globals.utils.UtilsTime;
 import smartloc.info.infoForPhoneUser.controller.Info;
 import smartloc.info.infoForPhoneUser.controller.problems.EProblem;
-import smartloc.info.infoForPhoneUser.controller.problems.ProblemFixer;
-import smartloc.info.infoForServer.EventReport;
 import smartloc.main.controller.main.AppState;
-import smartloc.main.controller.main.Main;
 import smartloc.main.model.ReqsStorage;
 import smartloc.truckPhone.R;
 
+import static smartloc.globals.utils.UtilStatic.isStringNumeric;
 import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.GOOGLE_MISSING;
 import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.GOOGLE_OFF;
 import static smartloc.info.infoForPhoneUser.controller.problems.EProblem.PERMISSIONS_ANY_OFF;
+import static smartloc.info.infoForPhoneUser.view.dialogs.DialogFragBase.CONNECTOR;
 import static smartloc.info.infoForPhoneUser.view.dialogs.DialogFrag_AskDoExit.brothersId_AskDoExit;
 import static smartloc.info.infoForPhoneUser.view.dialogs.DialogFrag_AskDoNotExit.brothersId_AskDoNotExit;
 import static smartloc.info.infoForPhoneUser.view.dialogs.DialogFrag_AskPhoneNo.brothersId_AskPhoneNo;
@@ -87,20 +84,23 @@ public class Dialogs {
 
     private final String TAG = getClass().getSimpleName();
 
-    @Getter private final DialogsInjector dialogsInjector;
+    //    @Getter private final DialogsInjector dialogsInjector;
     //    private final Main main;
     private final AppState appState;
     //    private final UtilsTime utilsTime;
     private final ReqsStorage reqsStorage;
     //    private final ProblemFixer problemFixer;
-    protected final EventReport eventReport;
-    protected final LocActivator locActivator;
+//    protected final EventReport eventReport;
+//    protected final LocActivator locActivator;
 
     // TODO 0: serialize queue when app gets killed by OS, deserialize it when the app is revived by OS
     private final ConcurrentLinkedQueue<String> dialogQueue = new ConcurrentLinkedQueue<>();
 //    private final ConcurrentLinkedQueue<DialogFragBase> dialogQueue = new ConcurrentLinkedQueue<>();
 
     @Getter private DialogFragBase dialogShowingNow;
+    private String dialogClass;
+    private Integer messageFixProblemsId;
+    private Integer messageAllFixedId;
 
     // TODO 3: dodać notę prawną? oraz PrivacyPolicy? do przeczytania w telefonie - uzupełnią RODO
     //  (notuję byle gdzie, żeby nie zapomnieć - to nie ma związku z Dialogs)
@@ -111,26 +111,21 @@ public class Dialogs {
 
 
     //    @Inject
-    public Dialogs(@NonNull Main main,
-                   @NotNull DialogsInjector dialogsInjector,
-                   @NonNull AppState appState,
-                   @NonNull UtilsTime utilsTime,
-                   @NotNull ReqsStorage reqsStorage,
-                   @NonNull ProblemFixer problemFixer,
-                   @NonNull EventReport eventReport,
-                   @NonNull LocActivator locActivator) {
+    public Dialogs(@NonNull AppState appState,
+                   @NotNull ReqsStorage reqsStorage) {
 
 //        this.main = main;
         this.appState = appState;
-        this.dialogsInjector = dialogsInjector;
+//        this.dialogsInjector = dialogsInjector;
 //        this.utilsTime = utilsTime;
         this.reqsStorage = reqsStorage;
 //        this.problemFixer = problemFixer;
-        this.eventReport = eventReport;
-        this.locActivator = locActivator;
+//        this.eventReport = eventReport;
+//        this.locActivator = locActivator;
 
 //        dialogsInjector = new DialogsInjector(this, appState);
-        dialogsInjector.setDialogs(this);
+//        dialogsInjector.setDialogs(this);
+        setDialogId(reqsStorage.getDialogId());
     }
 
     /**
@@ -193,7 +188,15 @@ public class Dialogs {
     private void showDialogById(@NotNull String dialogId) {
 //    private void showDialogById(@NotNull DialogFragBase dialog) {
 
-        dialogsInjector.setDialogId(dialogId);
+        reqsStorage.setDialogId(dialogId);
+
+        // This must NOT be moved in createDialog() because it sets the dialogs params which
+        // in case of killing and restoring the app by Android OS will be serialized and
+        // deserialized setting params for dialog being recreated by OS. The dialog must
+        // have only no-arg constructor and pull its dynamic fields from here by calling
+        // inject() - and there the dialogId dismantled into class name and message ids will
+        // be passed to the freshly created dialog.
+        setDialogId(dialogId);
 
         // Here no-args constructor of DialogFragBase will inject itself by calling
         // dialogsInjector.inject(this).
@@ -202,11 +205,7 @@ public class Dialogs {
         // pushed to background, killed, and now is restored from recent-apps. OS must have
         // no-args constructor for this. This condition  forces inflating the dialog from
         // its constructor based on savedInstanceState dialogId in DialogsInjector.
-        DialogFragBase dialog = dialogsInjector.create();
-
-        // TU PRZERWAŁEM - dialog has empty messageAllFixedId - even though it has just been filled in dialogsInjector.inject()
-        // because of that dialog askEnableNetwork from f14_withSingleAskFix_dialogScheduled__whenProblemFixed__itNeverShows()
-        // never shows - has null success message
+        DialogFragBase dialog = createDialog();
 
         dialogShowingNow = dialog;
         dialog.showDialog();
@@ -228,8 +227,165 @@ public class Dialogs {
         dialogQueue.removeAll(brothers);
     }
 
+    public boolean noDialogOnTop() {
+        return dialogShowingNow == null;
+    }
 
-    // INFO DIALOGS
+    /**
+     * Creating and injecting dialogs
+     */
+    private void setDialogId(@Nullable String dialogId) {
+        if (dialogId == null)
+            return;
+
+        String[] dialogIdArr = dialogId.split(CONNECTOR);
+
+        dialogClass = dialogIdArr[0];
+
+        messageFixProblemsId = dialogIdArr.length > 1 ?
+                Integer.parseInt(dialogIdArr[1]) : null;
+
+        // 3-rd part may not be numeric when it holds EProblem.name() - so we need to check it first
+        messageAllFixedId = dialogIdArr.length > 2 && isStringNumeric(dialogIdArr[2]) ?
+                Integer.parseInt(dialogIdArr[2]) : null;
+    }
+
+    private DialogFragBase createDialog() {
+        try {
+            return (DialogFragBase) Class.forName(dialogClass).getConstructor().newInstance();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        throw MException.get(EProdException.DIALOG_UNKNOWN_CLASS, dialogClass, TAG);
+    }
+
+    /**
+     * This method MUST be called in constructor of every {@link DialogFragBase} implementation
+     * whose fields must be dynamically set.
+     * <br><br>
+     *
+     * @param dialog
+     */
+    public void inject(@NotNull DialogFragBase dialog) {
+
+        // INFO MESSAGE
+        if (dialogClass.equals(DialogFrag_InfoMessage.class.getName())) {
+            ((DialogFrag_InfoMessage) dialog).setMessageId(messageFixProblemsId);
+        }
+
+        // PROBLEM SINGLE-FIX
+        else if (dialogClass.equals(DialogFrag_Problem_SingleFix.class.getName())) {
+            ((DialogFrag_Problem_SingleFix) dialog).setProblem(EProblem.values()[messageFixProblemsId]);
+        }
+
+        // PROBLEM MULTI-FIX
+        else if (dialogClass.equals(DialogFrag_Problems.class.getName())) {
+            DialogFrag_Problems dialogP = (DialogFrag_Problems) dialog;
+            dialogP.setMessageFixProblemsId(messageFixProblemsId);
+            dialogP.setMessageAllFixedId(messageAllFixedId);
+
+            if (messageFixProblemsId == R.string.dialog_reminders) {
+                dialogP.setParentDialogCall(this::repeatReminders);
+                dialogP.setCheckProblemArrCall(appState::checkRequirementsBase);
+
+            } else if (messageFixProblemsId == R.string.dialog_problems_network) {
+                dialogP.setParentDialogCall(this::repeatAskEnableNetwork);
+                dialogP.setCheckProblemArrCall(appState::checkForNetwork);
+
+            } else if (messageFixProblemsId == R.string.dialog_problems_camera) {
+                dialogP.setParentDialogCall(this::repeatAskEnableCamera);
+                dialogP.setCheckProblemArrCall(appState::checkForCamera);
+
+            } else if (messageFixProblemsId == R.string.dialog_problems_files) {
+                dialogP.setParentDialogCall(this::repeatAskEnableGallery);
+                dialogP.setCheckProblemArrCall(appState::checkForFiles);
+
+            } else if (messageFixProblemsId == R.string.dialog_problems_auth) {
+                dialogP.setParentDialogCall(this::repeatAskEnableAuth);
+                dialogP.setCheckProblemArrCall(appState::checkForAuth);
+            }
+        }
+
+        // SPECIALISED CLASSES that still need dynamic setting of some fields
+        else if (dialogClass.equals(DialogFrag_Problems_EnableTracking.class.getName())) {
+            ((DialogFrag_Problems_EnableTracking) dialog).setMessageFixProblemsId(messageFixProblemsId);
+            ((DialogFrag_Problems_EnableTracking) dialog).setMessageAllFixedId(messageAllFixedId);
+
+
+        } /*else
+            throw MException.get(EProdException.DIALOG_UNKNOWN_INJECTION, dialogClass);*/
+    }
+
+    /**
+     * Can be called by <tt>Dialogs</tt> :
+     * <ul>
+     *     <li>immediately - when <tt>dialogQueue</tt> is empty; in such a case
+     *     {@link DialogFrag_Problem_SingleFix}, will ask for fixing {@link EProblem} passed here
+     *     right away,</li>
+     *     <li>with some delay - when the <tt>dialogQueue</tt> is not empty; in such a case
+     *     <tt>{@link DialogFrag_Problem_SingleFix#checkBeforeShow}=true</tt> will be passed here ,
+     *     <tt>DialogFrag_Problem_SingleFix</tt> will check if the problem still persists before
+     *     asking the user for fixing it, and will not show if the problem has been fixed by then.</li>.
+     * </ul>
+     *
+     * @see DialogFrag_Problem_SingleFix#DialogFrag_Problem_SingleFix()
+     */
+    private void scheduleProblemSingleFix(@NotNull EProblem problem) {
+        scheduleDialog(false, brothersId_SingleFix(problem));
+//        scheduleDialog(false, new DialogFrag_Problem_SingleFix(
+//                main, appState, this, problemFixer,
+//                problem, !noDialogOnTop()
+//        ));
+    }
+
+    /**
+     * Can be called by <tt>Dialogs</tt> :
+     * <ul>
+     *     <li>immediately - when <tt>dialogQueue</tt> is empty; in such a case
+     *     {@link DialogFrag_Problems}, will show not-null {@link EProblem} list
+     *     passed here,</li>
+     *     <li>with some delay - when the <tt>dialogQueue</tt> is not empty; in such a case
+     *     <tt>null problems</tt> will be passed here and {@link DialogFrag_Problems} will check
+     *     again before showing the list of problems, and will either show current list of problems
+     *     or not show at all if the list is empty
+     *     by then.</li>
+     * </ul>
+     *
+     * @param problems          {@link EProblem}s found by object calling <tt>Dialogs.askEnableAuth()</tt>;
+     *                          <tt>null</tt> if this <tt>dialogQueue</tt> is not empty
+     * @param messageAllFixedId If <tt>null</tt> then once all problems are fixed the dialog will
+     *                          NOT show.
+     *                          <br><br>
+     * @see DialogFrag_Problems#DialogFrag_Problems()
+     */
+    private void scheduleProblemMultiFix(boolean showFirst,
+                                         int messageFixProblemsId,
+                                         @Nullable Integer messageAllFixedId) {
+
+        //    private void scheduleProblemMultiFix(boolean showFirst,
+//                                         @Nullable ProblemArr problems,
+//                                         int messageFixProblemsId,
+//                                         @Nullable Integer messageAllFixedId,
+//                                         @NotNull Runnable parentDialogCall,
+//                                         @NotNull Callable<ProblemArr> checkProblemsCall) {
+//
+//        // see javadoc for this method for "why"
+//        if (!noDialogOnTop())
+//            problems = null;
+
+        scheduleDialog(
+                showFirst,
+                brothersId_Problems(messageFixProblemsId, messageAllFixedId));
+//                new DialogFrag_Problems(
+//                        main, appState, this, problemFixer,
+//                        parentDialogCall, checkProblemsCall,
+//                        messageFixProblemsId, messageAllFixedId,
+//                        problems
+//                )
+//        );
+    }
+
+    /** INFO DIALOGS */
     // =============================================================================================
     public synchronized void cantCopyFromUnreadOrd() {
         scheduleDialog(true, brothersId_InfoMessage(R.string.dialog_info_cant_copy_unread_order));
@@ -252,7 +408,7 @@ public class Dialogs {
     }
 
 
-    // TRACKING DIALOGS
+    /** TRACKING DIALOGS */
     // =============================================================================================
     public synchronized void locTrackerStart() {
         scheduleDialog(true, brothersId_LocTrackerStart());
@@ -269,7 +425,7 @@ public class Dialogs {
     }
 
 
-    // DIALOGS ASKING FOR MULTI PROBLEMS FIX
+    /** DIALOGS ASKING FOR MULTI PROBLEMS FIX */
     // =============================================================================================
     public synchronized void askReminders(@Nullable ProblemArr problems) {
         scheduleReminders(false, problems);
@@ -291,6 +447,7 @@ public class Dialogs {
     }
 
 
+    // ---------------------------------------------------------------------------------------------
     public synchronized void infoServerStatus(@Nullable ProblemArr problems) {
         scheduleInfoServerStatus(false, problems);
     }
@@ -451,8 +608,7 @@ public class Dialogs {
 //                appState::checkForAuth);
     }
 
-
-    // DIALOGS ASKING FOR DECISION OR DATA
+   /** DIALOGS ASKING FOR DECISION OR DATA */
     // =============================================================================================
     public synchronized void askRodo() {
         scheduleDialog(true, brothersId_AskRodo());
@@ -501,82 +657,11 @@ public class Dialogs {
         //        scheduleDialog(true, new DialogFrag_AskDoNotExit(main, appState, this));
     }
 
-    /**
-     * Can be called by <tt>Dialogs</tt> :
-     * <ul>
-     *     <li>immediately - when <tt>dialogQueue</tt> is empty; in such a case
-     *     {@link DialogFrag_Problems}, will show not-null {@link EProblem} list
-     *     passed here,</li>
-     *     <li>with some delay - when the <tt>dialogQueue</tt> is not empty; in such a case
-     *     <tt>null problems</tt> will be passed here and {@link DialogFrag_Problems} will check
-     *     again before showing the list of problems, and will either show current list of problems
-     *     or not show at all if the list is empty
-     *     by then.</li>
-     * </ul>
-     *
-     * @param problems          {@link EProblem}s found by object calling <tt>Dialogs.askEnableAuth()</tt>;
-     *                          <tt>null</tt> if this <tt>dialogQueue</tt> is not empty
-     * @param messageAllFixedId If <tt>null</tt> then once all problems are fixed the dialog will
-     *                          NOT show.
-     *                          <br><br>
-     * @see DialogFrag_Problems#DialogFrag_Problems()
-     */
-    private void scheduleProblemMultiFix(boolean showFirst,
-                                         int messageFixProblemsId,
-                                         @Nullable Integer messageAllFixedId) {
-
-        //    private void scheduleProblemMultiFix(boolean showFirst,
-//                                         @Nullable ProblemArr problems,
-//                                         int messageFixProblemsId,
-//                                         @Nullable Integer messageAllFixedId,
-//                                         @NotNull Runnable parentDialogCall,
-//                                         @NotNull Callable<ProblemArr> checkProblemsCall) {
-//
-//        // see javadoc for this method for "why"
-//        if (!noDialogOnTop())
-//            problems = null;
-
-        scheduleDialog(
-                showFirst,
-                brothersId_Problems(messageFixProblemsId, messageAllFixedId));
-//                new DialogFrag_Problems(
-//                        main, appState, this, problemFixer,
-//                        parentDialogCall, checkProblemsCall,
-//                        messageFixProblemsId, messageAllFixedId,
-//                        problems
-//                )
-//        );
-    }
-
-    /**
-     * Can be called by <tt>Dialogs</tt> :
-     * <ul>
-     *     <li>immediately - when <tt>dialogQueue</tt> is empty; in such a case
-     *     {@link DialogFrag_Problem_SingleFix}, will ask for fixing {@link EProblem} passed here
-     *     right away,</li>
-     *     <li>with some delay - when the <tt>dialogQueue</tt> is not empty; in such a case
-     *     <tt>{@link DialogFrag_Problem_SingleFix#checkBeforeShow}=true</tt> will be passed here ,
-     *     <tt>DialogFrag_Problem_SingleFix</tt> will check if the problem still persists before
-     *     asking the user for fixing it, and will not show if the problem has been fixed by then.</li>.
-     * </ul>
-     *
-     * @see DialogFrag_Problem_SingleFix#DialogFrag_Problem_SingleFix()
-     */
-    private void scheduleProblemSingleFix(@NotNull EProblem problem) {
-        scheduleDialog(false, brothersId_SingleFix(problem));
-//        scheduleDialog(false, new DialogFrag_Problem_SingleFix(
-//                main, appState, this, problemFixer,
-//                problem, !noDialogOnTop()
-//        ));
-    }
-
-    public boolean noDialogOnTop() {
-        return dialogShowingNow == null;
-    }
+}
 
 
-    // OLD METHODS - REVIEW THEM
-    // ==============================================================================================
+// OLD METHODS - REVIEW THEM
+// ==============================================================================================
 //    public synchronized void showTurnOnGps() {
 //        scheduleDialog(false, TurnOnGps);
 //    }
@@ -668,4 +753,3 @@ public class Dialogs {
 //
 //        gpsDialog.show(fragmentActivity.getSupportFragmentManager(), TAG);
 //    }
-}

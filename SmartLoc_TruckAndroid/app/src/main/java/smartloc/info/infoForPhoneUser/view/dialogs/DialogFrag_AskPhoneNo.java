@@ -85,7 +85,7 @@ public class DialogFrag_AskPhoneNo extends DialogFragBase implements AdapterView
                             getString(R.string.dialog_button_ok),
                             makeYesOnClickListener()))
                     .buttonNo(addButton(
-                            getString(R.string.button_quit_smartloc),
+                            getString(R.string.dialog_button_quit_smartloc),
                             makeExitOnClickListener()))
                     .build();
         else

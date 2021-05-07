@@ -125,6 +125,12 @@ public class Main extends Application implements Application.ActivityLifecycleCa
         appGraph = createAppGraph();
         appGraph.inject(this);
 
+        // FOR TESTS ONLY - this changes originally set Main to mock created for tests
+        // and since the mock has appGraph field empty after building on real Main we also
+        // restore the field
+        mainContext = appGraph.main();
+        mainContext.appGraph = appGraph;
+
         locTracker.setMainLoop(appGraph.mainLoop());
         locActivator.setMainLoop(appGraph.mainLoop());
 

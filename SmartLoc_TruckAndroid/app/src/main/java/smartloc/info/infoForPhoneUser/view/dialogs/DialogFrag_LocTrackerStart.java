@@ -12,7 +12,6 @@ public class DialogFrag_LocTrackerStart extends DialogFragBaseLocTracker {
     public DialogFrag_LocTrackerStart() {
         super();
         layoutId = R.layout.dialog_tracking_start;
-        locActivator = main.appGraph.locActivator();
     }
 
     //    public DialogFrag_LocTrackerStart(

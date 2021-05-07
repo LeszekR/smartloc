@@ -27,7 +27,6 @@ import smartloc.globals.utils.UtilsTime;
 import smartloc.info.infoForPhoneUser.controller.problems.ProblemFixer;
 import smartloc.info.infoForPhoneUser.controller.reminders.Reminders;
 import smartloc.info.infoForPhoneUser.view.dialogs.Dialogs;
-import smartloc.info.infoForPhoneUser.view.dialogs.DialogsInjector;
 import smartloc.info.infoForPhoneUser.view.notifications.Notifications;
 import smartloc.info.infoForServer.EventReport;
 import smartloc.main.controller.main.AppState;
@@ -110,15 +109,9 @@ public class TestAppModule extends AppModule {
     @Override
     @Singleton
     @Provides
-    protected Dialogs provideDialogs(@NonNull Main main,
-                                     @NotNull DialogsInjector dialogsInjector,
-                                     @NonNull AppState appState,
-                                     @NonNull UtilsTime utilsTime,
-                                     @NotNull ReqsStorage reqsStorage,
-                                     @NonNull ProblemFixer problemFixer,
-                                     @NonNull EventReport eventReport,
-                                     @NonNull LocActivator locActivator) {
-        return spy(new Dialogs(main, dialogsInjector, appState, utilsTime, reqsStorage, problemFixer, eventReport, locActivator));
+    protected Dialogs provideDialogs(@NonNull AppState appState,
+                                     @NotNull ReqsStorage reqsStorage) {
+        return spy(new Dialogs(appState, reqsStorage));
     }
 
     @Override

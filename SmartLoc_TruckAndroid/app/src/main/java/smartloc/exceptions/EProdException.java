@@ -13,7 +13,8 @@ public enum EProdException implements IException {
     SWITCH_MISSING_CASE("Switch case missing"),
 
     DIALOG_NON_INJECTABLE("This dialog does not need dependency injection"),
-    DIALOG_UNKNOWN("Unknown type of dialog"),
+    DIALOG_UNKNOWN_CLASS("Unknown CLASS of dialog"),
+    DIALOG_UNKNOWN_INJECTION("Unknown case for injection of this dialog"),
 
     NULL_TASK_RUNNER_LISTENER("TaskRunnerEngine.listener<TaskRunner> must not be NULL"),
     BAD_INPUT_FOR_TASK_RUNNER("Illegal input for this TaskRunner implementation"),

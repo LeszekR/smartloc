@@ -94,7 +94,7 @@ public class DialogFrag_Problems extends DialogFragBase {
     public DialogFrag_Problems() {
         super();
         this.problemFixer = main.appGraph.problemFixer();
-        dialogs.getDialogsInjector().inject(this);
+        dialogs.inject(this);
     }
 
 //    public DialogFrag_Problems(@NotNull Main main,

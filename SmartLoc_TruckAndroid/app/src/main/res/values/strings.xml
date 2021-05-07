@@ -101,9 +101,9 @@
     <string name="button_back">Back</string>
     <string name="button_close_window">Close window</string>
     <string name="button_auth_close_window_smartloc_continues">Close this window\nbut keep connecting…</string>
-    <string name="button_dont_quit">Do NOT quit</string>
     <string name="button_exit">Exit</string>
-    <string name="button_quit_smartloc">Quit SmartLoc</string>
+    <string name="dialog_button_dont_quit">Do NOT quit</string>
+    <string name="dialog_button_quit_smartloc">Quit SmartLoc</string>
 
     <!-- GDPR SECTION -->
     <string name="rodo_dialog_message">According to GDPR regulations your personal data passed here will be managed by Rudniccy-Magetra.  You can withdraw your consent to processing them at any moment. \n\nHow to do it and all the details of your GDPR rights are on our webpage: www.rudniccy-magetra.pl.</string>

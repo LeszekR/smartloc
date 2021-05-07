@@ -66,7 +66,7 @@ public class ActvMainSecondRunWithoutRodoAccepted_EspressoTest {
         onView(withText(R.string.rodo_accept_button_text))
                 .perform(click());
 
-        onView(withText(R.string.button_quit_smartloc))
+        onView(withText(R.string.dialog_button_quit_smartloc))
                 .check(matches(isDisplayed()));
 
         onView(withText(R.string.buton_back_to_rodo))

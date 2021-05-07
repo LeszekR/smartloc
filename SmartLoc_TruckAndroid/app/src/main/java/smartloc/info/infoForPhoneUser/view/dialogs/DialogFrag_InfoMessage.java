@@ -26,7 +26,7 @@ public class DialogFrag_InfoMessage extends DialogFragBase {
 
     public DialogFrag_InfoMessage() {
         super();
-        dialogs.getDialogsInjector().inject(this);
+        dialogs.inject(this);
     }
 
     /**
