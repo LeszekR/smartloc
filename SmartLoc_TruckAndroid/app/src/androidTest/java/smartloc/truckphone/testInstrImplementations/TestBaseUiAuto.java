@@ -21,11 +21,10 @@ import androidx.test.uiautomator.Until;
 import smartloc.truckphone.globals.dagger.AppGraph;
 import smartloc.truckphone.main.controller.main.Main;
 import smartloc.truckphone.utils.InstrTestUtils;
-import smartloc.truckphone.utils.debugTools.MyLog;
 
 import static androidx.test.platform.app.InstrumentationRegistry.getInstrumentation;
 import static smartloc.truckphone.utils.InstrTestUtils.PACKAGE_NAME;
-import static smartloc.truckphone.utils.InstrTestUtils.returnToApplication;
+import static smartloc.truckphone.utils.InstrTestUtils.returnToApplicationFromRecent;
 import static smartloc.truckphone.utils.InstrTestUtils.waitTime;
 
 
@@ -72,7 +71,7 @@ public class TestBaseUiAuto {
     protected void launchApp() {
         // Wait for the launcher
         final String launcherPackage = device.getLauncherPackageName();
-        device.wait(Until.hasObject(By.pkg(launcherPackage).depth(0)), InstrTestUtils.LAUNCH_TIMEOUT);
+        device.wait(Until.hasObject(By.pkg(launcherPackage).depth(0)), InstrTestUtils.waitTime());
 
         // Launch the application
         Intent intent = Objects
@@ -83,7 +82,7 @@ public class TestBaseUiAuto {
         // Wait for activity to appear
         device.wait(
                 Until.hasObject(By.pkg(InstrTestUtils.PACKAGE_NAME).depth(0)),
-                InstrTestUtils.waitTime());
+                waitTime());
     }
 
     protected UiSelector byText(@NotNull String text) {
@@ -100,14 +99,14 @@ public class TestBaseUiAuto {
 
     protected void goToBackground_AndBackToTop() throws UiObjectNotFoundException, RemoteException {
         device.pressHome();
-        returnToApplication(device);
+        returnToApplicationFromRecent(device);
         device.wait(Until.hasObject(By.res(PACKAGE_NAME)), waitTime());
     }
 
     protected void goToBackground_Kill_AndBackToTop() throws UiObjectNotFoundException, RemoteException, IOException {
         device.pressHome();
-        killApp();
-        returnToApplication(device);
+        InstrTestUtils.killApp();
+        returnToApplicationFromRecent(device);
         device.wait(Until.hasObject(By.res(PACKAGE_NAME)), waitTime());
         int i = 0;
     }
@@ -123,21 +122,6 @@ public class TestBaseUiAuto {
     private void grantPermissions(@NotNull String... permissions) {
         for (String permission : permissions) {
             permissionGrant(permission);
-        }
-    }
-
-    private void killApp() throws IOException {
-//        permissionRevoke(Manifest.permission.ACCESS_FINE_LOCATION);
-//        permissionGrant(Manifest.permission.ACCESS_FINE_LOCATION);
-
-        try {
-            int pid = android.os.Process.myPid();
-            MyLog.d(TAG, "KILLING SmartLoc");
-//            InstrTestUtils.adbExec("kill", String.valueOf(pid));
-            InstrTestUtils.adbExec("am", "force-stop", PACKAGE_NAME);
-//        Runtime.getRuntime().exec(new String[] {"am", "force-stop", PACKAGE_NAME});
-        } catch (Exception e) {
-            MyLog.d(TAG, "SmartLoc is DEAD");
         }
     }
 }

@@ -21,23 +21,20 @@ import androidx.test.uiautomator.UiSelector;
 import androidx.test.uiautomator.Until;
 import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.truckphone.info.infoForPhoneUser.controller.problems.ProblemFixer;
-import smartloc.truckphone.main.controller.main.Main;
 import smartloc.truckphone.main.controller.main.AppState;
-import smartloc.truckphone.utils.InstrTestUtils;
+import smartloc.truckphone.main.controller.main.Main;
 
 import static androidx.test.platform.app.InstrumentationRegistry.getInstrumentation;
 import static org.junit.Assert.assertNotNull;
+import static smartloc.truckphone.utils.InstrTestUtils.PACKAGE_NAME;
+import static smartloc.truckphone.utils.InstrTestUtils.PREFERENCES_NAME;
+import static smartloc.truckphone.utils.InstrTestUtils.waitTime;
 
 @RunWith(AndroidJUnit4.class)
 @SdkSuppress(minSdkVersion = 18)
 public class FixTrackingOffTest {
 
     // TODO TEST: fix, restore or remove OLD TEST
-
-    private static final String PACKAGE_NAME = "smartloc.truckphone";
-    private static final String PREFERENCES_NAME = "smartloc.truckphone";
-    private static final String APP_NAME = "SmartLoc";
-    private static final int LAUNCH_TIMEOUT = 5000;
 
     private UiDevice device;
 
@@ -66,7 +63,7 @@ public class FixTrackingOffTest {
 
         // Wait for the launcher
         final String launcherPackage = device.getLauncherPackageName();
-        device.wait(Until.hasObject(By.pkg(launcherPackage).depth(0)), LAUNCH_TIMEOUT);
+        device.wait(Until.hasObject(By.pkg(launcherPackage).depth(0)), waitTime());
 
         // Launch the application
         Context context = getInstrumentation().getContext();
@@ -75,7 +72,7 @@ public class FixTrackingOffTest {
         context.startActivity(intent);
 
         // Wait for activity to appear
-        device.wait(Until.hasObject(By.pkg(PACKAGE_NAME).depth(0)), InstrTestUtils.waitTime());
+        device.wait(Until.hasObject(By.pkg(PACKAGE_NAME).depth(0)), waitTime());
     }
 
     @Test
@@ -84,12 +81,12 @@ public class FixTrackingOffTest {
 
         try {
             button.click();
-            device.wait(Until.hasObject(By.res("smartloc.truckphone:id/curr_order_title")), LAUNCH_TIMEOUT);
+            device.wait(Until.hasObject(By.res("smartloc.truckphone:id/curr_order_title")), waitTime());
             device.pressHome();
-            device.wait(Until.hasObject(By.pkg(device.getLauncherPackageName()).depth(0)), LAUNCH_TIMEOUT);
+            device.wait(Until.hasObject(By.pkg(device.getLauncherPackageName()).depth(0)), waitTime());
 
             problemFixer.fix(EProblem.TRACKING_OFF);
-            device.wait(Until.hasObject(By.res("smartloc.truckphone:id/button_current_order")), LAUNCH_TIMEOUT);
+            device.wait(Until.hasObject(By.res("smartloc.truckphone:id/button_current_order")), waitTime());
 
             UiObject object = device.findObject(new UiSelector().resourceId("smartloc.truckphone:id/button_tracking"));
 
@@ -106,10 +103,10 @@ public class FixTrackingOffTest {
 
         try {
             button.click();
-            device.wait(Until.hasObject(By.res("smartloc.truckphone:id/curr_order_title")), LAUNCH_TIMEOUT);
+            device.wait(Until.hasObject(By.res("smartloc.truckphone:id/curr_order_title")), waitTime());
 
             problemFixer.fix(EProblem.TRACKING_OFF);
-            device.wait(Until.hasObject(By.res("smartloc.truckphone:id/button_current_order")), LAUNCH_TIMEOUT);
+            device.wait(Until.hasObject(By.res("smartloc.truckphone:id/button_current_order")), waitTime());
 
             UiObject object = device.findObject(new UiSelector().resourceId("smartloc.truckphone:id/button_tracking"));
 

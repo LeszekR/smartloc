@@ -48,7 +48,7 @@ public class AppStateInstrTest extends TestBaseUiAuto_AppLaunched {
         Intent intent = new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         context.startActivity(intent);
 
-        device.wait(Until.hasObject(By.clazz("android.widget.Switch")), InstrTestUtils.LAUNCH_TIMEOUT);
+        device.wait(Until.hasObject(By.clazz("android.widget.Switch")), InstrTestUtils.waitTime());
         UiObject button = device.findObject(new UiSelector().className("android.widget.Switch"));
 
         switch (switchState) {
@@ -62,7 +62,7 @@ public class AppStateInstrTest extends TestBaseUiAuto_AppLaunched {
         }
 
         device.pressBack();
-        device.wait(Until.hasObject(By.res("smartloc.truckphone:id/button_current_order")), InstrTestUtils.LAUNCH_TIMEOUT);
+        device.wait(Until.hasObject(By.res("smartloc.truckphone:id/button_current_order")), InstrTestUtils.waitTime());
     }
 
 
@@ -108,7 +108,7 @@ public class AppStateInstrTest extends TestBaseUiAuto_AppLaunched {
     private void wifiSwitch(SwitchState switchState) throws UiObjectNotFoundException {
         Intent intent = new Intent(Settings.ACTION_WIFI_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         context.startActivity(intent);
-        device.wait(Until.hasObject(By.clazz("android.widget.Switch")), InstrTestUtils.LAUNCH_TIMEOUT);
+        device.wait(Until.hasObject(By.clazz("android.widget.Switch")), InstrTestUtils.waitTime());
         UiObject button = device.findObject(new UiSelector().className("android.widget.Switch"));
 
         switch (switchState) {
@@ -125,7 +125,7 @@ public class AppStateInstrTest extends TestBaseUiAuto_AppLaunched {
         }
 
         device.pressBack();
-        device.wait(Until.hasObject(By.res("smartloc.truckphone:id/button_current_order")), InstrTestUtils.LAUNCH_TIMEOUT);
+        device.wait(Until.hasObject(By.res("smartloc.truckphone:id/button_current_order")), InstrTestUtils.waitTime());
     }
 
     // =============================================================================================
@@ -153,7 +153,7 @@ public class AppStateInstrTest extends TestBaseUiAuto_AppLaunched {
         Intent intent = new Intent(Settings.ACTION_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         context.startActivity(intent);
 
-        device.wait(Until.hasObject(By.res("com.android.settings:id/switchWidget")), InstrTestUtils.LAUNCH_TIMEOUT);
+        device.wait(Until.hasObject(By.res("com.android.settings:id/switchWidget")), InstrTestUtils.waitTime());
         List<UiObject2> listSwitch = device.findObjects(By.res("com.android.settings:id/switchWidget"));
 
         if (listSwitch.size() > 0)
@@ -184,7 +184,7 @@ public class AppStateInstrTest extends TestBaseUiAuto_AppLaunched {
             }
         }
         device.pressBack();
-        device.wait(Until.hasObject(By.res("smartloc.truckphone:id/button_current_order")), InstrTestUtils.LAUNCH_TIMEOUT);
+        device.wait(Until.hasObject(By.res("smartloc.truckphone:id/button_current_order")), InstrTestUtils.waitTime());
     }
 }
 
