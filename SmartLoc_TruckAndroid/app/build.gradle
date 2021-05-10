@@ -17,7 +17,7 @@ android {
     compileSdkVersion rootProject.ext.compileSdkVersion
 
     defaultConfig {
-        applicationId "smartloc.truckPhone"
+        applicationId "smartloc.truckphone"
         minSdkVersion 15
         // The targetSdkVersion attribute does not prevent your app from being installed on
         // platform versions that are higher than the specified value, but it is important because
@@ -33,13 +33,6 @@ android {
 //        targetSdkVersion rootProject.ext.targetSdkVersion
         versionName rootProject.ext.versionName
 
-        // Custom test runner for mocking in Android instrumented tests
-        // sources:
-        // https://medium.com/appunite-edu-collection/ui-testing-on-android-with-dagger-espresso-and-mockito-12d37e5f613d
-        // https://www.vogella.com/tutorials/AndroidTesting/article.html
-        testInstrumentationRunner "smartloc.testInstrImplementations.TestMockRunner"
-//        testInstrumentationRunnerRunner "androidx.test.runner.AndroidJUnitRunner"
-
         vectorDrawables.useSupportLibrary = true
 
         javaCompileOptions {
@@ -50,7 +43,19 @@ android {
                         "room.expandProjection": "true"]
             }
         }
+
+        // Custom test runner for mocking in Android instrumented tests
+        // sources:
+        // https://medium.com/appunite-edu-collection/ui-testing-on-android-with-dagger-espresso-and-mockito-12d37e5f613d
+        // https://www.vogella.com/tutorials/AndroidTesting/article.html
+        testInstrumentationRunner "smartloc.truckphone.testInstrImplementations.TestMockRunner"
+//        testInstrumentationRunnerRunner "androidx.test.runner.AndroidJUnitRunner"
+        testInstrumentationRunnerArguments clearPackageData: 'true'
+        testOptions {
+            execution 'ANDROIDX_TEST_ORCHESTRATOR'
+        }
     }
+
     buildTypes {
         debug {
             // set to 'false' to speed up the build in debug mode
@@ -461,6 +466,8 @@ dependencies {
     //androidTestImplementation 'com.android.support.test.espresso:espresso-core:3.0.2'
     // Optional -- UI testing with UI Automator
 //    androidTestImplementation "com.android.support.test.uiautomator:uiautomator-v18:${rootProject.ext.uiAutomatorV18Version}"
+
+    androidTestUtil 'androidx.test:orchestrator:1.3.0'
 }
 
 IDevice.metaClass.setZeroScale {

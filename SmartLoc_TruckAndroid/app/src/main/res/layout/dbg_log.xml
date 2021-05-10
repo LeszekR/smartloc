@@ -8,7 +8,7 @@
     android:paddingLeft="@dimen/offset_big_09"
     android:paddingRight="@dimen/offset_big_09"
     android:paddingTop="@dimen/offset_small_4"
-    tools:context="smartloc.utils.debugTools.ActvLog">
+    tools:context="smartloc.truckphone.utils.debugTools.ActvLog">
 
     <WebView
         android:layout_width="match_parent"

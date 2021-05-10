@@ -1,0 +1,399 @@
+package smartloc.truckphone.globals.components.taskRunner.methodTests;
+
+import org.junit.Test;
+
+import smartloc.truckphone.globals.components.problemList.ProblemArr;
+import smartloc.truckphone.globals.components.taskRunner.testImplementation.EFakeTask;
+import smartloc.truckphone.globals.components.taskRunner.testImplementation.FakeConfig;
+import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
+import smartloc.truckphone.test_helpers.waiting_counters.WaitingThread;
+import smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils;
+import smartloc.truckphone.unitTestTools.TaskRunnerTestBase;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertTrue;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyLong;
+import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.doNothing;
+import static org.mockito.Mockito.doReturn;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
+import static smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils.joinWaitingThread;
+import static smartloc.truckphone.unitTestTools.UnitTestUtils.prepTask;
+import static smartloc.truckphone.unitTestTools.UnitTestUtils.prepTaskWithInterval;
+import static smartloc.truckphone.unitTestTools.UnitTestUtils.printCaseSeparator;
+
+
+public class TaskRunnerMeth_adjustEngineSpeed_Test extends TaskRunnerTestBase {
+
+    // LEGEND
+    // T - engine restarts twice with interval = DELAY_INSTANT_RUN_ONCE => time to closest task
+    // S - engine restarts twice with interval = DELAY_INSTANT_RUN_ONCE => shortest task interval
+    // c - engine restarts once with interval = time to closest task
+    // i - engine restarts once with interval = shortest task interval
+    // x - engine is stopped
+    // y - TaskRunner runs last reps and stops engine
+    // _ - engine is stopped
+    //
+    // 0 - task is enabled but does not run
+    // 1 - task is enabled and runs immediately
+    // 2 - task runs sooner than its interval
+    // 3 - task runs its last rep and gets disabled
+    // x - task is disabled
+
+    /**
+     * InputadjustEngineSpeedIfShould()
+     */
+    // ==============================================================================================
+    @Test
+    public void c10__setsIntervalToMinimalOf_onlyTasksWhoShouldRun_andIgnoresTheRest() {
+        doNothing().when(engineVoid).startLoop(any(), anyLong());
+//        long exp = interval2;
+        long timeNow = 1000L;
+
+        // takes to calculation all tasks which are active
+        // ignores tasks which are not active
+        prepTask(fConfig, false, 5, timeNow + interval1, void_1_nReps_2);
+        prepTaskWithInterval(fConfig, true, 5, timeNow + interval2, interval2, void_3_nReps_1);
+        prepTask(fConfig, true, 5, timeNow + interval4, void_4_nReps_3_runSetter);
+        runnerVoid.adjustEngineSpeedIfShould(true, null, timeNow);
+        assertEquals(interval2, runnerVoid.getLoopInterval());
+
+        // ...........................................................
+        // takes to calculation tasks which have no nReps
+        // and sets interval to nReps=null task because it is shortest here
+        // (=> DO NOT ASSERT THIS - after refactoring nReps only affect loopInterval through enable/disableAutoActivation task):
+//        prepTask(fConfig, false, 5, timeNow + interval1, interval1, void_1);
+//        prepTask(fConfig, true, 100, timeNow + interval2, interval2, void_3_nReps_1_storeTime);
+//        prepTask(fConfig, true, 5, timeNow + interval4, interval4, void_4_nReps_3_storeTime_runSetter);
+//        runnerVoid.adjustEngineSpeedIfShould(true, null, timeNow);
+//        assertEquals(interval2, runnerVoid.getLoopInterval());
+
+        // ignores tasks which have nReps and nReps  = 0
+        // takes to calculation tasks which have nReps and nReps > 0
+        // (=> DO NOT ASSERT THIS - the task should be NOT ACTIVE):
+    }
+
+
+    @Test
+    public void c11_ifNewIntervalSameAsOld__doesNothing_andEngineKeepsRunning() {
+        taskOwnerWithSuccess.getSuccessMap().put(EFakeTask.VOID_4_NREPS_3_RUNSETTER, true);
+
+        final int delayInstant = (int) fConfig.DELAY_INSTANT_RUN_ONCE;
+        final int timeNewTimerTask = 10;
+        final int timeRunTasks = 5;
+        final int interval1 = (int) FakeConfig.UNIT_1;
+        final int interval3 = interval1 * 3;
+        int timeoutMs_SMALL, timeoutMs_BIG;
+        int nVoid1 = 0, nVoid3 = 0, nRestart = 0;
+        WaitingThread waitingThread_SMALL, waitingThread_BIG;
+
+
+        printCaseSeparator(1);
+
+        // ...........................................................
+        // engine_____  ---s--\--\--\-  -\--\--\--\--\--\-
+        // interval__1  ---\--\--\--\-  -\--\--\--\--\--\-
+        // interval__1  --------01--\-  -\--\--\--\--\--\-
+
+        // with
+        prepTask(fConfig, true, 0, void_1_unlimit);
+        prepTaskWithInterval(fConfig, false, 100, 0, interval1, void_3_nReps_1);
+
+        // when
+        timeoutMs_SMALL = timeNewTimerTask + delayInstant + timeRunTasks
+                + interval1 + timeRunTasks
+                + interval1 / 2;
+        timeoutMs_BIG = timeoutMs_SMALL
+                + interval1 / 2 + timeRunTasks
+                + interval1 + timeRunTasks
+                + interval1 / 2;
+
+        waitingThread_SMALL = WaitingUtils.justStartWaiting(timeoutMs_SMALL, interval1 / timeNewTimerTask);
+        waitingThread_BIG = WaitingUtils.justStartWaiting(timeoutMs_BIG, interval1 / timeNewTimerTask);
+        runnerVoid.startTaskLoop(null);
+        WaitingUtils.joinWaitingThread(waitingThread_SMALL);
+        runnerVoid.enableTaskRepsLimited(void_3_nReps_1.id, false, 100, false);
+        WaitingUtils.joinWaitingThread(waitingThread_BIG);
+        runnerVoid.stopTaskLoop();
+
+        // then
+        assertFalse(engineVoid.isRunning());
+        nVoid1 += 4;
+        nVoid3 += 2;
+        nRestart += 2;
+        verify(taskOwner, times(nVoid1)).VOID_1_UNLIMIT_action();
+        verify(taskOwner, times(nVoid3)).VOID_3_NREPS_1_action();
+        verify(engineVoid, times(nRestart)).startLoop(any(), anyLong());
+
+
+        printCaseSeparator(2);
+
+        // ...........................................................
+        // engine_____  ---s--\--\--\--\--\-  -\--\--\--\-
+        // interval__1  ---\--\--\--\--\--\-  -\--\--\--\-
+        // interval__3  --------0------2----  -\--\--\--\-
+
+        // with
+        prepTask(fConfig, true, 0, void_1_unlimit);
+        prepTaskWithInterval(fConfig, false, 100, 0, interval3, void_3_nReps_1);
+
+        // when
+        timeoutMs_SMALL = timeNewTimerTask + delayInstant + timeRunTasks
+                + interval1 + timeRunTasks
+                + interval1 / 2;
+        timeoutMs_BIG = timeoutMs_SMALL
+                + interval1 / 2 + timeRunTasks
+                + (interval1 + timeRunTasks) * 3
+                + interval1 / 2;
+
+        waitingThread_SMALL = WaitingUtils.justStartWaiting(timeoutMs_SMALL, interval1 / timeNewTimerTask);
+        waitingThread_BIG = WaitingUtils.justStartWaiting(timeoutMs_BIG, interval1 / timeNewTimerTask);
+        runnerVoid.startTaskLoop(null);
+        WaitingUtils.joinWaitingThread(waitingThread_SMALL);
+        runnerVoid.enableTaskRepsLimited(void_3_nReps_1.id, false, 100, false);
+        WaitingUtils.joinWaitingThread(waitingThread_BIG);
+        runnerVoid.stopTaskLoop();
+
+        // then
+        assertFalse(engineVoid.isRunning());
+        nVoid1 += 6;
+        nVoid3 += 1;
+        nRestart += 2;
+        verify(taskOwner, times(nVoid1)).VOID_1_UNLIMIT_action();
+        verify(taskOwner, times(nVoid3)).VOID_3_NREPS_1_action();
+        verify(engineVoid, times(nRestart)).startLoop(any(), anyLong());
+    }
+
+
+    @Test
+    public void c12__ifNewIntervalDifferent_andNoProblemsPreventingRun__callsEngineRestart_withNullProblems() {
+        doNothing().when(engineVoid).restartLoop(any(), anyLong());
+        long expInterval;
+        final long timeNow = 1000L;
+        final boolean noEngineRestart;
+        final ProblemArr nullProblems;
+
+        // with - loopInterval = 0, engine running
+        expInterval = 0;
+        assertEquals(expInterval, runnerVoid.getLoopInterval());
+        doReturn(true).when(engineVoid).isRunning();
+
+        // when - new loopInterval different = 2, ProblemArr = null
+        noEngineRestart = false;
+        nullProblems = null;
+        expInterval = interval3;
+        prepTask(fConfig, false, timeNow + interval1, void_1_unlimit);
+        prepTask(fConfig, true, 100, timeNow + expInterval, void_3_nReps_1);
+        prepTask(fConfig, true, 100, timeNow + interval4, void_4_nReps_3_runSetter);
+
+        runnerVoid.adjustEngineSpeedIfShould(noEngineRestart, nullProblems, timeNow);
+
+        // then
+        assertEquals(expInterval, runnerVoid.getLoopInterval());
+        verify(engineVoid, times(1)).restartLoop(eq(null), anyLong());
+    }
+
+
+    @Test
+    public void c13_ifNewIntervalDifferent_andHasProblemsPreventingRun__callsEngineRestart_withThoseProblems() {
+        doNothing().when(engineVoid).restartLoop(any(), anyLong());
+        long expInterval;
+        final long timeNow = 50000L;
+        final boolean noEngineRestart;
+        ProblemArr problems;
+
+        // with - loopInterval = 0, engine running
+        expInterval = 0;
+        assertEquals(expInterval, runnerVoid.getLoopInterval());
+        doReturn(true).when(engineVoid).isRunning();
+
+        // when - new loopInterval different = 2, ProblemArr = null
+        noEngineRestart = false;
+        problems = new ProblemArr();
+        problems.add(EProblem.NETWORK_OFF);
+        problems.add(EProblem.PASSWORD_MISSING);
+        expInterval = interval3;
+        prepTask(fConfig, false, timeNow + interval1, void_1_unlimit);
+        prepTask(fConfig, true, 100, timeNow + expInterval, void_3_nReps_1);
+        prepTask(fConfig, true, 100, timeNow + interval4, void_4_nReps_3_runSetter);
+//        expInterval = 2;
+//        UnitTestUtils.prepTask(false, null, 0, 1, void_1, fConfig);
+//        UnitTestUtils.prepTask(true, 100, 0, expInterval, void_3_nReps_1_storeTime, fConfig);
+//        UnitTestUtils.prepTask(true, null, 0, 3, void_4_nReps_3_storeTime_runSetter, fConfig);
+
+        runnerVoid.adjustEngineSpeedIfShould(noEngineRestart, problems, 100L);
+
+        // then - calls restartLoop() once, passes problems to it
+        assertEquals(expInterval, runnerVoid.getLoopInterval());
+        verify(engineVoid, times(1)).restartLoop(acProblemArr.capture(), eq(expInterval));
+        assertEquals(problems, acProblemArr.getValue());
+    }
+
+
+    /**
+     * ENABLE-DISABLE TASKS DEPENDANT ON SUCCESS
+     */
+    // ==============================================================================================
+//    @Test
+//    public void h30_calls_setSuccessDependantTasks() {
+//        doNothing().when(engineVoid).restartLoop(any(), anyLong());
+//        runnerVoid = spy(runnerVoid);
+//
+//        runnerVoid.adjustEngineSpeedIfShould(false, null, 0L);
+//        verify(runnerVoid, times(1)).setSuccessDependantTask();
+//    }
+    @Test
+    public void h44_with_taskTimeNextRun_closerThanMinInterval__adjustsSpeed_toRunAtTheTaskTimeNextRun() {
+
+        printCaseSeparator(1);
+
+        prepTask(fConfig, true, 3, 0, void_1_nReps_2);
+        prepTask(fConfig, true, 3, 0, void_3_nReps_1);
+        void_4_nReps_3_runSetter.setActive(false);
+
+        // prepare TaskRunner
+        // - start and stop - interval only sets in enableTask or runAllTasks
+        // - check interval is now equal to shortest of active tasks
+        // FakeTaskRunnerVoid starts with tasks that should set the interval to DELAY_INSTANT_RUN_ONCE
+        runnerVoid.startTaskLoop(null);
+        runnerVoid.stopTaskLoop();
+        assertEquals(fConfig.DELAY_INSTANT_RUN_ONCE, runnerVoid.getLoopInterval());
+
+
+        printCaseSeparator(2);
+        // =========================================================================================
+        // prepare tasks
+        // - short-interval + few-reps (this one will end - here TaskRunner should adjust interval)
+        // - long-interval + more reps
+        void_1_nReps_2.setNReps(2);
+        void_3_nReps_1.setNReps(100);
+
+        // ...........................................................
+        // engine_____  --S--c--  ---i--------\--  ------\-
+        // interval: 1  --\--3--  ---------------  --------
+        // interval: 3  --\-----  ---\--------\--  ------\-
+        //              --1--2--  ---3--------4--  --------
+        timeoutMs_D =
+                /* 1 */ timeNewTimerTask + delayInstant + timeRunTasks + timeNewTimerTask
+                /* 2 */ + interval1 + timeRunTasks + timeNewTimerTask
+                /* test */ + interval1 / 2;
+
+        // run TaskRunner long enough for the few-reps task to do all its reps
+        waitingThread_D = WaitingUtils.justStartWaiting(timeoutMs_D, waitInterval);
+        runnerVoid.startTaskLoop(null);
+        WaitingUtils.joinWaitingThread(waitingThread_D);
+        runnerVoid.stopTaskLoop();
+
+        // - TaskRunner.getInterval() = longActiveTask.getInterval() - shortFinishedTask.getInterval()
+        assertTrue(runnerVoid.getLoopInterval() > void_1_unlimit.getInterval());
+        assertTrue(runnerVoid.getLoopInterval() < (void_3_nReps_1.getInterval() - void_1_unlimit.getInterval()));
+    }
+
+
+    @Test
+    public void h46_with_engineSpeedAdjustedToClosestNextRun__afterRun_adjustsSpeed_toMinInterval() {
+        prepTask(fConfig, true, 2, 0, void_1_nReps_2);
+        prepTask(fConfig, true, 100, 0, void_3_nReps_1);
+
+        timeoutMs_A =
+                /* 1 */ timeNewTimerTask + delayInstant + timeRunTasks + timeNewTimerTask
+                /* 2 */ + interval1 + timeRunTasks + timeNewTimerTask
+                /* 3 */ + (interval3 - (interval1 + timeRunTasks + timeNewTimerTask)) - interval1 / 2;
+        timeoutMs_D = timeoutMs_A
+                /* 4 */ + interval1 / 2 + timeRunTasks + timeNewTimerTask
+                /* 5 */ + interval3 + timeRunTasks
+                /* test */ + interval1;
+
+        // ...........................................................
+        // engine_____  --S--c-----i--------\--  ------\-
+        // interval: 1  --\--3-----------------  --------
+        // interval: 3  --\--------\--------\--  ------\-
+        //              --1--2----34--------5--  --------
+
+        // run TaskRunner long enough for the few-reps task to do all its reps
+        waitingThread_A = WaitingUtils.justStartWaiting(timeoutMs_A, waitInterval);
+        waitingThread_D = WaitingUtils.justStartWaiting(timeoutMs_D, waitInterval);
+        runnerVoid.startTaskLoop(null);
+        // ...........
+        joinWaitingThread(waitingThread_A);
+        // here loopInterval should be adjusted to closest run of the closest task
+        assertTrue(runnerVoid.getLoopInterval() > interval1);
+        assertTrue(runnerVoid.getLoopInterval() < interval3);
+        nVoid1 += 2;
+        nVoid3 += 1;
+        nStartLoop += 3;
+        verify(taskOwner, times(nVoid1)).VOID_1_NREPS_2_action();
+        verify(taskOwner, times(nVoid3)).VOID_3_NREPS_1_action();
+        verify(engineVoid, times(nStartLoop)).startLoop(any(), anyLong());
+        // ...........
+        WaitingUtils.joinWaitingThread(waitingThread_D);
+        runnerVoid.stopTaskLoop();
+
+        // verify
+        // - adjustInterval() should have been called 2 times
+        // - TaskRunner.loopInterval = full interfal of the remaining task (no longer just part of it calculated as nextRun)
+        assertEquals(void_3_nReps_1.getInterval(), runnerVoid.getLoopInterval());
+        nVoid3 += 2;
+        nStartLoop += 1;
+        verify(taskOwner, times(nVoid1)).VOID_1_NREPS_2_action();
+        verify(taskOwner, times(nVoid3)).VOID_3_NREPS_1_action();
+        verify(engineVoid, times(nStartLoop)).startLoop(any(), anyLong());
+    }
+
+
+    @Test
+    public void h48_with_taskTimeNextRunExpired__engineInterval_isNotLessThan_DELAY_INSTANT_RUN_ONCE() {
+        doNothing().when(engineVoid).restartLoop(any(), anyLong());
+
+        // with
+        long otherInterval = interval3;
+        runnerVoid.setLoopInterval(otherInterval);
+        assertEquals(otherInterval, runnerVoid.getLoopInterval());
+
+        final long timeNow = 100L;
+        prepTaskWithInterval(fConfig, true, timeNow - 1, otherInterval, void_1_unlimit);
+        prepTask(fConfig, true, 100, timeNow + interval3, void_3_nReps_1);
+        prepTask(fConfig, true, 100, timeNow + interval4, void_4_nReps_3_runSetter);
+//        taskOwnerWithSuccess.getSuccessMap().put(EFakeTask.VOID_4_NREPS_3_RUNSETTER, true);
+
+        // when
+        runnerVoid.adjustEngineSpeedIfShould(false, null, timeNow);
+
+        // then
+        assertEquals(delayInstant, runnerVoid.getLoopInterval());
+    }
+
+    @Test
+    public void h50_whenAllTasksDeactivate__engineStops() {
+        // with
+        prepTaskWithInterval(fConfig, true, 2, 0, interval2, void_1_nReps_2);
+        prepTaskWithInterval(fConfig, true, 1, 0, interval2, void_3_nReps_1);
+        prepTask(fConfig, false, 100, 0, void_4_nReps_3_runSetter);
+
+        // when
+        timeoutMs_D =
+                /* 1 */ timeNewTimerTask + delayInstant + timeRunTasks + timeNewTimerTask
+                /* 2 */ + interval2 + timeRunTasks
+                /* test */ + interval2 * 3;
+
+        // ...........................................................
+        // engine_____  --S-----x--------  -----------------
+        // interval: 2  --\-----3--------  -----------------
+        // interval: 2  --3--------------  -----------------
+        //              --1-----2--------  -----------------
+
+        WaitingThread waitingThread = WaitingUtils.justStartWaiting(timeoutMs_D, waitInterval);
+        runnerVoid.startTaskLoop(null);
+        WaitingUtils.joinWaitingThread(waitingThread);
+
+        // then
+        verify(taskOwner, times(2)).VOID_1_NREPS_2_action();
+        verify(taskOwner, times(1)).VOID_3_NREPS_1_action();
+        verify(engineVoid, times(2)).startLoop(any(), anyLong());
+        verify(engineVoid, times(3)).stopLoop();
+        assertFalse(engineVoid.isRunning());
+    }
+}

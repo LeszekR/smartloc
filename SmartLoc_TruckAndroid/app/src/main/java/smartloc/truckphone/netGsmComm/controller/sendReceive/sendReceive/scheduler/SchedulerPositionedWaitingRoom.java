@@ -1,0 +1,143 @@
+package smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.scheduler;
+
+import android.location.Location;
+
+import java.util.Set;
+import java.util.concurrent.atomic.AtomicBoolean;
+
+import javax.inject.Inject;
+import javax.inject.Singleton;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import io.reactivex.Scheduler;
+import smartloc.truckphone.features.tracking.model.LocStorage;
+import smartloc.truckphone.features.tracking.model.Position;
+import smartloc.truckphone.globals.components.taskRunner.IELoopTask;
+import smartloc.truckphone.globals.components.taskRunner.ILoopTaskSuccessChecker;
+import smartloc.truckphone.info.infoForServer.EventReport;
+import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.Sender;
+import smartloc.truckphone.netGsmComm.model.packet.EPacketToServer;
+import smartloc.truckphone.netGsmComm.model.packet.PacketToServer;
+import smartloc.truckphone.netGsmComm.model.packet.PacketToServerUtil;
+
+/**
+ * Releases <tt>{@link PacketToServer}s</tt> waiting for fresh <tt>Location</tt>.
+ * <br>
+ * The moment new <tt>Location</tt> comes from implementation of <tt>LocProvider</tt> -
+ * <tt>SchedulerPositionedWaitingRoom</tt> calls <tt>{@link Scheduler}</tt> to schedule them all for
+ * immediate sending to server.
+ */
+@Singleton
+public class SchedulerPositionedWaitingRoom implements ILoopTaskSuccessChecker {
+
+    private final String TAG = getClass().getSimpleName();
+
+    private final LocStorage locStorage;
+    private final SchedulerOutbox schedulerOutbox;
+    private final Sender sender;
+    private final PacketToServerUtil packetToServerUtil;
+
+
+    // CONSTRUCTOR
+    // ==============================================================================================
+    @Inject
+    public SchedulerPositionedWaitingRoom(
+            @NonNull LocStorage locStorage,
+            @NonNull SchedulerOutbox schedulerOutbox,
+            @NonNull Sender sender,
+            @NonNull PacketToServerUtil packetToServerUtil) {
+
+        this.locStorage = locStorage;
+        this.schedulerOutbox = schedulerOutbox;
+        this.sender = sender;
+        this.packetToServerUtil = packetToServerUtil;
+    }
+
+
+    // ILoopTaskSuccessChecker
+    // =============================================================================================
+    public boolean hasSuccess(IELoopTask id) {
+        return locStorage.getPacketsWaitingForPosition().isEmpty();
+    }
+
+
+    // PUBLIC
+    // ==============================================================================================
+    void addPacket(@NonNull PacketToServer packet) {
+        locStorage.addPacketToWaitingRoom(packet);
+    }
+
+    public boolean isEmpty() {
+        return locStorage.getPacketsWaitingForPosition().isEmpty();
+    }
+
+    /**
+     * 1. Adds <tt>Position</tt> to each of waiting <tt>Packets</tt>.
+     * <br>
+     * 2. Schedules every <tt>Packet</tt> for sending. (With exception: in case <tt>Location</tt> is
+     * <tt>null</tt> all <tt>singlePositionRequest PacketS</tt> will be removed - sending them makes no sense.
+     * In such situation <tt>LocTracker</tt> will have scheduled <tt>EventReport.LOCATING_UNAVAILABLE</tt>.)
+     * <br>
+     * 3. Repeats steps 1-2 until <tt>queue</tt> is empty what guarantees scheduling all <tt>Packets</tt>
+     * that arrived asynchronously while previous ones were being processed.
+     * <br>
+     * 4. Sends all packets immediately with <tt>Sender</tt>.
+     *
+     * @param location fresh <tt>Location</tt> just arrived from <tt>LocProvider</tt> implementation.
+     */
+    public void scheduleAllPackets(@Nullable Location location) {
+
+        Set<PacketToServer> packets;
+
+        // Packets may be added to waiting room while we were sending previous batch
+        // hence we have to keep pulling them from LocStorage until none are left there.
+        while (true) {
+
+            synchronized (new AtomicBoolean()) {
+                packets = locStorage.getPacketsWaitingForPosition();
+                locStorage.clearPacketsWaitingForPosition();
+            }
+
+            if (packets.isEmpty())
+                break;
+
+            for (PacketToServer packet : packets)
+                schedulePacket(packet, location);
+        }
+
+        // TODO move sending Packets with Positions to other thread ?
+        sender.trySendScheduledPackets();
+    }
+
+    private void schedulePacket(@NonNull PacketToServer packet, @Nullable Location location) {
+
+        if (location != null)
+            packetToServerUtil.setPositionInPacket(packet, location);
+
+        // location is null => Packets that are created to carry position to server are thrown away
+        else if (isPositionRequest(packet))
+            return;
+
+        // If location is null then packet will be sent with no coords and timestamp of its creation.
+        // Don't send Packets to the server here yet - you will at the end of scheduleAllPackets,
+        // that is why tryToSendImmediately=false here.
+        schedulerOutbox.schedule(packet, false);
+    }
+
+    /**
+     * Checks if <code>packet</code> is of type <tt>POSITION_REPORT</tt> - which is response to
+     * server <tt>singlePositionRequest</tt>.
+     * <br><br>
+     * If the <tt>Packet</tt> results from server's <tt>singlePositionRequest</tt> and the
+     * <tt>Location</tt> is <tt>null</tt> then it makes no sense to send the packet.
+     * <br>In such situation <tt>LocTracker</tt> will have scheduled
+     * <tt>{@link EventReport}.LOCATING_UNAVAILABLE</tt> informing the office that getting
+     * fresh location is impossible at the moment.
+     * @param packet <tt>{@link PacketToServer}</tt> to check for type
+     * @return <tt>true</tt>: packet that should deliver fresh <tt>{@link Position}</tt> to server
+     */
+    private boolean isPositionRequest(PacketToServer packet) {
+        return packet.getEPacketToServer().equals(EPacketToServer.POSITION_REPORT);
+    }
+}
