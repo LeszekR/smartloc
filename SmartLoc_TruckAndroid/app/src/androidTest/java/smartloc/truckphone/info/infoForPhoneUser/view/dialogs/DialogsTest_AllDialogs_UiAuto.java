@@ -11,19 +11,20 @@ import java.io.IOException;
 import androidx.test.uiautomator.UiObject;
 import androidx.test.uiautomator.UiObjectNotFoundException;
 import smartloc.truckphone.R;
-import smartloc.truckphone.exceptions.MException;
-import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.truckphone.testInstrImplementations.TestBaseUiAuto;
-import smartloc.truckphone.utils.EInstrTestException;
 
 import static org.junit.Assert.assertNotNull;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.GOOGLE_MISSING;
+import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.GOOGLE_OFF;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.GPS_OFF;
+import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.NETWORK_OFF;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.PERMISSIONS_ANY_OFF;
+import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.PERMISSION_FILES_OFF;
 import static smartloc.truckphone.utils.InstrTestUtils.makeProblemArr;
+import static smartloc.truckphone.utils.InstrTestUtils.returnToApplicationFromRecent;
 
 public class DialogsTest_AllDialogs_UiAuto extends TestBaseUiAuto {
 
@@ -87,7 +88,7 @@ public class DialogsTest_AllDialogs_UiAuto extends TestBaseUiAuto {
         verify(dialogsSpy, times(2)).inject(any(DialogFragBase.class));
     }
 
-    @Ignore("Can't kill app mid-test - test crashes then")
+    @Ignore("Can't kill app in mid-test - test framework crashes then")
     @Test
     public void whenAppKilled_andRestoredByOS__showPendingDialogs() throws RemoteException, UiObjectNotFoundException, IOException {
         appStateSpy.prepProblems(makeProblemArr(
@@ -139,46 +140,33 @@ public class DialogsTest_AllDialogs_UiAuto extends TestBaseUiAuto {
     }
 
     @Test
-    public void whenComingFromBack__showDialogs_scheduledInBack() {
+    public void whenComingFromBack__showDialogs_scheduledInBack() throws UiObjectNotFoundException {
+        appStateSpy.prepProblems(makeProblemArr(
+                NETWORK_OFF,
+                PERMISSION_FILES_OFF,
+                GOOGLE_OFF));
+
         // go to background
+        device.pressHome();
 
         // schedule some dialogs
+        dialogsSpy.askEnableNetwork(null);          // should show as second - FIFO
+        dialogsSpy.askEnableGallery(null);          // should show as third - FIFO
+        dialogsSpy.cantCopyFromUnreadOrd();         // should show as first - is scheduled LIFO
 
         // come back to top
+        returnToApplicationFromRecent(device);
 
-        // check dialogs scheduled in background show
+        // check if dialogs scheduled in background start to show
+        device.findObject(byTextId(R.string.dialog_info_cant_copy_unread_order));
+        device.findObject(byTextId(R.string.dialog_button_ok)).click();
 
-        throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
+        // check if remaining dialogs show properly
+        device.findObject(byText(NETWORK_OFF.problemListTxt)).click();
+        device.findObject(byText(PERMISSION_FILES_OFF.problemListTxt)).click();
     }
 
-    // ============================================================================================
-    private void tapFixProblem(EProblem problem) {
-//        viewWithProblem(problem).perform(click());
-//        verify(problemFixerSpy, times(1)).fix(eq(problem));
-//        viewWithProblem(problem).check(doesNotExist());
-    }
-
-//    /**
-//     * Tricky bit = Espresso hangs on ProgressBars - we must replace animated drawable with static one
-//     * source:
-//     * https://stackoverflow.com/questions/35186902/testing-progress-bar-on-android-with-espresso
-//     * others:
-//     * https://blog.baukunst.io/2015/05/test-your-ui-on-android-with-espresso-damn-you-progressbar/
-//     * https://gist.github.com/Mauin/62c24c8a53593c0a605e
-//     * https://www.reddit.com/r/androiddev/comments/9vl9s8/test_progress_dialog_with_espresso/
-//     */
-//    private void stopPasswordProgressAnimation() {
-//        DialogFrag_ProgressAuth dialog = ((DialogFrag_ProgressAuth) dialogsSpy.getDialogShowingNow());
-//        WaitingThread waitingThread = new WaitingThread(100, 2000) {
-//            ProgressBar progressBar;
-//
-//            public boolean task() {
-//                return dialog.getProgressPassword() != null;
-//            }
-//        };
-//        waitingThread.start();
-//        WaitingUtils.joinWaitingThread(waitingThread);
-//        Drawable notAnimatedDrawable = ContextCompat.getDrawable(activityTestRule.getActivity(), R.drawable.main_but_exit);
-//        dialog.getProgressPassword().setIndeterminateDrawable(notAnimatedDrawable);
-//    }
+    // TU PRZERWAŁEM
+    // TODO test: test manually (add sth do ActvDebug?) that dialogQueue is restored from
+    //  reqsStorage and all scheduled dialogs show after the app has been KILLED
 }

@@ -36,6 +36,7 @@ public class ReqsStorage extends StorageBase {
         FIREBASE_ID,
         PASSWORD,
         DIALOG_ID,
+        DIALOG_QUEUE,
         PHONE_NUMBER,
         PHONE_COUNTRY_NAME,
         RODO_AGREEMENT,
@@ -154,6 +155,15 @@ public class ReqsStorage extends StorageBase {
     @Nullable
     public String getDialogId() {
         return readString(EReqsStorage.DIALOG_ID, null);
+    }
+
+    public void setDialogQueue(@NotNull String dialogQueueStr) {
+        commitString(EReqsStorage.DIALOG_QUEUE, dialogQueueStr);
+    }
+
+    @Nullable
+    public String getDialogQueue() {
+        return readString(EReqsStorage.DIALOG_QUEUE, null);
     }
 
     public boolean hasPasswordInStorage() {

@@ -20,22 +20,20 @@ import androidx.test.uiautomator.UiSelector;
 import androidx.test.uiautomator.Until;
 import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.truckphone.info.infoForPhoneUser.controller.problems.ProblemFixer;
-import smartloc.truckphone.main.controller.main.Main;
 import smartloc.truckphone.main.controller.main.AppState;
-import smartloc.truckphone.utils.InstrTestUtils;
+import smartloc.truckphone.main.controller.main.Main;
 
 import static androidx.test.platform.app.InstrumentationRegistry.getInstrumentation;
 import static org.junit.Assert.assertNotNull;
+import static smartloc.truckphone.utils.InstrTestUtils.PACKAGE_NAME;
+import static smartloc.truckphone.utils.InstrTestUtils.PREFERENCES_NAME;
+import static smartloc.truckphone.utils.InstrTestUtils.waitTime;
 
 @RunWith(AndroidJUnit4.class)
 @SdkSuppress(minSdkVersion = 18)
 public class FixOrderNewTest {
 
     // TODO TEST: fix, restore or remove OLD TEST
-
-    private static final String PACKAGE_NAME = "smartloc.truckphone";
-    private static final String PREFERENCES_NAME = "smartloc.truckphone";
-    private static final int LAUNCH_TIMEOUT = 5000;
 
     private UiDevice device;
 
@@ -64,7 +62,7 @@ public class FixOrderNewTest {
 
         // Wait for the launcher
         final String launcherPackage = device.getLauncherPackageName();
-        device.wait(Until.hasObject(By.pkg(launcherPackage).depth(0)), LAUNCH_TIMEOUT);
+        device.wait(Until.hasObject(By.pkg(launcherPackage).depth(0)), waitTime());
 
         // Launch the application
         Context context = getInstrumentation().getContext();
@@ -73,13 +71,13 @@ public class FixOrderNewTest {
         context.startActivity(intent);
 
         // Wait for activity to appear
-        device.wait(Until.hasObject(By.pkg(PACKAGE_NAME).depth(0)), InstrTestUtils.waitTime());
+        device.wait(Until.hasObject(By.pkg(PACKAGE_NAME).depth(0)), waitTime());
     }
 
     @Test
     public void openAllOrdersActivityIfAppIsVisibleTest() {
         problemFixer.fix(EProblem.ORDER_NEW);
-        device.wait(Until.hasObject(By.res("smartloc.truckphone:id/all_orders_title")), LAUNCH_TIMEOUT);
+        device.wait(Until.hasObject(By.res("smartloc.truckphone:id/all_orders_title")), waitTime());
 
         UiObject object = device.findObject(new UiSelector().resourceId("smartloc.truckphone:id/all_orders_title"));
 
@@ -89,10 +87,10 @@ public class FixOrderNewTest {
     @Test
     public void openAllOrdersActivityIfAppIsNotVisibleTest() {
         device.pressHome();
-        device.wait(Until.hasObject(By.pkg(device.getLauncherPackageName()).depth(0)), LAUNCH_TIMEOUT);
+        device.wait(Until.hasObject(By.pkg(device.getLauncherPackageName()).depth(0)), waitTime());
 
         problemFixer.fix(EProblem.ORDER_NEW);
-        device.wait(Until.hasObject(By.res("smartloc.truckphone:id/all_orders_title")), LAUNCH_TIMEOUT);
+        device.wait(Until.hasObject(By.res("smartloc.truckphone:id/all_orders_title")), waitTime());
 
         UiObject object = device.findObject(new UiSelector().resourceId("smartloc.truckphone:id/all_orders_title"));
 

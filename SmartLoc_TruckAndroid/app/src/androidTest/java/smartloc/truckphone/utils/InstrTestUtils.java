@@ -1,5 +1,7 @@
 package smartloc.truckphone.utils;
 
+import android.app.ActivityManager;
+import android.content.Context;
 import android.os.RemoteException;
 import android.view.View;
 import android.widget.NumberPicker;
@@ -29,6 +31,7 @@ import androidx.test.uiautomator.Until;
 import smartloc.truckphone.globals.components.problemList.ProblemArr;
 import smartloc.truckphone.globals.utils.Util;
 import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
+import smartloc.truckphone.main.controller.main.Main;
 
 import static androidx.test.espresso.Espresso.onData;
 import static androidx.test.espresso.Espresso.onView;
@@ -58,7 +61,8 @@ public class InstrTestUtils {
     public static final String PACKAGE_NAME = "smartloc.truckphone";
     public static final String APP_NAME = "SmartLoc";
     public static final int LAUNCH_TIMEOUT = 2000;
-    //    protected static final String PREFERENCES_NAME = "smartloc.truckphone";
+    public static final String PREFERENCES_NAME = "smartloc.truckphone";
+
 
     public static void mainThread(@NotNull Runnable runnable) {
         InstrumentationRegistry.getInstrumentation().runOnMainSync(runnable);
@@ -162,18 +166,20 @@ public class InstrTestUtils {
     /**
      * Method that allows returning to the application from Recent Apps
      *
-     * @param device     test device instance
+     * @param device test device instance
      * @throws UiObjectNotFoundException
      * @throws RemoteException
      * @author Dominik Kreński
      * @since 2019-02-22
      */
-    public static void returnToApplication(UiDevice device) throws UiObjectNotFoundException, RemoteException {
-        device.pressRecentApps();
-        device.wait(
-                Until.hasObject(By.res("com.android.systemui:id/recent_item")),
-                waitTime());
-        findAppInRecentApps(device, APP_NAME).click();
+    public static void returnToApplicationFromRecent(UiDevice device) {
+        try {
+            device.pressRecentApps();
+            device.wait(Until.hasObject(By.res("com.android.systemui:id/recent_item")), LAUNCH_TIMEOUT);
+            findAppInRecentApps(device, APP_NAME).click();
+        } catch (RemoteException | UiObjectNotFoundException e) {
+            e.printStackTrace();
+        }
     }
 
     public static UiObject findButtonByResourceId(UiDevice device, String resourceId) throws UiObjectNotFoundException {
@@ -258,5 +264,41 @@ public class InstrTestUtils {
 
     public static void adbExec(@NotNull String command) throws IOException {
         adbExec(new String[]{command});
+    }
+
+    public static void killAppProcess() {
+        amKillProcess(PACKAGE_NAME);
+    }
+
+    public static void amKillProcess(String process) {
+        ActivityManager am = (ActivityManager) Main.getMainContext().getSystemService(Context.ACTIVITY_SERVICE);
+        final List<ActivityManager.RunningAppProcessInfo> runningProcesses = am.getRunningAppProcesses();
+
+        for (ActivityManager.RunningAppProcessInfo runningProcess : runningProcesses) {
+            if (runningProcess.processName.equals(process))
+                android.os.Process.sendSignal(runningProcess.pid, android.os.Process.SIGNAL_KILL);
+        }
+    }
+
+    public static void killApp() throws IOException {
+        // approach 1.
+        killAppProcess();
+
+        // approach 2.
+//        permissionRevoke(Manifest.permission.ACCESS_FINE_LOCATION);
+//        permissionGrant(Manifest.permission.ACCESS_FINE_LOCATION);
+
+        // approach 3.
+//        try {
+//            int pid = android.os.Process.myPid();
+//            pid = android.os.Process.myPid();
+//            MyLog.d(TAG, "KILLING SmartLoc");
+////            InstrTestUtils.adbExec("kill", String.valueOf(pid));
+//            android.os.Process.killProcess(pid);
+////            InstrTestUtils.adbExec("am", "force-stop", PACKAGE_NAME);
+////        Runtime.getRuntime().exec(new String[] {"am", "force-stop", PACKAGE_NAME});
+//        } catch (Exception e) {
+//            MyLog.d(TAG, "SmartLoc is DEAD");
+//        }
     }
 }

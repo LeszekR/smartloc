@@ -56,6 +56,7 @@ public class DialogsTest_DialogQueue extends TestBaseDialogs {
     // dialogsSpy.askEnableGallery(null)        2
     // dialogsSpy.askEnableAuth(null)           1
     // dialogsSpy.askEnableTracking(true, ...)
+    // dialogsSpy.askTurnOnGoogle()
 
     // SCHEDULED AT QUEUE FRONT
     // dialogsSpy.askDoExit();                  2
@@ -67,7 +68,6 @@ public class DialogsTest_DialogQueue extends TestBaseDialogs {
     // dialogsSpy.askEnableTracking(false, ...)
     // dialogsSpy.askRodo()
     // dialogsSpy.askInstallGoogle()
-    // dialogsSpy.askTurnOnGoogle()
     // dialogsSpy.askPermissionsAll()
 
     // MULTIPLE DIALOGS

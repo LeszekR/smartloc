@@ -4,7 +4,6 @@ import android.Manifest;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
-import android.os.RemoteException;
 
 import org.junit.Before;
 import org.junit.Rule;
@@ -28,6 +27,9 @@ import smartloc.truckphone.utils.InstrTestUtils;
 import static androidx.test.platform.app.InstrumentationRegistry.getInstrumentation;
 import static org.hamcrest.Matchers.hasSize;
 import static org.junit.Assert.assertThat;
+import static smartloc.truckphone.utils.InstrTestUtils.PACKAGE_NAME;
+import static smartloc.truckphone.utils.InstrTestUtils.PREFERENCES_NAME;
+import static smartloc.truckphone.utils.InstrTestUtils.waitTime;
 
 
 /**
@@ -43,12 +45,7 @@ import static org.junit.Assert.assertThat;
 public class RodoDialog_AutomatorTest {
 
     // TODO TEST: fix, restore or remove OLD TEST
-
-    private static final String PACKAGE_NAME = "smartloc.truckphone";
-    private static final String PREFERENCES_NAME = "smartloc.truckphone";
-    private static final String APP_NAME = "SmartLoc";
     private static final String PHONE_NUMBER = "536171969";
-    private static final int LAUNCH_TIMEOUT = 5000;
 
     private UiDevice device;
 
@@ -82,7 +79,7 @@ public class RodoDialog_AutomatorTest {
 
         // Wait for the launcher
         final String launcherPackage = device.getLauncherPackageName();
-        device.wait(Until.hasObject(By.pkg(launcherPackage).depth(0)), LAUNCH_TIMEOUT);
+        device.wait(Until.hasObject(By.pkg(launcherPackage).depth(0)), waitTime());
 
         // Launch the application
         Context context = getInstrumentation().getContext();
@@ -91,7 +88,7 @@ public class RodoDialog_AutomatorTest {
         context.startActivity(intent);
 
         // Wait for activity to appear
-        device.wait(Until.hasObject(By.pkg(PACKAGE_NAME).depth(0)), InstrTestUtils.waitTime());
+        device.wait(Until.hasObject(By.pkg(PACKAGE_NAME).depth(0)), waitTime());
 
         // Find and click RODO next state_list_button_main
         try {
@@ -124,26 +121,19 @@ public class RodoDialog_AutomatorTest {
 
         List<UiObject2> objectList;
 
-        try {
-            // After pause in app => there should be only one instance of RODO DIALOG
-            // ..........................................................................
-            // Simulate unexpected situation
-            device.pressHome();
+        // After pause in app => there should be only one instance of RODO DIALOG
+        // ..........................................................................
+        // Simulate unexpected situation
+        device.pressHome();
 
-            // return to the app
-            InstrTestUtils.returnToApplication(device);
-            device.wait(Until.hasObject(By.res(PACKAGE_NAME)), InstrTestUtils.waitTime());
+        // return to the app
+        InstrTestUtils.returnToApplicationFromRecent(device);
+        device.wait(Until.hasObject(By.res(PACKAGE_NAME)), waitTime());
 
-            // Check if there is only one instance of RodoNotificationDialog class
-            objectList = device.findObjects(By.res("smartloc.truckphone:id/dialog_text_view"));
-            assertThat(objectList, hasSize(1));
-            objectList.clear();
-
-        } catch (RemoteException ex) {
-            System.out.print(ex.getStackTrace());
-        } catch (UiObjectNotFoundException ex) {
-            System.out.print(ex.getStackTrace());
-        }
+        // Check if there is only one instance of RodoNotificationDialog class
+        objectList = device.findObjects(By.res("smartloc.truckphone:id/dialog_text_view"));
+        assertThat(objectList, hasSize(1));
+        objectList.clear();
     }
 
     //    // ###################################################################################

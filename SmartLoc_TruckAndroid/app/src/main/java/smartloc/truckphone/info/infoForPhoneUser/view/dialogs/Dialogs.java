@@ -4,13 +4,13 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;
-import java.util.concurrent.ConcurrentLinkedQueue;
 
 import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import lombok.Getter;
+import smartloc.truckphone.R;
 import smartloc.truckphone.exceptions.EProdException;
 import smartloc.truckphone.exceptions.MException;
 import smartloc.truckphone.globals.components.problemList.ProblemArr;
@@ -18,7 +18,6 @@ import smartloc.truckphone.info.infoForPhoneUser.controller.Info;
 import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.truckphone.main.controller.main.AppState;
 import smartloc.truckphone.main.model.ReqsStorage;
-import smartloc.truckphone.R;
 
 import static smartloc.truckphone.globals.utils.UtilStatic.isStringNumeric;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.GOOGLE_MISSING;
@@ -88,7 +87,7 @@ public class Dialogs {
     private final ReqsStorage reqsStorage;
 
     // TODO 0: serialize queue when app gets killed by OS, deserialize it when the app is revived by OS
-    private final ConcurrentLinkedQueue<String> dialogQueue = new ConcurrentLinkedQueue<>();
+    private final DialogQueue dialogQueue = new DialogQueue();
 
     @Getter private DialogFragBase dialogShowingNow;
     private String dialogClass;
@@ -113,8 +112,10 @@ public class Dialogs {
         // last dialog's params here. Otherwise, if the dialog requires injection and was showing
         // while the app was in background and got killed, and now is being restored - it will get
         // null params for its injection here in inject() (called from the dialog's constructor).
+        setDialogQueue(reqsStorage.getDialogQueue());
         setDialogId(reqsStorage.getDialogId());
     }
+
 
     /**
      * Middle-stop between the call <tt>showFragment()</tt> and actual showing the dialog. This method
@@ -134,9 +135,12 @@ public class Dialogs {
             dialogQueue.clear();
             dialogQueue.add(dialogId);
             dialogQueue.addAll(deque);
+            setDialogQueue(dialogQueue.convertToString());
 
-        } else
+        } else {
             dialogQueue.add(dialogId);
+            setDialogQueue(dialogQueue.convertToString());
+        }
     }
 
     /**
@@ -157,7 +161,7 @@ public class Dialogs {
             dialogShowingNow = null;
 
         else {
-            if (dialogShowingNow.dropWaitingBrothers())
+            if (dialogShowingNow != null && dialogShowingNow.dropWaitingBrothers())
                 dropDialog(dialogShowingNow.brothersId());
 
             if (dialogQueue.isEmpty()) {
@@ -171,7 +175,6 @@ public class Dialogs {
     }
 
     private void showDialogById(@NotNull String dialogId) {
-//    private void showDialogById(@NotNull DialogFragBase dialog) {
 
         reqsStorage.setDialogId(dialogId);
 
@@ -231,6 +234,17 @@ public class Dialogs {
         // 3-rd part may not be numeric when it holds EProblem.name() - so we need to check it first
         messageAllFixedId = dialogIdArr.length > 2 && isStringNumeric(dialogIdArr[2]) ?
                 Integer.parseInt(dialogIdArr[2]) : null;
+    }
+
+    public void storeDialogQueue() {
+        reqsStorage.setDialogQueue(dialogQueue.convertToString());
+    }
+
+    private void setDialogQueue(@Nullable String dialogQueueStr) {
+        if (dialogQueueStr == null)
+            return;
+
+        dialogQueue.restoreFromString(dialogQueueStr);
     }
 
     private DialogFragBase createDialog() {

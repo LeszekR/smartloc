@@ -38,7 +38,7 @@
 //    private static final String PACKAGE_NAME = "smartloc.truckphone";
 //    private static final String PREFERENCES_NAME = "smartloc.truckphone";
 //    private static final String APP_NAME = "SmartLoc";
-//    private static final int LAUNCH_TIMEOUT = 5000;
+//    private static final int waitTime() = 5000;
 //
 //    private UiDevice device;
 //    private VisibilityChecker visibilityChecker;
@@ -66,7 +66,7 @@
 //
 //        // Wait for the launcher
 //        final String launcherPackage = device.getLauncherPackageName();
-//        device.wait(Until.hasObject(By.pkg(launcherPackage).depth(0)), LAUNCH_TIMEOUT);
+//        device.wait(Until.hasObject(By.pkg(launcherPackage).depth(0)), waitTime());
 //
 //        // Launch the application
 //        Context context = getInstrumentation().getContext();
@@ -75,7 +75,7 @@
 //        context.startActivity(intent);
 //
 //        // Wait for activity to appear
-//        device.wait(Until.hasObject(By.pkg(PACKAGE_NAME).depth(0)), InstrTestUtils.waitTime(LAUNCH_TIMEOUT));
+//        device.wait(Until.hasObject(By.pkg(PACKAGE_NAME).depth(0)), InstrTestUtils.waitTime(waitTime()));
 //
 //        visibilityChecker = ((Main)getInstrumentation().getTargetContext()).appGraph.visibilityChecker();
 //    }
@@ -330,17 +330,17 @@
 //    private void goToActivity(String startBtnResource, String targetObjectResource) throws UiObjectNotFoundException {
 //        UiObject button = device.findObject(new UiSelector().resourceId(startBtnResource));
 //        button.click();
-//        device.wait(Until.hasObject(By.res(targetObjectResource)), LAUNCH_TIMEOUT);
+//        device.wait(Until.hasObject(By.res(targetObjectResource)), waitTime());
 //    }
 //
 //    private void pressHomeButton() {
 //        device.pressHome();
 //        String launcherPackage = device.getLauncherPackageName();
-//        device.wait(Until.hasObject(By.pkg(launcherPackage).depth(0)), LAUNCH_TIMEOUT);
+//        device.wait(Until.hasObject(By.pkg(launcherPackage).depth(0)), waitTime());
 //    }
 //
 //    private void returnToMainActivity() {
 //        device.pressBack();
-//        device.wait(Until.hasObject(By.res("smartloc.truckphone:id/button_current_order")), LAUNCH_TIMEOUT);
+//        device.wait(Until.hasObject(By.res("smartloc.truckphone:id/button_current_order")), waitTime());
 //    }
 //}
