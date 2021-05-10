@@ -1,0 +1,197 @@
+package smartloc.truckphone.globals.dagger;
+
+
+import android.content.Context;
+import android.location.LocationManager;
+import android.net.ConnectivityManager;
+import android.net.wifi.WifiManager;
+import android.telephony.TelephonyManager;
+
+import com.google.android.gms.common.GoogleApiAvailability;
+
+import org.jetbrains.annotations.NotNull;
+
+import javax.inject.Singleton;
+
+import androidx.annotation.NonNull;
+import dagger.Module;
+import dagger.Provides;
+import smartloc.truckphone.features.geofencing.model.GeofStorage;
+import smartloc.truckphone.features.messages.model.MessagesStorage;
+import smartloc.truckphone.features.orders.model.OrdersStorage;
+import smartloc.truckphone.features.tracking.controller.LocActivator;
+import smartloc.truckphone.features.tracking.controller.LocTracker;
+import smartloc.truckphone.features.tracking.controller.locProvider.LocProvider;
+import smartloc.truckphone.features.tracking.model.LocStorage;
+import smartloc.truckphone.features.tracking.model.PositionFactory;
+import smartloc.truckphone.globals.configuration.Config;
+import smartloc.truckphone.globals.utils.UtilsTime;
+import smartloc.truckphone.info.infoForPhoneUser.controller.problems.ProblemFixer;
+import smartloc.truckphone.info.infoForPhoneUser.controller.reminders.Reminders;
+import smartloc.truckphone.info.infoForPhoneUser.view.dialogs.Dialogs;
+import smartloc.truckphone.info.infoForPhoneUser.view.notifications.Notifications;
+import smartloc.truckphone.info.infoForServer.EventReport;
+import smartloc.truckphone.main.controller.main.AppState;
+import smartloc.truckphone.main.controller.main.Main;
+import smartloc.truckphone.main.controller.main.VisibilityChecker;
+import smartloc.truckphone.main.controller.main.mainLoop.MainLoop;
+import smartloc.truckphone.main.controller.main.mainLoop.MainLoopEngine;
+import smartloc.truckphone.main.controller.requirements.Permissions;
+import smartloc.truckphone.main.model.MainStorage;
+import smartloc.truckphone.main.model.ReqsStorage;
+import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.Sender;
+import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerMailbox;
+import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerPositioned;
+import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerPositionedWaitingRoom;
+import smartloc.truckphone.netGsmComm.model.SendStorage;
+import smartloc.truckphone.utils.debugTools.DebugSettings;
+
+@Module
+public class AppModule {
+
+    @Singleton
+    @Provides
+    LocationManager locationManager(@NonNull Main main) {
+        return (LocationManager) main.getSystemService(Context.LOCATION_SERVICE);
+    }
+
+    @Singleton
+    @Provides
+    TelephonyManager telephonyManager(@NonNull Main main) {
+        return (TelephonyManager) main.getSystemService(Context.TELEPHONY_SERVICE);
+    }
+
+    @Singleton
+    @Provides
+    WifiManager wifiManager(@NonNull Main main) {
+        return (WifiManager) main.getApplicationContext().getSystemService(Context.WIFI_SERVICE);
+    }
+
+    @Singleton
+    @Provides
+    ConnectivityManager connectivityManager(@NonNull Main main) {
+        return (ConnectivityManager) main.getSystemService(Context.CONNECTIVITY_SERVICE);
+    }
+
+    @Singleton
+    @Provides
+    GoogleApiAvailability googleApiAvailability(@NonNull Main main) {
+        return GoogleApiAvailability.getInstance();
+    }
+
+    @Singleton
+    @Provides
+    protected MainLoop provideMainLoop(
+            @NonNull Config config,
+            @NotNull UtilsTime utilsTime,
+            @NonNull AppState appState,
+            @NonNull MainStorage mainStorage,
+            @NonNull MainLoopEngine mainLoopEngine,
+            @NonNull LocTracker locTracker,
+            @NonNull LocActivator locActivator,
+            @NonNull Reminders reminders,
+            @NonNull SchedulerPositionedWaitingRoom waitingRoom,
+            @NonNull Sender sender) {
+
+        return new MainLoop(
+                config, utilsTime, appState, mainStorage, mainLoopEngine, locTracker, locActivator,
+                reminders, waitingRoom, sender);
+    }
+
+    @Singleton
+    @Provides
+    protected AppState provideAppState(
+            @NotNull TelephonyManager telephonyManager,
+            @NotNull LocationManager locationManager,
+            @NotNull WifiManager wifiManager,
+            @NotNull ConnectivityManager connectivityManager,
+            @NotNull GoogleApiAvailability googleApiAvailability,
+
+            @NotNull Main main,
+            @NotNull Config config,
+            @NotNull UtilsTime utilsTime,
+
+            @NotNull MainStorage mainStorage,
+            @NotNull ReqsStorage reqsStorage,
+            @NotNull LocStorage locStorage,
+            @NotNull SendStorage sendStorage,
+            @NotNull MessagesStorage messagesStorage,
+            @NotNull OrdersStorage ordersStorage,
+            @NotNull GeofStorage geofStorage,
+
+            @NotNull Permissions permissions,
+            @NotNull VisibilityChecker visibilityChecker,
+            @NotNull DebugSettings debugSettings) {
+
+        return new AppState(
+                telephonyManager, locationManager, wifiManager, connectivityManager, googleApiAvailability,
+                main, config, utilsTime,
+                mainStorage, reqsStorage, locStorage, sendStorage, messagesStorage, ordersStorage, geofStorage,
+                permissions, visibilityChecker, debugSettings);
+    }
+
+    @Singleton
+    @Provides
+    protected ProblemFixer provideProblemFixer(Main main, AppState appState) {
+        return new ProblemFixer(main, appState);
+    }
+
+    @Singleton
+    @Provides
+    protected LocActivator provideLocActivator(
+            @NonNull Main main,
+            @NonNull AppState appState,
+            @NonNull LocTracker locTracker,
+            @NonNull EventReport eventReport,
+            @NonNull LocStorage locStorage) {
+        return new LocActivator(main, appState, locTracker, eventReport, locStorage);
+    }
+
+    @Singleton
+    @Provides
+    protected LocTracker provideLocTracker(
+            @NonNull Main main,
+            @NonNull Config config,
+            @NotNull UtilsTime utilsTime,
+            @NonNull AppState appState,
+            @NonNull LocStorage locStorage,
+            @NonNull LocProvider locProvider,
+            @NonNull PositionFactory positionFactory,
+            @NonNull SchedulerMailbox schedulerMailbox,
+            @NonNull SchedulerPositionedWaitingRoom waitingRoom) {
+
+        return new LocTracker(
+                main, config, utilsTime, appState, locStorage, locProvider,
+                positionFactory, schedulerMailbox, waitingRoom);
+    }
+
+    @Singleton
+    @Provides
+    protected EventReport provideEventReport(
+            @NonNull SchedulerPositioned schedulerPositioned,
+            @NonNull LocTracker locTracker) {
+        return new EventReport(schedulerPositioned, locTracker);
+    }
+
+    @Singleton
+    @Provides
+    protected Dialogs provideDialogs(
+            @NonNull AppState appState,
+            @NotNull ReqsStorage reqsStorage) {
+        return new Dialogs(appState, reqsStorage);
+    }
+
+    @Singleton
+    @Provides
+    protected Notifications provideNotifications(@NonNull Main main) {
+        return new Notifications(main);
+    }
+
+    @Singleton
+    @Provides
+    public Reminders provideReminders(
+            @NotNull AppState appState,
+            @NotNull Dialogs dialogs) {
+        return new Reminders(appState, dialogs);
+    }
+}

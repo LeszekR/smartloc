@@ -2,7 +2,7 @@
 <manifest
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
-    package="smartloc.truckPhone">
+    package="smartloc.truckphone">
 
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
@@ -23,7 +23,7 @@
         android:xlargeScreens="false" />
 
     <application
-        android:name="smartloc.main.controller.main.Main"
+        android:name="smartloc.truckphone.main.controller.main.Main"
         android:label="@string/app_name"
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"
@@ -38,7 +38,7 @@
         <!--=====================================================================================-->
 
         <activity
-            android:name="smartloc.main.view.ActvMain"
+            android:name="smartloc.truckphone.main.view.ActvMain"
             android:configChanges="orientation|screenSize"
             android:label="@string/app_name"
             android:screenOrientation="portrait"
@@ -50,47 +50,47 @@
         </activity>
 
 <!--        <activity-->
-<!--            android:name="smartloc.info.infoForPhoneUser.view.dialogs.DlgAskRodoActv"-->
+<!--            android:name="smartloc.truckphone.info.infoForPhoneUser.view.dialogs.DlgAskRodoActv"-->
 <!--            android:configChanges="orientation|screenSize"-->
 <!--            android:label="@string/rodo_dialog_title"-->
 <!--            android:theme="@android:style/Theme.Holo.Light.Dialog" />-->
 
         <activity
-            android:name="smartloc.features.orders.view.ActvOrderCurrent"
+            android:name="smartloc.truckphone.features.orders.view.ActvOrderCurrent"
             android:configChanges="orientation|screenSize" />
 
         <activity
-            android:name="smartloc.features.orders.view.ActvOrdersAll"
+            android:name="smartloc.truckphone.features.orders.view.ActvOrdersAll"
             android:configChanges="orientation|screenSize" />
 
         <activity
-            android:name="smartloc.features.drivingStyle.view.ActvDrivingStyle"
+            android:name="smartloc.truckphone.features.drivingStyle.view.ActvDrivingStyle"
             android:configChanges="orientation|screenSize" />
 
         <activity
-            android:name="smartloc.features.messages.view.ActvMessages"
+            android:name="smartloc.truckphone.features.messages.view.ActvMessages"
             android:configChanges="orientation|screenSize" />
 
         <activity
-            android:name="smartloc.features.messages.view.ActvMessagesQuick"
+            android:name="smartloc.truckphone.features.messages.view.ActvMessagesQuick"
             android:configChanges="orientation|screenSize" />
 
         <activity
-            android:name="smartloc.utils.debugTools.ActvDebug"
+            android:name="smartloc.truckphone.utils.debugTools.ActvDebug"
             android:configChanges="orientation|screenSize" />
 
         <activity
-            android:name="smartloc.utils.debugTools.ActvLog"
+            android:name="smartloc.truckphone.utils.debugTools.ActvLog"
             android:configChanges="orientation|screenSize" />
 
-        <activity android:name="smartloc.main.view.ExitActivity"
+        <activity android:name="smartloc.truckphone.main.view.ExitActivity"
             android:configChanges="orientation|screenSize" />
 
 
         <!--SERVICES-->
         <!--=====================================================================================-->
 
-        <service android:name="smartloc.netGsmComm.controller.sendReceive.sendReceiveRaw.rawNetwork.RawReceiverPush">
+        <service android:name="smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceiveRaw.rawNetwork.RawReceiverPush">
             <intent-filter>
                 <action android:name="com.google.firebase.MESSAGING_EVENT" />
             </intent-filter>
@@ -99,7 +99,7 @@
         <!-- <service android:id=".tracking.trackingService.LocationReadSave_service"/> -->
         <!-- <receiver android:id=".tracking.trackingService.LocationReadSave_receiver"> -->
         <!-- <intent-filter> -->
-        <!-- <action android:id="smartloc.truckPhone.ACTION_PULSE_SERVER_ALARM" /> -->
+        <!-- <action android:id="smartloc.truckphone.ACTION_PULSE_SERVER_ALARM" /> -->
         <!-- </intent-filter> -->
         <!-- </receiver> -->
 
@@ -117,7 +117,7 @@
         <!--=====================================================================================-->
 
         <receiver
-            android:name="smartloc.netGsmComm.controller.sendReceive.sendReceiveRaw.rawSms.RawReceiverSms"
+            android:name="smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceiveRaw.rawSms.RawReceiverSms"
             android:enabled="true">
             <intent-filter android:priority="2147483647">
                 <action android:name="android.provider.Telephony.SMS_RECEIVED" />

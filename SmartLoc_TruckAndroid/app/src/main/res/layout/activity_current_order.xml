@@ -7,7 +7,7 @@
     android:layout_height="match_parent"
     android:background="@color/activity_background"
     android:padding="@dimen/offset_small_1"
-    tools:context="smartloc.features.orders.view.ActvOrderCurrent">
+    tools:context="smartloc.truckphone.features.orders.view.ActvOrderCurrent">
 
     <!-- TODO replace ALL dimens like ..offset.. with dimens_aliases for given density in ALL xml files-->
 

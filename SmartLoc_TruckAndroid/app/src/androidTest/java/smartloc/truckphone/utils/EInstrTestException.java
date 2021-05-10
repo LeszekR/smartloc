@@ -1,0 +1,22 @@
+package smartloc.truckphone.utils;
+
+import smartloc.truckphone.exceptions.IException;
+
+public enum EInstrTestException implements IException {
+
+    VIEW_NOT_FOUND("View not found in hierarchy"),
+    UNIMPLEMENTED_TEST("This test is not implemented yet"),
+    UNIMPLEMENTED_UIAUTOMATOR_TEST("This test needs UI_AUTOMATOR and is not implemented yet");
+
+
+    public final String message;
+
+    EInstrTestException(String exceptionType) {
+        message = exceptionType;
+    }
+
+    @Override
+    public String getMessage() {
+        return message;
+    }
+}
