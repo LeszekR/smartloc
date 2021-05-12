@@ -35,6 +35,7 @@
     <dimen name="dialog_track_toggle_margin_bottom_labels">@dimen/offset_small_2</dimen>
     <dimen name="dialog_track_toggle_padding_spinners">@dimen/offset_small_4</dimen>
     <dimen name="dialog_track_toggle_margin_bottom_message">@dimen/offset_big_02</dimen>
+    <dimen name="dialog_track_toggle_margin_top_cancel">@dimen/offset_small_3</dimen>
     <dimen name="dialog_track_start_spinners_margin_bottom">@dimen/offset_small_2</dimen>
     <dimen name="dialog_track_spinner_font_size">@dimen/font_size_08</dimen>
     <dimen name="dialog_track_spinner_height">@dimen/offset_big_26</dimen>

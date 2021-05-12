@@ -9,6 +9,7 @@ import lombok.Setter;
 import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.truckphone.info.infoForPhoneUser.controller.problems.ProblemFixer;
 import smartloc.truckphone.R;
+import smartloc.truckphone.utils.debugTools.DebugSettings;
 
 import static smartloc.truckphone.info.infoForPhoneUser.view.dialogs.DialogParams.addButton;
 
@@ -62,7 +63,7 @@ public class DialogFrag_Problem_SingleFix extends DialogFragBase {
     public void showDialog() {
         boolean shouldShow = !isProblemFixed();
 
-        if (!shouldShow)
+        if (!shouldShow && !DebugSettings.DEBUG_SESSION)
             // The problem no longer persists - do not show the dialog
             // and instead immediately call next dialog from Dialogs.dialogQueue
             dialogs.showNextDialog();

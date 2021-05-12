@@ -167,7 +167,7 @@ public class Main extends Application implements Application.ActivityLifecycleCa
          * be shown as soon as the app comes back.
          */
         if (appState.isComingFromBackground() && dialogs.noDialogOnTop() && appState.isAppVisible())
-            dialogs.showNextDialog();
+            dialogs.showRestoredDialog();
 
         // TODO do NOT remove, uncomment and refactor or remove while implementing new check-permissions-etc
         // Permissions, RODO, phone No and Google are checked regularly in Main.triggerUpdateOfEverything()

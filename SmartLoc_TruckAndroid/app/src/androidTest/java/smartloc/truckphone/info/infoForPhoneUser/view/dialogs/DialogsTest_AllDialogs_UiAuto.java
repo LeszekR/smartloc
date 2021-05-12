@@ -50,7 +50,7 @@ public class DialogsTest_AllDialogs_UiAuto extends TestBaseUiAuto {
         // schedule multiple dialogs
         dialogsSpy.askDoExit();
         dialogsSpy.askInstallGoogle();
-        dialogsSpy.askEnableTracking(false, R.string.dialog_enable_tracking_smartloc_needs_location, R.string.dialog_enable_tracking_all_fixed, null);
+        dialogsSpy.askEnableTracking(false, R.string.dialog_enable_tracking_smartloc_needs_location, R.string.dialog_enable_tracking_all_fixed);
 
         // check first dialog shows
         // This is NO-PARAMS DIALOG - DOES NOT need field injection in Dialogs.inject()
@@ -103,8 +103,8 @@ public class DialogsTest_AllDialogs_UiAuto extends TestBaseUiAuto {
         device.pressHome();
 
         // schedule some dialogs
-        dialogsSpy.askEnableNetwork(null);          // should show as second - FIFO
-        dialogsSpy.askEnableGallery(null);          // should show as third - FIFO
+        dialogsSpy.askEnableNetwork();          // should show as second - FIFO
+        dialogsSpy.askEnableGallery();          // should show as third - FIFO
         dialogsSpy.cantCopyFromUnreadOrd();         // should show as first - is scheduled LIFO
 
         // come back to top
@@ -131,7 +131,7 @@ public class DialogsTest_AllDialogs_UiAuto extends TestBaseUiAuto {
         // schedule multiple dialogs
         dialogsSpy.askDoExit();
         dialogsSpy.askInstallGoogle();
-        dialogsSpy.askEnableTracking(false, R.string.dialog_enable_tracking_smartloc_needs_location, R.string.dialog_enable_tracking_all_fixed, null);
+        dialogsSpy.askEnableTracking(false, R.string.dialog_enable_tracking_smartloc_needs_location, R.string.dialog_enable_tracking_all_fixed);
 
         // check first dialog shows
         // This is NO-PARAMS DIALOG - DOES NOT need field injection in Dialogs.inject()

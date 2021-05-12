@@ -202,7 +202,7 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
                 PERMISSION_SMS_OFF
         ));
 
-        dialogsSpy.infoServerStatus(appStateSpy.checkForServer());
+        dialogsSpy.infoServerStatus();
         assertTrue(dialogsSpy.getDialogShowingNow() instanceof DialogFrag_Problems_ServerStatus);
 
         tapFixProblem(RODO_DENIED);
@@ -233,7 +233,7 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
                 GOOGLE_OFF,
                 PERMISSION_SMS_OFF
         ));
-        dialogsSpy.infoServerStatus(appStateSpy.checkForServer());
+        dialogsSpy.infoServerStatus();
 
         viewWithTextId(R.string.dialog_problems_server_out).check(isShowing());
         viewWithTextId(R.string.dialog_button_cancel).check(isShowing());
@@ -429,8 +429,8 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
         appStateSpy.prepProblems(problemArr);
         dialogsSpy.askEnableTracking(
                 false, R.string.dialog_enable_tracking_smartloc_needs_location,
-                R.string.dialog_enable_tracking_all_fixed,
-                appStateSpy.checkForTracking());
+                R.string.dialog_enable_tracking_all_fixed
+        );
 
         viewWithTextId(R.string.dialog_enable_tracking_smartloc_needs_location).check(isShowing());
         viewWithTextId(R.string.dialog_enable_tracking_all_fixed).check(doesNotExist());
@@ -443,8 +443,8 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
         appStateSpy.prepProblems(problemArr);
         dialogsSpy.askEnableTracking(
                 false, R.string.dialog_enable_tracking_smartloc_needs_location,
-                R.string.dialog_enable_tracking_all_fixed,
-                appStateSpy.checkForTracking());
+                R.string.dialog_enable_tracking_all_fixed
+        );
 
         viewWithTextId(R.string.dialog_enable_tracking_smartloc_needs_location).check(isShowing());
 
@@ -473,7 +473,7 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
                 NETWORK_OFF,
                 SIGNAL_LOST
         ));
-        dialogsSpy.askEnableNetwork(appStateSpy.checkForNetwork());
+        dialogsSpy.askEnableNetwork();
         viewWithTextId(R.string.dialog_problems_network).check(isShowing());
 
         tapFixProblem(PERMISSIONS_ANY_OFF);
@@ -491,7 +491,7 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
                 PERMISSION_FILES_OFF,
                 PERMISSION_CAMERA_OFF
         ));
-        dialogsSpy.askEnableCamera(appStateSpy.checkForCamera());
+        dialogsSpy.askEnableCamera();
         viewWithTextId(R.string.dialog_problems_camera).check(isShowing());
 
         tapFixProblem(PERMISSION_FILES_OFF);
@@ -510,14 +510,14 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
 
         // Cancel
         // ...........................................................
-        dialogsSpy.askEnableGallery(appStateSpy.checkForFiles());
+        dialogsSpy.askEnableGallery();
         viewWithTextId(R.string.dialog_problems_files).check(isShowing());
         onView(withText(R.string.dialog_button_cancel)).perform(click());
         viewWithTextId(R.string.dialog_problems_files_ok).check(doesNotExist());
 
         // Fix - no message, the dialog just disappears
         // ...........................................................
-        dialogsSpy.askEnableGallery(appStateSpy.checkForFiles());
+        dialogsSpy.askEnableGallery();
         viewWithTextId(R.string.dialog_problems_files).check(isShowing());
 
         tapFixProblem(PERMISSION_FILES_OFF);
@@ -533,7 +533,7 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
                 GOOGLE_MISSING,
                 GOOGLE_OFF
         ));
-        dialogsSpy.askEnableAuth(appStateSpy.checkForAuth());
+        dialogsSpy.askEnableAuth();
         viewWithTextId(R.string.dialog_problems_auth).check(isShowing());
 
         tapFixProblem(PERMISSIONS_ANY_OFF);
