@@ -174,7 +174,6 @@ public class DialogFrag_AskPhoneNo extends DialogFragBase implements AdapterView
 
     private void restorePhoneNoAndCountry() {
         if (appState.hasPhoneNo()) {
-            MyLog.d(TAG, "READING phoneNumber from REQS_STORAGE");
             String phoneNo = reqsStorage.getPhoneNo();
             String countryName = reqsStorage.getPhoneCountryName();
             String countryCode = getCountryCode(countryName);
@@ -190,7 +189,6 @@ public class DialogFrag_AskPhoneNo extends DialogFragBase implements AdapterView
                     break;
                 }
         } else if (!phoneNumber.equals("")) {
-            MyLog.d(TAG, "RESTORING phoneNumber from STATIC VAR");
             editText.setText(phoneNumber);
             editText.setSelection(editText.length());
             if (countryPosition != -1)

@@ -10,12 +10,13 @@ import org.jetbrains.annotations.Nullable;
 import java.util.concurrent.Callable;
 
 import lombok.Setter;
+import smartloc.truckphone.R;
 import smartloc.truckphone.globals.components.problemList.ProblemArr;
 import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.truckphone.info.infoForPhoneUser.controller.problems.ProblemFixer;
 import smartloc.truckphone.main.controller.main.AppState;
-import smartloc.truckphone.R;
 import smartloc.truckphone.utils.debugTools.DebugSettings;
+import smartloc.truckphone.utils.debugTools.MyLog;
 
 import static smartloc.truckphone.info.infoForPhoneUser.view.dialogs.DialogParams.addButton;
 
@@ -85,6 +86,7 @@ public class DialogFrag_Problems extends DialogFragBase {
 
     public DialogFrag_Problems() {
         super();
+        MyLog.d(TAG, "===> NEW DialogFrag_Problems()");
         this.problemFixer = main.appGraph.problemFixer();
         dialogs.inject(this);
     }
@@ -133,14 +135,24 @@ public class DialogFrag_Problems extends DialogFragBase {
     @Override
     protected void prepViewCustom(@NotNull View view, Bundle savedInstanceState) {
 
+        MyLog.d(TAG, "==> DIALOG_FRAG_PROBLEMS.prepViewCustom()");
+
         // here problems have just been refreshed in showDialog()
         if (problems == null || DebugSettings.NO_PROBLEMS) {
 
-            // This must be taken care of in showDialog() here:
-            // if problems==null and messageAllFixedId==null the dialog should NOT show at all
-            assert messageAllFixedId != null;
+            // Although showDialog() here never shows this dialog if problems==null and
+            // messageAllFixedId==null still it will be constructed by OS in case the app got
+            // killed and OS is reviving it now.
+            // For that case, when messageAllFixedId==null we need to skip
+//            if (messageAllFixedId == null) {
+//                MyLog.d(TAG, "==> messageAllFixedId = null");
+//                dismiss();
+//                return;
+//            }
+//            assert messageAllFixedId != null;
 
-            setMessage(view, getString(messageAllFixedId));
+            setMessage(view, messageAllFixedId == null ? "" : getString(messageAllFixedId));
+
             view.findViewById(R.id.dialog_multi_fix_scrollview).getLayoutParams().height = 0;
             buttonYes.setText(getString(R.string.dialog_button_ok));
             setMyOnClickListener(buttonYes, null);
@@ -157,7 +169,30 @@ public class DialogFrag_Problems extends DialogFragBase {
     }
 
     @Override
+    public void onStart() {
+        // TU PRZERWAŁEM - after ActvDebug.Restore dialogs after APP KILLED comes to enableGallery
+        // and we go to back, kill the app, restore it from recent - then dialogs stop showing
+        // but are added to the dialogQueue - result: after stopping and restarting the app
+        // all saved dialogs start to show one by one
+        super.onStart();
+        final int n = problems == null ? 0 : problems.size();
+        MyLog.d(TAG, "==> onStart(), problems size: " + n  + ", messageAllFixedId: " + messageAllFixedId);
+        if (problems == null && messageAllFixedId == null)
+            dismiss();
+    }
+
+    @Override
+    public void onViewStateRestored(Bundle savedInstanceState) {
+        super.onViewStateRestored(savedInstanceState);
+        final int n = problems == null ? 0 : problems.size();
+        MyLog.d(TAG, "==> onViewStateRestored(), problems size: " + n + ", messageAllFixedId: " + messageAllFixedId);
+        if (problems == null && messageAllFixedId == null)
+            dismiss();
+    }
+
+    @Override
     public void showDialog() {
+        MyLog.d(TAG, "==> DIALOG_FRAG_PROBLEMS: showDialog()");
         // 1. problems == null when this dialog has had to wait in Dialogs.dialogQueue. I such a
         // case before it shows it must check the problems again, since the problem list may have
         // changed or even no problems may be left unfixed.
@@ -210,8 +245,8 @@ public class DialogFrag_Problems extends DialogFragBase {
         // By now the fix-dialog has just been shown in super.onDetach() and polled from
         // Dialogs.dialogQueue.
         // Therefore this line will schedule this DialogFrag_Problems as first in Dialogs.dialogQueue ->
-        // making it show again right after the fix-dialog. 
-        // I will with show either new list of problems, or success message, or not show at all - 
+        // making it show again right after the fix-dialog.
+        // I will with show either new list of problems, or success message, or not show at all -
         // depending on DialogFrag_Problems implementation)
         if (problems != null && !isCancel)
             parentDialogCall.run();

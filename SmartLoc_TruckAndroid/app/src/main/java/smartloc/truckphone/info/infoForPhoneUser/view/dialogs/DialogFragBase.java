@@ -20,6 +20,7 @@ import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.truckphone.main.controller.main.AppState;
 import smartloc.truckphone.main.controller.main.Main;
 import smartloc.truckphone.R;
+import smartloc.truckphone.utils.debugTools.MyLog;
 
 abstract class DialogFragBase extends DialogFragment {
 
@@ -100,6 +101,7 @@ abstract class DialogFragBase extends DialogFragment {
         this.main = Main.getMainContext();
         this.dialogs = main.appGraph.dialogs();
         this.appState = main.appGraph.appState();
+        dialogs.setDialogShowingNow(this);
     }
 
     /**
@@ -212,9 +214,12 @@ abstract class DialogFragBase extends DialogFragment {
      * </ul>
      */
     public void showDialog() {
+        MyLog.d(TAG, "===> DIALOG_FRAG_BASE: showDialog()");
+
         if (!appState.isAppVisible())
             return;
 
+        MyLog.d(TAG, "===> DIALOG_FRAG_BASE: calling super.show()");
         super.show(
                 appState.getCurrActivity().getSupportFragmentManager(),
                 this.getClass().getSimpleName());

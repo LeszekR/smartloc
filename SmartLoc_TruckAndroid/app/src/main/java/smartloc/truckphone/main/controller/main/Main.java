@@ -136,7 +136,7 @@ public class Main extends Application implements Application.ActivityLifecycleCa
 
         registerActivityLifecycleCallbacks(this);
         init();
-        MyLog.i(TAG, "Application instance created.");
+        MyLog.i(TAG, "====> APPLICATION INSTANCE CREATED");
     }
 
 
@@ -150,14 +150,18 @@ public class Main extends Application implements Application.ActivityLifecycleCa
     // ACTIVITY LIFE-CYCLE CALLBACKS
     //==============================================================================================
     public void onActivityCreated(@NonNull Activity activity, Bundle bundle) {
+//        MyLog.d(TAG, "===> Main.onActivityCreated()");
 //        waitPermisRodoPhoneGoogle();
     }
 
     public void onActivityStarted(@NotNull Activity activity) {
+//        MyLog.d(TAG, "===> Main.onActivityStarted()");
 //        visibilityChecker.startVisibility((FragmentActivity) activity);
     }
 
     public void onActivityResumed(@NotNull Activity activity) {
+//        MyLog.d(TAG, "===> Main.onActivityResumed()");
+
         visibilityChecker.startVisibility((FragmentActivity) activity);
 
         /* Triggers showing all pending dialogs on coming back from background.
