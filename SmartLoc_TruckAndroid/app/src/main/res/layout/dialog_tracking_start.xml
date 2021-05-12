@@ -52,7 +52,7 @@
         android:layout_width="match_parent"
         android:layout_height="@dimen/dialog_button_bar_height"
         android:layout_gravity="end"
-        android:layout_marginBottom="@dimen/dialog_track_toggle_margin_bottom_message"
+        android:layout_marginBottom="@dimen/dialog_track_toggle_margin_top_cancel"
         android:layout_weight="1"
         android:text="@string/dialog_tracking_start_button_start_delayed" />
 

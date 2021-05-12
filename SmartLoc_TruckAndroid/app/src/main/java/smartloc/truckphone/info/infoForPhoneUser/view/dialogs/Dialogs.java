@@ -18,6 +18,7 @@ import smartloc.truckphone.info.infoForPhoneUser.controller.Info;
 import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.truckphone.main.controller.main.AppState;
 import smartloc.truckphone.main.model.ReqsStorage;
+import smartloc.truckphone.utils.debugTools.MyLog;
 
 import static smartloc.truckphone.globals.utils.UtilStatic.isStringNumeric;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.GOOGLE_MISSING;
@@ -112,7 +113,7 @@ public class Dialogs {
         // while the app was in background and got killed, and now is being restored - it will get
         // null params for its injection here in inject() (called from the dialog's constructor).
         setDialogQueue(reqsStorage.getDialogQueue());
-        setDialogId(reqsStorage.getDialogId());
+//        setDialogId(reqsStorage.getDialogId());
     }
 
 
@@ -173,6 +174,33 @@ public class Dialogs {
             storeDialogQueue();
             showDialogById(dialogId);
         }
+    }
+
+    /**
+     * This method shold only be called from Main on coming from background.
+     * <br><br>Its purpose is to
+     * restore dialog seen by the user the moment the app got to background (and then got killed)
+     * or the moment the user killed the app from recents. And then show all dialogs scheduled
+     * in {@link Dialogs#dialogQueue} at that moment.
+     * <br><br>It will show:
+     * <ul>
+     *     <li>if there was any dialog on the screen while the app got killed (by OS, or from recents)
+     *     then this last-seen dialog,</li>
+     *     <li>if there was no visible dialog but any dialogs were present in {@link Dialogs#dialogQueue}
+     *     then first of those scheduled there,</li>
+     *     <li>if no dialog was on the screen and none scheduled at the moment the app got killed -
+     *     will show no dialog at all.</li>
+     * </ul>
+     */
+    public void showRestoredDialog() {
+        final String storedDialogId = reqsStorage.getDialogId();
+
+        MyLog.d(TAG, "===> SHOWING RESTORED DIALOG: " + (storedDialogId.isEmpty() ? "from DIALOG_QUEUE" : "LAST SEEN DIALOG"));
+
+        if (storedDialogId != null)
+            showDialogById(storedDialogId);
+        else
+            showNextDialog();
     }
 
     private void showDialogById(@NotNull String dialogId) {
@@ -268,6 +296,7 @@ public class Dialogs {
      */
     public void inject(@NotNull DialogFragBase dialog) {
 
+        // TU PRZERWAŁEM - dialog tracking crash bo coś tu jest null przy powrocie z killed
         // INFO MESSAGE
         if (dialogClass.equals(DialogFrag_InfoMessage.class.getName())) {
             ((DialogFrag_InfoMessage) dialog).setMessageId(messageFixProblemsId);
@@ -403,15 +432,15 @@ public class Dialogs {
 
 
     // ---------------------------------------------------------------------------------------------
-    public synchronized void infoServerStatus(@Nullable ProblemArr problems) {
-        scheduleInfoServerStatus(false, problems);
+    public synchronized void infoServerStatus() {
+        scheduleInfoServerStatus(false);
     }
 
     public synchronized void repeatInfoServerStatus() {
-        scheduleInfoServerStatus(true, null);
+        scheduleInfoServerStatus(true);
     }
 
-    private void scheduleInfoServerStatus(boolean showFirst, @Nullable ProblemArr problems) {
+    private void scheduleInfoServerStatus(boolean showFirst) {
         scheduleDialog(showFirst, brothersId_ServerStatus());
     }
 
@@ -419,8 +448,7 @@ public class Dialogs {
     // ---------------------------------------------------------------------------------------------
     public synchronized void askEnableTracking(boolean showFirst,
                                                int messageFixProblemsId,
-                                               int messageAllFixedId,
-                                               @Nullable ProblemArr problems) {
+                                               int messageAllFixedId) {
 
         // We store custom elements of this dialog in reqsStorage because some problem fixes
         // navigate the user to Settings. While Settings are on the screen the app can get killed.
@@ -430,7 +458,7 @@ public class Dialogs {
         reqsStorage.saveAskTrackingMsgId_FixProblems(messageFixProblemsId);
         reqsStorage.saveAskTrackingMsgId_AllFixed(messageAllFixedId);
 
-        scheduleAskEnableTracking(showFirst, messageFixProblemsId, messageAllFixedId, problems);
+        scheduleAskEnableTracking(showFirst, messageFixProblemsId, messageAllFixedId);
     }
 
     public void repeatAskEnableTracking() {
@@ -446,28 +474,27 @@ public class Dialogs {
         if (messageFixProblemsId == 0 || messageAllFixedId == 0)
             throw MException.get(EProdException.FAILED_TO_READ_ASK_TRACKING_MESSAGE_IDS, TAG);
 
-        scheduleAskEnableTracking(true, messageFixProblemsId, messageAllFixedId, null);
+        scheduleAskEnableTracking(true, messageFixProblemsId, messageAllFixedId);
     }
 
     private void scheduleAskEnableTracking(boolean showFirst,
                                            Integer messageFixProblemsId,
-                                           Integer messageAllFixedId,
-                                           @Nullable ProblemArr problems) {
+                                           Integer messageAllFixedId) {
         scheduleDialog(
                 showFirst,
                 brothersId_EnableTracking(messageFixProblemsId, messageAllFixedId));
     }
 
     // ---------------------------------------------------------------------------------------------
-    public synchronized void askEnableNetwork(@Nullable ProblemArr problems) {
-        scheduleAskEnableNetwork(false, problems);
+    public synchronized void askEnableNetwork() {
+        scheduleAskEnableNetwork(false);
     }
 
     public void repeatAskEnableNetwork() {
-        scheduleAskEnableNetwork(true, null);
+        scheduleAskEnableNetwork(true);
     }
 
-    private void scheduleAskEnableNetwork(boolean showFirst, @Nullable ProblemArr problems) {
+    private void scheduleAskEnableNetwork(boolean showFirst) {
         scheduleProblemMultiFix(
                 showFirst,
                 R.string.dialog_problems_network,
@@ -475,15 +502,15 @@ public class Dialogs {
     }
 
     // ---------------------------------------------------------------------------------------------
-    public synchronized void askEnableCamera(@Nullable ProblemArr problems) {
-        scheduleAskEnableCamera(false, problems);
+    public synchronized void askEnableCamera() {
+        scheduleAskEnableCamera(false);
     }
 
     public void repeatAskEnableCamera() {
-        scheduleAskEnableCamera(true, null);
+        scheduleAskEnableCamera(true);
     }
 
-    private void scheduleAskEnableCamera(boolean showFirst, @Nullable ProblemArr problems) {
+    private void scheduleAskEnableCamera(boolean showFirst) {
         scheduleProblemMultiFix(
                 showFirst,
                 R.string.dialog_problems_camera,
@@ -491,15 +518,15 @@ public class Dialogs {
     }
 
     // ---------------------------------------------------------------------------------------------
-    public synchronized void askEnableGallery(@Nullable ProblemArr problems) {
-        scheduleAskEnableGallery(false, problems);
+    public synchronized void askEnableGallery() {
+        scheduleAskEnableGallery(false);
     }
 
     public void repeatAskEnableGallery() {
-        scheduleAskEnableGallery(true, null);
+        scheduleAskEnableGallery(true);
     }
 
-    private void scheduleAskEnableGallery(boolean showFirst, @Nullable ProblemArr problems) {
+    private void scheduleAskEnableGallery(boolean showFirst) {
         scheduleProblemMultiFix(
                 showFirst,
                 R.string.dialog_problems_files,
@@ -507,15 +534,15 @@ public class Dialogs {
     }
 
     // ---------------------------------------------------------------------------------------------
-    public synchronized void askEnableAuth(@Nullable ProblemArr problems) {
-        scheduleAskEnableAuth(false, problems);
+    public synchronized void askEnableAuth() {
+        scheduleAskEnableAuth(false);
     }
 
     public void repeatAskEnableAuth() {
-        scheduleAskEnableAuth(true, null);
+        scheduleAskEnableAuth(true);
     }
 
-    private void scheduleAskEnableAuth(boolean showFirst, @Nullable ProblemArr problems) {
+    private void scheduleAskEnableAuth(boolean showFirst) {
         scheduleProblemMultiFix(
                 showFirst,
                 R.string.dialog_problems_auth,

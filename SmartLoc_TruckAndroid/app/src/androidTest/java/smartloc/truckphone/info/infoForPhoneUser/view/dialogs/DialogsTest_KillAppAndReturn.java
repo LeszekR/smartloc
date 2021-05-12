@@ -9,6 +9,11 @@ import smartloc.truckphone.utils.EInstrTestException;
 
 public class DialogsTest_KillAppAndReturn extends TestBaseUiAuto {
 
+    // ALL TESTS HERE ARE REPLACED WITH ActvDebug - button: restoreDialogsAfterAppKilled
+    // there you can manually test killing the app and restoring dialogs
+    // UNTIL a way is found of testing kill-restore the app (so far the framework crashes then)
+
+
     // APP RETURNING FROM OS OR RECENTS KILL SHOWS LAST AND ALL SCHEDULED DIALOGS
     @Ignore("Can't kill app in mid-test - test framework crashes then")
     @Test

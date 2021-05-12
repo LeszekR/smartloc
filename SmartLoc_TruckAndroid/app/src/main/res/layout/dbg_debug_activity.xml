@@ -78,7 +78,7 @@
                     android:layout_height="match_parent"
                     android:layout_weight="1"
                     android:onClick="buttonRestoreAfterKill"
-                    android:text="dialog:\nRestore dialogs after APP KILLED" />
+                    android:text="dialog:\nRestore dialogs after\nAPP KILLED" />
             </LinearLayout>
 
             <LinearLayout

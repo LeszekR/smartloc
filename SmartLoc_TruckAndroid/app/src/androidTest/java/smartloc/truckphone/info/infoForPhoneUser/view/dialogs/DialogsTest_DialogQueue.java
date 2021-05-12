@@ -45,30 +45,28 @@ import static smartloc.truckphone.utils.InstrTestUtils.viewWithTextId;
 
 public class DialogsTest_DialogQueue extends TestBaseDialogs {
 
-    // SCHEDULED AT QUEUE END
-    // dialogsSpy.askInstallGoogle();           2
-    // dialogsSpy.askTurnOnGoogle();            1
-    // dialogsSpy.askPermissionsAll();          2
-    // dialogsSpy.showAuthProgres();            1
-    // dialogsSpy.infoServerStatus(null);       1
-    // dialogsSpy.askEnableNetwork(null)        1
-    // dialogsSpy.askEnableCamera(null)         1
-    // dialogsSpy.askEnableGallery(null)        2
-    // dialogsSpy.askEnableAuth(null)           1
-    // dialogsSpy.askEnableTracking(true, ...)
-    // dialogsSpy.askTurnOnGoogle()
-
-    // SCHEDULED AT QUEUE FRONT
-    // dialogsSpy.askDoExit();                  2
-    // dialogsSpy.askDoNotExit();               1
-    // dialogsSpy.cantCopyFromUnreadOrd()       1
-    // dialogsSpy.infoZeroCurrOrders()          1
-    // dialogsSpy.locTrackerStart()
-    // dialogsSpy.locTrackerStop()
-    // dialogsSpy.askEnableTracking(false, ...)
-    // dialogsSpy.askRodo()
-    // dialogsSpy.askInstallGoogle()
-    // dialogsSpy.askPermissionsAll()
+//    // SCHEDULED AT QUEUE FRONT
+//    /* 1 */ dialogsSpy.askPhoneNo();
+//    /* 1 */ dialogsSpy.locTrackerStart();
+//    /* 1 */ dialogsSpy.cantCopyFromUnreadOrd();
+//    /* 1 */ dialogsSpy.infoZeroCurrOrders();
+//    /* 1 */ dialogsSpy.askDoExit();
+//    /* 1 */ dialogsSpy.askDoNotExit();
+//    /* 1 */ dialogsSpy.locTrackerStop();
+//    /* 1 */ dialogsSpy.askEnableTracking(true, R.string.dialog_enable_tracking_on_but_doesnt_work, R.string.dialog_enable_tracking_all_fixed);
+//    /* 1 */ dialogsSpy.askRodo();
+//
+//    // SCHEDULED AT QUEUE END
+//    /* 100 */ dialogsSpy.askInstallGoogle();
+//    /* 100 */ dialogsSpy.askTurnOnGoogle();
+//    /* 100 */ dialogsSpy.askPermissionsAll();
+//    /* 100 */ dialogsSpy.showAuthProgres();
+//    /* 100 */ dialogsSpy.infoServerStatus();
+//    /* 100 */ dialogsSpy.askEnableNetwork();
+//    /* 100 */ dialogsSpy.askEnableCamera();
+//    /* 100 */ dialogsSpy.askEnableGallery();
+//    /* 100 */ dialogsSpy.askEnableAuth(null);
+//    /* 100 */ dialogsSpy.askEnableTracking(false, R.string.dialog_enable_tracking_wont_start_until_fix, R.string.dialog_enable_tracking_all_fixed);
 
     // MULTIPLE DIALOGS
     // =============================================================================================
@@ -91,7 +89,7 @@ public class DialogsTest_DialogQueue extends TestBaseDialogs {
         // SCHEDULED AT QUEUE END
         // ...........................................................
         dialogsSpy.infoZeroCurrOrders();
-        dialogsSpy.infoServerStatus(null);
+        dialogsSpy.infoServerStatus();
 
         viewWithTextId(R.string.dialog_info_zero_curr_orders).check(isShowing());
         viewWithTextId(R.string.dialog_button_ok).perform(click());
@@ -146,7 +144,7 @@ public class DialogsTest_DialogQueue extends TestBaseDialogs {
         // 2.
         dialogsSpy.askTurnOnGoogle();
         // 3.
-        dialogsSpy.askEnableNetwork(null);
+        dialogsSpy.askEnableNetwork();
 
         // let's fix the problem befor askTurnOnGoogle() shows - so it should not show
         assertTrue(appStateSpy.hasProblem(GOOGLE_OFF));
@@ -180,11 +178,11 @@ public class DialogsTest_DialogQueue extends TestBaseDialogs {
         // 4
         dialogsSpy.askInstallGoogle();      // should NOT SHOW - the problem has been fixed by now
         // 5
-        dialogsSpy.infoServerStatus(null);  // should show - DialogFrag_Problems_ServerStatus has ok message, so will show alson on null problems
+        dialogsSpy.infoServerStatus();  // should show - DialogFrag_Problems_ServerStatus has ok message, so will show alson on null problems
         // 6
         dialogsSpy.askInstallGoogle();      // should NOT SHOW - the problem has been fixed by now
         // 7
-        dialogsSpy.infoServerStatus(null);  // should NOT SHOW - it has been dropped in Dialogs.showNextDialog() because prev instance returned true from dropWaitingBrothers()
+        dialogsSpy.infoServerStatus();  // should NOT SHOW - it has been dropped in Dialogs.showNextDialog() because prev instance returned true from dropWaitingBrothers()
 
 
         // 1. should SHOW
@@ -222,7 +220,7 @@ public class DialogsTest_DialogQueue extends TestBaseDialogs {
                 PERMISSION_FILES_OFF,
                 PERMISSION_CAMERA_OFF
         ));
-        dialogsSpy.askEnableCamera(null);
+        dialogsSpy.askEnableCamera();
 
         viewWithTextId(R.string.dialog_problems_camera).check(isShowing());
         viewWithTextId(R.string.dialog_button_cancel).perform(click());
@@ -236,7 +234,7 @@ public class DialogsTest_DialogQueue extends TestBaseDialogs {
                 PERMISSION_NET_OFF,
                 NETWORK_OFF
         ));
-        dialogsSpy.askEnableAuth(null);
+        dialogsSpy.askEnableAuth();
 
         viewWithTextId(R.string.dialog_problems_auth).check(isShowing());
         tapFixProblem(PERMISSIONS_ANY_OFF);
@@ -253,7 +251,7 @@ public class DialogsTest_DialogQueue extends TestBaseDialogs {
 
     @Test
     public void h20_whenProblemsNotFound__shows_noProblemsVersion_andNeverCallsRepeat() {
-        dialogsSpy.infoServerStatus(null);
+        dialogsSpy.infoServerStatus();
         viewWithTextId(R.string.dialog_problems_server_ok).check(isShowing());
         viewWithTextId(R.string.dialog_button_ok).perform(click());
 
@@ -267,7 +265,7 @@ public class DialogsTest_DialogQueue extends TestBaseDialogs {
         appStateSpy.prepProblems(makeProblemArr(
                 NETWORK_OFF
         ));
-        dialogsSpy.infoServerStatus(null);
+        dialogsSpy.infoServerStatus();
 
         viewWithTextId(R.string.dialog_problems_server_out).check(isShowing());
         viewWithText(NETWORK_OFF.problemListTxt).perform(click());
@@ -281,14 +279,14 @@ public class DialogsTest_DialogQueue extends TestBaseDialogs {
 
     @Test
     public void h24_whenNullProblemsFound__andNotNullStringAllFixed__shows_noProblemsVersion_immediately() {
-        dialogsSpy.askEnableAuth(null);
+        dialogsSpy.askEnableAuth();
         viewWithTextId(R.string.dialog_problems_auth_ok).check(isShowing());
         viewWithTextId(R.string.dialog_button_ok).check(isShowing());
     }
 
     @Test
     public void h26_whenNullProblemsFound__andNullStringAllFixed__neverShowsAgain() {
-        dialogsSpy.askEnableGallery(null);
+        dialogsSpy.askEnableGallery();
         viewWithTextId(R.string.dialog_problems_files).check(doesNotExist());
         viewWithTextId(R.string.dialog_button_ok).check(doesNotExist());
     }
@@ -342,11 +340,11 @@ public class DialogsTest_DialogQueue extends TestBaseDialogs {
         // 4
         dialogsSpy.askInstallGoogle();      // should show - problems still not fixed (cancelled) - we click CANCEL
         // 5
-        dialogsSpy.infoServerStatus(null);  // should show - DialogFrag_Problems_ServerStatus has ok message, so will show alson on null problems
+        dialogsSpy.infoServerStatus();  // should show - DialogFrag_Problems_ServerStatus has ok message, so will show alson on null problems
         // 6
         dialogsSpy.askInstallGoogle();      // should show - problems still not fixed (cancelled) - we click FIX
         // 7
-        dialogsSpy.infoServerStatus(null);  // should show - ok version - we just fixed GOOGLE_MISSING problem in askInstallGoogle() dialog above
+        dialogsSpy.infoServerStatus();  // should show - ok version - we just fixed GOOGLE_MISSING problem in askInstallGoogle() dialog above
 
 
         // 1. should SHOW
@@ -422,8 +420,8 @@ public class DialogsTest_DialogQueue extends TestBaseDialogs {
         dialogsSpy.askEnableTracking(
                 false,
                 R.string.dialog_enable_tracking_you_have_order,
-                R.string.dialog_enable_tracking_all_fixed,
-                null);
+                R.string.dialog_enable_tracking_all_fixed
+        );
 
         viewWithTextId(R.string.dialog_enable_tracking_you_have_order).check(isShowing());
         viewWithText(PERMISSIONS_ANY_OFF.problemListTxt).check(isShowing());

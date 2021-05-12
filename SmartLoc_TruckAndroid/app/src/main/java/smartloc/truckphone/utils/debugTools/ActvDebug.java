@@ -44,13 +44,10 @@ import smartloc.truckphone.trySome.HttpsTester;
 
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.GOOGLE_MISSING;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.GOOGLE_OFF;
-import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.GPS_OFF;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.HTTP_CONN_TIMEOUT;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.HTTP_SERV_NOT_FOUND;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.NETWORK_OFF;
-import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.ORDER_ON_TRACKING_OFF;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.PASSWORD_MISSING;
-import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.PERMISSION_LOC_OFF;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.PERMISSION_NET_OFF;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.PERMISSION_SMS_OFF;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.PHONE_MISSING;
@@ -60,8 +57,6 @@ import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EPro
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.SERV_PASSWORD_REJECT;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.SERV_PHONE_UNKNOWN_TO_SERVER;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.SIGNAL_LOST;
-import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.SWITCH_TO_GPS;
-import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.TRACKING_OFF;
 
 
 @Singleton
@@ -122,10 +117,32 @@ public class ActvDebug extends BaseActivity {
     // DIALOGS
     // ============================================================================================
     public void buttonRestoreAfterKill(View view) {
-        dialogs.askPhoneNo();
-        dialogs.locTrackerStart();
-        dialogs.cantCopyFromUnreadOrd();
-        dialogs.infoZeroCurrOrders();
+        DebugSettings.DEBUG_SESSION = true;
+
+        // SCHEDULED AT QUEUE FRONT
+        // first dialog when dialogQueue empty - is always shown immediately
+        /* 1 */ dialogs.askPhoneNo();
+        // ---------------------------
+        /* 9 */ dialogs.locTrackerStart();
+        /* 8 */ dialogs.cantCopyFromUnreadOrd();
+        /* 7 */ dialogs.infoZeroCurrOrders();
+        /* 6 */ dialogs.askDoExit();
+        /* 5 */ dialogs.askDoNotExit();
+        /* 4 */ dialogs.locTrackerStop();
+        /* 3 */ dialogs.askEnableTracking(true, R.string.dialog_enable_tracking_on_but_doesnt_work, R.string.dialog_enable_tracking_all_fixed);
+        /* 2 */ dialogs.askRodo();
+
+        // SCHEDULED AT QUEUE END
+        /* 100 */ dialogs.askInstallGoogle();
+        /* 100 */ dialogs.askTurnOnGoogle();
+        /* 100 */ dialogs.askPermissionsAll();
+        /* 100 */ dialogs.showAuthProgres();
+        /* 100 */ dialogs.infoServerStatus();
+        /* 100 */ dialogs.askEnableNetwork();
+        /* 100 */ dialogs.askEnableCamera();
+        /* 100 */ dialogs.askEnableGallery();
+        /* 100 */ dialogs.askEnableAuth();
+        /* 100 */ dialogs.askEnableTracking(false, R.string.dialog_enable_tracking_wont_start_until_fix, R.string.dialog_enable_tracking_all_fixed);
     }
 
     public void buttonAskReminders(View view) {
@@ -153,35 +170,27 @@ public class ActvDebug extends BaseActivity {
     }
 
     public void buttonEnableCameraClick(View view) {
-        dialogs.askEnableCamera(makeProblemArr(
-                EProblem.PERMISSION_CAMERA_OFF,
-                EProblem.PERMISSION_FILES_OFF)
+        dialogs.askEnableCamera(
         );
     }
 
     public void buttonEnableAuthClickHasFireb(View view) {
-        dialogs.askEnableAuth(makeProblemArr(
-                EProblem.PASSWORD_MISSING)
+        dialogs.askEnableAuth(
         );
     }
 
     public void buttonEnableAuthClickNoFireb(View view) {
-        dialogs.askEnableAuth(makeProblemArr(
-                EProblem.FIREBASE_MISSING,
-                EProblem.PASSWORD_MISSING)
+        dialogs.askEnableAuth(
         );
     }
 
     public void buttonAskEnableGallery(View view) {
-        dialogs.askEnableGallery(makeProblemArr(
-                EProblem.PERMISSION_FILES_OFF)
+        dialogs.askEnableGallery(
         );
     }
 
     public void buttonAskEnableNetworkClick(View view) {
-        dialogs.askEnableNetwork(makeProblemArr(
-                EProblem.PERMISSION_NET_OFF,
-                EProblem.NETWORK_OFF)
+        dialogs.askEnableNetwork(
         );
     }
 
@@ -189,53 +198,29 @@ public class ActvDebug extends BaseActivity {
         DebugSettings.NO_PROBLEMS = true;
         dialogs.askEnableTracking(
                 false, R.string.dialog_enable_tracking_you_have_order,
-                R.string.dialog_enable_tracking_all_fixed,
-                null);
+                R.string.dialog_enable_tracking_all_fixed
+        );
         DebugSettings.NO_PROBLEMS = false;
 
         dialogs.askEnableTracking(
                 false, R.string.dialog_enable_tracking_you_have_order,
-                R.string.dialog_enable_tracking_all_fixed,
-                makeProblemArr(
-                        PERMISSION_LOC_OFF,
-                        RODO_DENIED,
-                        NETWORK_OFF,
-                        SIGNAL_LOST,
-                        ORDER_ON_TRACKING_OFF,
-                        TRACKING_OFF,
-                        GPS_OFF,
-                        SWITCH_TO_GPS
-                ));
+                R.string.dialog_enable_tracking_all_fixed
+        );
 
         dialogs.askEnableTracking(
                 false, R.string.dialog_enable_tracking_wont_start_until_fix,
-                R.string.dialog_enable_tracking_all_fixed,
-                makeProblemArr(
-                        PERMISSION_LOC_OFF,
-                        RODO_DENIED,
-                        ORDER_ON_TRACKING_OFF,
-                        TRACKING_OFF,
-                        GPS_OFF
-                ));
+                R.string.dialog_enable_tracking_all_fixed
+        );
 
         dialogs.askEnableTracking(
                 false, R.string.dialog_enable_tracking_smartloc_needs_location,
-                R.string.dialog_enable_tracking_all_fixed,
-                makeProblemArr(
-                        PERMISSION_LOC_OFF,
-                        RODO_DENIED,
-                        NETWORK_OFF,
-                        SWITCH_TO_GPS
-                ));
+                R.string.dialog_enable_tracking_all_fixed
+        );
 
         dialogs.askEnableTracking(
                 false, R.string.dialog_enable_tracking_on_but_doesnt_work,
-                R.string.dialog_enable_tracking_all_fixed,
-                makeProblemArr(
-                        TRACKING_OFF,
-                        GPS_OFF,
-                        SWITCH_TO_GPS
-                ));
+                R.string.dialog_enable_tracking_all_fixed
+        );
     }
 
     public void buttonEnableTrackingHasStopClick(View view) {
@@ -243,55 +228,31 @@ public class ActvDebug extends BaseActivity {
         dialogs.askEnableTracking(
                 false,
                 R.string.dialog_enable_tracking_you_have_order,
-                R.string.dialog_enable_tracking_all_fixed,
-                makeProblemArr(
-//                        PERMISSION_LOC_OFF,
-//                        RODO_DENIED,
-//                        NETWORK_OFF,
-                        SIGNAL_LOST,
-//                        ORDER_ON_TRACKING_OFF,
-                        TRACKING_OFF //,
-//                        GPS_OFF,
-//                        SWITCH_TO_GPS
-                ));
+                R.string.dialog_enable_tracking_all_fixed
+        );
 
         dialogs.askEnableTracking(
                 false,
                 R.string.dialog_enable_tracking_wont_start_until_fix,
-                R.string.dialog_enable_tracking_all_fixed,
-                makeProblemArr(
-                        PERMISSION_LOC_OFF,
-                        RODO_DENIED,
-                        ORDER_ON_TRACKING_OFF,
-                        TRACKING_OFF,
-                        GPS_OFF
-                ));
+                R.string.dialog_enable_tracking_all_fixed
+        );
 
         dialogs.askEnableTracking(
                 false, R.string.dialog_enable_tracking_smartloc_needs_location,
-                R.string.dialog_enable_tracking_all_fixed,
-                makeProblemArr(
-                        PERMISSION_LOC_OFF,
-                        RODO_DENIED,
-                        NETWORK_OFF,
-                        SWITCH_TO_GPS
-                ));
+                R.string.dialog_enable_tracking_all_fixed
+        );
 
         dialogs.askEnableTracking(
                 false, R.string.dialog_enable_tracking_on_but_doesnt_work,
-                R.string.dialog_enable_tracking_all_fixed,
-                makeProblemArr(
-                        TRACKING_OFF,
-                        GPS_OFF,
-                        SWITCH_TO_GPS
-                ));
+                R.string.dialog_enable_tracking_all_fixed
+        );
 
         // should show as second dialog because of attr: showFirst=true
         DebugSettings.NO_PROBLEMS = true;
         dialogs.askEnableTracking(
                 true, R.string.dialog_enable_tracking_you_have_order,
-                R.string.dialog_enable_tracking_all_fixed,
-                null);
+                R.string.dialog_enable_tracking_all_fixed
+        );
         DebugSettings.NO_PROBLEMS = false;
     }
 
@@ -313,18 +274,7 @@ public class ActvDebug extends BaseActivity {
     }
 
     public void buttonAskMultiProblems(View view) {
-        dialogs.askEnableNetwork(makeProblemArr(
-                EProblem.PERMISSION_NET_OFF,
-                EProblem.NETWORK_OFF,
-                EProblem.PERMISSION_FILES_OFF,
-                EProblem.PERMISSION_CAMERA_OFF,
-                EProblem.PERMISSION_FILES_OFF,
-                EProblem.FIREBASE_MISSING,
-                EProblem.PASSWORD_MISSING,
-                EProblem.HTTP_CONN_TIMEOUT,
-                EProblem.HTTP_SERV_NOT_FOUND,
-                EProblem.ORDER_ON_TRACKING_OFF
-        ));
+        dialogs.askEnableNetwork();
     }
 
     public void buttonGetGoogleMissingClick(View view) {
@@ -351,42 +301,19 @@ public class ActvDebug extends BaseActivity {
     public void buttonInfoServerStatusOk(View view) {
         DebugSettings.NO_PROBLEMS = true;
         DebugSettings.SERVER_LONG_OUT = 0;
-        dialogs.infoServerStatus(null);
+        dialogs.infoServerStatus();
     }
 
     public void buttonInfoServerStatusOut(View view) {
         DebugSettings.NO_PROBLEMS = false;
         DebugSettings.SERVER_LONG_OUT = 0;
-        dialogs.infoServerStatus(makeProblemArr(
-                RODO_DENIED,
-                PHONE_MISSING,
-                PASSWORD_MISSING,
-                SIGNAL_LOST,
-                SERV_PHONE_UNKNOWN_TO_SERVER,
-                SERV_ACTIVATE_WINDOW_EXPIRED,
-                SERV_PASSWORD_REJECT,
-                PERMISSION_NET_OFF,
-                PERMISSION_SMS_OFF,
-                NETWORK_OFF,
-                HTTP_CONN_TIMEOUT,
-                HTTP_SERV_NOT_FOUND,
-                SERV_INTERNAL_ERR,
-                GOOGLE_MISSING,
-                GOOGLE_OFF
-        ));
+        dialogs.infoServerStatus();
     }
 
     public void buttonInfoServerStatusLongOut(View view) {
         DebugSettings.NO_PROBLEMS = false;
         DebugSettings.SERVER_LONG_OUT = 236280;
-        dialogs.infoServerStatus(makeProblemArr(
-                SIGNAL_LOST,
-                PERMISSION_NET_OFF,
-                NETWORK_OFF,
-                GOOGLE_MISSING,
-                GOOGLE_OFF,
-                PERMISSION_SMS_OFF
-        ));
+        dialogs.infoServerStatus();
     }
 
     public void buttonLocTrackerStartOnClick(View view) {
