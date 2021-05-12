@@ -60,10 +60,6 @@ public class DialogFrag_Problem_SingleFix extends DialogFragBase {
 
     @Override
     public void showDialog() {
-
-        // checkBeforeShow=true when this dialog has had to wait in Dialogs.dialogQueue.
-        // I such a case before it shows it must check the problems again, since the problem list
-        // may have changed or even no problems may be left unfixed.
         boolean shouldShow = !isProblemFixed();
 
         if (!shouldShow)

@@ -63,8 +63,8 @@ public class LocTracker extends TaskRunner<Location> {
     private final PositionFactory positionFactory;
     private final SchedulerMailbox schedulerMailbox;
     private final SchedulerPositionedWaitingRoom waitingRoom;
-
-    @Setter private Info info;
+    private final Info info;
+//    @Setter private Info info;
 
     @Setter
     private MainLoop mainLoop;
@@ -82,7 +82,8 @@ public class LocTracker extends TaskRunner<Location> {
             @NonNull LocProvider locProvider,
             @NonNull PositionFactory positionFactory,
             @NonNull SchedulerMailbox schedulerMailbox,
-            @NonNull SchedulerPositionedWaitingRoom waitingRoom) {
+            @NonNull SchedulerPositionedWaitingRoom waitingRoom,
+            @NonNull Info info) {
 
         super(config, locStorage, utilsTime, locProvider, waitingRoom);
 
@@ -94,6 +95,7 @@ public class LocTracker extends TaskRunner<Location> {
         this.schedulerMailbox = schedulerMailbox;
         this.positionFactory = positionFactory;
         this.waitingRoom = waitingRoom;
+        this.info = info;
 
         isInputNullable = true;
 

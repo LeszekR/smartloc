@@ -63,6 +63,8 @@ public class TestBaseUiAuto {
         appStateSpy = (SpyAppState) appGraph.appState();
         problemFixerSpy = (SpyProblemFixer) appGraph.problemFixer();
 
+        appGraph.debugSettings().doDebugInit();
+
         // Initialize UiDevice instance
         device = UiDevice.getInstance(getInstrumentation());
         device.pressHome();

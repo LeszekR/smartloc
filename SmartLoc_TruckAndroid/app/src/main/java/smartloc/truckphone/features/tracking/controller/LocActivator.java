@@ -30,9 +30,10 @@ public class LocActivator {
     private final LocTracker locTracker;
     private final EventReport eventReport;
     private final LocStorage locStorage;
+    private final Info info;
 
-    @Setter private Info info;
     @Setter private MainLoop mainLoop;
+//    @Setter private Info info;
 
     
     public LocActivator(
@@ -40,13 +41,15 @@ public class LocActivator {
             @NonNull AppState appState,
             @NonNull LocTracker locTracker,
             @NonNull EventReport eventReport,
-            @NonNull LocStorage locStorage) {
+            @NonNull LocStorage locStorage,
+            @NonNull Info info) {
         
         this.main = main;
         this.appState = appState;
         this.locTracker = locTracker;
         this.eventReport = eventReport;
         this.locStorage = locStorage;
+        this.info = info;
     }
 
 

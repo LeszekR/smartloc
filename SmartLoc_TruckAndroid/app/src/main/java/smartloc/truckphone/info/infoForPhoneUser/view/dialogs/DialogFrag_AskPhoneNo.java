@@ -21,23 +21,26 @@ import java.util.Map;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import smartloc.truckphone.main.controller.main.Main;
 import smartloc.truckphone.main.model.ReqsStorage;
 import smartloc.truckphone.R;
+import smartloc.truckphone.utils.debugTools.MyLog;
 
 import static smartloc.truckphone.info.infoForPhoneUser.view.dialogs.DialogParams.addButton;
 
 public class DialogFrag_AskPhoneNo extends DialogFragBase implements AdapterView.OnItemSelectedListener {
 
     private static final String LOG_TAG = "PHONE_DIALOG";
-    private static String PHONE_NUMBER = "";
-    private static int COUNTRY_POSITION = -1;
+
+    private final ReqsStorage reqsStorage;
 
     private Spinner spinner;
     private EditText editText;
     private Button buttonOk;
     private final Map<String, String> countryCodes;
 
-    private final ReqsStorage reqsStorage;
+    private static String phoneNumber = "";
+    private static int countryPosition = -1;
 
     public DialogFrag_AskPhoneNo() {
         this.reqsStorage = main.appGraph.reqsStorage();
@@ -95,7 +98,7 @@ public class DialogFrag_AskPhoneNo extends DialogFragBase implements AdapterView
         // Country code spinner
         // ...............................................
         ArrayAdapter<CharSequence> adapter = ArrayAdapter.createFromResource(
-                appState.getCurrActivity(),
+                Main.getMainContext(),
                 R.array.country_codes,
                 android.R.layout.simple_spinner_item);
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
@@ -123,7 +126,7 @@ public class DialogFrag_AskPhoneNo extends DialogFragBase implements AdapterView
         return new TextWatcher() {
             @Override
             public void onTextChanged(CharSequence s, int start, int before, int count) {
-                PHONE_NUMBER = editText.getText().toString();
+                phoneNumber = editText.getText().toString();
                 setButtonEnabledAndColor();
             }
 
@@ -148,7 +151,7 @@ public class DialogFrag_AskPhoneNo extends DialogFragBase implements AdapterView
             reqsStorage.setPhoneCountryName(countryName);
 
             final String countryCode = getCountryCode(countryName);
-            reqsStorage.setPhoneNo(countryCode + PHONE_NUMBER);
+            reqsStorage.setPhoneNo(countryCode + phoneNumber);
         };
     }
 
@@ -171,6 +174,7 @@ public class DialogFrag_AskPhoneNo extends DialogFragBase implements AdapterView
 
     private void restorePhoneNoAndCountry() {
         if (appState.hasPhoneNo()) {
+            MyLog.d(TAG, "READING phoneNumber from REQS_STORAGE");
             String phoneNo = reqsStorage.getPhoneNo();
             String countryName = reqsStorage.getPhoneCountryName();
             String countryCode = getCountryCode(countryName);
@@ -185,11 +189,12 @@ public class DialogFrag_AskPhoneNo extends DialogFragBase implements AdapterView
                     spinner.setSelection(i);
                     break;
                 }
-        } else if (!PHONE_NUMBER.equals("")) {
-            editText.setText(PHONE_NUMBER);
+        } else if (!phoneNumber.equals("")) {
+            MyLog.d(TAG, "RESTORING phoneNumber from STATIC VAR");
+            editText.setText(phoneNumber);
             editText.setSelection(editText.length());
-            if (COUNTRY_POSITION != -1)
-                spinner.setSelection(COUNTRY_POSITION);
+            if (countryPosition != -1)
+                spinner.setSelection(countryPosition);
         }
     }
 
@@ -210,7 +215,7 @@ public class DialogFrag_AskPhoneNo extends DialogFragBase implements AdapterView
     @Override
     public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
         Log.d(LOG_TAG, String.valueOf(position));
-        COUNTRY_POSITION = position;
+        countryPosition = position;
     }
 
     @Override
@@ -222,7 +227,7 @@ public class DialogFrag_AskPhoneNo extends DialogFragBase implements AdapterView
     //==============================================================================================
     private boolean isPhoneValid() {
         String pattern = "^\\d{9,12}$";
-        return PHONE_NUMBER.matches(pattern);
+        return phoneNumber.matches(pattern);
     }
 
     /**
