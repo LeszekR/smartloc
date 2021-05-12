@@ -2,8 +2,6 @@ package smartloc.truckphone.main.model;
 
 import com.google.gson.reflect.TypeToken;
 
-import org.jetbrains.annotations.NotNull;
-
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -148,7 +146,7 @@ public class ReqsStorage extends StorageBase {
         return readString(EReqsStorage.PASSWORD, null);
     }
 
-    public void setDialogId(@NotNull String dialogId) {
+    public void setDialogId(@Nullable String dialogId) {
         commitString(EReqsStorage.DIALOG_ID, dialogId);
     }
 
@@ -157,7 +155,7 @@ public class ReqsStorage extends StorageBase {
         return readString(EReqsStorage.DIALOG_ID, null);
     }
 
-    public void setDialogQueue(@NotNull String dialogQueueStr) {
+    public void setDialogQueue(@Nullable String dialogQueueStr) {
         commitString(EReqsStorage.DIALOG_QUEUE, dialogQueueStr);
     }
 

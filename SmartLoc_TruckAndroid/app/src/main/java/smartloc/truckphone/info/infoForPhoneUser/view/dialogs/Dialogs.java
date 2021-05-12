@@ -10,6 +10,7 @@ import javax.inject.Singleton;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import lombok.Getter;
+import lombok.Setter;
 import smartloc.truckphone.R;
 import smartloc.truckphone.exceptions.EProdException;
 import smartloc.truckphone.exceptions.MException;
@@ -18,7 +19,6 @@ import smartloc.truckphone.info.infoForPhoneUser.controller.Info;
 import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.truckphone.main.controller.main.AppState;
 import smartloc.truckphone.main.model.ReqsStorage;
-import smartloc.truckphone.utils.debugTools.MyLog;
 
 import static smartloc.truckphone.globals.utils.UtilStatic.isStringNumeric;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.GOOGLE_MISSING;
@@ -89,7 +89,7 @@ public class Dialogs {
 
     private final DialogQueue dialogQueue = new DialogQueue();
 
-    @Getter private DialogFragBase dialogShowingNow;
+    @Setter @Getter private DialogFragBase dialogShowingNow;
     private String dialogClass;
     private Integer messageFixProblemsId;
     private Integer messageAllFixedId;
@@ -112,8 +112,9 @@ public class Dialogs {
         // last dialog's params here. Otherwise, if the dialog requires injection and was showing
         // while the app was in background and got killed, and now is being restored - it will get
         // null params for its injection here in inject() (called from the dialog's constructor).
+//        System.out.println("===> CREATING DIALOGS: setDialogQueue(), setDialogId()");
         setDialogQueue(reqsStorage.getDialogQueue());
-//        setDialogId(reqsStorage.getDialogId());
+        setDialogId(reqsStorage.getDialogId());
     }
 
 
@@ -131,7 +132,6 @@ public class Dialogs {
             showDialogById(dialogId);
 
         } else if (showImmediately) {
-            // TU PRZERWAŁEM - nie działa dodawanie na początku kolejki
             ArrayDeque<String> deque = new ArrayDeque<>(dialogQueue);
             dialogQueue.clear();
             dialogQueue.add(dialogId);
@@ -159,7 +159,7 @@ public class Dialogs {
      */
     public synchronized void showNextDialog() {
         if (dialogQueue.isEmpty())
-            dialogShowingNow = null;
+            saveCurrentDialog(null, null);
 
         else {
             if (dialogShowingNow != null && dialogShowingNow.dropWaitingBrothers())
@@ -195,7 +195,8 @@ public class Dialogs {
     public void showRestoredDialog() {
         final String storedDialogId = reqsStorage.getDialogId();
 
-        MyLog.d(TAG, "===> SHOWING RESTORED DIALOG: " + (storedDialogId.isEmpty() ? "from DIALOG_QUEUE" : "LAST SEEN DIALOG"));
+//        MyLog.d(TAG, "===> SHOWING RESTORED DIALOG -> storedDialogId: " + storedDialogId);
+//        MyLog.d(TAG, "===> SHOWING RESTORED DIALOG -> " + ((storedDialogId != null && storedDialogId.isEmpty()) ? "from DIALOG_QUEUE" : "LAST SEEN DIALOG"));
 
         if (storedDialogId != null)
             showDialogById(storedDialogId);
@@ -205,7 +206,6 @@ public class Dialogs {
 
     private void showDialogById(@NotNull String dialogId) {
 
-        reqsStorage.setDialogId(dialogId);
 
         // This must NOT be moved in createDialog() because it sets the dialogs params which
         // in case of killing and restoring the app by Android OS will be serialized and
@@ -225,8 +225,13 @@ public class Dialogs {
         // constructor and used in Dialogs.inject().
         DialogFragBase dialog = createDialog();
 
-        dialogShowingNow = dialog;
+        saveCurrentDialog(dialogId, dialog);
         dialog.showDialog();
+    }
+
+    private void saveCurrentDialog(@Nullable String dialogId, @Nullable  DialogFragBase dialog) {
+        reqsStorage.setDialogId(dialogId);
+        dialogShowingNow = dialog;
     }
 
     /**
@@ -295,6 +300,9 @@ public class Dialogs {
      * @param dialog
      */
     public void inject(@NotNull DialogFragBase dialog) {
+
+//        MyLog.d(TAG, "inject(): dialogClass: " + dialogClass);
+//        MyLog.d(TAG, "inject(): messageAllFixedId: " + messageFixProblemsId);
 
         // TU PRZERWAŁEM - dialog tracking crash bo coś tu jest null przy powrocie z killed
         // INFO MESSAGE
@@ -390,7 +398,9 @@ public class Dialogs {
                 brothersId_Problems(messageFixProblemsId, messageAllFixedId));
     }
 
-    /** INFO DIALOGS */
+    /**
+     * INFO DIALOGS
+     */
     // =============================================================================================
     public synchronized void cantCopyFromUnreadOrd() {
         scheduleDialog(true, brothersId_InfoMessage(R.string.dialog_info_cant_copy_unread_order));
@@ -405,7 +415,9 @@ public class Dialogs {
     }
 
 
-    /** TRACKING DIALOGS */
+    /**
+     * TRACKING DIALOGS
+     */
     // =============================================================================================
     public synchronized void locTrackerStart() {
         scheduleDialog(true, brothersId_LocTrackerStart());
@@ -416,7 +428,9 @@ public class Dialogs {
     }
 
 
-    /** DIALOGS ASKING FOR MULTI PROBLEMS FIX */
+    /**
+     * DIALOGS ASKING FOR MULTI PROBLEMS FIX
+     */
     // =============================================================================================
     public synchronized void askReminders(@Nullable ProblemArr problems) {
         scheduleReminders(false, problems);
@@ -549,7 +563,9 @@ public class Dialogs {
                 R.string.dialog_problems_auth_ok);
     }
 
-   /** DIALOGS ASKING FOR DECISION OR DATA */
+    /**
+     * DIALOGS ASKING FOR DECISION OR DATA
+     */
     // =============================================================================================
     public synchronized void askRodo() {
         scheduleDialog(true, brothersId_AskRodo());
