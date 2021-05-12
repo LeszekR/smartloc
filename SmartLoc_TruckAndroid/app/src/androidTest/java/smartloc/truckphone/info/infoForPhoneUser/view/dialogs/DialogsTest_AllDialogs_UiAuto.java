@@ -88,6 +88,37 @@ public class DialogsTest_AllDialogs_UiAuto extends TestBaseUiAuto {
         verify(dialogsSpy, times(2)).inject(any(DialogFragBase.class));
     }
 
+    // Test that dialogQueue is restored from reqsStorage and all scheduled dialogs show after the
+    // app has been KILLED.
+    // The below test is only done manually - via ActvDebug button. So far no way to test it
+    // automatically since test framework crashes whey app is killed during test.
+    @Test
+    public void whenComingFromBack__showDialogs_scheduledInBack() throws UiObjectNotFoundException {
+        appStateSpy.prepProblems(makeProblemArr(
+                NETWORK_OFF,
+                PERMISSION_FILES_OFF,
+                GOOGLE_OFF));
+
+        // go to background
+        device.pressHome();
+
+        // schedule some dialogs
+        dialogsSpy.askEnableNetwork(null);          // should show as second - FIFO
+        dialogsSpy.askEnableGallery(null);          // should show as third - FIFO
+        dialogsSpy.cantCopyFromUnreadOrd();         // should show as first - is scheduled LIFO
+
+        // come back to top
+        returnToApplicationFromRecent(device);
+
+        // check if dialogs scheduled in background start to show
+        device.findObject(byTextId(R.string.dialog_info_cant_copy_unread_order));
+        device.findObject(byTextId(R.string.dialog_button_ok)).click();
+
+        // check if remaining dialogs show properly
+        device.findObject(byText(NETWORK_OFF.problemListTxt)).click();
+        device.findObject(byText(PERMISSION_FILES_OFF.problemListTxt)).click();
+    }
+
     @Ignore("Can't kill app in mid-test - test framework crashes then")
     @Test
     public void whenAppKilled_andRestoredByOS__showPendingDialogs() throws RemoteException, UiObjectNotFoundException, IOException {
@@ -138,35 +169,4 @@ public class DialogsTest_AllDialogs_UiAuto extends TestBaseUiAuto {
         assertNotNull(device.findObject(byTextId(R.string.dialog_enable_tracking_smartloc_needs_location)));
         verify(dialogsSpy, times(4)).inject(any(DialogFragBase.class));
     }
-
-    @Test
-    public void whenComingFromBack__showDialogs_scheduledInBack() throws UiObjectNotFoundException {
-        appStateSpy.prepProblems(makeProblemArr(
-                NETWORK_OFF,
-                PERMISSION_FILES_OFF,
-                GOOGLE_OFF));
-
-        // go to background
-        device.pressHome();
-
-        // schedule some dialogs
-        dialogsSpy.askEnableNetwork(null);          // should show as second - FIFO
-        dialogsSpy.askEnableGallery(null);          // should show as third - FIFO
-        dialogsSpy.cantCopyFromUnreadOrd();         // should show as first - is scheduled LIFO
-
-        // come back to top
-        returnToApplicationFromRecent(device);
-
-        // check if dialogs scheduled in background start to show
-        device.findObject(byTextId(R.string.dialog_info_cant_copy_unread_order));
-        device.findObject(byTextId(R.string.dialog_button_ok)).click();
-
-        // check if remaining dialogs show properly
-        device.findObject(byText(NETWORK_OFF.problemListTxt)).click();
-        device.findObject(byText(PERMISSION_FILES_OFF.problemListTxt)).click();
-    }
-
-    // TU PRZERWAŁEM
-    // TODO test: test manually (add sth do ActvDebug?) that dialogQueue is restored from
-    //  reqsStorage and all scheduled dialogs show after the app has been KILLED
 }

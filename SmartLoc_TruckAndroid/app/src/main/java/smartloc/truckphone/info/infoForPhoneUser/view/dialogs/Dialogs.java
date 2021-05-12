@@ -86,7 +86,6 @@ public class Dialogs {
     private final AppState appState;
     private final ReqsStorage reqsStorage;
 
-    // TODO 0: serialize queue when app gets killed by OS, deserialize it when the app is revived by OS
     private final DialogQueue dialogQueue = new DialogQueue();
 
     @Getter private DialogFragBase dialogShowingNow;
@@ -131,15 +130,16 @@ public class Dialogs {
             showDialogById(dialogId);
 
         } else if (showImmediately) {
+            // TU PRZERWAŁEM - nie działa dodawanie na początku kolejki
             ArrayDeque<String> deque = new ArrayDeque<>(dialogQueue);
             dialogQueue.clear();
             dialogQueue.add(dialogId);
             dialogQueue.addAll(deque);
-            setDialogQueue(dialogQueue.convertToString());
+            storeDialogQueue();
 
         } else {
             dialogQueue.add(dialogId);
-            setDialogQueue(dialogQueue.convertToString());
+            storeDialogQueue();
         }
     }
 
@@ -170,6 +170,7 @@ public class Dialogs {
             }
 
             String dialogId = dialogQueue.poll();
+            storeDialogQueue();
             showDialogById(dialogId);
         }
     }
@@ -192,7 +193,8 @@ public class Dialogs {
         // This is necessary for OS to reconstruct last seen dialog after the app had been
         // pushed to background, killed, and now is restored from recent-apps. OS must have
         // no-args constructor for this. This condition  forces inflating the dialog from
-        // its constructor based on savedInstanceState dialogId in DialogsInjector.
+        // its constructor based on dialogId saved in sharedPrefs, read back in Dialogs
+        // constructor and used in Dialogs.inject().
         DialogFragBase dialog = createDialog();
 
         dialogShowingNow = dialog;
@@ -217,6 +219,17 @@ public class Dialogs {
         return dialogShowingNow == null;
     }
 
+    public void storeDialogQueue() {
+        reqsStorage.setDialogQueue(dialogQueue.convertToString());
+    }
+
+    private void setDialogQueue(@Nullable String dialogQueueStr) {
+        if (dialogQueueStr == null)
+            return;
+
+        dialogQueue.restoreFromString(dialogQueueStr);
+    }
+
     /**
      * Creating and injecting dialogs
      */
@@ -236,16 +249,6 @@ public class Dialogs {
                 Integer.parseInt(dialogIdArr[2]) : null;
     }
 
-    public void storeDialogQueue() {
-        reqsStorage.setDialogQueue(dialogQueue.convertToString());
-    }
-
-    private void setDialogQueue(@Nullable String dialogQueueStr) {
-        if (dialogQueueStr == null)
-            return;
-
-        dialogQueue.restoreFromString(dialogQueueStr);
-    }
 
     private DialogFragBase createDialog() {
         try {

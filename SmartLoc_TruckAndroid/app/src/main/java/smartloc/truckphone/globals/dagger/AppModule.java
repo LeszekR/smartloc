@@ -26,6 +26,7 @@ import smartloc.truckphone.features.tracking.model.LocStorage;
 import smartloc.truckphone.features.tracking.model.PositionFactory;
 import smartloc.truckphone.globals.configuration.Config;
 import smartloc.truckphone.globals.utils.UtilsTime;
+import smartloc.truckphone.info.infoForPhoneUser.controller.Info;
 import smartloc.truckphone.info.infoForPhoneUser.controller.problems.ProblemFixer;
 import smartloc.truckphone.info.infoForPhoneUser.controller.reminders.Reminders;
 import smartloc.truckphone.info.infoForPhoneUser.view.dialogs.Dialogs;
@@ -132,8 +133,8 @@ public class AppModule {
 
     @Singleton
     @Provides
-    protected ProblemFixer provideProblemFixer(Main main, AppState appState) {
-        return new ProblemFixer(main, appState);
+    protected ProblemFixer provideProblemFixer(Main main, AppState appState, Info info) {
+        return new ProblemFixer(main, appState, info);
     }
 
     @Singleton
@@ -143,8 +144,9 @@ public class AppModule {
             @NonNull AppState appState,
             @NonNull LocTracker locTracker,
             @NonNull EventReport eventReport,
-            @NonNull LocStorage locStorage) {
-        return new LocActivator(main, appState, locTracker, eventReport, locStorage);
+            @NonNull LocStorage locStorage,
+            @NonNull Info info) {
+        return new LocActivator(main, appState, locTracker, eventReport, locStorage, info);
     }
 
     @Singleton
@@ -158,11 +160,12 @@ public class AppModule {
             @NonNull LocProvider locProvider,
             @NonNull PositionFactory positionFactory,
             @NonNull SchedulerMailbox schedulerMailbox,
-            @NonNull SchedulerPositionedWaitingRoom waitingRoom) {
+            @NonNull SchedulerPositionedWaitingRoom waitingRoom,
+            @NonNull Info info) {
 
         return new LocTracker(
                 main, config, utilsTime, appState, locStorage, locProvider,
-                positionFactory, schedulerMailbox, waitingRoom);
+                positionFactory, schedulerMailbox, waitingRoom, info);
     }
 
     @Singleton

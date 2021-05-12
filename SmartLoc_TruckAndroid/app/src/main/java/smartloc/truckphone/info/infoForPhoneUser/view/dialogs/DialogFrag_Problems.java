@@ -35,6 +35,7 @@ import static smartloc.truckphone.info.infoForPhoneUser.view.dialogs.DialogParam
  * <br>Implementation with <tt>null
  * messageAllFixedId</tt> will never show again.
  * <br><br>
+ *
  * @see Dialogs
  */
 public class DialogFrag_Problems extends DialogFragBase {
@@ -42,18 +43,18 @@ public class DialogFrag_Problems extends DialogFragBase {
     @NotNull protected final ProblemFixer problemFixer;
 
     /**
-     * Method of {@link Dialogs} which shows this dialog. It is then passed to 
-     * <tt>onClickListeners</tt> of the dialog {@link ProblemFixButton}s and they call it in their  
-     * {@link ProblemFixButton#fixOnClick()}. This way after fixing a problem this dialog comes back 
-     * for the user to fix next problem (unless all problems have been fixed and 
+     * Method of {@link Dialogs} which shows this dialog. It is then passed to
+     * <tt>onClickListeners</tt> of the dialog {@link ProblemFixButton}s and they call it in their
+     * {@link ProblemFixButton#fixOnClick()}. This way after fixing a problem this dialog comes back
+     * for the user to fix next problem (unless all problems have been fixed and
      * <tt>messageAllFixedId==null</tt>, when the dialog will not show again)
      */
     @Setter private Runnable parentDialogCall;
 
     /**
-     * Method of {@link AppState} that returns <tt>@Nullable ProblemArr</tt> with {@link EProblem}s 
-     * that this dialog is supposed to ask the user to get fixed. <br>By the time this dialog comes 
-     * to front of {@link Dialogs#dialogQueue} and its {@link DialogFragBase#showDialog()} is called 
+     * Method of {@link AppState} that returns <tt>@Nullable ProblemArr</tt> with {@link EProblem}s
+     * that this dialog is supposed to ask the user to get fixed. <br>By the time this dialog comes
+     * to front of {@link Dialogs#dialogQueue} and its {@link DialogFragBase#showDialog()} is called
      * it will call <tt>checkProblemArrCall.call()</tt> and:
      * <ul>
      * <li>if any of the problems persist - it wĄill show with message for <tt>messageFixProblemsId</tt>.
@@ -77,7 +78,9 @@ public class DialogFrag_Problems extends DialogFragBase {
      */
     @Setter protected Integer messageAllFixedId;
 
-    @Setter @Nullable protected ProblemArr problems = null;
+    @Setter
+    @Nullable
+    protected ProblemArr problems = null;
     private boolean isCancel;
 
     public DialogFrag_Problems() {
@@ -140,7 +143,6 @@ public class DialogFrag_Problems extends DialogFragBase {
             setMessage(view, getString(messageAllFixedId));
             view.findViewById(R.id.dialog_multi_fix_scrollview).getLayoutParams().height = 0;
             buttonYes.setText(getString(R.string.dialog_button_ok));
-//            buttonYes.setOnClickListener(null);
             setMyOnClickListener(buttonYes, null);
 
         } else {
@@ -163,8 +165,8 @@ public class DialogFrag_Problems extends DialogFragBase {
         // 2. This dialog also has to check problems when coming back to front after the user just
         // fixed one of problems under this dialog buttons (see constructor's javadoc here)
         //
-        if (problems == null)
-            refreshProblems();
+//        if (problems == null)
+        refreshProblems();
 
         if (problems == null && messageAllFixedId == null)
             dialogs.showNextDialog();

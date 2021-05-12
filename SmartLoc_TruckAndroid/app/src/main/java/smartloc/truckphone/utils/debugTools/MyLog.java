@@ -45,7 +45,7 @@ public final class MyLog {
 
     // PRIVATE
     //==============================================================================================
-    private static boolean check(String logTag) {
+    private static boolean check(@NotNull String logTag) {
         if (debugConf.get("Everything"))
             return true;
 

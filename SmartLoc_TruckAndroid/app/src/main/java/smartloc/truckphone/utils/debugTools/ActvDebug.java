@@ -121,6 +121,13 @@ public class ActvDebug extends BaseActivity {
 
     // DIALOGS
     // ============================================================================================
+    public void buttonRestoreAfterKill(View view) {
+        dialogs.askPhoneNo();
+        dialogs.locTrackerStart();
+        dialogs.cantCopyFromUnreadOrd();
+        dialogs.infoZeroCurrOrders();
+    }
+
     public void buttonAskReminders(View view) {
         dialogs.askReminders(makeProblemArr(
                 RODO_DENIED,
@@ -141,7 +148,7 @@ public class ActvDebug extends BaseActivity {
         ));
     }
 
-    public void buttonAskDoNotExitClick(View view) {
+        public void buttonAskDoNotExitClick(View view) {
         dialogs.askDoNotExit();
     }
 

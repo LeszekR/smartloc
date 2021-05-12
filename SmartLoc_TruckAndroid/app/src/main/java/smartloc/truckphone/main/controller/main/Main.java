@@ -489,6 +489,15 @@ public class Main extends Application implements Application.ActivityLifecycleCa
     }
 
     public void exitNoLocationSave() {
+
+        // Clean up dialog queue and last seen dialog - they are kept in storage for the app to
+        // restore them whey OS kills the app (or the user closes it from recent - what does not
+        // work since the app will restart immediately). If the user really exits the app via
+        // QuitSmartloc dialog - we want to clean up the dialogs.
+        reqsStorage.setDialogQueue(null);
+        reqsStorage.setDialogId(null);
+
+
 //        activity.finish();
 //        android.os.Process.killProcess(android.os.Process.myPid());
         //============= Added by Dominik on 05/07/2019 ==========================

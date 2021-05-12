@@ -4,6 +4,8 @@ import org.jetbrains.annotations.NotNull;
 
 import javax.inject.Singleton;
 
+import androidx.annotation.NonNull;
+import smartloc.truckphone.info.infoForPhoneUser.controller.Info;
 import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.truckphone.info.infoForPhoneUser.controller.problems.ProblemFixer;
 import smartloc.truckphone.main.controller.main.AppState;
@@ -18,8 +20,11 @@ public class SpyProblemFixer extends ProblemFixer {
 
     private final SpyAppState spyAppState;
 
-    public SpyProblemFixer(@NotNull Main main, @NotNull AppState testAppState) {
-        super(main, testAppState);
+    public SpyProblemFixer(
+            @NotNull Main main,
+            @NotNull AppState testAppState,
+            @NonNull Info info) {
+        super(main, testAppState, info);
         this.spyAppState = (SpyAppState) appState;
     }
 

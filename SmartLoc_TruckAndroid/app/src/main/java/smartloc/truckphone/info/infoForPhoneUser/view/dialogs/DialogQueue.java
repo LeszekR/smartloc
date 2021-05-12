@@ -7,7 +7,7 @@ import androidx.annotation.Nullable;
 
 class DialogQueue extends ConcurrentLinkedQueue<String> {
 
-    private final String SEPARATOR = "#";
+    public static final String DIALOG_QUEUE_SEPARATOR = "#";
 
     public DialogQueue() {
         super();
@@ -18,17 +18,17 @@ class DialogQueue extends ConcurrentLinkedQueue<String> {
             return null;
 
         StringBuilder sb = new StringBuilder();
-        while (size() > 0)
-            sb.append(SEPARATOR).append(poll());
+        for (String s : this)
+            sb.append(DIALOG_QUEUE_SEPARATOR).append(s);
 
-        return sb.substring(1).toString();
+        return sb.substring(1);
     }
 
     public void restoreFromString(@Nullable String dialogQueueStr) {
         if (dialogQueueStr == null)
             return;
 
-        final String[] dialogIds = dialogQueueStr.split(SEPARATOR);
+        final String[] dialogIds = dialogQueueStr.split(DIALOG_QUEUE_SEPARATOR);
         this.addAll(Arrays.asList(dialogIds));
     }
 }

@@ -66,21 +66,19 @@
                 android:layout_height="wrap_content"
                 android:orientation="horizontal">
                 <Button
-                    android:id="@+id/but_reminders"
                     style="@style/but_debug"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:layout_weight="1"
                     android:onClick="buttonAskReminders"
                     android:text="dialog:\nReminders" />
-<!--                <Button-->
-<!--                    android:id="@+id/but_info_server_status_ok"-->
-<!--                    style="@style/but_debug"-->
-<!--                    android:layout_width="match_parent"-->
-<!--                    android:layout_height="match_parent"-->
-<!--                    android:layout_weight="1"-->
-<!--                    android:onClick="buttonInfoServerStatusOk"-->
-<!--                    android:text="dialog:\nInfo Serv Status OK" />-->
+                <Button
+                    style="@style/but_debug"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:onClick="buttonRestoreAfterKill"
+                    android:text="dialog:\nRestore dialogs after APP KILLED" />
             </LinearLayout>
 
             <LinearLayout

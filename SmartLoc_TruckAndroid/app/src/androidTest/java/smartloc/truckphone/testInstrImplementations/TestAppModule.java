@@ -24,6 +24,7 @@ import smartloc.truckphone.features.tracking.model.PositionFactory;
 import smartloc.truckphone.globals.configuration.Config;
 import smartloc.truckphone.globals.dagger.AppModule;
 import smartloc.truckphone.globals.utils.UtilsTime;
+import smartloc.truckphone.info.infoForPhoneUser.controller.Info;
 import smartloc.truckphone.info.infoForPhoneUser.controller.problems.ProblemFixer;
 import smartloc.truckphone.info.infoForPhoneUser.controller.reminders.Reminders;
 import smartloc.truckphone.info.infoForPhoneUser.view.dialogs.Dialogs;
@@ -83,8 +84,10 @@ public class TestAppModule extends AppModule {
     @Override
     @Singleton
     @Provides
-    protected ProblemFixer provideProblemFixer(Main main, AppState appState) {
-        return spy(new SpyProblemFixer(main, appState));
+    protected ProblemFixer provideProblemFixer(@NonNull Main main,
+                                               @NonNull AppState appState,
+                                               @NonNull Info info) {
+        return spy(new SpyProblemFixer(main, appState, info));
     }
 
     @Override
@@ -94,8 +97,9 @@ public class TestAppModule extends AppModule {
                                                @NonNull AppState appState,
                                                @NonNull LocTracker locTracker,
                                                @NonNull EventReport eventReport,
-                                               @NonNull LocStorage locStorage) {
-        return spy(new LocActivator(main, appState, locTracker, eventReport, locStorage));
+                                               @NonNull LocStorage locStorage,
+                                               @NonNull Info info) {
+        return spy(new LocActivator(main, appState, locTracker, eventReport, locStorage, info));
     }
 
     @Override
@@ -132,10 +136,11 @@ public class TestAppModule extends AppModule {
                                            @NonNull LocProvider locProvider,
                                            @NonNull PositionFactory positionFactory,
                                            @NonNull SchedulerMailbox schedulerMailbox,
-                                           @NonNull SchedulerPositionedWaitingRoom waitingRoom) {
+                                           @NonNull SchedulerPositionedWaitingRoom waitingRoom,
+                                           @NonNull Info info) {
         return spy(new LocTracker(
                 main, config, utilsTime, appState, locStorage, locProvider,
-                positionFactory, schedulerMailbox, waitingRoom));
+                positionFactory, schedulerMailbox, waitingRoom, info));
     }
 
     @Override

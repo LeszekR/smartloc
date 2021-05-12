@@ -5,10 +5,7 @@ import org.jetbrains.annotations.NotNull;
 import javax.inject.Inject;
 import javax.inject.Singleton;
 
-import smartloc.truckphone.features.tracking.controller.LocActivator;
-import smartloc.truckphone.features.tracking.controller.LocTracker;
 import smartloc.truckphone.globals.components.problemList.ProblemArr;
-import smartloc.truckphone.info.infoForPhoneUser.controller.problems.ProblemFixer;
 import smartloc.truckphone.info.infoForPhoneUser.controller.reminders.Reminders;
 import smartloc.truckphone.info.infoForPhoneUser.view.dialogs.Dialogs;
 import smartloc.truckphone.info.infoForPhoneUser.view.notifications.Notifications;
@@ -33,20 +30,20 @@ public class Info {
             @NotNull AppState appState,
             @NotNull Dialogs dialogs,
             @NotNull Notifications notifications,
-            @NotNull Reminders reminders,
+            @NotNull Reminders reminders/*,
             @NotNull ProblemFixer problemFixer,
             @NotNull LocActivator locActivator,
-            @NotNull LocTracker locTracker) {
+            @NotNull LocTracker locTracker*/) {
 
         this.appState = appState;
         this.dialogs = dialogs;
         this.notifications = notifications;
         this.reminders = reminders;
 
-        // Circular dependencies - must be done out of Dagger DI
-        problemFixer.setInfo(this);
-        locActivator.setInfo(this);
-        locTracker.setInfo(this);
+//        // Circular dependencies - must be done out of Dagger DI
+//        problemFixer.setInfo(this);
+//        locActivator.setInfo(this);
+//        locTracker.setInfo(this);
     }
 
     // <= extends OBSERVABLE () {

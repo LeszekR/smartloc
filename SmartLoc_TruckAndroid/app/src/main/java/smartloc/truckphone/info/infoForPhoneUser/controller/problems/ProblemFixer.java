@@ -5,7 +5,6 @@ import android.content.Intent;
 import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
-import lombok.Setter;
 import smartloc.truckphone.exceptions.EProdException;
 import smartloc.truckphone.exceptions.MException;
 import smartloc.truckphone.features.messages.view.ActvMessages;
@@ -25,14 +24,17 @@ public class ProblemFixer {
 
     private final Main main;
     protected final AppState appState;
-    @Setter protected Info info;
+    protected final Info info;
+//    @Setter protected Info info;
 
 
     public ProblemFixer(
             @NonNull Main main,
-            @NonNull AppState appState) {
+            @NonNull AppState appState,
+            @NonNull Info info) {
         this.main = main;
         this.appState = appState;
+        this.info = info;
     }
 
     // PUBLIC
