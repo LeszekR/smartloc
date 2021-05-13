@@ -170,6 +170,14 @@ public class Main extends Application implements Application.ActivityLifecycleCa
          * {@link Dialogs#dialogQueue} in time before the app went to background and now need to
          * be shown as soon as the app comes back.
          */
+        // TU PRZERWAŁEM - after ActvDebug.Restore dialogs after APP KILLED comes to enableGallery
+        // and we go to back, kill the app, restore it from recent - then dialogs stop showing
+        // but are added to the dialogQueue - result: after stopping and restarting the app
+        // all saved dialogs start to show one by one
+        // FIXME (unfinished): Found cause of not showing next dialog when app got killed in back,
+        //  restored, first dialog nad null success message (so it did not show) and
+        //  Main.onActivityResumed() should call Dialogs.showRestoreDialog() - but it did not -
+        //  reason: dialogs.noDialogOnTop still have the dialog which dismissed itself
             MyLog.d(TAG, "+++> MAIN: BEFORE CALLING dialogs.showRestoredDialog()");
 //        if (appState.isComingFromBackground() /*&& dialogs.noDialogOnTop()*/ && appState.isAppVisible()) {
         if (appState.isComingFromBackground()) {
