@@ -202,10 +202,6 @@ public class DialogFrag_Problems extends DialogFragBase {
 
     @Override
     public void onStart() {
-        // TU PRZERWAŁEM - after ActvDebug.Restore dialogs after APP KILLED comes to enableGallery
-        // and we go to back, kill the app, restore it from recent - then dialogs stop showing
-        // but are added to the dialogQueue - result: after stopping and restarting the app
-        // all saved dialogs start to show one by one
         final int n = problems == null ? 0 : problems.size();
         MyLog.d(TAG, "==> onStart(), problems size: " + n  + ", messageAllFixedId: " + messageAllFixedId);
 
