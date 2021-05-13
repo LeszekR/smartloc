@@ -11,10 +11,14 @@ import androidx.fragment.app.FragmentActivity;
 import lombok.Getter;
 import smartloc.truckphone.info.infoForPhoneUser.controller.reminders.Reminders;
 import smartloc.truckphone.info.infoForPhoneUser.view.dialogs.Dialogs;
+import smartloc.truckphone.utils.debugTools.MyLog;
 
 
 @Singleton
 public class VisibilityChecker {
+
+
+    private final String TAG = getClass().getSimpleName();
 
     private int activityReferences = 0;
     private boolean isActivityChangingConfiguration = false;
@@ -25,6 +29,7 @@ public class VisibilityChecker {
 
     @Inject
     public VisibilityChecker() {
+        System.out.println( ">>>>> CRETED VisibilityChecker(): isGoneToBackground = " + isGoneToBackground);
     }
 
     public void startVisibility(@NotNull FragmentActivity activity) {
@@ -42,6 +47,7 @@ public class VisibilityChecker {
 
         activityReferences--;
         isGoneToBackground = true;
+        MyLog.d(TAG, ">>>>> stopVisibility(): isGoneToBackground = true, Activity: " + activity.getClass().getSimpleName());
     }
 
     /**
@@ -54,6 +60,7 @@ public class VisibilityChecker {
      * The flag will be set to <tt>true</tt> next time the app goes to background.
      */
     public boolean wasGoneToBackground() {
+        System.out.println(">>>>> wasGoneToBackground(): isGoneToBackground = " + isGoneToBackground);
         boolean comingBack = isGoneToBackground;
         isGoneToBackground = false;
         return comingBack;
