@@ -1,7 +1,9 @@
 package smartloc.truckphone.info.infoForPhoneUser.view.dialogs;
 
 import android.os.Bundle;
+import android.view.LayoutInflater;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.LinearLayout;
 
 import org.jetbrains.annotations.NotNull;
@@ -15,6 +17,7 @@ import smartloc.truckphone.globals.components.problemList.ProblemArr;
 import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.truckphone.info.infoForPhoneUser.controller.problems.ProblemFixer;
 import smartloc.truckphone.main.controller.main.AppState;
+import smartloc.truckphone.main.controller.main.Main;
 import smartloc.truckphone.utils.debugTools.DebugSettings;
 import smartloc.truckphone.utils.debugTools.MyLog;
 
@@ -86,9 +89,9 @@ public class DialogFrag_Problems extends DialogFragBase {
 
     public DialogFrag_Problems() {
         super();
-        MyLog.d(TAG, "===> NEW DialogFrag_Problems()");
         this.problemFixer = main.appGraph.problemFixer();
         dialogs.inject(this);
+        MyLog.d(TAG, "===> NEW DialogFrag_Problems() " + Main.getMainContext().getString(messageFixProblemsId));
     }
 
     @Override
@@ -169,25 +172,48 @@ public class DialogFrag_Problems extends DialogFragBase {
     }
 
     @Override
+    public void onCreate(Bundle savedInstanceState) {
+        MyLog.d(TAG, "==> onCreate()");
+        super.onCreate(savedInstanceState);
+    }
+    @Override
+    public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
+        MyLog.d(TAG, "==> onCreateView()");
+        return super.onCreateView(inflater, container, savedInstanceState);
+    }
+
+    @Override
+    public void onViewCreated(View view, Bundle savedInstanceState){
+        MyLog.d(TAG, "==> onViewCreated()");  // never called
+        super.onViewCreated(view, savedInstanceState);
+    }
+
+    @Override
+    public void onViewStateRestored(Bundle savedInstanceState) {
+        final int n = problems == null ? 0 : problems.size();
+        MyLog.d(TAG, "==> onViewStateRestored(), problems size: " + n + ", messageAllFixedId: " + messageAllFixedId);
+
+        super.onViewStateRestored(savedInstanceState);
+        if (problems == null && messageAllFixedId == null) {
+            MyLog.d(TAG, "==> onViewStateRestored() => DISMISS()");
+            dismiss();
+        }
+    }
+
+    @Override
     public void onStart() {
         // TU PRZERWAŁEM - after ActvDebug.Restore dialogs after APP KILLED comes to enableGallery
         // and we go to back, kill the app, restore it from recent - then dialogs stop showing
         // but are added to the dialogQueue - result: after stopping and restarting the app
         // all saved dialogs start to show one by one
-        super.onStart();
         final int n = problems == null ? 0 : problems.size();
         MyLog.d(TAG, "==> onStart(), problems size: " + n  + ", messageAllFixedId: " + messageAllFixedId);
-        if (problems == null && messageAllFixedId == null)
-            dismiss();
-    }
 
-    @Override
-    public void onViewStateRestored(Bundle savedInstanceState) {
-        super.onViewStateRestored(savedInstanceState);
-        final int n = problems == null ? 0 : problems.size();
-        MyLog.d(TAG, "==> onViewStateRestored(), problems size: " + n + ", messageAllFixedId: " + messageAllFixedId);
-        if (problems == null && messageAllFixedId == null)
+        super.onStart();
+        if (problems == null && messageAllFixedId == null){
+            MyLog.d(TAG, "==> onStart() => DISMISS()");
             dismiss();
+        }
     }
 
     @Override

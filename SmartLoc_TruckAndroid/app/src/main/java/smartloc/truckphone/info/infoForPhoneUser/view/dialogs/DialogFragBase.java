@@ -154,6 +154,7 @@ abstract class DialogFragBase extends DialogFragment {
 
     @Override
     public void onDetach() {
+        MyLog.d(TAG, "***> DIALOG_FRAG_BASE: onDetach()");
         super.onDetach();
         dialogs.showNextDialog();
     }
@@ -214,12 +215,12 @@ abstract class DialogFragBase extends DialogFragment {
      * </ul>
      */
     public void showDialog() {
-        MyLog.d(TAG, "===> DIALOG_FRAG_BASE: showDialog()");
+        MyLog.d(TAG, "***> DIALOG_FRAG_BASE: showDialog() : isAppVisible() = " + appState.isAppVisible());
 
         if (!appState.isAppVisible())
             return;
 
-        MyLog.d(TAG, "===> DIALOG_FRAG_BASE: calling super.show()");
+        MyLog.d(TAG, "***> DIALOG_FRAG_BASE: calling super.show()");
         super.show(
                 appState.getCurrActivity().getSupportFragmentManager(),
                 this.getClass().getSimpleName());
