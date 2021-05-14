@@ -1,11 +1,8 @@
 package smartloc.truckphone.info.infoForPhoneUser.view.dialogs;
 
-import android.app.Dialog;
 import android.content.Context;
 import android.os.Bundle;
-import android.view.LayoutInflater;
 import android.view.View;
-import android.view.ViewGroup;
 import android.widget.LinearLayout;
 
 import org.jetbrains.annotations.NotNull;
@@ -13,7 +10,6 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.concurrent.Callable;
 
-import androidx.annotation.NonNull;
 import lombok.Setter;
 import smartloc.truckphone.R;
 import smartloc.truckphone.globals.components.problemList.ProblemArr;
@@ -100,7 +96,7 @@ public class DialogFrag_Problems extends DialogFragBase {
 
     @Override
     public boolean dropWaitingBrothers() {
-        return problems == null;
+        return noProblems();
     }
 
     @Override
@@ -148,12 +144,14 @@ public class DialogFrag_Problems extends DialogFragBase {
             return;
 
         // here problems have just been refreshed in showDialog()
-        if (problems == null || DebugSettings.NO_PROBLEMS) {
+        if (noProblems() || DebugSettings.NO_PROBLEMS) {
 
             // This case must never happen - if problems=null and messageAllFixedId=null
-            // then in onAttach() the dialog should be dismissed and never show
+            // then in onAttach() the isDismis=true should be set - resulting in prepViewCustom()
+            // return prior to this line and then the whole dialog being dismissed in onStart().
             assert messageAllFixedId != null;
 
+            setMessage(view, getString(messageAllFixedId));
             view.findViewById(R.id.dialog_multi_fix_scrollview).getLayoutParams().height = 0;
             buttonYes.setText(getString(R.string.dialog_button_ok));
             setMyOnClickListener(buttonYes, null);
@@ -251,10 +249,14 @@ public class DialogFrag_Problems extends DialogFragBase {
 //        if (problems == null)
         refreshProblems();
 
-        if (problems == null && messageAllFixedId == null)
+        if (noProblems() && messageAllFixedId == null)
             isDismiss = true;
         else
             isCancel = false;
+    }
+
+    private boolean noProblems() {
+        return problems == null || DebugSettings.NO_PROBLEMS;
     }
 
     @Override
@@ -270,56 +272,52 @@ public class DialogFrag_Problems extends DialogFragBase {
         // making it show again right after the fix-dialog.
         // I will with show either new list of problems, or success message, or not show at all -
         // depending on DialogFrag_Problems implementation)
-        if (problems != null && !isCancel)
+        if (!noProblems() && !isCancel)
             parentDialogCall.run();
     }
 
-    @Override
-    public void onCreate(Bundle savedInstanceState) {
-        MyLog.d(TAG, "3 ==> DialogFrag_Problems.onCreate()");
-        super.onCreate(savedInstanceState);
-    }
-
-    @NotNull
-    @Override
-    public Dialog onCreateDialog(Bundle savedInstanceState) {
-        MyLog.d(TAG, "==> onCreateDialog()");
-        return super.onCreateDialog(savedInstanceState);
-    }
-
-    @Override
-    public View onCreateView(@NotNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
-        MyLog.d(TAG, "==> onCreateView()");
-        return super.onCreateView(inflater, container, savedInstanceState);
-    }
-
-    @Override
-    public void onActivityCreated(Bundle savedInstanceState) {
-        MyLog.d(TAG, "==> onActivityCreated()");
-        super.onActivityCreated(savedInstanceState);
-    }
-    
-    @Override
-    public void onViewCreated(View view, Bundle savedInstanceState){
-        MyLog.d(TAG, "==> onViewCreated()");  // never called
-        super.onViewCreated(view, savedInstanceState);
-    }
-
-    @Override
-    public void onViewStateRestored(Bundle savedInstanceState) {
-        final int n = problems == null ? 0 : problems.size();
-        MyLog.d(TAG, "==> onViewStateRestored(), problems size: " + n + ", messageAllFixedId: " + messageAllFixedId);
-
-        super.onViewStateRestored(savedInstanceState);
-        if (problems == null && messageAllFixedId == null) {
-            MyLog.d(TAG, "==> onViewStateRestored() => DISMISS()");
-            dismiss();
-        }
-    }
+//    @Override
+//    public void onCreate(Bundle savedInstanceState) {
+//        MyLog.d(TAG, "3 ==> DialogFrag_Problems.onCreate()");
+//        super.onCreate(savedInstanceState);
+//    }
+//
+//    @NotNull
+//    @Override
+//    public Dialog onCreateDialog(Bundle savedInstanceState) {
+//        MyLog.d(TAG, "==> onCreateDialog()");
+//        return super.onCreateDialog(savedInstanceState);
+//    }
+//
+//    @Override
+//    public View onCreateView(@NotNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
+//        MyLog.d(TAG, "==> onCreateView()");
+//        return super.onCreateView(inflater, container, savedInstanceState);
+//    }
+//
+//    @Override
+//    public void onActivityCreated(Bundle savedInstanceState) {
+//        MyLog.d(TAG, "==> onActivityCreated()");
+//        super.onActivityCreated(savedInstanceState);
+//    }
+//
+//    @Override
+//    public void onViewCreated(View view, Bundle savedInstanceState){
+//        MyLog.d(TAG, "==> onViewCreated()");  // never called
+//        super.onViewCreated(view, savedInstanceState);
+//    }
+//
+//    @Override
+//    public void onViewStateRestored(Bundle savedInstanceState) {
+//        final int n = problems == null ? 0 : problems.size();
+//        MyLog.d(TAG, "==> onViewStateRestored(), problems size: " + n + ", messageAllFixedId: " + messageAllFixedId);
+//
+//        super.onViewStateRestored(savedInstanceState);
+//    }
 
     @Override
     public void onStart() {
-        final int n = problems == null ? 0 : problems.size();
+        final int n = noProblems() ? 0 : problems.size();
         MyLog.d(TAG, "4 ==> DialogFrag_Problems.onStart(), problems size: " + n  + ", messageAllFixedId: " + messageAllFixedId);
 
         super.onStart();
@@ -330,42 +328,40 @@ public class DialogFrag_Problems extends DialogFragBase {
         }
     }
 
-    @Override
-    public void onResume() {
-        MyLog.d(TAG, "==> onResume()");
-        super.onResume();
-    }
-
-    // ...........................................................
-    @Override
-    public void onPause() {
-        MyLog.d(TAG, "==> onPause()");
-        super.onPause();
-    }
-
-    @Override
-    public void onStop() {
-        MyLog.d(TAG, "==> onStop()");
-        super.onStop();
-    }
-
-    @Override
-    public void onSaveInstanceState(@NonNull android.os.Bundle outState) {
-        MyLog.d(TAG, "==> onSaveInstanceState()");
-        super.onSaveInstanceState(outState);
-    }
-
-    @Override
-    public void onDestroyView() {
-        MyLog.d(TAG, "==> onDestroyView()");
-        super.onDestroyView();
-    }
-
-    @Override
-    public void onDestroy() {
-        MyLog.d(TAG, "==> onDestroy()");
-        super.onDestroy();
-    }
-
-
+//    @Override
+//    public void onResume() {
+//        MyLog.d(TAG, "==> onResume()");
+//        super.onResume();
+//    }
+//
+//    // ...........................................................
+//    @Override
+//    public void onPause() {
+//        MyLog.d(TAG, "==> onPause()");
+//        super.onPause();
+//    }
+//
+//    @Override
+//    public void onStop() {
+//        MyLog.d(TAG, "==> onStop()");
+//        super.onStop();
+//    }
+//
+//    @Override
+//    public void onSaveInstanceState(@NonNull android.os.Bundle outState) {
+//        MyLog.d(TAG, "==> onSaveInstanceState()");
+//        super.onSaveInstanceState(outState);
+//    }
+//
+//    @Override
+//    public void onDestroyView() {
+//        MyLog.d(TAG, "==> onDestroyView()");
+//        super.onDestroyView();
+//    }
+//
+//    @Override
+//    public void onDestroy() {
+//        MyLog.d(TAG, "==> onDestroy()");
+//        super.onDestroy();
+//    }
 }
