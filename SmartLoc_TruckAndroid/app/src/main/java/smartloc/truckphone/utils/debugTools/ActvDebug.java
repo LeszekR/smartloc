@@ -119,6 +119,9 @@ public class ActvDebug extends BaseActivity {
     public void buttonRestoreAfterKill(View view) {
         DebugSettings.DEBUG_SESSION = true;
 
+        // TU PRZERWAŁEM - TODO check app to back, kill, restore from recent - on dialog with
+        //                   messageAllFixedId = null !!
+
         // SCHEDULED AT QUEUE FRONT
         // first dialog when dialogQueue empty - is always shown immediately
         /* 1 */ dialogs.askPhoneNo();
