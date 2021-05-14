@@ -3,9 +3,12 @@ package smartloc.truckphone.info.infoForPhoneUser.view.dialogs;
 import org.junit.Ignore;
 import org.junit.Test;
 
+import java.io.IOException;
+
 import smartloc.truckphone.exceptions.MException;
 import smartloc.truckphone.testInstrImplementations.TestBaseUiAuto;
 import smartloc.truckphone.utils.EInstrTestException;
+import smartloc.truckphone.utils.InstrTestUtils;
 
 public class DialogsTest_KillAppAndReturn extends TestBaseUiAuto {
 
@@ -15,10 +18,12 @@ public class DialogsTest_KillAppAndReturn extends TestBaseUiAuto {
 
 
     // APP RETURNING FROM OS OR RECENTS KILL SHOWS LAST AND ALL SCHEDULED DIALOGS
-    @Ignore("Can't kill app in mid-test - test framework crashes then")
+//    @Ignore("Can't kill app in mid-test - test framework crashes then")
     @Test
-    public void r48_withAnyDialogOnTop__whenAppBackKilledReturns__showsLastDialog() {
-        throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
+    public void r48_withAnyDialogOnTop__whenAppBackKilledReturns__showsLastDialog() throws IOException {
+//        launchApp();
+        InstrTestUtils.killApp();
+//        throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
     }
 
     @Ignore("Can't kill app in mid-test - test framework crashes then")

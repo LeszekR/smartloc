@@ -121,28 +121,28 @@ public class ActvDebug extends BaseActivity {
 
         // SCHEDULED AT QUEUE FRONT
         // first dialog when dialogQueue empty - is always shown immediately
-//        /* 1 */ dialogs.askPhoneNo();
+        /* 1 */ dialogs.askPhoneNo();
         // ---------------------------
-//        /* 9 */ dialogs.locTrackerStart();
-//        /* 8 */ dialogs.cantCopyFromUnreadOrd();
-//        /* 7 */ dialogs.infoZeroCurrOrders();
-//        /* 6 */ dialogs.askDoExit();
-//        /* 5 */ dialogs.askDoNotExit();
-//        /* 4 */ dialogs.locTrackerStop();
-//        /* 3 */ dialogs.askEnableTracking(true, R.string.dialog_enable_tracking_on_but_doesnt_work, R.string.dialog_enable_tracking_all_fixed);
-//        /* 2 */ dialogs.askRodo();
+        /* 9 */ dialogs.locTrackerStart();
+        /* 8 */ dialogs.cantCopyFromUnreadOrd();
+        /* 7 */ dialogs.infoZeroCurrOrders();
+        /* 6 */ dialogs.askDoExit();
+        /* 5 */ dialogs.askDoNotExit();
+        /* 4 */ dialogs.locTrackerStop();
+        /* 3 */ dialogs.askEnableTracking(true, R.string.dialog_enable_tracking_on_but_doesnt_work, R.string.dialog_enable_tracking_all_fixed);
+        /* 2 */ dialogs.askRodo();
 
         // SCHEDULED AT QUEUE END
-//        /* 100 */ dialogs.askInstallGoogle();
-//        /* 100 */ dialogs.askTurnOnGoogle();
-//        /* 100 */ dialogs.askPermissionsAll();
-//        /* 100 */ dialogs.showAuthProgres();
-//        /* 100 */ dialogs.infoServerStatus();
+        /* 100 */ dialogs.askInstallGoogle();
+        /* 100 */ dialogs.askTurnOnGoogle();
+        /* 100 */ dialogs.askPermissionsAll();
+        /* 100 */ dialogs.showAuthProgres();
+        /* 100 */ dialogs.infoServerStatus();
         /* 100 */ dialogs.askEnableNetwork();
-//        /* 100 */ dialogs.askEnableCamera();
+        /* 100 */ dialogs.askEnableCamera();
         /* 100 */ dialogs.askEnableGallery();
         /* 100 */ dialogs.askEnableAuth();
-//        /* 100 */ dialogs.askEnableTracking(false, R.string.dialog_enable_tracking_wont_start_until_fix, R.string.dialog_enable_tracking_all_fixed);
+        /* 100 */ dialogs.askEnableTracking(false, R.string.dialog_enable_tracking_wont_start_until_fix, R.string.dialog_enable_tracking_all_fixed);
     }
 
     public void buttonAskReminders(View view) {
