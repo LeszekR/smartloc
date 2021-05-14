@@ -137,6 +137,7 @@ public class Main extends Application implements Application.ActivityLifecycleCa
         registerActivityLifecycleCallbacks(this);
         init();
         MyLog.i(TAG, "====> APPLICATION INSTANCE CREATED");
+        MyLog.d(TAG, "1 ==> Main.onCreate()");
     }
 
 
@@ -160,7 +161,7 @@ public class Main extends Application implements Application.ActivityLifecycleCa
     }
 
     public void onActivityResumed(@NotNull Activity activity) {
-//        MyLog.d(TAG, "===> Main.onActivityResumed()");
+        MyLog.d(TAG, "8 ==> Main.onActivityResumed()");
 
         visibilityChecker.startVisibility((FragmentActivity) activity);
 
@@ -174,13 +175,10 @@ public class Main extends Application implements Application.ActivityLifecycleCa
         // and we go to back, kill the app, restore it from recent - then dialogs stop showing
         // but are added to the dialogQueue - result: after stopping and restarting the app
         // all saved dialogs start to show one by one
-        // FIXME (unfinished): Found cause of not showing next dialog when app got killed in back,
-        //  restored, first dialog nad null success message (so it did not show) and
-        //  Main.onActivityResumed() should call Dialogs.showRestoreDialog() - but it did not -
-        //  reason: dialogs.noDialogOnTop still have the dialog which dismissed itself
             MyLog.d(TAG, "+++> MAIN: BEFORE CALLING dialogs.showRestoredDialog()");
 //        if (appState.isComingFromBackground() /*&& dialogs.noDialogOnTop()*/ && appState.isAppVisible()) {
-        if (appState.isComingFromBackground()) {
+//        if (appState.isComingFromBackground()) {
+        if (appState.isComingFromBackground() && dialogs.noDialogOnTop()) {
             MyLog.d(TAG, "+++> MAIN: ACTUALLY CALLING dialogs.showRestoredDialog()");
             dialogs.showRestoredDialog();
         }

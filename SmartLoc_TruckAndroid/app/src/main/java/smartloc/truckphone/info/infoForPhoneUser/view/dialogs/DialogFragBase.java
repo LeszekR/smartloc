@@ -2,6 +2,7 @@ package smartloc.truckphone.info.infoForPhoneUser.view.dialogs;
 
 import android.app.AlertDialog;
 import android.app.Dialog;
+import android.content.Context;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -153,10 +154,25 @@ abstract class DialogFragBase extends DialogFragment {
     }
 
     @Override
+    public void onAttach(@NotNull Context context) {
+        super.onAttach(context);
+        dialogs.setDialogShowingNow(this);
+    }
+
+    @Override
     public void onDetach() {
         MyLog.d(TAG, "***> DIALOG_FRAG_BASE: onDetach()");
         super.onDetach();
-        dialogs.showNextDialog();
+
+        // If app was killed by OS and some dialog was on top at that moment, and now the app
+        // is being restored from recent-apps, and the dialog will not show (e.g. it is
+        // DialogFrag_Problems with messageAllFixedId=null, or DialogFrag_ProgressAuth while
+        // auth is already done) => then the dialog instead of showing will call
+        // Dialogs.showNextDialog() => but at this moment the app is not visible, what will
+        // result in NOT SHOWING the next dialog if we poll it from dialogQueue and
+        // call its DialogFragBase.showDialog()
+        if (appState.isAppVisible())
+            dialogs.showNextDialog();
     }
 
     private void prepViewButtons(@NotNull View view, @NotNull DialogParams dialogParams) {

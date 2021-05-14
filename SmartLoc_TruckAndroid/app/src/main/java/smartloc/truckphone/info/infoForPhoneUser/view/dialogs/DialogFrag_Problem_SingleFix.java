@@ -6,9 +6,9 @@ import android.view.View;
 import org.jetbrains.annotations.NotNull;
 
 import lombok.Setter;
+import smartloc.truckphone.R;
 import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.truckphone.info.infoForPhoneUser.controller.problems.ProblemFixer;
-import smartloc.truckphone.R;
 import smartloc.truckphone.utils.debugTools.DebugSettings;
 
 import static smartloc.truckphone.info.infoForPhoneUser.view.dialogs.DialogParams.addButton;
@@ -59,19 +59,45 @@ public class DialogFrag_Problem_SingleFix extends DialogFragBase {
                 .build();
     }
 
+//    @Override
+//    public void showDialog() {
+////        boolean shouldShow = !isProblemFixed();
+////
+////        if (!shouldShow && !DebugSettings.DEBUG_SESSION)
+////            // The problem no longer persists - do not show the dialog
+////            // and instead immediately call next dialog from Dialogs.dialogQueue
+////            dialogs.showNextDialog();
+////
+////        else
+//            // the problem persists - show the dialog, then
+//            // dialogs.showNextDialog() will be called in onDestroy()
+//            super.showDialog();
+//    }
+
+//    @Override
+//    public void onAttach(@NotNull Context context) {
+//        super.onAttach(context);
+//
+//        boolean shouldShow = !isProblemFixed();
+//
+//        if (!shouldShow && !DebugSettings.DEBUG_SESSION)
+//            // The problem no longer persists - do not show the dialog
+//            // and instead immediately call next dialog from Dialogs.dialogQueue
+//            // this will call onDetach() where Dialogs.showNextDialog() is called
+//            dismiss();
+//    }
+
     @Override
-    public void showDialog() {
+    public void onStart() {
+        super.onStart();
+
         boolean shouldShow = !isProblemFixed();
 
         if (!shouldShow && !DebugSettings.DEBUG_SESSION)
             // The problem no longer persists - do not show the dialog
             // and instead immediately call next dialog from Dialogs.dialogQueue
-            dialogs.showNextDialog();
-
-        else
-            // the problem persists - show the dialog, then
-            // dialogs.showNextDialog() will be called in onDestroy()
-            super.showDialog();
+            // this will call onDetach() where Dialogs.showNextDialog() is called
+            dismiss();
     }
 
     private boolean isProblemFixed() {
