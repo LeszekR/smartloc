@@ -1,5 +1,7 @@
 package smartloc.truckphone.info.infoForPhoneUser.view.dialogs;
 
+import android.app.Dialog;
+import android.content.Context;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -11,13 +13,13 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.concurrent.Callable;
 
+import androidx.annotation.NonNull;
 import lombok.Setter;
 import smartloc.truckphone.R;
 import smartloc.truckphone.globals.components.problemList.ProblemArr;
 import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.truckphone.info.infoForPhoneUser.controller.problems.ProblemFixer;
 import smartloc.truckphone.main.controller.main.AppState;
-import smartloc.truckphone.main.controller.main.Main;
 import smartloc.truckphone.utils.debugTools.DebugSettings;
 import smartloc.truckphone.utils.debugTools.MyLog;
 
@@ -86,12 +88,14 @@ public class DialogFrag_Problems extends DialogFragBase {
     @Nullable
     protected ProblemArr problems = null;
     private boolean isCancel;
+    private boolean isDismiss = false;
 
     public DialogFrag_Problems() {
         super();
         this.problemFixer = main.appGraph.problemFixer();
+        MyLog.d(TAG, "===> CONSTRUCTOR()");
         dialogs.inject(this);
-        MyLog.d(TAG, "===> NEW DialogFrag_Problems() " + Main.getMainContext().getString(messageFixProblemsId));
+//        MyLog.d(TAG, "===> CONSTRUCTOR() " + main.getString(messageFixProblemsId).substring(0,80));
     }
 
     @Override
@@ -140,21 +144,15 @@ public class DialogFrag_Problems extends DialogFragBase {
 
         MyLog.d(TAG, "==> DIALOG_FRAG_PROBLEMS.prepViewCustom()");
 
+        if (isDismiss)
+            return;
+
         // here problems have just been refreshed in showDialog()
         if (problems == null || DebugSettings.NO_PROBLEMS) {
 
-            // Although showDialog() here never shows this dialog if problems==null and
-            // messageAllFixedId==null still it will be constructed by OS in case the app got
-            // killed and OS is reviving it now.
-            // For that case, when messageAllFixedId==null we need to skip
-//            if (messageAllFixedId == null) {
-//                MyLog.d(TAG, "==> messageAllFixedId = null");
-//                dismiss();
-//                return;
-//            }
-//            assert messageAllFixedId != null;
-
-            setMessage(view, messageAllFixedId == null ? "" : getString(messageAllFixedId));
+            // This case must never happen - if problems=null and messageAllFixedId=null
+            // then in onAttach() the dialog should be dismissed and never show
+            assert messageAllFixedId != null;
 
             view.findViewById(R.id.dialog_multi_fix_scrollview).getLayoutParams().height = 0;
             buttonYes.setText(getString(R.string.dialog_button_ok));
@@ -171,68 +169,27 @@ public class DialogFrag_Problems extends DialogFragBase {
         }
     }
 
-    @Override
-    public void onCreate(Bundle savedInstanceState) {
-        MyLog.d(TAG, "==> onCreate()");
-        super.onCreate(savedInstanceState);
-    }
-    @Override
-    public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
-        MyLog.d(TAG, "==> onCreateView()");
-        return super.onCreateView(inflater, container, savedInstanceState);
-    }
-
-    @Override
-    public void onViewCreated(View view, Bundle savedInstanceState){
-        MyLog.d(TAG, "==> onViewCreated()");  // never called
-        super.onViewCreated(view, savedInstanceState);
-    }
-
-    @Override
-    public void onViewStateRestored(Bundle savedInstanceState) {
-        final int n = problems == null ? 0 : problems.size();
-        MyLog.d(TAG, "==> onViewStateRestored(), problems size: " + n + ", messageAllFixedId: " + messageAllFixedId);
-
-        super.onViewStateRestored(savedInstanceState);
-        if (problems == null && messageAllFixedId == null) {
-            MyLog.d(TAG, "==> onViewStateRestored() => DISMISS()");
-            dismiss();
-        }
-    }
-
-    @Override
-    public void onStart() {
-        final int n = problems == null ? 0 : problems.size();
-        MyLog.d(TAG, "==> onStart(), problems size: " + n  + ", messageAllFixedId: " + messageAllFixedId);
-
-        super.onStart();
-        if (problems == null && messageAllFixedId == null){
-            MyLog.d(TAG, "==> onStart() => DISMISS()");
-            dismiss();
-        }
-    }
-
-    @Override
-    public void showDialog() {
-        MyLog.d(TAG, "==> DIALOG_FRAG_PROBLEMS: showDialog()");
-        // 1. problems == null when this dialog has had to wait in Dialogs.dialogQueue. I such a
-        // case before it shows it must check the problems again, since the problem list may have
-        // changed or even no problems may be left unfixed.
-        //
-        // 2. This dialog also has to check problems when coming back to front after the user just
-        // fixed one of problems under this dialog buttons (see constructor's javadoc here)
-        //
-//        if (problems == null)
-        refreshProblems();
-
-        if (problems == null && messageAllFixedId == null)
-            dialogs.showNextDialog();
-
-        else {
-            isCancel = false;
-            super.showDialog();
-        }
-    }
+//    @Override
+//    public void showDialog() {
+////        MyLog.d(TAG, "==> DIALOG_FRAG_PROBLEMS: showDialog()");
+////        // 1. problems == null when this dialog has had to wait in Dialogs.dialogQueue. I such a
+////        // case before it shows it must check the problems again, since the problem list may have
+////        // changed or even no problems may be left unfixed.
+////        //
+////        // 2. This dialog also has to check problems when coming back to front after the user just
+////        // fixed one of problems under this dialog buttons (see constructor's javadoc here)
+////        //
+//////        if (problems == null)
+////        refreshProblems();
+////
+////        if (problems == null && messageAllFixedId == null)
+////            dialogs.showNextDialog();
+////
+////        else {
+////            isCancel = false;
+//            super.showDialog();
+////        }
+//    }
 
     /**
      * Fixes the problem and brings back this dialog to front:
@@ -259,8 +216,51 @@ public class DialogFrag_Problems extends DialogFragBase {
         dismiss();
     }
 
+    private void refreshProblems() {
+        try {
+            problems = checkProblemArrCall.call();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    private void butCancelOnClick() {
+        isCancel = true;
+    }
+
+
+    // =============================================================================================
+    @Override
+    public void onAttach(@NotNull Context context) {
+        MyLog.d(TAG, "==> onAttach()");
+        super.onAttach(context);
+
+        // This is the first lifecycle hook called after the app was pushed to background, killed by OS,
+        // and now is being restored from recent-apps. In such a case Android OS skips method
+        // show() exposed for devs and goes straight to constructor => hence our logic preventing the
+        // dialog from show if such is the need must be located in onAttach() or onCreate() - or
+        // other lifecycle-hooks that come later if they are called by Android in such scenario.
+
+        // 1. problems == null when this dialog has had to wait in Dialogs.dialogQueue. I such a
+        // case before it shows it must check the problems again, since the problem list may have
+        // changed or even no problems may be left unfixed.
+        //
+        // 2. This dialog also has to check problems when coming back to front after the user just
+        // fixed one of problems under this dialog buttons (see constructor's javadoc here)
+        //
+//        if (problems == null)
+        refreshProblems();
+
+        if (problems == null && messageAllFixedId == null)
+            isDismiss = true;
+        else
+            isCancel = false;
+    }
+
     @Override
     public void onDetach() {
+        MyLog.d(TAG, "5 ==> DialogFrag_Problems.onDetach()");
+
         // this will trigger Dialogs.showNextDialog() - here fix-dialog will show
         super.onDetach();
 
@@ -274,15 +274,98 @@ public class DialogFrag_Problems extends DialogFragBase {
             parentDialogCall.run();
     }
 
-    private void refreshProblems() {
-        try {
-            problems = checkProblemArrCall.call();
-        } catch (Exception e) {
-            e.printStackTrace();
+    @Override
+    public void onCreate(Bundle savedInstanceState) {
+        MyLog.d(TAG, "3 ==> DialogFrag_Problems.onCreate()");
+        super.onCreate(savedInstanceState);
+    }
+
+    @NotNull
+    @Override
+    public Dialog onCreateDialog(Bundle savedInstanceState) {
+        MyLog.d(TAG, "==> onCreateDialog()");
+        return super.onCreateDialog(savedInstanceState);
+    }
+
+    @Override
+    public View onCreateView(@NotNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
+        MyLog.d(TAG, "==> onCreateView()");
+        return super.onCreateView(inflater, container, savedInstanceState);
+    }
+
+    @Override
+    public void onActivityCreated(Bundle savedInstanceState) {
+        MyLog.d(TAG, "==> onActivityCreated()");
+        super.onActivityCreated(savedInstanceState);
+    }
+    
+    @Override
+    public void onViewCreated(View view, Bundle savedInstanceState){
+        MyLog.d(TAG, "==> onViewCreated()");  // never called
+        super.onViewCreated(view, savedInstanceState);
+    }
+
+    @Override
+    public void onViewStateRestored(Bundle savedInstanceState) {
+        final int n = problems == null ? 0 : problems.size();
+        MyLog.d(TAG, "==> onViewStateRestored(), problems size: " + n + ", messageAllFixedId: " + messageAllFixedId);
+
+        super.onViewStateRestored(savedInstanceState);
+        if (problems == null && messageAllFixedId == null) {
+            MyLog.d(TAG, "==> onViewStateRestored() => DISMISS()");
+            dismiss();
         }
     }
 
-    private void butCancelOnClick() {
-        isCancel = true;
+    @Override
+    public void onStart() {
+        final int n = problems == null ? 0 : problems.size();
+        MyLog.d(TAG, "4 ==> DialogFrag_Problems.onStart(), problems size: " + n  + ", messageAllFixedId: " + messageAllFixedId);
+
+        super.onStart();
+
+        if (isDismiss) {
+            MyLog.d(TAG, "==> onStart() => DISMISS()");
+            dismiss();
+        }
     }
+
+    @Override
+    public void onResume() {
+        MyLog.d(TAG, "==> onResume()");
+        super.onResume();
+    }
+
+    // ...........................................................
+    @Override
+    public void onPause() {
+        MyLog.d(TAG, "==> onPause()");
+        super.onPause();
+    }
+
+    @Override
+    public void onStop() {
+        MyLog.d(TAG, "==> onStop()");
+        super.onStop();
+    }
+
+    @Override
+    public void onSaveInstanceState(@NonNull android.os.Bundle outState) {
+        MyLog.d(TAG, "==> onSaveInstanceState()");
+        super.onSaveInstanceState(outState);
+    }
+
+    @Override
+    public void onDestroyView() {
+        MyLog.d(TAG, "==> onDestroyView()");
+        super.onDestroyView();
+    }
+
+    @Override
+    public void onDestroy() {
+        MyLog.d(TAG, "==> onDestroy()");
+        super.onDestroy();
+    }
+
+
 }

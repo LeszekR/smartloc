@@ -19,6 +19,7 @@ import smartloc.truckphone.info.infoForPhoneUser.controller.Info;
 import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.truckphone.main.controller.main.AppState;
 import smartloc.truckphone.main.model.ReqsStorage;
+import smartloc.truckphone.utils.debugTools.MyLog;
 
 import static smartloc.truckphone.globals.utils.UtilStatic.isStringNumeric;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.GOOGLE_MISSING;
@@ -110,8 +111,7 @@ public class Dialogs {
 
         // When the app gets killed by OS and restored from recent-apps we must first set
         // last dialog's params here. Otherwise, if the dialog requires injection and was showing
-        // while the app was in background and got killed, and now is being restored - it will get
-        // null params for its injection here in inject() (called from the dialog's constructor).
+        // while the app was in background and got killed, and now is being restored - it will get        // null params for its injection here in inject() (called from the dialog's constructor).
 //        System.out.println("===> CREATING DIALOGS: setDialogQueue(), setDialogId()");
         setDialogQueue(reqsStorage.getDialogQueue());
         setDialogId(reqsStorage.getDialogId());
@@ -158,18 +158,15 @@ public class Dialogs {
      * @see DialogFrag_Problem_SingleFix#DialogFrag_Problem_SingleFix()
      */
     public synchronized void showNextDialog() {
+        MyLog.d(TAG, "6 ==> Dialogs.showNextDialog()");
+
+        if (dialogShowingNow != null && dialogShowingNow.dropWaitingBrothers())
+            dropDialog(dialogShowingNow.brothersId());
+
         if (dialogQueue.isEmpty())
             saveCurrentDialog(null, null);
 
         else {
-            if (dialogShowingNow != null && dialogShowingNow.dropWaitingBrothers())
-                dropDialog(dialogShowingNow.brothersId());
-
-            if (dialogQueue.isEmpty()) {
-                dialogShowingNow = null;
-                return;
-            }
-
             String dialogId = dialogQueue.poll();
             storeDialogQueue();
             showDialogById(dialogId);
@@ -193,10 +190,8 @@ public class Dialogs {
      * </ul>
      */
     public void showRestoredDialog() {
+        MyLog.d(TAG, "10 ==> Dialogs.showRestoredDialog()");
         final String storedDialogId = reqsStorage.getDialogId();
-
-//        MyLog.d(TAG, "===> SHOWING RESTORED DIALOG -> storedDialogId: " + storedDialogId);
-//        MyLog.d(TAG, "===> SHOWING RESTORED DIALOG -> " + ((storedDialogId != null && storedDialogId.isEmpty()) ? "from DIALOG_QUEUE" : "LAST SEEN DIALOG"));
 
         if (storedDialogId != null)
             showDialogById(storedDialogId);
@@ -205,7 +200,6 @@ public class Dialogs {
     }
 
     private void showDialogById(@NotNull String dialogId) {
-
 
         // This must NOT be moved in createDialog() because it sets the dialogs params which
         // in case of killing and restoring the app by Android OS will be serialized and
@@ -229,7 +223,7 @@ public class Dialogs {
         dialog.showDialog();
     }
 
-    private void saveCurrentDialog(@Nullable String dialogId, @Nullable  DialogFragBase dialog) {
+    public void saveCurrentDialog(@Nullable String dialogId, @Nullable  DialogFragBase dialog) {
         reqsStorage.setDialogId(dialogId);
         dialogShowingNow = dialog;
     }
@@ -289,7 +283,7 @@ public class Dialogs {
         } catch (Exception e) {
             e.printStackTrace();
         }
-        throw MException.get(EProdException.DIALOG_UNKNOWN_CLASS, dialogClass, TAG);
+        throw MException.get(EProdException.DIALOG_CREATION_FAILED, dialogClass, TAG);
     }
 
     /**
@@ -300,11 +294,8 @@ public class Dialogs {
      * @param dialog
      */
     public void inject(@NotNull DialogFragBase dialog) {
+        MyLog.d(TAG, "2 ==> Dialogs.inject()");
 
-//        MyLog.d(TAG, "inject(): dialogClass: " + dialogClass);
-//        MyLog.d(TAG, "inject(): messageAllFixedId: " + messageFixProblemsId);
-
-        // TU PRZERWAŁEM - dialog tracking crash bo coś tu jest null przy powrocie z killed
         // INFO MESSAGE
         if (dialogClass.equals(DialogFrag_InfoMessage.class.getName())) {
             ((DialogFrag_InfoMessage) dialog).setMessageId(messageFixProblemsId);

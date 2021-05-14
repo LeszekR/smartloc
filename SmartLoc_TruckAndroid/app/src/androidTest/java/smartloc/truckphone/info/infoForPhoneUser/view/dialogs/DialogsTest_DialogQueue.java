@@ -286,9 +286,18 @@ public class DialogsTest_DialogQueue extends TestBaseDialogs {
 
     @Test
     public void h26_whenNullProblemsFound__andNullStringAllFixed__neverShowsAgain() {
+        appStateSpy.prepProblems(makeProblemArr(NETWORK_OFF));
+
+        // We show another dialog for the test to prove that it never found askEnableGallery
+        // not because it looked for it before it had a chance to show, but because it really
+        // never showed. (debug DialogFrag_Problems.onDetach() - you'll see it is called after
+        // first assertion here)
         dialogsSpy.askEnableGallery();
+        dialogsSpy.askEnableNetwork();
+
         viewWithTextId(R.string.dialog_problems_files).check(doesNotExist());
-        viewWithTextId(R.string.dialog_button_ok).check(doesNotExist());
+        viewWithTextId(R.string.dialog_problems_network).check(isShowing());
+//        viewWithTextId(R.string.dialog_button_ok).check(doesNotExist());
     }
 
 

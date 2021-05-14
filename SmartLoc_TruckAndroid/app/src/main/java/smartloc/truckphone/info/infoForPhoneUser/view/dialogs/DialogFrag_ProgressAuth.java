@@ -1,5 +1,6 @@
 package smartloc.truckphone.info.infoForPhoneUser.view.dialogs;
 
+import android.content.Context;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.ImageView;
@@ -8,9 +9,9 @@ import android.widget.ProgressBar;
 import org.jetbrains.annotations.NotNull;
 
 import lombok.Getter;
+import smartloc.truckphone.R;
 import smartloc.truckphone.main.controller.main.mainLoop.MainLoop;
 import smartloc.truckphone.main.controller.requirements.AuthenticationChecker;
-import smartloc.truckphone.R;
 import smartloc.truckphone.utils.debugTools.DebugSettings;
 
 import static smartloc.truckphone.info.infoForPhoneUser.view.dialogs.DialogParams.addButton;
@@ -103,10 +104,24 @@ public class DialogFrag_ProgressAuth extends DialogFragBase {
 
     @Override
     public void showDialog() {
-        // TODO remove DEBUG_SETTINGS from here after tests
-        if (appState.isAuthCheckerWorking() || DebugSettings.DEBUG_SESSION)
+//        // TODO remove DEBUG_SETTINGS from here after tests
+//        if (appState.isAuthCheckerWorking() || DebugSettings.DEBUG_SESSION)
+//            super.showDialog();
+//        else
+//            dialogs.showNextDialog();
+
+//        if (!appState.isAuthCheckerWorking() && !DebugSettings.DEBUG_SESSION)
+//            dialogs.showNextDialog();
+//        else
             super.showDialog();
-        else
-            dialogs.showNextDialog();
+    }
+
+    @Override
+    public void onAttach(@NotNull Context context) {
+        super.onAttach(context);
+
+        // this will call onDetach() where Dialogs.showNextDialog() is called
+        if (!appState.isAuthCheckerWorking() && !DebugSettings.DEBUG_SESSION)
+            dismiss();
     }
 }

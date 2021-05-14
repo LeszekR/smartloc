@@ -121,7 +121,7 @@ public class ActvDebug extends BaseActivity {
 
         // SCHEDULED AT QUEUE FRONT
         // first dialog when dialogQueue empty - is always shown immediately
-        /* 1 */ dialogs.askPhoneNo();
+//        /* 1 */ dialogs.askPhoneNo();
         // ---------------------------
 //        /* 9 */ dialogs.locTrackerStart();
 //        /* 8 */ dialogs.cantCopyFromUnreadOrd();
@@ -138,11 +138,11 @@ public class ActvDebug extends BaseActivity {
 //        /* 100 */ dialogs.askPermissionsAll();
 //        /* 100 */ dialogs.showAuthProgres();
 //        /* 100 */ dialogs.infoServerStatus();
-//        /* 100 */ dialogs.askEnableNetwork();
+        /* 100 */ dialogs.askEnableNetwork();
 //        /* 100 */ dialogs.askEnableCamera();
         /* 100 */ dialogs.askEnableGallery();
         /* 100 */ dialogs.askEnableAuth();
-        /* 100 */ dialogs.askEnableTracking(false, R.string.dialog_enable_tracking_wont_start_until_fix, R.string.dialog_enable_tracking_all_fixed);
+//        /* 100 */ dialogs.askEnableTracking(false, R.string.dialog_enable_tracking_wont_start_until_fix, R.string.dialog_enable_tracking_all_fixed);
     }
 
     public void buttonAskReminders(View view) {
