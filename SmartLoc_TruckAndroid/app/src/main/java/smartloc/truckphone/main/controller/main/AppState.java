@@ -49,7 +49,6 @@ import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.ESendNo
 import smartloc.truckphone.netGsmComm.model.SendStorage;
 import smartloc.truckphone.netGsmComm.model.packet.PacketToServer;
 import smartloc.truckphone.utils.debugTools.DebugSettings;
-import smartloc.truckphone.utils.debugTools.MyLog;
 
 import static smartloc.truckphone.globals.components.taskRunner.TaskRunnerStorage.makeStorageId_interval;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.FIREBASE_MISSING;
@@ -568,12 +567,10 @@ public class AppState {
      */
     // =============================================================================================
     public boolean isComingFromBackground() {
-        MyLog.d(TAG, "9 ==> AppState.isComingFromBackground()");
         return visibilityChecker.wasGoneToBackground();
     }
 
     public boolean isAppVisible() {
-        MyLog.d(TAG, "7 ==> AppState.isAppVisible()");
         return visibilityChecker.isAppVisible();
     }
 

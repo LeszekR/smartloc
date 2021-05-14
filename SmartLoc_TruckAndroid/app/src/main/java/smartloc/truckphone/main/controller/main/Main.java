@@ -136,8 +136,7 @@ public class Main extends Application implements Application.ActivityLifecycleCa
 
         registerActivityLifecycleCallbacks(this);
         init();
-        MyLog.i(TAG, "====> APPLICATION INSTANCE CREATED");
-        MyLog.d(TAG, "1 ==> Main.onCreate()");
+        MyLog.i(TAG, "====>  Main.onCreate() APPLICATION INSTANCE CREATED");
     }
 
 
@@ -161,7 +160,6 @@ public class Main extends Application implements Application.ActivityLifecycleCa
     }
 
     public void onActivityResumed(@NotNull Activity activity) {
-        MyLog.d(TAG, "8 ==> Main.onActivityResumed()");
 
         visibilityChecker.startVisibility((FragmentActivity) activity);
 
@@ -171,13 +169,7 @@ public class Main extends Application implements Application.ActivityLifecycleCa
          * {@link Dialogs#dialogQueue} in time before the app went to background and now need to
          * be shown as soon as the app comes back.
          */
-        // TU PRZERWAŁEM - after ActvDebug.Restore dialogs after APP KILLED comes to enableGallery
-        // and we go to back, kill the app, restore it from recent - then dialogs stop showing
-        // but are added to the dialogQueue - result: after stopping and restarting the app
-        // all saved dialogs start to show one by one
-            MyLog.d(TAG, "+++> MAIN: BEFORE CALLING dialogs.showRestoredDialog()");
-//        if (appState.isComingFromBackground() /*&& dialogs.noDialogOnTop()*/ && appState.isAppVisible()) {
-//        if (appState.isComingFromBackground()) {
+        MyLog.d(TAG, "+++> MAIN: BEFORE CALLING dialogs.showRestoredDialog()");
         if (appState.isComingFromBackground() && dialogs.noDialogOnTop()) {
             MyLog.d(TAG, "+++> MAIN: ACTUALLY CALLING dialogs.showRestoredDialog()");
             dialogs.showRestoredDialog();
