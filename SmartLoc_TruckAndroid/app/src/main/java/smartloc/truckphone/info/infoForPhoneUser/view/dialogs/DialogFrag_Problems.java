@@ -91,7 +91,8 @@ public class DialogFrag_Problems extends DialogFragBase {
         this.problemFixer = main.appGraph.problemFixer();
         MyLog.d(TAG, "===> CONSTRUCTOR()");
         dialogs.inject(this);
-//        MyLog.d(TAG, "===> CONSTRUCTOR() " + main.getString(messageFixProblemsId).substring(0,80));
+        final String msg = main.getString(messageFixProblemsId);
+        MyLog.d(TAG, "===> CONSTRUCTOR() " + msg.substring(0, Math.min(msg.length() - 1, 80)));
     }
 
     @Override
@@ -246,7 +247,6 @@ public class DialogFrag_Problems extends DialogFragBase {
         // 2. This dialog also has to check problems when coming back to front after the user just
         // fixed one of problems under this dialog buttons (see constructor's javadoc here)
         //
-//        if (problems == null)
         refreshProblems();
 
         if (noProblems() && messageAllFixedId == null)

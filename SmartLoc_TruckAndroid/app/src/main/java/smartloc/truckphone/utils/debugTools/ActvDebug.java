@@ -42,27 +42,11 @@ import smartloc.truckphone.netGsmComm.model.packet.PacketToServerUtil;
 import smartloc.truckphone.R;
 import smartloc.truckphone.trySome.HttpsTester;
 
-import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.GOOGLE_MISSING;
-import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.GOOGLE_OFF;
-import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.HTTP_CONN_TIMEOUT;
-import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.HTTP_SERV_NOT_FOUND;
-import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.NETWORK_OFF;
-import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.PASSWORD_MISSING;
-import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.PERMISSION_NET_OFF;
-import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.PERMISSION_SMS_OFF;
-import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.PHONE_MISSING;
-import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.RODO_DENIED;
-import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.SERV_ACTIVATE_WINDOW_EXPIRED;
-import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.SERV_INTERNAL_ERR;
-import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.SERV_PASSWORD_REJECT;
-import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.SERV_PHONE_UNKNOWN_TO_SERVER;
-import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.SIGNAL_LOST;
-
 
 @Singleton
 public class ActvDebug extends BaseActivity {
 
-    private static final String LOG_TAG = "ActvDebug";
+    private static final String TAG = "ActvDebug";
 
     @Inject protected AppState appState;
     @Inject protected ReqsStorage reqsStorage;
@@ -98,7 +82,7 @@ public class ActvDebug extends BaseActivity {
         //  set in Info constructor - possibly better solution is possibles?
         Main.getMainContext().appGraph.info();
 
-        MyLog.v(LOG_TAG, "ActvDebug created.");
+        MyLog.v(TAG, "ActvDebug created.");
     }
 
 
@@ -148,24 +132,35 @@ public class ActvDebug extends BaseActivity {
         /* 100 */ dialogs.askEnableTracking(false, R.string.dialog_enable_tracking_wont_start_until_fix, R.string.dialog_enable_tracking_all_fixed);
     }
 
+    public void buttonNoShowAfterAppKill(View view) {
+
+        // INSTRUCTION
+        // After showing of each dialog test its behaviour after its cause has been fixed / ended
+        // ===> when the dialog is on screen
+        // ===> push the app to background
+        // ===> kill the app with red button in AndroidStudio Logcat
+        // ===> the dialog should not show (its cause has been removed after call to schedule the dialog)
+
+        DebugSettings.NO_PROBLEMS = false;
+        DebugSettings.DEBUG_SESSION = true;
+
+        reqsStorage.setRodoAccepted(false);
+
+        // PROBLEM MULTI-FIX
+        dialogs.askReminders();
+        dialogs.askEnableGallery();
+
+        // PROBLEM SINGLE-FIX
+        dialogs.askInstallGoogle();
+        dialogs.askTurnOnGoogle();
+        dialogs.askPermissionsAll();
+
+        // OTHER
+        dialogs.showAuthProgres();
+    }
+
     public void buttonAskReminders(View view) {
-        dialogs.askReminders(makeProblemArr(
-                RODO_DENIED,
-                PHONE_MISSING,
-                PASSWORD_MISSING,
-                SIGNAL_LOST,
-                SERV_PHONE_UNKNOWN_TO_SERVER,
-                SERV_ACTIVATE_WINDOW_EXPIRED,
-                SERV_PASSWORD_REJECT,
-                PERMISSION_NET_OFF,
-                NETWORK_OFF,
-                HTTP_CONN_TIMEOUT,
-                HTTP_SERV_NOT_FOUND,
-                SERV_INTERNAL_ERR,
-                GOOGLE_MISSING,
-                GOOGLE_OFF,
-                PERMISSION_SMS_OFF
-        ));
+        dialogs.askReminders();
     }
 
         public void buttonAskDoNotExitClick(View view) {
@@ -452,7 +447,7 @@ public class ActvDebug extends BaseActivity {
                     .redirectErrorStream(true)
                     .start();
         } catch (IOException e) {
-            MyLog.e(LOG_TAG, "Could not clear log.", e);
+            MyLog.e(TAG, "Could not clear log.", e);
         }
     }
 

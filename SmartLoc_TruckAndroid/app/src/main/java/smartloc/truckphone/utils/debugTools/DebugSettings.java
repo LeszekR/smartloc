@@ -27,8 +27,8 @@ public class DebugSettings {
 
     // not final for tests and ActvDebug to access and set it
     public static boolean DEBUG_SESSION = false;
+    public static boolean NO_PROBLEMS = true;
     public static long SERVER_LONG_OUT;
-    public static boolean NO_PROBLEMS;
 
     public final boolean USE_LAN_SERVER = false;
     public final boolean USE_FAKE_PHONE_NUMBER = false;

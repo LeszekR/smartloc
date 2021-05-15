@@ -14,7 +14,6 @@ import lombok.Setter;
 import smartloc.truckphone.R;
 import smartloc.truckphone.exceptions.EProdException;
 import smartloc.truckphone.exceptions.MException;
-import smartloc.truckphone.globals.components.problemList.ProblemArr;
 import smartloc.truckphone.info.infoForPhoneUser.controller.Info;
 import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.truckphone.main.controller.main.AppState;
@@ -112,7 +111,6 @@ public class Dialogs {
         // When the app gets killed by OS and restored from recent-apps we must first set
         // last dialog's params here. Otherwise, if the dialog requires injection and was showing
         // while the app was in background and got killed, and now is being restored - it will get        // null params for its injection here in inject() (called from the dialog's constructor).
-//        System.out.println("===> CREATING DIALOGS: setDialogQueue(), setDialogId()");
         setDialogQueue(reqsStorage.getDialogQueue());
         setDialogId(reqsStorage.getDialogId());
     }
@@ -383,7 +381,6 @@ public class Dialogs {
     private void scheduleProblemMultiFix(boolean showFirst,
                                          int messageFixProblemsId,
                                          @Nullable Integer messageAllFixedId) {
-
         scheduleDialog(
                 showFirst,
                 brothersId_Problems(messageFixProblemsId, messageAllFixedId));
@@ -423,16 +420,19 @@ public class Dialogs {
      * DIALOGS ASKING FOR MULTI PROBLEMS FIX
      */
     // =============================================================================================
-    public synchronized void askReminders(@Nullable ProblemArr problems) {
-        scheduleReminders(false, problems);
+    public synchronized void askReminders() {
+        scheduleReminders(false);
     }
 
     public synchronized void repeatReminders() {
-        scheduleReminders(true, null);
+        scheduleReminders(true);
     }
 
-    private void scheduleReminders(boolean showFirst, @Nullable ProblemArr problems) {
-        scheduleProblemMultiFix(showFirst, R.string.dialog_reminders, null);
+    private void scheduleReminders(boolean showFirst) {
+        scheduleProblemMultiFix(
+                showFirst,
+                R.string.dialog_reminders,
+                null);
     }
 
 

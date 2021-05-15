@@ -205,7 +205,6 @@ public class AppState {
         problems.addAllElements(checkForNetwork());
         problems.addAllElements(checkForSending());
         problems.addAllElements(checkForServer());
-        problems.addAllElements(checkForTracking());
         return problems.isEmpty() ? null : problems;
     }
 

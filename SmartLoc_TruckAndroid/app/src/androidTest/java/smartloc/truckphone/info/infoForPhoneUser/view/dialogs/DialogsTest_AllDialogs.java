@@ -160,7 +160,7 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
         );
 
         appStateSpy.prepProblems(problems);
-        dialogsSpy.askReminders(problems);
+        dialogsSpy.askReminders();
 
         viewWithTextId(R.string.dialog_reminders).check(isShowing());
 

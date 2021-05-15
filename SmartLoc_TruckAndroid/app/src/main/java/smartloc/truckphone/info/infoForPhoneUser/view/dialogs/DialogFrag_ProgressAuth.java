@@ -13,6 +13,7 @@ import smartloc.truckphone.R;
 import smartloc.truckphone.main.controller.main.mainLoop.MainLoop;
 import smartloc.truckphone.main.controller.requirements.AuthenticationChecker;
 import smartloc.truckphone.utils.debugTools.DebugSettings;
+import smartloc.truckphone.utils.debugTools.MyLog;
 
 import static smartloc.truckphone.info.infoForPhoneUser.view.dialogs.DialogParams.addButton;
 
@@ -117,7 +118,10 @@ public class DialogFrag_ProgressAuth extends DialogFragBase {
     }
 
     @Override
+//    public void onStart() {
+//        super.onStart();
     public void onAttach(@NotNull Context context) {
+        MyLog.d(TAG, "onAttach()");
         super.onAttach(context);
 
         // this will call onDetach() where Dialogs.showNextDialog() is called
