@@ -169,6 +169,8 @@ public class Main extends Application implements Application.ActivityLifecycleCa
          * {@link Dialogs#dialogQueue} in time before the app went to background and now need to
          * be shown as soon as the app comes back.
          */
+        // TU PRZERWAŁEM - after back, kill, restore, last-dialog no-show here dialogs.showRestoredDialog()
+        // is never called
         MyLog.d(TAG, "+++> MAIN: BEFORE CALLING dialogs.showRestoredDialog()");
         if (appState.isComingFromBackground() && dialogs.noDialogOnTop()) {
             MyLog.d(TAG, "+++> MAIN: ACTUALLY CALLING dialogs.showRestoredDialog()");

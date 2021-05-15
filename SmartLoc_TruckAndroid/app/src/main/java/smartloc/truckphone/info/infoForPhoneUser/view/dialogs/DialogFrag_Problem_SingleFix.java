@@ -101,6 +101,6 @@ public class DialogFrag_Problem_SingleFix extends DialogFragBase {
     }
 
     private boolean isProblemFixed() {
-        return !appState.hasProblem(problem);
+        return !appState.hasProblem(problem) || DebugSettings.NO_PROBLEMS;
     }
 }
