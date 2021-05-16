@@ -18,7 +18,6 @@ import smartloc.truckphone.info.infoForPhoneUser.controller.Info;
 import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.truckphone.main.controller.main.AppState;
 import smartloc.truckphone.main.model.ReqsStorage;
-import smartloc.truckphone.utils.debugTools.MyLog;
 
 import static smartloc.truckphone.globals.utils.UtilStatic.isStringNumeric;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.GOOGLE_MISSING;
@@ -126,7 +125,7 @@ public class Dialogs {
     private void scheduleDialog(boolean showImmediately, @NotNull String dialogId) {
         if (noDialogOnTop() && appState.isAppVisible()) {
             // 1. If the app is not on top now then dialog.showDialogById() will return with no action.
-            // 2. Later, when the app comes back from background to top it will trigger Dialogs.showNextDialog().
+            // 2. Later, when the app comes back from background to top then Main it will trigger Dialogs.showRestoredDialog().
             showDialogById(dialogId);
 
         } else if (showImmediately) {
@@ -156,8 +155,6 @@ public class Dialogs {
      * @see DialogFrag_Problem_SingleFix#DialogFrag_Problem_SingleFix()
      */
     public synchronized void showNextDialog() {
-        MyLog.d(TAG, "6 ==> Dialogs.showNextDialog()");
-
         if (dialogShowingNow != null && dialogShowingNow.dropWaitingBrothers())
             dropDialog(dialogShowingNow.brothersId());
 
@@ -188,7 +185,6 @@ public class Dialogs {
      * </ul>
      */
     public void showRestoredDialog() {
-        MyLog.d(TAG, "10 ==> Dialogs.showRestoredDialog()");
         final String storedDialogId = reqsStorage.getDialogId();
 
         if (storedDialogId != null)
@@ -292,8 +288,6 @@ public class Dialogs {
      * @param dialog
      */
     public void inject(@NotNull DialogFragBase dialog) {
-        MyLog.d(TAG, "2 ==> Dialogs.inject()");
-
         // INFO MESSAGE
         if (dialogClass.equals(DialogFrag_InfoMessage.class.getName())) {
             ((DialogFrag_InfoMessage) dialog).setMessageId(messageFixProblemsId);

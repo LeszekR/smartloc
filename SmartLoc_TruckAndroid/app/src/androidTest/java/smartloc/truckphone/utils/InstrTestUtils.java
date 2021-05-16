@@ -308,7 +308,6 @@ public class InstrTestUtils {
 
     public static void killProcessWithADB(@NotNull String packageName) {
         try {
-            MyLog.d(TAG, "KILLING SmartLoc");
             int pid = android.os.Process.myPid();
 
             // ver 1. - works, app gets killed (both here and from terminal)

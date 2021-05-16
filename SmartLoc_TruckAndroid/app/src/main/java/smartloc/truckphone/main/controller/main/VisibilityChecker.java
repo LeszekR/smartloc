@@ -11,7 +11,6 @@ import androidx.fragment.app.FragmentActivity;
 import lombok.Getter;
 import smartloc.truckphone.info.infoForPhoneUser.controller.reminders.Reminders;
 import smartloc.truckphone.info.infoForPhoneUser.view.dialogs.Dialogs;
-import smartloc.truckphone.utils.debugTools.MyLog;
 
 
 @Singleton
@@ -47,7 +46,6 @@ public class VisibilityChecker {
 
         activityReferences--;
         isGoneToBackground = true;
-        MyLog.d(TAG, ">>>>> stopVisibility(): isGoneToBackground = true, Activity: " + activity.getClass().getSimpleName());
     }
 
     /**

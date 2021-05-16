@@ -18,6 +18,7 @@ import javax.inject.Singleton;
 
 import androidx.annotation.Nullable;
 import dagger.Lazy;
+import smartloc.truckphone.R;
 import smartloc.truckphone.features.messages.model.MessagesStorage;
 import smartloc.truckphone.features.messages.model.TextMessage;
 import smartloc.truckphone.features.miscServerRequests.controller.ServerCommandExecutor;
@@ -39,7 +40,6 @@ import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.schedul
 import smartloc.truckphone.netGsmComm.model.SendStorage;
 import smartloc.truckphone.netGsmComm.model.packet.PacketToServer;
 import smartloc.truckphone.netGsmComm.model.packet.PacketToServerUtil;
-import smartloc.truckphone.R;
 import smartloc.truckphone.trySome.HttpsTester;
 
 
