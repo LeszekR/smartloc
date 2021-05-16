@@ -107,11 +107,6 @@ public class Main extends Application implements Application.ActivityLifecycleCa
     private boolean permissionsGranted;
     private final boolean waitForInput = false;
 
-    // TODO move everything related to dialogs to "dialogs" package
-//    private DialogFragFactory dialogFragment;
-//    private DlgAskPhoneFrag dlgAskPhoneFrag;
-//    private DialogFragFactory gpsDialog;
-
     // APP START
     //==============================================================================================
     @Inject
@@ -126,8 +121,8 @@ public class Main extends Application implements Application.ActivityLifecycleCa
         appGraph.inject(this);
 
         // FOR TESTS ONLY - this changes originally set Main to mock created for tests
-        // and since the mock has appGraph field empty after building on real Main we also
-        // restore the field
+        // and since the mock has appGraph field empty after building off real Main we also
+        // must restore the appGraph field here
         mainContext = appGraph.main();
         mainContext.appGraph = appGraph;
 
@@ -156,7 +151,6 @@ public class Main extends Application implements Application.ActivityLifecycleCa
 
     public void onActivityStarted(@NotNull Activity activity) {
 //        MyLog.d(TAG, "===> Main.onActivityStarted()");
-//        visibilityChecker.startVisibility((FragmentActivity) activity);
     }
 
     public void onActivityResumed(@NotNull Activity activity) {
@@ -190,25 +184,12 @@ public class Main extends Application implements Application.ActivityLifecycleCa
 
     public void onActivityPaused(@NotNull Activity activity) {
         visibilityChecker.stopVisibility(activity);
-//        if (dialogFragment != null) {
-//            dialogFragment.dismiss();
-//            dialogFragment = null;
-//        }
-//        if (dlgAskPhoneFrag != null) {
-//            dlgAskPhoneFrag.dismiss();
-//            dlgAskPhoneFrag = null;
-//        }
-//        if (gpsDialog != null) {
-//            gpsDialog.dismiss();
-//            gpsDialog = null;
-//        }
 //        setWaitForPermissions(false);
 //        setWaitForInput(false);
     }
 
     @Override
     public void onActivityStopped(@NotNull Activity activity) {
-//        visibilityChecker.stopVisibility(activity);
     }
 
     @Override
@@ -227,17 +208,6 @@ public class Main extends Application implements Application.ActivityLifecycleCa
     private void init() {
 
         // instantiate late-created components
-//        sharedPrefs = getSharedPreferences(SHARED_PREFERENCES_NAME, Context.MODE_PRIVATE);
-
-//        mainStorage = new MainStorage(sharedPrefs);
-//        messagesStorage = new StorageMsgs(sharedPrefs);
-//        ordersStorage = new OrdersStorage(sharedPrefs);
-//        locStorage = new LocStorage(sharedPrefs);
-//        reqsStorage = new ReqsStorage(sharedPrefs);
-//        sendStorage = new SendStorage(sharedPrefs);
-
-//        appState = new appState();
-//        locTracker = new LocTracker(this);
 
         // debug init
         debugSettings.doDebugInit();

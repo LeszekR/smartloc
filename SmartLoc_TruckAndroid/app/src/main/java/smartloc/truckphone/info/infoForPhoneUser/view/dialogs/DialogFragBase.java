@@ -21,7 +21,6 @@ import smartloc.truckphone.exceptions.MException;
 import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.truckphone.main.controller.main.AppState;
 import smartloc.truckphone.main.controller.main.Main;
-import smartloc.truckphone.utils.debugTools.MyLog;
 
 abstract class DialogFragBase extends DialogFragment {
 
@@ -161,7 +160,6 @@ abstract class DialogFragBase extends DialogFragment {
 
     @Override
     public void onDetach() {
-        MyLog.d(TAG, "***> DIALOG_FRAG_BASE: onDetach()");
         super.onDetach();
 
         // If app was killed by OS and some dialog was on top at that moment, and now the app
@@ -171,12 +169,9 @@ abstract class DialogFragBase extends DialogFragment {
         // Dialogs.showNextDialog() => but at this moment the app is not visible, what will
         // result in NOT SHOWING the next dialog if we poll it from dialogQueue and
         // call its DialogFragBase.showDialog()
-        if (appState.isAppVisible()) {
-            MyLog.d(TAG, "***> DIALOG_FRAG_BASE: onDetach() => dialogs.showNextDialog");
+        if (appState.isAppVisible())
             dialogs.showNextDialog();
-        }
         else {
-            MyLog.d(TAG, "***> DIALOG_FRAG_BASE: onDetach() => dialogs.dropDialog() and setDialogShowingNow(null)");
             dialogs.dropDialog(brothersId());
             dialogs.saveCurrentDialog(null, null);
         }
@@ -238,12 +233,9 @@ abstract class DialogFragBase extends DialogFragment {
      * </ul>
      */
     public void showDialog() {
-        MyLog.d(TAG, "***> DIALOG_FRAG_BASE: showDialog() : isAppVisible() = " + appState.isAppVisible());
-
         if (!appState.isAppVisible())
             return;
 
-        MyLog.d(TAG, "***> DIALOG_FRAG_BASE: calling super.show()");
         super.show(
                 appState.getCurrActivity().getSupportFragmentManager(),
                 this.getClass().getSimpleName());
@@ -263,4 +255,80 @@ abstract class DialogFragBase extends DialogFragment {
     public void show(@NonNull androidx.fragment.app.FragmentManager manager, @Nullable String tag) {
         this.showDialog();
     }
+
+//    @Override
+//    public void onCreate(Bundle savedInstanceState) {
+//        MyLog.d(TAG, "3 ==> DialogFrag_Problems.onCreate()");
+//        super.onCreate(savedInstanceState);
+//    }
+//
+//    @NotNull
+//    @Override
+//    public Dialog onCreateDialog(Bundle savedInstanceState) {
+//        MyLog.d(TAG, "==> onCreateDialog()");
+//        return super.onCreateDialog(savedInstanceState);
+//    }
+//
+//    @Override
+//    public View onCreateView(@NotNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
+//        MyLog.d(TAG, "==> onCreateView()");
+//        return super.onCreateView(inflater, container, savedInstanceState);
+//    }
+//
+//    @Override
+//    public void onActivityCreated(Bundle savedInstanceState) {
+//        MyLog.d(TAG, "==> onActivityCreated()");
+//        super.onActivityCreated(savedInstanceState);
+//    }
+//
+//    @Override
+//    public void onViewCreated(View view, Bundle savedInstanceState){
+//        MyLog.d(TAG, "==> onViewCreated()");  // never called
+//        super.onViewCreated(view, savedInstanceState);
+//    }
+//
+//    @Override
+//    public void onViewStateRestored(Bundle savedInstanceState) {
+//        final int n = problems == null ? 0 : problems.size();
+//        MyLog.d(TAG, "==> onViewStateRestored(), problems size: " + n + ", messageAllFixedId: " + messageAllFixedId);
+//
+//        super.onViewStateRestored(savedInstanceState);
+//    }
+//
+//    @Override
+//    public void onResume() {
+//        MyLog.d(TAG, "==> onResume()");
+//        super.onResume();
+//    }
+//
+//    // ...........................................................
+//    @Override
+//    public void onPause() {
+//        MyLog.d(TAG, "==> onPause()");
+//        super.onPause();
+//    }
+//
+//    @Override
+//    public void onStop() {
+//        MyLog.d(TAG, "==> onStop()");
+//        super.onStop();
+//    }
+//
+//    @Override
+//    public void onSaveInstanceState(@NonNull android.os.Bundle outState) {
+//        MyLog.d(TAG, "==> onSaveInstanceState()");
+//        super.onSaveInstanceState(outState);
+//    }
+//
+//    @Override
+//    public void onDestroyView() {
+//        MyLog.d(TAG, "==> onDestroyView()");
+//        super.onDestroyView();
+//    }
+//
+//    @Override
+//    public void onDestroy() {
+//        MyLog.d(TAG, "==> onDestroy()");
+//        super.onDestroy();
+//    }
 }

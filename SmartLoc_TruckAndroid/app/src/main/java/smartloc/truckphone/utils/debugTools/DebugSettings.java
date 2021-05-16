@@ -92,7 +92,6 @@ public class DebugSettings {
     //==============================================================================================
     private void readIsNoProblems() {
         NO_PROBLEMS = reqsStorage.isNoProblems();
-        MyLog.d(TAG, "....> After read from storage: NO_PROBLEMS=" + NO_PROBLEMS);
         reqsStorage.setNoProblems(false);
     }
 
