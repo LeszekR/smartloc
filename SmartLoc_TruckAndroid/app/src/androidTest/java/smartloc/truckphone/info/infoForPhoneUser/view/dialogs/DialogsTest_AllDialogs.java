@@ -202,6 +202,7 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
                 PERMISSION_SMS_OFF
         ));
 
+        // TU PRZERWAŁEM - Dialogs.createDialog() => server status constructor fails on resource id 0x0
         dialogsSpy.infoServerStatus();
         assertTrue(dialogsSpy.getDialogShowingNow() instanceof DialogFrag_Problems_ServerStatus);
 

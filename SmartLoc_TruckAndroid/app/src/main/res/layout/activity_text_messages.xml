@@ -105,7 +105,7 @@
         android:layout_marginBottom="@dimen/offset_small_1"
         android:background="@drawable/button_main_background"
         android:onClick="buttonQuickMessagesOnClick"
-        android:text="@string/button_quick_messages"
+        android:text="@string/button_main_quick_messages"
         android:textSize="@dimen/font_size_05"
         app:layout_constraintBottom_toTopOf="@+id/text_msgs_but_photo_new"
         app:layout_constraintEnd_toEndOf="parent"

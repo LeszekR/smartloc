@@ -15,12 +15,12 @@ import org.jetbrains.annotations.Nullable;
 
 import androidx.annotation.NonNull;
 import androidx.fragment.app.DialogFragment;
+import smartloc.truckphone.R;
 import smartloc.truckphone.exceptions.EProdException;
 import smartloc.truckphone.exceptions.MException;
 import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.truckphone.main.controller.main.AppState;
 import smartloc.truckphone.main.controller.main.Main;
-import smartloc.truckphone.R;
 import smartloc.truckphone.utils.debugTools.MyLog;
 
 abstract class DialogFragBase extends DialogFragment {
@@ -171,8 +171,15 @@ abstract class DialogFragBase extends DialogFragment {
         // Dialogs.showNextDialog() => but at this moment the app is not visible, what will
         // result in NOT SHOWING the next dialog if we poll it from dialogQueue and
         // call its DialogFragBase.showDialog()
-        if (appState.isAppVisible())
+        if (appState.isAppVisible()) {
+            MyLog.d(TAG, "***> DIALOG_FRAG_BASE: onDetach() => dialogs.showNextDialog");
             dialogs.showNextDialog();
+        }
+        else {
+            MyLog.d(TAG, "***> DIALOG_FRAG_BASE: onDetach() => dialogs.dropDialog() and setDialogShowingNow(null)");
+            dialogs.dropDialog(brothersId());
+            dialogs.saveCurrentDialog(null, null);
+        }
     }
 
     private void prepViewButtons(@NotNull View view, @NotNull DialogParams dialogParams) {

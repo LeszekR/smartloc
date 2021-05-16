@@ -28,7 +28,7 @@
         android:layout_marginStart="@dimen/offset_small_1"
         android:layout_marginLeft="@dimen/offset_small_1"
         android:layout_marginBottom="@dimen/offset_small_1"
-        android:text="@string/button_quick_messages"
+        android:text="@string/button_main_quick_messages"
         app:layout_constraintBottom_toTopOf="@+id/quick_msgs_but_loading_arrived"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toEndOf="@+id/quick_msgs_but_home"

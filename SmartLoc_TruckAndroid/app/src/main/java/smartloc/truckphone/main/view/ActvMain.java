@@ -142,7 +142,7 @@ public class ActvMain extends BaseActivity {
                     ContextCompat.getColor(main, R.color.background_button_tracking_on),
                     PorterDuff.Mode.MULTIPLY);
         } else {
-            trackingButton.setText(R.string.button_tracking_enable);
+            trackingButton.setText(R.string.button_main_tracking_enable);
             trackingButton.getBackground().setColorFilter(
                     ContextCompat.getColor(main, R.color.background_button_tracking_off),
                     PorterDuff.Mode.MULTIPLY);

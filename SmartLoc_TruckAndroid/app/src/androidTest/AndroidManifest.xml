@@ -4,5 +4,7 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <uses-permission android:name="android.permission.KILL_BACKGROUND_PROCESSES" />
+
     <uses-sdk tools:overrideLibrary="android_libs.ub_uiautomator"/>
 </manifest>

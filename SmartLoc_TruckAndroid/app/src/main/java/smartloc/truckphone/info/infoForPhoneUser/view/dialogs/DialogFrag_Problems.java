@@ -92,11 +92,12 @@ public class DialogFrag_Problems extends DialogFragBase {
         MyLog.d(TAG, "===> CONSTRUCTOR()");
         dialogs.inject(this);
         final String msg = main.getString(messageFixProblemsId);
-        MyLog.d(TAG, "===> CONSTRUCTOR() " + msg.substring(0, Math.min(msg.length() - 1, 80)));
+//        MyLog.d(TAG, "===> CONSTRUCTOR() " + msg.substring(0, Math.min(msg.length() - 1, 80)));
     }
 
     @Override
     public boolean dropWaitingBrothers() {
+        MyLog.d(TAG, "===> dropWaitingBrothers()");
         return noProblems();
     }
 
@@ -139,13 +140,13 @@ public class DialogFrag_Problems extends DialogFragBase {
     @Override
     protected void prepViewCustom(@NotNull View view, Bundle savedInstanceState) {
 
-        MyLog.d(TAG, "==> DIALOG_FRAG_PROBLEMS.prepViewCustom()");
+        MyLog.d(TAG, "==> DIALOG_FRAG_PROBLEMS.prepViewCustom() => isDismiss=" + isDismiss);
 
         if (isDismiss)
             return;
 
         // here problems have just been refreshed in showDialog()
-        if (noProblems() || DebugSettings.NO_PROBLEMS) {
+        if (noProblems()) {
 
             // This case must never happen - if problems=null and messageAllFixedId=null
             // then in onAttach() the isDismis=true should be set - resulting in prepViewCustom()
@@ -256,6 +257,9 @@ public class DialogFrag_Problems extends DialogFragBase {
     }
 
     private boolean noProblems() {
+//        MyLog.d(TAG, "\t==> noProblems() => problems.size()=" + problems.size());
+        MyLog.d(TAG, "\t==> noProblems() => DebugSettings.NO_PROBLEMS=" + DebugSettings.NO_PROBLEMS);
+//        MyLog.d(TAG, "\t==> noProblems()=" + (problems == null || DebugSettings.NO_PROBLEMS));
         return problems == null || DebugSettings.NO_PROBLEMS;
     }
 
@@ -317,13 +321,14 @@ public class DialogFrag_Problems extends DialogFragBase {
 
     @Override
     public void onStart() {
+        MyLog.d(TAG, "4 ==> onStart()");
         final int n = noProblems() ? 0 : problems.size();
-        MyLog.d(TAG, "4 ==> DialogFrag_Problems.onStart(), problems size: " + n  + ", messageAllFixedId: " + messageAllFixedId);
+        MyLog.d(TAG, "4 ==> onStart() => problems size: " + n  + ", messageAllFixedId: " + messageAllFixedId);
 
         super.onStart();
 
         if (isDismiss) {
-            MyLog.d(TAG, "==> onStart() => DISMISS()");
+            MyLog.d(TAG, "4 ==> onStart() => DISMISS()");
             dismiss();
         }
     }
