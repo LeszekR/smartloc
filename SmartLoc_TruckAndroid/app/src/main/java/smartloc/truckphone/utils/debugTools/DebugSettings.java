@@ -8,6 +8,7 @@ import java.util.List;
 import java.util.Set;
 
 import javax.inject.Inject;
+import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
 import smartloc.truckphone.features.orders.model.Order;
@@ -17,19 +18,25 @@ import smartloc.truckphone.features.orders.model.orderElements.Entry;
 import smartloc.truckphone.features.orders.model.orderElements.FinalCustoms;
 import smartloc.truckphone.features.orders.model.orderElements.Loading;
 import smartloc.truckphone.globals.configuration.Config;
+import smartloc.truckphone.main.model.ReqsStorage;
 import smartloc.truckphone.netGsmComm.model.SendStorage;
 import smartloc.truckphone.netGsmComm.model.packet.PacketToServer;
 
-
+@Singleton
 public class DebugSettings {
 
     // TODO preferably - remove DEBUG_SETTINGS from everywhere here after tests
 
-    // not final for tests and ActvDebug to access and set it
+    private final String TAG = getClass().getSimpleName();
+
+    // not final FOR TESTS and ActvDebug to access and set it
+    // ...........................................................
     public static boolean DEBUG_SESSION = false;
-    public static boolean NO_PROBLEMS = true;
+    public static boolean NO_PROBLEMS;      // this is set from storage in init
     public static long SERVER_LONG_OUT;
 
+
+    // ...........................................................
     public final boolean USE_LAN_SERVER = false;
     public final boolean USE_FAKE_PHONE_NUMBER = false;
     public final boolean USE_FAKE_LOCATIONS = false;
@@ -44,9 +51,9 @@ public class DebugSettings {
     public static HashMap<String, Boolean> debugConf = new HashMap<String, Boolean>();
 
     private final Config config;
+    private final ReqsStorage reqsStorage;
     private final SendStorage sendStorage;
     private final OrdersStorage ordersStorage;
-//    private RawSenderHttp rawSenderHttp;
 
 
 
@@ -55,14 +62,14 @@ public class DebugSettings {
     @Inject
     public DebugSettings(
             @NonNull Config config,
+            @NonNull ReqsStorage reqsStorage,
             @NonNull SendStorage sendStorage,
             @NonNull OrdersStorage ordersStorage) {
-//            @NonNull RawSenderHttp rawSenderHttp) {
 
         this.config = config;
+        this.reqsStorage = reqsStorage;
         this.sendStorage = sendStorage;
         this.ordersStorage = ordersStorage;
-//        this.rawSenderHttp = rawSenderHttp;
 
         SERVER_LAN_IP = config.SERVER_IP_LAN_LR;
     }
@@ -73,6 +80,7 @@ public class DebugSettings {
     public void doDebugInit() {
         setDebugConf();
         clearPacketsToSend();
+        readIsNoProblems();
         //addExampleOrder();
     }
 
@@ -82,6 +90,12 @@ public class DebugSettings {
 
     // PRIVATE
     //==============================================================================================
+    private void readIsNoProblems() {
+        NO_PROBLEMS = reqsStorage.isNoProblems();
+        MyLog.d(TAG, "....> After read from storage: NO_PROBLEMS=" + NO_PROBLEMS);
+        reqsStorage.setNoProblems(false);
+    }
+
     private void setDebugConf() {
 
         setConf("CHECK", true);

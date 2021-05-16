@@ -74,11 +74,11 @@
     <string name="button_de">DE</string>
 
     <!--MAIN MENU BUTTONS-->
-    <string name="button_current_order">Zlecenie aktualne</string>
-    <string name="button_all_orders">Wszystkie zlecenia</string>
-    <string name="button_messages">Wiadomości</string>
-    <string name="button_driving_style">Mój styl jazdy</string>
-    <string name="button_tracking_enable">Włącz zapis trasy GPS</string>
+    <string name="button_main_current_order">Zlecenie aktualne</string>
+    <string name="button_main_all_orders">Wszystkie zlecenia</string>
+    <string name="button_main_messages">Wiadomości</string>
+    <string name="button_main_driving_style">Mój styl jazdy</string>
+    <string name="button_main_tracking_enable">Włącz zapis trasy GPS</string>
     <string name="button_tracking_disable">Wyłącz zapis trasy GPS</string>
 
     <!--BASIC BUTTON ANSWERS-->
@@ -91,7 +91,7 @@
     <string name="button_close_window">Zamknij okno</string>
     <string name="button_auth_close_window_smartloc_continues">Zamknij tylko okno\nale kontynuuj łączenie...</string>
     <string name="dialog_button_dont_quit">Nie zamykaj</string>
-    <string name="button_exit">Zamknij</string>
+    <string name="button_main_exit">Zamknij</string>
     <string name="dialog_button_quit_smartloc">Zamknij SmartLoc</string>
 
     <!-- RODO SECTION -->
@@ -123,7 +123,7 @@
     <string name="dialog_tracking_stop_button_dont_stop">Nie wyłączaj</string>
 
     <!--text messages activity-->
-    <string name="button_quick_messages">Szybkie wiadomości</string>
+    <string name="button_main_quick_messages">Szybkie wiadomości</string>
     <string name="button_new_photo">Nowe zdjęcie</string>
     <string name="button_photo_from_gallery">Zdjęcie z galerii</string>
 

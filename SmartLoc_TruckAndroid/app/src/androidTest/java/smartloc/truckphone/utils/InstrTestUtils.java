@@ -9,7 +9,9 @@ import android.widget.NumberPicker;
 import org.hamcrest.Matcher;
 import org.jetbrains.annotations.NotNull;
 
+import java.io.BufferedReader;
 import java.io.IOException;
+import java.io.InputStreamReader;
 import java.util.Arrays;
 import java.util.LinkedList;
 import java.util.List;
@@ -28,10 +30,13 @@ import androidx.test.uiautomator.UiObject2;
 import androidx.test.uiautomator.UiObjectNotFoundException;
 import androidx.test.uiautomator.UiSelector;
 import androidx.test.uiautomator.Until;
+import smartloc.truckphone.exceptions.MException;
 import smartloc.truckphone.globals.components.problemList.ProblemArr;
 import smartloc.truckphone.globals.utils.Util;
 import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.truckphone.main.controller.main.Main;
+import smartloc.truckphone.test_helpers.waiting_counters.WaitingThread;
+import smartloc.truckphone.utils.debugTools.MyLog;
 
 import static androidx.test.espresso.Espresso.onData;
 import static androidx.test.espresso.Espresso.onView;
@@ -57,6 +62,9 @@ import static org.hamcrest.Matchers.not;
  * @since 2019-02-22
  */
 public class InstrTestUtils {
+
+
+    private static final String TAG = "InstrTestUtils";
 
     public static final String PACKAGE_NAME = "smartloc.truckphone";
     public static final String APP_NAME = "SmartLoc";
@@ -167,15 +175,13 @@ public class InstrTestUtils {
      * Method that allows returning to the application from Recent Apps
      *
      * @param device test device instance
-     * @throws UiObjectNotFoundException
-     * @throws RemoteException
      * @author Dominik Kreński
      * @since 2019-02-22
      */
     public static void returnToApplicationFromRecent(UiDevice device) {
         try {
             device.pressRecentApps();
-            device.wait(Until.hasObject(By.res("com.android.systemui:id/recent_item")), LAUNCH_TIMEOUT);
+            device.wait(Until.hasObject(By.res("com.android.systemui:id/recent_item")), waitTime());
             findAppInRecentApps(device, APP_NAME).click();
         } catch (RemoteException | UiObjectNotFoundException e) {
             e.printStackTrace();
@@ -248,6 +254,11 @@ public class InstrTestUtils {
         onView(withId(spinnerId)).check(matches(withSpinnerText(containsString(selectText))));
     }
 
+
+    /**
+     * ADB EXEC
+     */
+    // =============================================================================================
     public static void adbExec(@NotNull String... commands) {
         try {
             StringBuilder sb = new StringBuilder();
@@ -262,43 +273,101 @@ public class InstrTestUtils {
         }
     }
 
-    public static void adbExec(@NotNull String command) throws IOException {
+    public static void adbExec(@NotNull String command) {
         adbExec(new String[]{command});
     }
 
-    public static void killAppProcess() {
-        amKillProcess(PACKAGE_NAME);
-    }
-
-    public static void amKillProcess(String process) {
-        ActivityManager am = (ActivityManager) Main.getMainContext().getSystemService(Context.ACTIVITY_SERVICE);
-        final List<ActivityManager.RunningAppProcessInfo> runningProcesses = am.getRunningAppProcesses();
-
-        for (ActivityManager.RunningAppProcessInfo runningProcess : runningProcesses) {
-            if (runningProcess.processName.equals(process))
-                android.os.Process.sendSignal(runningProcess.pid, android.os.Process.SIGNAL_KILL);
-        }
-    }
-
-    public static void killApp() throws IOException {
+    /**
+     * KILL THE APP FOR TESTS
+     */
+    // =============================================================================================
+    public static void killApp() {
         // approach 1.
-        killAppProcess();
+        // this does not work - checked from terminal, app persists
+//        killProcessWithActivityManager(PACKAGE_NAME);
 
         // approach 2.
 //        permissionRevoke(Manifest.permission.ACCESS_FINE_LOCATION);
 //        permissionGrant(Manifest.permission.ACCESS_FINE_LOCATION);
 
         // approach 3.
-//        try {
-//            int pid = android.os.Process.myPid();
-//            pid = android.os.Process.myPid();
-//            MyLog.d(TAG, "KILLING SmartLoc");
-////            InstrTestUtils.adbExec("kill", String.valueOf(pid));
+        killProcessWithADB(PACKAGE_NAME);
+
+        WaitingThread waitingThread = new WaitingThread(0, waitTime() * 3) {
+            @Override
+            public boolean task() {
+                return !isAppRunning(PACKAGE_NAME);
+            }
+        };
+        waitingThread.start();
+        waitingThread.threadJoin();
+
+        if (isAppRunning(PACKAGE_NAME))
+            throw MException.get(EInstrTestException.FAILED_TO_KILL_APP, PACKAGE_NAME, TAG);
+    }
+
+    public static void killProcessWithADB(@NotNull String packageName) {
+        try {
+            MyLog.d(TAG, "KILLING SmartLoc");
+            int pid = android.os.Process.myPid();
+
+            // ver 1. - works, app gets killed (both here and from terminal)
+            InstrTestUtils.adbExec("kill", String.valueOf(pid));
+
+            // ver 2. - works, app gets killed
 //            android.os.Process.killProcess(pid);
-////            InstrTestUtils.adbExec("am", "force-stop", PACKAGE_NAME);
-////        Runtime.getRuntime().exec(new String[] {"am", "force-stop", PACKAGE_NAME});
-//        } catch (Exception e) {
-//            MyLog.d(TAG, "SmartLoc is DEAD");
-//        }
+
+            // ver 3. - DOES NOT WORK, app persists (even though works from terminal)
+//            adbExec("am", "force-stop", packageName);
+
+        } catch (Exception e) {
+            MyLog.d(TAG, "Is SmartLoc DEAD?");
+        }
+    }
+
+    public static void killProcessWithActivityManager(@NotNull String process) {
+        // approach 1.
+        ActivityManager am = (ActivityManager) Main.getMainContext().getSystemService(Context.ACTIVITY_SERVICE);
+        am.killBackgroundProcesses(process);
+
+        // approach 2.
+//        ActivityManager am = (ActivityManager) Main.getMainContext().getSystemService(Context.ACTIVITY_SERVICE);
+//        final List<ActivityManager.RunningAppProcessInfo> runningProcesses = am.getRunningAppProcesses();
+//        for (ActivityManager.RunningAppProcessInfo runningProcess : runningProcesses)
+//            if (runningProcess.processName.equals(process))
+//                android.os.Process.sendSignal(runningProcess.pid, android.os.Process.SIGNAL_KILL);
+    }
+
+    public static boolean isAppRunning(@NotNull String packageName) {
+        return !adbGetString("ps " + packageName)
+                .replaceAll("[a-zA-Z]", "")
+                .isEmpty();
+
+//        ActivityManager am = (ActivityManager) Main.getMainContext().getSystemService(Context.ACTIVITY_SERVICE);
+//        final List<ActivityManager.RunningAppProcessInfo> runningProcesses = am.getRunningAppProcesses();
+//
+//        for (ActivityManager.RunningAppProcessInfo runningProcess : runningProcesses)
+//            if (runningProcess.processName.equals(packageName))
+//                return true;
+//
+//        return false;
+    }
+
+    public static String adbGetString(@NotNull String command) {
+        try {
+            Process process = Runtime.getRuntime().exec(command);
+
+            BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(process.getInputStream()));
+
+            StringBuilder log = new StringBuilder();
+            String line;
+            while ((line = bufferedReader.readLine()) != null)
+                log.append(line).append("\n");
+
+            return log.toString();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        throw MException.get(EInstrTestException.FAILED_ADB_GETSTRING_COMMAND, command, TAG);
     }
 }

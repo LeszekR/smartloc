@@ -3,14 +3,17 @@ package smartloc.truckphone.info.infoForPhoneUser.view.dialogs;
 import org.junit.Ignore;
 import org.junit.Test;
 
-import java.io.IOException;
-
+import smartloc.truckphone.R;
 import smartloc.truckphone.exceptions.MException;
-import smartloc.truckphone.testInstrImplementations.TestBaseUiAuto;
+import smartloc.truckphone.testInstrImplementations.TestBaseUiAuto_AppLaunched;
 import smartloc.truckphone.utils.EInstrTestException;
-import smartloc.truckphone.utils.InstrTestUtils;
 
-public class DialogsTest_KillAppAndReturn extends TestBaseUiAuto {
+import static smartloc.truckphone.utils.InstrTestUtils.isShowing;
+import static smartloc.truckphone.utils.InstrTestUtils.killApp;
+import static smartloc.truckphone.utils.InstrTestUtils.returnToApplicationFromRecent;
+import static smartloc.truckphone.utils.InstrTestUtils.viewWithTextId;
+
+public class DialogsTest_KillAppAndReturn extends TestBaseUiAuto_AppLaunched {
 
     // ALL TESTS HERE ARE REPLACED WITH ActvDebug - button: restoreDialogsAfterAppKilled
     // there you can manually test killing the app and restoring dialogs
@@ -18,12 +21,14 @@ public class DialogsTest_KillAppAndReturn extends TestBaseUiAuto {
 
 
     // APP RETURNING FROM OS OR RECENTS KILL SHOWS LAST AND ALL SCHEDULED DIALOGS
-//    @Ignore("Can't kill app in mid-test - test framework crashes then")
+    @Ignore("Can't kill app in mid-test - test framework crashes then")
     @Test
-    public void r48_withAnyDialogOnTop__whenAppBackKilledReturns__showsLastDialog() throws IOException {
-//        launchApp();
-        InstrTestUtils.killApp();
-//        throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
+    public void r48_withAnyDialogOnTop__whenAppBackKilledReturns__showsLastDialog() {
+        viewWithTextId(R.string.button_main_all_orders).check(isShowing());
+        device.pressHome();
+        killApp();
+        returnToApplicationFromRecent(device);
+        viewWithTextId(R.string.button_main_all_orders).check(isShowing());
     }
 
     @Ignore("Can't kill app in mid-test - test framework crashes then")

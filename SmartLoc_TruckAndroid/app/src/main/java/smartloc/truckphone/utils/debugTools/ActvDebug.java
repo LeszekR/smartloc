@@ -79,7 +79,7 @@ public class ActvDebug extends BaseActivity {
         // TODO remove this line as soon as Info is actually used in any class - this line
         //  only creates Info for ActvDebug not to crash on locTrackerStart()
         //  This is due to circular deps between info and several other classes which are only
-        //  set in Info constructor - possibly better solution is possibles?
+        //  set in Info constructor - maybe better solution is possible?
         Main.getMainContext().appGraph.info();
 
         MyLog.v(TAG, "ActvDebug created.");
@@ -100,38 +100,6 @@ public class ActvDebug extends BaseActivity {
 
     // DIALOGS
     // ============================================================================================
-    public void buttonRestoreAfterKill(View view) {
-        DebugSettings.DEBUG_SESSION = true;
-
-        // TU PRZERWAŁEM - TODO check app to back, kill, restore from recent - on dialog with
-        //                   messageAllFixedId = null !!
-
-        // SCHEDULED AT QUEUE FRONT
-        // first dialog when dialogQueue empty - is always shown immediately
-        /* 1 */ dialogs.askPhoneNo();
-        // ---------------------------
-        /* 9 */ dialogs.locTrackerStart();
-        /* 8 */ dialogs.cantCopyFromUnreadOrd();
-        /* 7 */ dialogs.infoZeroCurrOrders();
-        /* 6 */ dialogs.askDoExit();
-        /* 5 */ dialogs.askDoNotExit();
-        /* 4 */ dialogs.locTrackerStop();
-        /* 3 */ dialogs.askEnableTracking(true, R.string.dialog_enable_tracking_on_but_doesnt_work, R.string.dialog_enable_tracking_all_fixed);
-        /* 2 */ dialogs.askRodo();
-
-        // SCHEDULED AT QUEUE END
-        /* 100 */ dialogs.askInstallGoogle();
-        /* 100 */ dialogs.askTurnOnGoogle();
-        /* 100 */ dialogs.askPermissionsAll();
-        /* 100 */ dialogs.showAuthProgres();
-        /* 100 */ dialogs.infoServerStatus();
-        /* 100 */ dialogs.askEnableNetwork();
-        /* 100 */ dialogs.askEnableCamera();
-        /* 100 */ dialogs.askEnableGallery();
-        /* 100 */ dialogs.askEnableAuth();
-        /* 100 */ dialogs.askEnableTracking(false, R.string.dialog_enable_tracking_wont_start_until_fix, R.string.dialog_enable_tracking_all_fixed);
-    }
-
     public void buttonNoShowAfterAppKill(View view) {
 
         // INSTRUCTION
@@ -141,10 +109,15 @@ public class ActvDebug extends BaseActivity {
         // ===> kill the app with red button in AndroidStudio Logcat
         // ===> the dialog should not show (its cause has been removed after call to schedule the dialog)
 
-        DebugSettings.NO_PROBLEMS = false;
-        DebugSettings.DEBUG_SESSION = true;
-
         reqsStorage.setRodoAccepted(false);
+        DebugSettings.DEBUG_SESSION = true;
+        DebugSettings.NO_PROBLEMS = false;
+
+        // At this point DebugSettings.NO_PROBLEMS == false
+        // This line will make the app read DebugSettings.NO_PROBLEMS=true on restore from being
+        // killed; immediately after the read DebugSettings will call
+        // reqsStorage.setNoProblems(false).
+        reqsStorage.setNoProblems(true);
 
         // PROBLEM MULTI-FIX
         dialogs.askReminders();
@@ -159,11 +132,59 @@ public class ActvDebug extends BaseActivity {
         dialogs.showAuthProgres();
     }
 
+    public void buttonRestoreAfterKill(View view) {
+        DebugSettings.DEBUG_SESSION = true;
+
+        // SCHEDULED AT QUEUE FRONT
+        // first dialog when dialogQueue empty - is always shown immediately
+        /* 1 */
+        dialogs.askPhoneNo();
+        // ---------------------------
+        /* 9 */
+        dialogs.locTrackerStart();
+        /* 8 */
+        dialogs.cantCopyFromUnreadOrd();
+        /* 7 */
+        dialogs.infoZeroCurrOrders();
+        /* 6 */
+        dialogs.askDoExit();
+        /* 5 */
+        dialogs.askDoNotExit();
+        /* 4 */
+        dialogs.locTrackerStop();
+        /* 3 */
+        dialogs.askEnableTracking(true, R.string.dialog_enable_tracking_on_but_doesnt_work, R.string.dialog_enable_tracking_all_fixed);
+        /* 2 */
+        dialogs.askRodo();
+
+        // SCHEDULED AT QUEUE END
+        /* 100 */
+        dialogs.askInstallGoogle();
+        /* 100 */
+        dialogs.askTurnOnGoogle();
+        /* 100 */
+        dialogs.askPermissionsAll();
+        /* 100 */
+        dialogs.showAuthProgres();
+        /* 100 */
+        dialogs.infoServerStatus();
+        /* 100 */
+        dialogs.askEnableNetwork();
+        /* 100 */
+        dialogs.askEnableCamera();
+        /* 100 */
+        dialogs.askEnableGallery();
+        /* 100 */
+        dialogs.askEnableAuth();
+        /* 100 */
+        dialogs.askEnableTracking(false, R.string.dialog_enable_tracking_wont_start_until_fix, R.string.dialog_enable_tracking_all_fixed);
+    }
+
     public void buttonAskReminders(View view) {
         dialogs.askReminders();
     }
 
-        public void buttonAskDoNotExitClick(View view) {
+    public void buttonAskDoNotExitClick(View view) {
         dialogs.askDoNotExit();
     }
 

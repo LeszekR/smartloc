@@ -38,6 +38,7 @@ public class ReqsStorage extends StorageBase {
         PHONE_NUMBER,
         PHONE_COUNTRY_NAME,
         RODO_AGREEMENT,
+        DEBUG_NO_PROBLEMS,
         FIRST_TIME_ASKING_PERMISSIONS,
         EVER_HAD_PASSWORD,
         ASK_TRACKING_MESSAGE_FIX_PROBLEMS,
@@ -203,6 +204,18 @@ public class ReqsStorage extends StorageBase {
 
     public boolean hasRodoInStorage() {
         return hasEntry(EReqsStorage.RODO_AGREEMENT);
+    }
+
+    /**
+     * This must ONLY be used for testing dialogs that must not show on back-kill-restore flow
+     * NEVER use it for anything else, it MUST be reset to false immediately after read of last state.
+     */
+    public void setNoProblems(boolean noProblems) {
+        commitBool(EReqsStorage.DEBUG_NO_PROBLEMS, noProblems);
+    }
+
+    public boolean isNoProblems() {
+        return readBool(EReqsStorage.DEBUG_NO_PROBLEMS, false);
     }
 
 
