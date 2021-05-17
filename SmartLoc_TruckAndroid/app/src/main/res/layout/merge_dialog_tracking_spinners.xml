@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    style="@style/dialog_inner_window"
+    android:layout_marginBottom="@dimen/dialog_track_start_spinners_margin_bottom"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/dialog_background"
+    tools:showIn="@layout/dialog_tracking_start">
+
+    <TextView
+        android:id="@+id/dialog_tracking_label_days"
+        style="@style/dialog_field_label"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="@dimen/dialog_track_toggle_padding_spinners"
+        android:layout_marginRight="@dimen/dialog_track_toggle_padding_spinners"
+        android:layout_marginBottom="@dimen/dialog_track_toggle_margin_bottom_labels"
+        android:gravity="center"
+        android:text="@string/days"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/dialog_tracking_spinner_days"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/dialog_tracking_label_hours"
+        app:layout_constraintHorizontal_bias="0.5"
+        />
+
+    <TextView
+        android:id="@+id/dialog_tracking_label_hours"
+        style="@style/dialog_field_label"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="@dimen/dialog_track_toggle_padding_spinners"
+        android:layout_marginRight="@dimen/dialog_track_toggle_padding_spinners"
+        android:layout_marginBottom="@dimen/dialog_track_toggle_margin_bottom_labels"
+        android:gravity="center"
+        android:text="@string/hours"
+        app:layout_constraintTop_toTopOf="@id/dialog_tracking_label_days"
+        app:layout_constraintStart_toEndOf="@id/dialog_tracking_label_days"
+        app:layout_constraintEnd_toStartOf="@id/dialog_tracking_label_minutes"
+        app:layout_constraintHorizontal_bias="0.5"
+        />
+
+    <TextView
+        android:id="@+id/dialog_tracking_label_minutes"
+        style="@style/dialog_field_label"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="@string/minutes"
+        app:layout_constraintTop_toTopOf="@id/dialog_tracking_label_hours"
+        app:layout_constraintStart_toEndOf="@id/dialog_tracking_label_hours"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.5"
+        />
+
+
+    <NumberPicker
+        android:id="@+id/dialog_tracking_spinner_days"
+        android:theme="@style/number_picker"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/dialog_track_spinner_height"
+        android:layout_marginEnd="@dimen/dialog_track_toggle_padding_spinners"
+        android:layout_marginRight="@dimen/dialog_track_toggle_padding_spinners"
+        app:layout_constraintTop_toBottomOf="@id/dialog_tracking_label_days"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/dialog_tracking_spinner_hours"
+        app:layout_constraintHorizontal_bias="0.5"
+        />
+
+    <NumberPicker
+        android:id="@+id/dialog_tracking_spinner_hours"
+        android:theme="@style/number_picker"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/dialog_track_spinner_height"
+        android:layout_marginEnd="@dimen/dialog_track_toggle_padding_spinners"
+        android:layout_marginRight="@dimen/dialog_track_toggle_padding_spinners"
+        app:layout_constraintTop_toTopOf="@id/dialog_tracking_spinner_days"
+        app:layout_constraintStart_toEndOf="@id/dialog_tracking_spinner_days"
+        app:layout_constraintEnd_toStartOf="@id/dialog_tracking_spinner_minutes"
+        app:layout_constraintHorizontal_bias="0.5"
+        />
+
+    <NumberPicker
+        android:id="@+id/dialog_tracking_spinner_minutes"
+        android:theme="@style/number_picker"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/dialog_track_spinner_height"
+        app:layout_constraintTop_toTopOf="@id/dialog_tracking_spinner_hours"
+        app:layout_constraintStart_toEndOf="@id/dialog_tracking_spinner_hours"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.5"
+        />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
+
+    

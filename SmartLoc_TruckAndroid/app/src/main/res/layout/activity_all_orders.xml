@@ -7,7 +7,7 @@
     android:layout_height="match_parent"
     android:background="@color/activity_background"
     android:padding="@dimen/offset_small_1"
-    tools:context="smartloc.features.orders.view.ActvOrdersAll">
+    tools:context="smartloc.truckphone.features.orders.view.ActvOrdersAll">
 
     <LinearLayout
         android:id="@+id/all_orders_but_home"
@@ -18,7 +18,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="@+id/all_orders_title">
 
-        <include layout="@layout/merge_button_home" />
+        <include layout="@layout/merge_actv_button_home" />
     </LinearLayout>
 
     <TextView
@@ -29,7 +29,7 @@
         android:layout_marginStart="@dimen/offset_small_1"
         android:layout_marginLeft="@dimen/offset_small_1"
         android:layout_marginBottom="@dimen/offset_small_1"
-        android:text="@string/button_all_orders"
+        android:text="@string/button_main_all_orders"
         app:layout_constraintBottom_toTopOf="@+id/all_orders_web_view"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toEndOf="@+id/all_orders_but_home"
@@ -59,7 +59,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/all_orders_web_view">
 
-        <include layout="@layout/merge_button_bar_msgs" />
+        <include layout="@layout/merge_actv_button_bar_msgs" />
     </androidx.constraintlayout.widget.ConstraintLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

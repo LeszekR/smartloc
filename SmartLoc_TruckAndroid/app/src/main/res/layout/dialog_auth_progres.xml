@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/dialog_info_view"
+    style="@style/dialog_window"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <include
+        layout="@layout/merge_dialog_message"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/offset_big_01"
+        />
+
+    <!-- FIREBASE -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/offset_big_04"
+        android:paddingLeft="@dimen/offset_small_3"
+        android:paddingStart="@dimen/offset_small_3"
+        android:paddingRight="@dimen/offset_small_3"
+        android:paddingEnd="@dimen/offset_small_3"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/auth_firebase_id"
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/offset_big_04"
+            android:layout_weight="2"
+            android:gravity="center_vertical"
+            android:text="@string/dialog_auth_firebase_id"
+            android:textSize="@dimen/font_size_04"
+            app:fontFamily="sans-serif-black"
+            />
+
+        <ImageView
+            android:id="@+id/auth_firebase_icon"
+            android:layout_width="@dimen/offset_big_04"
+            android:layout_height="match_parent"
+            android:layout_weight="0"
+            android:gravity="center"
+            android:scaleType="center"
+            android:src="@drawable/main_but_order_curr" />
+
+        <!--    TODO replace indeterminateTint with all-SDK version !-->
+        <ProgressBar
+            android:id="@+id/auth_firebase_progressbar"
+            style="?android:attr/progressBarStyle"
+            android:layout_width="@dimen/offset_big_05"
+            android:layout_height="@dimen/offset_big_02"
+            android:layout_marginBottom="@dimen/offset_big_01"
+            android:indeterminate="true"
+            android:indeterminateTint="@color/icon_menu_button_filling"
+            android:indeterminateTintMode="src_atop"
+            android:visibility="gone"/>
+
+    </LinearLayout>
+
+
+    <!-- PASSWORD -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/offset_big_04"
+        android:layout_marginBottom="@dimen/offset_big_01"
+        android:paddingLeft="@dimen/offset_small_3"
+        android:paddingStart="@dimen/offset_small_3"
+        android:paddingRight="@dimen/offset_small_3"
+        android:paddingEnd="@dimen/offset_small_3"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/auth_password"
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/offset_big_04"
+            android:layout_weight="2"
+            android:gravity="center_vertical"
+            android:text="@string/dialog_auth_password"
+            android:textSize="@dimen/font_size_04"
+            app:fontFamily="sans-serif-black" />
+
+        <ImageView
+            android:id="@+id/auth_password_icon"
+            android:layout_width="@dimen/offset_big_04"
+            android:layout_height="match_parent"
+            android:layout_weight="0"
+            android:gravity="center"
+            android:scaleType="center"
+            android:src="@drawable/main_but_order_curr"
+            android:visibility="gone"/>
+
+        <ProgressBar
+            android:id="@+id/auth_password_progressbar"
+            style="?android:attr/progressBarStyle"
+            android:layout_width="@dimen/offset_big_05"
+            android:layout_height="@dimen/offset_big_03"
+            android:layout_marginBottom="@dimen/offset_big_01"
+            android:indeterminate="true"
+            android:indeterminateTint="@color/icon_menu_button_filling"
+            android:indeterminateTintMode="src_atop" />
+
+    </LinearLayout>
+
+    <include
+        layout="@layout/merge_dialog_button_bar"/>
+
+
+</LinearLayout>

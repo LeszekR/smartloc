@@ -1,0 +1,21 @@
+package smartloc.truckphone.netGsmComm.model.packetFromServerHandlers;
+
+import java.util.List;
+
+import javax.inject.Inject;
+import javax.inject.Singleton;
+
+import smartloc.truckphone.utils.debugTools.MyLog;
+
+
+@Singleton
+public class PacketFromServerHandler_MissingSMSPartsRequest extends PacketFromServerHandler {
+
+    @Inject
+    public PacketFromServerHandler_MissingSMSPartsRequest() {}
+
+    @Override
+    public void received(List<String> vars) {
+        MyLog.i(LOG_TAG, "STUB");
+    }
+}

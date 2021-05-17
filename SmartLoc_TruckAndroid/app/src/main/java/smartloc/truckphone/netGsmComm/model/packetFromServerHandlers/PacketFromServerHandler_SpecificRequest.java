@@ -1,0 +1,37 @@
+package smartloc.truckphone.netGsmComm.model.packetFromServerHandlers;
+
+import java.util.List;
+
+import javax.inject.Inject;
+import javax.inject.Singleton;
+
+import androidx.annotation.NonNull;
+import smartloc.truckphone.features.miscServerRequests.controller.ServerCommandExecutor;
+import smartloc.truckphone.utils.debugTools.MyLog;
+
+
+@Singleton
+public class PacketFromServerHandler_SpecificRequest extends PacketFromServerHandler {
+
+    private final ServerCommandExecutor serverCommandExecutor;
+
+    @Inject
+    public PacketFromServerHandler_SpecificRequest(
+            @NonNull ServerCommandExecutor serverCommandExecutor) {
+
+        this.serverCommandExecutor = serverCommandExecutor;
+    }
+
+    @Override
+    public void received(@NonNull List<String> vars) {
+        String request = vars.get(0);
+
+        switch (request) {
+            case "p":
+                serverCommandExecutor.singlePositionRequest();
+                break;
+            default:
+                MyLog.e(LOG_TAG, "Unknown request (SPECIFIC_REQUEST packet type): " + request);
+        }
+    }
+}

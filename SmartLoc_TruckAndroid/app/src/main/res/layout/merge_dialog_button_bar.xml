@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="wrap_content"
+    android:layout_height="@dimen/dialog_button_bar_height"
+    android:orientation="horizontal"
+    android:layout_gravity="end"
+    tools:showIn="@layout/dialog_info">
+
+    <Button
+        android:id="@+id/dialog_button_yes"
+        style="@style/dialog_button"
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:maxWidth="@dimen/width_dialog_button_solo_3"
+        android:layout_weight="1"
+        android:layout_gravity="end"
+        />
+
+    <ViewStub
+        android:id="@+id/dialog_button_no"
+        android:layout="@layout/dialog_button_view"
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:layout_marginStart="@dimen/dialog_button_margin_between"
+        android:layout_marginLeft="@dimen/dialog_button_margin_between"
+        android:layout_gravity="end"
+        />
+
+    <ViewStub
+        android:id="@+id/dialog_button_cancel"
+        android:layout="@layout/dialog_button_view"
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:layout_marginStart="@dimen/dialog_button_margin_between"
+        android:layout_marginLeft="@dimen/dialog_button_margin_between"
+        android:layout_weight="1"
+        android:layout_gravity="end"
+        />
+
+</LinearLayout>

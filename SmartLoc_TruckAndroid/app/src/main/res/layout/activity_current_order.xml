@@ -7,7 +7,9 @@
     android:layout_height="match_parent"
     android:background="@color/activity_background"
     android:padding="@dimen/offset_small_1"
-    tools:context="smartloc.features.orders.view.ActvOrderCurrent">
+    tools:context="smartloc.truckphone.features.orders.view.ActvOrderCurrent">
+
+    <!-- TODO replace ALL dimens like ..offset.. with dimens_aliases for given density in ALL xml files-->
 
     <LinearLayout
         android:id="@+id/curr_order_but_home"
@@ -18,7 +20,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="@+id/curr_order_title">
 
-        <include layout="@layout/merge_button_home" />
+        <include layout="@layout/merge_actv_button_home" />
     </LinearLayout>
 
     <TextView
@@ -29,7 +31,7 @@
         android:layout_marginStart="@dimen/offset_small_1"
         android:layout_marginLeft="@dimen/offset_small_1"
         android:layout_marginBottom="@dimen/offset_small_1"
-        android:text="@string/button_current_order"
+        android:text="@string/button_main_current_order"
         app:layout_constraintBottom_toTopOf="@+id/curr_order_web_view"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.5"
@@ -62,7 +64,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/curr_order_web_view">
 
-        <include layout="@layout/merge_button_bar_msgs" />
+        <include layout="@layout/merge_actv_button_bar_msgs" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 

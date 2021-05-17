@@ -7,7 +7,7 @@
     android:layout_height="match_parent"
     android:background="@color/activity_background"
     android:paddingTop="@dimen/offset_small_1"
-    tools:context="smartloc.features.messages.view.ActvMessages">
+    tools:context="smartloc.truckphone.features.messages.view.ActvMessages">
 
     <LinearLayout
         android:id="@+id/text_msgs_but_home"
@@ -18,7 +18,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="@+id/text_msgs_title">
 
-        <include layout="@layout/merge_button_home" />
+        <include layout="@layout/merge_actv_button_home" />
     </LinearLayout>
 
     <TextView
@@ -103,9 +103,9 @@
         android:layout_width="0dp"
         android:layout_height="@dimen/offset_big_04"
         android:layout_marginBottom="@dimen/offset_small_1"
-        android:background="@drawable/state_list_button_main"
+        android:background="@drawable/button_main_background"
         android:onClick="buttonQuickMessagesOnClick"
-        android:text="@string/button_quick_messages"
+        android:text="@string/button_main_quick_messages"
         android:textSize="@dimen/font_size_05"
         app:layout_constraintBottom_toTopOf="@+id/text_msgs_but_photo_new"
         app:layout_constraintEnd_toEndOf="parent"
@@ -117,7 +117,7 @@
         android:layout_width="0dp"
         android:layout_height="@dimen/offset_big_04"
         android:layout_marginRight="@dimen/offset_small_1"
-        android:background="@drawable/state_list_button_main"
+        android:background="@drawable/button_main_background"
         android:onClick="buttonNewPhotoOnClick"
         android:text="@string/button_new_photo"
         android:textSize="@dimen/font_size_05"
@@ -132,7 +132,7 @@
         android:id="@+id/text_msgs_but_photo_from_gallery"
         android:layout_width="0dp"
         android:layout_height="@dimen/offset_big_04"
-        android:background="@drawable/state_list_button_main"
+        android:background="@drawable/button_main_background"
         android:onClick="buttonPhotoFromGalleryOnClick"
         android:text="@string/button_photo_from_gallery"
         android:textSize="@dimen/font_size_05"

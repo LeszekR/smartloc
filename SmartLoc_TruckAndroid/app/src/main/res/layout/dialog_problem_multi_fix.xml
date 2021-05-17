@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/dialog_info_view"
+    style="@style/dialog_window"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <include
+        android:id="@+id/dialog_text_message"
+        layout="@layout/merge_dialog_message"/>
+
+    <ScrollView
+        android:id="@+id/dialog_multi_fix_scrollview"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/dialog_problem_multi_scrollview_height"
+        android:layout_marginTop="@dimen/dialog_message_margin_bottom"
+        android:layout_marginBottom="@dimen/dialog_problem_multi_scrollview_margin_bottom"
+        >
+
+        <LinearLayout
+            android:id="@+id/dialog_multi_fix_problem_list"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
+
+    </ScrollView>
+
+    <include
+        android:id="@+id/dialog_button_bar"
+        layout="@layout/merge_dialog_button_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+</LinearLayout>

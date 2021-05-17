@@ -9,8 +9,16 @@
     <dimen name="main_but_padding_end">@dimen/offset_small_3</dimen>
 
 
-    <!--NOTIFICATION DIALOG -->
+    <!--ALERT DIALOG -->
     <!--.............................................................-->
-    <dimen name="height_max_notification_content">360dp</dimen>
+    <dimen name="dialog_message_height_max">360dp</dimen>
+    <dimen name="dialog_button_padding">@dimen/offset_small_2</dimen>
+    <dimen name="dialog_button_width">@dimen/width_dialog_button_solo_2</dimen>
+    <dimen name="dialog_button_height">@dimen/height_dialog_button_solo_2</dimen>
+
+
+    <!--AUTH STATUS DIALOG -->
+    <!--.............................................................-->
+    <dimen name="dialog_auth_status_progress_top_margin">@dimen/offset_big_17</dimen>
 
 </resources>

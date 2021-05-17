@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
+    <!-- TODO define all aliases for all densities (many are not defined for densities now) -->
+
     <!--ACTIVITY MAIN-->
     <!--.............................................................-->
     <dimen name="main_button_font_size">@dimen/font_size_03</dimen>
@@ -9,8 +11,41 @@
     <dimen name="main_but_padding_end">@dimen/offset_small_2</dimen>
 
 
-    <!--NOTIFICATION DIALOG -->
+    <!--ALERT DIALOG -->
     <!--.............................................................-->
-    <dimen name="height_max_notification_content">320dp</dimen>
+    <integer name="dialog_message_max_lines">14</integer>
+    <dimen name="dialog_message_height_max">320dp</dimen>
+    <dimen name="dialog_message_margin_bottom">@dimen/offset_big_03</dimen>
+    <dimen name="dialog_button_padding">@dimen/offset_small_3</dimen>
+    <dimen name="dialog_button_margin_between">@dimen/offset_small_3</dimen>
+
+    <dimen name="dialog_button_bar_height">@dimen/offset_big_03</dimen>
+    <dimen name="dialog_button_width">@dimen/width_dialog_button_solo_3</dimen>
+    <dimen name="dialog_button_height">@dimen/height_dialog_button_solo_3</dimen>
+
+
+    <!--AUTH STATUS DIALOG -->
+    <!--.............................................................-->
+    <dimen name="dialog_auth_status_progress_top_margin">@dimen/offset_big_18</dimen>
+
+
+    <!--LOC TRACKING TOGGLE DIALOG -->
+    <!--.............................................................-->
+    <dimen name="dialog_track_toggle_font_size_labels">@dimen/font_size_02</dimen>
+    <dimen name="dialog_track_toggle_margin_bottom_labels">@dimen/offset_small_2</dimen>
+    <dimen name="dialog_track_toggle_padding_spinners">@dimen/offset_small_4</dimen>
+    <dimen name="dialog_track_toggle_margin_bottom_message">@dimen/offset_big_02</dimen>
+    <dimen name="dialog_track_toggle_margin_top_cancel">@dimen/offset_small_3</dimen>
+    <dimen name="dialog_track_start_spinners_margin_bottom">@dimen/offset_small_2</dimen>
+    <dimen name="dialog_track_spinner_font_size">@dimen/font_size_08</dimen>
+    <dimen name="dialog_track_spinner_height">@dimen/offset_big_26</dimen>
+
+
+    <!--DIALOG PROBLEM MULTI FIX -->
+    <!--.............................................................-->
+    <dimen name="dialog_problem_multi_scrollview_height">@dimen/offset_big_44</dimen>
+    <dimen name="dialog_problem_multi_scrollview_margin_bottom">@dimen/offset_small_5</dimen>
+    <dimen name="dialog_problem_multi_problem_margin_bottom">@dimen/offset_small_3</dimen>
+    <dimen name="dialog_problem_multi_problem_stroke">1dp</dimen>
 
 </resources>

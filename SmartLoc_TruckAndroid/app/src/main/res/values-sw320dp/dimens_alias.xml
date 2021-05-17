@@ -6,11 +6,19 @@
     <dimen name="main_button_font_size">@dimen/font_size_04</dimen>
     <dimen name="main_button_group_margin">@dimen/offset_small_5</dimen>
     <dimen name="main_but_icon_offset">@dimen/offset_small_7</dimen>
-    <dimen name="main_but_padding_end">@dimen/offset_small_3</dimen>
+    <dimen name="main_but_padding_end">@dimen/offset_small_2</dimen>
 
 
-    <!--NOTIFICATION DIALOG -->
+    <!--ALERT DIALOG -->
     <!--.............................................................-->
-    <dimen name="height_max_notification_content">320dp</dimen>
+    <dimen name="dialog_message_height_max">320dp</dimen>
+    <dimen name="dialog_button_padding">@dimen/offset_small_1</dimen>
+    <dimen name="dialog_button_width">@dimen/width_dialog_button_solo_1</dimen>
+    <dimen name="dialog_button_height">@dimen/height_dialog_button_solo_1</dimen>
+
+
+    <!--AUTH STATUS DIALOG -->
+    <!--.............................................................-->
+    <dimen name="dialog_auth_status_progress_top_margin">@dimen/offset_big_15</dimen>
 
 </resources>
