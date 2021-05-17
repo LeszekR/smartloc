@@ -225,9 +225,9 @@ public class MainLoop extends TaskRunner<Void> {
         //  - reminders.enableReminders() or reminders.disableReminders() - depending on problems found
         //  - pass ProblemArr resulting from checking permanent requirements of the app
         reminderProblems.clear();
-        reminderProblems.addAllElements(reqsProblems);
-        reminderProblems.addAllElements(serverProblems);
-        reminderProblems.addAllElements(trackProblems);
+        reminderProblems.addAllElementsUnique(reqsProblems);
+        reminderProblems.addAllElementsUnique(serverProblems);
+        reminderProblems.addAllElementsUnique(trackProblems);
 
         if (reminderProblems.isEmpty())
             disableTask(EMainTask.REMINDER);

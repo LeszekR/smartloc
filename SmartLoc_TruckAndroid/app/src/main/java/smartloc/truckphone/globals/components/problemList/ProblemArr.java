@@ -37,7 +37,7 @@ public final class ProblemArr extends ArrayList<EProblem> {
         }
     }
 
-    public void addAllElements(@Nullable Collection<? extends EProblem> problems) {
+    public void addAllElementsUnique(@Nullable Collection<? extends EProblem> problems) {
         if (problems == null)
             return;
 

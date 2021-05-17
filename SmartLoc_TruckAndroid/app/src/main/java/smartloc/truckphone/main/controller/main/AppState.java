@@ -200,11 +200,11 @@ public class AppState {
     // =============================================================================================
     public ProblemArr checkRequirementsBase() {
         ProblemArr problems = new ProblemArr();
-        problems.addAllElements(checkForTracking());
-        problems.addAllElements(checkForAuth());
-        problems.addAllElements(checkForNetwork());
-        problems.addAllElements(checkForSending());
-        problems.addAllElements(checkForServer());
+        problems.addAllElementsUnique(checkForTracking());
+        problems.addAllElementsUnique(checkForAuth());
+        problems.addAllElementsUnique(checkForNetwork());
+        problems.addAllElementsUnique(checkForSending());
+        problems.addAllElementsUnique(checkForServer());
         return problems.isEmpty() ? null : problems;
     }
 
