@@ -48,7 +48,7 @@ public class StorageBase {
      * @param key  key of the value in {@link StorageBase}
      * @param data value to be stored in {@link StorageBase} (app's private <code>SharedPreferences</code>).
      */
-    protected void commitString(@NotNull Enum<?> key, String data) {
+    protected void commitString(@NotNull Enum<?> key, @Nullable String data) {
         sharedPreferences.edit().putString(key.name(), data).commit();
     }
 

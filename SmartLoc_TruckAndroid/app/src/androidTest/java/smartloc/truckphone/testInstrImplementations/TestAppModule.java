@@ -26,7 +26,7 @@ import smartloc.truckphone.globals.dagger.AppModule;
 import smartloc.truckphone.globals.utils.UtilsTime;
 import smartloc.truckphone.info.infoForPhoneUser.controller.Info;
 import smartloc.truckphone.info.infoForPhoneUser.controller.problems.ProblemFixer;
-import smartloc.truckphone.info.infoForPhoneUser.controller.reminders.Reminders;
+import smartloc.truckphone.info.infoForPhoneUser.controller.Reminders;
 import smartloc.truckphone.info.infoForPhoneUser.view.dialogs.Dialogs;
 import smartloc.truckphone.info.infoForPhoneUser.view.notifications.Notifications;
 import smartloc.truckphone.info.infoForServer.EventReport;
@@ -165,7 +165,8 @@ public class TestAppModule extends AppModule {
     @Singleton
     @Provides
     public Reminders provideReminders(@NotNull AppState appState,
-                                      @NotNull Dialogs dialogs) {
-        return spy(new Reminders(appState, dialogs));
+                                      @NotNull Dialogs dialogs,
+                                      @NotNull ReqsStorage reqsStorage) {
+        return spy(new Reminders(appState, dialogs, reqsStorage));
     }
 }

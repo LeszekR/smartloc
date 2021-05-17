@@ -11,7 +11,7 @@ import smartloc.truckphone.features.tracking.controller.LocActivator;
 import smartloc.truckphone.features.tracking.controller.LocTracker;
 import smartloc.truckphone.features.tracking.model.LocStorage;
 import smartloc.truckphone.globals.dagger.AppGraph;
-import smartloc.truckphone.info.infoForPhoneUser.controller.reminders.Reminders;
+import smartloc.truckphone.info.infoForPhoneUser.controller.Reminders;
 import smartloc.truckphone.info.infoForPhoneUser.view.dialogs.Dialogs;
 import smartloc.truckphone.info.infoForPhoneUser.view.notifications.Notifications;
 import smartloc.truckphone.info.infoForServer.EventReport;

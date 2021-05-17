@@ -4,10 +4,9 @@ import java.util.Arrays;
 import java.util.concurrent.ConcurrentLinkedQueue;
 
 import androidx.annotation.Nullable;
+import smartloc.truckphone.globals.configuration.StringConstants;
 
 class DialogQueue extends ConcurrentLinkedQueue<String> {
-
-    public static final String DIALOG_QUEUE_SEPARATOR = "#";
 
     public DialogQueue() {
         super();
@@ -19,7 +18,7 @@ class DialogQueue extends ConcurrentLinkedQueue<String> {
 
         StringBuilder sb = new StringBuilder();
         for (String s : this)
-            sb.append(DIALOG_QUEUE_SEPARATOR).append(s);
+            sb.append(StringConstants.SAVED_LIST_SEPARATOR).append(s);
 
         return sb.substring(1);
     }
@@ -28,7 +27,7 @@ class DialogQueue extends ConcurrentLinkedQueue<String> {
         if (dialogQueueStr == null)
             return;
 
-        final String[] dialogIds = dialogQueueStr.split(DIALOG_QUEUE_SEPARATOR);
+        final String[] dialogIds = dialogQueueStr.split(StringConstants.SAVED_LIST_SEPARATOR);
         this.addAll(Arrays.asList(dialogIds));
     }
 }

@@ -12,7 +12,9 @@ import java.util.ArrayList;
 import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.truckphone.main.controller.main.Main;
 
+import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.fail;
 import static org.mockito.Mockito.when;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.FIREBASE_MISSING;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.GOOGLE_MISSING;
@@ -25,6 +27,7 @@ import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EPro
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.SERVER_OUT;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.SERV_INTERNAL_ERR;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.TRACKING_OFF;
+import static smartloc.truckphone.globals.configuration.StringConstants.SAVED_LIST_SEPARATOR;
 
 @RunWith(PowerMockRunner.class)
 @PrepareForTest(Main.class)
@@ -34,6 +37,58 @@ public class ProblemArrTest {
     public void setUp() {
         PowerMockito.mockStatic(Main.class);
         when(Main.getMainContext()).thenReturn(new Main());
+    }
+
+    @Test
+    public void convertToString() {
+        EProblem[] problems = new EProblem[]{
+                GOOGLE_MISSING,
+                RODO_MISSING,
+                SERV_INTERNAL_ERR,
+                MSG_NEW
+        };
+
+        ProblemArr problemArr = new ProblemArr();
+        String expected = "";
+
+        for (EProblem problem : problems) {
+            problemArr.add(problem);
+            expected += SAVED_LIST_SEPARATOR + problem.ordinal();
+        }
+
+        String actual = problemArr.convertToString();
+        expected = expected.substring(SAVED_LIST_SEPARATOR.length());
+
+        assertEquals(expected, actual);
+    }
+
+    @Test
+    public void restoreFromString() {
+        EProblem[] problems = new EProblem[]{
+                GOOGLE_MISSING,
+                RODO_MISSING,
+                SERV_INTERNAL_ERR,
+                MSG_NEW
+        };
+
+        ProblemArr problemArr = new ProblemArr();
+        ProblemArr expected = new ProblemArr();
+        String problemArrStr = "";
+
+        for (EProblem problem : problems) {
+            problemArrStr += SAVED_LIST_SEPARATOR + problem.ordinal();
+            expected.add(problem);
+        }
+        problemArrStr = problemArrStr.substring(SAVED_LIST_SEPARATOR.length());
+
+        problemArr.restoreFromString(problemArrStr);
+
+        if (problemArr.size() != expected.size())
+            fail();
+
+        for (int i = 0; i < problemArr.size(); i++)
+            if (problemArr.get(i) != expected.get(i))
+                fail();
     }
 
     @Test
@@ -114,12 +169,12 @@ public class ProblemArrTest {
         // ...........................................................
     }
 
-    private boolean compareProblemLists(ArrayList<EProblem> expected, ArrayList<EProblem> actual){
+    private boolean compareProblemLists(ArrayList<EProblem> expected, ArrayList<EProblem> actual) {
         final String expectedStr = problemArrToString(expected);
         final String actualStr = problemArrToString(actual);
         boolean equal = expectedStr.equals(actualStr);
 //        if (!equal)
-            System.out.println("\n========\nexpected: " + expectedStr + "\n  actual: " + actualStr);
+        System.out.println("\n========\nexpected: " + expectedStr + "\n  actual: " + actualStr);
         return equal;
     }
 
@@ -128,5 +183,17 @@ public class ProblemArrTest {
         for (int i = 0; i < problems.size(); i++)
             stringBuilder.append(" | ").append(problems.get(i).name());
         return stringBuilder.substring(3);
+    }
+
+    @Test
+    public void addAllElements() {
+    }
+
+    @Test
+    public void missesElementFrom() {
+    }
+
+    @Test
+    public void testPrepForProblemList() {
     }
 }

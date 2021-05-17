@@ -6,6 +6,7 @@ package smartloc.truckphone.globals.configuration;
 public class StringConstants {
 
 
+
     // CONSTRUCTOR
     //==============================================================================================
     private StringConstants() {}
@@ -50,4 +51,9 @@ public class StringConstants {
      * Kod żądania uprawnień
      */
     public static final int PERMISSIONS_REQUEST_CODE = 12345;
+
+
+    // UTILITY CONSTANTS
+    // ........................................................................
+    public static final String SAVED_LIST_SEPARATOR = "#";
 }

@@ -35,6 +35,7 @@ public class ReqsStorage extends StorageBase {
         PASSWORD,
         DIALOG_ID,
         DIALOG_QUEUE,
+        REMINDERS,
         PHONE_NUMBER,
         PHONE_COUNTRY_NAME,
         RODO_AGREEMENT,
@@ -126,6 +127,7 @@ public class ReqsStorage extends StorageBase {
         return "shouldShowRationale_" + permission;
     }
 
+    // ...........................................................
     public void setFirebaseId(String id) {
         commitString(EReqsStorage.FIREBASE_ID, id);
     }
@@ -138,6 +140,7 @@ public class ReqsStorage extends StorageBase {
         return hasEntry(EReqsStorage.FIREBASE_ID);
     }
 
+    // ...........................................................
     public void setPassword(String password) {
         commitString(EReqsStorage.PASSWORD, password);
     }
@@ -147,6 +150,7 @@ public class ReqsStorage extends StorageBase {
         return readString(EReqsStorage.PASSWORD, null);
     }
 
+    // ...........................................................
     public void setDialogId(@Nullable String dialogId) {
         commitString(EReqsStorage.DIALOG_ID, dialogId);
     }
@@ -156,6 +160,7 @@ public class ReqsStorage extends StorageBase {
         return readString(EReqsStorage.DIALOG_ID, null);
     }
 
+    // ...........................................................
     public void setDialogQueue(@Nullable String dialogQueueStr) {
         commitString(EReqsStorage.DIALOG_QUEUE, dialogQueueStr);
     }
@@ -165,6 +170,17 @@ public class ReqsStorage extends StorageBase {
         return readString(EReqsStorage.DIALOG_QUEUE, null);
     }
 
+    // ...........................................................
+    public void setReminders(@Nullable String remindersStr) {
+        commitString(EReqsStorage.REMINDERS, remindersStr);
+    }
+
+    @Nullable
+    public String getReminders() {
+        return readString(EReqsStorage.REMINDERS, null);
+    }
+
+    // ...........................................................
     public boolean hasPasswordInStorage() {
         return hasEntry(EReqsStorage.PASSWORD);
     }

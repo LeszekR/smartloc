@@ -8,7 +8,7 @@ import smartloc.truckphone.testInstrImplementations.TestBaseDialogs;
 
 import static org.junit.Assert.assertArrayEquals;
 import static org.junit.Assert.assertEquals;
-import static smartloc.truckphone.info.infoForPhoneUser.view.dialogs.DialogQueue.DIALOG_QUEUE_SEPARATOR;
+import static smartloc.truckphone.globals.configuration.StringConstants.SAVED_LIST_SEPARATOR;
 
 public class DialogQueueTest extends TestBaseDialogs {
 
@@ -37,8 +37,8 @@ public class DialogQueueTest extends TestBaseDialogs {
         expected = sbExpected.substring(1);
         actual = dialogQueue.convertToString();
         assertEquals(expected, actual);
-        System.out.println("\n\nexpected:\n" + expected.replace(DIALOG_QUEUE_SEPARATOR,"\n"));
-        System.out.println("\n\nactual:\n" + actual.replace(DIALOG_QUEUE_SEPARATOR,"\n"));
+        System.out.println("\n\nexpected:\n" + expected.replace(SAVED_LIST_SEPARATOR,"\n"));
+        System.out.println("\n\nactual:\n" + actual.replace(SAVED_LIST_SEPARATOR,"\n"));
     }
 
     @Test
@@ -64,7 +64,7 @@ public class DialogQueueTest extends TestBaseDialogs {
     }
 
     private void addDialog(String dialogId) {
-        sbExpected.append(DIALOG_QUEUE_SEPARATOR).append(dialogId);
+        sbExpected.append(SAVED_LIST_SEPARATOR).append(dialogId);
         dialogQueue.add(dialogId);
     }
 }

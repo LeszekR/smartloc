@@ -24,6 +24,7 @@ public class Notifications {
     private final Main main;
 
 
+    // TODO INFO: solve isShowing for lower build versions
     @RequiresApi(api = Build.VERSION_CODES.M)
     public boolean isShowing(int notifId) {
         NotificationManager notificationManager = (NotificationManager) getSystemService(main, NotificationManager.class);

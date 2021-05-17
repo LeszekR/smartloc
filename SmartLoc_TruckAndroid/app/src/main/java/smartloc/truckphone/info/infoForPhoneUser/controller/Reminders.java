@@ -1,4 +1,4 @@
-package smartloc.truckphone.info.infoForPhoneUser.controller.reminders;
+package smartloc.truckphone.info.infoForPhoneUser.controller;
 
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -13,6 +13,7 @@ import smartloc.truckphone.globals.components.taskRunner.ILoopTaskSuccessChecker
 import smartloc.truckphone.info.infoForPhoneUser.view.dialogs.Dialogs;
 import smartloc.truckphone.main.controller.main.AppState;
 import smartloc.truckphone.R;
+import smartloc.truckphone.main.model.ReqsStorage;
 
 import static smartloc.truckphone.info.infoForPhoneUser.view.dialogs.DialogFrag_Problems.brothersId_Problems;
 
@@ -22,26 +23,43 @@ public class Reminders implements ILoopTaskSuccessChecker {
 
     private final AppState appState;
     private final Dialogs dialogs;
+    private final ReqsStorage reqsStorage;
 
-    @Getter private ProblemArr problems = null;
+    @Getter private ProblemArr problems = new ProblemArr();
     private boolean success = false;
 
+    // TODO INFO: test showReminders
+    //  - with app visible shows + hasSuccess() returns true / not visible doesn't + hasSuccess() returns false
+    //  - with app visible saves new problems / not visible doesn't
+    //  - with app visible: saves new set of problems: null or array
+    //  - with more reminders scheduled in dialogs: removes brothers + shows only once + with new set of problems
+    //  - MainLoop: first call to show reminders => shows immediately
+    //  - MainLoop: next call to show reminders + no new problems => shows after reminders-interval
+    //  - MainLoop: next call to show reminders + has new problems => shows immediately
+    //  - MainLoop: subsequent calls reduce number of problems until zero => at next reminders-interval does not show at all
+    //  - kill-restore: read problems equal to those before kill
 
     @Inject
     public Reminders(
             @NotNull AppState appState,
-            @NotNull Dialogs dialogs) {
+            @NotNull Dialogs dialogs,
+            @NotNull ReqsStorage reqsStorage) {
+
         this.appState = appState;
         this.dialogs = dialogs;
+        this.reqsStorage = reqsStorage;
+
+        problems.restoreFromString(reqsStorage.getReminders());
     }
+
 
     @Override
     public boolean hasSuccess(IELoopTask id) {
         return success;
     }
 
-    public boolean shouldRunOnStart(@NotNull ProblemArr newProblems){
-        return problems == null || problems.hasNewElement(newProblems);
+    public boolean shouldRunOnStart(@NotNull ProblemArr newProblems) {
+        return problems.missesElementFrom(newProblems);
     }
 
     public void showReminders(@Nullable ProblemArr newProblems) {
@@ -56,11 +74,12 @@ public class Reminders implements ILoopTaskSuccessChecker {
             return;
         }
 
-        // We only save new set of problems if the reminders-dialog will actually show. We keep
-        // last-shown problems in memory only to save the user from repeating reminders too often
+        // We only setProblemsAndSave new set of problems if the reminders-dialog will actually show. We keep
+        // last-shown problems in memory only to setProblemsAndSave the user from repeating reminders too often
         // when the problems last seen have not changed actually.
-        problems = newProblems;
-        if (problems == null) {
+        setProblemsAndSave(newProblems);
+
+        if (problems.isEmpty()) {
             success = true;
             return;
         }
@@ -71,5 +90,16 @@ public class Reminders implements ILoopTaskSuccessChecker {
         //   dialogs scheduled there in quick succession).
         dialogs.dropDialog(brothersId_Problems(R.string.dialog_reminders, null));
         dialogs.askReminders();
+    }
+
+    private void setProblemsAndSave(@Nullable ProblemArr newProblems) {
+        if (newProblems == null) {
+            problems.clear();
+            reqsStorage.setReminders(null);
+        }
+        else {
+            problems = newProblems;
+            reqsStorage.setReminders(problems.convertToString());
+        }
     }
 }

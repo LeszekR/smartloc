@@ -10,7 +10,32 @@ import java.util.Comparator;
 import androidx.annotation.Nullable;
 import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
 
+import static smartloc.truckphone.globals.configuration.StringConstants.SAVED_LIST_SEPARATOR;
+
 public final class ProblemArr extends ArrayList<EProblem> {
+
+    @Nullable
+    public String convertToString() {
+        if (size() == 0)
+            return null;
+
+        StringBuilder sb = new StringBuilder();
+        for (EProblem problem : this)
+            sb.append(SAVED_LIST_SEPARATOR).append(problem.ordinal());
+
+        return sb.substring(SAVED_LIST_SEPARATOR.length());
+    }
+
+    public void restoreFromString(@Nullable String problemIdsStr) {
+        if (problemIdsStr == null)
+            clear();
+
+        else {
+            String[] problemStrArr = problemIdsStr.split(SAVED_LIST_SEPARATOR);
+            for (String ordinalStr : problemStrArr)
+                add(EProblem.values()[Integer.parseInt(ordinalStr)]);
+        }
+    }
 
     public void addAllElements(@Nullable Collection<? extends EProblem> problems) {
         if (problems == null)
@@ -36,7 +61,7 @@ public final class ProblemArr extends ArrayList<EProblem> {
         return !containsAny(eProblemTemplate);
     }
 
-    public boolean hasNewElement(@Nullable ProblemArr otherProblemArr) {
+    public boolean missesElementFrom(@Nullable ProblemArr otherProblemArr) {
         if (otherProblemArr == null)
             return false;
 
@@ -49,20 +74,6 @@ public final class ProblemArr extends ArrayList<EProblem> {
 
         return false;
     }
-
-//    public boolean equal(@Nullable ProblemArr otherProblemArr) {
-//        if (otherProblemArr == null)
-//            return false;
-//
-//        if (this.size() != otherProblemArr.size())
-//            return false;
-//
-//        for (EProblem problem : otherProblemArr)
-//            if (!this.contains(problem))
-//                return false;
-//
-//        return true;
-//    }
 
     public ProblemArr prepForProblemList() {
         return this
@@ -174,4 +185,18 @@ public final class ProblemArr extends ArrayList<EProblem> {
             return a.getSortOrder() > b.getSortOrder() ? 1 : -1;
         }
     };
+
+//    public boolean equal(@Nullable ProblemArr otherProblemArr) {
+//        if (otherProblemArr == null)
+//            return false;
+//
+//        if (this.size() != otherProblemArr.size())
+//            return false;
+//
+//        for (EProblem problem : otherProblemArr)
+//            if (!this.contains(problem))
+//                return false;
+//
+//        return true;
+//    }
 }

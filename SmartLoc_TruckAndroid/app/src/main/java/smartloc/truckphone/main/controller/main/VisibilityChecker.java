@@ -9,7 +9,7 @@ import javax.inject.Singleton;
 
 import androidx.fragment.app.FragmentActivity;
 import lombok.Getter;
-import smartloc.truckphone.info.infoForPhoneUser.controller.reminders.Reminders;
+import smartloc.truckphone.info.infoForPhoneUser.controller.Reminders;
 import smartloc.truckphone.info.infoForPhoneUser.view.dialogs.Dialogs;
 
 
