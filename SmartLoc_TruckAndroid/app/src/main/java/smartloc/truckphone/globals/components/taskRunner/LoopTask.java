@@ -138,7 +138,7 @@ public abstract class LoopTask {
      * <br><br>
      * EXAMPLES:
      * <ul>
-     * <li>{@link EMainTask#REMINDER} : it will only succeed if the app is visible. If not
+     * <li>{@link EMainTask#REMINDERS} : it will only succeed if the app is visible. If not
      * then <tt>TaskRunner</tt> should keep <tt>nReps</tt> unchanged, otherwise after one
      * failure task like <tt>Reminders</tt> will not show when it becomes possible.
      * Those must have <tt>nextRunChecker</tt> set to <tt>{@link ILoopTaskSuccessChecker}</tt> which

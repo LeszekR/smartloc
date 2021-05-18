@@ -1,5 +1,6 @@
 package smartloc.truckphone.info.infoForPhoneUser.view.dialogs;
 
+import android.content.Context;
 import android.os.Bundle;
 import android.view.View;
 
@@ -16,9 +17,12 @@ import static smartloc.truckphone.info.infoForPhoneUser.view.dialogs.DialogParam
 public class DialogFrag_Problem_SingleFix extends DialogFragBase {
 
     @NotNull protected final ProblemFixer problemFixer;
-    @Setter @NotNull protected EProblem problem;
+    @Setter
+    @NotNull
+    protected EProblem problem;
+    private boolean isCancel;
 
-    public DialogFrag_Problem_SingleFix(){
+    public DialogFrag_Problem_SingleFix() {
         super();
         problemFixer = main.appGraph.problemFixer();
         dialogs.inject(this);
@@ -26,7 +30,7 @@ public class DialogFrag_Problem_SingleFix extends DialogFragBase {
 
     @Override
     public boolean dropWaitingBrothers() {
-        return isProblemFixed();
+        return isProblemFixed() || isCancel;
     }
 
     @Override
@@ -55,7 +59,7 @@ public class DialogFrag_Problem_SingleFix extends DialogFragBase {
                         v -> problemFixer.fix(problem)))
                 .buttonCancel(addButton(
                         getString(R.string.dialog_button_cancel),
-                        null))
+                        (v) -> butCancelOnClick()))
                 .build();
     }
 
@@ -73,6 +77,13 @@ public class DialogFrag_Problem_SingleFix extends DialogFragBase {
 //            // dialogs.showNextDialog() will be called in onDestroy()
 //            super.showDialog();
 //    }
+
+    @Override
+    public void onAttach(@NotNull Context context) {
+        super.onAttach(context);
+        isCancel = false;
+    }
+
 
 //    @Override
 //    public void onAttach(@NotNull Context context) {
@@ -102,5 +113,9 @@ public class DialogFrag_Problem_SingleFix extends DialogFragBase {
 
     private boolean isProblemFixed() {
         return !appState.hasProblem(problem) || DebugSettings.NO_PROBLEMS;
+    }
+
+    private void butCancelOnClick() {
+        isCancel = true;
     }
 }

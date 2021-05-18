@@ -37,6 +37,13 @@ public final class ProblemArr extends ArrayList<EProblem> {
         }
     }
 
+//    public void replaceWithNewArray(@Nullable Collection<? extends EProblem> problems){
+//        clear();
+//        if (problems == null)
+//            return;
+//        addAll(problems);
+//    }
+
     public void addAllElementsUnique(@Nullable Collection<? extends EProblem> problems) {
         if (problems == null)
             return;
@@ -185,18 +192,4 @@ public final class ProblemArr extends ArrayList<EProblem> {
             return a.getSortOrder() > b.getSortOrder() ? 1 : -1;
         }
     };
-
-//    public boolean equal(@Nullable ProblemArr otherProblemArr) {
-//        if (otherProblemArr == null)
-//            return false;
-//
-//        if (this.size() != otherProblemArr.size())
-//            return false;
-//
-//        for (EProblem problem : otherProblemArr)
-//            if (!this.contains(problem))
-//                return false;
-//
-//        return true;
-//    }
 }

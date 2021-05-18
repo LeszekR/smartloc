@@ -71,7 +71,7 @@ public class DialogsTest_DialogQueue extends TestBaseDialogs {
     // MULTIPLE DIALOGS
     // =============================================================================================
     @Test
-    public void d08_withOneDialogScheduled__whenScheduleAnother_itShows_immediatelyAfterFirst() {
+    public void withOneDialogScheduled__whenScheduleAnother_itShows_immediatelyAfterFirst() {
 
         // SCHEDULED AT QUEUE FRONT
         // ...........................................................
@@ -98,7 +98,7 @@ public class DialogsTest_DialogQueue extends TestBaseDialogs {
     }
 
     @Test
-    public void d10_withTwoDialogsScheduled__whenScheduleAnother_asLast__itShows_last() {
+    public void withTwoDialogsScheduled__whenScheduleAnother_asLast__itShows_last() {
         // ask...() dialogs check if problem persists before show, and do not show if it doesn't
         appStateSpy.prepProblems(makeProblemArr(GOOGLE_MISSING, PERMISSIONS_ANY_OFF));
         dialogsSpy.askDoNotExit();          // Dialogs schedule it FIRST in dialogQueue
@@ -115,7 +115,7 @@ public class DialogsTest_DialogQueue extends TestBaseDialogs {
     }
 
     @Test
-    public void d12_withTwoDialogsScheduled__whenScheduleAnother_asFirst__itShows_immediatelyFirst() {
+    public void withTwoDialogsScheduled__whenScheduleAnother_asFirst__itShows_immediatelyFirst() {
         // ask...() dialogs check if problem persists before show, and do not show if it doesn't
         appStateSpy.prepProblems(makeProblemArr(GOOGLE_MISSING, PERMISSIONS_ANY_OFF));
 
@@ -136,7 +136,7 @@ public class DialogsTest_DialogQueue extends TestBaseDialogs {
     // REMOVE DIALOG
     // =============================================================================================
     @Test
-    public void f14_withSingleAskFix_dialogScheduled__whenProblemFixed__itNeverShows() {
+    public void withSingleAskFix_dialogScheduled__whenProblemFixed__itNeverShows() {
         appStateSpy.prepProblems(makeProblemArr(GOOGLE_OFF, PERMISSIONS_ANY_OFF));
 
         // 1.
@@ -164,7 +164,7 @@ public class DialogsTest_DialogQueue extends TestBaseDialogs {
     }
 
     @Test
-    public void f16_withMultiple_askFixDialog_Scheduled__whenProblemFixed__itNeverShowsAgain() {
+    public void withMultiple_askFixDialog_Scheduled__whenProblemFixed__itNeverShowsAgain() {
         // ask...() dialogs check if problem persists before show, and do not show if it doesn't
         // hence we must create the problems, otherwise the test will fail due to the dialogs not showing
         appStateSpy.prepProblems(makeProblemArr(GOOGLE_MISSING, PERMISSIONS_ANY_OFF));
@@ -215,7 +215,7 @@ public class DialogsTest_DialogQueue extends TestBaseDialogs {
     // MULTI PROBLEM FIX DIALOG
     // =============================================================================================
     @Test
-    public void h16_whenCancel__neverShowsAgain() {
+    public void whenCancel__neverShowsAgain() {
         appStateSpy.prepProblems(makeProblemArr(
                 PERMISSION_FILES_OFF,
                 PERMISSION_CAMERA_OFF
@@ -229,7 +229,7 @@ public class DialogsTest_DialogQueue extends TestBaseDialogs {
     }
 
     @Test
-    public void h18_whenProblemsFound__shows_theProblems__andAfterProblemFix_returnsImmediately() {
+    public void whenProblemsFound__shows_theProblems__andAfterProblemFix_returnsImmediately() {
         appStateSpy.prepProblems(makeProblemArr(
                 PERMISSION_NET_OFF,
                 NETWORK_OFF
@@ -250,7 +250,7 @@ public class DialogsTest_DialogQueue extends TestBaseDialogs {
     }
 
     @Test
-    public void h20_whenProblemsNotFound__shows_noProblemsVersion_andNeverCallsRepeat() {
+    public void whenProblemsNotFound__shows_noProblemsVersion_andNeverCallsRepeat() {
         dialogsSpy.infoServerStatus();
         viewWithTextId(R.string.dialog_problems_server_ok).check(isShowing());
         viewWithTextId(R.string.dialog_button_ok).perform(click());
@@ -261,7 +261,7 @@ public class DialogsTest_DialogQueue extends TestBaseDialogs {
     }
 
     @Test
-    public void h22_whenOneProblemFound__showsTheProblem__andWhenProblemFixed__shows_noProblemsVersion_immediately() {
+    public void whenOneProblemFound__showsTheProblem__andWhenProblemFixed__shows_noProblemsVersion_immediately() {
         appStateSpy.prepProblems(makeProblemArr(
                 NETWORK_OFF
         ));
@@ -278,14 +278,14 @@ public class DialogsTest_DialogQueue extends TestBaseDialogs {
     }
 
     @Test
-    public void h24_whenNullProblemsFound__andNotNullStringAllFixed__shows_noProblemsVersion_immediately() {
+    public void whenNullProblemsFound__andNotNullStringAllFixed__shows_noProblemsVersion_immediately() {
         dialogsSpy.askEnableAuth();
         viewWithTextId(R.string.dialog_problems_auth_ok).check(isShowing());
         viewWithTextId(R.string.dialog_button_ok).check(isShowing());
     }
 
     @Test
-    public void h26_whenNullProblemsFound__andNullStringAllFixed__neverShowsAgain() {
+    public void whenNullProblemsFound__andNullStringAllFixed__neverShowsAgain() {
         appStateSpy.prepProblems(makeProblemArr(NETWORK_OFF));
 
         // We show another dialog for the test to prove that it never found askEnableGallery
@@ -304,7 +304,7 @@ public class DialogsTest_DialogQueue extends TestBaseDialogs {
     // REMOVE BROTHERS
     // =============================================================================================
     @Test
-    public void j28_with_infoMessageDialog_multipleScheduled__onlyFirstShows() {
+    public void with_infoMessageDialog_multipleScheduled__onlyFirstShows() {
         dialogsSpy.cantCopyFromUnreadOrd();
         dialogsSpy.infoZeroCurrOrders();
         dialogsSpy.cantCopyFromUnreadOrd();
@@ -324,18 +324,18 @@ public class DialogsTest_DialogQueue extends TestBaseDialogs {
 
     @Ignore("So far no DialogFrag_Problems with dropWaitingBrothers() ever returning false")
     @Test
-    public void j30_with_notDropBrothersDialog_multipleScheduled__whenProblemsNotFixed__allShow() {
+    public void with_notDropBrothersDialog_multipleScheduled__whenProblemsNotFixed__allShow() {
         throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
     }
 
     @Ignore("So far no DialogFrag_Problems with dropWaitingBrothers() ever returning false")
     @Test
-    public void j32_with_doDropBrothersDialog_multipleScheduled__whenProblemsAllFixed__neverShowsAgain() {
+    public void with_doDropBrothersDialog_multipleScheduled__whenProblemsAllFixed__neverShowsAgain() {
         throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
     }
 
     @Test
-    public void j34_with_doDropBrothersDialog_multipleScheduled__whenProblemsNotFixed__allShow() {
+    public void with_doDropBrothersDialog_multipleScheduled__whenProblemsNotFixed__allShow() {
         // ask...() dialogs check if problem persists before show, and do not show if it doesn't
         // hence we must create the problems, otherwise the test will fail due to the dialogs not showing
         appStateSpy.prepProblems(makeProblemArr(GOOGLE_MISSING, PERMISSIONS_ANY_OFF));
@@ -347,13 +347,13 @@ public class DialogsTest_DialogQueue extends TestBaseDialogs {
         // 3
         dialogsSpy.askPermissionsAll();     // should show
         // 4
-        dialogsSpy.askInstallGoogle();      // should show - problems still not fixed (cancelled) - we click CANCEL
+        dialogsSpy.askInstallGoogle();      // should NOT show - problems still not fixed (cancelled) - BUT we clicked CANCEL
         // 5
-        dialogsSpy.infoServerStatus();  // should show - DialogFrag_Problems_ServerStatus has ok message, so will show alson on null problems
+        dialogsSpy.infoServerStatus();      // should show - DialogFrag_Problems_ServerStatus has ok message, so will show also on null problems
         // 6
-        dialogsSpy.askInstallGoogle();      // should show - problems still not fixed (cancelled) - we click FIX
+        dialogsSpy.askInstallGoogle();      // should NOT show - clicked cancel - eveh though problems still not fixed (cancelled) - we click FIX
         // 7
-        dialogsSpy.infoServerStatus();  // should show - ok version - we just fixed GOOGLE_MISSING problem in askInstallGoogle() dialog above
+        dialogsSpy.infoServerStatus();      // should NOT show - clicked cancel - we just fixed GOOGLE_MISSING problem in askInstallGoogle() dialog above
 
 
         // 1. should SHOW
@@ -368,27 +368,30 @@ public class DialogsTest_DialogQueue extends TestBaseDialogs {
         viewWithText(PERMISSIONS_ANY_OFF.dialogTxt).check(isShowing());
         viewWithTextId(R.string.dialog_button_cancel).perform(click());
 
-        // 4 should SHOW
-        viewWithText(GOOGLE_MISSING.dialogTxt).check(isShowing());
-        viewWithTextId(R.string.dialog_button_cancel).perform(click());
+        // 4 should NOT SHOW
+        viewWithText(GOOGLE_MISSING.dialogTxt).check(doesNotExist());
+//        viewWithText(GOOGLE_MISSING.dialogTxt).check(isShowing());
+//        viewWithTextId(R.string.dialog_button_cancel).perform(click());
 
         // 5. should SHOW
         viewWithTextId(R.string.dialog_problems_server_out).check(isShowing());
         viewWithTextId(R.string.dialog_button_cancel).perform(click());
 
-        // 6. should SHOW
-        viewWithText(GOOGLE_MISSING.dialogTxt).check(isShowing());
-        viewWithTextId(R.string.dialog_button_fix_problem).perform(click());
+        // 6. should NOT SHOW
+        viewWithText(GOOGLE_MISSING.dialogTxt).check(doesNotExist());
+//        viewWithText(GOOGLE_MISSING.dialogTxt).check(isShowing());
+//        viewWithTextId(R.string.dialog_button_fix_problem).perform(click());
 
-        // 7. should SHOW
-        viewWithTextId(R.string.dialog_problems_server_ok).check(isShowing());
+        // 7. should NOT SHOW
+        viewWithTextId(R.string.dialog_problems_server_ok).check(doesNotExist());
+//        viewWithTextId(R.string.dialog_problems_server_ok).check(isShowing());
     }
 
 
     // MULTI-THREAD
     // =============================================================================================
     @Test
-    public void l36_whenMultiThreadsScheduleDialogs_atTheSameMoment__allDialogsAreShown() {
+    public void whenMultiThreadsScheduleDialogs_atTheSameMoment__allDialogsAreShown() {
         long timeStart = System.currentTimeMillis() + 100;
         long offset = 0;
 
@@ -414,7 +417,7 @@ public class DialogsTest_DialogQueue extends TestBaseDialogs {
     }
 
     @Test
-    public void l38_whenMultiProblemIsShowing_andOtherThreadFixesProblem__theDialogReturns_lessTheProblem() {
+    public void whenMultiProblemIsShowing_andOtherThreadFixesProblem__theDialogReturns_lessTheProblem() {
         appStateSpy.prepProblems(makeProblemArr(
                 PERMISSION_LOC_OFF,
                 RODO_DENIED,

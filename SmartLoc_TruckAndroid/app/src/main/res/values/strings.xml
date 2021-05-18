@@ -113,7 +113,7 @@
     <!-- GDPR NOTIFICATION DIALOG SECTION -->
     <string name="rodo_notification_title">CAUTION</string>
     <string name="rodo_notification_message">SmartLoc  will not run until you accept GDPR agreement.</string>
-    <string name="rodo_refused_message">GDPR permissions have not been accepted. Please close SmartLoc.</string>
+    <string name="rodo_refused_message">GDPR permission has not been accepted. Please close SmartLoc.</string>
     <string name="buton_back_to_rodo">Back to GDPR</string>
 
     <!-- GPS SECTION -->
@@ -244,7 +244,7 @@
     <string name="problem_switch_to_gps_notif">SmartLoc needs GPS.\nTurn it on.</string>
     <string name="problem_switch_to_gps_remind">Tracking is on but GPS off.\nTurn GPS on.</string>
     <!-- .......................................................................... -->
-    <string name="problem_google_missing_dialog">SmartLoc needs Google Services to receive messages from server but it is not installed. Please install it.</string>
+    <string name="problem_google_missing_dialog">SmartLoc needs Google Services to receive messages from server but it is not installed.</string>
     <string name="problem_google_missing_notif">SmartLoc needs Google Services. Please install it.</string>
     <string name="problem_google_missing_remind">Install Google Services.</string>
     <!-- .......................................................................... -->

@@ -198,7 +198,7 @@ public class MainLoop extends TaskRunner<Void> {
         // REMINDERS
         // ...........................................................................
         addRepsUnlimitedTask(
-                EMainTask.REMINDER,
+                EMainTask.REMINDERS,
                 config.INTERVAL_REMINDER,
                 Reminders.class,
                 this::reminder,
@@ -230,7 +230,7 @@ public class MainLoop extends TaskRunner<Void> {
         reminderProblems.addAllElementsUnique(trackProblems);
 
         if (reminderProblems.isEmpty())
-            disableTask(EMainTask.REMINDER);
+            disableTask(EMainTask.REMINDERS);
         else {
             // "runOnStart=true" achieves this: each new reminder makes reminder window appear
             // immediately even if has been shown less than reminders-interval before in MainLoop;
@@ -239,7 +239,7 @@ public class MainLoop extends TaskRunner<Void> {
             // interval short until Reminders dialog is shown successfully - when MainLoop will
             // restore EMainTask.REMINDER to its LoopTask.successInterval
             boolean runOnStart = reminders.shouldRunOnStart(reminderProblems);
-            enableTaskRepsUnlimited(EMainTask.REMINDER, runOnStart, true);
+            enableTaskRepsUnlimited(EMainTask.REMINDERS, runOnStart, true);
         }
     }
 

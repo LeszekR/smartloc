@@ -138,7 +138,7 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
 
     @Test
     public void askReminders() {
-        doNothing().when(mainLoopSpy).enableTaskRepsUnlimited(eq(EMainTask.REMINDER), anyBoolean(), anyBoolean());
+        doNothing().when(mainLoopSpy).enableTaskRepsUnlimited(eq(EMainTask.REMINDERS), anyBoolean(), anyBoolean());
         doNothing().when(mainLoopSpy).runAllTasks(isNull());
 
         ProblemArr problems = makeProblemArr(

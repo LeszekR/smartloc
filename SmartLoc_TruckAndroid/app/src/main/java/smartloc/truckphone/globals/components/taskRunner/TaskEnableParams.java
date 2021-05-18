@@ -62,7 +62,7 @@ public final class TaskEnableParams {
      *    tracking has been running at short intervals since, but now we receive fast-tracking request again
      *    and we want to extend fast-tracking action for its full duration instead of letting it end
      *    after period planned when it was started for the first time.</li>
-     *    <li><tt>false</tt> - for {@link EMainTask#REMINDER} which has been started already and will
+     *    <li><tt>false</tt> - for {@link EMainTask#REMINDERS} which has been started already and will
      *    show to the user every hour, and {@link MainLoop#checkRequirements()} (called every minute) finds the same set of
      *    problems as before and tries to start <tt>Reminder</tt> - then <tt>false</tt> here will stop
      *    <tt>Reminder</tt> from being displayed every minute leaving it to run at its own interval (1 hr);

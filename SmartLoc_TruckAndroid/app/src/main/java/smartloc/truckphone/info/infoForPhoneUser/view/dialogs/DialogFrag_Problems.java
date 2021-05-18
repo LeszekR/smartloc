@@ -93,7 +93,14 @@ public class DialogFrag_Problems extends DialogFragBase {
 
     @Override
     public boolean dropWaitingBrothers() {
-        return noProblems();
+        // TODO verify - practice may show which is better for the user: drop waiting
+        //  brothers (DialogFrag_Problems objects with the same message) when:
+        //  - all problems of this dialog have been fixed; in such a case when problems are not
+        //  solved this dialog will show many times in a row (if scheduled multiple times).
+        //  - or always; in such a case no matter the outcome other such dialogs, if scheduled,
+        //  will never show.
+        return noProblems() || isCancel;
+//        return true;
     }
 
     @Override
