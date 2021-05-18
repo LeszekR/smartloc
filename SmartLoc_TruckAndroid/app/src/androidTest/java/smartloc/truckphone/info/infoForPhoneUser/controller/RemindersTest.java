@@ -12,6 +12,7 @@ import smartloc.truckphone.main.controller.main.mainLoop.EMainTask;
 import smartloc.truckphone.main.model.ReqsStorage;
 import smartloc.truckphone.testInstrImplementations.TestBaseUiAuto;
 
+import static androidx.test.espresso.action.ViewActions.click;
 import static androidx.test.espresso.assertion.ViewAssertions.doesNotExist;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
@@ -19,7 +20,11 @@ import static org.junit.Assert.assertNotEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
-import static org.mockito.Mockito.spy;
+import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.reset;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
+import static smartloc.truckphone.info.infoForPhoneUser.controller.Reminders.makeBrotherRemindersName;
 import static smartloc.truckphone.utils.InstrTestUtils.isShowing;
 import static smartloc.truckphone.utils.InstrTestUtils.viewWithTextId;
 
@@ -34,8 +39,11 @@ public class RemindersTest extends TestBaseUiAuto {
     public void setUp() {
         super.setUp();
         reqsStorage = appGraph.reqsStorage();
-        dialogsSpy = spy(appGraph.dialogs());
+        dialogsSpy = appGraph.dialogs();
+
         problems = new ProblemArr();
+
+        reset(dialogsSpy);
     }
 
     @Test
@@ -136,6 +144,34 @@ public class RemindersTest extends TestBaseUiAuto {
     //  - with more reminders scheduled in dialogs: removes brothers + shows only once + with new set of problems
     @Test
     public void dropReminders() {
+        problems.clear();
+        Reminders reminders = appGraph.reminders();
+        launchApp();
+
+        problems.add(EProblem.RODO_MISSING);
+        problems.add(EProblem.PERMISSION_LOC_OFF);
+        problems.add(EProblem.GPS_OFF);
+        problems.add(EProblem.ORDER_NEW);
+        reminders.showReminders(problems);
+
+        reminders.showReminders(problems);
+
+        problems.remove(EProblem.RODO_MISSING);
+        reminders.showReminders(problems);
+
+        problems.remove(EProblem.PERMISSION_LOC_OFF);
+        problems.remove(EProblem.GPS_OFF);
+        problems.remove(EProblem.ORDER_NEW);
+        problems.add(EProblem.MSG_NEW);
+        reminders.showReminders(problems);
+
+        // first
+        viewWithTextId(R.string.dialog_reminders).check(isShowing());
+        viewWithTextId(R.string.dialog_button_cancel).perform(click());
+
+        // all other scheduled reminders should not show
+        viewWithTextId(R.string.dialog_reminders).check(doesNotExist());
+        verify(dialogsSpy, times(5)).dropDialog(eq(makeBrotherRemindersName()));
     }
 
 

@@ -84,8 +84,13 @@ public class Reminders implements ILoopTaskSuccessChecker {
         // - stop them showing old set of problems
         // - guarantee only one reminders dialog will show in short sequence (dialogQueue shows all
         //   dialogs scheduled there in quick succession).
-        dialogs.dropDialog(brothersId_Problems(R.string.dialog_reminders, null));
+        dialogs.dropDialog(makeBrotherRemindersName());
         dialogs.askReminders();
+    }
+
+    @NotNull
+    public static String makeBrotherRemindersName() {
+        return brothersId_Problems(R.string.dialog_reminders, null);
     }
 
     private void setProblemsAndSave(@Nullable ProblemArr newProblems) {
