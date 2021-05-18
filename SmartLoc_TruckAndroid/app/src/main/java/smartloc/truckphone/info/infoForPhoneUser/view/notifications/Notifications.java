@@ -1,19 +1,21 @@
 package smartloc.truckphone.info.infoForPhoneUser.view.notifications;
 
 import android.app.Notification;
+import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.app.PendingIntent;
 import android.content.Intent;
 import android.os.Build;
-import android.service.notification.StatusBarNotification;
+
+import org.jetbrains.annotations.NotNull;
 
 import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.RequiresApi;
 import androidx.core.app.NotificationCompat;
-import smartloc.truckphone.main.controller.main.Main;
 import smartloc.truckphone.R;
+import smartloc.truckphone.main.controller.main.Main;
 
 import static android.content.Context.NOTIFICATION_SERVICE;
 import static androidx.core.content.ContextCompat.getSystemService;
@@ -23,24 +25,141 @@ public class Notifications {
 
     private final Main main;
 
+    private final String CHANNEL_ID_REQUIREMENTS = "smartloc.requirements";
+    private final String CHANNEL_ID_TRACKING = "smartloc.tracking";
+    private final String CHANNEL_ID_MSG = "smartloc.message";
+    private final String CHANNEL_ID_ORDER = "smartloc.order";
 
-    // TODO INFO: solve isShowing for lower build versions
-    @RequiresApi(api = Build.VERSION_CODES.M)
-    public boolean isShowing(int notifId) {
-        NotificationManager notificationManager = (NotificationManager) getSystemService(main, NotificationManager.class);
-        StatusBarNotification[] notifications = notificationManager.getActiveNotifications();
-        for (StatusBarNotification notification : notifications)
-            if (notification.getId() == notifId)
-                return true;
-        return false;
-    }
+    // TODO 1 implement fix-problem and receive-msg-order actions for the notifications
+    //  https://developer.android.com/training/notify-user/navigation
+    //  https://developer.android.com/reference/android/app/PendingIntent
+
+    // TODO 2 implement time-sensitive new-msg and new-order notifications
+    //  https://developer.android.com/training/notify-user/time-sensitive
+
+    // TODO 3
+    //  https://material.io/design/platform-guidance/android-notifications.html#settings
+    //  - use sound for new message and new order notifications
+    //  - use predefined categories
+
+    // TODO 3 - from ver 7 group message notifications and order notifications
+    //  https://developer.android.com/training/notify-user/group
+
+    // TODO 3 - from ver 5 use heads-up notifications for new msg, new order
+    //  https://developer.android.com/guide/topics/ui/notifiers/notifications
+
 
     public Notifications(@NonNull Main main) {
         this.main = main;
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O)
+            createChannels();
     }
 
+    private void showNotification(@NotNull String channelId,
+                                  int priority,
+                                  int notifId,
+                                  int titleId,
+                                  int textId,
+                                  int... specialFlags) {
+
+        // this is redundand, docs:
+        // "If a notification with the same id has already been posted by your application and has
+        // not yet been canceled, it will be replaced by the updated information."
+        // https://developer.android.com/reference/android/app/NotificationManager#notify(int,%20android.app.Notification)
+//        if (isShowing(notifId))
+//            return;
+
+        final String title = main.getString(titleId);
+        final String text = main.getString(textId);
+
+        PendingIntent resultPendingIntent = PendingIntent.getActivity(
+                main,
+                0,
+                new Intent(main, main.getClass()),
+                PendingIntent.FLAG_UPDATE_CURRENT);
+
+        Notification notification = new NotificationCompat.Builder(main, channelId)
+                .setSmallIcon(android.R.drawable.stat_notify_sync_noanim)
+                .setContentTitle(title)
+                .setContentText(text)
+                .setStyle(new NotificationCompat.BigTextStyle().bigText(text))
+                .setContentIntent(resultPendingIntent)
+                .setPriority(priority)
+                .setAutoCancel(false)
+                .build();
+
+        notification.flags |= Notification.FLAG_NO_CLEAR /*| Notification.FLAG_ONGOING_EVENT*/;
+        for (int flag : specialFlags)
+            notification.flags |= flag;
+
+        ((NotificationManager) main.getSystemService(NOTIFICATION_SERVICE))
+                .notify(notifId, notification);
+    }
+
+    private void cancelNotification(int notifId) {
+        ((NotificationManager) main.getSystemService(NOTIFICATION_SERVICE))
+                .cancel(notifId);
+    }
+
+    @RequiresApi(Build.VERSION_CODES.O)
+    private void createChannels() {
+        createNotificationChannel(
+                CHANNEL_ID_REQUIREMENTS,
+                R.string.channel_name_requirements,
+                R.string.channel_description_requirements,
+                NotificationManager.IMPORTANCE_DEFAULT);
+
+        createNotificationChannel(
+                CHANNEL_ID_MSG,
+                R.string.channel_name_message,
+                R.string.channel_description_message,
+                NotificationManager.IMPORTANCE_DEFAULT);
+
+        createNotificationChannel(
+                CHANNEL_ID_ORDER,
+                R.string.channel_name_order,
+                R.string.channel_description_order,
+                NotificationManager.IMPORTANCE_DEFAULT);
+
+        createNotificationChannel(
+                CHANNEL_ID_TRACKING,
+                R.string.channel_name_tracking,
+                R.string.channel_description_tracking,
+                NotificationManager.IMPORTANCE_DEFAULT);
+    }
+
+    @RequiresApi(Build.VERSION_CODES.O)
+    private void createNotificationChannel(@NotNull final String channelId,
+                                           final int channelNameId,
+                                           final int channelDescriptionId,
+                                           final int channelImportance) {
+
+        // source: https://developer.android.com/training/notify-user/build-notification#java
+        // Create the NotificationChannel, but only on API 26+ because the NotificationChannel class
+        // is new and not in the support library
+        NotificationChannel channel = new NotificationChannel(
+                channelId,
+                main.getString(channelNameId),
+                channelImportance);
+
+        channel.setDescription(main.getString(channelDescriptionId));
+
+        // Register the channel with the system; you can't change the importance or other
+        // notification behaviors after this
+        getSystemService(main, NotificationManager.class).createNotificationChannel(channel);
+    }
+
+
+    // TU PRZERWAŁEM - finish implementation of Notifications - see TODOs on the top of this class too
     public void showTrackingOn() {
-        addNotification(R.string.app_name, R.id.notif_tracking_on);
+        showNotification(
+                CHANNEL_ID_TRACKING,
+                NotificationCompat.PRIORITY_DEFAULT,
+                R.string.notra,
+                R.string.app_name,
+                R.id.notif_tracking_on,
+                Notification.FLAG_ONGOING_EVENT);
     }
 
     public void cancelTrackingOn() {
@@ -48,31 +167,26 @@ public class Notifications {
     }
 
 
-    private void cancelNotification(int notifId) {
-        String ns = NOTIFICATION_SERVICE;
-        NotificationManager nMgr = (NotificationManager) main.getSystemService(ns);
-        nMgr.cancel(notifId);
-    }
-
-    private void addNotification(int messageId, int notifId) {
-        if (isShowing(notifId))
-            return;
-
-        NotificationCompat.Builder mBuilder = new NotificationCompat.Builder(main)
-                .setSmallIcon(android.R.drawable.stat_notify_sync_noanim)
-                .setContentTitle(main.getString(messageId));
-        Intent resultIntent = new Intent(main, main.getClass());
-        PendingIntent resultPendingIntent = PendingIntent.getActivity(
-                main,
-                0,
-                resultIntent,
-                PendingIntent.FLAG_UPDATE_CURRENT);
-        mBuilder.setContentIntent(resultPendingIntent);
-        Notification notification = mBuilder.build();
-        notification.flags |= Notification.FLAG_NO_CLEAR | Notification.FLAG_ONGOING_EVENT;
-        NotificationManager mNotifyMgr = (NotificationManager) main.getSystemService(NOTIFICATION_SERVICE);
-        mNotifyMgr.notify(R.id.notif_tracking_on, notification);
-    }
+//    private void addNotification(int messageId, int notifId) {
+//        if (isShowing(notifId))
+//            return;
+//
+//        PendingIntent resultPendingIntent = PendingIntent.getActivity(
+//                main,
+//                0,
+//                new Intent(main, main.getClass()),
+//                PendingIntent.FLAG_UPDATE_CURRENT);
+//
+//        Notification notification = new NotificationCompat.Builder(main, CHANNEL_ID)
+//                .setSmallIcon(android.R.drawable.stat_notify_sync_noanim)
+//                .setContentTitle(main.getString(messageId))
+//                .setContentIntent(resultPendingIntent)
+//                .build();
+//
+//        notification.flags |= Notification.FLAG_NO_CLEAR | Notification.FLAG_ONGOING_EVENT;
+//
+//        ((NotificationManager) main.getSystemService(NOTIFICATION_SERVICE)).notify(R.id.notif_tracking_on, notification);
+//    }
 
     // TAP_click () {
     //     THIS.runProblemFix (problem);
@@ -155,4 +269,22 @@ public class Notifications {
     //     if … no notification is showing …
     //         … clearStatusIcon (NOTIFIC_ALERT);
     // }
+
+
+    // this is redundand, docs:
+    // "If a notification with the same id has already been posted by your application and has
+    // not yet been canceled, it will be replaced by the updated information."
+    // https://developer.android.com/reference/android/app/NotificationManager#notify(int,%20android.app.Notification)
+//    // TODO INFO: solve isShowing for lower build versions
+//    @RequiresApi(api = Build.VERSION_CODES.M)
+//    public boolean isShowing(int notifId) {
+////        NotificationManagerCompat notificationManager = (NotificationManagerCompat) getSystemService(main, NotificationManagerCompat.class);
+//        NotificationManager notificationManager = (NotificationManager) getSystemService(main, NotificationManager.class);
+//        StatusBarNotification[] notifications = notificationManager.getActiveNotifications();
+//        for (StatusBarNotification notification : notifications)
+//            if (notification.getId() == notifId)
+//                return true;
+//        return false;
+//    }
+
 }

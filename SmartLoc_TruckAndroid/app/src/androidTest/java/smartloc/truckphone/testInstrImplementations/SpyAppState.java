@@ -75,12 +75,10 @@ public class SpyAppState extends AppState {
 
     public void killProblem(@NotNull EProblem problem) {
         doReturn(false).when(this).hasProblem(problem);
-//        when(this.hasProblem(problem)).thenReturn(false);
     }
 
     public void makeProblem(@NotNull EProblem problem) {
         doReturn(true).when(this).hasProblem(problem);
-//        when(this.hasProblem(problem)).thenReturn(true);
     }
 
 
