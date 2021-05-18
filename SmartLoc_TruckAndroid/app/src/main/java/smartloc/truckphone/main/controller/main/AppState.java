@@ -200,11 +200,12 @@ public class AppState {
     // =============================================================================================
     public ProblemArr checkRequirementsBase() {
         ProblemArr problems = new ProblemArr();
+        problems.addAllElementsUnique(checkForServer());
         problems.addAllElementsUnique(checkForTracking());
+        problems.addAllElementsUnique(checkForSending());
         problems.addAllElementsUnique(checkForAuth());
         problems.addAllElementsUnique(checkForNetwork());
-        problems.addAllElementsUnique(checkForSending());
-        problems.addAllElementsUnique(checkForServer());
+//        problems.addAllElementsUnique(checkForMsgOrder());
         return problems.isEmpty() ? null : problems;
     }
 
@@ -307,6 +308,38 @@ public class AppState {
 
 
     /**
+     * Checks problems that prevent saving files - necessary to save pic received in a message
+     */
+    // ---------------------------------------------------------------------------------------------
+    // TODO test checkForNetwork
+    @Nullable
+    public ProblemArr checkForNetwork() {
+        return checkForFeature(REQUIREMENTS_NETWORK);
+    }
+
+    private final EProblem[] REQUIREMENTS_NETWORK = {
+            PERMISSION_NET_OFF,
+            NETWORK_OFF,
+            SIGNAL_LOST
+    };
+
+
+//    /**
+//     * Checks problems that signal incoming messages
+//     */
+//    // ---------------------------------------------------------------------------------------------
+//    @Nullable
+//    public ProblemArr checkForMsgOrder() {
+//        return checkForFeature(REQUIREMENTS_MSG_ORDER);
+//    }
+//
+//    private final EProblem[] REQUIREMENTS_MSG_ORDER = {
+//            MSG_NEW,
+//            ORDER_NEW
+//    };
+
+
+    /**
      * Checks problems that block using phone camera - necessary to make a pic and send it
      * immediately in a text message
      */
@@ -333,23 +366,6 @@ public class AppState {
 
     private final EProblem[] REQUIREMENTS_FILES = {
             PERMISSION_FILES_OFF
-    };
-
-
-    /**
-     * Checks problems that prevent saving files - necessary to save pic received in a message
-     */
-    // ---------------------------------------------------------------------------------------------
-    // TODO test checkForNetwork
-    @Nullable
-    public ProblemArr checkForNetwork() {
-        return checkForFeature(REQUIREMENTS_NETWORK);
-    }
-
-    private final EProblem[] REQUIREMENTS_NETWORK = {
-            PERMISSION_NET_OFF,
-            NETWORK_OFF,
-            SIGNAL_LOST
     };
 
 

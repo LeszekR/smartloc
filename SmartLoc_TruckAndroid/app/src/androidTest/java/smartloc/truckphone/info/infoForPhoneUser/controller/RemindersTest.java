@@ -26,6 +26,8 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.Reminders.makeBrotherRemindersName;
 import static smartloc.truckphone.utils.InstrTestUtils.isShowing;
+import static smartloc.truckphone.utils.InstrTestUtils.makeProblemArr;
+import static smartloc.truckphone.utils.InstrTestUtils.viewWithText;
 import static smartloc.truckphone.utils.InstrTestUtils.viewWithTextId;
 
 public class RemindersTest extends TestBaseUiAuto {
@@ -140,33 +142,42 @@ public class RemindersTest extends TestBaseUiAuto {
         assertEquals(remindersStr, reqsStorage.getReminders());
     }
 
-    // TODO INFO: test showReminders
-    //  - with more reminders scheduled in dialogs: removes brothers + shows only once + with new set of problems
     @Test
     public void dropReminders() {
-        problems.clear();
         Reminders reminders = appGraph.reminders();
         launchApp();
 
-        problems.add(EProblem.RODO_MISSING);
-        problems.add(EProblem.PERMISSION_LOC_OFF);
-        problems.add(EProblem.GPS_OFF);
-        problems.add(EProblem.ORDER_NEW);
+        // first we show any other dialog to prevent first-scheduled reminders from
+        // showing and purging Dialogs.dialogQueue from its brothers
+        dialogsSpy.askDoExit();
+
+        // 1.
+        problems = makeProblemArr(
+                EProblem.SIGNAL_LOST,
+                EProblem.PERMISSION_LOC_OFF,
+                EProblem.PASSWORD_MISSING);
+        appStateSpy.prepProblems(problems);
         reminders.showReminders(problems);
 
+        // 2.
         reminders.showReminders(problems);
 
-        problems.remove(EProblem.RODO_MISSING);
-        reminders.showReminders(problems);
-
+        // 3.
         problems.remove(EProblem.PERMISSION_LOC_OFF);
-        problems.remove(EProblem.GPS_OFF);
-        problems.remove(EProblem.ORDER_NEW);
-        problems.add(EProblem.MSG_NEW);
+        appStateSpy.prepProblems(problems);
         reminders.showReminders(problems);
 
-        // first
+        // 4.
+        problems = makeProblemArr(EProblem.RODO_DENIED);
+        appStateSpy.prepProblems(problems);
+        reminders.showReminders(problems);
+
+        // close dialog on top
+        viewWithTextId(R.string.dialog_button_dont_quit).perform(click());
+
+        // last scheduled should show - with latest list of problems
         viewWithTextId(R.string.dialog_reminders).check(isShowing());
+        viewWithText(EProblem.RODO_DENIED.problemListTxt).check(isShowing());
         viewWithTextId(R.string.dialog_button_cancel).perform(click());
 
         // all other scheduled reminders should not show
