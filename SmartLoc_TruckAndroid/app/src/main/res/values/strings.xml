@@ -190,12 +190,12 @@
     <!-- .......................................................................... -->
     <string name="problem_tracking_off_dialog">During order drive you should keep tracking on. It is off at the moment. Tap here to turn it on.</string>
     <string name="problem_tracking_off_remind">Turn tracking on</string>
-    <string name="problem_tracking_off_notif_title">SmartLoc needs location</string>
+    <string name="problem_tracking_off_notif_title">SmartLoc needs tracking location</string>
     <string name="problem_tracking_off_notif_text">You have transport order under way, you are obliged to keep tracking on. Tap here to turn it on.</string>
     <!-- .......................................................................... -->
     <string name="problem_order_on_tracking_off_dialog">You are doing a transport order - turn tracking on.</string>
     <string name="problem_order_on_tracking_off_remind">Turn tracking on.\nYou are doing a transport order.</string>
-    <string name="problem_order_on_tracking_off_notif_title">SmartLoc needs location</string>
+    <string name="problem_order_on_tracking_off_notif_title">SmartLoc needs tracking location</string>
     <string name="problem_order_on_tracking_off_notif_text">You are doing a transport order - turn tracking on</string>
     <!-- .......................................................................... -->
     <string name="problem_gps_off_dialog">Tracking needs GPS but it is off. Tap here to turn it on.</string>

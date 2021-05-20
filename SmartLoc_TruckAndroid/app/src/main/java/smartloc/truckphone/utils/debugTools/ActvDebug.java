@@ -33,6 +33,7 @@ import smartloc.truckphone.globals.utils.UtilStatic;
 import smartloc.truckphone.globals.utils.UtilsTime;
 import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.truckphone.info.infoForPhoneUser.view.dialogs.Dialogs;
+import smartloc.truckphone.info.infoForPhoneUser.view.notifications.Notifications;
 import smartloc.truckphone.main.controller.main.AppState;
 import smartloc.truckphone.main.controller.main.Main;
 import smartloc.truckphone.main.model.ReqsStorage;
@@ -60,6 +61,7 @@ public class ActvDebug extends BaseActivity {
     @Inject protected ServerCommandExecutor serverCommandExecutor;
     @Inject protected UtilsTime utilsTime;
     @Inject protected Dialogs dialogs;
+    @Inject protected Notifications notifications;
     // TODO create Dagger Module providing Lazy<HttpsTester>
     @Inject Lazy<HttpsTester> httpsTesterLazy;
 
@@ -95,6 +97,64 @@ public class ActvDebug extends BaseActivity {
     public void buttonHttpsTestOnClick(View view) {
         Toast.makeText(this, "Testuję HTTPS", Toast.LENGTH_SHORT).show();
         httpsTesterLazy.get().execute();
+    }
+
+
+    // NOTIFICATIONS
+    // ============================================================================================
+    private boolean showingNotifAskRequirements;
+    private boolean showingNotifAskTracking;
+    private boolean showingNotifAskGps;
+    private boolean showingNotifAskSwitchToGps;
+    private boolean showingNotifNewMessage;
+    private boolean showingNotifNewOrder;
+    
+    public void buttonNotifAskRequirements(View view) {
+        if (showingNotifAskRequirements)
+            notifications.cancelAskRequirements();
+        else 
+            notifications.showAskRequirements();
+        showingNotifAskRequirements = !showingNotifAskRequirements; 
+    }
+
+    public void buttonNotifAskTracking(View view) {
+        if (showingNotifAskTracking)
+            notifications.cancelAskTracking();
+        else
+            notifications.showAskTracking();
+        showingNotifAskTracking = !showingNotifAskTracking;
+    }
+
+    public void buttonNotifAskGps(View view) {
+        if (showingNotifAskGps)
+            notifications.cancelAskGps();
+        else
+            notifications.showAskGps();
+        showingNotifAskGps = !showingNotifAskGps;
+    }
+
+    public void buttonNotifAskSwitchToGps(View view) {
+        if (showingNotifAskSwitchToGps)
+            notifications.cancelAskSwitchToGps();
+        else
+            notifications.showAskSwitchToGps();
+        showingNotifAskSwitchToGps = !showingNotifAskSwitchToGps;
+    }
+
+    public void buttonNotifNewMessage(View view) {
+        if (showingNotifNewMessage)
+            notifications.cancelNewMessage();
+        else
+            notifications.showNewMessage();
+        showingNotifNewMessage = !showingNotifNewMessage;
+    }
+
+    public void buttonNotifNewOrder(View view) {
+        if (showingNotifNewOrder)
+            notifications.cancelNewOrder();
+        else
+            notifications.showNewOrder();
+        showingNotifNewOrder = !showingNotifNewOrder;
     }
 
 

@@ -56,7 +56,73 @@
 
             <!-- DIALOGS SPECIALIZED -->
             <TextView
-                android:id="@+id/dbg_dialogs_loc_tracker"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="notification:S" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+                <Button
+                    style="@style/but_debug"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:onClick="buttonNotifAskRequirements"
+                    android:text="notification:\nAsk REQUIREMENTS" />
+                <Button
+                    style="@style/but_debug"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:onClick="buttonNotifAskTracking"
+                    android:text="notification:\nAsk TRACKING" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+                <Button
+                    style="@style/but_debug"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:onClick="buttonNotifAskGps"
+                    android:text="notification:\nAsk GPS" />
+                <Button
+                    style="@style/but_debug"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:onClick="buttonNotifAskSwitchToGps"
+                    android:text="notification:\nAsk SWITCH TO GPS" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+                <Button
+                    style="@style/but_debug"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:onClick="buttonNotifNewMessage"
+                    android:text="notification:\nNew MESSAGE" />
+                <Button
+                    style="@style/but_debug"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:onClick="buttonNotifNewOrder"
+                    android:text="notification:\nNew ORDER" />
+            </LinearLayout>
+
+
+            <!-- DIALOGS SPECIALIZED -->
+            <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="Dialogs - SPECIALIZED" />
@@ -67,7 +133,7 @@
                 android:orientation="horizontal">
                 <Button
                     style="@style/but_debug"
-                    android:layout_width="0dp"
+                    android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:layout_weight="1"
                     android:onClick="buttonNoShowAfterAppKill"

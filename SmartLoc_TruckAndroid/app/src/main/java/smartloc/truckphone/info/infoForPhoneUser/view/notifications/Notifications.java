@@ -1,9 +1,11 @@
 package smartloc.truckphone.info.infoForPhoneUser.view.notifications;
 
+import android.app.Activity;
 import android.app.Notification;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.app.PendingIntent;
+import android.content.Intent;
 import android.os.Build;
 
 import org.jetbrains.annotations.NotNull;
@@ -17,8 +19,11 @@ import androidx.annotation.NonNull;
 import androidx.annotation.RequiresApi;
 import androidx.core.app.NotificationCompat;
 import smartloc.truckphone.R;
+import smartloc.truckphone.features.messages.view.ActvMessages;
+import smartloc.truckphone.features.orders.view.ActvOrdersAll;
 import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.truckphone.main.controller.main.Main;
+import smartloc.truckphone.main.view.ActvMain;
 
 import static android.content.Context.NOTIFICATION_SERVICE;
 import static androidx.core.content.ContextCompat.getSystemService;
@@ -103,7 +108,8 @@ public class Notifications {
 
         NotificationCompat.Builder notifBuilder = new NotificationCompat.Builder(main, channelId)
                 .setSmallIcon(android.R.drawable.stat_notify_sync_noanim)
-                .setPriority(priority);
+                .setPriority(priority)
+                .setAutoCancel(true);
 
         if (titleId != null)
             notifBuilder.setContentTitle(main.getString(titleId));
@@ -195,8 +201,7 @@ public class Notifications {
                 R.id.notif_ask_requirements,
                 R.string.notif_reminders_title,
                 R.string.notif_reminders_text,
-                // TODO create PendingIntent here
-                null);
+                makePendingIntent(new Intent(main, ActvMain.class)));
     }
 
     public void cancelAskRequirements() {
@@ -204,17 +209,16 @@ public class Notifications {
     }
 
     // ...........................................................
-    public void showNewMsg() {
+    public void showNewMessage() {
         showNotification(
                 CHANNEL_ID_MSG,
                 NotificationCompat.PRIORITY_MAX,        // should show heads-up
                 R.id.notif_new_msg,
                 EProblem.MSG_NEW,
-                // TODO create PendingIntent here
-                null);
+                makePendingIntent(new Intent(main, ActvMessages.class)));
     }
 
-    public void cancelNewMsg() {
+    public void cancelNewMessage() {
         cancelNotification(R.id.notif_new_msg);
     }
 
@@ -225,8 +229,7 @@ public class Notifications {
                 NotificationCompat.PRIORITY_MAX,        // should show heads-up
                 R.id.notif_new_order,
                 EProblem.ORDER_NEW,
-                // TODO create PendingIntent here
-                null);
+                makePendingIntent(new Intent(main, ActvOrdersAll.class)));
     }
 
     public void cancelNewOrder() {
@@ -240,10 +243,9 @@ public class Notifications {
                 NotificationCompat.PRIORITY_DEFAULT,
                 R.id.notif_ask_tracking,
                 EProblem.TRACKING_OFF,
-                // TODO create PendingIntent here
-                null);
+                // TODO add sth (bundle?) that will trigger dialog askTracking() immediately on opening Main Activity
+                makePendingIntent(new Intent(main, ActvMain.class)));
     }
-
     public void cancelAskTracking() {
         cancelNotification(R.id.notif_ask_tracking);
     }
@@ -255,10 +257,8 @@ public class Notifications {
                 NotificationCompat.PRIORITY_DEFAULT,
                 R.id.notif_ask_gps,
                 EProblem.GPS_OFF,
-                // TODO create PendingIntent here
-                null);
+                makePendingIntent(new Intent(android.provider.Settings.ACTION_SETTINGS)));
     }
-
     public void cancelAskGps() {
         cancelNotification(R.id.notif_ask_gps);
     }
@@ -270,12 +270,23 @@ public class Notifications {
                 NotificationCompat.PRIORITY_DEFAULT,
                 R.id.notif_ask_switch_to_gps,
                 EProblem.SWITCH_TO_GPS,
-                // TODO create PendingIntent here
-                null);
+                makePendingIntent(new Intent(android.provider.Settings.ACTION_SETTINGS)));
     }
-
     public void cancelAskSwitchToGps() {
         cancelNotification(R.id.notif_ask_switch_to_gps);
+    }
+
+
+
+    private PendingIntent makePendingInt_getActivity(@NotNull Class<? extends Activity> activityClass) {
+        Intent intent = new Intent(main, activityClass);
+        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        return PendingIntent.getActivity(main, 0, intent, 0);
+    }
+
+    private PendingIntent makePendingIntent(@NotNull Intent intent) {
+        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        return PendingIntent.getActivity(main, 0, intent, 0);
     }
 
     // TAP_click () {
