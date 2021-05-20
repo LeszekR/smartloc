@@ -1,4 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <item name="notif_new_msg" type="id" />
+    <item name="notif_new_order" type="id" />
     <item name="notif_ask_tracking" type="id" />
+    <item name="notif_ask_gps" type="id" />
+    <item name="notif_ask_switch_to_gps" type="id" />
+    <item name="notif_ask_requirements" type="id" />
 </resources>

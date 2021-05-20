@@ -1,8 +1,10 @@
 package smartloc.truckphone.utils;
 
 import android.app.ActivityManager;
+import android.app.NotificationManager;
 import android.content.Context;
 import android.os.RemoteException;
+import android.service.notification.StatusBarNotification;
 import android.view.View;
 import android.widget.NumberPicker;
 
@@ -39,6 +41,7 @@ import smartloc.truckphone.main.controller.main.Main;
 import smartloc.truckphone.test_helpers.waiting_counters.WaitingThread;
 import smartloc.truckphone.utils.debugTools.MyLog;
 
+import static androidx.core.content.ContextCompat.getSystemService;
 import static androidx.test.espresso.Espresso.onData;
 import static androidx.test.espresso.Espresso.onView;
 import static androidx.test.espresso.action.ViewActions.click;
@@ -53,6 +56,7 @@ import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.instanceOf;
 import static org.hamcrest.Matchers.is;
 import static org.hamcrest.Matchers.not;
+import static smartloc.truckphone.globals.utils.UtilStatic.minVersion_M;
 
 
 /**
@@ -210,6 +214,26 @@ public class InstrTestUtils {
 
     public static ViewInteraction viewWithText(String message) {
         return onView(withText(message));
+    }
+
+    public static boolean isNotifShowing(Integer notifId) {
+        assert notifId != null;
+
+        @NotNull Main main = Main.getMainContext();
+        assert main != null;
+
+        // TODO INFO: solve isNotifShowing for lower build versions
+        if (!minVersion_M())
+            return true;
+
+//        NotificationManagerCompat notificationManager = (NotificationManagerCompat) getSystemService(main, NotificationManagerCompat.class);
+        NotificationManager notificationManager = (NotificationManager) getSystemService(main, NotificationManager.class);
+        StatusBarNotification[] notifications = notificationManager.getActiveNotifications();
+        for (StatusBarNotification notification : notifications)
+            if (notification.getId() == notifId)
+                return true;
+
+        return false;
     }
 
     public enum ProblemTextType {DIALOG, PROBLEM_LIST, NOTIF}

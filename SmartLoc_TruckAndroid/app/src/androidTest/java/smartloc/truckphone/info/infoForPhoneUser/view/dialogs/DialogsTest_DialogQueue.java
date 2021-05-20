@@ -369,7 +369,7 @@ public class DialogsTest_DialogQueue extends TestBaseDialogs {
 
         // 4 should NOT SHOW
         viewWithTextId(GOOGLE_MISSING.dialogTxt).check(doesNotExist());
-//        viewWithTextId(GOOGLE_MISSING.dialogTxt).check(isShowing());
+//        viewWithTextId(GOOGLE_MISSING.dialogTxt).check(isNotifShowing());
 //        viewWithTextId(R.string.dialog_button_cancel).perform(click());
 
         // 5. should SHOW
@@ -378,12 +378,12 @@ public class DialogsTest_DialogQueue extends TestBaseDialogs {
 
         // 6. should NOT SHOW
         viewWithTextId(GOOGLE_MISSING.dialogTxt).check(doesNotExist());
-//        viewWithProblem(GOOGLE_MISSING).check(isShowing());
+//        viewWithProblem(GOOGLE_MISSING).check(isNotifShowing());
 //        viewWithTextId(R.string.dialog_button_fix_problem).perform(click());
 
         // 7. should NOT SHOW
         viewWithTextId(R.string.dialog_problems_server_ok).check(doesNotExist());
-//        viewWithTextId(R.string.dialog_problems_server_ok).check(isShowing());
+//        viewWithTextId(R.string.dialog_problems_server_ok).check(isNotifShowing());
     }
 
 
