@@ -144,13 +144,13 @@ public class Notifications {
                 CHANNEL_ID_MSG,
                 R.string.channel_name_message,
                 R.string.channel_description_message,
-                NotificationManager.IMPORTANCE_HIGH);
+                NotificationManager.IMPORTANCE_HIGH);        // should show heads-up
 
         createNotificationChannel(
                 CHANNEL_ID_ORDER,
                 R.string.channel_name_order,
                 R.string.channel_description_order,
-                NotificationManager.IMPORTANCE_HIGH);
+                NotificationManager.IMPORTANCE_HIGH);       // should show heads-up
 
         createNotificationChannel(
                 CHANNEL_ID_TRACKING,
@@ -207,7 +207,7 @@ public class Notifications {
     public void showNewMsg() {
         showNotification(
                 CHANNEL_ID_MSG,
-                NotificationCompat.PRIORITY_HIGH,
+                NotificationCompat.PRIORITY_MAX,        // should show heads-up
                 R.id.notif_new_msg,
                 EProblem.MSG_NEW,
                 // TODO create PendingIntent here
@@ -222,7 +222,7 @@ public class Notifications {
     public void showNewOrder() {
         showNotification(
                 CHANNEL_ID_ORDER,
-                NotificationCompat.PRIORITY_HIGH,
+                NotificationCompat.PRIORITY_MAX,        // should show heads-up
                 R.id.notif_new_order,
                 EProblem.ORDER_NEW,
                 // TODO create PendingIntent here
@@ -237,7 +237,7 @@ public class Notifications {
     public void showAskTracking() {
         showNotification(
                 CHANNEL_ID_TRACKING,
-                NotificationCompat.PRIORITY_HIGH,
+                NotificationCompat.PRIORITY_DEFAULT,
                 R.id.notif_ask_tracking,
                 EProblem.TRACKING_OFF,
                 // TODO create PendingIntent here
