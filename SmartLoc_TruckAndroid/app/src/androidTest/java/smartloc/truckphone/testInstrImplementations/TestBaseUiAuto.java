@@ -14,6 +14,8 @@ import java.util.Objects;
 import androidx.test.core.app.ApplicationProvider;
 import androidx.test.filters.SdkSuppress;
 import androidx.test.uiautomator.By;
+import androidx.test.uiautomator.BySelector;
+import androidx.test.uiautomator.SearchCondition;
 import androidx.test.uiautomator.UiDevice;
 import androidx.test.uiautomator.UiObjectNotFoundException;
 import androidx.test.uiautomator.UiSelector;
@@ -94,6 +96,29 @@ public class TestBaseUiAuto {
     protected UiSelector byTextId(Integer textId) {
         assert textId != null;
         return byText(stringRes(textId));
+    }
+
+    @NotNull
+    protected SearchCondition<Boolean> untilGoneByTextContainsId(int textId) {
+        return Until.gone(getByTextIdContains(textId));
+    }
+
+    @NotNull
+    protected SearchCondition<Boolean> untilHasByTextContainsId(int textId) {
+        return Until.hasObject(getByTextIdContains(textId));
+    }
+
+    @NotNull
+    protected SearchCondition<Boolean> untilHasByTextContains(@NotNull String textId) {
+        return Until.hasObject(getByTextContains(textId));
+    }
+
+    protected BySelector getByTextIdContains(int textId) {
+        return getByTextContains(stringRes(textId));
+    }
+
+    protected BySelector getByTextContains(@NotNull String text) {
+        return By.textContains(text);
     }
 
     protected String stringRes(int stringInt) {

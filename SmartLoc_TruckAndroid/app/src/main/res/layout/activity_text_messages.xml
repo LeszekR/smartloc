@@ -29,7 +29,7 @@
         android:layout_marginStart="@dimen/offset_small_1"
         android:layout_marginLeft="@dimen/offset_small_1"
         android:layout_marginBottom="@dimen/offset_small_1"
-        android:text="@string/text_view_messages_title"
+        android:text="@string/activity_messages_title"
         app:layout_constraintBottom_toTopOf="@+id/text_msgs_edit_layout"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.5"

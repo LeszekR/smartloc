@@ -16,6 +16,11 @@
         <item>SM</item><item>TR</item><item>UA</item><item>UK</item><item>XK</item>
     </string-array>
 
+    <!-- ACTIVITY HEADERS -->
+    <string name="activity_messages_title">Messages</string>
+    <string name="activity_orders_all_title">All received orders</string>
+
+
     <!-- MISC -->
     <string name="order">Order</string>
     <string name="Status_Unknown">unknown</string>
@@ -23,7 +28,6 @@
     <string name="Status_Closed">closed</string>
     <string name="Status_ForLater">for later</string>
     <string name="edit_view_hint_new_message">New message...</string>
-    <string name="text_view_messages_title">Messages</string>
     <string name="trailor_type">REMOVEME</string>
     <string name="cargo">cargo</string>
     <string name="loading_ref_no">loading ref no</string>
@@ -210,8 +214,8 @@
     <!-- .......................................................................... -->
     <!-- ===> REQUIREMENTS -->
     <!-- .......................................................................... -->
-    <string name="notif_reminders_title">SmartLoc needs your action</string>
-    <string name="notif_reminders_text">Tap here to solve problems blocking SmartLoc</string>
+    <string name="notif_requirements_title">SmartLoc needs your action</string>
+    <string name="notif_requirements_text">Tap here to solve problems blocking SmartLoc</string>
     <!-- .......................................................................... -->
     <string name="problem_permissions_any_off_dialog">SmartLoc needs permissions.\nTap here to grant them.</string>
     <string name="problem_permissions_any_off_remind">Grant necessary permissions.</string>

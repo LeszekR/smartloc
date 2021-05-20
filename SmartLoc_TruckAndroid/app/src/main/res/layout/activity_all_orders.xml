@@ -29,7 +29,7 @@
         android:layout_marginStart="@dimen/offset_small_1"
         android:layout_marginLeft="@dimen/offset_small_1"
         android:layout_marginBottom="@dimen/offset_small_1"
-        android:text="@string/button_main_all_orders"
+        android:text="@string/activity_orders_all_title"
         app:layout_constraintBottom_toTopOf="@+id/all_orders_web_view"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toEndOf="@+id/all_orders_but_home"

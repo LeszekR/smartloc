@@ -42,6 +42,8 @@ public class Notifications {
     //  https://developer.android.com/training/notify-user/navigation
     //  https://developer.android.com/reference/android/app/PendingIntent
 
+    // TODO 2 set proper SmartLoc notification icon
+
     // TODO 2 implement time-sensitive new-msg and new-order notifications
     //  https://developer.android.com/training/notify-user/time-sensitive
 
@@ -50,11 +52,11 @@ public class Notifications {
     //  - use sound for new message and new order notifications
     //  - use predefined categories
 
-    // TODO 3 - from ver 5 use heads-up notifications for new msg, new order
-    //  https://developer.android.com/guide/topics/ui/notifiers/notifications
-
     // TODO 3 - from ver 7 group message notifications and order notifications
     //  https://developer.android.com/training/notify-user/group
+
+    // TU PRZERWAŁEM - create test of all notifications show / cancel / tap-action
+
 
 
     public Notifications(@NonNull Main main) {
@@ -199,8 +201,8 @@ public class Notifications {
                 CHANNEL_ID_REQUIREMENTS,
                 NotificationCompat.PRIORITY_DEFAULT,
                 R.id.notif_ask_requirements,
-                R.string.notif_reminders_title,
-                R.string.notif_reminders_text,
+                R.string.notif_requirements_title,
+                R.string.notif_requirements_text,
                 makePendingIntent(new Intent(main, ActvMain.class)));
     }
 
@@ -209,6 +211,8 @@ public class Notifications {
     }
 
     // ...........................................................
+    // From ver 5 heads-up notifications interrupt UI if priority HIGH or higher
+    // https://developer.android.com/guide/topics/ui/notifiers/notifications
     public void showNewMessage() {
         showNotification(
                 CHANNEL_ID_MSG,
@@ -223,6 +227,8 @@ public class Notifications {
     }
 
     // ...........................................................
+    // From ver 5 heads-up notifications interrupt UI if priority HIGH or higher
+    // https://developer.android.com/guide/topics/ui/notifiers/notifications
     public void showNewOrder() {
         showNotification(
                 CHANNEL_ID_ORDER,

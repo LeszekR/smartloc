@@ -12,7 +12,7 @@
     <string name="Status_Current">bieżące</string>
     <string name="Status_Closed">zamknięte</string>
     <string name="edit_view_hint_new_message">Napisz wiadomość...</string>
-    <string name="text_view_messages_title">Wiadomości</string>
+    <string name="activity_messages_title">Wiadomości</string>
     <string name="trailor_type">REMOVEME</string>
     <string name="cargo">ładunek</string>
     <string name="loading_ref_no">nr załadunku</string>
