@@ -6,8 +6,12 @@ import android.app.NotificationManager;
 import android.app.PendingIntent;
 import android.content.Intent;
 import android.os.Build;
+import android.service.notification.StatusBarNotification;
 
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+
+import java.util.Objects;
 
 import javax.inject.Singleton;
 
@@ -15,6 +19,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.RequiresApi;
 import androidx.core.app.NotificationCompat;
 import smartloc.truckphone.R;
+import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.truckphone.main.controller.main.Main;
 
 import static android.content.Context.NOTIFICATION_SERVICE;
@@ -25,10 +30,10 @@ public class Notifications {
 
     private final Main main;
 
-    private final String CHANNEL_ID_REQUIREMENTS = "smartloc.requirements";
-    private final String CHANNEL_ID_TRACKING = "smartloc.tracking";
-    private final String CHANNEL_ID_MSG = "smartloc.message";
-    private final String CHANNEL_ID_ORDER = "smartloc.order";
+    public static final String CHANNEL_ID_REQUIREMENTS = "smartloc.requirements";
+    public static final String CHANNEL_ID_TRACKING = "smartloc.tracking";
+    public static final String CHANNEL_ID_MSG = "smartloc.message";
+    public static final String CHANNEL_ID_ORDER = "smartloc.order";
 
     // TODO 1 implement fix-problem and receive-msg-order actions for the notifications
     //  https://developer.android.com/training/notify-user/navigation
@@ -59,8 +64,8 @@ public class Notifications {
     private void showNotification(@NotNull String channelId,
                                   int priority,
                                   int notifId,
-                                  int titleId,
-                                  int textId,
+                                  @Nullable Integer titleId,
+                                  @Nullable Integer textId,
                                   int... specialFlags) {
 
         // this is redundand, docs:
@@ -70,8 +75,8 @@ public class Notifications {
 //        if (isShowing(notifId))
 //            return;
 
-        final String title = main.getString(titleId);
-        final String text = main.getString(textId);
+        final String title = titleId == null ? null : main.getString(titleId);
+        final String text =  textId == null ? null : main.getString(textId);
 
         PendingIntent resultPendingIntent = PendingIntent.getActivity(
                 main,
@@ -114,13 +119,13 @@ public class Notifications {
                 CHANNEL_ID_MSG,
                 R.string.channel_name_message,
                 R.string.channel_description_message,
-                NotificationManager.IMPORTANCE_DEFAULT);
+                NotificationManager.IMPORTANCE_HIGH);
 
         createNotificationChannel(
                 CHANNEL_ID_ORDER,
                 R.string.channel_name_order,
                 R.string.channel_description_order,
-                NotificationManager.IMPORTANCE_DEFAULT);
+                NotificationManager.IMPORTANCE_HIGH);
 
         createNotificationChannel(
                 CHANNEL_ID_TRACKING,
@@ -147,23 +152,23 @@ public class Notifications {
 
         // Register the channel with the system; you can't change the importance or other
         // notification behaviors after this
-        getSystemService(main, NotificationManager.class).createNotificationChannel(channel);
+        Objects.requireNonNull(getSystemService(main, NotificationManager.class))
+                .createNotificationChannel(channel);
     }
 
 
-    // TU PRZERWAŁEM - finish implementation of Notifications - see TODOs on the top of this class too
-    public void showTrackingOn() {
+    public void showAskTracking() {
         showNotification(
                 CHANNEL_ID_TRACKING,
-                NotificationCompat.PRIORITY_DEFAULT,
-                R.string.notra,
+                NotificationCompat.PRIORITY_HIGH,
+                R.id.notif_ask_tracking,
                 R.string.app_name,
-                R.id.notif_tracking_on,
+                EProblem.TRACKING_OFF.notifTxt,
                 Notification.FLAG_ONGOING_EVENT);
     }
 
-    public void cancelTrackingOn() {
-        cancelNotification(R.id.notif_tracking_on);
+    public void cancelAskTracking() {
+        cancelNotification(R.id.notif_ask_tracking);
     }
 
 
@@ -275,16 +280,17 @@ public class Notifications {
     // "If a notification with the same id has already been posted by your application and has
     // not yet been canceled, it will be replaced by the updated information."
     // https://developer.android.com/reference/android/app/NotificationManager#notify(int,%20android.app.Notification)
-//    // TODO INFO: solve isShowing for lower build versions
-//    @RequiresApi(api = Build.VERSION_CODES.M)
-//    public boolean isShowing(int notifId) {
-////        NotificationManagerCompat notificationManager = (NotificationManagerCompat) getSystemService(main, NotificationManagerCompat.class);
-//        NotificationManager notificationManager = (NotificationManager) getSystemService(main, NotificationManager.class);
-//        StatusBarNotification[] notifications = notificationManager.getActiveNotifications();
-//        for (StatusBarNotification notification : notifications)
-//            if (notification.getId() == notifId)
-//                return true;
-//        return false;
-//    }
+    // TODO INFO: solve isShowing for lower build versions
+    @RequiresApi(api = Build.VERSION_CODES.M)
+    public boolean isShowing(Integer notifId) {
+        assert notifId != null;
+//        NotificationManagerCompat notificationManager = (NotificationManagerCompat) getSystemService(main, NotificationManagerCompat.class);
+        NotificationManager notificationManager = (NotificationManager) getSystemService(main, NotificationManager.class);
+        StatusBarNotification[] notifications = notificationManager.getActiveNotifications();
+        for (StatusBarNotification notification : notifications)
+            if (notification.getId() == notifId)
+                return true;
+        return false;
+    }
 
 }

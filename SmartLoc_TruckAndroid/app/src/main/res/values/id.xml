@@ -1,4 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <item name="notif_tracking_on" type="id" />
+    <item name="notif_ask_tracking" type="id" />
 </resources>

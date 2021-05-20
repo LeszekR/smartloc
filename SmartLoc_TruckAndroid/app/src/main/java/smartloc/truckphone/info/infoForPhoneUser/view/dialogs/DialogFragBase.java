@@ -256,6 +256,13 @@ abstract class DialogFragBase extends DialogFragment {
         this.showDialog();
     }
 
+    @Nullable
+    protected String stringRes(@Nullable Integer stringId) {
+        if (stringId == null)
+            return null;
+        return main.getString(stringId);
+    }
+
 //    @Override
 //    public void onCreate(Bundle savedInstanceState) {
 //        MyLog.d(TAG, "3 ==> DialogFrag_Problems.onCreate()");

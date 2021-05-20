@@ -204,9 +204,9 @@ public class Info {
             ((ActvMain) appState.getCurrActivity()).updateTrackingButton();
 
         if (appState.isTrackingOn())
-            notifications.showTrackingOn();
+            notifications.cancelAskTracking();
         else
-            notifications.cancelTrackingOn();
+            notifications.showAskTracking();
 
         // TODO - if:
         //  - tracking is off while should be on (order under way) - ask user for turning on and solving problems.

@@ -21,10 +21,8 @@ import java.util.Map;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import smartloc.truckphone.main.controller.main.Main;
-import smartloc.truckphone.main.model.ReqsStorage;
 import smartloc.truckphone.R;
-import smartloc.truckphone.utils.debugTools.MyLog;
+import smartloc.truckphone.main.model.ReqsStorage;
 
 import static smartloc.truckphone.info.infoForPhoneUser.view.dialogs.DialogParams.addButton;
 
@@ -98,7 +96,7 @@ public class DialogFrag_AskPhoneNo extends DialogFragBase implements AdapterView
         // Country code spinner
         // ...............................................
         ArrayAdapter<CharSequence> adapter = ArrayAdapter.createFromResource(
-                Main.getMainContext(),
+                main,
                 R.array.country_codes,
                 android.R.layout.simple_spinner_item);
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);

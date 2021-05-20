@@ -6,6 +6,8 @@ import android.view.View;
 
 import org.jetbrains.annotations.NotNull;
 
+import java.util.Objects;
+
 import lombok.Setter;
 import smartloc.truckphone.R;
 import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
@@ -53,7 +55,7 @@ public class DialogFrag_Problem_SingleFix extends DialogFragBase {
     protected DialogParams makeDialogParams() {
         return DialogParams.builder(
                 R.layout.dialog_info,
-                problem.dialogTxt)
+                Objects.requireNonNull(stringRes(problem.dialogTxt)))
                 .buttonYes(addButton(
                         getString(R.string.dialog_button_fix_problem),
                         v -> problemFixer.fix(problem)))

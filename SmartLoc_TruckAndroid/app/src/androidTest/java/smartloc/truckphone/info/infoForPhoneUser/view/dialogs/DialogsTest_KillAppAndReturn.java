@@ -13,6 +13,7 @@ import static smartloc.truckphone.utils.InstrTestUtils.killApp;
 import static smartloc.truckphone.utils.InstrTestUtils.returnToApplicationFromRecent;
 import static smartloc.truckphone.utils.InstrTestUtils.viewWithTextId;
 
+@Ignore("Can't kill app in mid-test - test framework crashes then")
 public class DialogsTest_KillAppAndReturn extends TestBaseUiAuto_AppLaunched {
 
     // ALL TESTS HERE ARE REPLACED WITH ActvDebug - button: restoreDialogsAfterAppKilled

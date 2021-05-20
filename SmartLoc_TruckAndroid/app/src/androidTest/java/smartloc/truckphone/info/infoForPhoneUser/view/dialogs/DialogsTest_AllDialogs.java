@@ -266,7 +266,7 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
         locStorage.setTrackingEnabled(false);
         mainThread(() -> appGraph.info().askTrackingUpdateStatus("", null, false));
         assertFalse(appStateSpy.isTrackingOn());
-        assertFalse(notificationsSpy.isShowing(R.id.notif_tracking_on));
+        assertTrue(notificationsSpy.isShowing(R.id.notif_ask_tracking));
         viewWithId(R.id.button_tracking).check(matches(matchesBackgroundColor(R.color.background_button_tracking_off)));
 
 
@@ -281,7 +281,7 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
 
         // app state after cancel
         assertFalse(appStateSpy.isTrackingOn());
-        assertFalse(notificationsSpy.isShowing(R.id.notif_tracking_on));
+        assertTrue(notificationsSpy.isShowing(R.id.notif_ask_tracking));
         viewWithId(R.id.button_tracking).check(matches(matchesBackgroundColor(R.color.background_button_tracking_off)));
 
 
@@ -315,7 +315,7 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
         verify(locTrackerSpy, never()).startTaskLoop(any(ProblemArr.class));
         verify(locTrackerSpy, never()).startTaskLoop(isNull());
         verify(eventReportSpy, never()).sendEventPosition(eq(EEventReport.TRACKING_ON));
-        assertFalse(notificationsSpy.isShowing(R.id.notif_tracking_on));
+        assertTrue(notificationsSpy.isShowing(R.id.notif_ask_tracking));
         viewWithId(R.id.button_tracking).check(matches(matchesBackgroundColor(R.color.background_button_tracking_off)));
 
 
@@ -340,7 +340,7 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
         assertTrue(appStateSpy.isTrackingOn());
         verify(locTrackerSpy, times(1)).startTaskLoop(isNull());  // we mocked appState to return null
         verify(eventReportSpy, times(1)).sendEventPosition(eq(EEventReport.TRACKING_ON));
-        assertTrue(notificationsSpy.isShowing(R.id.notif_tracking_on));
+        assertFalse(notificationsSpy.isShowing(R.id.notif_ask_tracking));
         viewWithId(R.id.button_tracking).check(matches(matchesBackgroundColor(R.color.background_button_tracking_on)));
     }
 
@@ -352,7 +352,7 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
         locStorage.setTrackingEnabled(true);
         mainThread(() -> appGraph.info().askTrackingUpdateStatus("", null, false));
         assertTrue(appStateSpy.isTrackingOn());
-        assertTrue(notificationsSpy.isShowing(R.id.notif_tracking_on));
+        assertFalse(notificationsSpy.isShowing(R.id.notif_ask_tracking));
         viewWithId(R.id.button_tracking).check(matches(matchesBackgroundColor(R.color.background_button_tracking_on)));
 
 
@@ -368,7 +368,7 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
         // app state after cancel
         assertTrue(appStateSpy.isTrackingOn());
         verify(locTrackerSpy, never()).stopTaskLoop();
-        assertTrue(notificationsSpy.isShowing(R.id.notif_tracking_on));
+        assertFalse(notificationsSpy.isShowing(R.id.notif_ask_tracking));
         viewWithId(R.id.button_tracking).check(matches(matchesBackgroundColor(R.color.background_button_tracking_on)));
         verify(eventReportSpy, never()).sendEventPosition(eq(EEventReport.TRACKING_OFF));
 
@@ -406,7 +406,8 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
         verify(locTrackerSpy, times(1)).stopTaskLoop();
         verify(mainLoopSpy, times(1)).enableTaskSingleRun(eq(EMainTask.AUTOSTART_TRACKING), eq(false), eq(false));
         verify(eventReportSpy, times(1)).sendEventPosition(eq(EEventReport.TRACKING_OFF));
-        assertFalse(notificationsSpy.isShowing(R.id.notif_tracking_on));
+        assertTrue(notificationsSpy.isShowing(R.id.notif_ask_tracking));
+//        assertTrue(notificationsSpy.isShowing(R.id.notif_ask_tracking));
         viewWithId(R.id.button_tracking).check(matches(matchesBackgroundColor(R.color.background_button_tracking_off)));
     }
 
@@ -753,14 +754,14 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
 
         // Cancel
         dialogsSpy.askInstallGoogle();
-        viewWithText(GOOGLE_MISSING.dialogTxt).check(matches(isDisplayed()));
+        viewWithTextId(GOOGLE_MISSING.dialogTxt).check(matches(isDisplayed()));
         viewWithTextId(R.string.dialog_button_fix_problem).check(matches(isDisplayed()));
         viewWithTextId(R.string.dialog_button_cancel).perform(click());
         assertTrue(appStateSpy.hasProblem(GOOGLE_MISSING));
 
         // Fix
         dialogsSpy.askInstallGoogle();
-        viewWithText(GOOGLE_MISSING.dialogTxt).check(matches(isDisplayed()));
+        viewWithTextId(GOOGLE_MISSING.dialogTxt).check(matches(isDisplayed()));
         viewWithTextId(R.string.dialog_button_fix_problem).perform(click());
         assertFalse(appStateSpy.hasProblem(GOOGLE_MISSING));
     }
@@ -772,14 +773,14 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
 
         // Cancel
         dialogsSpy.askTurnOnGoogle();
-        viewWithText(GOOGLE_OFF.dialogTxt).check(matches(isDisplayed()));
+        viewWithTextId(GOOGLE_OFF.dialogTxt).check(matches(isDisplayed()));
         viewWithTextId(R.string.dialog_button_fix_problem).check(matches(isDisplayed()));
         viewWithTextId(R.string.dialog_button_cancel).perform(click());
         assertTrue(appStateSpy.hasProblem(GOOGLE_OFF));
 
         // Fix
         dialogsSpy.askTurnOnGoogle();
-        viewWithText(GOOGLE_OFF.dialogTxt).check(matches(isDisplayed()));
+        viewWithTextId(GOOGLE_OFF.dialogTxt).check(matches(isDisplayed()));
         viewWithTextId(R.string.dialog_button_fix_problem).perform(click());
         assertFalse(appStateSpy.hasProblem(GOOGLE_OFF));
     }
@@ -791,14 +792,14 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
 
         // Cancel
         dialogsSpy.askPermissionsAll();
-        viewWithText(PERMISSIONS_ANY_OFF.dialogTxt).check(matches(isDisplayed()));
+        viewWithTextId(PERMISSIONS_ANY_OFF.dialogTxt).check(matches(isDisplayed()));
         viewWithTextId(R.string.dialog_button_fix_problem).check(matches(isDisplayed()));
         viewWithTextId(R.string.dialog_button_cancel).perform(click());
         assertTrue(appStateSpy.hasProblem(PERMISSIONS_ANY_OFF));
 
         // Fix
         dialogsSpy.askPermissionsAll();
-        viewWithText(PERMISSIONS_ANY_OFF.dialogTxt).check(matches(isDisplayed()));
+        viewWithTextId(PERMISSIONS_ANY_OFF.dialogTxt).check(matches(isDisplayed()));
         viewWithTextId(R.string.dialog_button_fix_problem).perform(click());
         assertFalse(appStateSpy.hasProblem(PERMISSIONS_ANY_OFF));
     }

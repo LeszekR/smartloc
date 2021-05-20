@@ -88,10 +88,11 @@ public class TestBaseUiAuto {
     }
 
     protected UiSelector byText(@NotNull String text) {
-        return new UiSelector()./*packageName(InstrTestUtils.PACKAGE_NAME).*/text(text);
+        return new UiSelector().text(text);
     }
 
-    protected UiSelector byTextId(int textId) {
+    protected UiSelector byTextId(Integer textId) {
+        assert textId != null;
         return byText(stringRes(textId));
     }
 

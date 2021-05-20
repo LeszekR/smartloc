@@ -65,14 +65,14 @@ public class DialogsTest_AllDialogs_UiAuto extends TestBaseUiAuto {
 
         // check next dialog shows
         // ...........................................................
-        assertNotNull(device.findObject(byText(GOOGLE_MISSING.dialogTxt)));
+        assertNotNull(device.findObject(byTextId(GOOGLE_MISSING.dialogTxt)));
         verify(dialogsSpy, times(1)).inject(any(DialogFragBase.class));
 
         // WITH-PARAMS DIALOG - PROBLEM SINGLE-FIX - DOES need field injection in Dialogs.inject()
         // check restored dialog shows
         // ...........................................................
         goToBackground_AndBackToTop();
-        assertNotNull(device.findObject(byText(GOOGLE_MISSING.dialogTxt)));
+        assertNotNull(device.findObject(byTextId(GOOGLE_MISSING.dialogTxt)));
         device.findObject(byTextId(R.string.dialog_button_fix_problem)).click();
 
         // close the dialog and check if next dialog shows
@@ -115,8 +115,8 @@ public class DialogsTest_AllDialogs_UiAuto extends TestBaseUiAuto {
         device.findObject(byTextId(R.string.dialog_button_ok)).click();
 
         // check if remaining dialogs show properly
-        device.findObject(byText(NETWORK_OFF.problemListTxt)).click();
-        device.findObject(byText(PERMISSION_FILES_OFF.problemListTxt)).click();
+        device.findObject(byTextId(NETWORK_OFF.problemListTxt)).click();
+        device.findObject(byTextId(PERMISSION_FILES_OFF.problemListTxt)).click();
     }
 
     @Ignore("Can't kill app in mid-test - test framework crashes then")
@@ -146,14 +146,14 @@ public class DialogsTest_AllDialogs_UiAuto extends TestBaseUiAuto {
 
         // check next dialog shows
         // ...........................................................
-        assertNotNull(device.findObject(byText(GOOGLE_MISSING.dialogTxt)));
+        assertNotNull(device.findObject(byTextId(GOOGLE_MISSING.dialogTxt)));
         verify(dialogsSpy, times(1)).inject(any(DialogFragBase.class));
 
         // WITH-PARAMS DIALOG - PROBLEM SINGLE-FIX - DOES need field injection in Dialogs.inject()
         // check restored dialog shows
         // ...........................................................
         goToBackground_Kill_AndBackToTop();
-        assertNotNull(device.findObject(byText(GOOGLE_MISSING.dialogTxt)));
+        assertNotNull(device.findObject(byTextId(GOOGLE_MISSING.dialogTxt)));
         verify(dialogsSpy, times(2)).inject(any(DialogFragBase.class));
         device.findObject(byTextId(R.string.dialog_button_fix_problem)).click();
 

@@ -27,7 +27,7 @@ import static org.mockito.Mockito.verify;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.Reminders.makeBrotherRemindersName;
 import static smartloc.truckphone.utils.InstrTestUtils.isShowing;
 import static smartloc.truckphone.utils.InstrTestUtils.makeProblemArr;
-import static smartloc.truckphone.utils.InstrTestUtils.viewWithText;
+import static smartloc.truckphone.utils.InstrTestUtils.viewWithProblem;
 import static smartloc.truckphone.utils.InstrTestUtils.viewWithTextId;
 
 public class RemindersTest extends TestBaseUiAuto {
@@ -177,7 +177,7 @@ public class RemindersTest extends TestBaseUiAuto {
 
         // last scheduled should show - with latest list of problems
         viewWithTextId(R.string.dialog_reminders).check(isShowing());
-        viewWithText(EProblem.RODO_DENIED.problemListTxt).check(isShowing());
+        viewWithProblem(EProblem.RODO_DENIED).check(isShowing());
         viewWithTextId(R.string.dialog_button_cancel).perform(click());
 
         // all other scheduled reminders should not show

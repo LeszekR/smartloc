@@ -15,6 +15,7 @@ import java.io.InputStreamReader;
 import java.util.Arrays;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.Objects;
 
 import androidx.annotation.Nullable;
 import androidx.test.espresso.UiController;
@@ -204,29 +205,40 @@ public class InstrTestUtils {
     }
 
     public static ViewInteraction viewWithId(int viewId) {
-//        onView(withId(viewId)).check(matches(isDisplayed()));
         return onView(withId(viewId));
     }
 
     public static ViewInteraction viewWithText(String message) {
-//        onView(withText(message)).check(matches(isDisplayed()));
         return onView(withText(message));
-//        ViewInteraction viewInteraction = null;
-//        try {
-//            viewInteraction = onView(withText(message));
-//        } catch (Exception e) {
-//            throw MException.get(EInstrTestException.VIEW_NOT_FOUND, message + "\n" + e.toString() + "InstrumentedTEST");
-//        }
-//        return viewInteraction;
     }
 
-    public static ViewInteraction viewWithTextId(int stringId) {
-//        onView(withText(stringId)).check(matches(isDisplayed()));
+    public enum ProblemTextType {DIALOG, PROBLEM_LIST, NOTIF}
+
+    @NotNull
+    private static String problemText(@NotNull EProblem problem, @NotNull ProblemTextType problemTextType) {
+        switch (problemTextType) {
+            case DIALOG:
+                return stringRes(problem.dialogTxt);
+            case PROBLEM_LIST:
+                return stringRes(problem.problemListTxt);
+            case NOTIF:
+                return stringRes(problem.notifTxt);
+        }
+        return null;
+    }
+
+    @NotNull
+    private static String stringRes(Integer dialogTxt) {
+        return Main.getMainContext().getString(Objects.requireNonNull(dialogTxt));
+    }
+
+    public static ViewInteraction viewWithTextId(Integer stringId) {
+        assert stringId != null;
         return onView(withText(stringId));
     }
 
     public static ViewInteraction viewWithProblem(EProblem problem) {
-        return viewWithText(problem.problemListTxt);
+        return viewWithTextId(Objects.requireNonNull(problem.problemListTxt));
     }
 
     @NotNull
