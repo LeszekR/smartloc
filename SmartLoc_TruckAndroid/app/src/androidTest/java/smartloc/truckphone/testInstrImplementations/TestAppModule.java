@@ -99,7 +99,7 @@ public class TestAppModule extends AppModule {
                                                @NonNull EventReport eventReport,
                                                @NonNull LocStorage locStorage,
                                                @NonNull Info info) {
-        return spy(new LocActivator(main, appState, locTracker, eventReport, locStorage, info));
+        return spy(new LocActivator(appState, locTracker, eventReport, locStorage, info));
     }
 
     @Override

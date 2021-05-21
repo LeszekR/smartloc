@@ -6,9 +6,12 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 
+import org.jetbrains.annotations.Nullable;
+
 import javax.inject.Inject;
 
 import androidx.core.content.ContextCompat;
+import smartloc.truckphone.R;
 import smartloc.truckphone.features.drivingStyle.view.ActvDrivingStyle;
 import smartloc.truckphone.features.messages.controller.MessageUIUtility;
 import smartloc.truckphone.features.messages.view.ActvMessagesQuick;
@@ -21,7 +24,6 @@ import smartloc.truckphone.info.infoForPhoneUser.view.dialogs.Dialogs;
 import smartloc.truckphone.main.controller.language.LanguageCodes;
 import smartloc.truckphone.main.controller.main.AppState;
 import smartloc.truckphone.main.controller.main.Main;
-import smartloc.truckphone.R;
 import smartloc.truckphone.utils.debugTools.ActvDebug;
 import smartloc.truckphone.utils.debugTools.DebugSettings;
 import smartloc.truckphone.utils.debugTools.MyLog;
@@ -55,6 +57,7 @@ public class ActvMain extends BaseActivity {
     protected void onCreate(Bundle savedInstanceState) {
         ((Main) getApplicationContext()).appGraph.inject(this);
         super.onCreate(savedInstanceState);
+        locActivator.setActvMain(this);
         addDebugButton();
         MyLog.v(LOG_TAG, "ActvMain created.");
     }
@@ -80,6 +83,11 @@ public class ActvMain extends BaseActivity {
 //        super.onPause();
 //    }
 
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        locActivator.onGpsRequestResult(requestCode, resultCode, data);
+    }
 
     // LANGUAGE BUTTONS ONCLICK
     //==============================================================================================
@@ -136,17 +144,27 @@ public class ActvMain extends BaseActivity {
     public void updateTrackingButton() {
         final Button trackingButton = findViewById(R.id.button_tracking);
 
-        if (appState.isTrackingOn()) {
-            trackingButton.setText(R.string.button_tracking_disable);
-            trackingButton.getBackground().setColorFilter(
-                    ContextCompat.getColor(main, R.color.background_button_tracking_on),
-                    PorterDuff.Mode.MULTIPLY);
-        } else {
-            trackingButton.setText(R.string.button_main_tracking_enable);
-            trackingButton.getBackground().setColorFilter(
-                    ContextCompat.getColor(main, R.color.background_button_tracking_off),
-                    PorterDuff.Mode.MULTIPLY);
-        }
+        if (!appState.isTrackingOn())
+            setButtonTextAndColor(trackingButton,
+                    R.string.button_main_tracking_enable,
+                    R.color.background_button_tracking_off);
+
+        else if (!appState.isGpsOn())
+            setButtonTextAndColor(trackingButton,
+                    R.string.button_tracking_disable,
+                    R.color.background_button_tracking_on_gps_off);
+
+        else
+            setButtonTextAndColor(trackingButton,
+                    R.string.button_tracking_disable,
+                    R.color.background_button_tracking_on_gps_on);
+    }
+
+    private void setButtonTextAndColor(Button trackingButton, int p, int p2) {
+        trackingButton.setText(p);
+        trackingButton.getBackground().setColorFilter(
+                ContextCompat.getColor(main, p2),
+                PorterDuff.Mode.MULTIPLY);
     }
 
 

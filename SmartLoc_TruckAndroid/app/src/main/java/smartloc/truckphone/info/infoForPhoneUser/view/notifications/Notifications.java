@@ -42,6 +42,16 @@ public class Notifications {
     //  https://developer.android.com/training/notify-user/navigation
     //  https://developer.android.com/reference/android/app/PendingIntent
 
+    // TODO 1
+    //  - turn GPS on directly from notification + from ProblemFixer (not via Settings)
+    //        .
+    //  - open Reminders dialog immediately from notification "requirements"
+    //  - open "start tracking" dialog immediately from notification "tracking"
+    //  - properly close app and remove it from recents on SmartLoc exit dialog
+    //  - learn how to open Settings of the app (not general settings)
+
+    // TU PRZERWAŁEM - FIXME tapping notifications NOT ALWAYS opens desired activity (new order, settings)
+
     // TODO 2 set proper SmartLoc notification icon
 
     // TODO 2 implement time-sensitive new-msg and new-order notifications
@@ -54,8 +64,6 @@ public class Notifications {
 
     // TODO 3 - from ver 7 group message notifications and order notifications
     //  https://developer.android.com/training/notify-user/group
-
-    // TU PRZERWAŁEM - create test of all notifications show / cancel / tap-action
 
 
 

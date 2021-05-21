@@ -1,21 +1,39 @@
 package smartloc.truckphone.features.tracking.controller;
 
+import android.content.Intent;
+import android.content.IntentSender;
+
+import com.google.android.gms.common.api.ResolvableApiException;
+import com.google.android.gms.location.LocationRequest;
+import com.google.android.gms.location.LocationServices;
+import com.google.android.gms.location.LocationSettingsRequest;
+import com.google.android.gms.location.LocationSettingsResponse;
+import com.google.android.gms.location.SettingsClient;
+import com.google.android.gms.tasks.OnSuccessListener;
+import com.google.android.gms.tasks.Task;
+
+import org.jetbrains.annotations.Nullable;
+
 import java.util.Date;
 
 import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
 import lombok.Setter;
+import smartloc.truckphone.R;
 import smartloc.truckphone.features.tracking.model.LocStorage;
 import smartloc.truckphone.globals.components.problemList.ProblemArr;
 import smartloc.truckphone.info.infoForPhoneUser.controller.Info;
 import smartloc.truckphone.info.infoForServer.EEventReport;
 import smartloc.truckphone.info.infoForServer.EventReport;
 import smartloc.truckphone.main.controller.main.AppState;
-import smartloc.truckphone.main.controller.main.Main;
 import smartloc.truckphone.main.controller.main.mainLoop.EMainTask;
 import smartloc.truckphone.main.controller.main.mainLoop.MainLoop;
 import smartloc.truckphone.main.view.ActvMain;
+
+import static android.app.Activity.RESULT_CANCELED;
+import static android.app.Activity.RESULT_OK;
+import static smartloc.truckphone.globals.utils.UtilStatic.showToast;
 
 /**
  * Starts and stops tracking locations and updates TrackingButton accordingly.
@@ -23,9 +41,8 @@ import smartloc.truckphone.main.view.ActvMain;
 @Singleton
 public class LocActivator {
 
-    private final int NOTIFICATION_ID = 1;
+    private static final int REQUEST_CODE_ASK_GPS = 999;
 
-    private final Main main;
     private final AppState appState;
     private final LocTracker locTracker;
     private final EventReport eventReport;
@@ -33,18 +50,16 @@ public class LocActivator {
     private final Info info;
 
     @Setter private MainLoop mainLoop;
-//    @Setter private Info info;
+    @Setter private ActvMain actvMain;
 
-    
+
     public LocActivator(
-            @NonNull Main main,
             @NonNull AppState appState,
             @NonNull LocTracker locTracker,
             @NonNull EventReport eventReport,
             @NonNull LocStorage locStorage,
             @NonNull Info info) {
-        
-        this.main = main;
+
         this.appState = appState;
         this.locTracker = locTracker;
         this.eventReport = eventReport;
@@ -159,9 +174,72 @@ public class LocActivator {
 
     private void updateTrackingButton() {
         if (appState.isMainActvVisible())
-            ((ActvMain)appState.getCurrActivity()).updateTrackingButton();
-//        BaseActivity currentActivity = BaseActivity.getCurrentActivity();
-//        if (currentActivity instanceof ActvMain)
-//            ((ActvMain)currentActivity).updateTrackingButton();
+            ((ActvMain) appState.getCurrActivity()).updateTrackingButton();
     }
+
+
+    // Sources:
+    // https://stackoverflow.com/questions/4721449/how-can-i-enable-or-disable-the-gps-programmatically-on-android
+    // https://www.youtube.com/watch?v=iz0mnhhcthg
+    // https://developers.google.com/android/reference/com/google/android/gms/location/LocationRequest
+    // https://stackoverflow.com/questions/31235564/locationsettingsrequest-dialog-to-enable-gps-onactivityresult-skipped
+    // https://developers.google.com/android/reference/com/google/android/gms/location/SettingsApi
+    // https://developers.google.com/android/reference/com/google/android/gms/location/LocationSettingsRequest.Builder
+    // https://developers.google.com/android/reference/com/google/android/gms/location/LocationSettingsResult#getLocationSettingsStates()
+
+
+    /**
+     * If devices GPS is off will show dialog where the user can turn it on immediately
+     */
+    public void askGpsOn() {
+        final LocationRequest locationRequest = LocationRequest.create();
+        locationRequest.setInterval(10000);
+        locationRequest.setFastestInterval(5000);
+        locationRequest.setPriority(LocationRequest.PRIORITY_HIGH_ACCURACY);
+
+        final SettingsClient client = LocationServices.getSettingsClient(actvMain);
+
+        final LocationSettingsRequest request = new LocationSettingsRequest.Builder()
+                .addLocationRequest(locationRequest)
+                .setAlwaysShow(true)
+                .build();
+
+        final Task<LocationSettingsResponse> task = client.checkLocationSettings(request);
+
+        task.addOnSuccessListener(actvMain, new OnSuccessListener<LocationSettingsResponse>() {
+            @Override
+            public void onSuccess(LocationSettingsResponse locationSettingsResponse) {
+                updateTrackingButton();
+                showToast(actvMain, actvMain.getString(R.string.toast_gps_on));
+            }
+        });
+
+        task.addOnFailureListener(actvMain, e -> {
+            updateTrackingButton();
+            if (e instanceof ResolvableApiException) {
+                // GPS is off, but this can be fixed by showing the user a dialog.
+                try {
+                    // Show the dialog by calling startResolutionForResult(),
+                    // and check the result in onActivityResult().
+                    ((ResolvableApiException) e).startResolutionForResult(actvMain, REQUEST_CODE_ASK_GPS);
+                } catch (IntentSender.SendIntentException sendEx) {
+                    // Ignore the error.
+                }
+            }
+        });
+    }
+
+    /**
+     * Only to be called in {@link ActvMain#onActivityResult(int, int, android.content.Intent)}
+     */
+    public void onGpsRequestResult(int requestCode, int resultCode, @Nullable Intent data) {
+        updateTrackingButton();
+        if (requestCode == REQUEST_CODE_ASK_GPS) {
+            if (resultCode == RESULT_OK)
+                showToast(actvMain, actvMain.getString(R.string.toast_gps_on));
+            else if (resultCode == RESULT_CANCELED)
+                showToast(actvMain, actvMain.getString(R.string.toast_gps_refused));
+        }
+    }
+
 }

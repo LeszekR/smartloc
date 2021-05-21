@@ -337,4 +337,7 @@
     <!-- .......................................................................... -->
 
 
+    <!-- TOASTS -->
+    <string name="toast_gps_on">GPS is on</string>
+    <string name="toast_gps_refused">Refused to turn GPS on</string>
 </resources>
