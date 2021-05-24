@@ -40,6 +40,8 @@ public class Notifications {
     public static final String EXTRA_SHOW_REMINDERS = "show_reminders";
     public static final String EXTRA_TURN_ON_GPS = "turn_on_gps";
 
+    // TU PRZERWAŁEM: https://developer.android.com/guide/components/activities/tasks-and-back-stack.html
+
     // TODO 1 implement fix-problem and receive-msg-order actions for the notifications
     //  https://developer.android.com/training/notify-user/navigation
     //  https://developer.android.com/reference/android/app/PendingIntent
@@ -189,7 +191,9 @@ public class Notifications {
     // =============================================================================================
     // TODO create notification for foreground service SmartLoc use FLAG_FOREGROUND_SERVICE
 
-    /** REQUIREMENTS (REMINDERS) */
+    /**
+     * REQUIREMENTS (REMINDERS)
+     */
     public void showAskRequirements() {
         final Intent intent = makeIntentStartActivity(
                 ActvMain.class,
@@ -208,7 +212,9 @@ public class Notifications {
         cancelNotification(R.id.notif_ask_requirements);
     }
 
-    /** NEW MESSAGE, NEW ORDER */
+    /**
+     * NEW MESSAGE, NEW ORDER
+     */
     // ...........................................................
     // From ver 5 heads-up notifications interrupt UI if priority HIGH or higher
     // https://developer.android.com/guide/topics/ui/notifiers/notifications
@@ -248,7 +254,9 @@ public class Notifications {
     }
 
 
-    /** TRACKING */
+    /**
+     * TRACKING
+     */
     // ...........................................................
     public void showAskTracking() {
         final Intent intent = makeIntentStartActivity(
@@ -269,7 +277,9 @@ public class Notifications {
         cancelNotification(R.id.notif_ask_tracking);
     }
 
-    /** GPS */
+    /**
+     * GPS
+     */
     // ...........................................................
     public void showAskGps() {
         final Intent intent = makeIntentStartActivity(
