@@ -24,9 +24,14 @@ import smartloc.truckphone.info.infoForPhoneUser.view.dialogs.Dialogs;
 import smartloc.truckphone.main.controller.language.LanguageCodes;
 import smartloc.truckphone.main.controller.main.AppState;
 import smartloc.truckphone.main.controller.main.Main;
+import smartloc.truckphone.main.controller.main.mainLoop.EMainTask;
+import smartloc.truckphone.main.controller.main.mainLoop.MainLoop;
 import smartloc.truckphone.utils.debugTools.ActvDebug;
 import smartloc.truckphone.utils.debugTools.DebugSettings;
 import smartloc.truckphone.utils.debugTools.MyLog;
+
+import static smartloc.truckphone.info.infoForPhoneUser.view.notifications.Notifications.EXTRA_SHOW_REMINDERS;
+import static smartloc.truckphone.info.infoForPhoneUser.view.notifications.Notifications.EXTRA_TURN_ON_GPS;
 
 
 public class ActvMain extends BaseActivity {
@@ -44,6 +49,7 @@ public class ActvMain extends BaseActivity {
     }
 
     @Inject protected AppState appState;
+    @Inject protected MainLoop mainLoop;
     @Inject protected Dialogs dialogs;
     @Inject protected LocActivator locActivator;
     @Inject protected MessageUIUtility messageUIUtility;
@@ -59,7 +65,8 @@ public class ActvMain extends BaseActivity {
         super.onCreate(savedInstanceState);
         locActivator.setActvMain(this);
         addDebugButton();
-        MyLog.v(LOG_TAG, "ActvMain created.");
+        MyLog.v(LOG_TAG, "....>> ON_CREATE() -> runIntentAction()");
+        runIntentAction(getIntent());
     }
 
 //    @Override
@@ -72,6 +79,28 @@ public class ActvMain extends BaseActivity {
     public void onResume() {
         super.onResume();
         updateTrackingButton();
+    }
+
+    @Override
+    public void onNewIntent(Intent intent){
+        super.onNewIntent(intent);
+        MyLog.v(LOG_TAG, "....>> ON_NEW_INTENT() -> runIntentAction()");
+        runIntentAction(intent);
+    }
+
+    private void runIntentAction(Intent intent) {
+        if (intent.getIntExtra(EXTRA_SHOW_REMINDERS, -1) == R.id.action_show_reminders) {
+            MyLog.v(LOG_TAG, "....>> runIntentAction() -> EXTRA_SHOW_REMINDERS");
+            mainLoop.enableTaskRepsUnlimited(EMainTask.REMINDERS, true, true);
+        }
+        else if (intent.getIntExtra(EXTRA_TURN_ON_GPS, -1) == R.id.action_turn_on_gps) {
+            MyLog.v(LOG_TAG, "....>> runIntentAction() -> EXTRA_TURN_ON_GPS");
+            locActivator.askGpsOn();
+        }
+        else if (intent.getIntExtra("EXTRA_SHOW_REMINDERS", -1) == 1) {
+            MyLog.v(LOG_TAG, "....>> runIntentAction() -> EXTRA_TURN_ON_GPS");
+            locActivator.askGpsOn();
+        }
     }
 
 //    @Override

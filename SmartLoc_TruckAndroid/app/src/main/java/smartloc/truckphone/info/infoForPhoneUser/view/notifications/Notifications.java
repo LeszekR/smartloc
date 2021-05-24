@@ -1,6 +1,5 @@
 package smartloc.truckphone.info.infoForPhoneUser.view.notifications;
 
-import android.app.Activity;
 import android.app.Notification;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
@@ -19,8 +18,8 @@ import androidx.annotation.NonNull;
 import androidx.annotation.RequiresApi;
 import androidx.core.app.NotificationCompat;
 import smartloc.truckphone.R;
-import smartloc.truckphone.features.messages.view.ActvMessages;
 import smartloc.truckphone.features.orders.view.ActvOrdersAll;
+import smartloc.truckphone.globals.components.activityComponents.BaseActivity;
 import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.truckphone.main.controller.main.Main;
 import smartloc.truckphone.main.view.ActvMain;
@@ -38,17 +37,28 @@ public class Notifications {
     public static final String CHANNEL_ID_ORDER = "smartloc.order";
     public static final String CHANNEL_ID_TRACKING = "smartloc.tracking";
 
+    public static final String EXTRA_SHOW_REMINDERS = "show_reminders";
+    public static final String EXTRA_TURN_ON_GPS = "turn_on_gps";
+
     // TODO 1 implement fix-problem and receive-msg-order actions for the notifications
     //  https://developer.android.com/training/notify-user/navigation
     //  https://developer.android.com/reference/android/app/PendingIntent
 
     // TODO 1
-    //  - turn GPS on directly from notification + from ProblemFixer (not via Settings)
-    //        .
     //  - open Reminders dialog immediately from notification "requirements"
+    //      https://stackoverflow.com/questions/21653648/passing-variable-through-notification-to-activity
+    //      https://www.tutorialspoint.com/how-to-send-parameters-from-a-notification-click-to-an-android-activity
+    //  - turn GPS on directly from notification
+    //        JobService?
+    //        start activity with intent-extras to ask gps?
+    //  - turn GPS on directly from ProblemFixer (not via Settings) on fix-click in ask-gps-dialog
     //  - open "start tracking" dialog immediately from notification "tracking"
-    //  - properly close app and remove it from recents on SmartLoc exit dialog
+    //        (look above - run sth on activity start called from notification)
+    //  - CONSIDER:
+    //        - separate notifications for single-fix problems (as in Dialogs) - ?
+    //        - cancel such notification and replace with reminders-notivication when others join and reminders should be called - ?
     //  - learn how to open Settings of the app (not general settings)
+    //  - properly close app and remove it from recents on SmartLoc exit dialog
 
     // TU PRZERWAŁEM - FIXME tapping notifications NOT ALWAYS opens desired activity (new order, settings)
 
@@ -66,37 +76,12 @@ public class Notifications {
     //  https://developer.android.com/training/notify-user/group
 
 
-
     public Notifications(@NonNull Main main) {
         this.main = main;
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O)
             createChannels();
     }
-
-//    public void show(final int notificationId) {
-//        switch(notificationId) {
-//            case R.id.notif_ask_requirements:
-//                showAskRequirements();
-//                break;
-//            case R.id.notif_ask_gps:
-//                showAskGps();
-//                break;
-//            case R.id.notif_ask_switch_to_gps:
-//                showAskSwitchToGps();
-//                break;
-//            case R.id.notif_new_msg:
-//                showNewMsg();
-//                break;
-//            case R.id.notif_new_order:
-//                showNewOrder();
-//                break;
-//            case R.id.notif_ask_tracking:
-//                showAskTracking();
-//                break;
-//        }
-//    }
-
 
     private void showNotification(@NotNull String channelId,
                                   int priority,
@@ -105,7 +90,7 @@ public class Notifications {
                                   @Nullable PendingIntent pendingIntent,
                                   int... specialFlags) {
         showNotification(channelId,
-                priority, notifId , problem.notifTitle, problem.notifTxt, pendingIntent, specialFlags);
+                priority, notifId, problem.notifTitle, problem.notifTxt, pendingIntent, specialFlags);
     }
 
     private void showNotification(@NotNull String channelId,
@@ -204,30 +189,39 @@ public class Notifications {
     // =============================================================================================
     // TODO create notification for foreground service SmartLoc use FLAG_FOREGROUND_SERVICE
 
+    /** REQUIREMENTS (REMINDERS) */
     public void showAskRequirements() {
+        final Intent intent = makeIntentStartActivity(
+                ActvMain.class,
+                EXTRA_SHOW_REMINDERS, R.id.action_show_reminders);
+
         showNotification(
                 CHANNEL_ID_REQUIREMENTS,
                 NotificationCompat.PRIORITY_DEFAULT,
                 R.id.notif_ask_requirements,
                 R.string.notif_requirements_title,
                 R.string.notif_requirements_text,
-                makePendingIntent(new Intent(main, ActvMain.class)));
+                makePendingIntent(intent));
     }
 
     public void cancelAskRequirements() {
         cancelNotification(R.id.notif_ask_requirements);
     }
 
+    /** NEW MESSAGE, NEW ORDER */
     // ...........................................................
     // From ver 5 heads-up notifications interrupt UI if priority HIGH or higher
     // https://developer.android.com/guide/topics/ui/notifiers/notifications
     public void showNewMessage() {
+        final Intent intent = makeIntentStartActivity(ActvMain.class, null, null);
+        final PendingIntent pendingIntent = makePendingIntent(intent);
+
         showNotification(
                 CHANNEL_ID_MSG,
                 NotificationCompat.PRIORITY_MAX,        // should show heads-up
                 R.id.notif_new_msg,
                 EProblem.MSG_NEW,
-                makePendingIntent(new Intent(main, ActvMessages.class)));
+                pendingIntent);
     }
 
     public void cancelNewMessage() {
@@ -238,69 +232,112 @@ public class Notifications {
     // From ver 5 heads-up notifications interrupt UI if priority HIGH or higher
     // https://developer.android.com/guide/topics/ui/notifiers/notifications
     public void showNewOrder() {
+        final Intent intent = makeIntentStartActivity(ActvOrdersAll.class, null, null);
+        final PendingIntent pendingIntent = makePendingIntent(intent);
+
         showNotification(
                 CHANNEL_ID_ORDER,
                 NotificationCompat.PRIORITY_MAX,        // should show heads-up
                 R.id.notif_new_order,
                 EProblem.ORDER_NEW,
-                makePendingIntent(new Intent(main, ActvOrdersAll.class)));
+                pendingIntent);
     }
 
     public void cancelNewOrder() {
         cancelNotification(R.id.notif_new_order);
     }
 
+
+    /** TRACKING */
     // ...........................................................
     public void showAskTracking() {
+        final Intent intent = makeIntentStartActivity(
+                ActvMain.class,
+                EXTRA_TURN_ON_GPS, R.id.action_turn_on_gps);
+
+        final PendingIntent pendingIntent = makePendingIntent(intent);
+
         showNotification(
                 CHANNEL_ID_TRACKING,
                 NotificationCompat.PRIORITY_DEFAULT,
                 R.id.notif_ask_tracking,
                 EProblem.TRACKING_OFF,
-                // TODO add sth (bundle?) that will trigger dialog askTracking() immediately on opening Main Activity
-                makePendingIntent(new Intent(main, ActvMain.class)));
+                pendingIntent);
     }
+
     public void cancelAskTracking() {
         cancelNotification(R.id.notif_ask_tracking);
     }
 
+    /** GPS */
     // ...........................................................
     public void showAskGps() {
+        final Intent intent = makeIntentStartActivity(
+                ActvMain.class,
+                EXTRA_TURN_ON_GPS, R.id.action_turn_on_gps);
+
+        final PendingIntent pendingIntent = makePendingIntent(intent);
+
         showNotification(
                 CHANNEL_ID_TRACKING,
                 NotificationCompat.PRIORITY_DEFAULT,
                 R.id.notif_ask_gps,
                 EProblem.GPS_OFF,
-                makePendingIntent(new Intent(android.provider.Settings.ACTION_SETTINGS)));
+                pendingIntent);
     }
+
     public void cancelAskGps() {
         cancelNotification(R.id.notif_ask_gps);
     }
 
     // ...........................................................
     public void showAskSwitchToGps() {
+//        new Intent(android.provider.Settings.ACTION_SETTINGS)
+        final Intent intent = makeIntentStartActivity(
+                ActvMain.class,
+                EXTRA_TURN_ON_GPS, R.id.action_turn_on_gps);
+
+        final PendingIntent pendingIntent = makePendingIntent(intent);
+
         showNotification(
                 CHANNEL_ID_TRACKING,
                 NotificationCompat.PRIORITY_DEFAULT,
                 R.id.notif_ask_switch_to_gps,
                 EProblem.SWITCH_TO_GPS,
-                makePendingIntent(new Intent(android.provider.Settings.ACTION_SETTINGS)));
+                pendingIntent);
     }
+
     public void cancelAskSwitchToGps() {
         cancelNotification(R.id.notif_ask_switch_to_gps);
     }
 
+    // =============================================================================================
 
+    @NotNull
+    private Intent makeIntentStartActivity(@NotNull Class<? extends BaseActivity> activityClass,
+                                           @Nullable String extraId,
+                                           @Nullable Integer extraValue) {
 
-    private PendingIntent makePendingInt_getActivity(@NotNull Class<? extends Activity> activityClass) {
-        Intent intent = new Intent(main, activityClass);
-        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-        return PendingIntent.getActivity(main, 0, intent, 0);
+        assert (extraId == null) == (extraValue == null);
+
+        final Intent intent = new Intent(main, activityClass);
+
+        if (extraId != null)
+            intent.putExtra(extraId, extraValue);
+
+        // https://stackoverflow.com/questions/11551195/intent-from-notification-does-not-have-extras
+        intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK
+                | Intent.FLAG_ACTIVITY_NEW_TASK
+                | Intent.FLAG_ACTIVITY_CLEAR_TOP
+                | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+        return intent;
     }
 
     private PendingIntent makePendingIntent(@NotNull Intent intent) {
-        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-        return PendingIntent.getActivity(main, 0, intent, 0);
+        // https://stackoverflow.com/questions/11551195/intent-from-notification-does-not-have-extras
+        return PendingIntent.getActivity(
+                main, 0, intent,
+                PendingIntent.FLAG_UPDATE_CURRENT);
     }
 
     // TAP_click () {
