@@ -9,6 +9,7 @@ import smartloc.truckphone.globals.components.problemList.ProblemArr;
 import smartloc.truckphone.info.infoForPhoneUser.view.dialogs.Dialogs;
 import smartloc.truckphone.info.infoForPhoneUser.view.notifications.Notifications;
 import smartloc.truckphone.main.controller.main.AppState;
+import smartloc.truckphone.main.controller.main.mainLoop.MainLoop;
 import smartloc.truckphone.main.view.ActvMain;
 
 @Singleton
@@ -373,10 +374,24 @@ public class Info {
     // ==============================================================================================
     // DONE directly in MainLoop -> Reminders - to keep both call to showReminders and
     // Reminders successChecker in one place
-//    public void checkShowReminder() {
-//        dialogs.askReminders();
-//    }
+    /**
+     * Only to be called in {@link Notifications} from notification "Reminders".
+     * <br><br>
+     * (Other than that {@link Reminders#showReminders(ProblemArr)} should only be called by
+     * {@link MainLoop} to guarantee their interval in <tt>MainLoop</tt> is properly maintained
+     * and adjusted.)
+     */
+    public void checkShowReminder() {
+        reminders.checkShowReminders();
+    }
 
+    public void cancelNotifReminders() {
+        notifications.cancelAskReminders();
+    }
+
+    public void showNotifReminders() {
+        notifications.showAskReminders();
+    }
 
     // infAskDoNotExit () {
     //     DIALOGS.dlgAskDoNotExit;

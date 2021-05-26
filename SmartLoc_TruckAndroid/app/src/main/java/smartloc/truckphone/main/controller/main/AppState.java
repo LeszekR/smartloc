@@ -167,17 +167,26 @@ public class AppState {
 
         this.debugSettings = debugSettings;
 
-        REQUIREMENTS_SERVER_ALL = makeReqsServerAll();
+        REQUIREMENTS_SERVER_ALL = joinReqsArrays(
+                REQUIREMENTS_SERVER_COMMON,
+                REQUIREMENTS_SERVER_HTTP,
+                REQUIREMENTS_SERVER_SMS);
+
+        REQUIREMENTS_REMINDERS = joinReqsArrays(
+                REQUIREMENTS_SERVER_ALL,
+                REQUIREMENTS_TRACKING,
+                REQUIREMENTS_SENDING);
     }
 
-    private EProblem[] makeReqsServerAll() {
+    private EProblem[] joinReqsArrays(@NotNull EProblem[]... problemCheckLists) {
         ProblemArr requirements = new ProblemArr();
-        requirements.addAll(Arrays.asList(REQUIREMENTS_SERVER_COMMON));
-        requirements.addAll(Arrays.asList(REQUIREMENTS_SERVER_HTTP));
-        requirements.addAll(Arrays.asList(REQUIREMENTS_SERVER_SMS));
+        for (EProblem[] problemCheckList : problemCheckLists)
+            requirements.addAllElementsUnique(Arrays.asList(problemCheckList));
+
         EProblem[] problemArray = new EProblem[requirements.size()];
         for (int i = 0; i < requirements.size(); i++)
             problemArray[i] = requirements.get(i);
+
         return problemArray;
     }
 
@@ -198,21 +207,25 @@ public class AppState {
      * REQUIREMENTS
      */
     // =============================================================================================
+    private final EProblem[] REQUIREMENTS_REMINDERS;
+
     public ProblemArr checkRequirementsBase() {
-        ProblemArr problems = new ProblemArr();
-        problems.addAllElementsUnique(checkForServer());
-        problems.addAllElementsUnique(checkForTracking());
-        problems.addAllElementsUnique(checkForSending());
-        problems.addAllElementsUnique(checkForAuth());
-        problems.addAllElementsUnique(checkForNetwork());
-//        problems.addAllElementsUnique(checkForMsgOrder());
-        return problems.isEmpty() ? null : problems;
+        return checkForFeature(REQUIREMENTS_REMINDERS);
+//        ProblemArr problems = new ProblemArr();
+//        problems.addAllElementsUnique(checkForServer());
+//        problems.addAllElementsUnique(checkForTracking());
+//        problems.addAllElementsUnique(checkForSending());
+//        problems.addAllElementsUnique(checkForAuth());
+//        problems.addAllElementsUnique(checkForNetwork());
+////        problems.addAllElementsUnique(checkForMsgOrder());
+//        return problems.isEmpty() ? null : problems;
     }
 
     /**
      * Check problems that block tracking
      */
     // ---------------------------------------------------------------------------------------------
+
     /**
      * Checks problems that block connection to app server over http or sms
      */

@@ -153,12 +153,13 @@ public class TestAppModule extends AppModule {
                                        @NonNull MainLoopEngine mainLoopEngine,
                                        @NonNull LocTracker locTracker,
                                        @NonNull LocActivator locActivator,
+                                       @NonNull Info info,
                                        @NonNull Reminders reminders,
                                        @NonNull SchedulerPositionedWaitingRoom waitingRoom,
                                        @NonNull Sender sender) {
         return spy(new MainLoop(
                 config, utilsTime, appState, mainStorage, mainLoopEngine, locTracker, locActivator,
-                reminders, waitingRoom, sender));
+                info, reminders, waitingRoom, sender));
     }
 
     @Override

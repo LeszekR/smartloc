@@ -111,9 +111,11 @@ public class ActvDebug extends BaseActivity {
     
     public void buttonNotifAskRequirements(View view) {
         if (showingNotifAskRequirements)
-            notifications.cancelAskRequirements();
-        else 
-            notifications.showAskRequirements();
+            notifications.cancelAskReminders();
+        else {
+            reqsStorage.setReminders(null);
+            notifications.showAskReminders();
+        }
         showingNotifAskRequirements = !showingNotifAskRequirements; 
     }
 

@@ -181,6 +181,7 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
         tapFixProblem(PASSWORD_MISSING);
 
         viewWithTextId(R.string.dialog_reminders).check(doesNotExist());
+        viewWithTextId(R.string.dialog_reminders_ok).check(isShowing());
     }
 
     @Test
@@ -328,6 +329,7 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
 
         dialogsSpy.locTrackerStart();
         viewWithTextId(R.string.dialog_tracking_start_button_start_now).perform(click());
+        // FIXME close dialog "Turn on GPS"
         viewWithTextId(R.string.dialog_tracking_start_button_start_now).check(doesNotExist());
 
         // resulting method calls

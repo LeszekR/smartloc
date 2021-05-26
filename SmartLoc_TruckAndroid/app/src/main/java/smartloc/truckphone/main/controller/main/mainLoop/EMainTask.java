@@ -21,5 +21,6 @@ public enum EMainTask implements IELoopTask {
     SEND_OLD_PACKETS_NOW,
 
     REMINDERS,
+    REMINDERS_NOTIFICATION,
     DELETE_OLD_MSGS
 }

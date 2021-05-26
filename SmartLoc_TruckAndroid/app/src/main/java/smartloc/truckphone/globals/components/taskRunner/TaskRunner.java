@@ -615,6 +615,13 @@ public abstract class TaskRunner<T> {
      * ENABLE / DISABLE TASKS
      */
     // =============================================================================================
+//    // TODO test it
+//    public void instantRunPermamentTask(@NotNull IELoopTask id) {
+//        if (!(getTask(id) instanceof LoopTaskPermanent))
+//            throw MException.get(EProdException.FORBIDDEN_TASK_TYPE_FOR_INSTANT_PERMANENT, TAG);
+//        enableTask(id, new TaskEnableParams(true, null, true));
+//    }
+
     // TODO test it
     public void enableTaskRepsLimited(@NotNull IELoopTask id, boolean runOnStart, @NotNull Integer nReps, boolean taskRestart) {
         if (!(getTask(id) instanceof LoopTaskRepsLimited))

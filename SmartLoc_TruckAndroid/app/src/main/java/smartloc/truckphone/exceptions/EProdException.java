@@ -21,6 +21,7 @@ public enum EProdException implements IException {
     FORBIDDEN_PERMANENT_TASK_TOGGLE_ACTIVE("LoopTaskPermanent must NEVER toggle its active field"),
     FORBIDDEN_PERMANENT_TASK_TOGGLE_NREPS("LoopTaskPermanent must NEVER toggle its nReps field"),
     BAD_TASK_INTERVAL_TOO_SHORT("LoopTask interval must be at least = Config.DELAY_INSTANT_RUN_ONCE"),
+    FORBIDDEN_TASK_TYPE_FOR_INSTANT_PERMANENT("instantRunPermanentTask only accepts LoopTaskPermanent"),
     FORBIDDEN_TASK_TYPE_FOR_ENABLE_UNLIMITED("enableTaskRepsUnlimited only accepts LoopTaskRepsUnlimited"),
     FORBIDDEN_TASK_TYPE_FOR_ENABLE_LIMITED("enableTaskRepsLimited only accepts LoopTaskRepsLimited"),
     FORBIDDEN_TASK_TYPE_FOR_ENABLE_SINGLERUN("enableTaskRepsSingleRun only accepts LoopTaskSinglerun"),

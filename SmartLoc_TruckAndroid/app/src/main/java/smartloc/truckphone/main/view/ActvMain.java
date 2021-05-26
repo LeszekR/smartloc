@@ -20,11 +20,11 @@ import smartloc.truckphone.features.orders.view.ActvOrdersAll;
 import smartloc.truckphone.features.tracking.controller.LocActivator;
 import smartloc.truckphone.globals.components.activityComponents.BaseActivity;
 import smartloc.truckphone.globals.utils.Util;
+import smartloc.truckphone.info.infoForPhoneUser.controller.Info;
 import smartloc.truckphone.info.infoForPhoneUser.view.dialogs.Dialogs;
 import smartloc.truckphone.main.controller.language.LanguageCodes;
 import smartloc.truckphone.main.controller.main.AppState;
 import smartloc.truckphone.main.controller.main.Main;
-import smartloc.truckphone.main.controller.main.mainLoop.EMainTask;
 import smartloc.truckphone.main.controller.main.mainLoop.MainLoop;
 import smartloc.truckphone.utils.debugTools.ActvDebug;
 import smartloc.truckphone.utils.debugTools.DebugSettings;
@@ -41,7 +41,6 @@ public class ActvMain extends BaseActivity {
     private static final String EXIT_DIALOG_TAG = "EXIT_DIALOG";
     private static final String TRACKING_DIALOG_TAG = "tracking_time_dialog_fragment";
     private static final String DIALOG_TURN_TRACKING_ON_TAG = "dialog_turn_tracking_on";
-//    private DlgLocTrackerStartFrag trackingDialogFragment;
 
     @Override
     protected int getLayoutID() {
@@ -52,9 +51,12 @@ public class ActvMain extends BaseActivity {
     @Inject protected MainLoop mainLoop;
     @Inject protected Dialogs dialogs;
     @Inject protected LocActivator locActivator;
+    @Inject protected Info info;
     @Inject protected MessageUIUtility messageUIUtility;
     @Inject protected Util util;
     @Inject protected DebugSettings debugSettings;
+
+    private Intent intent;
 
 
     // ACTIVITY LIFE CYCLE
@@ -65,52 +67,35 @@ public class ActvMain extends BaseActivity {
         super.onCreate(savedInstanceState);
         locActivator.setActvMain(this);
         addDebugButton();
-        MyLog.v(LOG_TAG, "....>> ON_CREATE() -> runIntentAction()");
-        runIntentAction(getIntent());
+        MyLog.v(LOG_TAG, "....>> ON_CREATE() -> intent = getIntent()");
+        intent = getIntent();
     }
-
-//    @Override
-//    protected void onStart() {
-//        super.onStart();
-//        updateTrackingButton();
-//    }
 
     @Override
     public void onResume() {
         super.onResume();
+        runIntentAction();
         updateTrackingButton();
     }
 
     @Override
     public void onNewIntent(Intent intent){
         super.onNewIntent(intent);
-        MyLog.v(LOG_TAG, "....>> ON_NEW_INTENT() -> runIntentAction()");
-        runIntentAction(intent);
+        MyLog.v(LOG_TAG, "....>> ON_NEW_INTENT() -> this.intent = intent");
+        this.intent = intent;
     }
 
-    private void runIntentAction(Intent intent) {
-        if (intent.getIntExtra(EXTRA_SHOW_REMINDERS, -1) == R.id.action_show_reminders) {
-            MyLog.v(LOG_TAG, "....>> runIntentAction() -> EXTRA_SHOW_REMINDERS");
-            mainLoop.enableTaskRepsUnlimited(EMainTask.REMINDERS, true, true);
-        }
-        else if (intent.getIntExtra(EXTRA_TURN_ON_GPS, -1) == R.id.action_turn_on_gps) {
-            MyLog.v(LOG_TAG, "....>> runIntentAction() -> EXTRA_TURN_ON_GPS");
-            locActivator.askGpsOn();
-        }
-        else if (intent.getIntExtra("EXTRA_SHOW_REMINDERS", -1) == 1) {
-            MyLog.v(LOG_TAG, "....>> runIntentAction() -> EXTRA_TURN_ON_GPS");
-            locActivator.askGpsOn();
-        }
-    }
+    private void runIntentAction() {
+        if (intent == null)
+            return;
 
-//    @Override
-//    protected void onPause() {
-////        if (trackingDialogFragment != null) {
-////            trackingDialogFragment.dismiss();
-////            trackingDialogFragment = null;
-////        }
-//        super.onPause();
-//    }
+        if (intent.getIntExtra(EXTRA_SHOW_REMINDERS, -1) == R.id.action_show_reminders)
+            info.checkShowReminder();
+        else if (intent.getIntExtra(EXTRA_TURN_ON_GPS, -1) == R.id.action_turn_on_gps)
+            locActivator.askGpsOn();
+
+        intent = null;
+    }
 
     @Override
     protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {

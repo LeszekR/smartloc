@@ -11,6 +11,7 @@ import smartloc.truckphone.globals.components.problemList.ProblemArr;
 import smartloc.truckphone.globals.components.taskRunner.TaskRunner;
 import smartloc.truckphone.globals.configuration.Config;
 import smartloc.truckphone.globals.utils.UtilsTime;
+import smartloc.truckphone.info.infoForPhoneUser.controller.Info;
 import smartloc.truckphone.info.infoForPhoneUser.controller.Reminders;
 import smartloc.truckphone.main.controller.main.AppState;
 import smartloc.truckphone.main.model.MainStorage;
@@ -26,14 +27,15 @@ public class MainLoop extends TaskRunner<Void> {
     private final AppState appState;
     private final LocTracker locTracker;
     private final LocActivator locActivator;
+    private final Info info;
     private final Reminders reminders;
     private final SchedulerPositionedWaitingRoom waitingRoom;
     private final Sender sender;
 
     private final ProblemArr reminderProblems = new ProblemArr();
-    private final ProblemArr reqsProblems = null;
-    private final ProblemArr serverProblems = null;
-    private final ProblemArr trackProblems = null;
+    private ProblemArr reqsProblems = null;
+    private ProblemArr serverProblems = null;
+    private ProblemArr trackProblems = null;
 
 
 //    @Inject
@@ -45,6 +47,7 @@ public class MainLoop extends TaskRunner<Void> {
             @NonNull MainLoopEngine mainLoopEngine,
             @NonNull LocTracker locTracker,
             @NonNull LocActivator locActivator,
+            @NonNull Info info,
             @NonNull Reminders reminders,
             @NonNull SchedulerPositionedWaitingRoom waitingRoom,
             @NonNull Sender sender) {
@@ -54,6 +57,7 @@ public class MainLoop extends TaskRunner<Void> {
         this.appState = appState;
         this.locTracker = locTracker;
         this.locActivator = locActivator;
+        this.info = info;
         this.reminders = reminders;
         this.waitingRoom = waitingRoom;
         this.sender = sender;
@@ -204,6 +208,16 @@ public class MainLoop extends TaskRunner<Void> {
                 this::reminder,
                 false);
 
+        addRepsUnlimitedTask(
+                EMainTask.REMINDERS_NOTIFICATION,
+                config.INTERVAL_CHECK_REQUIREMENTS_NORMAL,
+                null,
+                this::reminderNotification,
+                false);
+
+
+        // DELETE OLD PACKETS
+        // ...........................................................................
         addPermanentTask(
                 EMainTask.DELETE_OLD_MSGS,
                 config.INTERVAL_DELETE_OLD_MSGS,
@@ -216,14 +230,15 @@ public class MainLoop extends TaskRunner<Void> {
     // ==============================================================================================
     /** REQUIREMENTS */
     // ...........................................................................
-    private void checkRequirements() {
+    public void checkRequirements() {
+        // TU PRZERWAłEM - tidy up the mess with requirements categories - what where should be checked
         // TODO: set ProblemArr reqsProblems = ...
+        reqsProblems = appState.checkRequirementsBase();
 
         // TODO if reqsProblems prevent the rest of tasks from running - stop running remaining tasks here
+        serverProblems = appState.checkForServer();
+        trackProblems = appState.checkForTracking();
 
-        // TODO
-        //  - reminders.enableReminders() or reminders.disableReminders() - depending on problems found
-        //  - pass ProblemArr resulting from checking permanent requirements of the app
         reminderProblems.clear();
         reminderProblems.addAllElementsUnique(reqsProblems);
         reminderProblems.addAllElementsUnique(serverProblems);
@@ -235,9 +250,13 @@ public class MainLoop extends TaskRunner<Void> {
             // "runOnStart=true" achieves this: each new reminder makes reminder window appear
             // immediately even if has been shown less than reminders-interval before in MainLoop;
             //
+            // "runOnStart=false" will prevent reminder to show immediately if the problems have
+            // not changed and reminder-task is enabled already - in which case reminder will be
+            // shown at its next interval.
+            //
             // MainLoop (TaskRunner impl.) setSuccessDependantTask() will keep EMainTask.REMINDER
-            // interval short until Reminders dialog is shown successfully - when MainLoop will
-            // restore EMainTask.REMINDER to its LoopTask.successInterval
+            // interval short until Reminders dialog is shown successfully - at which moment MainLoop
+            // will restore EMainTask.REMINDER to its LoopTask.successInterval
             boolean runOnStart = reminders.shouldRunOnStart(reminderProblems);
             enableTaskRepsUnlimited(EMainTask.REMINDERS, runOnStart, true);
         }
@@ -347,6 +366,16 @@ public class MainLoop extends TaskRunner<Void> {
         // reminderProblems have just been checked in checkRequirements - we just pass the
         // ProblemArr here to save resources and not repeat the check
         reminders.showReminders(reminderProblems);
+    }
+
+    // TODO test reminderNotification - show, cancel
+    private void reminderNotification() {
+        // reminderProblems have just been checked in checkRequirements - we just pass the
+        // ProblemArr here to save resources and not repeat the check
+        if (reqsProblems == null)
+            info.cancelNotifReminders();
+        else
+            info.showNotifReminders();
     }
 
 

@@ -31,8 +31,8 @@ public class NotificationsTest extends TestBaseUiAuto {
     public void showCancelNotificationsAll() {
         checkShowCancelNotification(
                 R.string.notif_requirements_title,
-                () -> notifications.showAskRequirements(),
-                () -> notifications.cancelAskRequirements());
+                () -> notifications.showAskReminders(),
+                () -> notifications.cancelAskReminders());
 
         checkShowCancelNotification(
                 R.string.problem_msg_new_notif_title,
@@ -63,7 +63,7 @@ public class NotificationsTest extends TestBaseUiAuto {
     @Test
     public void showAskRequirements() {
         checkTapNotification(
-                () -> notifications.showAskRequirements(),
+                () -> notifications.showAskReminders(),
                 R.string.notif_requirements_title,
                 R.string.button_main_exit);
     }
@@ -140,7 +140,7 @@ public class NotificationsTest extends TestBaseUiAuto {
     }
 
     private void cancelAllNotifications() {
-        notifications.cancelAskRequirements();
+        notifications.cancelAskReminders();
         notifications.cancelAskGps();
         notifications.cancelAskSwitchToGps();
         notifications.cancelAskTracking();

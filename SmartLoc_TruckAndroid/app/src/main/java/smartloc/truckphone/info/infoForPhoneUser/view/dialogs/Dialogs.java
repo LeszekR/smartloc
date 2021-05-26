@@ -18,6 +18,7 @@ import smartloc.truckphone.info.infoForPhoneUser.controller.Info;
 import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.truckphone.main.controller.main.AppState;
 import smartloc.truckphone.main.model.ReqsStorage;
+import smartloc.truckphone.utils.debugTools.MyLog;
 
 import static smartloc.truckphone.globals.utils.UtilStatic.isStringNumeric;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.GOOGLE_MISSING;
@@ -423,10 +424,11 @@ public class Dialogs {
     }
 
     private void scheduleReminders(boolean showFirst) {
+        MyLog.v(TAG, "::::>> scheduleReminders()");
         scheduleProblemMultiFix(
                 showFirst,
                 R.string.dialog_reminders,
-                null);
+                R.string.dialog_reminders_ok);
     }
 
 

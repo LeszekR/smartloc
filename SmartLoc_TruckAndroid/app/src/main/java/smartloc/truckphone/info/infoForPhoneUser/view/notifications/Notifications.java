@@ -194,7 +194,7 @@ public class Notifications {
     /**
      * REQUIREMENTS (REMINDERS)
      */
-    public void showAskRequirements() {
+    public void showAskReminders() {
         final Intent intent = makeIntentStartActivity(
                 ActvMain.class,
                 EXTRA_SHOW_REMINDERS, R.id.action_show_reminders);
@@ -208,7 +208,7 @@ public class Notifications {
                 makePendingIntent(intent));
     }
 
-    public void cancelAskRequirements() {
+    public void cancelAskReminders() {
         cancelNotification(R.id.notif_ask_requirements);
     }
 
