@@ -30,9 +30,6 @@ import smartloc.truckphone.utils.debugTools.ActvDebug;
 import smartloc.truckphone.utils.debugTools.DebugSettings;
 import smartloc.truckphone.utils.debugTools.MyLog;
 
-import static smartloc.truckphone.info.infoForPhoneUser.view.notifications.Notifications.EXTRA_SHOW_REMINDERS;
-import static smartloc.truckphone.info.infoForPhoneUser.view.notifications.Notifications.EXTRA_TURN_ON_GPS;
-
 
 public class ActvMain extends BaseActivity {
 
@@ -79,22 +76,45 @@ public class ActvMain extends BaseActivity {
     }
 
     @Override
-    public void onNewIntent(Intent intent){
+    public void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
         MyLog.v(LOG_TAG, "....>> ON_NEW_INTENT() -> this.intent = intent");
         this.intent = intent;
     }
 
     private void runIntentAction() {
-        if (intent == null)
+        MyLog.v(LOG_TAG, "....>> runIntentAction()");
+        if (intent == null || intent.getExtras() == null) {
+            MyLog.v(LOG_TAG,
+                    "....>> runIntentAction(): intent is NULL = " + (intent == null)
+                    + (intent == null ? "" : ", intent.getExtras() is NULL = " + (intent.getExtras() == null)));
             return;
+        }
 
-        if (intent.getIntExtra(EXTRA_SHOW_REMINDERS, -1) == R.id.action_show_reminders)
+        MyLog.v(LOG_TAG, "....>> runIntentAction(): intent.getExtras() is NULL = " + (intent.getExtras() == null));
+
+        if (isIntentAction(R.id.action_show_reminders))
+//        if (intent.getIntExtra(EXTRA_SHOW_REMINDERS, -1) == R.id.action_show_reminders)
             info.checkShowReminder();
-        else if (intent.getIntExtra(EXTRA_TURN_ON_GPS, -1) == R.id.action_turn_on_gps)
+
+        else if (isIntentAction(R.id.action_turn_on_gps))
+//        else if (intent.getIntExtra(EXTRA_TURN_ON_GPS, -1) == R.id.action_turn_on_gps)
             locActivator.askGpsOn();
 
+        else if (isIntentAction(R.id.action_turn_on_tracking)) {
+            // TODO 0: show locTrackerStart dialog from notification
+            MyLog.v(LOG_TAG, "....>> runIntentAction() -> ACTION_TURN_ON_TRACKING");
+            dialogs.locTrackerStart();
+//            dialogs.askEnableTracking(
+//                    true,
+//                    R.string.dialog_enable_tracking_smartloc_needs_location,
+//                    R.string.dialog_enable_tracking_all_fixed);
+        }
         intent = null;
+    }
+
+    private boolean isIntentAction(int actionId) {
+        return intent.getIntExtra(String.valueOf(actionId), -1) > 0;
     }
 
     @Override

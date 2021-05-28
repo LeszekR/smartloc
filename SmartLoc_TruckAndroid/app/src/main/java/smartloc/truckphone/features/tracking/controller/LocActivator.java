@@ -9,7 +9,6 @@ import com.google.android.gms.location.LocationServices;
 import com.google.android.gms.location.LocationSettingsRequest;
 import com.google.android.gms.location.LocationSettingsResponse;
 import com.google.android.gms.location.SettingsClient;
-import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.android.gms.tasks.Task;
 
 import org.jetbrains.annotations.Nullable;
@@ -40,6 +39,9 @@ import static smartloc.truckphone.globals.utils.UtilStatic.showToast;
  */
 @Singleton
 public class LocActivator {
+
+
+    private final String TAG = getClass().getSimpleName();
 
     private static final int REQUEST_CODE_ASK_GPS = 999;
 
@@ -206,13 +208,13 @@ public class LocActivator {
 
         final Task<LocationSettingsResponse> task = client.checkLocationSettings(request);
 
-        task.addOnSuccessListener(actvMain, new OnSuccessListener<LocationSettingsResponse>() {
-            @Override
-            public void onSuccess(LocationSettingsResponse locationSettingsResponse) {
-                updateTrackingButton();
-                showToast(actvMain, actvMain.getString(R.string.toast_gps_on));
-            }
-        });
+        // TODO 0: test toggle GPS changes color of ActvMain toggle-tracking button
+        task.addOnSuccessListener(
+                actvMain,
+                locationSettingsResponse -> {
+                    updateTrackingButton();
+                    showToast(actvMain, actvMain.getString(R.string.toast_gps_on));
+                });
 
         task.addOnFailureListener(actvMain, e -> {
             updateTrackingButton();

@@ -1,6 +1,7 @@
 package smartloc.truckphone.main.controller.main.mainLoop;
 
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import javax.inject.Singleton;
 
@@ -61,6 +62,8 @@ public class MainLoop extends TaskRunner<Void> {
         this.reminders = reminders;
         this.waitingRoom = waitingRoom;
         this.sender = sender;
+
+        reminders.setMainLoop(this);
 
 //        setCircularDependencies(locTracker, locActivator);
     }
@@ -243,9 +246,14 @@ public class MainLoop extends TaskRunner<Void> {
         reminderProblems.addAllElementsUnique(reqsProblems);
         reminderProblems.addAllElementsUnique(serverProblems);
         reminderProblems.addAllElementsUnique(trackProblems);
+        boolean runOnStart = reminders.shouldRunOnStart(reminderProblems);
+        reminderToggleEnabled(reminderProblems, runOnStart);
+    }
 
-        if (reminderProblems.isEmpty())
+    public void reminderToggleEnabled(@Nullable ProblemArr problems, boolean runOnStart) {
+        if (problems == null || problems.isEmpty())
             disableTask(EMainTask.REMINDERS);
+
         else {
             // "runOnStart=true" achieves this: each new reminder makes reminder window appear
             // immediately even if has been shown less than reminders-interval before in MainLoop;
@@ -257,8 +265,7 @@ public class MainLoop extends TaskRunner<Void> {
             // MainLoop (TaskRunner impl.) setSuccessDependantTask() will keep EMainTask.REMINDER
             // interval short until Reminders dialog is shown successfully - at which moment MainLoop
             // will restore EMainTask.REMINDER to its LoopTask.successInterval
-            boolean runOnStart = reminders.shouldRunOnStart(reminderProblems);
-            enableTaskRepsUnlimited(EMainTask.REMINDERS, runOnStart, true);
+            enableTaskRepsUnlimited(EMainTask.REMINDERS, runOnStart, runOnStart);
         }
     }
 

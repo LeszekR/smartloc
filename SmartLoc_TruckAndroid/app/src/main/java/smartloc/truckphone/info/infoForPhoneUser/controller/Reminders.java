@@ -7,12 +7,14 @@ import javax.inject.Inject;
 import javax.inject.Singleton;
 
 import lombok.Getter;
+import lombok.Setter;
 import smartloc.truckphone.R;
 import smartloc.truckphone.globals.components.problemList.ProblemArr;
 import smartloc.truckphone.globals.components.taskRunner.IELoopTask;
 import smartloc.truckphone.globals.components.taskRunner.ILoopTaskSuccessChecker;
 import smartloc.truckphone.info.infoForPhoneUser.view.dialogs.Dialogs;
 import smartloc.truckphone.main.controller.main.AppState;
+import smartloc.truckphone.main.controller.main.mainLoop.MainLoop;
 import smartloc.truckphone.main.model.ReqsStorage;
 import smartloc.truckphone.utils.debugTools.MyLog;
 
@@ -28,6 +30,8 @@ public class Reminders implements ILoopTaskSuccessChecker {
     private final AppState appState;
     private final Dialogs dialogs;
     private final ReqsStorage reqsStorage;
+
+    @Setter private MainLoop mainLoop;
 
     // Getter only for testing problems read from storage
     @Getter private final ProblemArr problems = new ProblemArr();
@@ -57,16 +61,27 @@ public class Reminders implements ILoopTaskSuccessChecker {
         return problems.missesElementFrom(newProblems);
     }
 
-    // TODO INFO: test MainLoop REMINDER task
+    // TODO 0: INFO test MainLoop REMINDER task
     //  - MainLoop: first call to show reminders => shows immediately
-    //  - MainLoop: next call to show reminders + no new problems => shows after reminders-interval
+    //  - MainLoop: next call to show reminders + no new problems => shows only after reminders-interval
+    //  - MainLoop: next call to show reminders + some problems fixed => shows only after reminders-interval
     //  - MainLoop: next call to show reminders + has new problems => shows immediately
-    //  - MainLoop: subsequent calls reduce number of problems until zero => at next reminders-interval does not show at all
+    //  - MainLoop: subsequent calls have reduced number of problems until zero => at next reminders-interval does not show at all
+
+    // TODO 0: NOTIFICATION test reminders shown from notification
+    //  - when app running visible / running in back / (not running - manually)
+    //  - with problems / no problems
+    //  - reminders show problems / show ok-message
+    //  - MainLoop task[REMINDERS] timeNextRun is set as now + successInterval / or disabled
+    //  - previously scheduled Dialogs.askReminders() dialog is dropped after showing reminders from notification
 
     public void checkShowReminders() {
-        // TU PRZERWAŁEM - TODO set new MainLoop.task(REMINDERS).timeNextRun and interval - since this
-        //                  is called outside MainLoop
-        showReminders(appState.checkRequirementsBase());
+        final ProblemArr problems = appState.checkRequirementsBase();
+
+        // Set MainLoop.task[REMINDERS].timeNextRun - since this is called outside MainLoop
+        mainLoop.reminderToggleEnabled(problems, false);
+
+        showReminders(problems);
     }
 
     public void showReminders(@Nullable ProblemArr newProblems) {
