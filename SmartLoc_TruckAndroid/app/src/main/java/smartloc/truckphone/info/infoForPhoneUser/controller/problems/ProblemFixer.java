@@ -9,6 +9,7 @@ import smartloc.truckphone.exceptions.EProdException;
 import smartloc.truckphone.exceptions.MException;
 import smartloc.truckphone.features.messages.view.ActvMessages;
 import smartloc.truckphone.features.orders.view.ActvOrdersAll;
+import smartloc.truckphone.features.tracking.controller.LocActivator;
 import smartloc.truckphone.info.infoForPhoneUser.controller.Info;
 import smartloc.truckphone.main.controller.main.AppState;
 import smartloc.truckphone.main.controller.main.Main;
@@ -25,16 +26,19 @@ public class ProblemFixer {
     private final Main main;
     protected final AppState appState;
     protected final Info info;
+    protected final LocActivator locActivator;
 //    @Setter protected Info info;
 
 
     public ProblemFixer(
             @NonNull Main main,
             @NonNull AppState appState,
-            @NonNull Info info) {
+            @NonNull Info info,
+            @NonNull LocActivator locActivator) {
         this.main = main;
         this.appState = appState;
         this.info = info;
+        this.locActivator = locActivator;
     }
 
     // PUBLIC
@@ -296,9 +300,9 @@ public class ProblemFixer {
         //     ... show MainActivity;
     }
 
+    // TODO 0: test fix_GPS_OFF() {
     protected void fix_GPS_OFF() {
-        throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
-        //     UTILS.openSettings (GPS);
+        locActivator.askGpsOn();
     }
 
     protected void fix_SWITCH_TO_GPS() {

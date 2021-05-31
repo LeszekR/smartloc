@@ -86,8 +86,9 @@ public class TestAppModule extends AppModule {
     @Provides
     protected ProblemFixer provideProblemFixer(@NonNull Main main,
                                                @NonNull AppState appState,
-                                               @NonNull Info info) {
-        return spy(new SpyProblemFixer(main, appState, info));
+                                               @NonNull Info info,
+                                               @NonNull LocActivator locActivator) {
+        return spy(new SpyProblemFixer(main, appState, info, locActivator));
     }
 
     @Override
