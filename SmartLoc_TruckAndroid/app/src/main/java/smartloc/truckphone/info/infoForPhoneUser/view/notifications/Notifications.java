@@ -341,9 +341,17 @@ public class Notifications {
     }
 
     private PendingIntent makePendingIntent(@NotNull Intent intent) {
+        // Unique request code makes OS use separate PendingIntent for each notification. Without
+        // it, when multiple notifications are created, when the user taps them only the oldest
+        // PendingInteng is reused for each one - resulting in all notifications calling the same
+        // action on opening the app, instead of calling various reactions, depending on which
+        // notification was tapped.
+        // https://github.com/wix/react-native-notifications/issues/66
+        int uniqueInt = (int) (System.currentTimeMillis() & 0xfffffff);
+
         // https://stackoverflow.com/questions/11551195/intent-from-notification-does-not-have-extras
         return PendingIntent.getActivity(
-                main, 0, intent,
+                main, uniqueInt, intent,
                 PendingIntent.FLAG_UPDATE_CURRENT);
     }
 }
