@@ -214,8 +214,8 @@
     <!-- .......................................................................... -->
     <!-- ===> REQUIREMENTS -->
     <!-- .......................................................................... -->
-    <string name="notif_requirements_title">SmartLoc needs your action</string>
-    <string name="notif_requirements_text">Tap here to solve problems blocking SmartLoc</string>
+    <string name="notif_reminders_title">SmartLoc needs your action</string>
+    <string name="notif_reminders_text">Tap here to solve problems blocking SmartLoc</string>
     <!-- .......................................................................... -->
     <string name="problem_permissions_any_off_dialog">SmartLoc needs permissions.\nTap here to grant them.</string>
     <string name="problem_permissions_any_off_remind">Grant necessary permissions.</string>

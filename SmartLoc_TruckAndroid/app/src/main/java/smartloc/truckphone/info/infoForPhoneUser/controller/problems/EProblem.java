@@ -18,7 +18,7 @@ public enum EProblem {
 
     /** MESSAGE EVENT */
     // ============================================================================================
-    MSG_NEW(
+    MESSAGE_NEW(
             null,
             R.string.problem_msg_new_remind,
             R.string.problem_msg_new_notif_title,
@@ -321,7 +321,7 @@ public enum EProblem {
             SWITCH_TO_GPS,
             GPS_OFF,
 
-            MSG_NEW,
+            MESSAGE_NEW,
             ORDER_NEW,
 
             SIGNAL_LOST

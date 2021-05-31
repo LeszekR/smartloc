@@ -5,9 +5,17 @@ import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
 
+import androidx.test.uiautomator.By;
+import androidx.test.uiautomator.Until;
 import smartloc.truckphone.R;
 import smartloc.truckphone.testInstrImplementations.TestBaseUiAuto;
 
+import static org.junit.Assert.assertTrue;
+import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.GPS_OFF;
+import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.MESSAGE_NEW;
+import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.ORDER_NEW;
+import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.SWITCH_TO_GPS;
+import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.TRACKING_OFF;
 import static smartloc.truckphone.utils.InstrTestUtils.waitTime;
 
 public class NotificationsTest extends TestBaseUiAuto {
@@ -30,7 +38,7 @@ public class NotificationsTest extends TestBaseUiAuto {
     @Test
     public void showCancelNotificationsAll() {
         checkShowCancelNotification(
-                R.string.notif_requirements_title,
+                R.string.notif_reminders_title,
                 () -> notifications.showAskReminders(),
                 () -> notifications.cancelAskReminders());
 
@@ -64,8 +72,8 @@ public class NotificationsTest extends TestBaseUiAuto {
     public void showAskRequirements() {
         checkTapNotification(
                 () -> notifications.showAskReminders(),
-                R.string.notif_requirements_title,
-                R.string.button_main_exit);
+                R.string.notif_reminders_title,
+                R.string.notif_reminders_text);
     }
 
     @Test
@@ -89,7 +97,7 @@ public class NotificationsTest extends TestBaseUiAuto {
         checkTapNotification(
                 () -> notifications.showAskTracking(),
                 R.string.problem_tracking_off_notif_title,
-                R.string.button_main_exit);
+                R.string.dialog_tracking_start_label_start_later);
     }
 
     @Test
@@ -97,7 +105,7 @@ public class NotificationsTest extends TestBaseUiAuto {
         checkTapNotification(
                 () -> notifications.showAskGps(),
                 R.string.problem_gps_off_notif_title,
-                "Settings");
+                "location service");
     }
 
     @Test
@@ -105,20 +113,61 @@ public class NotificationsTest extends TestBaseUiAuto {
         checkTapNotification(
                 () -> notifications.showAskSwitchToGps(),
                 R.string.problem_switch_to_gps_notif_title,
-                "Settings");
+                "location");
+    }
+
+    @Test
+    public void showTapMultipleNotifications() {
+        notifications.showAskTracking();
+        notifications.showNewOrder();
+        notifications.showAskSwitchToGps();
+        notifications.showNewMessage();
+        notifications.showAskReminders();
+        notifications.showAskGps();
+
+        checkTapNotifAndDialog(ORDER_NEW.notifTitle, R.string.activity_orders_all_title, false);
+        checkTapNotifAndDialog(TRACKING_OFF.notifTitle, R.string.dialog_button_cancel, true);
+        checkTapNotifAndDialog(GPS_OFF.notifTitle, "thanks", true);
+        checkTapNotifAndDialog(R.string.notif_reminders_title, R.string.dialog_button_cancel, true);
+        checkTapNotifAndDialog(MESSAGE_NEW.notifTxt, R.string.activity_messages_title, false);
+        checkTapNotifAndDialog(SWITCH_TO_GPS.notifTitle, "thanks", true);
     }
 
     // ============================================================================================
+    private void checkTapNotifAndDialog(int notifTextId, int buttonTextId, boolean closeDialog) {
+        checkTapNotifAndDialog(notifTextId, context.getString(buttonTextId), closeDialog);
+    }
+
+    private void checkTapNotifAndDialog(int notifTextId, @NotNull String buttonText, boolean closeDialog) {
+        device.openNotification();
+
+        assertTrue(device.wait(untilHasByTextContainsId(notifTextId), waitTime()));
+        device.findObject(getByTextIdContains(notifTextId)).click();
+
+        assertTrue(device.wait(untilHasByTextContains(buttonText), waitTime()));
+
+        if (closeDialog) {
+            device.findObject(getByTextContains(buttonText)).click();
+            assertTrue(device.wait(untilGoneByTextContains(buttonText), waitTime()));
+        }
+    }
+
     private void checkShowCancelNotification(int textId,
                                              @NotNull Runnable showNotif,
                                              @NotNull Runnable cancelNotif) {
         device.openNotification();
 
         showNotif.run();
-        device.wait(untilHasByTextContainsId(textId), waitTime());
+        assertTrue(device.wait(untilHasByTextContainsId(textId), waitTime()));
 
         cancelNotif.run();
-        device.wait(untilGoneByTextContainsId(textId), waitTime());
+        assertTrue(device.wait(untilGoneByTextContainsId(textId), waitTime()));
+    }
+
+    private void checkTapNotification(@NotNull Runnable showNotif,
+                                      int notifTextId,
+                                      int resultTextId) {
+        checkTapNotification(showNotif, notifTextId, stringRes(resultTextId));
     }
 
     private void checkTapNotification(@NotNull Runnable showNotif,
@@ -127,16 +176,11 @@ public class NotificationsTest extends TestBaseUiAuto {
         showNotif.run();
 
         device.openNotification();
-        device.wait(untilHasByTextContainsId(notifTextId), waitTime());
 
+        assertTrue(device.wait(untilHasByTextContainsId(notifTextId), waitTime()));
         device.findObject(getByTextIdContains(notifTextId)).click();
-        device.wait(untilHasByTextContains(resultText), waitTime());
-    }
 
-    private void checkTapNotification(@NotNull Runnable showNotif,
-                                      int notifTextId,
-                                      int resultTextId) {
-        checkTapNotification(showNotif, notifTextId, stringRes(resultTextId));
+        assertTrue(device.wait(Until.hasObject(By.textContains(resultText)), waitTime()));
     }
 
     private void cancelAllNotifications() {
@@ -147,5 +191,4 @@ public class NotificationsTest extends TestBaseUiAuto {
         notifications.cancelNewMessage();
         notifications.cancelNewOrder();
     }
-
 }

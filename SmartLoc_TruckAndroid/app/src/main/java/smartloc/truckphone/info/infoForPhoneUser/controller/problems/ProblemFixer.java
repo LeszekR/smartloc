@@ -54,7 +54,7 @@ public class ProblemFixer {
         switch (problem) {
 
             // MESSAGE EVENT
-            case MSG_NEW:
+            case MESSAGE_NEW:
                 fix_MSG_NEW();
                 break;
 

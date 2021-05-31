@@ -76,7 +76,7 @@ public class FixMsgNewTest {
 
     @Test
     public void openMessagesActivityIfAppIsVisibleTest() {
-        problemFixer.fix(EProblem.MSG_NEW);
+        problemFixer.fix(EProblem.MESSAGE_NEW);
         device.wait(Until.hasObject(By.res("smartloc.truckphone:id/text_msgs_title")), waitTime());
 
         UiObject object = device.findObject(new UiSelector().resourceId("smartloc.truckphone:id/text_msgs_title"));
@@ -88,7 +88,7 @@ public class FixMsgNewTest {
     public void openMessagesActivityIfAppIsNotVisibleTest() {
         device.pressHome();
         device.wait(Until.hasObject(By.pkg(device.getLauncherPackageName()).depth(0)), waitTime());
-        problemFixer.fix(EProblem.MSG_NEW);
+        problemFixer.fix(EProblem.MESSAGE_NEW);
         device.wait(Until.hasObject(By.res("smartloc.truckphone:id/text_msgs_title")), waitTime());
 
         UiObject object = device.findObject(new UiSelector().resourceId("smartloc.truckphone:id/text_msgs_title"));

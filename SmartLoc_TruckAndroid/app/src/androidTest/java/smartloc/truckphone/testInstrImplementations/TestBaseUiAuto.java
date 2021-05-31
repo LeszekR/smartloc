@@ -104,13 +104,18 @@ public class TestBaseUiAuto {
     }
 
     @NotNull
+    protected SearchCondition<Boolean> untilGoneByTextContains(@NotNull String text) {
+        return Until.gone(getByTextContains(text));
+    }
+
+    @NotNull
     protected SearchCondition<Boolean> untilHasByTextContainsId(int textId) {
         return Until.hasObject(getByTextIdContains(textId));
     }
 
     @NotNull
-    protected SearchCondition<Boolean> untilHasByTextContains(@NotNull String textId) {
-        return Until.hasObject(getByTextContains(textId));
+    protected SearchCondition<Boolean> untilHasByTextContains(@NotNull String text) {
+        return Until.hasObject(getByTextContains(text));
     }
 
     protected BySelector getByTextIdContains(int textId) {

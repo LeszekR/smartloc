@@ -40,8 +40,6 @@ public class Notifications {
 
     // TU PRZERWAŁEM: https://developer.android.com/guide/components/activities/tasks-and-back-stack.html
 
-    // TODO 0: test multiple notifications when tapped call various actions
-
     // TODO 1:
     //  - CONSIDER:
     //        - separate notifications for single-fix problems (as in Dialogs) - ?
@@ -68,56 +66,6 @@ public class Notifications {
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O)
             createChannels();
-    }
-
-    private void showNotification(@NotNull String channelId,
-                                  int priority,
-                                  int notifId,
-                                  @NotNull EProblem problem,
-                                  @Nullable PendingIntent pendingIntent,
-                                  int... specialFlags) {
-        showNotification(channelId,
-                priority, notifId, problem.notifTitle, problem.notifTxt, pendingIntent, specialFlags);
-    }
-
-    private void showNotification(@NotNull String channelId,
-                                  int priority,
-                                  int notifId,
-                                  @Nullable Integer titleId,
-                                  @Nullable Integer textId,
-                                  @Nullable PendingIntent pendingIntent,
-                                  int... specialFlags) {
-
-        NotificationCompat.Builder notifBuilder = new NotificationCompat.Builder(main, channelId)
-                .setSmallIcon(android.R.drawable.stat_notify_sync_noanim)
-                .setPriority(priority)
-                .setAutoCancel(true);
-
-        if (titleId != null)
-            notifBuilder.setContentTitle(main.getString(titleId));
-
-        if (textId != null) {
-            final String text = main.getString(textId);
-            notifBuilder.setContentText(text);
-            notifBuilder.setStyle(new NotificationCompat.BigTextStyle().bigText(text));
-        }
-
-        if (pendingIntent != null)
-            notifBuilder.setContentIntent(pendingIntent);
-
-        Notification notification = notifBuilder.build();
-
-        notification.flags |= Notification.FLAG_NO_CLEAR;
-        for (int flag : specialFlags)
-            notification.flags |= flag;
-
-        ((NotificationManager) main.getSystemService(NOTIFICATION_SERVICE))
-                .notify(notifId, notification);
-    }
-
-    private void cancelNotification(int notifId) {
-        ((NotificationManager) main.getSystemService(NOTIFICATION_SERVICE))
-                .cancel(notifId);
     }
 
     @RequiresApi(Build.VERSION_CODES.O)
@@ -169,45 +117,73 @@ public class Notifications {
                 .createNotificationChannel(channel);
     }
 
-    private void makeAndShowNotification(@NotNull String channelId,
-                                         int priority,
-                                         int notifId,
-                                         @NotNull Class<? extends BaseActivity> activityClass,
-                                         EProblem problem,
-                                         Integer actionId) {
-        makeAndShowNotification(
-                channelId,
-                priority,        // should show heads-up
-                notifId,
-                activityClass,
-                actionId,
-                problem.notifTitle,
-                problem.notifTxt);
+    private void cancelNotification(int notifId) {
+        ((NotificationManager) main.getSystemService(NOTIFICATION_SERVICE))
+                .cancel(notifId);
     }
 
     private void makeAndShowNotification(@NotNull String channelId,
                                          int priority,
                                          int notifId,
                                          @NotNull Class<? extends BaseActivity> activityClass,
-                                         int actionId,
-                                         int titleId,
-                                         int textId) {
-        final Intent intent = makeIntentStartActivity(
-                activityClass,
-                actionId);
+                                         @NotNull EProblem problem,
+                                         @Nullable Integer actionId) {
 
-        showNotification(
+        assert problem.notifTitle != null;
+        assert problem.notifTxt != null;
+
+        makeAndShowNotification(
                 channelId,
                 priority,
                 notifId,
-                titleId,
-                textId,
-                makePendingIntent(intent, actionId));
+                activityClass,
+                problem.notifTitle,
+                problem.notifTxt,
+                actionId
+        );
+    }
+
+    private void makeAndShowNotification(@NotNull String channelId,
+                                         int priority,
+                                         int notifId,
+                                         @NotNull Class<? extends BaseActivity> activityClass,
+                                         int titleId,
+                                         int textId,
+                                         @Nullable Integer actionId) {
+
+        final Intent intent = makeIntentForActivity(
+                activityClass,
+                actionId);
+
+        // Unique request-code makes OS use separate PendingIntent for each notification. Without
+        // it, when multiple notifications are created and the user taps them - only the oldest
+        // PendingIntent is reused for each one - resulting in all notifications calling the same
+        // action on opening the app, instead of calling various reactions, depending on which
+        // notification was tapped.
+        // https://github.com/wix/react-native-notifications/issues/66
+        //
+        // Here we use notifId as our request-code. Notifications of the
+        // same sort will have the same request-code, therefore OS notification filters should
+        // never add another notification of the same sort but reuse or replace one if one exists
+        // already.
+        //
+//        if (requestCode == null)
+//            requestCode  = (int) (System.currentTimeMillis() & 0xfffffff);
+
+        // https://stackoverflow.com/questions/11551195/intent-from-notification-does-not-have-extras
+        PendingIntent pendingIntent = PendingIntent.getActivity(
+                main, notifId, intent,
+                PendingIntent.FLAG_UPDATE_CURRENT);
+
+        showNotification(
+                channelId, priority, notifId,
+                titleId, textId,
+                pendingIntent);
     }
 
     @NotNull
-    private Intent makeIntentStartActivity(@NotNull Class<? extends BaseActivity> activityClass,
-                                           @Nullable Integer actionId) {
+    private Intent makeIntentForActivity(@NotNull Class<? extends BaseActivity> activityClass,
+                                         @Nullable Integer actionId) {
 
         final Intent intent = new Intent(main, activityClass);
 
@@ -219,22 +195,44 @@ public class Notifications {
                 | Intent.FLAG_ACTIVITY_NEW_TASK
                 | Intent.FLAG_ACTIVITY_CLEAR_TOP
                 | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+
         return intent;
     }
 
-    private PendingIntent makePendingIntent(@NotNull Intent intent, int requestCode) {
-        // Unique request-code makes OS use separate PendingIntent for each notification. Without
-        // it, when multiple notifications are created and the user taps them - only the oldest
-        // PendingIntent is reused for each one - resulting in all notifications calling the same
-        // action on opening the app, instead of calling various reactions, depending on which
-        // notification was tapped.
-        // https://github.com/wix/react-native-notifications/issues/66
-//        int uniqueInt = (int) (System.currentTimeMillis() & 0xfffffff);
+    private void showNotification(@NotNull String channelId,
+                                  int priority,
+                                  int notifId,
+                                  @Nullable Integer titleId,
+                                  @Nullable Integer textId,
+                                  @Nullable PendingIntent pendingIntent,
+                                  int... specialFlags) {
 
-        // https://stackoverflow.com/questions/11551195/intent-from-notification-does-not-have-extras
-        return PendingIntent.getActivity(
-                main, requestCode, intent,
-                PendingIntent.FLAG_UPDATE_CURRENT);
+        NotificationCompat.Builder notifBuilder = new NotificationCompat.Builder(main, channelId)
+                .setSmallIcon(android.R.drawable.stat_notify_sync_noanim)
+                .setPriority(priority)
+                .setAutoCancel(true);
+
+        if (titleId != null)
+            notifBuilder.setContentTitle(main.getString(titleId));
+
+        if (textId != null) {
+            final String text = main.getString(textId);
+            notifBuilder.setContentText(text);
+            notifBuilder.setStyle(new NotificationCompat.BigTextStyle().bigText(text));
+        }
+
+        if (pendingIntent != null)
+            notifBuilder.setContentIntent(pendingIntent);
+
+        Notification notification = notifBuilder.build();
+
+        notification.flags |= Notification.FLAG_NO_CLEAR;
+        for (int flag : specialFlags)
+            notification.flags |= flag;
+
+        ((NotificationManager) main.getSystemService(NOTIFICATION_SERVICE))
+                .notify(notifId, notification);
+
     }
 
 
@@ -244,33 +242,36 @@ public class Notifications {
     // =============================================================================================
     // TODO create notification for foreground service SmartLoc use FLAG_FOREGROUND_SERVICE
 
-    /** REQUIREMENTS (REMINDERS) */
+    /**
+     * REQUIREMENTS (REMINDERS)
+     */
     public void showAskReminders() {
         makeAndShowNotification(
                 CHANNEL_ID_REQUIREMENTS,
                 NotificationCompat.PRIORITY_DEFAULT,
                 R.id.notif_ask_requirements,
                 ActvMain.class,
-                R.id.action_show_reminders,
-                R.string.notif_requirements_title,
-                R.string.notif_requirements_text);
+                R.string.notif_reminders_title, R.string.notif_reminders_text, R.id.action_show_reminders
+        );
     }
 
     public void cancelAskReminders() {
         cancelNotification(R.id.notif_ask_requirements);
     }
 
-    /** NEW MESSAGE, NEW ORDER */
+    /**
+     * NEW MESSAGE, NEW ORDER
+     */
     // ...........................................................
     // From ver 5 heads-up notifications interrupt UI if priority HIGH or higher
     // https://developer.android.com/guide/topics/ui/notifiers/notifications
     public void showNewMessage() {
         makeAndShowNotification(
                 CHANNEL_ID_MSG,
-                NotificationCompat.PRIORITY_MAX,
+                NotificationCompat.PRIORITY_MAX,       // should show heads-up
                 R.id.notif_new_msg,
                 ActvMessages.class,
-                EProblem.MSG_NEW,
+                EProblem.MESSAGE_NEW,
                 null);
     }
 
@@ -284,7 +285,7 @@ public class Notifications {
     public void showNewOrder() {
         makeAndShowNotification(
                 CHANNEL_ID_ORDER,
-                NotificationCompat.PRIORITY_MAX,
+                NotificationCompat.PRIORITY_MAX,       // should show heads-up
                 R.id.notif_new_order,
                 ActvOrdersAll.class,
                 EProblem.ORDER_NEW,
@@ -298,7 +299,9 @@ public class Notifications {
     }
 
 
-    /** TRACKING */
+    /**
+     * TRACKING
+     */
     // ...........................................................
     public void showAskTracking() {
         makeAndShowNotification(
@@ -307,14 +310,16 @@ public class Notifications {
                 R.id.notif_ask_tracking,
                 ActvMain.class,
                 EProblem.TRACKING_OFF,
-                R.id.action_turn_on_tracking                );
+                R.id.action_turn_on_tracking);
     }
 
     public void cancelAskTracking() {
         cancelNotification(R.id.notif_ask_tracking);
     }
 
-    /** GPS */
+    /**
+     * GPS
+     */
     // ...........................................................
     public void showAskGps() {
         makeAndShowNotification(

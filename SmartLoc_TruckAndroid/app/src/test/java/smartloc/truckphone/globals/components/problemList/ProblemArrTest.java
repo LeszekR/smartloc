@@ -19,7 +19,7 @@ import static org.mockito.Mockito.when;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.FIREBASE_MISSING;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.GOOGLE_MISSING;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.GOOGLE_OFF;
-import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.MSG_NEW;
+import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.MESSAGE_NEW;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.PERMISSION_CAMERA_OFF;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.PERMISSION_LOC_OFF;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.PHONE_MISSING;
@@ -45,7 +45,7 @@ public class ProblemArrTest {
                 GOOGLE_MISSING,
                 RODO_MISSING,
                 SERV_INTERNAL_ERR,
-                MSG_NEW
+                MESSAGE_NEW
         };
 
         ProblemArr problemArr = new ProblemArr();
@@ -68,7 +68,7 @@ public class ProblemArrTest {
                 GOOGLE_MISSING,
                 RODO_MISSING,
                 SERV_INTERNAL_ERR,
-                MSG_NEW
+                MESSAGE_NEW
         };
 
         ProblemArr problemArr = new ProblemArr();
@@ -109,12 +109,12 @@ public class ProblemArrTest {
         problemArr.add(GOOGLE_MISSING);
         problemArr.add(RODO_MISSING);
         problemArr.add(SERV_INTERNAL_ERR);
-        problemArr.add(MSG_NEW);
+        problemArr.add(MESSAGE_NEW);
 
         expected.add(RODO_MISSING);
         expected.add(GOOGLE_MISSING);
         expected.add(SERV_INTERNAL_ERR);
-        expected.add(MSG_NEW);
+        expected.add(MESSAGE_NEW);
 
         assertTrue(compareProblemLists(expected, problemArr.prepForProblemList()));
         problemArr.clear();

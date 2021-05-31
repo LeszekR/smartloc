@@ -65,7 +65,7 @@ public class SpyProblemFixer extends ProblemFixer {
 
     // MESSAGE EVENT
     protected void fix_MSG_NEW() {
-        spyAppState.killProblem(EProblem.MSG_NEW);
+        spyAppState.killProblem(EProblem.MESSAGE_NEW);
     }
 
     // ORDER EVENT

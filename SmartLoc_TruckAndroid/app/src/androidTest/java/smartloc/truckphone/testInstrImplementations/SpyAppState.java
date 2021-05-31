@@ -83,7 +83,7 @@ public class SpyAppState extends AppState {
 
 
     private final EProblem[] PROBLEM_FIXER_PROBLEMS = new EProblem[]{
-            EProblem.MSG_NEW,
+            EProblem.MESSAGE_NEW,
             EProblem.ORDER_NEW,
             EProblem.ORDER_ON_TRACKING_OFF,
             EProblem.PERMISSIONS_ANY_OFF,

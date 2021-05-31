@@ -407,7 +407,7 @@ public class AppState {
 
             // MESSAGE EVENT
             // =====================================================================================
-            case MSG_NEW:
+            case MESSAGE_NEW:
                 return hasNewMsg();
 
 

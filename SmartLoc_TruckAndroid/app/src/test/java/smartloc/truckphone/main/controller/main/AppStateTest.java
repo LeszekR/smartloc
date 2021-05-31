@@ -1453,7 +1453,7 @@ public class AppStateTest {
 //                    shadowApp.grantPermissions(INTERNET);
                 }
                 break;
-            case MSG_NEW:
+            case MESSAGE_NEW:
                 break;
             case ORDER_NEW:
                 break;
