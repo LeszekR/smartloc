@@ -64,7 +64,6 @@ public class ActvMain extends BaseActivity {
         super.onCreate(savedInstanceState);
         locActivator.setActvMain(this);
         addDebugButton();
-        MyLog.v(LOG_TAG, "....>> ON_CREATE() -> intent = getIntent()");
         intent = getIntent();
     }
 
@@ -75,15 +74,17 @@ public class ActvMain extends BaseActivity {
         updateTrackingButton();
     }
 
+    /**
+     * When it is called:
+     * https://developer.android.com/guide/components/activities/tasks-and-back-stack#IntentFlagsForTasks
+     */
     @Override
     public void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
-        MyLog.v(LOG_TAG, "....>> ON_NEW_INTENT() -> this.intent = intent");
         this.intent = intent;
     }
 
     private void runIntentAction() {
-        MyLog.v(LOG_TAG, "....>> runIntentAction()");
         if (intent == null || intent.getExtras() == null) {
             MyLog.v(LOG_TAG,
                     "....>> runIntentAction(): intent = " + (intent == null ? "NULL" : "NOT NULL")

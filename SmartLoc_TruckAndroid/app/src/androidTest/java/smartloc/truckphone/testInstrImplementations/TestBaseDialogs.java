@@ -71,16 +71,8 @@ public class TestBaseDialogs {
         reqsStorage = appGraph.reqsStorage();
         locStorage = appGraph.locStorage();
 
-        reset(mockMain);
-        reset(appStateSpy);
-        reset(problemFixerSpy);
-        reset(eventReportSpy);
-        reset(locActivatorSpy);
-        reset(dialogsSpy);
-        reset(notificationsSpy);
-        reset(locTrackerSpy);
-        reset(mainLoopSpy);
-        reset(remindersSpy);
+        reset(mockMain, appStateSpy, problemFixerSpy, eventReportSpy, locActivatorSpy,
+                dialogsSpy, notificationsSpy, locTrackerSpy, mainLoopSpy, remindersSpy);
 
         mockMain.getSharedPreferences(locStorage.sharedPrefsId, MODE_PRIVATE).edit().clear().commit();
         mockMain.getSharedPreferences(reqsStorage.sharedPrefsId, MODE_PRIVATE).edit().clear().commit();

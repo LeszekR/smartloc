@@ -116,7 +116,7 @@ public class TestAppModule extends AppModule {
     @Provides
     protected Dialogs provideDialogs(@NonNull AppState appState,
                                      @NotNull ReqsStorage reqsStorage) {
-        return spy(new Dialogs(appState, reqsStorage));
+        return spy(new SpyDialogs(appState, reqsStorage));
     }
 
     @Override
@@ -158,7 +158,7 @@ public class TestAppModule extends AppModule {
                                        @NonNull Reminders reminders,
                                        @NonNull SchedulerPositionedWaitingRoom waitingRoom,
                                        @NonNull Sender sender) {
-        return spy(new MainLoop(
+        return spy(new SpyMainLoop(
                 config, utilsTime, appState, mainStorage, mainLoopEngine, locTracker, locActivator,
                 info, reminders, waitingRoom, sender));
     }

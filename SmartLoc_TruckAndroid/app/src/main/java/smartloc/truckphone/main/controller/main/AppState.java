@@ -211,14 +211,6 @@ public class AppState {
 
     public ProblemArr checkRequirementsBase() {
         return checkForFeature(REQUIREMENTS_REMINDERS);
-//        ProblemArr problems = new ProblemArr();
-//        problems.addAllElementsUnique(checkForServer());
-//        problems.addAllElementsUnique(checkForTracking());
-//        problems.addAllElementsUnique(checkForSending());
-//        problems.addAllElementsUnique(checkForAuth());
-//        problems.addAllElementsUnique(checkForNetwork());
-////        problems.addAllElementsUnique(checkForMsgOrder());
-//        return problems.isEmpty() ? null : problems;
     }
 
     /**

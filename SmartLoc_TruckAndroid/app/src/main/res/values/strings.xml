@@ -303,7 +303,7 @@
     <string name="dialog_problems_server_out_long">Server has been unreachable now for\n   ~.\n\nYou may have pending messages.\n\nTap each of the following problems to fix it:</string>
     <string name="dialog_problems_server_ok">Server connection is OK</string>
     <!-- .......................................................................... -->
-    <string name="dialog_reminders">SmartLoc needs you to fix the following problems:</string>
+    <string name="dialog_reminders_with_problems">SmartLoc needs you to fix the following problems:</string>
     <string name="dialog_reminders_ok">SmartLoc can run now - all problems are fixed</string>
     <!-- .......................................................................... -->
     <string name="dialog_info_zero_curr_orders">You have no current order.</string>

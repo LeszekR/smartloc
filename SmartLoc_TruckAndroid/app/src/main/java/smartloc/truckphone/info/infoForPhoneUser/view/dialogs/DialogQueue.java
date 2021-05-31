@@ -6,7 +6,7 @@ import java.util.concurrent.ConcurrentLinkedQueue;
 import androidx.annotation.Nullable;
 import smartloc.truckphone.globals.configuration.StringConstants;
 
-class DialogQueue extends ConcurrentLinkedQueue<String> {
+public class DialogQueue extends ConcurrentLinkedQueue<String> {
 
     public DialogQueue() {
         super();

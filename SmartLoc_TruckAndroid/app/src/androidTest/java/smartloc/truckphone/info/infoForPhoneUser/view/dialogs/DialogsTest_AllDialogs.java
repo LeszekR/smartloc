@@ -163,7 +163,7 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
         appStateSpy.prepProblems(problems);
         dialogsSpy.askReminders();
 
-        viewWithTextId(R.string.dialog_reminders).check(isShowing());
+        viewWithTextId(R.string.dialog_reminders_with_problems).check(isShowing());
 
         tapFixProblem(PHONE_MISSING);
         tapFixProblem(RODO_DENIED);
@@ -180,7 +180,7 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
         tapFixProblem(SERV_ACTIVATE_WINDOW_EXPIRED);
         tapFixProblem(PASSWORD_MISSING);
 
-        viewWithTextId(R.string.dialog_reminders).check(doesNotExist());
+        viewWithTextId(R.string.dialog_reminders_with_problems).check(doesNotExist());
         viewWithTextId(R.string.dialog_reminders_ok).check(isShowing());
     }
 

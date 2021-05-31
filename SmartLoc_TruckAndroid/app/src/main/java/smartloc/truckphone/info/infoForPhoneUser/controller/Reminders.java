@@ -68,12 +68,6 @@ public class Reminders implements ILoopTaskSuccessChecker {
     //  - MainLoop: next call to show reminders + has new problems => shows immediately
     //  - MainLoop: subsequent calls have reduced number of problems until zero => at next reminders-interval does not show at all
 
-    // TODO 0: NOTIFICATION test reminders shown from notification
-    //  - when app running visible / running in back / (not running - manually)
-    //  - with problems / no problems
-    //  - reminders show problems / show ok-message
-    //  - MainLoop task[REMINDERS] timeNextRun is set as now + successInterval / or disabled
-    //  - previously scheduled Dialogs.askReminders() dialog is dropped after showing reminders from notification
 
     public void checkShowReminders() {
         final ProblemArr problems = appState.checkRequirementsBase();
@@ -116,7 +110,7 @@ public class Reminders implements ILoopTaskSuccessChecker {
 
     @NotNull
     public static String makeBrotherRemindersName() {
-        return brothersId_Problems(R.string.dialog_reminders, null);
+        return brothersId_Problems(R.string.dialog_reminders_with_problems, null);
     }
 
     private void setProblemsAndSave(@Nullable ProblemArr newProblems) {

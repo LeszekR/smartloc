@@ -727,7 +727,8 @@ public abstract class TaskRunner<T> {
         return getParameterClass().getSimpleName();
     }
 
-    private Class<T> getParameterClass() {
+    /** Only protected for test implementation */
+    protected Class<T> getParameterClass() {
         return (Class<T>)
                 ((ParameterizedType) getClass().getGenericSuperclass())
                         .getActualTypeArguments()[0];

@@ -6,8 +6,10 @@ import org.junit.Test;
 import androidx.annotation.Nullable;
 import smartloc.truckphone.R;
 import smartloc.truckphone.globals.components.problemList.ProblemArr;
+import smartloc.truckphone.globals.components.taskRunner.LoopTask;
+import smartloc.truckphone.globals.configuration.Config;
+import smartloc.truckphone.globals.utils.UtilsTime;
 import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
-import smartloc.truckphone.info.infoForPhoneUser.view.dialogs.Dialogs;
 import smartloc.truckphone.main.controller.main.mainLoop.EMainTask;
 import smartloc.truckphone.main.model.ReqsStorage;
 import smartloc.truckphone.testInstrImplementations.TestBaseUiAuto;
@@ -21,19 +23,24 @@ import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 import static org.mockito.ArgumentMatchers.eq;
-import static org.mockito.Mockito.reset;
+import static org.mockito.Mockito.doNothing;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.Reminders.makeBrotherRemindersName;
+import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.NETWORK_OFF;
+import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.PERMISSION_LOC_OFF;
+import static smartloc.truckphone.info.infoForPhoneUser.view.dialogs.DialogFrag_Problems.brothersId_Problems;
 import static smartloc.truckphone.utils.InstrTestUtils.isShowing;
 import static smartloc.truckphone.utils.InstrTestUtils.makeProblemArr;
 import static smartloc.truckphone.utils.InstrTestUtils.viewWithProblem;
 import static smartloc.truckphone.utils.InstrTestUtils.viewWithTextId;
+import static smartloc.truckphone.utils.InstrTestUtils.waitTime;
 
 public class RemindersTest extends TestBaseUiAuto {
 
     private ReqsStorage reqsStorage;
-    private Dialogs dialogsSpy;
+    private Reminders reminders;
+
     private ProblemArr problems;
 
 
@@ -41,11 +48,9 @@ public class RemindersTest extends TestBaseUiAuto {
     public void setUp() {
         super.setUp();
         reqsStorage = appGraph.reqsStorage();
-        dialogsSpy = appGraph.dialogs();
+        reminders = appGraph.reminders();
 
         problems = new ProblemArr();
-
-        reset(dialogsSpy);
     }
 
     @Test
@@ -60,7 +65,7 @@ public class RemindersTest extends TestBaseUiAuto {
     @Test
     public void whenSavedReminders_full__appStarts_withReminders_full() {
         problems.add(EProblem.RODO_MISSING);
-        problems.add(EProblem.PERMISSION_LOC_OFF);
+        problems.add(PERMISSION_LOC_OFF);
         problems.add(EProblem.GPS_OFF);
         problems.add(EProblem.ORDER_NEW);
         reqsStorage.setReminders(problems.convertToString());
@@ -75,7 +80,6 @@ public class RemindersTest extends TestBaseUiAuto {
 
         // APP VISIBLE
         launchApp();
-        Reminders reminders = appGraph.reminders();
         problems.clear();
 
         // ...........................................................
@@ -85,7 +89,7 @@ public class RemindersTest extends TestBaseUiAuto {
         //      + saves newProblems == null
         reqsStorage.setReminders(null);
         reminders.showReminders(problems);
-        viewWithTextId(R.string.dialog_reminders).check(doesNotExist());
+        viewWithTextId(R.string.dialog_reminders_with_problems).check(doesNotExist());
         assertNull(reqsStorage.getReminders());
 
         // ...........................................................
@@ -93,7 +97,7 @@ public class RemindersTest extends TestBaseUiAuto {
         //      + shows 
         //      + hasSuccess() returns true 
         //      + saves newProblems != null
-        problems.add(EProblem.PERMISSION_LOC_OFF);
+        problems.add(PERMISSION_LOC_OFF);
         problems.add(EProblem.FIREBASE_MISSING);
         problems.add(EProblem.ORDER_ON_TRACKING_OFF);
         problems.add(EProblem.PASSWORD_MISSING);
@@ -102,7 +106,7 @@ public class RemindersTest extends TestBaseUiAuto {
 
         reminders.showReminders(problems);
 
-        viewWithTextId(R.string.dialog_reminders).check(isShowing());
+        viewWithTextId(R.string.dialog_reminders_with_problems).check(isShowing());
         assertTrue(reminders.hasSuccess(EMainTask.REMINDERS));
         assertEquals(problems.convertToString(), reqsStorage.getReminders());
         viewWithTextId(R.string.dialog_button_cancel);
@@ -115,7 +119,7 @@ public class RemindersTest extends TestBaseUiAuto {
         //      + doesn't show
         //      + hasSuccess() returns false
         //      + does not save problems NOT NULL
-        problems.remove(EProblem.PERMISSION_LOC_OFF);
+        problems.remove(PERMISSION_LOC_OFF);
         problems.remove(EProblem.FIREBASE_MISSING);
         problems.add(EProblem.SERVER_OUT);
         problems.add(EProblem.ORDER_ON_TRACKING_OFF);
@@ -154,7 +158,7 @@ public class RemindersTest extends TestBaseUiAuto {
         // 1.
         problems = makeProblemArr(
                 EProblem.SIGNAL_LOST,
-                EProblem.PERMISSION_LOC_OFF,
+                PERMISSION_LOC_OFF,
                 EProblem.PASSWORD_MISSING);
         appStateSpy.prepProblems(problems);
         reminders.showReminders(problems);
@@ -163,7 +167,7 @@ public class RemindersTest extends TestBaseUiAuto {
         reminders.showReminders(problems);
 
         // 3.
-        problems.remove(EProblem.PERMISSION_LOC_OFF);
+        problems.remove(PERMISSION_LOC_OFF);
         appStateSpy.prepProblems(problems);
         reminders.showReminders(problems);
 
@@ -176,13 +180,90 @@ public class RemindersTest extends TestBaseUiAuto {
         viewWithTextId(R.string.dialog_button_dont_quit).perform(click());
 
         // last scheduled should show - with latest list of problems
-        viewWithTextId(R.string.dialog_reminders).check(isShowing());
+        viewWithTextId(R.string.dialog_reminders_with_problems).check(isShowing());
         viewWithProblem(EProblem.RODO_DENIED).check(isShowing());
         viewWithTextId(R.string.dialog_button_cancel).perform(click());
 
         // all other scheduled reminders should not show
-        viewWithTextId(R.string.dialog_reminders).check(doesNotExist());
+        viewWithTextId(R.string.dialog_reminders_with_problems).check(doesNotExist());
         verify(dialogsSpy, times(5)).dropDialog(eq(makeBrotherRemindersName()));
+    }
+
+    @Test
+    public void checkShowReminder() {
+        // TODO 0: NOTIFICATION test reminders shown from notification
+        //  - when app running visible / running in back / (not running - manually)
+        //  - with problems / no problems
+        //  - reminders show problems / show ok-message
+        //  - MainLoop task[REMINDERS] timeNextRun is set as now + successInterval / or disabled
+        //  - previously scheduled Dialogs.askReminders() dialog is dropped after showing reminders from notification
+
+        Config config = appGraph.config();
+        UtilsTime utilsTime = appGraph.utilsTime();
+        String brothersId = brothersId_Problems(R.string.dialog_reminders_with_problems, R.string.dialog_reminders_ok);
+        LoopTask remindersTask = mainLoopSpy.getTask(EMainTask.REMINDERS);
+        doNothing().when(mainLoopSpy).runAllTasks(eq(null));
+        doNothing().when(dialogsSpy).showNextDialog();
+        appStateSpy.prepProblems(makeProblemArr(NETWORK_OFF, PERMISSION_LOC_OFF));
+        launchApp();
+
+        //  SCENARIO - app visible - with problems
+        //  - reminders show problems
+        //  - MainLoop task[REMINDERS] timeNextRun is set as now + successInterval
+        //  - previously scheduled Dialogs.askReminders() dialog is dropped after showing reminders from notification
+        // ...........................................................
+        // put 2 askReminders dialogs in Dialogs.dialogQueue
+        dialogsSpy.askDoExit();     // to stop showing first askReminders() but force adding it to dialogQueue
+        dialogsSpy.askReminders();
+        dialogsSpy.askReminders();
+        waitAndClick_ByTextIdContains(R.string.dialog_button_dont_quit);
+        assertEquals(2, dialogsSpy.countBrothers(brothersId));
+
+        // set MainLoop task REMINDERS initial params that should change
+        remindersTask.setActive(true);
+        remindersTask.setInterval(config.DELAY_INSTANT_RUN_ONCE);
+        remindersTask.setTimeNextRun(0);
+        assertEquals(config.DELAY_INSTANT_RUN_ONCE, remindersTask.getInterval());
+        assertEquals(0, remindersTask.getTimeNextRun());
+
+        // get approx time of call to MainLoop that should set task REMINDERS params
+        long timeNow = utilsTime.nowMillis();
+
+        // test action - tap notification
+        checkTapNotification(
+                () -> notifications.showAskReminders(),
+                R.string.notif_reminders_title);
+
+        // assert
+        // TU PRZERWAŁEM - when dialogQueue not empty then Notification DOES NOT SHOW DIALOG
+        assertTrue(device.wait(untilHasByTextContainsId(R.string.dialog_reminders_with_problems), waitTime()));
+        assertTrue(remindersTask.getTimeNextRun() > timeNow + config.INTERVAL_CHECK_REQUIREMENTS_NORMAL * 2);
+        assertEquals(config.INTERVAL_REMINDER, remindersTask.getInterval());
+        assertEquals(0, dialogsSpy.countBrothers(brothersId));
+
+
+
+
+        //  SCENARIO - app NOT visible - with problems
+        //  - reminders show problems
+        //  - MainLoop task[REMINDERS] timeNextRun is set as now + successInterval
+        //  - previously scheduled Dialogs.askReminders() dialog is NOT dropped
+        // ...........................................................
+
+
+        //  SCENARIO - app visible - NO problems
+        //  - reminders show ok-message
+        //  - MainLoop task[REMINDERS] is disabled
+        //  - previously scheduled Dialogs.askReminders() dialog is dropped
+        // ...........................................................
+
+
+        //  SCENARIO - app NOT visible - NO problems
+        //  - reminders show ok-message
+        //  - MainLoop task[REMINDERS] is disabled
+        //  - previously scheduled Dialogs.askReminders() dialog is dropped
+        // ...........................................................
+
     }
 
 

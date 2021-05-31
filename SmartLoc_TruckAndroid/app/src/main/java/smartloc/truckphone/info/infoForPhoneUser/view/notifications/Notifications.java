@@ -240,17 +240,16 @@ public class Notifications {
     // =============================================================================================
     // TODO create notification for foreground service SmartLoc use FLAG_FOREGROUND_SERVICE
 
-    /**
-     * REQUIREMENTS (REMINDERS)
-     */
+    /** REQUIREMENTS (REMINDERS) */
     public void showAskReminders() {
         makeAndShowNotification(
                 CHANNEL_ID_REQUIREMENTS,
                 NotificationCompat.PRIORITY_DEFAULT,
                 R.id.notif_ask_requirements,
                 ActvMain.class,
-                R.string.notif_reminders_title, R.string.notif_reminders_text, R.id.action_show_reminders
-        );
+                R.string.notif_reminders_title,
+                R.string.notif_reminders_text,
+                R.id.action_show_reminders);
     }
 
     public void cancelAskReminders() {

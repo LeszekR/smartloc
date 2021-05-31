@@ -6,6 +6,7 @@ import android.content.Intent;
 import android.os.RemoteException;
 
 import org.jetbrains.annotations.NotNull;
+import org.junit.After;
 import org.junit.Before;
 
 import java.io.IOException;
@@ -21,10 +22,13 @@ import androidx.test.uiautomator.UiObjectNotFoundException;
 import androidx.test.uiautomator.UiSelector;
 import androidx.test.uiautomator.Until;
 import smartloc.truckphone.globals.dagger.AppGraph;
+import smartloc.truckphone.info.infoForPhoneUser.view.notifications.Notifications;
 import smartloc.truckphone.main.controller.main.Main;
 import smartloc.truckphone.utils.InstrTestUtils;
 
 import static androidx.test.platform.app.InstrumentationRegistry.getInstrumentation;
+import static org.junit.Assert.assertTrue;
+import static org.mockito.Mockito.reset;
 import static smartloc.truckphone.utils.InstrTestUtils.PACKAGE_NAME;
 import static smartloc.truckphone.utils.InstrTestUtils.returnToApplicationFromRecent;
 import static smartloc.truckphone.utils.InstrTestUtils.waitTime;
@@ -39,8 +43,12 @@ public class TestBaseUiAuto {
     protected Context context;
     protected AppGraph appGraph;
     protected MockMain mockMain;
+    protected SpyMainLoop mainLoopSpy;
     protected SpyAppState appStateSpy;
     protected SpyProblemFixer problemFixerSpy;
+    protected SpyDialogs dialogsSpy;
+
+    protected Notifications notifications;
 
 //    @Rule
 //    public GrantPermissionRule runtimePermissionsRule = GrantPermissionRule.grant(
@@ -61,15 +69,28 @@ public class TestBaseUiAuto {
 
         context = ApplicationProvider.getApplicationContext();
         appGraph = ((Main) context).appGraph;
+
+        // Mocks, Spies
         mockMain = (MockMain) appGraph.main();
+        mainLoopSpy = (SpyMainLoop) appGraph.mainLoop();
         appStateSpy = (SpyAppState) appGraph.appState();
         problemFixerSpy = (SpyProblemFixer) appGraph.problemFixer();
+        dialogsSpy = (SpyDialogs) appGraph.dialogs();
+        reset(mockMain, mainLoopSpy, appStateSpy, problemFixerSpy, dialogsSpy);
 
-        appGraph.debugSettings().doDebugInit();
+        // real objects
+        notifications = appGraph.notifications();
 
         // Initialize UiDevice instance
+        appGraph.debugSettings().doDebugInit();
+        cancelAllNotifications();
         device = UiDevice.getInstance(getInstrumentation());
         device.pressHome();
+    }
+
+    @After
+    public void tearDown() throws Exception {
+        cancelAllNotifications();
     }
 
     protected void launchApp() {
@@ -126,6 +147,12 @@ public class TestBaseUiAuto {
         return By.textContains(text);
     }
 
+    protected void waitAndClick_ByTextIdContains(int textId) {
+        assertTrue(device.wait(untilHasByTextContainsId(textId), waitTime()));
+        device.findObject(getByTextIdContains(textId)).click();
+
+    }
+
     protected String stringRes(int stringInt) {
         return context.getString(stringInt);
     }
@@ -156,5 +183,68 @@ public class TestBaseUiAuto {
         for (String permission : permissions) {
             permissionGrant(permission);
         }
+    }
+
+
+    // =============================================================================================
+    protected void cancelAllNotifications() {
+        notifications.cancelAskReminders();
+        notifications.cancelAskGps();
+        notifications.cancelAskSwitchToGps();
+        notifications.cancelAskTracking();
+        notifications.cancelNewMessage();
+        notifications.cancelNewOrder();
+    }
+
+    protected void checkTapNotifAndDialog(int notifTextId, int buttonTextId, boolean closeDialog) {
+        checkTapNotifAndDialog(notifTextId, context.getString(buttonTextId), closeDialog);
+    }
+
+    protected void checkTapNotifAndDialog(int notifTextId, @NotNull String buttonText, boolean closeDialog) {
+        device.openNotification();
+
+        assertTrue(device.wait(untilHasByTextContainsId(notifTextId), waitTime()));
+        device.findObject(getByTextIdContains(notifTextId)).click();
+
+        assertTrue(device.wait(untilHasByTextContains(buttonText), waitTime()));
+
+        if (closeDialog) {
+            device.findObject(getByTextContains(buttonText)).click();
+            assertTrue(device.wait(untilGoneByTextContains(buttonText), waitTime()));
+        }
+    }
+
+    protected void checkShowCancelNotification(int textId,
+                                               @NotNull Runnable showNotif,
+                                               @NotNull Runnable cancelNotif) {
+        device.openNotification();
+
+        showNotif.run();
+        assertTrue(device.wait(untilHasByTextContainsId(textId), waitTime()));
+
+        cancelNotif.run();
+        assertTrue(device.wait(untilGoneByTextContainsId(textId), waitTime()));
+    }
+
+    protected void checkTapNotification(@NotNull Runnable showNotif,
+                                        int notifTextId,
+                                        int resultTextId) {
+        checkTapNotification(showNotif, notifTextId, stringRes(resultTextId));
+    }
+
+    protected void checkTapNotification(@NotNull Runnable showNotif,
+                                        int notifTextId,
+                                        @NotNull String resultText) {
+        checkTapNotification(showNotif, notifTextId);
+        assertTrue(device.wait(Until.hasObject(By.textContains(resultText)), waitTime()));
+    }
+
+    protected void checkTapNotification(@NotNull Runnable showNotif, int notifTextId) {
+        showNotif.run();
+
+        device.openNotification();
+
+        assertTrue(device.wait(untilHasByTextContainsId(notifTextId), waitTime()));
+        device.findObject(getByTextIdContains(notifTextId)).click();
     }
 }

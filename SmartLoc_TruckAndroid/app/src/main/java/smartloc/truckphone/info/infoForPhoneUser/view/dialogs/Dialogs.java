@@ -87,7 +87,8 @@ public class Dialogs {
     private final AppState appState;
     private final ReqsStorage reqsStorage;
 
-    private final DialogQueue dialogQueue = new DialogQueue();
+    /** Only protected for tests */
+    protected final DialogQueue dialogQueue = new DialogQueue();
 
     @Setter @Getter private DialogFragBase dialogShowingNow;
     private String dialogClass;
@@ -305,7 +306,7 @@ public class Dialogs {
             dialogP.setMessageFixProblemsId(messageFixProblemsId);
             dialogP.setMessageAllFixedId(messageAllFixedId);
 
-            if (messageFixProblemsId == R.string.dialog_reminders) {
+            if (messageFixProblemsId == R.string.dialog_reminders_with_problems) {
                 dialogP.setParentDialogCall(this::repeatReminders);
                 dialogP.setCheckProblemArrCall(appState::checkRequirementsBase);
 
@@ -427,7 +428,7 @@ public class Dialogs {
         MyLog.v(TAG, "::::>> scheduleReminders()");
         scheduleProblemMultiFix(
                 showFirst,
-                R.string.dialog_reminders,
+                R.string.dialog_reminders_with_problems,
                 R.string.dialog_reminders_ok);
     }
 
