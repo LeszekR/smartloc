@@ -38,14 +38,11 @@ public class Notifications {
     public static final String CHANNEL_ID_ORDER = "smartloc.order";
     public static final String CHANNEL_ID_TRACKING = "smartloc.tracking";
 
-    // TU PRZERWAŁEM: https://developer.android.com/guide/components/activities/tasks-and-back-stack.html
-
     // TODO 1:
     //  - CONSIDER:
     //        - separate notifications for single-fix problems (as in Dialogs) - ?
     //        - cancel such notification and replace with reminders-notivication when others join and reminders should be called - ?
     //  - learn how to open Settings of the app (not general settings)
-    //  - properly close app and remove it from recents on SmartLoc exit dialog
 
     // TODO 2: set proper SmartLoc notification icon
 
@@ -190,11 +187,12 @@ public class Notifications {
         if (actionId != null)
             intent.putExtra(String.valueOf(actionId), actionId);
 
+        // https://developer.android.com/guide/components/activities/tasks-and-back-stack
         // https://stackoverflow.com/questions/11551195/intent-from-notification-does-not-have-extras
-        intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK
-                | Intent.FLAG_ACTIVITY_NEW_TASK
-                | Intent.FLAG_ACTIVITY_CLEAR_TOP
-                | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+//        intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK
+//                | Intent.FLAG_ACTIVITY_NEW_TASK
+//                | Intent.FLAG_ACTIVITY_CLEAR_TOP
+//                | Intent.FLAG_ACTIVITY_SINGLE_TOP);
 
         return intent;
     }
