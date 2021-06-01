@@ -77,7 +77,7 @@ abstract class LocProviderBase implements LocationListener {
     // PUBLIC
     //==============================================================================================
     public void startTracking(long interval) {
-        // TODO see if this check can be removed once AppState.checkForTracking() is fully implemented
+        // TODO 9: see if this check can be removed once AppState.checkForTracking() is fully implemented
         /* Method with name "checkPermission" is required by compiler to accept call to
          * LocationManager.requestLocationUpdates()
          */

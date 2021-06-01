@@ -222,7 +222,7 @@ public class InstrTestUtils {
         @NotNull Main main = Main.getMainContext();
         assert main != null;
 
-        // TODO INFO: solve isNotifShowing for lower build versions
+        // TODO 9: INFO: solve isNotifShowing for lower build versions
         if (!minVersion_M())
             return true;
 

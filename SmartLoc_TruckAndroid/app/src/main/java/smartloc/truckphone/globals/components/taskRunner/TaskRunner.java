@@ -615,28 +615,28 @@ public abstract class TaskRunner<T> {
      * ENABLE / DISABLE TASKS
      */
     // =============================================================================================
-//    // TODO test it
+//    // TODO 9: test it
 //    public void instantRunPermamentTask(@NotNull IELoopTask id) {
 //        if (!(getTask(id) instanceof LoopTaskPermanent))
 //            throw MException.get(EProdException.FORBIDDEN_TASK_TYPE_FOR_INSTANT_PERMANENT, TAG);
 //        enableTask(id, new TaskEnableParams(true, null, true));
 //    }
 
-    // TODO test it
+    // TODO 9: test it
     public void enableTaskRepsLimited(@NotNull IELoopTask id, boolean runOnStart, @NotNull Integer nReps, boolean taskRestart) {
         if (!(getTask(id) instanceof LoopTaskRepsLimited))
             throw MException.get(EProdException.FORBIDDEN_TASK_TYPE_FOR_ENABLE_LIMITED, TAG);
         enableTask(id, new TaskEnableParams(runOnStart, nReps, taskRestart));
     }
 
-    // TODO test it
+    // TODO 9: test it
     public void enableTaskRepsUnlimited(@NotNull IELoopTask id, boolean runOnStart, boolean taskRestart) {
         if (!(getTask(id) instanceof LoopTaskRepsUnlimited))
             throw MException.get(EProdException.FORBIDDEN_TASK_TYPE_FOR_ENABLE_UNLIMITED, TAG);
         enableTask(id, new TaskEnableParams(runOnStart, null, taskRestart));
     }
 
-    // TODO test it
+    // TODO 9: test it
     public void enableTaskSingleRun(@NotNull IELoopTask id, boolean runOnStart, boolean taskRestart) {
         if (!(getTask(id) instanceof LoopTaskSingleRun))
             throw MException.get(EProdException.FORBIDDEN_TASK_TYPE_FOR_ENABLE_SINGLERUN, TAG);
@@ -760,7 +760,7 @@ public abstract class TaskRunner<T> {
         throw MException.get(EProdException.RUN_SETTER_NOT_FOUND, " runSetterClass: " + runSetterClass.getSimpleName(), TAG);
     }
 
-    // TODO android test tasks' params at creation and then at app-kill -> recreation
+    // TODO 9: android test tasks' params at creation and then at app-kill -> recreation
     protected void restoreTaskParamsFromStorage() {
         for (LoopTask task : tasks)
             task.readParams();

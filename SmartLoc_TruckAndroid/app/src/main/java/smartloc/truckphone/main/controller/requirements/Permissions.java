@@ -108,7 +108,7 @@ public class Permissions {
         return hasAllPermissions(SMS_PERMISSIONS_ARR);
     }
 
-    // TODO make sure GPS needs both or just one - and correct this method accordingly
+    // TODO 9: make sure GPS needs both or just one - and correct this method accordingly
     public boolean hasGpsPermissions() {
         return hasAllPermissions(LOCATION_GPS_PERMISSIONS_ARR);
     }

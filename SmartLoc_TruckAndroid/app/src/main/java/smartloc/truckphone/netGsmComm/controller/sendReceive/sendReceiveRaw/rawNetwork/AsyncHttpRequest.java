@@ -60,11 +60,11 @@ public class AsyncHttpRequest extends AsyncTask<Void, Void, String> {
         Map<String, String> params = new HashMap<>();
 
         // phone number
-        // TODO what if getPhoneNo() returns null ?? - solve it or ignore if this check is done prior to this
+        // TODO 9: what if getPhoneNo() returns null ?? - solve it or ignore if this check is done prior to this
         params.put(PHONE_NUMBER_KEY, reqsStorage.getPhoneNo());
 
         // password, if we have one
-        // TODO : Sprawdzić czy obsłużono przypadek braku hasła tutaj. Jesli nie - obsłuzyć.
+        // TODO 9: : Sprawdzić czy obsłużono przypadek braku hasła tutaj. Jesli nie - obsłuzyć.
         String password = reqsStorage.getPassword();
         usedPassword = password;
         if (password != null)

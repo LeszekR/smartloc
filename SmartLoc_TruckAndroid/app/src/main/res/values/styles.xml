@@ -115,7 +115,7 @@
 
     <!--..................................................................................-->
     <!-- AlertDialog theme. -->
-    <!-- TODO finish this - not working now:
+    <!-- TODO 9: finish this - not working now:
     https://stackoverflow.com/questions/27965662/how-can-i-change-default-dialog-button-text-color-in-android-5-->
     <style name="AlertDialogTheme" parent="Theme.AppCompat.Light.Dialog.Alert">
             <item name="buttonBarNeutralButtonStyle">@style/NeutralButtonStyle</item>

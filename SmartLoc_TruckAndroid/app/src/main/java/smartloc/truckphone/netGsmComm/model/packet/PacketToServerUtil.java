@@ -19,7 +19,7 @@ import smartloc.truckphone.netGsmComm.controller.compression.PositionsCompressor
 
 
 // ==================================================================================================
-// TODO Dagger scope to SchedulerPositionedWaitingRoom dependencies
+// TODO 9: Dagger scope to SchedulerPositionedWaitingRoom dependencies
 @Singleton
 public class PacketToServerUtil {
 
@@ -68,7 +68,7 @@ public class PacketToServerUtil {
         Position position = positionFactory.makePosition(location, fullTimestamp);
 
         List<String> vars = packet.getVars();
-        // TODO remove the following line if it's better to replace time of scheduling with time of
+        // TODO 9: remove the following line if it's better to replace time of scheduling with time of
         //  finally received position. Time of position allows for slightly more frequent absorption
         //  of packets (they must have identical position for that and all Packets waiting in
         //  SchedulerPositionedWaitingRoom receive the same location). Time of scheduling preserves
@@ -163,7 +163,7 @@ public class PacketToServerUtil {
         for (int i = 3; i < otherPacketVars.size(); i++)
             vars.add(otherPacketVars.get(i)); // payload
 
-        // TODO make sure this line is correct - was absent in original code in PacketToServer_Handler...S
+        // TODO 9: make sure this line is correct - was absent in original code in PacketToServer_Handler...S
         //  from where the whole method has been moved here
         sendStorage.getPacketsToSend().remove(otherPacket);
 

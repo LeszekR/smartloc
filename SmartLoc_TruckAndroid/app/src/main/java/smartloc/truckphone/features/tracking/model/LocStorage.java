@@ -103,7 +103,7 @@ public class LocStorage extends TaskRunnerStorage {
 
 
     /** OLD IMPLEMENTATION - REMOVE? REPLACE? LEAVE? */
-    // TODO replace after refactoring with new app flow ********************************************
+    // TODO 9: replace after refactoring with new app flow ********************************************
     @Nullable
     public Date getTrackingAutoActivateDate() {
         long value = readLong(ELocStorage.TRACKING_AUTO_ACTIVATE_TIME, 0);

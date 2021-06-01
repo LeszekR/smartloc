@@ -175,7 +175,7 @@ public class AppStateTest {
         assertTrue(equalProblemArr(problemArr, appState.checkForServer()));
         clearProblems(problemArr);
 
-        // TODO correct it - NETWORK_OFF should not be necessary here - only SIGNAL_LOST
+        // TODO 9: correct it - NETWORK_OFF should not be necessary here - only SIGNAL_LOST
         createProblem(problemArr, EProblem.SIGNAL_LOST);
         problemArr.add(EProblem.NETWORK_OFF);  // when no signal we also getAlertDialog NETWORK_OFF problem
         assertTrue(equalProblemArr(problemArr, appState.checkForServer()));
@@ -703,7 +703,7 @@ public class AppStateTest {
 
     @Test
     public void g12_isCurrentOrderVisible() {
-        // TODO add check for id of the visible order - for now only temporarily it is NOT checked
+        // TODO 9: add check for id of the visible order - for now only temporarily it is NOT checked
 //        testActivityVisibility(new ActvMain(), new ActvOrderCurrent(), appState::isCurrentOrderVisible);
         fail("========== Tested method yet NOT FULLY implemented (only part is ready) ==============");
     }
@@ -1107,7 +1107,7 @@ public class AppStateTest {
 
     @Test
     public void l12_isRoamingEnabled() {
-        // TODO use shadow in source methods - then implement this test
+        // TODO 9: use shadow in source methods - then implement this test
         throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, "use SHADOW", TAG);
     }
 
@@ -1437,7 +1437,7 @@ public class AppStateTest {
                 break;
 
             case NETWORK_OFF:
-                // TODO see implementation of WiFi checks and correct it here removing redundant instructions
+                // TODO 9: see implementation of WiFi checks and correct it here removing redundant instructions
                 if (shouldFail) {
                     doReturn(false).when(wifiManagerSpy).isWifiEnabled();
                     shadowOf(wifiManager.getConnectionInfo()).setNetworkId(-1);
@@ -1540,7 +1540,7 @@ public class AppStateTest {
                 reqsStorage.setLastServerErr(lastErr);
                 break;
             case SIGNAL_LOST:
-                // TODO see implementation of WiFi checks and correct it here removing redundant instructions
+                // TODO 9: see implementation of WiFi checks and correct it here removing redundant instructions
                 shadowOf(wifiManager.getConnectionInfo()).setNetworkId(shouldFail ? -1 : 100);
                 result = shouldFail ? TelephonyManager.DATA_DISCONNECTED : TelephonyManager.DATA_CONNECTED;
                 doReturn(result).when(telephonyManager).getDataState();

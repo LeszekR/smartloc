@@ -120,17 +120,17 @@ public class LocProvider extends TaskRunnerEngine<Location> {
 
 
     private boolean isGPSLocatingAvailable(ProblemArr problems) {
-        // TODO implement gpsLocatingAvailable
+        // TODO 9: implement gpsLocatingAvailable
         // TODO: restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "gpsLocatingAvailable", TAG);
-        // TODO remove temp stub!
+        // TODO 9: remove temp stub!
         return false;
     }
 
 
     private boolean isNETLocatingAvailable(ProblemArr problems) {
-        // TODO implement netLocatingAvailable
+        // TODO 9: implement netLocatingAvailable
         // TODO: restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "netLocatingAvailable", TAG);
-        // TODO remove temp stub!
+        // TODO 9: remove temp stub!
         return false;
     }
 }

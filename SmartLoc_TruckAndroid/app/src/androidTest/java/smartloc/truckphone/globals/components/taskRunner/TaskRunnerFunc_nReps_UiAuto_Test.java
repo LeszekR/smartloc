@@ -26,12 +26,14 @@ public class TaskRunnerFunc_nReps_UiAuto_Test {
     // 3 - task runs its last rep and gets disabled
     // x - task is disabled
 
+    // TODO 1: UiAutomator TaskRunner tests
+
 
     // TASK WITH NREPS RUNS ONLY NREPS
     // =============================================================================================
     @Test
     public void c13_withOnlySomeNRepsLeft__whenTaskRunnerCreated__onlyRemainingRepsRun_() {
-        // TODO implement : notCreatedYet:StoreReps + test with UiAutomator turning app off => on
+        // TODO 1: implement : notCreatedYet:StoreReps + test with UiAutomator turning app off => on
         //  - look to: TaskRunnerFunc_nReps_Test.c12_withOnlySomeNRepsLeft__whenTaskRunnerRestarts__onlyRemainingRepsRun
         throw MException.get(EInstrTestException.UNIMPLEMENTED_UIAUTOMATOR_TEST, TAG);
     }
@@ -41,7 +43,7 @@ public class TaskRunnerFunc_nReps_UiAuto_Test {
     // =============================================================================================
     @Test
     public void c28_whenTaskRunnerCreated__tasksWithNoStoreTime_runImmediately() {
-        // TODO test with UiAutomator - turn app off => on
+        // TODO 9: test with UiAutomator - turn app off => on
 //        when created TaskRunner then all tasks with no storeTime run
 //        when created TaskRunner then all tasks with storeTime run if time due
         throw MException.get(EInstrTestException.UNIMPLEMENTED_UIAUTOMATOR_TEST, TAG);
@@ -49,8 +51,8 @@ public class TaskRunnerFunc_nReps_UiAuto_Test {
 
     @Test
     public void c29_whenTaskRunnerCreated__storeTimeTasks_dontRunUnlessDue() {
-        // TODO test with UiAutomator - turn app off => on
-//        when stopped and started TaskRunner then only tasks with timeNextRun expired run   others dont
+        // TODO 1: test with UiAutomator - turn app off => on
+        //  when stopped and started TaskRunner then only tasks with timeNextRun expired run others dont
         throw MException.get(EInstrTestException.UNIMPLEMENTED_UIAUTOMATOR_TEST, TAG);
     }
 

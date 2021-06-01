@@ -52,14 +52,14 @@ public class Info {
     // constructor () {
     //     THIS.subscribe (LOC_TRACKER);
     //     THIS.subscribe (MESSAGES);
-    //     …. TODO - list of subscribers;
+    //     …. TODO 9: - list of subscribers;
     // }
 
 
     // showNewMsg () {
     //     if APP_ST.isAppVisible
     //         SOUND.playSound;
-    //     // TODO - consider turning off NOTIFICATIONS playing sound on every showNotification if it irks the driver - but then remofe if APP_ST.isAppVisible here!;
+    //     // TODO 9: - consider turning off NOTIFICATIONS playing sound on every showNotification if it irks the driver - but then remofe if APP_ST.isAppVisible here!;
     //     ICONS.addLaunchNewMsgsNo;
     //     if not APP_ST.isAppVisible
     //         NOTIFICATIONS.showNotification (MSG_NEW)
@@ -80,7 +80,7 @@ public class Info {
     // showNewOrder () {
     //     if APP_ST.isAppVisible
     //         SOUND.playSound;
-    //     // TODO - consider turning off NOTIFICATIONS playing sound on every showNotification if it irks the driver - but then remofe if APP_ST.isAppVisible here!;
+    //     // TODO 9: - consider turning off NOTIFICATIONS playing sound on every showNotification if it irks the driver - but then remofe if APP_ST.isAppVisible here!;
     //     ICONS.addLaunchNewMsgsNo;
     //     if not APP_ST.isAppVisible
     //         NOTIFICATIONS.showNotification (ORDER_NEW)
@@ -197,7 +197,7 @@ public class Info {
      * remove arg "trackActive"
      */
     public void askTrackingUpdateStatus(String txt, ProblemArr problems, boolean buttStop) {
-        // TODO replace temp mock with full implementation
+        // TODO 9: replace temp mock with full implementation
 
         // TODO
         //  - circular dependency dialogs-> LocActitor - set it out of constructor
@@ -209,7 +209,7 @@ public class Info {
         else
             notifications.showAskTracking();
 
-        // TODO - if:
+        // TODO 9: - if:
         //  - tracking is off while should be on (order under way) - ask user for turning on and solving problems.
         //  - tracking is off while does not have to be on - do NOT ask the user for tracking and solving
         //  - tracking is on but problems stop it - ask user to solve the problems

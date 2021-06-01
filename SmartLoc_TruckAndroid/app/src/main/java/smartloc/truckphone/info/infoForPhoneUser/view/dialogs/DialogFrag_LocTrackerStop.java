@@ -45,7 +45,7 @@ public class DialogFrag_LocTrackerStop extends DialogFragBaseLocTracker {
     }
 
     protected void butStopTrackingOnClick() {
-        // TODO refactor stop-tracking - old methods, all need corrections
+        // TODO 9: refactor stop-tracking - old methods, all need corrections
         int days = daysPicker.getValue();
         int hours = hoursPicker.getValue();
         int minutes = minutesPicker.getValue();

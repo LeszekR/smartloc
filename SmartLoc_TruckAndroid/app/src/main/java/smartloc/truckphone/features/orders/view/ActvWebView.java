@@ -125,10 +125,10 @@ public abstract class ActvWebView extends BaseActivity {
         });
 
         WebSettings settings = webView.getSettings();
-        // TODO solve XSS vulnerabilities
+        // TODO 9: solve XSS vulnerabilities
         settings.setJavaScriptEnabled(true);
 
-        // TODO - what is it for? If needed - solve : it will not work in minSdk < 17
+        // TODO 9: - what is it for? If needed - solve : it will not work in minSdk < 17
         webView.addJavascriptInterface(
                 globalJavascriptInterface,
                 GlobalJavascriptInterface.NAME_IN_JAVASCRIPT);

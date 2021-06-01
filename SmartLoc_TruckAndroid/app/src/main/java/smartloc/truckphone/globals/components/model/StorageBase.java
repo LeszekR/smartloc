@@ -18,7 +18,7 @@ import static android.content.Context.MODE_PRIVATE;
  */
 public class StorageBase {
 
-    @Getter // TODO remove getter whon JsonEntry does not need it anymore
+    @Getter // TODO 9: remove getter whon JsonEntry does not need it anymore
     private final SharedPreferences sharedPreferences;
 
     /**

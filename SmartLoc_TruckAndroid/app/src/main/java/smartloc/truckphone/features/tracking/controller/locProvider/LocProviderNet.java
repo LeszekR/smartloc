@@ -35,7 +35,7 @@ public class LocProviderNet extends LocProviderBase {
 
     @Override
     protected boolean checkPermission() {
-        // TODO when implementation of AppState and Permissions is finished then verify and adjust
+        // TODO 9: when implementation of AppState and Permissions is finished then verify and adjust
         //  or maybe even remove this call to make it as small as necessary for compiler to
         //  accept in startTracking()
         return permissions.hasNetLocationPermission();

@@ -66,7 +66,7 @@ public abstract class DialogFragBaseLocTracker extends DialogFragBase {
         minutesPicker.setMinValue(0);
         minutesPicker.setMaxValue(59);
 
-        // TODO is it working at all?
+        // TODO 9: is it working at all?
         if (savedInstanceState != null) {
             daysPicker.setValue(savedInstanceState.getInt(BUNDLE_DAYS_ID));
             hoursPicker.setValue(savedInstanceState.getInt(BUNDLE_HOURS_ID));

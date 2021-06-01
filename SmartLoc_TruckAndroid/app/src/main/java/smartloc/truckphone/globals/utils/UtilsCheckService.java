@@ -38,7 +38,7 @@ public class UtilsCheckService {
     }
 
 
-    // TODO do NOT throw away until self-restart-service is introduced. Uncomment then and use.
+    // TODO 9: do NOT throw away until self-restart-service is introduced. Uncomment then and use.
 //    public static boolean isServiceCreated(Class serviceClass, boolean expected,
 //                                    int delay, int interval, int maxRunTime) throws Exception {
 //        TestDelayedRunner testDelayedRunner = new TestDelayedRunner() {
@@ -48,7 +48,7 @@ public class UtilsCheckService {
 //        return testDelayedRunner.runTest(expected, delay, interval, maxRunTime);
 //    }
 
-    // TODO do NOT throw away until self-restart-service is introduced. Uncomment then and use.
+    // TODO 9: do NOT throw away until self-restart-service is introduced. Uncomment then and use.
 //    public static boolean isServiceCreated(Class serviceClass){
 //        if (UtilStatic.sameClass(serviceClass, MainServiceRemote.class))
 //            return MainServiceRemote.isCreated();
@@ -61,7 +61,7 @@ public class UtilsCheckService {
 
 
 
-    // TODO do NOT throw away until self-restart-service is introduced. Uncomment then and use.
+    // TODO 9: do NOT throw away until self-restart-service is introduced. Uncomment then and use.
 //    public static boolean isServiceStarted(Class serviceClass, boolean expected,
 //                                    int delay, int interval, int maxRunTime) throws Exception {
 //        TestDelayedRunner testDelayedRunner = new TestDelayedRunner() {
@@ -71,7 +71,7 @@ public class UtilsCheckService {
 //    }
 
 
-    // TODO do NOT throw away until self-restart-service is introduced. Uncomment then and use.
+    // TODO 9: do NOT throw away until self-restart-service is introduced. Uncomment then and use.
 //    public static boolean isServiceStarted(Class serviceClass) {
 //        if (UtilStatic.sameClass(serviceClass, MainServiceRemote.class))
 //            return MainServiceRemote.isStarted();

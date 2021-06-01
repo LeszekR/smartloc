@@ -9,7 +9,7 @@
     android:padding="@dimen/offset_small_1"
     tools:context="smartloc.truckphone.features.orders.view.ActvOrderCurrent">
 
-    <!-- TODO replace ALL dimens like ..offset.. with dimens_aliases for given density in ALL xml files-->
+    <!-- TODO 9: replace ALL dimens like ..offset.. with dimens_aliases for given density in ALL xml files-->
 
     <LinearLayout
         android:id="@+id/curr_order_but_home"

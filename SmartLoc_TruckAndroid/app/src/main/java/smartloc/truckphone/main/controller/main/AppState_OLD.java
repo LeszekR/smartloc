@@ -105,7 +105,7 @@
 //
 //
 //    public ProblemArr checkForTracking() {
-//        // TODO here we must check also if tracking is enabled
+//        // TODO 9: here we must check also if tracking is enabled
 //
 //        ProblemArr problems = new ProblemArr();
 //        if (!permissions.hasGpsPermissions() && !permissions.hasNetLocationPermission())

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <!-- TODO define all aliases for all densities (many are not defined for densities now) -->
+    <!-- TODO 9: define all aliases for all densities (many are not defined for densities now) -->
 
     <!--ACTIVITY MAIN-->
     <!--.............................................................-->

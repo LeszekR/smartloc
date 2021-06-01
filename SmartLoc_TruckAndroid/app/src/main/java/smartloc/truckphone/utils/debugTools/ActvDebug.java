@@ -62,7 +62,7 @@ public class ActvDebug extends BaseActivity {
     @Inject protected UtilsTime utilsTime;
     @Inject protected Dialogs dialogs;
     @Inject protected Notifications notifications;
-    // TODO create Dagger Module providing Lazy<HttpsTester>
+    // TODO 9: create Dagger Module providing Lazy<HttpsTester>
     @Inject Lazy<HttpsTester> httpsTesterLazy;
 
 
@@ -78,7 +78,7 @@ public class ActvDebug extends BaseActivity {
         ((Main) getApplicationContext()).appGraph.inject(this);
         super.onCreate(savedInstanceState);
 
-        // TODO remove this line as soon as Info is actually used in any class - this line
+        // TODO 9: remove this line as soon as Info is actually used in any class - this line
         //  only creates Info for ActvDebug not to crash on locTrackerStart()
         //  This is due to circular deps between info and several other classes which are only
         //  set in Info constructor - maybe better solution is possible?

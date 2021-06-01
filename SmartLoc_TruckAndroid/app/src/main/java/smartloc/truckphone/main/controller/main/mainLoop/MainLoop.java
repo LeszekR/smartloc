@@ -132,7 +132,7 @@ public class MainLoop extends TaskRunner<Void> {
                 this::authentication,
                 false);
 
-        // TODO is it possible that checking authentication hangs indefinitely? should it be stopped
+        // TODO 9: is it possible that checking authentication hangs indefinitely? should it be stopped
         //  then? Or is it sufficient that it only runs when there is network and firebase token is empty?
         //  Check, correct if should.
 
@@ -187,7 +187,7 @@ public class MainLoop extends TaskRunner<Void> {
         addPermanentTask(
                 EMainTask.TRY_SEND_ROUTE_VIA_NETWORK,
                 config.INTERVAL_TRY_SEND_ROUTE_VIA_NETWORK,
-                // TODO add success checker, then on fail will try every minute until success
+                // TODO 9: add success checker, then on fail will try every minute until success
                 null,
                 this::trySendRouteViaNetwork);
 
@@ -243,7 +243,7 @@ public class MainLoop extends TaskRunner<Void> {
         // TODO 0: - tidy up the mess with requirements categories - what where should be checked
         reqsProblems = appState.checkRequirementsBase();
 
-        // TODO if reqsProblems prevent the rest of tasks from running - stop running remaining tasks here
+        // TODO 9: if reqsProblems prevent the rest of tasks from running - stop running remaining tasks here
         serverProblems = appState.checkForServer();
         trackProblems = appState.checkForTracking();
 
@@ -280,7 +280,7 @@ public class MainLoop extends TaskRunner<Void> {
 
     private void slowDownCheckReqs() {
         // reqsProblems ...
-        // TODO only check problems still not checked in checkRequirements
+        // TODO 9: only check problems still not checked in checkRequirements
 //        serverProblems = ...
         // TODO: restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "slowDownCheckReqs", TAG);
     }
@@ -308,7 +308,7 @@ public class MainLoop extends TaskRunner<Void> {
     private void checkTracking() {
         // reqsProblems ...
         // serverProblems ...
-        // TODO only check problems still not checked in checkRequirements, checkServer
+        // TODO 9: only check problems still not checked in checkRequirements, checkServer
 //        trackProblems = ...
         // TODO: restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "checkTracking", TAG);
     }
@@ -343,7 +343,7 @@ public class MainLoop extends TaskRunner<Void> {
      */
     // ...........................................................................
     private void trySendNow() {
-        // TODO if async send failed and packets are returned to Storage - immediately enable this LoopTask
+        // TODO 9: if async send failed and packets are returned to Storage - immediately enable this LoopTask
         //  or it will NOT be repeated in spite of send failure (this nextRunSetter task should
         //  have 1 rep and while AsyncTask is waiting for http MainLoop may receive
         //  (ILoopTaskSuccessChecker) MainLoop.hasSuccess() = true, what will disableAutoActivation this task. Then
@@ -352,7 +352,7 @@ public class MainLoop extends TaskRunner<Void> {
     }
 
     private void trySendRouteViaNetwork() {
-        // TODO if async send failed and packets are returned to Storage - immediately enable this LoopTask
+        // TODO 9: if async send failed and packets are returned to Storage - immediately enable this LoopTask
         //  or it will NOT be repeated in spite of send failure (this nextRunSetter task should
         //  have 1 rep and while AsyncTask is waiting for http MainLoop may receive
         //  (ILoopTaskSuccessChecker) MainLoop.hasSuccess() = true, what will disableAutoActivation this task. Then
@@ -365,12 +365,12 @@ public class MainLoop extends TaskRunner<Void> {
     }
 
     private void sendOldPacketsNow() {
-        // TODO if async send failed and packets are returned to Storage - immediately enable this LoopTask
+        // TODO 9: if async send failed and packets are returned to Storage - immediately enable this LoopTask
         //  or it will NOT be repeated in spite of send failure (this nextRunSetter task should
         //  have 1 rep and while AsyncTask is waiting for http MainLoop may receive
         //  (ILoopTaskSuccessChecker) MainLoop.hasSuccess() = true, what will disableAutoActivation this task. Then
         //  when http response returns with failure the task may be already disabled.
-        // TODO make sure once sent Sender will return hasSuccess=true regardless of any new packets added to send
+        // TODO 9: make sure once sent Sender will return hasSuccess=true regardless of any new packets added to send
         // TODO: restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "sendOldPacketsNow", TAG);
     }
 
@@ -379,15 +379,19 @@ public class MainLoop extends TaskRunner<Void> {
      * REMINDERS
      */
     // ...........................................................................
-    // TODO 0: test UiAutomator: when all reminders inactive, and activate some,
-    //  - reminders are shown immediately
-    //  - with set of newProblems passed here
-    //  - EMainTask.REMINDER interval is initially short
-    //  - EMainTask.REMINDER interval becomes long (1 hr) after first show of DialogFrag_Problems
-    //  - if other problemArr Reminder dialog is in Dialogs.dialogQueue then it is dropped and never shows, instead new problems show
+    // TODO 0: test UiAutomator: when reminders disabled, and now enabled with some problems:
+    //  - reminders are immediately scheduled at the end of dialogQueue (with empty queue - shown immediately)
+    //  - with current problems
+    //  - EMainTask.REMINDER interval is initially short (test with app not visible or other dialog on top)
+    //  - EMainTask.REMINDER interval becomes long (1 hr) after first show of Reminders dialog (show app / close other dialog)
+    //  - MainLoop: next call to show reminders + no new problems => shows only after reminders-interval
+    //  - MainLoop: next call to show reminders + some problems fixed => shows only after reminders-interval
+    //  - MainLoop: next call to show reminders + has new problems => shows immediately
+    //  - MainLoop: subsequent calls have reduced number of problems until zero => at next reminders-interval does not show at all
+
     // TODO 0: test UiAutomator:
-    //  - when app visible - should show + return success + slow down reminders LoopTask in MainLoop
-    //  - when app not visible - should not show + return no success + speed up LoopTask in MainLoop
+    //  - when app visible - should show (+ return success) + slow down reminders LoopTask in MainLoop
+    //  - when app not visible - should not show (+ return no success) + speed up LoopTask in MainLoop
     private void reminder() {
         // reminderProblems have just been checked in checkRequirements - we just pass the
         // ProblemArr here to save resources and not repeat the check

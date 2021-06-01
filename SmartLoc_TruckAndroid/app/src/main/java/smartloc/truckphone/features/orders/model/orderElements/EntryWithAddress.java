@@ -31,7 +31,7 @@ public abstract class EntryWithAddress extends Entry {
     @Getter private final float latitude;
     @Getter private final float longitude;
 
-    // TODO replace this mock with true, tested implementation - for now this is only a patch to get
+    // TODO 9: replace this mock with true, tested implementation - for now this is only a patch to get
     //  DaggerAppGraph created
     @Inject
     protected OrderUIUtility orderUIUtility;
@@ -140,7 +140,7 @@ public abstract class EntryWithAddress extends Entry {
     }
 
 
-    // TODO replace with proper Fragment - ?
+    // TODO 9: replace with proper Fragment - ?
     public void addLatLongBox(StringBuilder sb, float latitude, float longitude, boolean hidden) {
         sb.append("<div style='background-color: lightgray; border: 1px solid gray; margin: 10px;'>");
         {

@@ -42,7 +42,7 @@ public enum EProdException implements IException {
     PACKET_STRING_NO_PAYLOAD("No payload in packet string"),
     UNKNOWN_PERMISSION_REQUIREMENT ("Permission is not supported by the app - should it? be"),
 
-    // TODO remove all redundant values - but only after full implementation of self-restart-service
+    // TODO 9: remove all redundant values - but only after full implementation of self-restart-service
     SERVICE_MULTI_INSTANCES("MULTIPLE INSTANCES OF SERVICE FOUND"),
     INTENT_WITH_NO_EXTRAS("INTENT HAS NO EXTRAS"),
     SERVICE_HAS_NOT_STARTED("Service has not started"),

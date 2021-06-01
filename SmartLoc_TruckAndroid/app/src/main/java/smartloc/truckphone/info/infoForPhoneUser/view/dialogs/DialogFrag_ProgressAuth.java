@@ -68,7 +68,7 @@ public class DialogFrag_ProgressAuth extends DialogFragBase {
 
     @Override
     protected void prepViewCustom(@NotNull View view, Bundle savedInstanceState) {
-        // TODO control icons and progress-bars from outside in line with actual progress of authentication process
+        // TODO 9: control icons and progress-bars from outside in line with actual progress of authentication process
         //  => ? bind both widgets - Firebase and Password - with LiveData controlled by AuthenticationChecker
         //  or by appState.hasPassword() and appState.hasFirebase()
 

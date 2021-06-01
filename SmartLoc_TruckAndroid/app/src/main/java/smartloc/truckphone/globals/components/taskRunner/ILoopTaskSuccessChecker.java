@@ -5,7 +5,7 @@ import smartloc.truckphone.features.tracking.controller.LocTracker;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerPositionedWaitingRoom;
 
 
-// TODO correct the docs moved here from TaskRunner
+// TODO 9: correct the docs moved here from TaskRunner
 /**
  * Necessary to properly adjust <tt>interval</tt> if given {@link TaskRunner} implementation runs
  * any non-permament {@link LoopTask}s that do not automatically disableAutoActivation (check out Example below).

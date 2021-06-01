@@ -15,7 +15,7 @@
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
 
-    <!--    &lt;!&ndash; TODO remove if not necessary after tests&ndash;&gt;-->
+    <!--    TODO 9: remove if not necessary after tests -->
     <!--    <uses-permission android:name="android.permission.KILL_BACKGROUND_PROCESSES" />-->
 
     <supports-screens

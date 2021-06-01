@@ -106,7 +106,7 @@ public class SchedulerPositionedWaitingRoom implements ILoopTaskSuccessChecker {
                 schedulePacket(packet, location);
         }
 
-        // TODO move sending Packets with Positions to other thread ?
+        // TODO 9: move sending Packets with Positions to other thread ?
         sender.trySendScheduledPackets();
     }
 

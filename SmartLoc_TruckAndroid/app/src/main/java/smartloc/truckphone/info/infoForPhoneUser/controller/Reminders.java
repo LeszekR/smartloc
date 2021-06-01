@@ -61,13 +61,6 @@ public class Reminders implements ILoopTaskSuccessChecker {
         return problems.missesElementFrom(newProblems);
     }
 
-    // TODO 0: INFO test MainLoop REMINDER task
-    //  - MainLoop: first call to show reminders => shows immediately
-    //  - MainLoop: next call to show reminders + no new problems => shows only after reminders-interval
-    //  - MainLoop: next call to show reminders + some problems fixed => shows only after reminders-interval
-    //  - MainLoop: next call to show reminders + has new problems => shows immediately
-    //  - MainLoop: subsequent calls have reduced number of problems until zero => at next reminders-interval does not show at all
-
 
     public void notifCheckShowReminders() {
         final ProblemArr problems = appState.checkRequirementsBase();

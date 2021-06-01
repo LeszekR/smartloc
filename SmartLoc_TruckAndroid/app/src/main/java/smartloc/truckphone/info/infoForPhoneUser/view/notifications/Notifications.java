@@ -238,7 +238,7 @@ public class Notifications {
      * SPECIFIC NOTIFICATION SHOW / CANCEL CALLS
      */
     // =============================================================================================
-    // TODO create notification for foreground service SmartLoc use FLAG_FOREGROUND_SERVICE
+    // TODO 9: create notification for foreground service SmartLoc use FLAG_FOREGROUND_SERVICE
 
     /** REQUIREMENTS (REMINDERS) */
     public void showAskReminders() {

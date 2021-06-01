@@ -49,7 +49,7 @@ public class UtilsTime {
     }
 
 //    public long longCurrTime() {
-//        // TODO implement it PROPERLY
+//        // TODO 9: implement it PROPERLY
 //        return Calendar.getInstance().getTimeInMillis() / 1000;
 //    }
 
@@ -58,7 +58,7 @@ public class UtilsTime {
 //    }
 
 //    public Date longToTime(long lDate) {
-//        // TODO implement it
+//        // TODO 9: implement it
 //        // TODO: restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, TAG);
 //    }
 

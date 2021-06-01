@@ -128,7 +128,7 @@ public class LocTracker extends TaskRunner<Location> {
     protected ProblemArr checkProblems() {
         ProblemArr problems = appState.checkForTracking();
         String title = main.getString(R.string.info_title_tracking);
-        // TODO MOCK implementation! restore impl without first arg~!
+        // TODO 9: MOCK implementation! restore impl without first arg~!
         info.askTrackingUpdateStatus(title, problems, false);
 //        info.askTrackingUpdateStatus(title, problems, false);
         return problems;
@@ -304,7 +304,7 @@ public class LocTracker extends TaskRunner<Location> {
      * @param fastTrackDuration time in s for which server asked for tracking to keep fast frequency
      */
     public void speedUpTracking(long fastTrackDuration) {
-        // TODO check units!!  ms mixed with s ?? with min??
+        // TODO 9: check units!!  ms mixed with s ?? with min??
         long extension = Math.min(fastTrackDuration, config.TRACK_FAST_MAX_DURATION);
         long endTime = timeMillisNow() + extension; // TODO? extension * 1000 ? ... * 3600000 ?
         locStorage.setTimeEndFastTracking(endTime);

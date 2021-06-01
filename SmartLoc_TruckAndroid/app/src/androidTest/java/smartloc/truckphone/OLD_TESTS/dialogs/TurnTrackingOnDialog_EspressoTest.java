@@ -34,7 +34,7 @@ import static androidx.test.platform.app.InstrumentationRegistry.getInstrumentat
 @RunWith(AndroidJUnit4.class)
 public class TurnTrackingOnDialog_EspressoTest {
 
-    // TODO TEST: fix, restore or remove OLD TEST
+    // TODO 9: TEST: fix, restore or remove OLD TEST
 
     private static final Long trackingDelay = System.currentTimeMillis() + 1000 * 60 * 300;
 
@@ -90,11 +90,11 @@ public class TurnTrackingOnDialog_EspressoTest {
     //    @Test public void shouldLeaveAutoActivateTimeUnchanged() {
 //        onView(withId(R.id.dialog_negative_button))
 //                .perform(click());
-//        //TODO finish tests of the dialog
+//        //TODO 9: finish tests of the dialog
 //
 //    }
 
-    // TODO - tests
+    // TODO 9: - tests
     // With
     //-	tracking is off
     //-	click turn tracking on

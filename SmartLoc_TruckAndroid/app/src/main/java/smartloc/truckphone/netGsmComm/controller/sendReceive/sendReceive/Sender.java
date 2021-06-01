@@ -76,9 +76,9 @@ public class Sender implements ILoopTaskSuccessChecker {
     // =============================================================================================
     @Override
     public boolean hasSuccess(IELoopTask id) {
-        // TODO return true if SEND_OLD_PACKETS was successful - all old packets have been sent
+        // TODO 9: return true if SEND_OLD_PACKETS was successful - all old packets have been sent
         // TODO: restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, TAG);
-        // TODO remove temp stub!
+        // TODO 9: remove temp stub!
         return false;
     }
 
@@ -165,7 +165,7 @@ public class Sender implements ILoopTaskSuccessChecker {
         if (allPacketsNotBeingSent.isEmpty())
             return;
 
-//        // TODO usunąć logi po testach
+//        // TODO 9: usunąć logi po testach
 //        MyLog.d(TAG, "******************************");
 //        DebugSettings.logAllPacketsInList(packetsToSend, true);
 //        DebugSettings.logAllPacketsInList(allPacketsNotBeingSent, true);

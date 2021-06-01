@@ -62,7 +62,7 @@ public class Main extends Application implements Application.ActivityLifecycleCa
     @Getter private static Main mainContext;
 
 
-//    // TODO make test of it!
+//    // TODO 9: make test of it!
 //    /**
 //     * <tt>Service</tt> of this <tt>Class</tt> will be automatically started by <tt>RestartBroadcastReceiver</tt>
 //     * in case it receives one of OS-sent intents:
@@ -170,7 +170,7 @@ public class Main extends Application implements Application.ActivityLifecycleCa
             dialogs.showRestoredDialog();
         }
 
-        // TODO do NOT remove, uncomment and refactor or remove while implementing new check-permissions-etc
+        // TODO 9: do NOT remove, uncomment and refactor or remove while implementing new check-permissions-etc
         // Permissions, RODO, phone No and Google are checked regularly in Main.triggerUpdateOfEverything()
         // but in case an activity is resumed between that loop cycles here they are additionally
         // checked the moment the activity resumes.
@@ -178,7 +178,7 @@ public class Main extends Application implements Application.ActivityLifecycleCa
         // waitForPermissions and waitForInput prevent multi-calls to associated UI windows.
 //        if (waitPermisRodoPhoneGoogle()) return;
 
-        // TODO do NOT remove, uncomment and refactor or remove while implementing new server-status monitor and presentation
+        // TODO 9: do NOT remove, uncomment and refactor or remove while implementing new server-status monitor and presentation
 //        showLastNetworkError(activity);
     }
 
@@ -219,7 +219,7 @@ public class Main extends Application implements Application.ActivityLifecycleCa
 //        startUpdateTimerLoop();
     }
 
-    // TODO do NOT remove, uncomment and refactor or remove while implementing new server-status monitor and presentation
+    // TODO 9: do NOT remove, uncomment and refactor or remove while implementing new server-status monitor and presentation
 //    private void showLastNetworkError(Activity activity) {
 //        LastNetworkRequestStatus lastNetworkRequestStatus = reqsStorage.getLastNetworkRequestStatus();
 //
@@ -425,7 +425,7 @@ public class Main extends Application implements Application.ActivityLifecycleCa
         // STILL not all PERMISSIONS accepted, asking for them is still allowed
         // .............................................................
         else if (!baseActivity.isDontAskAgainChecked())
-            // TODO this is only TEMPORARY MOCK! the params here must be set properly in MainLoop
+            // TODO 9: this is only TEMPORARY MOCK! the params here must be set properly in MainLoop
             dialogs.askPermissionsAll();
     }
 
@@ -490,7 +490,7 @@ public class Main extends Application implements Application.ActivityLifecycleCa
         }
         //=======================================================================
 
-        // TODO - remove System.exit(1) ?
+        // TODO 9: - remove System.exit(1) ?
         System.exit(1);
     }
 }

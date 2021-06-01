@@ -129,7 +129,7 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
         viewWithTextId(R.string.dialog_auth_firebase_id).check(isShowing());
         viewWithTextId(R.string.dialog_auth_password).check(isShowing());
 
-        // TODO adjust when icons and progressbars get bound with actual state of auth
+        // TODO 9: adjust when icons and progressbars get bound with actual state of auth
         viewWithId(R.id.auth_firebase_icon).check(isShowing());
         viewWithId(R.id.auth_password_progressbar).check(isShowing());
 
@@ -588,7 +588,7 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
         reqsStorage.setPhoneCountryName(null);
 
         phoneNo = "555666888";
-        // TODO test askPhoneNo and other dialogs in UiAutomator for situation when some external
+        // TODO 9: test askPhoneNo and other dialogs in UiAutomator for situation when some external
         //  action pushed SmartLoc to background - what happens when it comes back to front (sms,
         //  phone call, switching to other app, locking the phone, etc)
         doNothing().when(mockMain).exitNoLocationSave();

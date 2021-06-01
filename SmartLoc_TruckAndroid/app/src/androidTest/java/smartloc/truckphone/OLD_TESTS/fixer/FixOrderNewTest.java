@@ -33,7 +33,7 @@ import static smartloc.truckphone.utils.InstrTestUtils.waitTime;
 @SdkSuppress(minSdkVersion = 18)
 public class FixOrderNewTest {
 
-    // TODO TEST: fix, restore or remove OLD TEST
+    // TODO 9: TEST: fix, restore or remove OLD TEST
 
     private UiDevice device;
 

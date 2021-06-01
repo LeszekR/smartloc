@@ -12,7 +12,7 @@
 //
 //import static org.junit.Assert.assertEquals;
 //
-//// TODO remove class after solving 'final' update for tests
+//// TODO 9: remove class after solving 'final' update for tests
 //@RunWith(RobolectricTestRunner.class)
 //@FixMethodOrder(MethodSorters.NAME_ASCENDING)
 //public class FinalOverrideTry {

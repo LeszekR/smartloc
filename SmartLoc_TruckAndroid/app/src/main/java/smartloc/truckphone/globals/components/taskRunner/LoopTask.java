@@ -110,7 +110,7 @@ public abstract class LoopTask {
      * <tt>nReps</tt> or they will run forever (e.g. <tt>Reminders</tt> must call <tt>setTaskNextRun()</tt>
      * in its <tt>onStart()</tt> callback).
      */
-    // TODO make sure REMINDERS call mainLoop.setTaskNextRun() in its onStart()
+    // TODO 9: make sure REMINDERS call mainLoop.setTaskNextRun() in its onStart()
     @Nullable
     public final ILoopTaskSuccessChecker nextRunSetter;
 
@@ -196,9 +196,9 @@ public abstract class LoopTask {
         this.interval = interval;
     }
 
-    // TODO make nextTimeRun independent of TimeZone
+    // TODO 9: make nextTimeRun independent of TimeZone
     public void setTimeNextRun(long timeNextRun) {
-        // TODO uncomment this if long-interval tasks are to run approx at time calculated with full
+        // TODO 9: uncomment this if long-interval tasks are to run approx at time calculated with full
         //  interval. Otherwise, when loopInterval is shorter, they will always be called one
         //  loopInerval earlier - since they will be called once they fall into interval-window, and
         //  since every runAllTasks() takes a chunk of time, when their time comes close their

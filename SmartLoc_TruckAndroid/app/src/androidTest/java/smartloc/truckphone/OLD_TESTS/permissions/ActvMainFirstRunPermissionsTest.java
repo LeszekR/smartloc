@@ -37,13 +37,13 @@ import static smartloc.truckphone.utils.InstrTestUtils.waitTime;
 @SdkSuppress(minSdkVersion = 18)
 public class ActvMainFirstRunPermissionsTest {
 
-    // TODO TEST: fix, restore or remove OLD TEST
+    // TODO 9: TEST: fix, restore or remove OLD TEST
 
     private UiDevice device;
 
     Context context = getInstrumentation().getContext();
 
-    // TODO for testing all scenarions of permissions granted / denied / don't ask again with Espresso
+    // TODO 9: for testing all scenarions of permissions granted / denied / don't ask again with Espresso
     //  and UiAutomator you may want to use this approach or make sure the one used already is as good as that:
     //  source: https://blog.egorand.me/testing-runtime-permissions-lessons-learned/
 

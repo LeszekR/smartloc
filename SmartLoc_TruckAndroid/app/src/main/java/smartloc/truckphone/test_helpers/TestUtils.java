@@ -40,7 +40,7 @@ public class TestUtils {
                 0, 10000, 200, true,
                 MainServiceLoc_DESTROY);
         // ........................................................
-        // TODO do NOT throw away until self-restart-service is introduced. Uncomment then and use.
+        // TODO 9: do NOT throw away until self-restart-service is introduced. Uncomment then and use.
 //        ServiceRunStatusSwitch.deactivateService(context, serviceClass);
         context.stopService(new Intent(context, serviceClass));
         // ........................................................
@@ -119,7 +119,7 @@ public class TestUtils {
      *               that time it did not happen the method will return even if Android actually
      *               tries to kill the service it the next moment.
      */
-    // TODO make test of it!!
+    // TODO 9: make test of it!!
     public static void waitIfAndroidKilledService(EWaiter waiter, int delay) {
         UtilStatic.logNamePid(TAG, "[[ WAIT for ANDROID SERVICE-KILL ]]");
 

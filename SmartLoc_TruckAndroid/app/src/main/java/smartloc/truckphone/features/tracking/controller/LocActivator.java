@@ -79,7 +79,7 @@ public class LocActivator {
         locTracker.startTaskLoop(problems);
         eventReport.sendEventPosition(EEventReport.TRACKING_ON);
 
-        // TODO only mock args!! - replace with proper ones
+        // TODO 9: only mock args!! - replace with proper ones
         info.askTrackingUpdateStatus("", null, false);
     }
 
@@ -89,14 +89,14 @@ public class LocActivator {
         mainLoop.enableTaskSingleRun(EMainTask.AUTOSTART_TRACKING, false, false);
         eventReport.sendEventPosition(EEventReport.TRACKING_OFF);
 
-        // TODO only mock args!! - replace with proper ones
+        // TODO 9: only mock args!! - replace with proper ones
         info.askTrackingUpdateStatus("", null, false);
     }
 
 //    /** Starts tracking if the period of waiting expired. */
 //    public void update() {
 //
-//        // TODO rebuild / remove class with new implementation
+//        // TODO 9: rebuild / remove class with new implementation
 //        if  (true) return;
 //
 //        Date activateDate = locStorage.getTrackingAutoActivateDate();
@@ -141,7 +141,7 @@ public class LocActivator {
 //            + minutes * 60 * 1000
 //            );
 //
-//        // TODO make it WORK - now only temp mock/fix/totally untested, necessary for LocTrackerStop Dialog
+//        // TODO 9: make it WORK - now only temp mock/fix/totally untested, necessary for LocTrackerStop Dialog
 //        locStorage.setTrackingAutoDeactivatorDate(activateDate);
 //    }
 
@@ -208,7 +208,9 @@ public class LocActivator {
 
         final Task<LocationSettingsResponse> task = client.checkLocationSettings(request);
 
-        // TODO 0: test toggle GPS changes color of ActvMain toggle-tracking button
+        // TODO 0: test
+        //  - toggle GPS changes color of ActvMain toggle-tracking button
+        //  - with some dialog in dialogQueue the dialog is shown immediately after askGpsOn dialog
         task.addOnSuccessListener(
                 actvMain,
                 locationSettingsResponse -> {

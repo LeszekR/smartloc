@@ -43,7 +43,7 @@ public enum EProblem {
             R.string.problem_tracking_off_notif_text,
             CHANNEL_ID_TRACKING),
 
-    // TODO does it bring any value above TRACKING_OFF? If not - remove it
+    // TODO 9: does it bring any value above TRACKING_OFF? If not - remove it
     ORDER_ON_TRACKING_OFF(
             R.string.problem_order_on_tracking_off_dialog,
             R.string.problem_order_on_tracking_off_remind,
@@ -59,7 +59,7 @@ public enum EProblem {
             CHANNEL_ID_TRACKING
     ),
 
-    // TODO does it bring any value above GPS_OFF? If not - remove it
+    // TODO 9: does it bring any value above GPS_OFF? If not - remove it
     SWITCH_TO_GPS(
             R.string.problem_switch_to_gps_dialog,
             R.string.problem_switch_to_gps_remind,

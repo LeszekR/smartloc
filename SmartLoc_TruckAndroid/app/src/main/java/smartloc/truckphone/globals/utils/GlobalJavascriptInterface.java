@@ -74,7 +74,7 @@ public class GlobalJavascriptInterface {
 
     @JavascriptInterface
     public void setOrderAsRead(String orderID) {
-        // TODO pass correct time-span to getOrdersAll() - now it is mocked only
+        // TODO 9: pass correct time-span to getOrdersAll() - now it is mocked only
         Set<Order> orders = ordersStorage.getOrdersAll(0, utilsTime.nowMillis());
 
         for (Order order : orders) {

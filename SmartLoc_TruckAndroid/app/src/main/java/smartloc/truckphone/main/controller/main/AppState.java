@@ -191,7 +191,7 @@ public class AppState {
     }
 
 
-    // TODO finish when all atomic app-state methods are ready so can be used here
+    // TODO 9: finish when all atomic app-state methods are ready so can be used here
     // // (marker for Excel filter only) {
     //     ...follow sheet "app_state" here;
     //     Enum dialogType {Sender_DLG, Server_DLG, Tracking_DLG, …};
@@ -316,7 +316,7 @@ public class AppState {
      * Checks problems that prevent saving files - necessary to save pic received in a message
      */
     // ---------------------------------------------------------------------------------------------
-    // TODO test checkForNetwork
+    // TODO 9: test checkForNetwork
     @Nullable
     public ProblemArr checkForNetwork() {
         return checkForFeature(REQUIREMENTS_NETWORK);
@@ -502,7 +502,7 @@ public class AppState {
                 return !isGpsOn();
 
             case SWITCH_TO_GPS:
-                // TODO verify whether this case is correct - check with blueprint while implementing
+                // TODO 9: verify whether this case is correct - check with blueprint while implementing
                 return isTrackingOn() && !isGpsOn();
 
 
@@ -611,7 +611,7 @@ public class AppState {
     }
 
     public boolean isCurrentOrderVisible(int id) {
-        // TODO add check for id of the visible order - for now only temporarily it is NOT checked
+        // TODO 9: add check for id of the visible order - for now only temporarily it is NOT checked
         return visibilityChecker.isActivityVisible(ActvOrderCurrent.class);
     }
 
@@ -701,7 +701,7 @@ public class AppState {
     }
 
     // DOMINIK ...............................
-    // TODO verify if still needed and where - refactor if not
+    // TODO 9: verify if still needed and where - refactor if not
     public boolean hasFreshLocationRequest() {
         for (PacketToServer packet : locStorage.getPacketsWaitingForPosition())
             if (packet.getEPacketToServer().equals(POSITION_REPORT))
@@ -755,7 +755,7 @@ public class AppState {
     }
 
     // DOMINIK .................................
-    // TODO  USE IT wherever net is required (or make sure checking for roaming is NOT required or)
+    // TODO 9:  USE IT wherever net is required (or make sure checking for roaming is NOT required or)
     public boolean isRoamingEnabled(final Context context) {
         try {
             if (Build.VERSION.SDK_INT < 17)
@@ -766,7 +766,7 @@ public class AppState {
         }
     }
 
-    // TODO  USE IT wherever net is required (or make sure checking for roaming is NOT required or)
+    // TODO 9:  USE IT wherever net is required (or make sure checking for roaming is NOT required or)
     public boolean isNetworkConnected() {
         NetworkInfo netInfo = connectivityManager.getActiveNetworkInfo();
         return netInfo != null && netInfo.isConnected();
@@ -813,7 +813,7 @@ public class AppState {
         return permissions.isPermissionGranted(permission);
     }
 
-    // TODO test hasPermissionsAll
+    // TODO 9: test hasPermissionsAll
     public boolean hasPermissionsAll() {
         return !hasProblem(PERMISSIONS_ANY_OFF);
     }

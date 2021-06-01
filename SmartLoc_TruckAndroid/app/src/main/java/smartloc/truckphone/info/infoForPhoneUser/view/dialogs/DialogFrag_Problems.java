@@ -93,7 +93,7 @@ public class DialogFrag_Problems extends DialogFragBase {
 
     @Override
     public boolean dropWaitingBrothers() {
-        // TODO verify - practice may show which is better for the user: drop waiting
+        // TODO 9: verify - practice may show which is better for the user: drop waiting
         //  brothers (DialogFrag_Problems objects with the same message) when:
         //  - all problems of this dialog have been fixed; in such a case when problems are not
         //  solved this dialog will show many times in a row (if scheduled multiple times).

@@ -63,7 +63,7 @@ public class SendStorage extends StorageBase {
     // }
 
 
-    // TODO old version ..... leave as is, or replace, or remove
+    // TODO 9: old version ..... leave as is, or replace, or remove
     private int peekAtNextInternalPacketID() {
         return readInt(ESendStorage.NEXT_INTERNAL_PACKET_ID, 0);
     }

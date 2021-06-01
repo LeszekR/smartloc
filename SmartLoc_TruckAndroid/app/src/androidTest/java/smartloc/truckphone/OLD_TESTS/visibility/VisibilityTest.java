@@ -33,7 +33,7 @@
 //@SdkSuppress(minSdkVersion = 18)
 //public class VisibilityTest {
 
-// TODO TEST: fix, restore or remove OLD TEST
+// TODO 9: TEST: fix, restore or remove OLD TEST
 //
 //    private static final String PACKAGE_NAME = "smartloc.truckphone";
 //    private static final String PREFERENCES_NAME = "smartloc.truckphone";

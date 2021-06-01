@@ -49,7 +49,7 @@ import static smartloc.truckphone.utils.InstrTestUtils.waitTime;
 @MediumTest
 public class PhoneNoDialog_AutomatorTest {
 
-    // TODO TEST: fix, restore or remove OLD TEST
+    // TODO 9: TEST: fix, restore or remove OLD TEST
 
     private static final String PHONE_NUMBER = "536171969";
     private static final String COUNTRY_SYMBOL = "IT";

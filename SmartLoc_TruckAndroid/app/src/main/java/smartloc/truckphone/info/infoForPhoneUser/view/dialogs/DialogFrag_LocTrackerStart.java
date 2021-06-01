@@ -50,9 +50,9 @@ public class DialogFrag_LocTrackerStart extends DialogFragBaseLocTracker {
     private void butStartNowOnClick() {
         locActivator.askGpsOn();
         locActivator.disableAutoActivation();
-        // TODO make sure passing null here is in line with app docs
+        // TODO 9: make sure passing null here is in line with app docs
         locActivator.enableTracking(null);
-        // TODO make sure the event should not be sent by LocActivator
+        // TODO 9: make sure the event should not be sent by LocActivator
 //        eventReport.sendEventPosition(EEventReport.TRACKING_ON);
     }
 

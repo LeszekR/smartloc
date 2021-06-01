@@ -25,7 +25,7 @@ import smartloc.truckphone.netGsmComm.model.packet.PacketToServer;
 @Singleton
 public class DebugSettings {
 
-    // TODO preferably - remove DEBUG_SETTINGS from everywhere here after tests
+    // TODO 9: preferably - remove DEBUG_SETTINGS from everywhere here after tests
 
     private final String TAG = getClass().getSimpleName();
 

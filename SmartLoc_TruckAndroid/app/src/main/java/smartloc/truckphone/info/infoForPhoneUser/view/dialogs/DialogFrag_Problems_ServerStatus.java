@@ -45,7 +45,7 @@ public class DialogFrag_Problems_ServerStatus extends DialogFrag_Problems {
         if (appState.isServerLongOut() || DebugSettings.SERVER_LONG_OUT > 0) {
             Long timeServerLost = reqsStorage.getTimeServerLost();
 
-            // TODO remove this after tests
+            // TODO 9: remove this after tests
             if (DebugSettings.SERVER_LONG_OUT > 0) timeServerLost = DebugSettings.SERVER_LONG_OUT;
 
             String timeElapsed = utilsTime.stringRoundDaysHrsMinutes(timeServerLost);

@@ -78,7 +78,7 @@ public abstract class WaitingThread extends Thread {
     public boolean threadJoin() {
         try {
             join();
-            // TODO remove after tests
+            // TODO 9: remove after tests
             System.out.println("WaitingThread join: " + getTimeMs());
         } catch (InterruptedException e) {
             e.printStackTrace();
@@ -109,7 +109,7 @@ public abstract class WaitingThread extends Thread {
      *
      * @return Returns value returned by <code>threadJoin()</code>.
      */
-    // TODO make test of blockAndJustWait
+    // TODO 9: make test of blockAndJustWait
     public boolean blockAndJustWait(boolean throwOnFail) {
         setThrowOnFail(throwOnFail);
         start();

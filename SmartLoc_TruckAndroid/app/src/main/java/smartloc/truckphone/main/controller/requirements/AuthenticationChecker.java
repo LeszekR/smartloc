@@ -99,7 +99,7 @@ public class AuthenticationChecker {
             if (reqsStorage.getPhoneNo() == null)
                 return;
 
-            // TODO why do we keep asking new firebaseId here? How can we detect our id is stale and
+            // TODO 9: why do we keep asking new firebaseId here? How can we detect our id is stale and
             //  only request new one then?
             String firebaseId = rawReceiverPush.getCurrentFirebaseInstanceId();
 
