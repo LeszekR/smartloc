@@ -80,17 +80,24 @@ public class RemindersTest extends TestBaseUiAuto {
 
         // APP VISIBLE
         launchApp();
-        problems.clear();
 
         // ...........................................................
         //  with app visible + problems == NULL
-        //      + doesn't show
+        //      + shows ok message
         //      + hasSuccess() returns true
         //      + saves newProblems == null
+        problems.clear();
+        appStateSpy.prepProblems(problems);
         reqsStorage.setReminders(null);
+
         reminders.showReminders(problems, false);
+
         viewWithTextId(R.string.dialog_reminders_with_problems).check(doesNotExist());
+        viewWithTextId(R.string.dialog_reminders_ok).check(isShowing());
         assertNull(reqsStorage.getReminders());
+        viewWithTextId(R.string.dialog_button_ok).perform(click());
+        viewWithTextId(R.string.dialog_reminders_ok).check(doesNotExist());
+
 
         // ...........................................................
         //  with app visible + problems != null
@@ -101,6 +108,7 @@ public class RemindersTest extends TestBaseUiAuto {
         problems.add(EProblem.FIREBASE_MISSING);
         problems.add(EProblem.ORDER_ON_TRACKING_OFF);
         problems.add(EProblem.PASSWORD_MISSING);
+        appStateSpy.prepProblems(problems);
         reqsStorage.setReminders(null);
         String remindersStr = problems.convertToString();
 
@@ -109,7 +117,6 @@ public class RemindersTest extends TestBaseUiAuto {
         viewWithTextId(R.string.dialog_reminders_with_problems).check(isShowing());
         assertTrue(reminders.hasSuccess(EMainTask.REMINDERS));
         assertEquals(problems.convertToString(), reqsStorage.getReminders());
-        viewWithTextId(R.string.dialog_button_cancel);
 
         // APP NOT VISIBLE
         device.pressHome();
@@ -124,6 +131,7 @@ public class RemindersTest extends TestBaseUiAuto {
         problems.add(EProblem.SERVER_OUT);
         problems.add(EProblem.ORDER_ON_TRACKING_OFF);
         problems.add(EProblem.PASSWORD_MISSING);
+        appStateSpy.prepProblems(problems);
 
         reminders.showReminders(problems, false);
 
@@ -138,6 +146,7 @@ public class RemindersTest extends TestBaseUiAuto {
         //      + hasSuccess() returns false
         //      + does not save problems NULL
         problems.clear();
+        appStateSpy.prepProblems(problems);
 
         reminders.showReminders(problems, false);
 
