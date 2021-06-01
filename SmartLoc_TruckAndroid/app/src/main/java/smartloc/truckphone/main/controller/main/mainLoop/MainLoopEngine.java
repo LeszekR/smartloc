@@ -6,7 +6,6 @@ import org.jetbrains.annotations.Nullable;
 import java.util.Timer;
 import java.util.TimerTask;
 
-import javax.inject.Inject;
 import javax.inject.Singleton;
 
 import smartloc.truckphone.globals.components.problemList.ProblemArr;
@@ -24,12 +23,27 @@ public class MainLoopEngine extends TaskRunnerEngine<Void> {
     protected final MainLoopEngine loopTimer = this;
 
 
-    @Inject
+//    @Inject
     public MainLoopEngine() {}
 
 
     // TASK_RUNNER_ENGINE
     // ==============================================================================================
+    @Override
+    public void stopLoop() {
+        if (timer == null && timerTask == null)
+            return;
+
+        if (timer != null)
+            timer.cancel();
+
+        if (timerTask != null)
+            timerTask.cancel();
+
+        timerTask = null;
+        timer = null;
+    }
+
     @Override
     public void startLoop(@Nullable ProblemArr problems, long interval) {
         if (problems != null) {
@@ -48,21 +62,6 @@ public class MainLoopEngine extends TaskRunnerEngine<Void> {
         timer = new Timer();
         timerTask = makeTimerTask();
         timer.schedule(timerTask, interval, interval);
-    }
-
-    @Override
-    public void stopLoop() {
-        if (timer == null && timerTask == null)
-            return;
-
-        if (timer != null)
-            timer.cancel();
-
-        if (timerTask != null)
-            timerTask.cancel();
-
-        timerTask = null;
-        timer = null;
     }
 
     @Override

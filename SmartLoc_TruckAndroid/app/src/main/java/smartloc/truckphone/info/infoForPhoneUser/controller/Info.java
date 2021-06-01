@@ -377,12 +377,12 @@ public class Info {
     /**
      * Only to be called in {@link Notifications} from notification "Reminders".
      * <br><br>
-     * (Other than that {@link Reminders#showReminders(ProblemArr)} should only be called by
+     * (Other than that {@link Reminders#showReminders(ProblemArr, boolean)} should only be called by
      * {@link MainLoop} to guarantee their interval in <tt>MainLoop</tt> is properly maintained
      * and adjusted.)
      */
-    public void checkShowReminder() {
-        reminders.checkShowReminders();
+    public void notifiCallShowReminder() {
+        reminders.notifCheckShowReminders();
     }
 
     public void cancelNotifReminders() {

@@ -69,16 +69,23 @@ public class Reminders implements ILoopTaskSuccessChecker {
     //  - MainLoop: subsequent calls have reduced number of problems until zero => at next reminders-interval does not show at all
 
 
-    public void checkShowReminders() {
+    public void notifCheckShowReminders() {
         final ProblemArr problems = appState.checkRequirementsBase();
+
+        // We set MainLoop.task[REMINDERS].interval to successInterval since we show it now
+        // and reminders interval depends on showing success - once shown we slow it down.
+        // Slowing-down MUST be done before reminderToggleEnabled since there mainLoop (as TaskRunner)
+        // only enables the task (if we have problems) during which it only reads its current
+        // interval, never changes it - hence we must set it to slow-interval prior to enabling.
+        mainLoop.slowDownReminders();
 
         // Set MainLoop.task[REMINDERS].timeNextRun - since this is called outside MainLoop
         mainLoop.reminderToggleEnabled(problems, false);
 
-        showReminders(problems);
+        showReminders(problems, true);
     }
 
-    public void showReminders(@Nullable ProblemArr newProblems) {
+    public void showReminders(@Nullable ProblemArr newProblems, boolean immediately) {
 
         // We assume that between check appState.isAppVisible() and showing the dialog
         // the app remains visible. For simplicity we ignore the rare case of app being pushed
@@ -105,12 +112,19 @@ public class Reminders implements ILoopTaskSuccessChecker {
         // - guarantee only one reminders dialog will show in short sequence (dialogQueue shows all
         //   dialogs scheduled there in quick succession).
         dialogs.dropDialog(makeBrotherRemindersName());
-        dialogs.askReminders();
+
+        if (immediately)
+            // Notification should call Reminders immediately
+            dialogs.repeatReminders();
+
+        else
+            // MainLoop will schedule Reminders at the end of dialogQueue
+            dialogs.askReminders();
     }
 
     @NotNull
     public static String makeBrotherRemindersName() {
-        return brothersId_Problems(R.string.dialog_reminders_with_problems, null);
+        return brothersId_Problems(R.string.dialog_reminders_with_problems, R.string.dialog_reminders_ok);
     }
 
     private void setProblemsAndSave(@Nullable ProblemArr newProblems) {

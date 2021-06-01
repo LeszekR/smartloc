@@ -45,7 +45,7 @@ public class RemindersTest {
         // NO PROBLEMS
         // ...........................................................
         assertFalse(reminders.shouldRunOnStart(newProblems));
-        reminders.showReminders(newProblems);      // here new problems are set in reminders
+        reminders.showReminders(newProblems, );      // here new problems are set in reminders
         assertFalse(reminders.shouldRunOnStart(newProblems));
 
 
@@ -54,7 +54,7 @@ public class RemindersTest {
         newProblems.add(EProblem.RODO_MISSING);
 
         assertTrue(reminders.shouldRunOnStart(newProblems));
-        reminders.showReminders(newProblems);      // here new problems are set in reminders
+        reminders.showReminders(newProblems, );      // here new problems are set in reminders
         assertFalse(reminders.shouldRunOnStart(newProblems));
 
 
@@ -65,7 +65,7 @@ public class RemindersTest {
         newProblems.add(EProblem.GOOGLE_OFF);
 
         assertTrue(reminders.shouldRunOnStart(newProblems));
-        reminders.showReminders(newProblems);      // here new problems are set in reminders
+        reminders.showReminders(newProblems, );      // here new problems are set in reminders
         assertFalse(reminders.shouldRunOnStart(newProblems));
 
 
@@ -75,7 +75,7 @@ public class RemindersTest {
         newProblems.add(EProblem.FIREBASE_MISSING);
 
         assertTrue(reminders.shouldRunOnStart(newProblems));
-        reminders.showReminders(newProblems);      // here new problems are set in reminders
+        reminders.showReminders(newProblems, );      // here new problems are set in reminders
         assertFalse(reminders.shouldRunOnStart(newProblems));
 
 
@@ -84,13 +84,13 @@ public class RemindersTest {
         newProblems.remove(EProblem.NETWORK_OFF);
 
         assertFalse(reminders.shouldRunOnStart(newProblems));
-        reminders.showReminders(newProblems);      // here new problems are set in reminders
+        reminders.showReminders(newProblems, );      // here new problems are set in reminders
         assertFalse(reminders.shouldRunOnStart(newProblems));
 
         newProblems.clear();
 
         assertFalse(reminders.shouldRunOnStart(newProblems));
-        reminders.showReminders(newProblems);      // here new problems are set in reminders
+        reminders.showReminders(newProblems, );      // here new problems are set in reminders
         assertFalse(reminders.shouldRunOnStart(newProblems));
     }
 }

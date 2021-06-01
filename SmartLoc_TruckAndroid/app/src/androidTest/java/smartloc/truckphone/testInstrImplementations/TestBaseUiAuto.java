@@ -22,8 +22,10 @@ import androidx.test.uiautomator.UiObjectNotFoundException;
 import androidx.test.uiautomator.UiSelector;
 import androidx.test.uiautomator.Until;
 import smartloc.truckphone.globals.dagger.AppGraph;
+import smartloc.truckphone.info.infoForPhoneUser.controller.Reminders;
 import smartloc.truckphone.info.infoForPhoneUser.view.notifications.Notifications;
 import smartloc.truckphone.main.controller.main.Main;
+import smartloc.truckphone.main.controller.main.mainLoop.MainLoopEngine;
 import smartloc.truckphone.utils.InstrTestUtils;
 
 import static androidx.test.platform.app.InstrumentationRegistry.getInstrumentation;
@@ -43,10 +45,12 @@ public class TestBaseUiAuto {
     protected Context context;
     protected AppGraph appGraph;
     protected MockMain mockMain;
+    protected MainLoopEngine mainLoopEngineSpy;
     protected SpyMainLoop mainLoopSpy;
     protected SpyAppState appStateSpy;
     protected SpyProblemFixer problemFixerSpy;
     protected SpyDialogs dialogsSpy;
+    protected Reminders reminders;
 
     protected Notifications notifications;
 
@@ -73,6 +77,7 @@ public class TestBaseUiAuto {
         // Mocks, Spies
         mockMain = (MockMain) appGraph.main();
         mainLoopSpy = (SpyMainLoop) appGraph.mainLoop();
+        mainLoopEngineSpy = appGraph.mainLoopEngine();
         appStateSpy = (SpyAppState) appGraph.appState();
         problemFixerSpy = (SpyProblemFixer) appGraph.problemFixer();
         dialogsSpy = (SpyDialogs) appGraph.dialogs();
@@ -80,6 +85,7 @@ public class TestBaseUiAuto {
 
         // real objects
         notifications = appGraph.notifications();
+        reminders = appGraph.reminders();
 
         // Initialize UiDevice instance
         appGraph.debugSettings().doDebugInit();
@@ -147,7 +153,7 @@ public class TestBaseUiAuto {
         return By.textContains(text);
     }
 
-    protected void waitAndClick_ByTextIdContains(int textId) {
+    protected void click_textIdContains(int textId) {
         assertTrue(device.wait(untilHasByTextContainsId(textId), waitTime()));
         device.findObject(getByTextIdContains(textId)).click();
 
@@ -235,15 +241,13 @@ public class TestBaseUiAuto {
     protected void checkTapNotification(@NotNull Runnable showNotif,
                                         int notifTextId,
                                         @NotNull String resultText) {
-        checkTapNotification(showNotif, notifTextId);
+        showNotif.run();
+        clickNotification(notifTextId);
         assertTrue(device.wait(Until.hasObject(By.textContains(resultText)), waitTime()));
     }
 
-    protected void checkTapNotification(@NotNull Runnable showNotif, int notifTextId) {
-        showNotif.run();
-
+    protected void clickNotification(int notifTextId) {
         device.openNotification();
-
         assertTrue(device.wait(untilHasByTextContainsId(notifTextId), waitTime()));
         device.findObject(getByTextIdContains(notifTextId)).click();
     }

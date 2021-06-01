@@ -139,9 +139,20 @@ public class TestAppModule extends AppModule {
                                            @NonNull SchedulerMailbox schedulerMailbox,
                                            @NonNull SchedulerPositionedWaitingRoom waitingRoom,
                                            @NonNull Info info) {
-        return spy(new LocTracker(
+
+        LocTracker locTracker = spy(new LocTracker(
                 main, config, utilsTime, appState, locStorage, locProvider,
                 positionFactory, schedulerMailbox, waitingRoom, info));
+
+        locProvider.setListener(locTracker);
+
+        return locTracker;
+    }
+
+    @Singleton
+    @Provides
+    protected MainLoopEngine provideMainLoopEngine() {
+        return spy(new MainLoopEngine());
     }
 
     @Override
@@ -158,9 +169,17 @@ public class TestAppModule extends AppModule {
                                        @NonNull Reminders reminders,
                                        @NonNull SchedulerPositionedWaitingRoom waitingRoom,
                                        @NonNull Sender sender) {
-        return spy(new SpyMainLoop(
+
+        MainLoop mainLoop = spy(new SpyMainLoop(
                 config, utilsTime, appState, mainStorage, mainLoopEngine, locTracker, locActivator,
                 info, reminders, waitingRoom, sender));
+
+        reminders.setMainLoop(mainLoop);
+        mainLoopEngine.setListener(mainLoop);
+        locTracker.setMainLoop(mainLoop);
+        locActivator.setMainLoop(mainLoop);
+
+        return mainLoop;
     }
 
     @Override

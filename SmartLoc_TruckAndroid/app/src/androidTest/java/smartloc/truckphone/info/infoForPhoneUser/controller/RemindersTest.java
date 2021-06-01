@@ -22,7 +22,9 @@ import static org.junit.Assert.assertNotEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
+import static org.mockito.ArgumentMatchers.anyLong;
 import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.ArgumentMatchers.isNull;
 import static org.mockito.Mockito.doNothing;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
@@ -39,7 +41,6 @@ import static smartloc.truckphone.utils.InstrTestUtils.waitTime;
 public class RemindersTest extends TestBaseUiAuto {
 
     private ReqsStorage reqsStorage;
-    private Reminders reminders;
 
     private ProblemArr problems;
 
@@ -48,7 +49,6 @@ public class RemindersTest extends TestBaseUiAuto {
     public void setUp() {
         super.setUp();
         reqsStorage = appGraph.reqsStorage();
-        reminders = appGraph.reminders();
 
         problems = new ProblemArr();
     }
@@ -88,7 +88,7 @@ public class RemindersTest extends TestBaseUiAuto {
         //      + hasSuccess() returns true
         //      + saves newProblems == null
         reqsStorage.setReminders(null);
-        reminders.showReminders(problems);
+        reminders.showReminders(problems, false);
         viewWithTextId(R.string.dialog_reminders_with_problems).check(doesNotExist());
         assertNull(reqsStorage.getReminders());
 
@@ -104,7 +104,7 @@ public class RemindersTest extends TestBaseUiAuto {
         reqsStorage.setReminders(null);
         String remindersStr = problems.convertToString();
 
-        reminders.showReminders(problems);
+        reminders.showReminders(problems, false);
 
         viewWithTextId(R.string.dialog_reminders_with_problems).check(isShowing());
         assertTrue(reminders.hasSuccess(EMainTask.REMINDERS));
@@ -125,7 +125,7 @@ public class RemindersTest extends TestBaseUiAuto {
         problems.add(EProblem.ORDER_ON_TRACKING_OFF);
         problems.add(EProblem.PASSWORD_MISSING);
 
-        reminders.showReminders(problems);
+        reminders.showReminders(problems, false);
 
         assertFalse(reminders.hasSuccess(EMainTask.REMINDERS));
         assertNotEquals(problems.convertToString(), reqsStorage.getReminders());
@@ -139,7 +139,7 @@ public class RemindersTest extends TestBaseUiAuto {
         //      + does not save problems NULL
         problems.clear();
 
-        reminders.showReminders(problems);
+        reminders.showReminders(problems, false);
 
         assertFalse(reminders.hasSuccess(EMainTask.REMINDERS));
         assertNotNull(reqsStorage.getReminders());
@@ -161,20 +161,20 @@ public class RemindersTest extends TestBaseUiAuto {
                 PERMISSION_LOC_OFF,
                 EProblem.PASSWORD_MISSING);
         appStateSpy.prepProblems(problems);
-        reminders.showReminders(problems);
+        reminders.showReminders(problems, false);
 
         // 2.
-        reminders.showReminders(problems);
+        reminders.showReminders(problems, false);
 
         // 3.
         problems.remove(PERMISSION_LOC_OFF);
         appStateSpy.prepProblems(problems);
-        reminders.showReminders(problems);
+        reminders.showReminders(problems, false);
 
         // 4.
         problems = makeProblemArr(EProblem.RODO_DENIED);
         appStateSpy.prepProblems(problems);
-        reminders.showReminders(problems);
+        reminders.showReminders(problems, false);
 
         // close dialog on top
         viewWithTextId(R.string.dialog_button_dont_quit).perform(click());
@@ -190,7 +190,7 @@ public class RemindersTest extends TestBaseUiAuto {
     }
 
     @Test
-    public void checkShowReminder() {
+    public void notifCheckShowReminders() {
         // TODO 0: NOTIFICATION test reminders shown from notification
         //  - when app running visible / running in back / (not running - manually)
         //  - with problems / no problems
@@ -202,22 +202,27 @@ public class RemindersTest extends TestBaseUiAuto {
         UtilsTime utilsTime = appGraph.utilsTime();
         String brothersId = brothersId_Problems(R.string.dialog_reminders_with_problems, R.string.dialog_reminders_ok);
         LoopTask remindersTask = mainLoopSpy.getTask(EMainTask.REMINDERS);
-        doNothing().when(mainLoopSpy).runAllTasks(eq(null));
-        doNothing().when(dialogsSpy).showNextDialog();
+
+        doNothing().when(mainLoopSpy).runAllTasks(isNull());
+        doNothing().when(mainLoopEngineSpy).startLoop(isNull(), anyLong());
+
         appStateSpy.prepProblems(makeProblemArr(NETWORK_OFF, PERMISSION_LOC_OFF));
         launchApp();
 
-        //  SCENARIO - app visible - with problems
+
+        //  SCENARIO - app visible - some dialog on top - with problems
+        //  - opening dialog from notification when other dialog is in foreground - new dialog
+        //    should appear immediately after closing the visible one
         //  - reminders show problems
         //  - MainLoop task[REMINDERS] timeNextRun is set as now + successInterval
         //  - previously scheduled Dialogs.askReminders() dialog is dropped after showing reminders from notification
         // ...........................................................
+        reqsStorage.setDialogQueue(null);
+        reqsStorage.setDialogId(null);
         // put 2 askReminders dialogs in Dialogs.dialogQueue
         dialogsSpy.askDoExit();     // to stop showing first askReminders() but force adding it to dialogQueue
-        dialogsSpy.askReminders();
-        dialogsSpy.askReminders();
-        waitAndClick_ByTextIdContains(R.string.dialog_button_dont_quit);
-        assertEquals(2, dialogsSpy.countBrothers(brothersId));
+        dialogsSpy.askReminders();  // simulate other reminders waiting to show (just one, Reminders drop others on scheduling new)
+        assertEquals(1, dialogsSpy.countBrothers(brothersId));
 
         // set MainLoop task REMINDERS initial params that should change
         remindersTask.setActive(true);
@@ -230,13 +235,39 @@ public class RemindersTest extends TestBaseUiAuto {
         long timeNow = utilsTime.nowMillis();
 
         // test action - tap notification
-        checkTapNotification(
-                () -> notifications.showAskReminders(),
-                R.string.notif_reminders_title);
+        notifications.showAskReminders();
+        clickNotification(R.string.notif_reminders_title);
 
         // assert
-        // TU PRZERWAŁEM - when dialogQueue not empty then Notification DOES NOT SHOW DIALOG
         assertTrue(device.wait(untilHasByTextContainsId(R.string.dialog_reminders_with_problems), waitTime()));
+        assertTrue(remindersTask.getTimeNextRun() > timeNow + config.INTERVAL_CHECK_REQUIREMENTS_NORMAL * 2);
+        assertEquals(config.INTERVAL_REMINDER, remindersTask.getInterval());
+        assertEquals(0, dialogsSpy.countBrothers(brothersId));
+        device.findObject(getByTextIdContains(R.string.dialog_button_cancel)).click();
+
+
+        //  SCENARIO - app visible - NO dialog on top - with problems
+        //  - reminders show problems
+        //  - MainLoop task[REMINDERS] timeNextRun is set as now + successInterval
+        //  - previously scheduled Dialogs.askReminders() dialog is dropped after showing reminders from notification
+        // ...........................................................
+        // set MainLoop task REMINDERS initial params that should change
+        remindersTask.setActive(true);
+        remindersTask.setInterval(config.DELAY_INSTANT_RUN_ONCE);
+        remindersTask.setTimeNextRun(0);
+        assertEquals(config.DELAY_INSTANT_RUN_ONCE, remindersTask.getInterval());
+        assertEquals(0, remindersTask.getTimeNextRun());
+
+        // get approx time of call to MainLoop that should set task REMINDERS params
+        timeNow = utilsTime.nowMillis();
+
+        // test action - tap notification
+        notifications.showAskReminders();
+        clickNotification(R.string.notif_reminders_title);
+
+        // assert
+        assertTrue(device.wait(untilHasByTextContainsId(R.string.dialog_reminders_with_problems), waitTime()));
+        device.findObject(getByTextIdContains(R.string.dialog_button_cancel)).click();
         assertTrue(remindersTask.getTimeNextRun() > timeNow + config.INTERVAL_CHECK_REQUIREMENTS_NORMAL * 2);
         assertEquals(config.INTERVAL_REMINDER, remindersTask.getInterval());
         assertEquals(0, dialogsSpy.countBrothers(brothersId));

@@ -19,6 +19,8 @@ import smartloc.truckphone.main.model.MainStorage;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.Sender;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerPositionedWaitingRoom;
 
+import static smartloc.truckphone.main.controller.main.mainLoop.EMainTask.REMINDERS;
+
 
 @Singleton
 public class MainLoop extends TaskRunner<Void> {
@@ -39,7 +41,7 @@ public class MainLoop extends TaskRunner<Void> {
     private ProblemArr trackProblems = null;
 
 
-//    @Inject
+    //    @Inject
     public MainLoop(
             @NonNull Config config,
             @NotNull UtilsTime utilsTime,
@@ -85,6 +87,7 @@ public class MainLoop extends TaskRunner<Void> {
 
     /** TASK RUNNER */
     // ==============================================================================================
+
     /**
      * <tt>{@link MainLoopEngine}</tt> is .... (timer?) - does depend on any factors to run.
      *
@@ -205,7 +208,7 @@ public class MainLoop extends TaskRunner<Void> {
         // REMINDERS
         // ...........................................................................
         addRepsUnlimitedTask(
-                EMainTask.REMINDERS,
+                REMINDERS,
                 config.INTERVAL_REMINDER,
                 Reminders.class,
                 this::reminder,
@@ -231,11 +234,13 @@ public class MainLoop extends TaskRunner<Void> {
 
     /** CALLBACKS */
     // ==============================================================================================
-    /** REQUIREMENTS */
+
+    /**
+     * REQUIREMENTS
+     */
     // ...........................................................................
     public void checkRequirements() {
-        // TU PRZERWAłEM - tidy up the mess with requirements categories - what where should be checked
-        // TODO: set ProblemArr reqsProblems = ...
+        // TODO 0: - tidy up the mess with requirements categories - what where should be checked
         reqsProblems = appState.checkRequirementsBase();
 
         // TODO if reqsProblems prevent the rest of tasks from running - stop running remaining tasks here
@@ -252,7 +257,7 @@ public class MainLoop extends TaskRunner<Void> {
 
     public void reminderToggleEnabled(@Nullable ProblemArr problems, boolean runOnStart) {
         if (problems == null || problems.isEmpty())
-            disableTask(EMainTask.REMINDERS);
+            disableTask(REMINDERS);
 
         else {
             // "runOnStart=true" achieves this: each new reminder makes reminder window appear
@@ -265,8 +270,12 @@ public class MainLoop extends TaskRunner<Void> {
             // MainLoop (TaskRunner impl.) setSuccessDependantTask() will keep EMainTask.REMINDER
             // interval short until Reminders dialog is shown successfully - at which moment MainLoop
             // will restore EMainTask.REMINDER to its LoopTask.successInterval
-            enableTaskRepsUnlimited(EMainTask.REMINDERS, runOnStart, runOnStart);
+            enableTaskRepsUnlimited(REMINDERS, runOnStart, runOnStart);
         }
+    }
+
+    public void slowDownReminders() {
+        getTask(REMINDERS).setInterval(getTask(REMINDERS).successInterval);
     }
 
     private void slowDownCheckReqs() {
@@ -277,7 +286,9 @@ public class MainLoop extends TaskRunner<Void> {
     }
 
 
-    /** SERVER AND AUTHENTICATION */
+    /**
+     * SERVER AND AUTHENTICATION
+     */
     // ...........................................................................
     private void checkServer() {
         // TODO: set ProblemArr serverProblems = ...
@@ -290,7 +301,9 @@ public class MainLoop extends TaskRunner<Void> {
     }
 
 
-    /** TRACKING */
+    /**
+     * TRACKING
+     */
     // ...........................................................................
     private void checkTracking() {
         // reqsProblems ...
@@ -316,14 +329,18 @@ public class MainLoop extends TaskRunner<Void> {
     }
 
 
-    /** RELEASE PACKETS WAITING FOR POSITION IN SCHEDULER-POSITIONED-WAITING-ROOM */
+    /**
+     * RELEASE PACKETS WAITING FOR POSITION IN SCHEDULER-POSITIONED-WAITING-ROOM
+     */
     // ...........................................................................
     private void releasePacketsIfLocatingRestored() {
         locTracker.runTaskWithFreshLoc();
     }
 
 
-    /** SENDING */
+    /**
+     * SENDING
+     */
     // ...........................................................................
     private void trySendNow() {
         // TODO if async send failed and packets are returned to Storage - immediately enable this LoopTask
@@ -358,24 +375,26 @@ public class MainLoop extends TaskRunner<Void> {
     }
 
 
-    /** REMINDERS */
+    /**
+     * REMINDERS
+     */
     // ...........................................................................
-    // TODO test UiAutomator: when all reminders inactive, and activate some,
+    // TODO 0: test UiAutomator: when all reminders inactive, and activate some,
     //  - reminders are shown immediately
     //  - with set of newProblems passed here
     //  - EMainTask.REMINDER interval is initially short
     //  - EMainTask.REMINDER interval becomes long (1 hr) after first show of DialogFrag_Problems
     //  - if other problemArr Reminder dialog is in Dialogs.dialogQueue then it is dropped and never shows, instead new problems show
-    // TODO test UiAutomator:
+    // TODO 0: test UiAutomator:
     //  - when app visible - should show + return success + slow down reminders LoopTask in MainLoop
     //  - when app not visible - should not show + return no success + speed up LoopTask in MainLoop
     private void reminder() {
         // reminderProblems have just been checked in checkRequirements - we just pass the
         // ProblemArr here to save resources and not repeat the check
-        reminders.showReminders(reminderProblems);
+        reminders.showReminders(reminderProblems, false);
     }
 
-    // TODO test reminderNotification - show, cancel
+    // TODO 0: test reminderNotification - show, cancel
     private void reminderNotification() {
         // reminderProblems have just been checked in checkRequirements - we just pass the
         // ProblemArr here to save resources and not repeat the check
@@ -384,7 +403,6 @@ public class MainLoop extends TaskRunner<Void> {
         else
             info.showNotifReminders();
     }
-
 
 
     private void deleteOldMsgs() {

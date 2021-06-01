@@ -92,7 +92,7 @@ public interface AppGraph {
 
     MainLoop mainLoop();
     MainStorage mainStorage();
-    MainLoopEngine mainLoopTimer();
+    MainLoopEngine mainLoopEngine();
 
     ReqsStorage reqsStorage();
     Permissions permissions();

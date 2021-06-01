@@ -27,8 +27,8 @@ import smartloc.truckphone.features.tracking.model.PositionFactory;
 import smartloc.truckphone.globals.configuration.Config;
 import smartloc.truckphone.globals.utils.UtilsTime;
 import smartloc.truckphone.info.infoForPhoneUser.controller.Info;
-import smartloc.truckphone.info.infoForPhoneUser.controller.problems.ProblemFixer;
 import smartloc.truckphone.info.infoForPhoneUser.controller.Reminders;
+import smartloc.truckphone.info.infoForPhoneUser.controller.problems.ProblemFixer;
 import smartloc.truckphone.info.infoForPhoneUser.view.dialogs.Dialogs;
 import smartloc.truckphone.info.infoForPhoneUser.view.notifications.Notifications;
 import smartloc.truckphone.info.infoForServer.EventReport;
@@ -78,6 +78,12 @@ public class AppModule {
     @Provides
     GoogleApiAvailability googleApiAvailability(@NonNull Main main) {
         return GoogleApiAvailability.getInstance();
+    }
+
+    @Singleton
+    @Provides
+    protected MainLoopEngine provideMainLoopEngine() {
+        return new MainLoopEngine();
     }
 
     @Singleton
