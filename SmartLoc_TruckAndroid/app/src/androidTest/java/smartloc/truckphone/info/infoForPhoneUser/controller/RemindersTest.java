@@ -219,17 +219,13 @@ public class RemindersTest extends TestBaseUiAuto {
         // ...........................................................
         reqsStorage.setDialogQueue(null);
         reqsStorage.setDialogId(null);
-        // put 2 askReminders dialogs in Dialogs.dialogQueue
+        // put askReminders dialog in Dialogs.dialogQueue
         dialogsSpy.askDoExit();     // to stop showing first askReminders() but force adding it to dialogQueue
         dialogsSpy.askReminders();  // simulate other reminders waiting to show (just one, Reminders drop others on scheduling new)
         assertEquals(1, dialogsSpy.countBrothers(brothersId));
 
         // set MainLoop task REMINDERS initial params that should change
-        remindersTask.setActive(true);
-        remindersTask.setInterval(config.DELAY_INSTANT_RUN_ONCE);
-        remindersTask.setTimeNextRun(0);
-        assertEquals(config.DELAY_INSTANT_RUN_ONCE, remindersTask.getInterval());
-        assertEquals(0, remindersTask.getTimeNextRun());
+        prepRemindersTask(config, remindersTask, true);
 
         // get approx time of call to MainLoop that should set task REMINDERS params
         long timeNow = utilsTime.nowMillis();
@@ -240,6 +236,7 @@ public class RemindersTest extends TestBaseUiAuto {
 
         // assert
         assertTrue(device.wait(untilHasByTextContainsId(R.string.dialog_reminders_with_problems), waitTime()));
+        assertTrue(remindersTask.isActive());
         assertTrue(remindersTask.getTimeNextRun() > timeNow + config.INTERVAL_CHECK_REQUIREMENTS_NORMAL * 2);
         assertEquals(config.INTERVAL_REMINDER, remindersTask.getInterval());
         assertEquals(0, dialogsSpy.countBrothers(brothersId));
@@ -252,11 +249,7 @@ public class RemindersTest extends TestBaseUiAuto {
         //  - previously scheduled Dialogs.askReminders() dialog is dropped after showing reminders from notification
         // ...........................................................
         // set MainLoop task REMINDERS initial params that should change
-        remindersTask.setActive(true);
-        remindersTask.setInterval(config.DELAY_INSTANT_RUN_ONCE);
-        remindersTask.setTimeNextRun(0);
-        assertEquals(config.DELAY_INSTANT_RUN_ONCE, remindersTask.getInterval());
-        assertEquals(0, remindersTask.getTimeNextRun());
+        prepRemindersTask(config, remindersTask, false);
 
         // get approx time of call to MainLoop that should set task REMINDERS params
         timeNow = utilsTime.nowMillis();
@@ -268,6 +261,7 @@ public class RemindersTest extends TestBaseUiAuto {
         // assert
         assertTrue(device.wait(untilHasByTextContainsId(R.string.dialog_reminders_with_problems), waitTime()));
         device.findObject(getByTextIdContains(R.string.dialog_button_cancel)).click();
+        assertTrue(remindersTask.isActive());
         assertTrue(remindersTask.getTimeNextRun() > timeNow + config.INTERVAL_CHECK_REQUIREMENTS_NORMAL * 2);
         assertEquals(config.INTERVAL_REMINDER, remindersTask.getInterval());
         assertEquals(0, dialogsSpy.countBrothers(brothersId));
@@ -295,6 +289,14 @@ public class RemindersTest extends TestBaseUiAuto {
         //  - previously scheduled Dialogs.askReminders() dialog is dropped
         // ...........................................................
 
+    }
+
+    private void prepRemindersTask(Config config, LoopTask remindersTask, boolean active) {
+        remindersTask.setActive(active);
+        remindersTask.setInterval(config.DELAY_INSTANT_RUN_ONCE);
+        remindersTask.setTimeNextRun(0);
+        assertEquals(config.DELAY_INSTANT_RUN_ONCE, remindersTask.getInterval());
+        assertEquals(0, remindersTask.getTimeNextRun());
     }
 
 
