@@ -43,4 +43,69 @@ public class SpyMainLoop extends MainLoop {
     protected Class<Void> getParameterClass() {
         return Void.class;
     }
+
+
+    // ...........................................................................
+//    @Override
+//    public void checkRequirements() {
+//        super.checkRequirements();
+//    }
+
+    @Override
+    protected void checkServer() {
+    }
+
+    @Override
+    protected void authentication() {
+    }
+
+    @Override
+    protected void checkTracking() {
+    }
+
+    @Override
+    protected void tryStartTracking() {
+    }
+
+    @Override
+    protected void autostartTracking() {
+    }
+
+    @Override
+    protected void slowDownTracking() {
+    }
+
+    @Override
+    protected void releasePacketsIfLocatingRestored() {
+    }
+
+    @Override
+    protected void trySendNow() {
+    }
+
+    @Override
+    protected void trySendRouteViaNetwork() {
+    }
+
+    @Override
+    protected void checkOldPackets() {
+    }
+
+    @Override
+    protected void sendOldPacketsNow() {
+    }
+
+//    @Override
+//    protected void reminder() {
+//        super.reminder();
+//    }
+//
+//    @Override
+//    protected void reminderNotification() {
+//        super.reminderNotification();
+//    }
+
+    @Override
+    protected void deleteOldMsgs() {
+    }
 }

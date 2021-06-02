@@ -62,6 +62,9 @@ public class Reminders implements ILoopTaskSuccessChecker {
     }
 
 
+    /**
+     * Only to be called from notification.
+     */
     public void notifCheckShowReminders() {
         final ProblemArr problems = appState.checkRequirementsBase();
 
@@ -73,7 +76,7 @@ public class Reminders implements ILoopTaskSuccessChecker {
         mainLoop.slowDownReminders();
 
         // Set MainLoop.task[REMINDERS].timeNextRun - since this is called outside MainLoop
-        mainLoop.reminderToggleEnabled(problems, false);
+        mainLoop.reminderToggleEnabled(problems, false, true);
 
         showReminders(problems, true);
     }

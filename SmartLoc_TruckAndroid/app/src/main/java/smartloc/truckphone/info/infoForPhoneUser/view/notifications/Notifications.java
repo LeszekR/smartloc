@@ -4,6 +4,7 @@ import android.app.Notification;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.app.PendingIntent;
+import android.content.Context;
 import android.content.Intent;
 import android.os.Build;
 
@@ -22,7 +23,6 @@ import smartloc.truckphone.features.messages.view.ActvMessages;
 import smartloc.truckphone.features.orders.view.ActvOrdersAll;
 import smartloc.truckphone.globals.components.activityComponents.BaseActivity;
 import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
-import smartloc.truckphone.main.controller.main.Main;
 import smartloc.truckphone.main.view.ActvMain;
 
 import static android.content.Context.NOTIFICATION_SERVICE;
@@ -31,7 +31,7 @@ import static androidx.core.content.ContextCompat.getSystemService;
 @Singleton
 public class Notifications {
 
-    private final Main main;
+    private final Context context;
 
     public static final String CHANNEL_ID_REQUIREMENTS = "smartloc.requirements";
     public static final String CHANNEL_ID_MSG = "smartloc.message";
@@ -58,8 +58,8 @@ public class Notifications {
     //  https://developer.android.com/training/notify-user/group
 
 
-    public Notifications(@NonNull Main main) {
-        this.main = main;
+    public Notifications(@NonNull Context context) {
+        this.context = context;
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O)
             createChannels();
@@ -103,19 +103,19 @@ public class Notifications {
 
         NotificationChannel channel = new NotificationChannel(
                 channelId,
-                main.getString(channelNameId),
+                context.getString(channelNameId),
                 channelImportance);
 
-        channel.setDescription(main.getString(channelDescriptionId));
+        channel.setDescription(context.getString(channelDescriptionId));
 
         // Register the channel with the system;
         // You can't change the importance or other notification behaviors after this (the user can)
-        Objects.requireNonNull(getSystemService(main, NotificationManager.class))
+        Objects.requireNonNull(getSystemService(context, NotificationManager.class))
                 .createNotificationChannel(channel);
     }
 
     private void cancelNotification(int notifId) {
-        ((NotificationManager) main.getSystemService(NOTIFICATION_SERVICE))
+        ((NotificationManager) context.getSystemService(NOTIFICATION_SERVICE))
                 .cancel(notifId);
     }
 
@@ -169,7 +169,7 @@ public class Notifications {
 
         // https://stackoverflow.com/questions/11551195/intent-from-notification-does-not-have-extras
         PendingIntent pendingIntent = PendingIntent.getActivity(
-                main, notifId, intent,
+                context, notifId, intent,
                 PendingIntent.FLAG_UPDATE_CURRENT);
 
         showNotification(
@@ -182,7 +182,7 @@ public class Notifications {
     private Intent makeIntentForActivity(@NotNull Class<? extends BaseActivity> activityClass,
                                          @Nullable Integer actionId) {
 
-        final Intent intent = new Intent(main, activityClass);
+        final Intent intent = new Intent(context, activityClass);
 
         if (actionId != null)
             intent.putExtra(String.valueOf(actionId), actionId);
@@ -205,16 +205,16 @@ public class Notifications {
                                   @Nullable PendingIntent pendingIntent,
                                   int... specialFlags) {
 
-        NotificationCompat.Builder notifBuilder = new NotificationCompat.Builder(main, channelId)
+        NotificationCompat.Builder notifBuilder = new NotificationCompat.Builder(context, channelId)
                 .setSmallIcon(android.R.drawable.stat_notify_sync_noanim)
                 .setPriority(priority)
                 .setAutoCancel(true);
 
         if (titleId != null)
-            notifBuilder.setContentTitle(main.getString(titleId));
+            notifBuilder.setContentTitle(context.getString(titleId));
 
         if (textId != null) {
-            final String text = main.getString(textId);
+            final String text = context.getString(textId);
             notifBuilder.setContentText(text);
             notifBuilder.setStyle(new NotificationCompat.BigTextStyle().bigText(text));
         }
@@ -228,7 +228,7 @@ public class Notifications {
         for (int flag : specialFlags)
             notification.flags |= flag;
 
-        ((NotificationManager) main.getSystemService(NOTIFICATION_SERVICE))
+        ((NotificationManager) context.getSystemService(NOTIFICATION_SERVICE))
                 .notify(notifId, notification);
 
     }

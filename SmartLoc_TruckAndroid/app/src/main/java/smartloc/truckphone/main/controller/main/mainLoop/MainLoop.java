@@ -14,12 +14,14 @@ import smartloc.truckphone.globals.configuration.Config;
 import smartloc.truckphone.globals.utils.UtilsTime;
 import smartloc.truckphone.info.infoForPhoneUser.controller.Info;
 import smartloc.truckphone.info.infoForPhoneUser.controller.Reminders;
+import smartloc.truckphone.info.infoForPhoneUser.view.notifications.Notifications;
 import smartloc.truckphone.main.controller.main.AppState;
 import smartloc.truckphone.main.model.MainStorage;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.Sender;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerPositionedWaitingRoom;
 
 import static smartloc.truckphone.main.controller.main.mainLoop.EMainTask.REMINDERS;
+import static smartloc.truckphone.main.controller.main.mainLoop.EMainTask.REMINDERS_NOTIFICATION;
 
 
 @Singleton
@@ -239,7 +241,7 @@ public class MainLoop extends TaskRunner<Void> {
      * REQUIREMENTS
      */
     // ...........................................................................
-    public void checkRequirements() {
+    protected void checkRequirements() {
         // TODO 0: - tidy up the mess with requirements categories - what where should be checked
         reqsProblems = appState.checkRequirementsBase();
 
@@ -252,14 +254,34 @@ public class MainLoop extends TaskRunner<Void> {
         reminderProblems.addAllElementsUnique(serverProblems);
         reminderProblems.addAllElementsUnique(trackProblems);
         boolean runOnStart = reminders.shouldRunOnStart(reminderProblems);
-        reminderToggleEnabled(reminderProblems, runOnStart);
+        reminderToggleEnabled(reminderProblems, runOnStart, false);
     }
 
-    public void reminderToggleEnabled(@Nullable ProblemArr problems, boolean runOnStart) {
-        if (problems == null || problems.isEmpty())
-            disableTask(REMINDERS);
+    /**
+     *
+     * @param disableIfShould <br>
+     *                        <tt>false</tt> - allows {@link MainLoop} to not disable tasks
+     *                        {@link EMainTask#REMINDERS} and {@link EMainTask#REMINDERS_NOTIFICATION}
+     *                        immediately but leave the disabling to its methods
+     *                        {@link MainLoop#reminder()} and {@link MainLoop#reminderNotification()} ()}
+     *                        - where {@link Reminders} and {@link Notifications} can do some final
+     *                        work before turning the tasks off.
+     *                        <br>
+     *                        <tt>true</tt> - allows {@link Reminders#notifCheckShowReminders()} to
+     *                        disable the tasks from outside <tt>MainLoop</tt>.
+     */
+    public void reminderToggleEnabled(@Nullable ProblemArr problems,
+                                      boolean runOnStart,
+                                      boolean disableIfShould) {
 
-        else {
+         if (problems == null || problems.isEmpty()) {
+            if (disableIfShould) {
+                disableTask(REMINDERS);
+                reminderProblems.clear();
+                reminderNotification();
+            }
+
+        } else {
             // "runOnStart=true" achieves this: each new reminder makes reminder window appear
             // immediately even if has been shown less than reminders-interval before in MainLoop;
             //
@@ -271,6 +293,9 @@ public class MainLoop extends TaskRunner<Void> {
             // interval short until Reminders dialog is shown successfully - at which moment MainLoop
             // will restore EMainTask.REMINDER.interval to its LoopTask.successInterval
             enableTaskRepsUnlimited(REMINDERS, runOnStart, runOnStart);
+
+            if (!getTask(REMINDERS_NOTIFICATION).isActive())
+                enableTaskRepsUnlimited(REMINDERS_NOTIFICATION, true, true);
         }
     }
 
@@ -278,7 +303,7 @@ public class MainLoop extends TaskRunner<Void> {
         getTask(REMINDERS).setInterval(getTask(REMINDERS).successInterval);
     }
 
-    private void slowDownCheckReqs() {
+    protected void slowDownCheckReqs() {
         // reqsProblems ...
         // TODO 9: only check problems still not checked in checkRequirements
 //        serverProblems = ...
@@ -290,13 +315,13 @@ public class MainLoop extends TaskRunner<Void> {
      * SERVER AND AUTHENTICATION
      */
     // ...........................................................................
-    private void checkServer() {
+    protected void checkServer() {
         // TODO: set ProblemArr serverProblems = ...
         //  only check problems still not checked in checkRequirements
         // TODO: restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "checkServer", TAG);
     }
 
-    private void authentication() {
+    protected void authentication() {
         // TODO: restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "authentication", TAG);
     }
 
@@ -305,7 +330,7 @@ public class MainLoop extends TaskRunner<Void> {
      * TRACKING
      */
     // ...........................................................................
-    private void checkTracking() {
+    protected void checkTracking() {
         // reqsProblems ...
         // serverProblems ...
         // TODO 9: only check problems still not checked in checkRequirements, checkServer
@@ -315,15 +340,15 @@ public class MainLoop extends TaskRunner<Void> {
 
     // 1. trackProblems MUST be checked just prior to running this task - it is done by task CHECK_TRACKING
     // 2. LocTracker will not start if current problems make it impossible
-    private void tryStartTracking() {
+    protected void tryStartTracking() {
         locTracker.startTaskLoop(trackProblems);
     }
 
-    private void autostartTracking() {
+    protected void autostartTracking() {
         // TODO: restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "autostartTracking", TAG);
     }
 
-    private void slowDownTracking() {
+    protected void slowDownTracking() {
         locTracker.slowDownTracking();
 //        locTracker.setLocSaveInterval();
     }
@@ -333,7 +358,7 @@ public class MainLoop extends TaskRunner<Void> {
      * RELEASE PACKETS WAITING FOR POSITION IN SCHEDULER-POSITIONED-WAITING-ROOM
      */
     // ...........................................................................
-    private void releasePacketsIfLocatingRestored() {
+    protected void releasePacketsIfLocatingRestored() {
         locTracker.runTaskWithFreshLoc();
     }
 
@@ -342,7 +367,7 @@ public class MainLoop extends TaskRunner<Void> {
      * SENDING
      */
     // ...........................................................................
-    private void trySendNow() {
+    protected void trySendNow() {
         // TODO 9: if async send failed and packets are returned to Storage - immediately enable this LoopTask
         //  or it will NOT be repeated in spite of send failure (this nextRunSetter task should
         //  have 1 rep and while AsyncTask is waiting for http MainLoop may receive
@@ -351,7 +376,7 @@ public class MainLoop extends TaskRunner<Void> {
         // TODO: restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "trySendNow", TAG);
     }
 
-    private void trySendRouteViaNetwork() {
+    protected void trySendRouteViaNetwork() {
         // TODO 9: if async send failed and packets are returned to Storage - immediately enable this LoopTask
         //  or it will NOT be repeated in spite of send failure (this nextRunSetter task should
         //  have 1 rep and while AsyncTask is waiting for http MainLoop may receive
@@ -360,11 +385,11 @@ public class MainLoop extends TaskRunner<Void> {
         // TODO: restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "trySendRouteViaNetwork", TAG);
     }
 
-    private void checkOldPackets() {
+    protected void checkOldPackets() {
         // TODO: restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "checkOldPackets", TAG);
     }
 
-    private void sendOldPacketsNow() {
+    protected void sendOldPacketsNow() {
         // TODO 9: if async send failed and packets are returned to Storage - immediately enable this LoopTask
         //  or it will NOT be repeated in spite of send failure (this nextRunSetter task should
         //  have 1 rep and while AsyncTask is waiting for http MainLoop may receive
@@ -379,23 +404,28 @@ public class MainLoop extends TaskRunner<Void> {
      * REMINDERS
      */
     // ...........................................................................
-    private void reminder() {
+    protected void reminder() {
         // reminderProblems have just been checked in checkRequirements - we just pass the
         // ProblemArr here to save resources and not repeat the check
         reminders.showReminders(reminderProblems, false);
+
+        if (reminderProblems.size() == 0)
+            disableTask(REMINDERS);
     }
 
-    private void reminderNotification() {
+    protected void reminderNotification() {
         // reminderProblems have just been checked in checkRequirements - we just read the
         // ProblemArr here to save resources and not repeat the check
-        if (reminderProblems == null)
+        if (reminderProblems.size() == 0) {
             info.cancelNotifReminders();
+            disableTask(REMINDERS_NOTIFICATION);
+        }
         else
             info.showNotifReminders();
     }
 
 
-    private void deleteOldMsgs() {
+    protected void deleteOldMsgs() {
         // TODO: restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "deleteOldMsgs", TAG);
     }
 }

@@ -30,7 +30,10 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.Reminders.makeBrotherRemindersName;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.NETWORK_OFF;
+import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.PASSWORD_MISSING;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.PERMISSION_LOC_OFF;
+import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.RODO_DENIED;
+import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.SIGNAL_LOST;
 import static smartloc.truckphone.info.infoForPhoneUser.view.dialogs.DialogFrag_Problems.brothersId_Problems;
 import static smartloc.truckphone.utils.InstrTestUtils.isShowing;
 import static smartloc.truckphone.utils.InstrTestUtils.makeProblemArr;
@@ -113,7 +116,7 @@ public class RemindersTestUiAuto extends TestBaseUiAuto {
         problems.add(PERMISSION_LOC_OFF);
         problems.add(EProblem.FIREBASE_MISSING);
         problems.add(EProblem.ORDER_ON_TRACKING_OFF);
-        problems.add(EProblem.PASSWORD_MISSING);
+        problems.add(PASSWORD_MISSING);
         appStateSpy.prepProblems(problems);
         reqsStorage.setReminders(null);
         String remindersStr = problems.convertToString();
@@ -136,7 +139,7 @@ public class RemindersTestUiAuto extends TestBaseUiAuto {
         problems.remove(EProblem.FIREBASE_MISSING);
         problems.add(EProblem.SERVER_OUT);
         problems.add(EProblem.ORDER_ON_TRACKING_OFF);
-        problems.add(EProblem.PASSWORD_MISSING);
+        problems.add(PASSWORD_MISSING);
         appStateSpy.prepProblems(problems);
 
         reminders.showReminders(problems, false);
@@ -172,9 +175,9 @@ public class RemindersTestUiAuto extends TestBaseUiAuto {
 
         // 1.
         problems = makeProblemArr(
-                EProblem.SIGNAL_LOST,
+                SIGNAL_LOST,
                 PERMISSION_LOC_OFF,
-                EProblem.PASSWORD_MISSING);
+                PASSWORD_MISSING);
         appStateSpy.prepProblems(problems);
         reminders.showReminders(problems, false);
 
@@ -187,7 +190,7 @@ public class RemindersTestUiAuto extends TestBaseUiAuto {
         reminders.showReminders(problems, false);
 
         // 4.
-        problems = makeProblemArr(EProblem.RODO_DENIED);
+        problems = makeProblemArr(RODO_DENIED);
         appStateSpy.prepProblems(problems);
         reminders.showReminders(problems, false);
 
@@ -196,7 +199,7 @@ public class RemindersTestUiAuto extends TestBaseUiAuto {
 
         // last scheduled should show - with latest list of problems
         viewWithTextId(R.string.dialog_reminders_with_problems).check(isShowing());
-        viewWithProblem(EProblem.RODO_DENIED).check(isShowing());
+        viewWithProblem(RODO_DENIED).check(isShowing());
         viewWithTextId(R.string.dialog_button_cancel).perform(click());
 
         // all other scheduled reminders should not show

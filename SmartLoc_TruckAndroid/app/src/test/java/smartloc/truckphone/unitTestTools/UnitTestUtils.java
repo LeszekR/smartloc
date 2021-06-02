@@ -11,15 +11,25 @@ import java.lang.reflect.Modifier;
 import java.time.Clock;
 import java.time.Instant;
 import java.time.ZoneId;
+import java.util.Arrays;
 
 import smartloc.truckphone.exceptions.EProdException;
 import smartloc.truckphone.exceptions.MException;
+import smartloc.truckphone.globals.components.model.ProblemArr;
 import smartloc.truckphone.globals.components.taskRunner.LoopTask;
 import smartloc.truckphone.globals.components.taskRunner.testImplementation.FakeConfig;
+import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
 
 import static org.mockito.Mockito.when;
 
 public final class UnitTestUtils {
+
+    public static ProblemArr makeProblemArr(@androidx.annotation.Nullable EProblem... problems) {
+        ProblemArr problemArr = new ProblemArr();
+        if (problems != null)
+            problemArr.addAll(Arrays.asList(problems));
+        return problemArr;
+    }
 
     /**
      * THIS DOES NOT WORK FOR FINAL FIELDS HERE - TESTED ON CONFIG - field.value remains unchanged
