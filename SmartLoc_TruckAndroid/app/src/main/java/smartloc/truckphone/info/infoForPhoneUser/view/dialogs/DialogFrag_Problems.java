@@ -12,7 +12,7 @@ import java.util.concurrent.Callable;
 
 import lombok.Setter;
 import smartloc.truckphone.R;
-import smartloc.truckphone.globals.components.problemList.ProblemArr;
+import smartloc.truckphone.globals.components.model.ProblemArr;
 import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.truckphone.info.infoForPhoneUser.controller.problems.ProblemFixer;
 import smartloc.truckphone.main.controller.main.AppState;

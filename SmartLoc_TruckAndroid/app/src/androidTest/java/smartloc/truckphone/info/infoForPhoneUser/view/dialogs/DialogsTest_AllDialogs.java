@@ -9,7 +9,7 @@ import java.util.List;
 
 import androidx.core.content.ContextCompat;
 import smartloc.truckphone.R;
-import smartloc.truckphone.globals.components.problemList.ProblemArr;
+import smartloc.truckphone.globals.components.model.ProblemArr;
 import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.truckphone.info.infoForServer.EEventReport;
 import smartloc.truckphone.main.controller.main.mainLoop.EMainTask;

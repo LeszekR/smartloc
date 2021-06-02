@@ -12,7 +12,7 @@ import androidx.annotation.VisibleForTesting;
 import smartloc.truckphone.exceptions.EProdException;
 import smartloc.truckphone.exceptions.MException;
 import smartloc.truckphone.features.tracking.controller.LocTracker;
-import smartloc.truckphone.globals.components.problemList.ProblemArr;
+import smartloc.truckphone.globals.components.model.ProblemArr;
 import smartloc.truckphone.globals.configuration.Config;
 import smartloc.truckphone.globals.utils.UtilsTime;
 import smartloc.truckphone.info.infoForPhoneUser.controller.Info;

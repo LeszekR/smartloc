@@ -7,8 +7,9 @@ import org.jetbrains.annotations.Nullable;
 
 import lombok.Getter;
 import smartloc.truckphone.R;
-import smartloc.truckphone.globals.components.problemList.ActvProblemList;
-import smartloc.truckphone.globals.components.problemList.ProblemArr;
+//import smartloc.truckphone.globals.components.problemList.ActvProblemList;
+import smartloc.truckphone.globals.components.model.ProblemArr;
+import smartloc.truckphone.info.infoForPhoneUser.view.dialogs.DialogFrag_Problems;
 
 import static smartloc.truckphone.info.infoForPhoneUser.view.notifications.Notifications.CHANNEL_ID_MSG;
 import static smartloc.truckphone.info.infoForPhoneUser.view.notifications.Notifications.CHANNEL_ID_ORDER;
@@ -281,7 +282,7 @@ public enum EProblem {
     /**
      * (This array is <tt>public</tt> for test purposes only.)
      * <br><br>
-     * This will be order of problems from top to bottom in {@link ActvProblemList}
+     * This will be order of problems from top to bottom in Reminders-{@link DialogFrag_Problems}
      * The user should see problem more critical to app operation above problem less critical -
      * so when they start solving the problems from top to bottom they do not try to solve
      * a problem dependant on unsolved one presented above.

@@ -6,7 +6,7 @@ import java.util.ArrayList;
 
 import androidx.annotation.NonNull;
 import lombok.Getter;
-import smartloc.truckphone.globals.components.problemList.ProblemArr;
+import smartloc.truckphone.globals.components.model.ProblemArr;
 import smartloc.truckphone.globals.components.taskRunner.IELoopTask;
 import smartloc.truckphone.globals.components.taskRunner.LoopTask;
 import smartloc.truckphone.globals.components.taskRunner.TaskRunner;

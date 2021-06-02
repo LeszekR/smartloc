@@ -9,7 +9,7 @@ import javax.inject.Singleton;
 import lombok.Getter;
 import lombok.Setter;
 import smartloc.truckphone.R;
-import smartloc.truckphone.globals.components.problemList.ProblemArr;
+import smartloc.truckphone.globals.components.model.ProblemArr;
 import smartloc.truckphone.globals.components.taskRunner.IELoopTask;
 import smartloc.truckphone.globals.components.taskRunner.ILoopTaskSuccessChecker;
 import smartloc.truckphone.info.infoForPhoneUser.view.dialogs.Dialogs;

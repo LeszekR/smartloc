@@ -21,7 +21,7 @@
 //import androidx.annotation.NonNull;
 //import androidx.core.content.ContextCompat;
 //import smartloc.truckphone.features.tracking.model.LocStorage;
-//import smartloc.truckphone.globals.components.problemList.ProblemArr;
+//import smartloc.truckphone.globals.components.model.ProblemArr;
 //import smartloc.truckphone.globals.utils.Util;
 //import smartloc.truckphone.main.controller.main.VisibilityChecker;
 //import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;

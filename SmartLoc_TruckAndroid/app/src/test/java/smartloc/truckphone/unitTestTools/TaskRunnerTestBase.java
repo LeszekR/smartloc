@@ -14,7 +14,7 @@ import org.mockito.junit.MockitoRule;
 import org.robolectric.RobolectricTestRunner;
 
 import androidx.test.core.app.ApplicationProvider;
-import smartloc.truckphone.globals.components.problemList.ProblemArr;
+import smartloc.truckphone.globals.components.model.ProblemArr;
 import smartloc.truckphone.globals.components.taskRunner.LoopTask;
 import smartloc.truckphone.globals.components.taskRunner.TaskRunnerStorage;
 import smartloc.truckphone.globals.components.taskRunner.testImplementation.EFakeTask;
@@ -90,7 +90,6 @@ public class TaskRunnerTestBase {
         void_2_single_runSetter = runnerVoid.getOneTask(EFakeTask.VOID_2_SINGLE_RUNSETTER);
         void_3_nReps_1 = runnerVoid.getOneTask(EFakeTask.VOID_3_NREPS_1);
         void_4_nReps_3_runSetter = runnerVoid.getOneTask(EFakeTask.VOID_4_NREPS_3_RUNSETTER);
-//        void_4_permanent = runnerVoid.getOneTask(EFakeTask.VOID_4_PERMANENT);
 
         runnerInput = new FakeTaskRunnerInput(fConfig, fStorage, utilsTime, engineInput, taskOwner, taskOwnerWithSuccess);
         input_1_unlimit = runnerInput.getOneTask(EFakeTask.INPUT_1_UNLIMIT);
@@ -117,7 +116,6 @@ public class TaskRunnerTestBase {
 
         delayInstant = (int) fConfig.DELAY_INSTANT_RUN_ONCE;
         timeNewTimerTask = 10;
-//        timeRestartEngine = timeNewTimerTask + delayInstant;
         timeRunTasks = 3;
         interval1 = (int) FakeConfig.UNIT_1;
         interval2 = interval1 * 2;

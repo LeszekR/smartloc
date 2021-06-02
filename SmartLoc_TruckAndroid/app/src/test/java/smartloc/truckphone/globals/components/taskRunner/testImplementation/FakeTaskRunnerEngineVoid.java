@@ -5,7 +5,7 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.TimerTask;
 
-import smartloc.truckphone.globals.components.problemList.ProblemArr;
+import smartloc.truckphone.globals.components.model.ProblemArr;
 import smartloc.truckphone.main.controller.main.mainLoop.MainLoopEngine;
 
 import static smartloc.truckphone.test_helpers.TestUtils.getTimeMsNs;

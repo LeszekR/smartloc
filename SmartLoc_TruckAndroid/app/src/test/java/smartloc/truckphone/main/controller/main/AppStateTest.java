@@ -41,7 +41,7 @@ import smartloc.truckphone.features.orders.model.Order;
 import smartloc.truckphone.features.orders.model.OrdersStorage;
 import smartloc.truckphone.features.orders.view.ActvOrdersAll;
 import smartloc.truckphone.features.tracking.model.LocStorage;
-import smartloc.truckphone.globals.components.problemList.ProblemArr;
+import smartloc.truckphone.globals.components.model.ProblemArr;
 import smartloc.truckphone.globals.configuration.Config;
 import smartloc.truckphone.globals.utils.Util;
 import smartloc.truckphone.globals.utils.UtilsTime;

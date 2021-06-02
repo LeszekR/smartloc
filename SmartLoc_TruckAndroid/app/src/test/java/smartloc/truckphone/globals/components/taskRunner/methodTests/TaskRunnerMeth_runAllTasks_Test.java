@@ -6,7 +6,7 @@ import org.junit.Test;
 import org.mockito.ArgumentCaptor;
 import org.mockito.Captor;
 
-import smartloc.truckphone.globals.components.problemList.ProblemArr;
+import smartloc.truckphone.globals.components.model.ProblemArr;
 import smartloc.truckphone.globals.components.taskRunner.testImplementation.FakeTaskOwner;
 import smartloc.truckphone.globals.components.taskRunner.testImplementation.FakeTaskRunnerVoid;
 import smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils;

@@ -8,7 +8,7 @@ import javax.inject.Singleton;
 import androidx.annotation.NonNull;
 import smartloc.truckphone.features.tracking.controller.LocActivator;
 import smartloc.truckphone.features.tracking.controller.LocTracker;
-import smartloc.truckphone.globals.components.problemList.ProblemArr;
+import smartloc.truckphone.globals.components.model.ProblemArr;
 import smartloc.truckphone.globals.components.taskRunner.TaskRunner;
 import smartloc.truckphone.globals.configuration.Config;
 import smartloc.truckphone.globals.utils.UtilsTime;
@@ -267,9 +267,9 @@ public class MainLoop extends TaskRunner<Void> {
             // not changed and reminder-task is enabled already - in which case reminder will be
             // shown at its next interval.
             //
-            // MainLoop (TaskRunner impl.) setSuccessDependantTask() will keep EMainTask.REMINDER
+            // MainLoop.setSuccessDependantTask() (TaskRunner impl. method) will keep EMainTask.REMINDER
             // interval short until Reminders dialog is shown successfully - at which moment MainLoop
-            // will restore EMainTask.REMINDER to its LoopTask.successInterval
+            // will restore EMainTask.REMINDER.interval to its LoopTask.successInterval
             enableTaskRepsUnlimited(REMINDERS, runOnStart, runOnStart);
         }
     }
@@ -381,7 +381,6 @@ public class MainLoop extends TaskRunner<Void> {
     // ...........................................................................
     // TODO 0: test UiAutomator: when reminders disabled, and now enabled with some problems:
     //  - reminders are immediately scheduled at the end of dialogQueue (with empty queue - shown immediately)
-    //  - with current problems
     //  - EMainTask.REMINDER interval is initially short (test with app not visible or other dialog on top)
     //  - EMainTask.REMINDER interval becomes long (1 hr) after first show of Reminders dialog (show app / close other dialog)
     //  - MainLoop: next call to show reminders + no new problems => shows only after reminders-interval
@@ -389,9 +388,6 @@ public class MainLoop extends TaskRunner<Void> {
     //  - MainLoop: next call to show reminders + has new problems => shows immediately
     //  - MainLoop: subsequent calls have reduced number of problems until zero => at next reminders-interval does not show at all
 
-    // TODO 0: test UiAutomator:
-    //  - when app visible - should show (+ return success) + slow down reminders LoopTask in MainLoop
-    //  - when app not visible - should not show (+ return no success) + speed up LoopTask in MainLoop
     private void reminder() {
         // reminderProblems have just been checked in checkRequirements - we just pass the
         // ProblemArr here to save resources and not repeat the check

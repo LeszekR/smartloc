@@ -12,6 +12,8 @@ import smartloc.truckphone.unitTestTools.EUnitTestException;
 @FixMethodOrder(MethodSorters.NAME_ASCENDING)
 public class LocTrackerMeth_setSuccessCheckingTasks_Test {
 
+    // TODO 1: implement test
+
     private final String TAG = getClass().getSimpleName();
 
     @Before

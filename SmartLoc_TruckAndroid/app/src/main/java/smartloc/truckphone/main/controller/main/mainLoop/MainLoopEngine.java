@@ -8,7 +8,7 @@ import java.util.TimerTask;
 
 import javax.inject.Singleton;
 
-import smartloc.truckphone.globals.components.problemList.ProblemArr;
+import smartloc.truckphone.globals.components.model.ProblemArr;
 import smartloc.truckphone.globals.components.taskRunner.TaskRunnerEngine;
 
 

@@ -7,7 +7,7 @@ import java.util.TimerTask;
 
 import lombok.Getter;
 import lombok.Setter;
-import smartloc.truckphone.globals.components.problemList.ProblemArr;
+import smartloc.truckphone.globals.components.model.ProblemArr;
 import smartloc.truckphone.globals.components.taskRunner.TaskRunnerEngine;
 
 import static smartloc.truckphone.test_helpers.TestUtils.getTimeMsNs;

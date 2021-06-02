@@ -5,7 +5,7 @@ import org.junit.Test;
 
 import androidx.annotation.Nullable;
 import smartloc.truckphone.R;
-import smartloc.truckphone.globals.components.problemList.ProblemArr;
+import smartloc.truckphone.globals.components.model.ProblemArr;
 import smartloc.truckphone.globals.components.taskRunner.LoopTask;
 import smartloc.truckphone.globals.configuration.Config;
 import smartloc.truckphone.globals.utils.UtilsTime;
@@ -38,19 +38,25 @@ import static smartloc.truckphone.utils.InstrTestUtils.viewWithProblem;
 import static smartloc.truckphone.utils.InstrTestUtils.viewWithTextId;
 import static smartloc.truckphone.utils.InstrTestUtils.waitTime;
 
-public class RemindersTest extends TestBaseUiAuto {
+public class RemindersTestUiAuto extends TestBaseUiAuto {
 
+    Config config;
+    UtilsTime utilsTime;
     private ReqsStorage reqsStorage;
 
+    private final String brothersId = brothersId_Problems(R.string.dialog_reminders_with_problems, R.string.dialog_reminders_ok);
+    private LoopTask remindersTask;
     private ProblemArr problems;
 
 
     @Before
     public void setUp() {
         super.setUp();
+        config = appGraph.config();
+        utilsTime = appGraph.utilsTime();
         reqsStorage = appGraph.reqsStorage();
-
         problems = new ProblemArr();
+        remindersTask = mainLoopSpy.getTask(EMainTask.REMINDERS);
     }
 
     @Test
@@ -122,7 +128,7 @@ public class RemindersTest extends TestBaseUiAuto {
         device.pressHome();
 
         // ...........................................................
-        //  with app not visible + problems != null
+        //  with app NOT visible + problems!=null
         //      + doesn't show
         //      + hasSuccess() returns false
         //      + does not save problems NOT NULL
@@ -141,7 +147,7 @@ public class RemindersTest extends TestBaseUiAuto {
 
 
         // ...........................................................
-        //  with app not visible + problems == null
+        //  with app NOT visible + problems==null
         //      + doesn't show
         //      + hasSuccess() returns false
         //      + does not save problems NULL
@@ -200,10 +206,6 @@ public class RemindersTest extends TestBaseUiAuto {
 
     @Test
     public void notifCheckShowReminders() {
-        Config config = appGraph.config();
-        UtilsTime utilsTime = appGraph.utilsTime();
-        String brothersId = brothersId_Problems(R.string.dialog_reminders_with_problems, R.string.dialog_reminders_ok);
-        LoopTask remindersTask = mainLoopSpy.getTask(EMainTask.REMINDERS);
 
         doNothing().when(mainLoopSpy).runAllTasks(isNull());
         doNothing().when(mainLoopEngineSpy).startLoop(isNull(), anyLong());
@@ -227,7 +229,6 @@ public class RemindersTest extends TestBaseUiAuto {
         showSomeDialog_addRemindersToDialogQueue(brothersId);
         prepRemindersTask(config, remindersTask, true);
         showNotifReminders_tapNotif_assertReminders(
-                config, utilsTime, brothersId, remindersTask,
                 true, R.string.dialog_reminders_with_problems, R.string.dialog_button_cancel);
 
         // ...........................................................
@@ -237,7 +238,6 @@ public class RemindersTest extends TestBaseUiAuto {
         prepRemindersTask(config, remindersTask, false);
         device.pressHome();
         showNotifReminders_tapNotif_assertReminders(
-                config, utilsTime, brothersId, remindersTask,
                 true, R.string.dialog_reminders_with_problems, R.string.dialog_button_cancel);
 
 
@@ -250,7 +250,6 @@ public class RemindersTest extends TestBaseUiAuto {
         clearRemindersStorage();
         prepRemindersTask(config, remindersTask, false);
         showNotifReminders_tapNotif_assertReminders(
-                config, utilsTime, brothersId, remindersTask,
                 true, R.string.dialog_reminders_with_problems, R.string.dialog_button_cancel);
 
         // ...........................................................
@@ -259,7 +258,6 @@ public class RemindersTest extends TestBaseUiAuto {
         prepRemindersTask(config, remindersTask, true);
         device.pressHome();
         showNotifReminders_tapNotif_assertReminders(
-                config, utilsTime, brothersId, remindersTask,
                 true, R.string.dialog_reminders_with_problems, R.string.dialog_button_cancel);
 
 
@@ -278,7 +276,6 @@ public class RemindersTest extends TestBaseUiAuto {
         showSomeDialog_addRemindersToDialogQueue(brothersId);
         prepRemindersTask(config, remindersTask, false);
         showNotifReminders_tapNotif_assertReminders(
-                config, utilsTime, brothersId, remindersTask,
                 false, R.string.dialog_reminders_ok, R.string.dialog_button_ok);
 
         // ...........................................................
@@ -288,7 +285,6 @@ public class RemindersTest extends TestBaseUiAuto {
         prepRemindersTask(config, remindersTask, true);
         device.pressHome();
         showNotifReminders_tapNotif_assertReminders(
-                config, utilsTime, brothersId, remindersTask,
                 false, R.string.dialog_reminders_ok, R.string.dialog_button_ok);
 
 
@@ -301,7 +297,6 @@ public class RemindersTest extends TestBaseUiAuto {
         clearRemindersStorage();
         prepRemindersTask(config, remindersTask, false);
         showNotifReminders_tapNotif_assertReminders(
-                config, utilsTime, brothersId, remindersTask,
                 false, R.string.dialog_reminders_ok, R.string.dialog_button_ok);
 
         // ...........................................................
@@ -310,7 +305,6 @@ public class RemindersTest extends TestBaseUiAuto {
         prepRemindersTask(config, remindersTask, true);
         device.pressHome();
         showNotifReminders_tapNotif_assertReminders(
-                config, utilsTime, brothersId, remindersTask,
                 false, R.string.dialog_reminders_ok, R.string.dialog_button_ok);
 
     }
@@ -335,13 +329,12 @@ public class RemindersTest extends TestBaseUiAuto {
         assertEquals(0, remindersTask.getTimeNextRun());
     }
 
-    private void showNotifReminders_tapNotif_assertReminders(
-            Config config, UtilsTime utilsTime, String brothersId, LoopTask remindersTask,
-            boolean shouldBeActive, int textIdWithProblems, int buttonTextId) {
+    private void showNotifReminders_tapNotif_assertReminders(boolean shouldBeActive,
+                                                             int textIdWithProblems,
+                                                             int buttonTextId) {
 
         // get approx time of call to MainLoop that should set task REMINDERS params
-        long timeNow;
-        timeNow = utilsTime.nowMillis();
+        final long timeNow = utilsTime.nowMillis();
 
         // test action - tap notification
         notifications.showAskReminders();

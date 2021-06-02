@@ -1,4 +1,4 @@
-package smartloc.truckphone.globals.components.mutableTypes;
+package smartloc.truckphone.globals.components.model;
 
 public class MutableFloat {
     public float value;

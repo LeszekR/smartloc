@@ -2,7 +2,7 @@ package smartloc.truckphone.globals.components.taskRunner.methodTests;
 
 import org.junit.Test;
 
-import smartloc.truckphone.globals.components.problemList.ProblemArr;
+import smartloc.truckphone.globals.components.model.ProblemArr;
 import smartloc.truckphone.globals.components.taskRunner.testImplementation.EFakeTask;
 import smartloc.truckphone.globals.components.taskRunner.testImplementation.FakeConfig;
 import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;

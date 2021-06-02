@@ -22,7 +22,6 @@ import smartloc.truckphone.features.tracking.controller.locProvider.LocProviderG
 import smartloc.truckphone.features.tracking.controller.locProvider.LocProviderNet;
 import smartloc.truckphone.features.tracking.model.LocStorage;
 import smartloc.truckphone.features.tracking.model.PositionFactory;
-import smartloc.truckphone.globals.components.problemList.ActvProblemList;
 import smartloc.truckphone.globals.configuration.Config;
 import smartloc.truckphone.globals.utils.GlobalJavascriptInterface;
 import smartloc.truckphone.globals.utils.Util;
@@ -181,5 +180,5 @@ public interface AppGraph {
     void inject(ActvOrderCurrent actvOrderCurrent);
     void inject(ActvOrdersAll actvOrdersAll);
     void inject(ActvDebug actvDebug);
-    void inject(ActvProblemList actvProblemList);
+//    void inject(ActvProblemList actvProblemList);
 }

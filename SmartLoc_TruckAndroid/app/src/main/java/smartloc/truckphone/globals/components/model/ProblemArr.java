@@ -1,4 +1,4 @@
-package smartloc.truckphone.globals.components.problemList;
+package smartloc.truckphone.globals.components.model;
 
 import org.jetbrains.annotations.NotNull;
 

@@ -21,7 +21,7 @@ import androidx.annotation.NonNull;
 import lombok.Setter;
 import smartloc.truckphone.R;
 import smartloc.truckphone.features.tracking.model.LocStorage;
-import smartloc.truckphone.globals.components.problemList.ProblemArr;
+import smartloc.truckphone.globals.components.model.ProblemArr;
 import smartloc.truckphone.info.infoForPhoneUser.controller.Info;
 import smartloc.truckphone.info.infoForServer.EEventReport;
 import smartloc.truckphone.info.infoForServer.EventReport;
