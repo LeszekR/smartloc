@@ -89,7 +89,7 @@ public class Config {
 
     // TODO: odkomentować po testach
     public final int MIN_DISTANCE_CHANGE_M = 10;
-    // TODO: usunąc po testach
+    // TODO 1: implement test usunąc po testach
 //    public final int MIN_DISTANCE_CHANGE_M = 0;
 
 

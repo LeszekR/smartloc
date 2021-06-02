@@ -379,26 +379,16 @@ public class MainLoop extends TaskRunner<Void> {
      * REMINDERS
      */
     // ...........................................................................
-    // TODO 0: test UiAutomator: when reminders disabled, and now enabled with some problems:
-    //  - reminders are immediately scheduled at the end of dialogQueue (with empty queue - shown immediately)
-    //  - EMainTask.REMINDER interval is initially short (test with app not visible or other dialog on top)
-    //  - EMainTask.REMINDER interval becomes long (1 hr) after first show of Reminders dialog (show app / close other dialog)
-    //  - MainLoop: next call to show reminders + no new problems => shows only after reminders-interval
-    //  - MainLoop: next call to show reminders + some problems fixed => shows only after reminders-interval
-    //  - MainLoop: next call to show reminders + has new problems => shows immediately
-    //  - MainLoop: subsequent calls have reduced number of problems until zero => at next reminders-interval does not show at all
-
     private void reminder() {
         // reminderProblems have just been checked in checkRequirements - we just pass the
         // ProblemArr here to save resources and not repeat the check
         reminders.showReminders(reminderProblems, false);
     }
 
-    // TODO 0: test reminderNotification - show, cancel
     private void reminderNotification() {
-        // reminderProblems have just been checked in checkRequirements - we just pass the
+        // reminderProblems have just been checked in checkRequirements - we just read the
         // ProblemArr here to save resources and not repeat the check
-        if (reqsProblems == null)
+        if (reminderProblems == null)
             info.cancelNotifReminders();
         else
             info.showNotifReminders();
