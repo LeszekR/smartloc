@@ -289,6 +289,7 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerTestBase {
         // ............
         joinWaitingThread(waitingThread_B);
         nVoid1 += 4;
+        // TODO 0: fix the test - might be caused by TaskRunner.runTaskInstantly() change to skip if tasksReadyToRun.contains(task)
         verify(taskOwner, times(nVoid1)).VOID_1_UNLIMIT_action();
         // ............
         joinWaitingThread(waitingThread_D);

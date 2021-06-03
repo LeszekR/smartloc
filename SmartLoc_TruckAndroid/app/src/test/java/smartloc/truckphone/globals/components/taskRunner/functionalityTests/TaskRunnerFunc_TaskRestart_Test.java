@@ -137,6 +137,7 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
         nVoid1 += 4;
         nVoid3 += 2;
         nStartLoop += 3;
+        // TODO 0: fix the test - might be caused by TaskRunner.runTaskInstantly() change to skip if tasksReadyToRun.contains(task)
         verify(taskOwner, times(nVoid1)).VOID_1_NREPS_2_action();
         verify(taskOwner, times(nVoid3)).VOID_3_NREPS_1_action();
         verify(engineVoid, times(nStartLoop)).startLoop(any(), anyLong());

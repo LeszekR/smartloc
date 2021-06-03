@@ -110,6 +110,7 @@ public class TaskRunnerMeth_constructor_Test {
 
         // ACTIVE
         // ...........................................................
+        // TODO 0: fix the test - might be caused by TaskRunner.runTaskInstantly() change to skip if tasksReadyToRun.contains(task)
         assertTrue(runnerVoid.getOneTask(VOID_1_UNLIMIT).isActive());
         assertFalse(runnerVoid.getOneTask(VOID_1_NREPS_2).isActive());
         assertTrue(runnerVoid.getOneTask(VOID_3_NREPS_1).isActive());

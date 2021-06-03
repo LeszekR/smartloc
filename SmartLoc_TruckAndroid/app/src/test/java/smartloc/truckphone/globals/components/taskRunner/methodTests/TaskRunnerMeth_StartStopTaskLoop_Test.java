@@ -94,6 +94,7 @@ public class TaskRunnerMeth_StartStopTaskLoop_Test extends TaskRunnerTestBase {
         // ...........
         joinWaitingThread(waitingThread_A);
         nStartLoop += 1;
+        // TODO 0: fix the test - might be caused by TaskRunner.runTaskInstantly() change to skip if tasksReadyToRun.contains(task) - might be caused by TaskRunner.runTaskInstantly() change to skip if tasksReadyToRun.contains(task)
         verify(taskOwner, never()).VOID_1_NREPS_2_action();
         verify(taskOwner, never()).VOID_3_NREPS_1_action();
         verify(engineVoid, times(nStartLoop)).startLoop(any(), anyLong());

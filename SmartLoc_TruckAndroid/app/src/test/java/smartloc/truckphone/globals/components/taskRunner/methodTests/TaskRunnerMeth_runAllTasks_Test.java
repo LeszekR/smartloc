@@ -146,6 +146,7 @@ public class TaskRunnerMeth_runAllTasks_Test extends TaskRunnerTestBase {
         verify(taskOwner, times(nVoid1)).VOID_1_UNLIMIT_action();
         verify(taskOwner, times(nVoid2)).VOID_1_NREPS_2_action();
         verify(taskOwner, times(nVoid3)).VOID_3_NREPS_1_action();
+        // TODO 0: fix the test - might be caused by TaskRunner.runTaskInstantly() change to skip if tasksReadyToRun.contains(task)
         verify(taskOwnerWithSuccess, times(nVoid4)).VOID_4_NREPS_3_RUNSETTER_action();
         verify(taskOwner, times(1)).VOID_4_PERMANENT_action();
 

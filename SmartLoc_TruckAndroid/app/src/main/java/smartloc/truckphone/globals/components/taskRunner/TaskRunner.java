@@ -158,6 +158,7 @@ public abstract class TaskRunner<T> {
     protected boolean isInputNullable;
 
     protected final ArrayList<LoopTask> tasks = new ArrayList<>();
+    protected final ArrayList<LoopTask> tasksReadyToRun = new ArrayList<>();
     protected long loopInterval;
     protected long loopNextTime;
 
@@ -366,7 +367,9 @@ public abstract class TaskRunner<T> {
      * @return <tt>ArrayList</tt> of {@link LoopTask}s that should run now
      */
     protected ArrayList<LoopTask> getRunList(long timeNow) {
-        ArrayList<LoopTask> runList = new ArrayList<>();
+//    protected ArrayList<LoopTask> getRunList(long timeNow) {
+//        ArrayList<LoopTask> tasksReadyToRun = new ArrayList<>();
+        tasksReadyToRun.clear();
 
         synchronized (this) {
             // TODO test-cleanup: remove log after tests
@@ -374,9 +377,9 @@ public abstract class TaskRunner<T> {
 
             for (LoopTask task : tasks)
                 if (task.isActive() && isTaskDue(task, timeNow))
-                    runList.add(task);
+                    tasksReadyToRun.add(task);
         }
-        return runList;
+        return tasksReadyToRun;
     }
 
     /**
@@ -400,7 +403,7 @@ public abstract class TaskRunner<T> {
         // TODO test-cleanup: remove log after tests
         System.out.println("isTaskDue(): timeNow: " + timeNow % 100000 + ", task.timeNextRun: " + task.getTimeNextRun() % 100000 + ", task: " + task.id);
 
-        return task.getTimeNextRun() < timeNow + loopInterval + config.INTERVAL_MARGIN;
+            return task.getTimeNextRun() < timeNow + loopInterval + config.INTERVAL_MARGIN;
     }
 
     /**
@@ -422,14 +425,24 @@ public abstract class TaskRunner<T> {
     }
 
     private void runTaskInstantly(@NotNull LoopTask task, long timeNow) {
-        if (isVoidInputType) {
-            runTask(task.id, null);
-            setTaskNrepsIntervalTime(task, timeNow);
-        } else {
+        if (!isVoidInputType) {
             // DO NOT run input-dependent task DIRECTLY - instead make it due now - that will restart
             // TaskRunnerEngine which will first yield input for the task before running it.
             task.setTimeNextRun(-1);
+
+        } else if (!tasksReadyToRun.contains(task)) {
+            runTask(task.id, null);
+            setTaskNrepsIntervalTime(task, timeNow);
         }
+
+        //        if (isVoidInputType) {
+//            runTask(task.id, null);
+//            setTaskNrepsIntervalTime(task, timeNow);
+//        } else {
+//            // DO NOT run input-dependent task DIRECTLY - instead make it due now - that will restart
+//            // TaskRunnerEngine which will first yield input for the task before running it.
+//            task.setTimeNextRun(-1);
+//        }
     }
 
 
@@ -615,34 +628,6 @@ public abstract class TaskRunner<T> {
      * ENABLE / DISABLE TASKS
      */
     // =============================================================================================
-//    // TODO 9: test it
-//    public void instantRunPermamentTask(@NotNull IELoopTask id) {
-//        if (!(getTask(id) instanceof LoopTaskPermanent))
-//            throw MException.get(EProdException.FORBIDDEN_TASK_TYPE_FOR_INSTANT_PERMANENT, TAG);
-//        enableTask(id, new TaskEnableParams(true, null, true));
-//    }
-
-    // TODO 9: test it
-    public void enableTaskRepsLimited(@NotNull IELoopTask id, boolean runOnStart, @NotNull Integer nReps, boolean taskRestart) {
-        if (!(getTask(id) instanceof LoopTaskRepsLimited))
-            throw MException.get(EProdException.FORBIDDEN_TASK_TYPE_FOR_ENABLE_LIMITED, TAG);
-        enableTask(id, new TaskEnableParams(runOnStart, nReps, taskRestart));
-    }
-
-    // TODO 9: test it
-    public void enableTaskRepsUnlimited(@NotNull IELoopTask id, boolean runOnStart, boolean taskRestart) {
-        if (!(getTask(id) instanceof LoopTaskRepsUnlimited))
-            throw MException.get(EProdException.FORBIDDEN_TASK_TYPE_FOR_ENABLE_UNLIMITED, TAG);
-        enableTask(id, new TaskEnableParams(runOnStart, null, taskRestart));
-    }
-
-    // TODO 9: test it
-    public void enableTaskSingleRun(@NotNull IELoopTask id, boolean runOnStart, boolean taskRestart) {
-        if (!(getTask(id) instanceof LoopTaskSingleRun))
-            throw MException.get(EProdException.FORBIDDEN_TASK_TYPE_FOR_ENABLE_SINGLERUN, TAG);
-        enableTask(id, new TaskEnableParams(runOnStart, 1, taskRestart));
-    }
-
 
     /**
      * Default <tt>{@link TaskEnableParams}</tt> if <tt>params = null</tt> is passed here:
@@ -683,6 +668,34 @@ public abstract class TaskRunner<T> {
 
         if (task.isActive())
             adjustEngineSpeedIfShould(false, null, timeNow);
+    }
+
+//    // TODO 9: test it
+//    public void instantRunPermamentTask(@NotNull IELoopTask id) {
+//        if (!(getTask(id) instanceof LoopTaskPermanent))
+//            throw MException.get(EProdException.FORBIDDEN_TASK_TYPE_FOR_INSTANT_PERMANENT, TAG);
+//        enableTask(id, new TaskEnableParams(true, null, true));
+//    }
+
+    // TODO 9: test it
+    public void enableTaskRepsLimited(@NotNull IELoopTask id, boolean runOnStart, @NotNull Integer nReps, boolean taskRestart) {
+        if (!(getTask(id) instanceof LoopTaskRepsLimited))
+            throw MException.get(EProdException.FORBIDDEN_TASK_TYPE_FOR_ENABLE_LIMITED, TAG);
+        enableTask(id, new TaskEnableParams(runOnStart, nReps, taskRestart));
+    }
+
+    // TODO 9: test it
+    public void enableTaskRepsUnlimited(@NotNull IELoopTask id, boolean runOnStart, boolean taskRestart) {
+        if (!(getTask(id) instanceof LoopTaskRepsUnlimited))
+            throw MException.get(EProdException.FORBIDDEN_TASK_TYPE_FOR_ENABLE_UNLIMITED, TAG);
+        enableTask(id, new TaskEnableParams(runOnStart, null, taskRestart));
+    }
+
+    // TODO 9: test it
+    public void enableTaskSingleRun(@NotNull IELoopTask id, boolean runOnStart, boolean taskRestart) {
+        if (!(getTask(id) instanceof LoopTaskSingleRun))
+            throw MException.get(EProdException.FORBIDDEN_TASK_TYPE_FOR_ENABLE_SINGLERUN, TAG);
+        enableTask(id, new TaskEnableParams(runOnStart, 1, taskRestart));
     }
 
     public synchronized void disableTask(@NotNull IELoopTask id) {
@@ -727,7 +740,9 @@ public abstract class TaskRunner<T> {
         return getParameterClass().getSimpleName();
     }
 
-    /** Only protected for test implementation */
+    /**
+     * Only protected for test implementation
+     */
     protected Class<T> getParameterClass() {
         return (Class<T>)
                 ((ParameterizedType) getClass().getGenericSuperclass())
@@ -739,6 +754,7 @@ public abstract class TaskRunner<T> {
      * INTERNAL TOOLS
      */
     // =============================================================================================
+
     /**
      * Use this method in {@link TaskRunner#createTasks()} to retrieve the one
      * {@link ILoopTaskSuccessChecker} which has to be set as {@link LoopTask#nextRunSetter} in given
