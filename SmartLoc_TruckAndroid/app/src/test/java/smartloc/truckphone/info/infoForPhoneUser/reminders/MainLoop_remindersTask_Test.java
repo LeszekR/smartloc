@@ -12,7 +12,6 @@ import org.robolectric.RobolectricTestRunner;
 import smartloc.truckphone.exceptions.MException;
 import smartloc.truckphone.features.tracking.controller.LocActivator;
 import smartloc.truckphone.features.tracking.controller.LocTracker;
-import smartloc.truckphone.globals.components.model.ProblemArr;
 import smartloc.truckphone.globals.components.taskRunner.LoopTask;
 import smartloc.truckphone.globals.configuration.Config;
 import smartloc.truckphone.globals.dagger.AppGraph;
@@ -33,7 +32,6 @@ import smartloc.truckphone.testImplementations.SpyMainLoop;
 import smartloc.truckphone.unitTestTools.EUnitTestException;
 
 import static org.junit.Assert.assertEquals;
-import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.reset;
@@ -314,8 +312,8 @@ public class MainLoop_remindersTask_Test {
     public void remindersTask_transition_VisibleNotVisible() {
 
         long oldTimeNextRun;
-        doReturn(true).when(remindersSpy).shouldRunOnStart(any(ProblemArr.class));
-        doReturn(makeProblemArr(PERMISSION_LOC_OFF, SIGNAL_LOST)).when(appStateMock).checkForReminders();
+//        doReturn(true).when(remindersSpy).shouldRunOnStart(any(ProblemArr.class));
+        doReturn(makeProblemArr(PERMISSION_LOC_OFF)).when(appStateMock).checkForReminders();
 
         // WITH PROBLEMS - NOT visible => visible
         // - reminder-task stays ENABLED
@@ -357,7 +355,7 @@ public class MainLoop_remindersTask_Test {
         // - reminder NOTIFICATION is SHOWN
         // - reminder NOTIFICATION is NOT CANCELLED
         // ...........................................................
-//        doReturn(makeProblemArr(PERMISSION_LOC_OFF, SIGNAL_LOST, GPS_OFF)).when(appStateMock).checkForReminders();
+        doReturn(makeProblemArr(PERMISSION_LOC_OFF, SIGNAL_LOST)).when(appStateMock).checkForReminders();
         resetReminderTasks();
         assertReminderTasksDialogNotif(
                 false, config.INTERVAL_REMINDER, 0, 0,
@@ -365,7 +363,6 @@ public class MainLoop_remindersTask_Test {
 
         makeAppVisible(true);
         incrementTime(11);
-        // TU PRZERWAŁEM - remindersSpy returns false on same problems against doReturn above - this makes the test fail
         mainLoopSpy.runAllTasks(null);
         assertReminderTasksDialogNotif(
                 true, config.INTERVAL_REMINDER, timeNow + config.INTERVAL_REMINDER, 1,
@@ -414,6 +411,9 @@ public class MainLoop_remindersTask_Test {
         // - reminder NOTIFICATION is SHOWN
         // - reminder NOTIFICATION is NOT CANCELLED
         // ...........................................................
+        // TU PRZERWAŁEM - continue the test + (optionally: - remindersSpy returns false on same
+        // problems against doReturn above - this makes the test fail - workaround: adding problems
+        // - fix this mock return if necessary, leave it if not)
 
 
         // NO PROBLEMS - visible => NOT visible 

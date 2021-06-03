@@ -158,7 +158,7 @@ public abstract class TaskRunner<T> {
     protected boolean isInputNullable;
 
     protected final ArrayList<LoopTask> tasks = new ArrayList<>();
-    protected final ArrayList<LoopTask> tasksReadyToRun = new ArrayList<>();
+    protected final ArrayList<LoopTask> tasksToRun = new ArrayList<>();
     protected long loopInterval;
     protected long loopNextTime;
 
@@ -332,17 +332,19 @@ public abstract class TaskRunner<T> {
 
         long timeNow = timeMillisNow();
 
-        ArrayList<LoopTask> tasksReadyToRun = getRunList(timeNow);
+        /*ArrayList<LoopTask> runList = */
+        getRunList(timeNow);
 
         // time has changed, but for now we plan with old interval
         loopNextTime = timeNow + loopInterval;
 
         // TODO test-cleanup: remove log after tests
         System.out.println("\t----- running -> time: " + getTimeMsNs() + " -----------------");
-        for (LoopTask loopTask : tasksReadyToRun)
+        for (LoopTask loopTask : tasksToRun)
             loopTask.callback.run();
 
-        setAllTasksNrepsIntervalTime(tasksReadyToRun, timeNow);
+        setAllTasksNrepsIntervalTime(tasksToRun, timeNow);
+        tasksToRun.clear();
 
         adjustEngineSpeedIfShould(false, null, timeNow);
     }
@@ -364,12 +366,11 @@ public abstract class TaskRunner<T> {
      *                <tt>loopInterval</tt> is shortened accordingly. To avoid this happening
      *                EVERY TIME after <tt>runAllTasks()</tt> (running tasks always takes time) - time
      *                of <tt>runAllTasks()</tt> start is passed as reference point.
-     * @return <tt>ArrayList</tt> of {@link LoopTask}s that should run now
+     * @return <tt>ArrayList</tt> of {@link LoopTask}s that should run now - not used in <tt>TaskRunner</tt>
+     * but used in tests
      */
     protected ArrayList<LoopTask> getRunList(long timeNow) {
-//    protected ArrayList<LoopTask> getRunList(long timeNow) {
 //        ArrayList<LoopTask> tasksReadyToRun = new ArrayList<>();
-        tasksReadyToRun.clear();
 
         synchronized (this) {
             // TODO test-cleanup: remove log after tests
@@ -377,9 +378,9 @@ public abstract class TaskRunner<T> {
 
             for (LoopTask task : tasks)
                 if (task.isActive() && isTaskDue(task, timeNow))
-                    tasksReadyToRun.add(task);
+                    tasksToRun.add(task);
         }
-        return tasksReadyToRun;
+        return tasksToRun;
     }
 
     /**
@@ -403,7 +404,7 @@ public abstract class TaskRunner<T> {
         // TODO test-cleanup: remove log after tests
         System.out.println("isTaskDue(): timeNow: " + timeNow % 100000 + ", task.timeNextRun: " + task.getTimeNextRun() % 100000 + ", task: " + task.id);
 
-            return task.getTimeNextRun() < timeNow + loopInterval + config.INTERVAL_MARGIN;
+        return task.getTimeNextRun() < timeNow + loopInterval + config.INTERVAL_MARGIN;
     }
 
     /**
@@ -429,8 +430,11 @@ public abstract class TaskRunner<T> {
             // DO NOT run input-dependent task DIRECTLY - instead make it due now - that will restart
             // TaskRunnerEngine which will first yield input for the task before running it.
             task.setTimeNextRun(-1);
-
-        } else if (!tasksReadyToRun.contains(task)) {
+        }
+        // for task enabled by another task during TaskRunner.runAllTasks() with runOnStart=true
+        // to check if it should be called immediately or not because it is already in tasksToRun,
+        // what will make it run just now anyway (we prevent double-run this way)
+        else if (!tasksToRun.contains(task)) {
             runTask(task.id, null);
             setTaskNrepsIntervalTime(task, timeNow);
         }

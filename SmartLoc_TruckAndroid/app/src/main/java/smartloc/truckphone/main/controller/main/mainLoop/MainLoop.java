@@ -291,7 +291,8 @@ public class MainLoop extends TaskRunner<Void> {
             // MainLoop.setSuccessDependantTask() (TaskRunner impl. method) will keep EMainTask.REMINDER
             // interval short until Reminders dialog is shown successfully - at which moment MainLoop
             // will restore EMainTask.REMINDER.interval to its LoopTask.successInterval
-            enableTaskRepsUnlimited(REMINDERS, runOnStart, runOnStart);
+            if (!getTask(REMINDERS).isActive() || runOnStart)
+                enableTaskRepsUnlimited(REMINDERS, runOnStart, runOnStart);
 
             if (!getTask(REMINDERS_NOTIFICATION).isActive())
                 enableTaskRepsUnlimited(REMINDERS_NOTIFICATION, true, true);
