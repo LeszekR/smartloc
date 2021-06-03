@@ -478,7 +478,6 @@ public abstract class TaskRunner<T> {
 
         } else if (!isTaskSuccess && isSuccessInterval) {
             task.setInterval(config.INTERVAL_BASE);
-//            getTask(task.id).setInterval(config.INTERVAL_BASE);
             // TODO test-cleanup: remove log after test
 //            System.out.println("\t^^ setSuccessDependantTask 4: task gets INTERVAL_BASE interval: " + config.INTERVAL_BASE + " , task: " + task.id);
         }

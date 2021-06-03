@@ -243,7 +243,7 @@ public class MainLoop extends TaskRunner<Void> {
     // ...........................................................................
     protected void checkRequirements() {
         // TODO 0: - tidy up the mess with requirements categories - what where should be checked
-        reqsProblems = appState.checkRequirementsBase();
+        reqsProblems = appState.checkForReminders();
 
         // TODO 9: if reqsProblems prevent the rest of tasks from running - stop running remaining tasks here
         serverProblems = appState.checkForServer();
@@ -258,7 +258,6 @@ public class MainLoop extends TaskRunner<Void> {
     }
 
     /**
-     *
      * @param disableIfShould <br>
      *                        <tt>false</tt> - allows {@link MainLoop} to not disable tasks
      *                        {@link EMainTask#REMINDERS} and {@link EMainTask#REMINDERS_NOTIFICATION}
@@ -274,7 +273,7 @@ public class MainLoop extends TaskRunner<Void> {
                                       boolean runOnStart,
                                       boolean disableIfShould) {
 
-         if (problems == null || problems.isEmpty()) {
+        if (problems == null || problems.isEmpty()) {
             if (disableIfShould) {
                 disableTask(REMINDERS);
                 reminderProblems.clear();
@@ -407,10 +406,12 @@ public class MainLoop extends TaskRunner<Void> {
     protected void reminder() {
         // reminderProblems have just been checked in checkRequirements - we just pass the
         // ProblemArr here to save resources and not repeat the check
-        reminders.showReminders(reminderProblems, false);
 
         if (reminderProblems.size() == 0)
             disableTask(REMINDERS);
+        else
+            reminders.showReminders(reminderProblems, false);
+
     }
 
     protected void reminderNotification() {
@@ -419,8 +420,7 @@ public class MainLoop extends TaskRunner<Void> {
         if (reminderProblems.size() == 0) {
             info.cancelNotifReminders();
             disableTask(REMINDERS_NOTIFICATION);
-        }
-        else
+        } else
             info.showNotifReminders();
     }
 

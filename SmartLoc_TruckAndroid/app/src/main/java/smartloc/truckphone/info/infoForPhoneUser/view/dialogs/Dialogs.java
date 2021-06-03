@@ -195,7 +195,8 @@ public class Dialogs {
             showNextDialog();
     }
 
-    private void showDialogById(@NotNull String dialogId) {
+    /** <tt>protected</tt> only for test implementation : test.smartloc.truckphone.testImplementations.SpyDialogs */
+    protected void showDialogById(@NotNull String dialogId) {
 
         // This must NOT be moved in createDialog() because it sets the dialogs params which
         // in case of killing and restoring the app by Android OS will be serialized and
@@ -308,7 +309,7 @@ public class Dialogs {
 
             if (messageFixProblemsId == R.string.dialog_reminders_with_problems) {
                 dialogP.setParentDialogCall(this::repeatReminders);
-                dialogP.setCheckProblemArrCall(appState::checkRequirementsBase);
+                dialogP.setCheckProblemArrCall(appState::checkForReminders);
 
             } else if (messageFixProblemsId == R.string.dialog_problems_network) {
                 dialogP.setParentDialogCall(this::repeatAskEnableNetwork);

@@ -66,7 +66,7 @@ public class Reminders implements ILoopTaskSuccessChecker {
      * Only to be called from notification.
      */
     public void notifCheckShowReminders() {
-        final ProblemArr problems = appState.checkRequirementsBase();
+        final ProblemArr problems = appState.checkForReminders();
 
         // We set MainLoop.task[REMINDERS].interval to successInterval since we show it now
         // and reminders interval depends on showing success - once shown we slow it down.

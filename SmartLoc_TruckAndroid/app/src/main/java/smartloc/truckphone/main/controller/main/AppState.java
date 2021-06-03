@@ -209,7 +209,7 @@ public class AppState {
     // =============================================================================================
     private final EProblem[] REQUIREMENTS_REMINDERS;
 
-    public ProblemArr checkRequirementsBase() {
+    public ProblemArr checkForReminders() {
         return checkForFeature(REQUIREMENTS_REMINDERS);
     }
 
