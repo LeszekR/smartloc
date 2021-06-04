@@ -76,9 +76,9 @@ public class Reminders implements ILoopTaskSuccessChecker {
         mainLoop.slowDownReminders();
 
         // Set MainLoop.task[REMINDERS].timeNextRun - since this is called outside MainLoop
-        mainLoop.reminderToggleEnabled(problems, false, true);
+        mainLoop.reminderToggleEnabled(problems);
 
-        showReminders(problems, true);
+//        showReminders(problems, true);
     }
 
     public void showReminders(@Nullable ProblemArr newProblems, boolean immediately) {

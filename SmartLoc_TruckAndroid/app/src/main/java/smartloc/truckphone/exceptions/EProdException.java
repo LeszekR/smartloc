@@ -18,6 +18,7 @@ public enum EProdException implements IException {
 
     NULL_TASK_RUNNER_LISTENER("TaskRunnerEngine.listener<TaskRunner> must not be NULL"),
     BAD_INPUT_FOR_TASK_RUNNER("Illegal input for this TaskRunner implementation"),
+    NULL_INPUT_FOR_NONNULL_TASK_RUNNER("This implementation of TaskRunner requires non-null input"),
     FORBIDDEN_PERMANENT_TASK_TOGGLE_ACTIVE("LoopTaskPermanent must NEVER toggle its active field"),
     FORBIDDEN_PERMANENT_TASK_TOGGLE_NREPS("LoopTaskPermanent must NEVER toggle its nReps field"),
     BAD_TASK_INTERVAL_TOO_SHORT("LoopTask interval must be at least = Config.DELAY_INSTANT_RUN_ONCE"),

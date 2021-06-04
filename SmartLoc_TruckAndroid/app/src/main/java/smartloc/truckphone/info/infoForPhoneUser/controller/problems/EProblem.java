@@ -74,9 +74,6 @@ public enum EProblem {
             R.string.problem_permissions_any_off_dialog,
             R.string.problem_permissions_any_off_remind,
             R.id.notif_ask_requirements),
-//            R.string.problem_permissions_any_off_notif_title,
-//            R.string.problem_permissions_any_off_notif_text,
-//            CHANNEL_ID_REQUIREMENTS),
 
     PERMISSION_CAMERA_OFF(
             R.string.problem_permission_camera_off_dialog,
@@ -109,9 +106,6 @@ public enum EProblem {
             null,
             null,
             R.id.notif_ask_requirements),
-//            R.string.problem_data_wiped_notif_title,
-//            R.string.problem_data_wiped_notif_text,
-//            CHANNEL_ID_REQUIREMENTS),
 
     RODO_DENIED(
             null,
@@ -132,17 +126,11 @@ public enum EProblem {
             null,
             R.string.problem_password_missing_remind,
             R.id.notif_ask_requirements),
-//            R.string.problem_password_missing_notif_title,
-//            R.string.problem_password_missing_notif_text,
-//            CHANNEL_ID_REQUIREMENTS),
 
     FIREBASE_MISSING(
             null,
             R.string.problem_firebase_missing_remind,
             R.id.notif_ask_requirements),
-//            R.string.problem_firebase_missing_notif_title,
-//            R.string.problem_firebase_missing_notif_text,
-//            CHANNEL_ID_REQUIREMENTS),
 
     /** SERVER AND CONNECTIVITY */
     // ============================================================================================
@@ -150,33 +138,21 @@ public enum EProblem {
             R.string.problem_network_off_dialog,
             R.string.problem_network_off_remind,
             R.id.notif_ask_requirements),
-//            R.string.problem_network_off_notif_title,
-//            R.string.problem_network_off_notif_text,
-//            CHANNEL_ID_REQUIREMENTS),
 
     SERVER_OUT(
             null, // (dialogTxt is created by DIALOGS.dlgInfoServerStatus),
             R.string.problem_server_out_remind,
             R.id.notif_ask_requirements),
-//            R.string.problem_server_out_notif_title,
-//            R.string.problem_server_out_notif_text,
-//            CHANNEL_ID_REQUIREMENTS),
 
     SERVER_SMS_ONLY(
             null, // (dialogTxt is created by DIALOGS.dlgInfoServerStatus),
             R.string.problem_server_sms_only_remind,
             R.id.notif_ask_requirements),
-//            R.string.problem_server_sms_only_notif_title,
-//            R.string.problem_server_sms_only_notif_text,
-//            CHANNEL_ID_REQUIREMENTS),
 
     SIGNAL_LOST(
             null,
             R.string.problem_signal_lost_remind,
             R.id.notif_ask_requirements),
-//            R.string.problem_signal_lost_notif_title,
-//            R.string.problem_signal_lost_notif_text,
-//            CHANNEL_ID_REQUIREMENTS),
 
     HTTP_CONN_TIMEOUT(
             null,
@@ -214,17 +190,11 @@ public enum EProblem {
             R.string.problem_google_missing_dialog,
             R.string.problem_google_missing_remind,
             R.id.notif_ask_requirements),
-//            R.string.problem_google_missing_notif_title,
-//            R.string.problem_google_missing_notif_text,
-//            CHANNEL_ID_REQUIREMENTS),
 
     GOOGLE_OFF(
             R.string.problem_google_off_dialog,
             R.string.problem_google_off_remind,
             R.id.notif_ask_requirements);
-//            R.string.problem_google_off_notif_title,
-//            R.string.problem_google_off_notif_text,
-//            CHANNEL_ID_REQUIREMENTS);
 
 
 

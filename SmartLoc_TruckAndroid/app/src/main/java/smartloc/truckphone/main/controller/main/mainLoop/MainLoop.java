@@ -14,7 +14,6 @@ import smartloc.truckphone.globals.configuration.Config;
 import smartloc.truckphone.globals.utils.UtilsTime;
 import smartloc.truckphone.info.infoForPhoneUser.controller.Info;
 import smartloc.truckphone.info.infoForPhoneUser.controller.Reminders;
-import smartloc.truckphone.info.infoForPhoneUser.view.notifications.Notifications;
 import smartloc.truckphone.main.controller.main.AppState;
 import smartloc.truckphone.main.model.MainStorage;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.Sender;
@@ -254,31 +253,16 @@ public class MainLoop extends TaskRunner<Void> {
         reminderProblems.addAllElementsUnique(serverProblems);
         reminderProblems.addAllElementsUnique(trackProblems);
         boolean runOnStart = reminders.shouldRunOnStart(reminderProblems);
-        reminderToggleEnabled(reminderProblems, runOnStart, false);
+        activateReminders(reminderProblems, runOnStart);
     }
 
-    /**
-     * @param disableIfShould <br>
-     *                        <tt>false</tt> - allows {@link MainLoop} to not disable tasks
-     *                        {@link EMainTask#REMINDERS} and {@link EMainTask#REMINDERS_NOTIFICATION}
-     *                        immediately but leave the disabling to its methods
-     *                        {@link MainLoop#reminder()} and {@link MainLoop#reminderNotification()} ()}
-     *                        - where {@link Reminders} and {@link Notifications} can do some final
-     *                        work before turning the tasks off.
-     *                        <br>
-     *                        <tt>true</tt> - allows {@link Reminders#notifCheckShowReminders()} to
-     *                        disable the tasks from outside <tt>MainLoop</tt>.
-     */
-    public void reminderToggleEnabled(@Nullable ProblemArr problems,
-                                      boolean runOnStart,
-                                      boolean disableIfShould) {
+    private void activateReminders(@Nullable ProblemArr problems, boolean runOnStart) {
 
-        if (problems == null || problems.isEmpty()) {
-            if (disableIfShould) {
-                disableTask(REMINDERS);
-                reminderProblems.clear();
-                reminderNotification();
-            }
+        if (problems.isEmpty()) {
+            getTask(REMINDERS).setActive(false);
+
+            getTask(REMINDERS_NOTIFICATION).setActive(false);
+            info.cancelNotifReminders();
 
         } else {
             // "runOnStart=true" achieves this: each new reminder makes reminder window appear
@@ -291,12 +275,19 @@ public class MainLoop extends TaskRunner<Void> {
             // MainLoop.setSuccessDependantTask() (TaskRunner impl. method) will keep EMainTask.REMINDER
             // interval short until Reminders dialog is shown successfully - at which moment MainLoop
             // will restore EMainTask.REMINDER.interval to its LoopTask.successInterval
+
             if (!getTask(REMINDERS).isActive() || runOnStart)
                 enableTaskRepsUnlimited(REMINDERS, runOnStart, runOnStart);
 
             if (!getTask(REMINDERS_NOTIFICATION).isActive())
                 enableTaskRepsUnlimited(REMINDERS_NOTIFICATION, true, true);
         }
+    }
+
+    public void reminderToggleEnabled(@Nullable ProblemArr problems) {
+        reminderProblems.clear();
+        reminderProblems.addAllElementsUnique(problems);
+        activateReminders(problems, true);
     }
 
     public void slowDownReminders() {
@@ -408,20 +399,20 @@ public class MainLoop extends TaskRunner<Void> {
         // reminderProblems have just been checked in checkRequirements - we just pass the
         // ProblemArr here to save resources and not repeat the check
 
-        if (reminderProblems.size() == 0)
-            disableTask(REMINDERS);
-        else
-            reminders.showReminders(reminderProblems, false);
+//        if (reminderProblems.size() == 0)
+//            getTask(REMINDERS).setActive(false);
+//        else
+        reminders.showReminders(reminderProblems, false);
 
     }
 
     protected void reminderNotification() {
         // reminderProblems have just been checked in checkRequirements - we just read the
         // ProblemArr here to save resources and not repeat the check
-        if (reminderProblems.size() == 0) {
+
+        if (reminderProblems.size() == 0)
             info.cancelNotifReminders();
-            disableTask(REMINDERS_NOTIFICATION);
-        } else
+        else
             info.showNotifReminders();
     }
 

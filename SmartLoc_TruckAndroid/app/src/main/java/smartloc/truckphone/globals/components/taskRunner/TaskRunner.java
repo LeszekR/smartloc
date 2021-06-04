@@ -318,6 +318,16 @@ public abstract class TaskRunner<T> {
     // ==============================================================================================
 
     /**
+     * Utility method for implementations of {@link TaskRunner} parametrized with <tt>Void</tt>.
+     * <br>Will throw when used with implementations requiring non-null input.
+     */
+    public synchronized void runAllTasks() {
+        if (!isVoidInputType)
+            throw MException.get(EProdException.NULL_INPUT_FOR_NONNULL_TASK_RUNNER, TAG);
+        runAllTasks(null);
+    }
+
+    /**
      * <tt>Synchronized</tt> in case like {@link LocTracker} who has 2 engines to toggle between.
      * If one egine runs tasks (in its <tt>Thread</tt>), and at this moment the other is started
      * then they can get race conditions in <tt>runAllTasks()</tt>.
@@ -341,10 +351,16 @@ public abstract class TaskRunner<T> {
         // TODO test-cleanup: remove log after tests
         System.out.println("\t----- running -> time: " + getTimeMsNs() + " -----------------");
         for (LoopTask loopTask : tasksToRun)
-            loopTask.callback.run();
+            if (loopTask.isActive())   // the task may have just been disabled by another task
+                loopTask.callback.run();
 
         setAllTasksNrepsIntervalTime(tasksToRun, timeNow);
+
+        // tasksToRun must be cleared for enableTask() with runOnStart to be called immediately
+        // between calls to runAllTasks() - such task checks if it is already in tasksToRun and
+        // does not run if it is
         tasksToRun.clear();
+
 
         adjustEngineSpeedIfShould(false, null, timeNow);
     }
@@ -702,6 +718,16 @@ public abstract class TaskRunner<T> {
         enableTask(id, new TaskEnableParams(runOnStart, 1, taskRestart));
     }
 
+    /**
+     * Only use from outside {@link TaskRunner#runAllTasks()} - intended for other objects to
+     * control task active state.
+     * <br><br>If some task in <tt>runAllTasks</tt> needs to disable another task then get the task
+     * with {@link TaskRunner#getTask(IELoopTask)} and call its {@link LoopTask#setActive(boolean)}
+     * - to avoid calling twice  {@link TaskRunner#adjustEngineSpeedIfShould(boolean, ProblemArr, Long)}.
+     * <br>(Otherwise it will be called both in <tt>disableTask()</tt> and at the end of
+     * {@link TaskRunner#runAllTasks(Object)} immediately one by one)
+     * @param id
+     */
     public synchronized void disableTask(@NotNull IELoopTask id) {
         // TODO test-cleanup: remove log after tests
         System.out.println(getMyId() + " => TaskRunner disableTask()  time " + getTimeMsNs() + " , task: " + id);

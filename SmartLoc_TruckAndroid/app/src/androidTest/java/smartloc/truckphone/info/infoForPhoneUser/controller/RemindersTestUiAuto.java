@@ -210,7 +210,7 @@ public class RemindersTestUiAuto extends TestBaseUiAuto {
     @Test
     public void notifCheckShowReminders() {
 
-        doNothing().when(mainLoopSpy).runAllTasks(isNull());
+        doNothing().when(mainLoopSpy).runAllTasks();
         doNothing().when(mainLoopEngineSpy).startLoop(isNull(), anyLong());
 
         launchApp();
@@ -264,6 +264,10 @@ public class RemindersTestUiAuto extends TestBaseUiAuto {
                 true, R.string.dialog_reminders_with_problems, R.string.dialog_button_cancel);
 
 
+//    }
+//
+//    @Test
+//    public void notifCheckShowReminders_noProblems() {
         // ***************************************************************************************
         // NO PROBLEMS FOR REMINDERS
         appStateSpy.killProblemsAll();
@@ -309,7 +313,6 @@ public class RemindersTestUiAuto extends TestBaseUiAuto {
         device.pressHome();
         showNotifReminders_tapNotif_assertReminders(
                 false, R.string.dialog_reminders_ok, R.string.dialog_button_ok);
-
     }
 
     private void showSomeDialog_addRemindersToDialogQueue(String brothersId) {

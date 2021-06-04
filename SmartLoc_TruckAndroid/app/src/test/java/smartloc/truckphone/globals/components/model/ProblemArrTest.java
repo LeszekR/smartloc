@@ -20,6 +20,7 @@ import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EPro
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.GOOGLE_MISSING;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.GOOGLE_OFF;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.MESSAGE_NEW;
+import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.PERMISSIONS_ANY_OFF;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.PERMISSION_CAMERA_OFF;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.PERMISSION_LOC_OFF;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.PHONE_MISSING;
@@ -145,14 +146,11 @@ public class ProblemArrTest {
         problemArr.add(GOOGLE_MISSING);
         problemArr.add(GOOGLE_OFF);         // should be removed
         problemArr.add(FIREBASE_MISSING);   // should be removed
-        problemArr.add(TRACKING_OFF);
-        problemArr.add(PERMISSION_LOC_OFF);
+        problemArr.add(TRACKING_OFF);       // should be removed
+        problemArr.add(PERMISSION_LOC_OFF); // should be replaced with umbrella
 
-        expected.add(PHONE_MISSING);
-        expected.add(PERMISSION_LOC_OFF);
+        expected.add(PERMISSIONS_ANY_OFF);
         expected.add(GOOGLE_MISSING);
-        expected.add(SERVER_OUT);
-        expected.add(TRACKING_OFF);
 
         assertTrue(compareProblemLists(expected, problemArr.prepForProblemList()));
         problemArr.clear();
@@ -173,7 +171,6 @@ public class ProblemArrTest {
         final String expectedStr = problemArrToString(expected);
         final String actualStr = problemArrToString(actual);
         boolean equal = expectedStr.equals(actualStr);
-//        if (!equal)
         System.out.println("\n========\nexpected: " + expectedStr + "\n  actual: " + actualStr);
         return equal;
     }

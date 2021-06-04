@@ -9,7 +9,6 @@ import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 import org.robolectric.RobolectricTestRunner;
 
-import smartloc.truckphone.exceptions.MException;
 import smartloc.truckphone.features.tracking.controller.LocActivator;
 import smartloc.truckphone.features.tracking.controller.LocTracker;
 import smartloc.truckphone.globals.components.taskRunner.LoopTask;
@@ -29,7 +28,6 @@ import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.Sender;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerPositionedWaitingRoom;
 import smartloc.truckphone.testImplementations.SpyDialogs;
 import smartloc.truckphone.testImplementations.SpyMainLoop;
-import smartloc.truckphone.unitTestTools.EUnitTestException;
 
 import static org.junit.Assert.assertEquals;
 import static org.mockito.Mockito.doReturn;
@@ -123,10 +121,10 @@ public class MainLoop_remindersTask_Test {
         // ...........................................................
         incrementTime(11L);
         doReturn(null).when(appStateMock).checkForReminders();
-        mainLoopSpy.runAllTasks(null);
+        mainLoopSpy.runAllTasks();
         assertReminderTasksDialogNotif(
                 false, config.INTERVAL_REMINDER, 0, 0,
-                false, 0, 0);
+                false, 0, 1);
 
 
         // WITH PROBLEMS
@@ -140,7 +138,7 @@ public class MainLoop_remindersTask_Test {
         // ...........................................................
         incrementTime(11L);
         doReturn(makeProblemArr(PERMISSION_LOC_OFF, SIGNAL_LOST)).when(appStateMock).checkForReminders();
-        mainLoopSpy.runAllTasks(null);
+        mainLoopSpy.runAllTasks();
         assertReminderTasksDialogNotif(
                 true, config.INTERVAL_BASE, timeNow + config.INTERVAL_BASE, 0,
                 true, 1, 0);
@@ -157,7 +155,7 @@ public class MainLoop_remindersTask_Test {
         // ...........................................................
         incrementTime(11L);
         doReturn(makeProblemArr(PERMISSION_LOC_OFF, SIGNAL_LOST, GPS_OFF)).when(appStateMock).checkForReminders();
-        mainLoopSpy.runAllTasks(null);
+        mainLoopSpy.runAllTasks();
         assertReminderTasksDialogNotif(
                 true, config.INTERVAL_BASE, timeNow + config.INTERVAL_BASE, 0,
                 true, 1, 0);
@@ -174,7 +172,7 @@ public class MainLoop_remindersTask_Test {
         // ...........................................................
         incrementTime(11L);
         doReturn(makeProblemArr(GPS_OFF)).when(appStateMock).checkForReminders();
-        mainLoopSpy.runAllTasks(null);
+        mainLoopSpy.runAllTasks();
         assertReminderTasksDialogNotif(
                 true, config.INTERVAL_BASE, timeNow + config.INTERVAL_BASE, 0,
                 true, 1, 0);
@@ -191,7 +189,7 @@ public class MainLoop_remindersTask_Test {
         long lastTime = timeNow;
         incrementTime(11L);
         doReturn(null).when(appStateMock).checkForReminders();
-        mainLoopSpy.runAllTasks(null);
+        mainLoopSpy.runAllTasks();
         assertReminderTasksDialogNotif(
                 false, config.INTERVAL_BASE, lastTime + config.INTERVAL_BASE, 0,
                 false, 0, 1);
@@ -215,9 +213,9 @@ public class MainLoop_remindersTask_Test {
         // ...........................................................
         incrementTime(11L);
         doReturn(null).when(appStateMock).checkForReminders();
-        mainLoopSpy.runAllTasks(null);
+        mainLoopSpy.runAllTasks();
         assertReminderTasksDialogNotif(
-                false, config.INTERVAL_REMINDER, 0, 0, false, 0, 0);
+                false, config.INTERVAL_REMINDER, 0, 0, false, 0, 1);
 
 
         // WITH PROBLEMS
@@ -231,7 +229,7 @@ public class MainLoop_remindersTask_Test {
         // ...........................................................
         incrementTime(11L);
         doReturn(makeProblemArr(PERMISSION_LOC_OFF, SIGNAL_LOST)).when(appStateMock).checkForReminders();
-        mainLoopSpy.runAllTasks(null);
+        mainLoopSpy.runAllTasks();
         assertReminderTasksDialogNotif(
                 true, config.INTERVAL_REMINDER, timeNow + config.INTERVAL_REMINDER, 1,
                 true, 1, 0);
@@ -248,7 +246,7 @@ public class MainLoop_remindersTask_Test {
         // ...........................................................
         incrementTime(config.INTERVAL_REMINDER + 11L);
         doReturn(makeProblemArr(PERMISSION_LOC_OFF, SIGNAL_LOST)).when(appStateMock).checkForReminders();
-        mainLoopSpy.runAllTasks(null);
+        mainLoopSpy.runAllTasks();
         assertReminderTasksDialogNotif(
                 true, config.INTERVAL_REMINDER, timeNow + config.INTERVAL_REMINDER, 1,
                 true, 1, 0);
@@ -266,7 +264,7 @@ public class MainLoop_remindersTask_Test {
         long oldNextTime = remindersTask.getTimeNextRun();
         incrementTime(config.INTERVAL_REMINDER / 3);
         doReturn(makeProblemArr(PERMISSION_LOC_OFF, SIGNAL_LOST)).when(appStateMock).checkForReminders();
-        mainLoopSpy.runAllTasks(null);
+        mainLoopSpy.runAllTasks();
         assertReminderTasksDialogNotif(
                 true, config.INTERVAL_REMINDER, oldNextTime, 0,
                 true, 1, 0);
@@ -283,7 +281,7 @@ public class MainLoop_remindersTask_Test {
         // ...........................................................
         incrementTime(config.INTERVAL_REMINDER / 3);
         doReturn(makeProblemArr(PERMISSION_LOC_OFF, SIGNAL_LOST, GPS_OFF)).when(appStateMock).checkForReminders();
-        mainLoopSpy.runAllTasks(null);
+        mainLoopSpy.runAllTasks();
         assertReminderTasksDialogNotif(
                 true, config.INTERVAL_REMINDER, timeNow + config.INTERVAL_REMINDER, 1,
                 true, 1, 0);
@@ -302,7 +300,7 @@ public class MainLoop_remindersTask_Test {
         oldNextTime = remindersTask.getTimeNextRun();
         incrementTime(config.INTERVAL_REMINDER + 11);
         doReturn(null).when(appStateMock).checkForReminders();
-        mainLoopSpy.runAllTasks(null);
+        mainLoopSpy.runAllTasks();
         assertReminderTasksDialogNotif(
                 false, oldInterval, oldNextTime, 0,
                 false, 0, 1);
@@ -311,7 +309,7 @@ public class MainLoop_remindersTask_Test {
     @Test
     public void remindersTask_transition_VisibleNotVisible() {
 
-        long oldTimeNextRun;
+        long oldTimeNextRun, oldInterval;
 //        doReturn(true).when(remindersSpy).shouldRunOnStart(any(ProblemArr.class));
         doReturn(makeProblemArr(PERMISSION_LOC_OFF)).when(appStateMock).checkForReminders();
 
@@ -332,7 +330,7 @@ public class MainLoop_remindersTask_Test {
         // app NOT visible
         makeAppVisible(false);
         incrementTime(11);
-        mainLoopSpy.runAllTasks(null);
+        mainLoopSpy.runAllTasks();
         assertReminderTasksDialogNotif(
                 true, config.INTERVAL_BASE, timeNow + config.INTERVAL_BASE, 0,
                 true, 1, 0);
@@ -340,7 +338,7 @@ public class MainLoop_remindersTask_Test {
         // app VISIBLE
         makeAppVisible(true);
         incrementTime(11);
-        mainLoopSpy.runAllTasks(null);
+        mainLoopSpy.runAllTasks();
         assertReminderTasksDialogNotif(
                 true, config.INTERVAL_REMINDER, timeNow + config.INTERVAL_REMINDER, 1,
                 true, 1, 0);
@@ -363,7 +361,7 @@ public class MainLoop_remindersTask_Test {
 
         makeAppVisible(true);
         incrementTime(11);
-        mainLoopSpy.runAllTasks(null);
+        mainLoopSpy.runAllTasks();
         assertReminderTasksDialogNotif(
                 true, config.INTERVAL_REMINDER, timeNow + config.INTERVAL_REMINDER, 1,
                 true, 1, 0);
@@ -372,7 +370,7 @@ public class MainLoop_remindersTask_Test {
         oldTimeNextRun = remindersTask.getTimeNextRun();
         makeAppVisible(false);
         incrementTime(11);
-        mainLoopSpy.runAllTasks(null);
+        mainLoopSpy.runAllTasks();
         assertReminderTasksDialogNotif(
                 true, config.INTERVAL_REMINDER, oldTimeNextRun, 0,
                 true, 1, 0);
@@ -380,7 +378,7 @@ public class MainLoop_remindersTask_Test {
         // app VISIBLE again - BEFORE reminderTask.timeNextRun
         makeAppVisible(true);
         incrementTime(11);
-        mainLoopSpy.runAllTasks(null);
+        mainLoopSpy.runAllTasks();
         assertReminderTasksDialogNotif(
                 true, config.INTERVAL_REMINDER, oldTimeNextRun, 0,
                 true, 1, 0);
@@ -388,7 +386,7 @@ public class MainLoop_remindersTask_Test {
         // App NOT visible - AFTER reminderTask.timeNextRun
         makeAppVisible(false);
         incrementTime(config.INTERVAL_REMINDER + 11);
-        mainLoopSpy.runAllTasks(null);
+        mainLoopSpy.runAllTasks();
         assertReminderTasksDialogNotif(
                 true, config.INTERVAL_BASE, timeNow + config.INTERVAL_BASE, 0,
                 true, 1, 0);
@@ -396,7 +394,7 @@ public class MainLoop_remindersTask_Test {
         // App VISIBLE again - AFTER reminderTask.timeNextRun
         makeAppVisible(true);
         incrementTime(config.INTERVAL_REMINDER + 11);
-        mainLoopSpy.runAllTasks(null);
+        mainLoopSpy.runAllTasks();
         assertReminderTasksDialogNotif(
                 true, config.INTERVAL_REMINDER, timeNow + config.INTERVAL_REMINDER, 1,
                 true, 1, 0);
@@ -411,9 +409,39 @@ public class MainLoop_remindersTask_Test {
         // - reminder NOTIFICATION is SHOWN
         // - reminder NOTIFICATION is NOT CANCELLED
         // ...........................................................
-        // TU PRZERWAŁEM - continue the test + (optionally: - remindersSpy returns false on same
-        // problems against doReturn above - this makes the test fail - workaround: adding problems
-        // - fix this mock return if necessary, leave it if not)
+
+        // NOT visible - WITH PROBLEMS
+        doReturn(makeProblemArr(PERMISSION_LOC_OFF, SIGNAL_LOST, GPS_OFF)).when(appStateMock).checkForReminders();
+        resetReminderTasks();
+        assertReminderTasksDialogNotif(
+                false, config.INTERVAL_REMINDER, 0, 0,
+                false, 0, 0);
+
+        makeAppVisible(false);
+        incrementTime(11);
+        mainLoopSpy.runAllTasks();
+        assertReminderTasksDialogNotif(
+                true, config.INTERVAL_BASE, timeNow + config.INTERVAL_BASE, 0,
+                true, 1, 0);
+
+        // NOT visible - PROBLEMS FIXED
+        oldTimeNextRun = remindersTask.getTimeNextRun();
+        oldInterval = remindersTask.getInterval();
+        doReturn(null).when(appStateMock).checkForReminders();
+        incrementTime(11);
+        mainLoopSpy.runAllTasks();
+        assertReminderTasksDialogNotif(
+                false, oldInterval, oldTimeNextRun, 0,
+                false, 0, 1);
+
+        // VISIBLE - NO problems
+        makeAppVisible(true);
+        incrementTime(11);
+        mainLoopSpy.runAllTasks();
+        assertReminderTasksDialogNotif(
+                false, oldInterval, oldTimeNextRun, 0,
+                false, 0, 1);
+
 
 
         // NO PROBLEMS - visible => NOT visible 
@@ -426,8 +454,41 @@ public class MainLoop_remindersTask_Test {
         // - reminder NOTIFICATION is NOT CANCELLED
         // ...........................................................
 
+        // VISIBLE - WITH PROBLEMS
+        resetReminderTasks();
+        assertReminderTasksDialogNotif(
+                false, config.INTERVAL_REMINDER, 0, 0,
+                false, 0, 0);
+
+        makeAppVisible(true);
+        doReturn(makeProblemArr(PERMISSION_LOC_OFF, SIGNAL_LOST, GPS_OFF)).when(appStateMock).checkForReminders();
+        incrementTime(11);
+        mainLoopSpy.runAllTasks();
+        assertReminderTasksDialogNotif(
+                true, config.INTERVAL_REMINDER, timeNow + config.INTERVAL_REMINDER, 1,
+                true, 1, 0);
+
+        // VISIBLE - PROBLEMS FIXED
+        doReturn(null).when(appStateMock).checkForReminders();
+        incrementTime(11);
+        oldTimeNextRun = remindersTask.getTimeNextRun();
+        oldInterval = remindersTask.getInterval();
+        mainLoopSpy.runAllTasks();
+        assertReminderTasksDialogNotif(
+                false, oldInterval, oldTimeNextRun, 0,
+                false, 0, 1);
+
+        // NOT visible - NO problems
+        makeAppVisible(false);
+        incrementTime(config.INTERVAL_REMINDER + 11);
+        mainLoopSpy.runAllTasks();
+        assertReminderTasksDialogNotif(
+                false, oldInterval, oldTimeNextRun, 0,
+                false, 0, 1);
     }
 
+
+    // =============================================================================================
     private void makeAppVisible(boolean visible) {
         doReturn(visible).when(appStateMock).isAppVisible();
     }
@@ -466,106 +527,4 @@ public class MainLoop_remindersTask_Test {
 
         resetMocks();
     }
-
-    // TODO 0: test reminderNotification - show, cancel
-    @Test
-    public void remindersNotificationTask() {
-        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
-    }
 }
-
-
-// NO PROBLEMS - app NOT VISIBLE
-// - reminder stays DISABLED
-// - reminder NOTIFICATION is NOT SHOWN
-// - reminderNotification-task stays DISABLED
-// - reminder DIALOG is NOT SHOWN (askReminders is not in dialogQueue)
-// ...........................................................
-
-
-// NO PROBLEMS - app becomes VISIBLE
-// - reminder stays DISABLED
-// - reminder NOTIFICATION is NOT SHOWN
-// - reminderNotification-task stays DISABLED
-// - reminder DIALOG is NOT SHOWN (askReminders is not in dialogQueue)
-// ...........................................................
-
-
-// WITH PROBLEMS - app NOT VISIBLE
-// - reminder-task is ENABLED
-// - reminder-task gets SHORT interval
-// - reminderNotification-task is ENABLED
-// - reminder DIALOG is NOT SHOWN (askReminders is not in dialogQueue)
-// - reminder NOTIFICATION is SHOWN
-// ...........................................................
-
-
-// WITH PROBLEMS - app becomes VISIBLE
-// - reminder-task stays ENABLED
-// - reminder-task gets LONG interval (DIALOG was SHOWN)
-// - reminderNotification-task is ENABLED
-// - reminder DIALOG is SHOWN
-// - reminder NOTIFICATION is NOT CANCELLED
-// ...........................................................
-
-
-// With THE SAME set of PROBLEMS - app is VISIBLE - reminder interval passed
-//  - MainLoop: next call to show reminders + no new problems => shows only after reminders-interval
-// - reminder-task stays ENABLED
-// - reminder-task keeps LONG interval
-// - reminder DIALOG is SHOWN
-// - reminder NOTIFICATION is NOT CANCELLED
-// ...........................................................
-
-
-// Some problems HAVE BEEN FIXED - app is VISIBLE - reminder interval NOT due yet
-// - reminder-task stays ENABLED
-// - reminder-task keeps LONG interval
-// - reminder DIALOG is NOT SHOWN (waits for interval to expire)
-// - reminder NOTIFICATION is NOT CANCELLED
-// ...........................................................
-
-
-// NEW problems appear - app is VISIBLE - reminder interval NOT due yet
-// - reminder-task stays ENABLED
-// - reminder DIALOG is SHOWN IMMEDIATELY
-// - reminder-task keeps LONG interval
-// - reminder-task timeNextRun is reset to now + successInterval
-// - reminder NOTIFICATION is NOT CANCELLED
-// ...........................................................
-
-
-// NEW problems appear - app is NOT visible - reminder interval NOT due yet
-// - reminder-task stays ENABLED
-// - reminder-task gets SHORT interval
-// - reminder DIALOG is NOT SHOWN (waits for interval to expire)
-// - reminder NOTIFICATION is NOT CANCELLED
-// ...........................................................
-
-
-// Finally again NO PROBLEMS - app NOT visible - subsequent calls have reduced number of
-//  problems until zero => at next reminders-interval does not show at all
-// - reminder-task is DISABLED
-// - reminder DIALOG is dropped from dialogQueue
-// - reminder DIALOG is NOT SHOWN
-// - reminder NOTIFICATION is CANCELLED
-// ...........................................................
-
-
-// Finally again NO PROBLEMS - app NOT visible - subsequent calls have reduced number of
-//  problems until zero => at next reminders-interval does not show at all
-// - reminder-task is DISABLED
-// - reminder DIALOG is dropped from dialogQueue
-// - reminder DIALOG is NOT SHOWN
-// - reminder NOTIFICATION is CANCELLED
-// ...........................................................
-
-
-// Finally again NO PROBLEMS - app VISIBLE - subsequent calls have reduced number of
-//  problems until zero => at next reminders-interval does not show at all
-// - reminder-task is DISABLED
-// - reminder DIALOG is dropped from dialogQueue
-// - reminder DIALOG is NOT SHOWN
-// - reminder NOTIFICATION is CANCELLED
-// ...........................................................
-
