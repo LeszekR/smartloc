@@ -50,7 +50,6 @@ public class TaskRunnerMeth_adjustEngineSpeed_Test extends TaskRunnerTestBase {
     @Test
     public void c10__setsIntervalToMinimalOf_onlyTasksWhoShouldRun_andIgnoresTheRest() {
         doNothing().when(engineVoid).startLoop(any(), anyLong());
-//        long exp = interval2;
         long timeNow = 1000L;
 
         // takes to calculation all tasks which are active

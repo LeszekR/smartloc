@@ -1,7 +1,5 @@
 package smartloc.truckphone.globals.components.taskRunner.methodTests;
 
-import android.os.SystemClock;
-
 import org.junit.Test;
 import org.mockito.ArgumentCaptor;
 import org.mockito.Captor;
@@ -124,7 +122,8 @@ public class TaskRunnerMeth_runAllTasks_Test extends TaskRunnerTestBase {
         void_4_permanent = runnerVoid.addVoid_4_permanent();
 
         long loopInterval = interval1;
-        long timeNow = SystemClock.elapsedRealtime();
+        long timeNow = System.currentTimeMillis();
+//        long timeNow = SystemClock.elapsedRealtime();
         long timeExpired = timeNow - 1;
         long timeWithinNextLoop = timeNow + loopInterval - loopInterval / 3;
         long timeDueJust = timeNow + loopInterval + fConfig.INTERVAL_MARGIN;
@@ -146,7 +145,6 @@ public class TaskRunnerMeth_runAllTasks_Test extends TaskRunnerTestBase {
         verify(taskOwner, times(nVoid1)).VOID_1_UNLIMIT_action();
         verify(taskOwner, times(nVoid2)).VOID_1_NREPS_2_action();
         verify(taskOwner, times(nVoid3)).VOID_3_NREPS_1_action();
-        // TODO 0: fix the test - might be caused by TaskRunner.runTaskInstantly() change to skip if tasksReadyToRun.contains(task)
         verify(taskOwnerWithSuccess, times(nVoid4)).VOID_4_NREPS_3_RUNSETTER_action();
         verify(taskOwner, times(1)).VOID_4_PERMANENT_action();
 

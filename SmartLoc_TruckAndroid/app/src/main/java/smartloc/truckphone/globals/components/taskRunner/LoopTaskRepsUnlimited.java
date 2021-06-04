@@ -25,7 +25,7 @@ public class LoopTaskRepsUnlimited extends LoopTask {
     public final void readParams() {
         readInterval();
         readTimeNextRun();
-        active = storage.readActive(makeStorageId_active(id));
+        active = storage.readActive(makeStorageId_active(id), active);
     }
 
     @Override

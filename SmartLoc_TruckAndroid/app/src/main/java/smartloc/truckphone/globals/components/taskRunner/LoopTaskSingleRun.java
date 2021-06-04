@@ -26,8 +26,8 @@ public class LoopTaskSingleRun extends LoopTask {
     public final void readParams() {
         readInterval();
         readTimeNextRun();
-        active = storage.readActive(makeStorageId_active(id));
-        nReps = storage.readNreps(makeStorageId_nReps(id));
+        active = storage.readActive(makeStorageId_active(id), active);
+        nReps = storage.readNreps(makeStorageId_nReps(id), nReps);
     }
 
     @Override
