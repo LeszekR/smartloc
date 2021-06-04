@@ -1,7 +1,5 @@
 package smartloc.truckphone.globals.components.taskRunner.methodTests;
 
-import android.os.SystemClock;
-
 import org.junit.Test;
 
 import smartloc.truckphone.unitTestTools.TaskRunnerTestBase;
@@ -73,10 +71,11 @@ public class TaskRunnerMeth_StartStopTaskLoop_Test extends TaskRunnerTestBase {
         // engine_____  --c-----c--  ---\-----\--
         // interval: 2  --------1--  ---\-----\--
         // interval: 3  --------2--  ---2-----2--
-        //              --1----23--  ---5-----6--
+        //              --1----23--  ---4--------
 
         // with
-        long timeNow = SystemClock.elapsedRealtime() + timeNewTimerTask;
+//        long timeNow = SystemClock.elapsedRealtime() + timeNewTimerTask;
+        long timeNow = System.currentTimeMillis() + timeNewTimerTask;
         prepTaskWithInterval(fConfig, true, 100, (timeNow + interval2), interval2, void_1_nReps_2);
         prepTaskWithInterval(fConfig, true, 100, (timeNow + interval3), interval3, void_3_nReps_1);
 
@@ -86,7 +85,7 @@ public class TaskRunnerMeth_StartStopTaskLoop_Test extends TaskRunnerTestBase {
                 /* 2 */ + (interval2 - interval1 / 2);
         timeoutMs_D = timeoutMs_A
                 /* 3 */ + interval1 / 2 + timeRunTasks + timeNewTimerTask
-                /* test */ + interval1 / 2;
+                /* 4 */ + interval1 / 2;
 
         waitingThread_A = justStartWaiting(timeoutMs_A, waitInterval);
         waitingThread_D = justStartWaiting(timeoutMs_D, waitInterval);
@@ -94,7 +93,6 @@ public class TaskRunnerMeth_StartStopTaskLoop_Test extends TaskRunnerTestBase {
         // ...........
         joinWaitingThread(waitingThread_A);
         nStartLoop += 1;
-        // TODO 0: fix the test - might be caused by TaskRunner.runTaskInstantly() change to skip if tasksReadyToRun.contains(task) - might be caused by TaskRunner.runTaskInstantly() change to skip if tasksReadyToRun.contains(task)
         verify(taskOwner, never()).VOID_1_NREPS_2_action();
         verify(taskOwner, never()).VOID_3_NREPS_1_action();
         verify(engineVoid, times(nStartLoop)).startLoop(any(), anyLong());

@@ -139,7 +139,7 @@ abstract class LocProviderBase implements LocationListener {
 
     // FOR MANUAL TESTS ONLY
     //==============================================================================================
-    // TODO: wyrzucić po testach
+    // TODO test-cleanup: wyrzucić po testach
     private void makeFakeLocation() {
         testLoc = new Location("nikt");
         testLoc.setTime(utilsTime.nowMillis() / 1000);
@@ -148,7 +148,7 @@ abstract class LocProviderBase implements LocationListener {
     }
 
 
-    // TODO: wyrzucić po testach
+    // TODO test-cleanup: wyrzucić po testach
     private void setFakeLocation() {
         //            lastTimeMs = timeNowMillis();
         long newTime = testLoc.getTime() + (long) (Math.random() * 30 + 90);

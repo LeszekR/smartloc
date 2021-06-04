@@ -48,20 +48,6 @@ public class UtilsTime {
         return isSameDay(date, new Date());
     }
 
-//    public long longCurrTime() {
-//        // TODO 9: implement it PROPERLY
-//        return Calendar.getInstance().getTimeInMillis() / 1000;
-//    }
-
-    //    public long timeToLong(Date date) {
-//        return date.getTime();
-//    }
-
-//    public Date longToTime(long lDate) {
-//        // TODO 9: implement it
-//        // TODO: restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, TAG);
-//    }
-
     public String secondsToTimestampString(long timestampSeconds) {
         return new SimpleDateFormat("yyyy-MM-dd HH:mm:ss z", Locale.getDefault())
                 .format(new Date(timestampSeconds * 1000L));

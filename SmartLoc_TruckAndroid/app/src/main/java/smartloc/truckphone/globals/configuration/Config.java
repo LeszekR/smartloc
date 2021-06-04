@@ -87,9 +87,8 @@ public class Config {
     public final long TRACK_WAIT_FOR_FRESH_LOC_TIMEOUT = 5 * ONE_MINUTE;
     public final long MAX_AGE_LAST_LOC = 5 * ONE_MINUTE;
 
-    // TODO: odkomentować po testach
     public final int MIN_DISTANCE_CHANGE_M = 10;
-    // TODO 1: implement test usunąc po testach
+    // TODO test-cleanup: usunąc po testach
 //    public final int MIN_DISTANCE_CHANGE_M = 0;
 
 
@@ -108,7 +107,7 @@ public class Config {
     /**
      * Czas między kolejnymi próbami wysłania wiadomości (w milisekundach)
      */
-    // TODO: przestawić po testach na wersję produkcyjną
+    // TODO 9: usunąć lub przestawić po testach na wersję produkcyjną
 //    public final int TRY_SEND_INTERVAL_MS = 1000 * 60;
     public final int TRY_SEND_INTERVAL_MS = 1000 * 15;
 
@@ -120,7 +119,7 @@ public class Config {
      * At the same time we try to keep location reads as infrequent as possible - like only every 10 min,
      * to keep phone messages transferring locations to server as short as possible.
      */
-    // TODO: przestawić po testach na wersję produkcyjną
+    // TODO test-cleanup: przestawić po testach na wersję produkcyjną
     public final int MAX_WAIT_FOR_NEW_LOCATION_MS = 1000 * 60 * 20;
 //    public final int MAX_WAIT_FOR_NEW_LOCATION_MS = LOCATION_READSAVE_INTERVAL_MS * 2;
 

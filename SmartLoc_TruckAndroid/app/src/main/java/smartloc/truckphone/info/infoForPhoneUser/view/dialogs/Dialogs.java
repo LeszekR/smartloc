@@ -98,10 +98,6 @@ public class Dialogs {
     // TODO 3: dodać notę prawną? oraz PrivacyPolicy? do przeczytania w telefonie - uzupełnią RODO
     //  (notuję byle gdzie, żeby nie zapomnieć - to nie ma związku z Dialogs)
 
-    // TODO 0: poprawić wywołanie dialogu gdy app wraca z back
-    //  - przypadek gdy wraca z dialogiem na top: nie wywoływać showNextDialog
-    //  - przypadek gdy wraca bez dialogu : wywołać
-
 
     public Dialogs(@NonNull AppState appState,
                    @NotNull ReqsStorage reqsStorage) {

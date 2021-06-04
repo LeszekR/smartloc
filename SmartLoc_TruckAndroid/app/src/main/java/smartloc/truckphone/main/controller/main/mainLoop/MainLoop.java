@@ -307,8 +307,8 @@ public class MainLoop extends TaskRunner<Void> {
      */
     // ...........................................................................
     protected void checkServer() {
-        // TODO: set ProblemArr serverProblems = ...
-        //  only check problems still not checked in checkRequirements
+        // TODO 1: set ProblemArr serverProblems = ... only check problems still not checked in
+        //  checkRequirements
         // TODO: restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "checkServer", TAG);
     }
 

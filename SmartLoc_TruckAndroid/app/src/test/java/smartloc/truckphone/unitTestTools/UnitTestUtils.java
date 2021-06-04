@@ -138,7 +138,8 @@ public final class UnitTestUtils {
     public static void mockTimeEpoch(String dateTime) {
         PowerMockito.mockStatic(System.class);
         Instant instant = Clock.fixed(Instant.parse(dateTime), ZoneId.of("UTC")).instant();
-        when(SystemClock.elapsedRealtime()).thenReturn(instant.toEpochMilli());
+        when(System.currentTimeMillis()).thenReturn(instant.toEpochMilli());
+//        when(SystemClock.elapsedRealtime()).thenReturn(instant.toEpochMilli());
     }
 
     public static void mockMillis(long millis) {
@@ -149,7 +150,8 @@ public final class UnitTestUtils {
 
         PowerMockito.mockStatic(System.class);
         final Instant instant = Instant.ofEpochMilli(millis);
-        when(SystemClock.elapsedRealtime()).thenReturn(instant.toEpochMilli());
+        when(System.currentTimeMillis()).thenReturn(instant.toEpochMilli());
+//        when(SystemClock.elapsedRealtime()).thenReturn(instant.toEpochMilli());
 //        doReturn(instant.toEpochMilli()).when(timeNowMillis());
     }
 
