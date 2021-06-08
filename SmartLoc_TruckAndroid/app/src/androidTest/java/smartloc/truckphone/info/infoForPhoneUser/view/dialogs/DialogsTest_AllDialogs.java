@@ -278,7 +278,7 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
         viewWithTextId(R.string.dialog_button_cancel).perform(click());
         viewWithTextId(R.string.dialog_tracking_start_button_start_now).check(doesNotExist());
         verify(locActivatorSpy, never()).disableAutoActivation();
-        verify(locActivatorSpy, never()).enableTracking((ProblemArr) isNull());
+        verify(locActivatorSpy, never()).enableTracking(isNull());
         verify(locActivatorSpy, never()).activateAfter(acInt.capture(), acInt.capture(), acInt.capture());
 
         // app state after cancel
@@ -313,6 +313,7 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
         assertEquals(minutesExpect, minutes);
 
         // app state after DELAYED start
+        // TODO 0: assert time of tracking start is stored as correct value in shared prefs
         assertFalse(appStateSpy.isTrackingOn());
         verify(locTrackerSpy, never()).startTaskLoop(any(ProblemArr.class));
         verify(locTrackerSpy, never()).startTaskLoop(isNull());

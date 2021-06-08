@@ -1,4 +1,4 @@
-package smartloc.truckphone.OLD_TESTS.permissions;
+package smartloc.truckphone.OLD_TESTS_FIXED.permissions;
 
 import android.content.Context;
 import android.content.Intent;

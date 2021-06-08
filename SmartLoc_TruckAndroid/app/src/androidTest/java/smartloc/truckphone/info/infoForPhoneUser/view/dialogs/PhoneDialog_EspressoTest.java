@@ -38,7 +38,7 @@
 //@RunWith(AndroidJUnit4.class)
 //public class PhoneDialog_EspressoTest {
 //
-    // TODO 9: TEST: fix, restore or remove OLD TEST
+    // TODO 9: TEST: restore and fix phone dialog test
 //
 //    private static final String PARTIAL_NUMBER = "2345";
 //    private static final String WRONG_NUMBER = "7 7%%7(3_3-39+99";

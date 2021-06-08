@@ -85,7 +85,7 @@ public class AppStateInstrTest extends TestBaseUiAuto_AppLaunched {
         // https://stackoverflow.com/questions/64351341/android-studio-emulator-settings
         try {
             wifiSwitch(SwitchState.ON);
-            // FIXME WiFi tet works, WiFi is On, but appState returns incorrect result here
+            // FIXME WiFi test works, WiFi is On, but appState returns incorrect result here
             //  possibly because "No Wi-Fi networks available" - in such a case the result is correct
             assertTrue(appStateSpy.isWifiOn());
         } catch (UiObjectNotFoundException ex) {

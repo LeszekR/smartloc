@@ -79,7 +79,7 @@ public class LocActivator {
         locTracker.startTaskLoop(problems);
         eventReport.sendEventPosition(EEventReport.TRACKING_ON);
 
-        // TODO 9: only mock args!! - replace with proper ones
+        // TODO 2: these are only MOCK args!! - replace with proper ones
         info.askTrackingUpdateStatus("", null, false);
     }
 
@@ -89,7 +89,7 @@ public class LocActivator {
         mainLoop.enableTaskSingleRun(EMainTask.AUTOSTART_TRACKING, false, false);
         eventReport.sendEventPosition(EEventReport.TRACKING_OFF);
 
-        // TODO 9: only mock args!! - replace with proper ones
+        // TODO 2: these are only MOCK args!! - replace with proper ones
         info.askTrackingUpdateStatus("", null, false);
     }
 

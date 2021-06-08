@@ -190,7 +190,7 @@ public class DialogFrag_AskPhoneNo extends DialogFragBase implements AdapterView
         } else {
 
             // turned if off for a reason - see appState.getPhoneNumber() docs
-//            phoneNumber = appState.getPhoneNumber();
+            // phoneNumber = appState.getPhoneNumber();
 
             if (phoneNumber.equals(""))
                 return;
