@@ -121,6 +121,7 @@ public class MainLoop_remindersTask_Test {
         // ...........................................................
         incrementTime(11L);
         doReturn(null).when(appStateMock).checkForReminders();
+        // TODO 0: fix the test
         mainLoopSpy.runAllTasks();
         assertReminderTasksDialogNotif(
                 false, config.INTERVAL_REMINDER, 0, 0,
@@ -212,6 +213,7 @@ public class MainLoop_remindersTask_Test {
         // - reminder NOTIFICATION is NOT CANCELLED
         // ...........................................................
         incrementTime(11L);
+        // TODO 0: fix the test
         doReturn(null).when(appStateMock).checkForReminders();
         mainLoopSpy.runAllTasks();
         assertReminderTasksDialogNotif(
@@ -328,6 +330,7 @@ public class MainLoop_remindersTask_Test {
                 false, 0, 0);
 
         // app NOT visible
+        // TODO 0: fix the test
         makeAppVisible(false);
         incrementTime(11);
         mainLoopSpy.runAllTasks();

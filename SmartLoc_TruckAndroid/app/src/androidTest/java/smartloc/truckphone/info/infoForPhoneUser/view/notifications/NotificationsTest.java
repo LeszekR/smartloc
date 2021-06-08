@@ -56,6 +56,7 @@ public class NotificationsTest extends TestBaseUiAuto {
 
     @Test
     public void showAskRequirements() {
+        // TODO 0: fix the test
         checkTapNotification(
                 () -> notifications.showAskReminders(),
                 R.string.notif_reminders_title,
@@ -88,6 +89,7 @@ public class NotificationsTest extends TestBaseUiAuto {
 
     @Test
     public void showAskGps() {
+        // TODO 0: fix the test
         checkTapNotification(
                 () -> notifications.showAskGps(),
                 R.string.problem_gps_off_notif_title,
@@ -96,6 +98,7 @@ public class NotificationsTest extends TestBaseUiAuto {
 
     @Test
     public void showAskSwitchToGps() {
+        // TODO 0: fix the test
         checkTapNotification(
                 () -> notifications.showAskSwitchToGps(),
                 R.string.problem_switch_to_gps_notif_title,
@@ -104,6 +107,7 @@ public class NotificationsTest extends TestBaseUiAuto {
 
     @Test
     public void showTapMultipleNotifications() {
+        // TODO 0: fix the test
         notifications.showAskTracking();
         notifications.showNewOrder();
         notifications.showAskSwitchToGps();

@@ -1,11 +1,15 @@
 package smartloc.truckphone.globals.components.taskRunner;
 
+import org.junit.Ignore;
 import org.junit.Test;
 
 import smartloc.truckphone.exceptions.MException;
 import smartloc.truckphone.utils.EInstrTestException;
 
 
+@Ignore("UiAutomator crashes on app kill - cannot test it this way. " +
+        "Underlying logic is tested in TaskRunnerMeth_constructor_Test." +
+        "Once you find a way of testing quit/kill the app without crash - finish the tests.")
 public class TaskRunnerFunc_nReps_UiAuto_Test {
 
 
@@ -32,8 +36,8 @@ public class TaskRunnerFunc_nReps_UiAuto_Test {
     // TASK WITH NREPS RUNS ONLY NREPS
     // =============================================================================================
     @Test
-    public void c13_withOnlySomeNRepsLeft__whenTaskRunnerCreated__onlyRemainingRepsRun_() {
-        // TODO 1: implement : notCreatedYet:StoreReps + test with UiAutomator turning app off => on
+    public void c13_withOnlySomeNRepsLeft__whenTaskRunnerCreated__onlyRemainingRepsRun() {
+        // Store reps + test with UiAutomator turning app off => on
         //  - look to: TaskRunnerFunc_nReps_Test.c12_withOnlySomeNRepsLeft__whenTaskRunnerRestarts__onlyRemainingRepsRun
         throw MException.get(EInstrTestException.UNIMPLEMENTED_UIAUTOMATOR_TEST, TAG);
     }
@@ -43,7 +47,6 @@ public class TaskRunnerFunc_nReps_UiAuto_Test {
     // =============================================================================================
     @Test
     public void c28_whenTaskRunnerCreated__tasksWithNoStoreTime_runImmediately() {
-        // TODO 9: test with UiAutomator - turn app off => on
 //        when created TaskRunner then all tasks with no storeTime run
 //        when created TaskRunner then all tasks with storeTime run if time due
         throw MException.get(EInstrTestException.UNIMPLEMENTED_UIAUTOMATOR_TEST, TAG);
@@ -51,7 +54,6 @@ public class TaskRunnerFunc_nReps_UiAuto_Test {
 
     @Test
     public void c29_whenTaskRunnerCreated__storeTimeTasks_dontRunUnlessDue() {
-        // TODO 1: test with UiAutomator - turn app off => on
         //  when stopped and started TaskRunner then only tasks with timeNextRun expired run others dont
         throw MException.get(EInstrTestException.UNIMPLEMENTED_UIAUTOMATOR_TEST, TAG);
     }

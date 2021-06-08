@@ -41,6 +41,7 @@ public class DialogsTest_AllDialogs_UiAuto extends TestBaseUiAuto {
 
     @Test
     public void whenComingFromBack__showPendingDialogs() throws RemoteException, UiObjectNotFoundException {
+        // TODO 0: fix the test
         appStateSpy.prepProblems(makeProblemArr(
                 GOOGLE_MISSING,
                 PERMISSIONS_ANY_OFF,

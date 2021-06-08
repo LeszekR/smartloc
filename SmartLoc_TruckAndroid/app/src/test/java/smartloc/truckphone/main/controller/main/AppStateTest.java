@@ -1228,6 +1228,7 @@ public class AppStateTest {
         } else {
             assertFalse(actvMainMock.shouldShowRequestPermissionRationale(pCamera));
             assertFalse(actvMainMock.shouldShowRequestPermissionRationale(pInternet));
+            // TODO 0: fix the test
             assertFalse(appState.isDontAskAgain(pCamera));
             assertFalse(appState.isDontAskAgain(pInternet));
         }
@@ -1286,6 +1287,7 @@ public class AppStateTest {
         final String pInternet = INTERNET;
         ActvMain actvMainMock = mock(ActvMain.class);
 
+        // TODO 0: fix the test
         assertFalse(appState.anyDontAskAgain());
 
         // CAMERA permission is denied, but without don't ask again

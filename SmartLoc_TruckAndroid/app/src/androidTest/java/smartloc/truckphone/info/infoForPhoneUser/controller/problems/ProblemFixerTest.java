@@ -1,4 +1,4 @@
-package smartloc.truckphone.OLD_TESTS_FIXED.problemFixer;
+package smartloc.truckphone.info.infoForPhoneUser.controller.problems;
 
 import org.junit.Before;
 import org.junit.Test;
@@ -8,14 +8,12 @@ import androidx.test.uiautomator.UiObject;
 import androidx.test.uiautomator.UiObjectNotFoundException;
 import androidx.test.uiautomator.UiSelector;
 import androidx.test.uiautomator.Until;
-import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
-import smartloc.truckphone.info.infoForPhoneUser.controller.problems.ProblemFixer;
-import smartloc.truckphone.testInstrImplementations.TestBaseUiAuto_AppLaunched;
+import smartloc.truckphone.testInstrImplementations.TestBaseUiAuto;
 
 import static org.junit.Assert.assertNotNull;
 import static smartloc.truckphone.utils.InstrTestUtils.waitTime;
 
-public class FixMsgNewTest extends TestBaseUiAuto_AppLaunched {
+public class ProblemFixerTest extends TestBaseUiAuto {
 
     ProblemFixer problemFixer;
 

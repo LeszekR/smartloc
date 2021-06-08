@@ -1,4 +1,4 @@
-package smartloc.truckphone.OLD_TESTS_FIXED.visibility;
+package smartloc.truckphone.main.controller.main;
 
 import org.junit.Before;
 import org.junit.Test;
@@ -12,7 +12,6 @@ import smartloc.truckphone.features.messages.view.ActvMessages;
 import smartloc.truckphone.features.messages.view.ActvMessagesQuick;
 import smartloc.truckphone.features.orders.view.ActvOrderCurrent;
 import smartloc.truckphone.features.orders.view.ActvOrdersAll;
-import smartloc.truckphone.main.controller.main.VisibilityChecker;
 import smartloc.truckphone.main.view.ActvMain;
 import smartloc.truckphone.testInstrImplementations.TestBaseUiAuto_AppLaunched;
 
@@ -21,7 +20,10 @@ import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 import static smartloc.truckphone.utils.InstrTestUtils.waitTime;
 
-public class VisibilityTest extends TestBaseUiAuto_AppLaunched {
+/**
+ * @author Dominik Kreński (adjusted: LR)
+ */
+public class VisibilityCheckerTest extends TestBaseUiAuto_AppLaunched {
 
     private VisibilityChecker visibilityChecker;
     @Before

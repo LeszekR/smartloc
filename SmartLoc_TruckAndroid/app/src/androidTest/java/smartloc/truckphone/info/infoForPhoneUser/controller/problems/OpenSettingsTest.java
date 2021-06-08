@@ -1,4 +1,4 @@
-package smartloc.truckphone.OLD_TESTS_FIXED.settings;
+package smartloc.truckphone.info.infoForPhoneUser.controller.problems;
 
 import org.junit.Before;
 import org.junit.Test;
@@ -21,8 +21,6 @@ import static smartloc.truckphone.utils.InstrTestUtils.waitTime;
  * @since 06/02/2020
  */
 public class OpenSettingsTest extends TestBaseUiAuto_AppLaunched {
-
-    // TODO 9: TEST: fix, restore or remove OLD TEST
 
     Util util;
 
@@ -74,6 +72,7 @@ public class OpenSettingsTest extends TestBaseUiAuto_AppLaunched {
 
     @Test
     public void appPermissionsSettingsTest() {
+        // TODO 0: fix the test
         util.openPhoneSettings(EPhoneSettings.PERMISSIONS);
         device.wait(Until.hasObject(By.text("SmartLoc")), waitTime());
 

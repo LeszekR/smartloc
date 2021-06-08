@@ -16,7 +16,6 @@ import smartloc.truckphone.info.infoForPhoneUser.view.dialogs.Dialogs;
 @Singleton
 public class VisibilityChecker {
 
-
     private final String TAG = getClass().getSimpleName();
 
     private int activityReferences = 0;

@@ -88,6 +88,7 @@ public class GpsDialog_AutomatorTest {
 
     @Test
     public void shouldShowGpsDialogOnlyOnce() {
+        // TODO 0: fix or remove OLD test
         List<UiObject2> objects;
 
         // Check if GPS dialog is displayed
@@ -114,6 +115,7 @@ public class GpsDialog_AutomatorTest {
 
     @Test
     public void shouldShowDialogIfGpsWasNotEnabledByUserInSettingPane() {
+        // TODO 0: fix or remove OLD test
         List<UiObject2> objects;
 
         objects = device.findObjects(By.text(InstrumentationRegistry.getTargetContext().getString(R.string.gps_ok_button_text)));
@@ -132,6 +134,7 @@ public class GpsDialog_AutomatorTest {
 
     @Test
     public void shouldNotShowDialogIfGpsWasEnabledByUserInSettingsPane() {
+        // TODO 0: fix or remove OLD test
         List<UiObject2> objects;
 
         objects = device.findObjects(By.text(InstrumentationRegistry.getTargetContext().getString(R.string.gps_ok_button_text)));

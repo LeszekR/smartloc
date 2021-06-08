@@ -1,4 +1,4 @@
-package smartloc.truckphone.OLD_TESTS_FIXED.permissions;
+package smartloc.truckphone.main.controller.requirements;
 
 import android.content.Context;
 import android.content.Intent;
@@ -35,7 +35,7 @@ import static smartloc.truckphone.utils.InstrTestUtils.waitTime;
 
 @RunWith(AndroidJUnit4ClassRunner.class)
 @SdkSuppress(minSdkVersion = 18)
-public class ActvMainFirstRunPermissionsTest {
+public class PermissionsTest {
 
     // TODO 9: TEST: fix, restore or remove OLD TEST
 

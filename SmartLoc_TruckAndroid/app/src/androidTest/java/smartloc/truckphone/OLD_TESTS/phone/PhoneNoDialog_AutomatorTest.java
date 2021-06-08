@@ -104,6 +104,7 @@ public class PhoneNoDialog_AutomatorTest {
     //==============================================================================================
     @Test
     public void phoneDialogShows() {
+        // TODO 0: fix or remove OLD test
 
         List<UiObject2> objectList;
 

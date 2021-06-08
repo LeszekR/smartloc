@@ -209,6 +209,7 @@ public class RemindersTestUiAuto extends TestBaseUiAuto {
 
     @Test
     public void notifCheckShowReminders() {
+        // TODO 0: fix the test
 
         doNothing().when(mainLoopSpy).runAllTasks();
         doNothing().when(mainLoopEngineSpy).startLoop(isNull(), anyLong());

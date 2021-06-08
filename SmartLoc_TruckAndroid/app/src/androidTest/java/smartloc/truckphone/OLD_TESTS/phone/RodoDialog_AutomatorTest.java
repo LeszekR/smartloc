@@ -107,6 +107,7 @@ public class RodoDialog_AutomatorTest {
     //==============================================================================================
     @Test
     public void shouldShowRodoMustBeGrantedDialog() {
+        // TODO 0: fix or remove OLD test
         List<UiObject2> objectList;
 
         // Check if RODO DIALOG is displayed
@@ -118,6 +119,7 @@ public class RodoDialog_AutomatorTest {
 
     @Test
     public void shouldInstantiateOnlyOneRodoMustBeDialog() {
+        // TODO 0: fix or remove OLD test
 
         List<UiObject2> objectList;
 

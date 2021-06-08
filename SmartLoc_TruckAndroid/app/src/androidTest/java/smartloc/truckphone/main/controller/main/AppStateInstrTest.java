@@ -79,13 +79,14 @@ public class AppStateInstrTest extends TestBaseUiAuto_AppLaunched {
 
     @Test
     public void wifiOnTest() {
+        // TODO 0: fix the test
         // PROVIDE WIFI FOR THE EMULATOR - failed so far
         // https://stackoverflow.com/questions/50670547/android-studio-android-emulator-wifi-connected-with-no-internet
         // https://cafonsomota.medium.com/android-emulator-when-theres-no-connection-to-the-internet-129e8b63b7ce
         // https://stackoverflow.com/questions/64351341/android-studio-emulator-settings
         try {
             wifiSwitch(SwitchState.ON);
-            // FIXME WiFi test works, WiFi is On, but appState returns incorrect result here
+            // FIXME 9: WiFi test works, WiFi is On, but appState returns incorrect result here
             //  possibly because "No Wi-Fi networks available" - in such a case the result is correct
             assertTrue(appStateSpy.isWifiOn());
         } catch (UiObjectNotFoundException ex) {
