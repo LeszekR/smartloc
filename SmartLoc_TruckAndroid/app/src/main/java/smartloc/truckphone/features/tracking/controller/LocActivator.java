@@ -22,6 +22,8 @@ import lombok.Setter;
 import smartloc.truckphone.R;
 import smartloc.truckphone.features.tracking.model.LocStorage;
 import smartloc.truckphone.globals.components.model.ProblemArr;
+import smartloc.truckphone.globals.configuration.Config;
+import smartloc.truckphone.globals.utils.UtilsTime;
 import smartloc.truckphone.info.infoForPhoneUser.controller.Info;
 import smartloc.truckphone.info.infoForServer.EEventReport;
 import smartloc.truckphone.info.infoForServer.EventReport;
@@ -46,6 +48,7 @@ public class LocActivator {
     private static final int REQUEST_CODE_ASK_GPS = 999;
 
     private final AppState appState;
+    private final UtilsTime utilsTime;
     private final LocTracker locTracker;
     private final EventReport eventReport;
     private final LocStorage locStorage;
@@ -57,12 +60,14 @@ public class LocActivator {
 
     public LocActivator(
             @NonNull AppState appState,
+            @NonNull UtilsTime utilsTime,
             @NonNull LocTracker locTracker,
             @NonNull EventReport eventReport,
             @NonNull LocStorage locStorage,
             @NonNull Info info) {
 
         this.appState = appState;
+        this.utilsTime = utilsTime;
         this.locTracker = locTracker;
         this.eventReport = eventReport;
         this.locStorage = locStorage;
@@ -121,12 +126,13 @@ public class LocActivator {
      * Records the period of time after which the tracking will automatically startTracking again.
      */
     public void activateAfter(int days, int hours, int minutes) {
+
         Date activateDate = new Date();
 
-        activateDate.setTime(activateDate.getTime()
-                + days * 24 * 60 * 60 * 1000
-                + hours * 60 * 60 * 1000
-                + minutes * 60 * 1000
+        activateDate.setTime(utilsTime.nowMillis()
+                + days * Config.ONE_DAY
+                + hours * Config.ONE_HOUR
+                + minutes * Config.ONE_MINUTE
         );
 
         locStorage.setTrackingAutoActivateDate(activateDate);

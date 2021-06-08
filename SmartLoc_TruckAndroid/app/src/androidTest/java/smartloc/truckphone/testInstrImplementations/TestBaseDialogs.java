@@ -11,6 +11,7 @@ import smartloc.truckphone.features.tracking.controller.LocActivator;
 import smartloc.truckphone.features.tracking.controller.LocTracker;
 import smartloc.truckphone.features.tracking.model.LocStorage;
 import smartloc.truckphone.globals.dagger.AppGraph;
+import smartloc.truckphone.globals.utils.UtilsTime;
 import smartloc.truckphone.info.infoForPhoneUser.controller.Reminders;
 import smartloc.truckphone.info.infoForPhoneUser.view.dialogs.Dialogs;
 import smartloc.truckphone.info.infoForPhoneUser.view.notifications.Notifications;
@@ -31,6 +32,7 @@ public class TestBaseDialogs {
     protected AppGraph appGraph;
     protected MockMain mockMain;
     protected SpyAppState appStateSpy;
+    protected UtilsTime utilsTimeSpy;
     protected SpyProblemFixer problemFixerSpy;
     protected Dialogs dialogsSpy;
     protected Notifications notificationsSpy;
@@ -59,6 +61,7 @@ public class TestBaseDialogs {
 
         mockMain = (MockMain) appGraph.main();
         appStateSpy = (SpyAppState) appGraph.appState();
+        utilsTimeSpy = appGraph.utilsTime();
         problemFixerSpy = (SpyProblemFixer) appGraph.problemFixer();
         eventReportSpy = appGraph.eventReport();
         locActivatorSpy = appGraph.locActivator();

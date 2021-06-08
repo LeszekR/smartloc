@@ -157,7 +157,7 @@ public class MainLoop extends TaskRunner<Void> {
                 config.INTERVAL_AUTOSTART_TRACKING,
                 null,
                 this::autostartTracking,
-                true);
+                false);
 
         addSingleRunTask(
                 EMainTask.SLOW_DOWN_TRACKING,

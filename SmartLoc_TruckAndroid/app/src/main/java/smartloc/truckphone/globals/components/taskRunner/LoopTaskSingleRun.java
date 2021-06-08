@@ -19,7 +19,7 @@ public class LoopTaskSingleRun extends LoopTask {
                              @NotNull Runnable callback,
                              long interval, boolean active) {
 
-        super(storage, config, id, false, nextRunSetter, callback, interval, 0, active);
+        super(storage, config, id, false, nextRunSetter, callback, interval, (active ? 1 : 0), active);
     }
 
     @Override

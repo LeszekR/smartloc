@@ -52,32 +52,38 @@ public class AppModule {
 
     @Singleton
     @Provides
-    LocationManager locationManager(@NonNull Main main) {
+    LocationManager provideLocationManager(@NonNull Main main) {
         return (LocationManager) main.getSystemService(Context.LOCATION_SERVICE);
     }
 
     @Singleton
     @Provides
-    TelephonyManager telephonyManager(@NonNull Main main) {
+    TelephonyManager provideTelephonyManager(@NonNull Main main) {
         return (TelephonyManager) main.getSystemService(Context.TELEPHONY_SERVICE);
     }
 
     @Singleton
     @Provides
-    WifiManager wifiManager(@NonNull Main main) {
+    WifiManager provideWifiManager(@NonNull Main main) {
         return (WifiManager) main.getApplicationContext().getSystemService(Context.WIFI_SERVICE);
     }
 
     @Singleton
     @Provides
-    ConnectivityManager connectivityManager(@NonNull Main main) {
+    ConnectivityManager provideConnectivityManager(@NonNull Main main) {
         return (ConnectivityManager) main.getSystemService(Context.CONNECTIVITY_SERVICE);
     }
 
     @Singleton
     @Provides
-    GoogleApiAvailability googleApiAvailability(@NonNull Main main) {
+    GoogleApiAvailability provideGoogleApiAvailability(@NonNull Main main) {
         return GoogleApiAvailability.getInstance();
+    }
+
+    @Singleton
+    @Provides
+    protected UtilsTime provideUtilsTime() {
+        return new UtilsTime();
     }
 
     @Singleton
@@ -147,13 +153,13 @@ public class AppModule {
     @Singleton
     @Provides
     protected LocActivator provideLocActivator(
-            @NonNull Main main,
             @NonNull AppState appState,
+            @NonNull UtilsTime utilsTime,
             @NonNull LocTracker locTracker,
             @NonNull EventReport eventReport,
             @NonNull LocStorage locStorage,
             @NonNull Info info) {
-        return new LocActivator(appState, locTracker, eventReport, locStorage, info);
+        return new LocActivator(appState, utilsTime, locTracker, eventReport, locStorage, info);
     }
 
     @Singleton

@@ -5,11 +5,13 @@ import android.widget.ProgressBar;
 
 import org.junit.Test;
 
+import java.sql.Date;
 import java.util.List;
 
 import androidx.core.content.ContextCompat;
 import smartloc.truckphone.R;
 import smartloc.truckphone.globals.components.model.ProblemArr;
+import smartloc.truckphone.globals.configuration.Config;
 import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.truckphone.info.infoForServer.EEventReport;
 import smartloc.truckphone.main.controller.main.mainLoop.EMainTask;
@@ -289,9 +291,11 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
 
         // Start delayed
         // ...........................................................
+        doReturn(0L).when(utilsTimeSpy).nowMillis();
         int daysExpect = 2;
         int hoursExpect = 15;
         int minutesExpect = 48;
+        Date dateExpect = new Date(daysExpect * Config.ONE_DAY + hoursExpect * Config.ONE_HOUR + minutesExpect * Config.ONE_MINUTE);
 
         dialogsSpy.locTrackerStart();
         viewWithId(R.id.dialog_tracking_spinner_days).perform(setNumber(daysExpect));
@@ -313,7 +317,7 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
         assertEquals(minutesExpect, minutes);
 
         // app state after DELAYED start
-        // TODO 0: assert time of tracking start is stored as correct value in shared prefs
+        assertEquals(dateExpect, locStorage.getTrackingAutoActivateDate());
         assertFalse(appStateSpy.isTrackingOn());
         verify(locTrackerSpy, never()).startTaskLoop(any(ProblemArr.class));
         verify(locTrackerSpy, never()).startTaskLoop(isNull());

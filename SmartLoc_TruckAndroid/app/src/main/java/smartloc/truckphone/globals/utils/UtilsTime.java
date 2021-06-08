@@ -7,11 +7,9 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.Locale;
 
-import javax.inject.Inject;
-
 public class UtilsTime {
 
-    @Inject
+//    @Inject
     public UtilsTime() {
     }
 

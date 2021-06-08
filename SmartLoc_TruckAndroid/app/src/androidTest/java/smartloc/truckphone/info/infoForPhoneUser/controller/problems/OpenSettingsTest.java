@@ -66,18 +66,15 @@ public class OpenSettingsTest extends TestBaseUiAuto_AppLaunched {
         device.wait(Until.hasObject(By.clazz("android.widget.Switch")), waitTime());
 
         UiObject button = device.findObject(new UiSelector().className("android.widget.Switch"));
-
         assertNotNull(button);
     }
 
     @Test
     public void appPermissionsSettingsTest() {
-        // TODO 0: fix the test
         util.openPhoneSettings(EPhoneSettings.PERMISSIONS);
         device.wait(Until.hasObject(By.text("SmartLoc")), waitTime());
 
         UiObject text = device.findObject(new UiSelector().text("SmartLoc"));
-
         assertNotNull(text);
     }
 
@@ -87,7 +84,6 @@ public class OpenSettingsTest extends TestBaseUiAuto_AppLaunched {
         device.wait(Until.hasObject(By.text("SmartLoc")), waitTime());
 
         UiObject text = device.findObject(new UiSelector().text("SmartLoc"));
-
         assertNotNull(text);
     }
 }

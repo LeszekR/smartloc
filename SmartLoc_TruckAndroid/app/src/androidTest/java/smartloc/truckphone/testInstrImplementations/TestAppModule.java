@@ -25,8 +25,8 @@ import smartloc.truckphone.globals.configuration.Config;
 import smartloc.truckphone.globals.dagger.AppModule;
 import smartloc.truckphone.globals.utils.UtilsTime;
 import smartloc.truckphone.info.infoForPhoneUser.controller.Info;
-import smartloc.truckphone.info.infoForPhoneUser.controller.problems.ProblemFixer;
 import smartloc.truckphone.info.infoForPhoneUser.controller.Reminders;
+import smartloc.truckphone.info.infoForPhoneUser.controller.problems.ProblemFixer;
 import smartloc.truckphone.info.infoForPhoneUser.view.dialogs.Dialogs;
 import smartloc.truckphone.info.infoForPhoneUser.view.notifications.Notifications;
 import smartloc.truckphone.info.infoForServer.EventReport;
@@ -94,13 +94,13 @@ public class TestAppModule extends AppModule {
     @Override
     @Singleton
     @Provides
-    protected LocActivator provideLocActivator(@NonNull Main main,
-                                               @NonNull AppState appState,
+    protected LocActivator provideLocActivator(@NonNull AppState appState,
+                                               @NonNull UtilsTime utilsTime,
                                                @NonNull LocTracker locTracker,
                                                @NonNull EventReport eventReport,
                                                @NonNull LocStorage locStorage,
                                                @NonNull Info info) {
-        return spy(new LocActivator(appState, locTracker, eventReport, locStorage, info));
+        return spy(new LocActivator(appState, utilsTime, locTracker, eventReport, locStorage, info));
     }
 
     @Override
@@ -147,6 +147,12 @@ public class TestAppModule extends AppModule {
         locProvider.setListener(locTracker);
 
         return locTracker;
+    }
+
+    @Singleton
+    @Provides
+    protected UtilsTime provideUtilsTime() {
+        return spy(new UtilsTime());
     }
 
     @Singleton
