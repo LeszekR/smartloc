@@ -1,7 +1,9 @@
 package smartloc.truckphone.main.controller.main;
 
 import android.Manifest;
+import android.annotation.SuppressLint;
 import android.content.Context;
+import android.content.pm.PackageManager;
 import android.location.LocationManager;
 import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
@@ -22,6 +24,7 @@ import java.util.List;
 
 import javax.inject.Singleton;
 
+import androidx.core.app.ActivityCompat;
 import androidx.fragment.app.FragmentActivity;
 import lombok.Setter;
 import smartloc.truckphone.exceptions.EProdException;
@@ -856,6 +859,34 @@ public class AppState {
             return false;
 
         return googleApiAvailability.isGooglePlayServicesAvailable(main) == ConnectionResult.SUCCESS;
+    }
+
+    /** Reading phone No problems:
+     *  - permissions.... requestPermission() is asynchronous - requires onRequestPermissionsResult()
+     *    in activity to run once result is obtained - we need to do it synchronously
+     *  - returned phone No contains country code - and we have no means to know how many characters
+     *    of it there are - we cannot always extract it from the number
+     *    Hence for now we will not use this method - it is left here for possible future employment
+     */
+    @SuppressLint("HardwareIds")
+    public String getPhoneNumber() {
+
+        // https://stackoverflow.com/questions/2480288/programmatically-obtain-the-phone-number-of-the-android-phone
+        // https://android-developers.googleblog.com/2017/10/effective-phone-number-verification.html
+
+        boolean hasPhoneNoPermissions = true;
+        final String[] permissionArr = permissions.getPHONE_NO_PERMISSIONS_ARR();
+
+        for (String permission : permissionArr)
+            hasPhoneNoPermissions &= ActivityCompat.checkSelfPermission(main, permission) == PackageManager.PERMISSION_GRANTED;
+
+        if (!hasPhoneNoPermissions)
+            permissions.grantPermissions(getCurrActivity(), Arrays.asList(permissionArr));
+
+        if (!hasPhoneNoPermissions)
+            return "";
+
+        return ((TelephonyManager) main.getSystemService(Context.TELEPHONY_SERVICE)).getLine1Number();
     }
 
     public boolean hasPhoneNo() {

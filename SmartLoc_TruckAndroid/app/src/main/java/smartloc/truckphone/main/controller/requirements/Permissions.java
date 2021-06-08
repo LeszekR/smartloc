@@ -14,6 +14,7 @@ import javax.inject.Singleton;
 import androidx.annotation.NonNull;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
+import lombok.Getter;
 import smartloc.truckphone.globals.configuration.Config;
 import smartloc.truckphone.main.controller.main.Main;
 import smartloc.truckphone.main.model.ReqsStorage;
@@ -36,6 +37,13 @@ public class Permissions {
         this.main = main;
         this.config = config;
         this.reqsStorage = reqsStorage;
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O)
+            PHONE_NO_PERMISSIONS_ARR = new String[]{
+                    Manifest.permission.READ_PHONE_NUMBERS,
+                    Manifest.permission.READ_PHONE_STATE,
+                    Manifest.permission.READ_SMS
+            };
     }
 
     /**
@@ -62,6 +70,11 @@ public class Permissions {
             Manifest.permission.ACCESS_NETWORK_STATE
     };
 
+    private final String[] PHONE_PERMISSIONS_ARR = {
+            Manifest.permission.READ_PHONE_STATE,
+            Manifest.permission.READ_SMS
+    };
+
     private final String[] SMS_PERMISSIONS_ARR = {
             Manifest.permission.READ_SMS,
             Manifest.permission.SEND_SMS
@@ -75,6 +88,11 @@ public class Permissions {
     private final String[] LOCATION_NET_PERMISSIONS_ARR = {
             Manifest.permission.ACCESS_FINE_LOCATION,
             Manifest.permission.ACCESS_COARSE_LOCATION
+    };
+
+    @Getter private String[] PHONE_NO_PERMISSIONS_ARR = {
+            Manifest.permission.READ_PHONE_STATE,
+            Manifest.permission.READ_SMS
     };
 
     // PUBLIC
@@ -93,7 +111,7 @@ public class Permissions {
             return true;
 
         // Android version 6 and higher
-        return hasAllPermissions(APP_PERMISSIONS_REQUIRED_ARR);
+        return hasAllPermissionsInArray(APP_PERMISSIONS_REQUIRED_ARR);
     }
 
     public boolean hasCameraPermission() {
@@ -101,20 +119,20 @@ public class Permissions {
     }
 
     public boolean hasNetPermissions() {
-        return hasAllPermissions(NET_PERMISSIONS_ARR);
+        return hasAllPermissionsInArray(NET_PERMISSIONS_ARR);
     }
 
     public boolean hasSmsPermissions() {
-        return hasAllPermissions(SMS_PERMISSIONS_ARR);
+        return hasAllPermissionsInArray(SMS_PERMISSIONS_ARR);
     }
 
     // TODO 9: make sure GPS needs both or just one - and correct this method accordingly
     public boolean hasGpsPermissions() {
-        return hasAllPermissions(LOCATION_GPS_PERMISSIONS_ARR);
+        return hasAllPermissionsInArray(LOCATION_GPS_PERMISSIONS_ARR);
     }
 
     public boolean hasNetLocationPermission() {
-        return hasAllPermissions(LOCATION_NET_PERMISSIONS_ARR);
+        return hasAllPermissionsInArray(LOCATION_NET_PERMISSIONS_ARR);
     }
 
     public boolean hasFilesPermission() {
@@ -122,11 +140,22 @@ public class Permissions {
 //            Manifest.permission.READ_EXTERNAL_STORAGE, // automatically granted with WRITE_EXTERNAL_STORAGE
     }
 
-    private boolean hasAllPermissions(String[] permissions) {
+    public boolean hasPhoneNoPermissions() {
+        return hasAnyPermissionsInArray(PHONE_NO_PERMISSIONS_ARR);
+    }
+
+    private boolean hasAllPermissionsInArray(String[] permissions) {
         for (String permission : permissions)
             if (!isPermissionGranted(permission))
                 return false;
         return true;
+    }
+
+    private boolean hasAnyPermissionsInArray(String[] permissions) {
+        for (String permission : permissions)
+            if (isPermissionGranted(permission))
+                return true;
+        return false;
     }
 
     public List<String> getMissingPermissions() {

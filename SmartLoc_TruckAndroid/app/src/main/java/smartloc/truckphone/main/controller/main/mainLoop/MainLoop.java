@@ -253,10 +253,10 @@ public class MainLoop extends TaskRunner<Void> {
         reminderProblems.addAllElementsUnique(serverProblems);
         reminderProblems.addAllElementsUnique(trackProblems);
         boolean runOnStart = reminders.shouldRunOnStart(reminderProblems);
-        activateReminders(reminderProblems, runOnStart);
+        remindersToggle(reminderProblems, runOnStart);
     }
 
-    private void activateReminders(@Nullable ProblemArr problems, boolean runOnStart) {
+    private void remindersToggle(@Nullable ProblemArr problems, boolean runOnStart) {
 
         if (problems.isEmpty()) {
             getTask(REMINDERS).setActive(false);
@@ -284,10 +284,10 @@ public class MainLoop extends TaskRunner<Void> {
         }
     }
 
-    public void reminderToggleEnabled(@Nullable ProblemArr problems) {
+    public void notifReminderShowToggleEnabled(@Nullable ProblemArr problems) {
         reminderProblems.clear();
         reminderProblems.addAllElementsUnique(problems);
-        activateReminders(problems, true);
+        remindersToggle(problems, true);
     }
 
     public void slowDownReminders() {

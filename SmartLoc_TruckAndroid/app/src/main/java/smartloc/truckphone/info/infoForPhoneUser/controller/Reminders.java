@@ -70,13 +70,13 @@ public class Reminders implements ILoopTaskSuccessChecker {
 
         // We set MainLoop.task[REMINDERS].interval to successInterval since we show it now
         // and reminders interval depends on showing success - once shown we slow it down.
-        // Slowing-down MUST be done before reminderToggleEnabled since there mainLoop (as TaskRunner)
+        // Slowing-down MUST be done before notifReminderShowToggleEnabled since there mainLoop (as TaskRunner)
         // only enables the task (if we have problems) during which it only reads its current
         // interval, never changes it - hence we must set it to slow-interval prior to enabling.
         mainLoop.slowDownReminders();
 
         // Set MainLoop.task[REMINDERS].timeNextRun - since this is called outside MainLoop
-        mainLoop.reminderToggleEnabled(problems);
+        mainLoop.notifReminderShowToggleEnabled(problems);
 
 //        showReminders(problems, true);
     }

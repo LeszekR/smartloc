@@ -560,6 +560,9 @@ public class Dialogs {
         scheduleDialog(true, brothersId_AskPhoneNo());
 
         // TU PRZERWAŁEM
+        // TODO 0: fix all tests
+
+        // TU PRZERWAŁEM
         // TODO 9: get phone No automatically - maybe only country has to be enhrtered?
         //  https://www.tutorialspoint.com/how-to-get-phone-number-in-android
         //  https://stackoverflow.com/questions/2480288/programmatically-obtain-the-phone-number-of-the-android-phone

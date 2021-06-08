@@ -186,7 +186,15 @@ public class DialogFrag_AskPhoneNo extends DialogFragBase implements AdapterView
                     spinner.setSelection(i);
                     break;
                 }
-        } else if (!phoneNumber.equals("")) {
+
+        } else {
+
+            // turned if off for a reason - see appState.getPhoneNumber() docs
+//            phoneNumber = appState.getPhoneNumber();
+
+            if (phoneNumber.equals(""))
+                return;
+
             editText.setText(phoneNumber);
             editText.setSelection(editText.length());
             if (countryPosition != -1)
