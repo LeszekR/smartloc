@@ -329,7 +329,6 @@ public class MainLoop_remindersTask_Test {
                 false, 0, 0);
 
         // app NOT visible
-        // TODO 0: fix the test
         makeAppVisible(false);
         incrementTime(11);
         mainLoopSpy.runAllTasks();

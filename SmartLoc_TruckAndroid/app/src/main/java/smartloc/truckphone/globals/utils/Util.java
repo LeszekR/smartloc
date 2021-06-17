@@ -123,8 +123,8 @@ public class Util {
             case NOTIFICATIONS:
             case PERMISSIONS:
                 intent.setAction(Settings.ACTION_APPLICATION_DETAILS_SETTINGS);
-                intent.setData(Uri.parse("packaoe:" + main.getPackageName()));
-//                intent.setData(Uri.fromParts("package", main.getPackageName(), null));
+//                intent.setData(Uri.parse("package:" + main.getPackageName()));
+                intent.setData(Uri.fromParts("package", main.getPackageName(), null));
                 break;
             case LOCATION:
                 intent.setAction(Settings.ACTION_LOCATION_SOURCE_SETTINGS);

@@ -559,9 +559,6 @@ public class Dialogs {
     public synchronized void askPhoneNo() {
         scheduleDialog(true, brothersId_AskPhoneNo());
 
-        // TU PRZERWAŁEM
-        // TODO 0: fix all tests
-
         // TODO 9: after PHONE-NO first-time save | change saved-No to new number => immediately call AuthChecker
         //  to get new Firebase and password. Do NOT rely on MainLoop.checkRequirements() with this
         //  since that may not be called in a minute or so while we need to establish new auth IMMEDIATELY

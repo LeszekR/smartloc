@@ -19,7 +19,6 @@ import androidx.test.uiautomator.BySelector;
 import androidx.test.uiautomator.SearchCondition;
 import androidx.test.uiautomator.UiDevice;
 import androidx.test.uiautomator.UiObjectNotFoundException;
-import androidx.test.uiautomator.UiSelector;
 import androidx.test.uiautomator.Until;
 import smartloc.truckphone.globals.dagger.AppGraph;
 import smartloc.truckphone.info.infoForPhoneUser.controller.Reminders;
@@ -29,6 +28,7 @@ import smartloc.truckphone.main.controller.main.mainLoop.MainLoopEngine;
 import smartloc.truckphone.utils.InstrTestUtils;
 
 import static androidx.test.platform.app.InstrumentationRegistry.getInstrumentation;
+import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 import static org.mockito.Mockito.reset;
 import static smartloc.truckphone.utils.InstrTestUtils.PACKAGE_NAME;
@@ -96,7 +96,7 @@ public class TestBaseUiAuto {
 
     @After
     public void tearDown() throws Exception {
-        cancelAllNotifications();
+//        cancelAllNotifications();
     }
 
     protected void launchApp() {
@@ -116,13 +116,20 @@ public class TestBaseUiAuto {
                 waitTime());
     }
 
-    protected UiSelector byText(@NotNull String text) {
-        return new UiSelector().text(text);
+    protected void waitForTextId(int textid) {
+        assertNotNull(device.wait(Until.hasObject(byTextId(textid)), waitTime()));
     }
 
-    protected UiSelector byTextId(Integer textId) {
+    protected BySelector byTextId(Integer textId) {
+//    protected UiSelector byTextId(Integer textId) {
         assert textId != null;
         return byText(stringRes(textId));
+    }
+
+    //    protected UiSelector byText(@NotNull String textStr) {
+    protected BySelector byText(@NotNull String textStr) {
+//        return new UiSelector().text(text);
+        return By.text(textStr);
     }
 
     @NotNull

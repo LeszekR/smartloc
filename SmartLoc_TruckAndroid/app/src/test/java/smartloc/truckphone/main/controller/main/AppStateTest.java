@@ -112,7 +112,7 @@ public class AppStateTest {
     private GeofStorage geofStorage;
 
     private Permissions permissions;
-    private VisibilityChecker visibilityChecker;
+    private VisibilityChecker visibilityCheckerSpy;
     @Mock private DebugSettings debugSettings;
 
     private AppState appState;
@@ -130,13 +130,13 @@ public class AppStateTest {
         geofStorage = spy(new GeofStorage(main));
 
         permissions = new Permissions(main, config, reqsStorage);
-        visibilityChecker = new VisibilityChecker();
+        visibilityCheckerSpy = spy(new VisibilityChecker());
 
         appState = new AppState(
                 telephonyManager, locationManagerSpy, wifiManagerSpy, connectivityManager, googleApiAvailability,
                 main, config, utilsTime,
                 mainStorage, reqsStorage, locStorage, sendStorage, messagesStorage, ordersStorage, geofStorage,
-                permissions, visibilityChecker, debugSettings);
+                permissions, visibilityCheckerSpy, debugSettings);
     }
 
 
@@ -629,28 +629,28 @@ public class AppStateTest {
         assertFalse(appState.isAppVisible());
 
         // FIRST Activity => STARTED
-        visibilityChecker.startVisibility(activity_1);
+        visibilityCheckerSpy.startVisibility(activity_1);
         assertTrue(appState.isAppVisible());
 
         // SECOND Activity => STARTED
-        visibilityChecker.startVisibility(activity_2);
+        visibilityCheckerSpy.startVisibility(activity_2);
         assertTrue(appState.isAppVisible());
 
         // FIRST Activity <= STOPPED
-        visibilityChecker.stopVisibility(activity_1);
+        visibilityCheckerSpy.stopVisibility(activity_1);
         assertTrue(appState.isAppVisible());
 
         // THIRD Activity => STARTED
-        visibilityChecker.startVisibility(activity_3);
+        visibilityCheckerSpy.startVisibility(activity_3);
         assertTrue(appState.isAppVisible());
 
         // SECOND Activity <= STOPPED
-        visibilityChecker.stopVisibility(activity_2);
+        visibilityCheckerSpy.stopVisibility(activity_2);
         assertTrue(appState.isAppVisible());
 
         // THIRD Activity <= STOPPED
         // App NOT visible
-        visibilityChecker.stopVisibility(activity_3);
+        visibilityCheckerSpy.stopVisibility(activity_3);
         assertFalse(appState.isAppVisible());
     }
 
@@ -660,21 +660,21 @@ public class AppStateTest {
             assertFalse(testMethod.call());
 
             // Other Activity => STARTED
-            visibilityChecker.startVisibility(otherActivity);
+            visibilityCheckerSpy.startVisibility(otherActivity);
             assertFalse(testMethod.call());
 
             // Messages Activity <= STARTED
-            visibilityChecker.stopVisibility(otherActivity);
-            visibilityChecker.startVisibility(activityTested);
+            visibilityCheckerSpy.stopVisibility(otherActivity);
+            visibilityCheckerSpy.startVisibility(activityTested);
             assertTrue(testMethod.call());
 
             // Messages Activity <= STOPPED
-            visibilityChecker.startVisibility(otherActivity);
-            visibilityChecker.stopVisibility(activityTested);
+            visibilityCheckerSpy.startVisibility(otherActivity);
+            visibilityCheckerSpy.stopVisibility(activityTested);
             assertFalse(testMethod.call());
 
             // Messages Activity <= STOPPED
-            visibilityChecker.stopVisibility(otherActivity);
+            visibilityCheckerSpy.stopVisibility(otherActivity);
             assertFalse(testMethod.call());
         } catch (Exception e) {
             fail();
@@ -1219,16 +1219,17 @@ public class AppStateTest {
     @org.robolectric.annotation.Config(sdk = {16, 18, 22, 23, 28})
     public void o04_isDontAskAgain() {
         final String pCamera = Manifest.permission.CAMERA;
-        final String pInternet = INTERNET;
+        final String pInternet = Manifest.permission.INTERNET;
         ActvMain actvMainMock = mock(ActvMain.class);
+        doReturn(actvMainMock).when(visibilityCheckerSpy).getActivity(); // it is NOT ignored - it is used by appState
 
         if (Build.VERSION.SDK_INT < 23) {
             assertFalse(appState.isDontAskAgain(pCamera));
             assertFalse(appState.isDontAskAgain(pInternet));
         } else {
+            doReturn(false).when(actvMainMock).shouldShowRequestPermissionRationale(pCamera);
             assertFalse(actvMainMock.shouldShowRequestPermissionRationale(pCamera));
             assertFalse(actvMainMock.shouldShowRequestPermissionRationale(pInternet));
-            // TODO 0: fix the test
             assertFalse(appState.isDontAskAgain(pCamera));
             assertFalse(appState.isDontAskAgain(pInternet));
         }
@@ -1286,8 +1287,8 @@ public class AppStateTest {
         final String pSms = Manifest.permission.READ_SMS;
         final String pInternet = INTERNET;
         ActvMain actvMainMock = mock(ActvMain.class);
+        doReturn(actvMainMock).when(visibilityCheckerSpy).getActivity(); // it is NOT ignored - it is used by appState
 
-        // TODO 0: fix the test
         assertFalse(appState.anyDontAskAgain());
 
         // CAMERA permission is denied, but without don't ask again

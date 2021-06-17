@@ -6,6 +6,7 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 
 import org.junit.Before;
+import org.junit.Ignore;
 import org.junit.Rule;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -42,9 +43,10 @@ import static smartloc.truckphone.utils.InstrTestUtils.waitTime;
  */
 @RunWith(AndroidJUnit4.class)
 @SdkSuppress(minSdkVersion = 18)
+@Ignore("Restore or remove when app is fully implemented and MainLoop works")
+// TODO 9: TEST: fix, restore or remove OLD TEST
 public class RodoDialog_AutomatorTest {
 
-    // TODO 9: TEST: fix, restore or remove OLD TEST
     private static final String PHONE_NUMBER = "536171969";
 
     private UiDevice device;
