@@ -38,7 +38,7 @@ public class DialogFrag_AskPhoneNo extends DialogFragBase implements AdapterView
     private final Map<String, String> countryCodes;
 
     private static String phoneNumber = "";
-    private static int countryPosition = -1;
+    private static int countryPosition = 0;
 
     public DialogFrag_AskPhoneNo() {
         this.reqsStorage = main.appGraph.reqsStorage();
@@ -171,35 +171,27 @@ public class DialogFrag_AskPhoneNo extends DialogFragBase implements AdapterView
     }
 
     private void restorePhoneNoAndCountry() {
+
         if (appState.hasPhoneNo()) {
+
             String phoneNo = reqsStorage.getPhoneNo();
             String countryName = reqsStorage.getPhoneCountryName();
-            String countryCode = getCountryCode(countryName);
-            if (phoneNo == null || countryCode == null) return;
+            if (phoneNo == null || countryName == null) return;
 
-            phoneNo = phoneNo.substring(countryCode.length());
-            editText.setText(phoneNo);
+            String countryCode = getCountryCode(countryName);
+            phoneNumber = phoneNo.substring(countryCode.length());
 
             List<String> countries = Arrays.asList(getResources().getStringArray(R.array.country_codes));
             for (int i = 0; i < countries.size(); i++)
                 if (countries.get(i).equals(countryName)) {
-                    spinner.setSelection(i);
+                    countryPosition = i;
                     break;
                 }
-
-        } else {
-
-            // turned if off for a reason - see appState.getPhoneNumber() docs
-            // phoneNumber = appState.getPhoneNumber();
-
-            if (phoneNumber.equals(""))
-                return;
-
-            editText.setText(phoneNumber);
-            editText.setSelection(editText.length());
-            if (countryPosition != -1)
-                spinner.setSelection(countryPosition);
         }
+
+        editText.setText(phoneNumber);
+        editText.setSelection(editText.length());
+        spinner.setSelection(countryPosition);
     }
 
     public String getCountryCode(String countryName) {

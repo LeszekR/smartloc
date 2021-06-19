@@ -135,6 +135,7 @@ public class GpsDialog_AutomatorTest {
 
     @Test
     public void shouldNotShowDialogIfGpsWasEnabledByUserInSettingsPane() {
+        // TU PRZERWAŁEM - use the code to control GPS of the phone in tests (e.g. NotificationsTest)
         // TODO 0: fix or remove OLD test
         List<UiObject2> objects;
 
