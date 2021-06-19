@@ -34,7 +34,7 @@ public class ActvOrdersAll extends ActvWebView {
 
     @Override
     protected int getLayoutID() {
-        return R.layout.activity_all_orders;
+        return R.layout.activity_orders_all;
     }
 
     @Override

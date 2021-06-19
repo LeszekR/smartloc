@@ -74,7 +74,7 @@ public class InstrTestUtils {
     public static final String PACKAGE_NAME = "smartloc.truckphone";
     public static final String APP_NAME = "SmartLoc";
     public static final int LAUNCH_TIMEOUT = 2000;
-    public static final String PREFERENCES_NAME = "smartloc.truckphone";
+    public static final String PREFERENCES_NAME = "smartloc.truckphone.storage.test";
 
 
     public static void mainThread(@NotNull Runnable runnable) {

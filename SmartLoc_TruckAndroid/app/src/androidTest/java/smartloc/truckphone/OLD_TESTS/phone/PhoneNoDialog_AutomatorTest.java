@@ -31,6 +31,7 @@ import static androidx.test.platform.app.InstrumentationRegistry.getInstrumentat
 import static org.hamcrest.Matchers.hasSize;
 import static org.hamcrest.text.IsEqualIgnoringCase.equalToIgnoringCase;
 import static org.junit.Assert.assertThat;
+import static smartloc.truckphone.test.BuildConfig.APPLICATION_ID;
 import static smartloc.truckphone.utils.InstrTestUtils.PACKAGE_NAME;
 import static smartloc.truckphone.utils.InstrTestUtils.PREFERENCES_NAME;
 import static smartloc.truckphone.utils.InstrTestUtils.returnToApplicationFromRecent;
@@ -251,7 +252,7 @@ public class PhoneNoDialog_AutomatorTest {
             // Check if phone number was saved in SharedPreferences correctly
             // ..........................................................................
             Context context = InstrumentationRegistry.getTargetContext();
-            SharedPreferences preferences = context.getSharedPreferences("smartloc.truckphone", Context.MODE_PRIVATE);
+            SharedPreferences preferences = context.getSharedPreferences(APPLICATION_ID, Context.MODE_PRIVATE);
             String phoneNumber = preferences.getString("phoneNumber", null);
             assertThat(phoneNumber, equalToIgnoringCase(COUNTRY_CODE_NO + PHONE_NUMBER));
 

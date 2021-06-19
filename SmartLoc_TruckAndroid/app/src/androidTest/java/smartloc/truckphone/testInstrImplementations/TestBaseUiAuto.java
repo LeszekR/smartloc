@@ -19,6 +19,7 @@ import androidx.test.uiautomator.BySelector;
 import androidx.test.uiautomator.SearchCondition;
 import androidx.test.uiautomator.UiDevice;
 import androidx.test.uiautomator.UiObjectNotFoundException;
+import androidx.test.uiautomator.UiSelector;
 import androidx.test.uiautomator.Until;
 import smartloc.truckphone.globals.dagger.AppGraph;
 import smartloc.truckphone.info.infoForPhoneUser.controller.Reminders;
@@ -28,7 +29,6 @@ import smartloc.truckphone.main.controller.main.mainLoop.MainLoopEngine;
 import smartloc.truckphone.utils.InstrTestUtils;
 
 import static androidx.test.platform.app.InstrumentationRegistry.getInstrumentation;
-import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 import static org.mockito.Mockito.reset;
 import static smartloc.truckphone.utils.InstrTestUtils.PACKAGE_NAME;
@@ -88,6 +88,7 @@ public class TestBaseUiAuto {
         reminders = appGraph.reminders();
 
         // Initialize UiDevice instance
+        mainLoopSpy.stopTaskLoop();
         appGraph.debugSettings().doDebugInit();
         cancelAllNotifications();
         device = UiDevice.getInstance(getInstrumentation());
@@ -111,19 +112,27 @@ public class TestBaseUiAuto {
         context.startActivity(intent);
 
         // Wait for activity to appear
-        device.wait(
-                Until.hasObject(By.pkg(InstrTestUtils.PACKAGE_NAME).depth(0)),
-                waitTime());
+        waitForApp();
+    }
+
+    protected void waitForApp() {
+        assertTrue(device.wait(
+                Until.hasObject(By.pkg(device.getLauncherPackageName()).depth(0)),
+                waitTime()));
     }
 
     protected void waitForTextId(int textid) {
-        assertNotNull(device.wait(Until.hasObject(byTextId(textid)), waitTime()));
+        assertTrue(device.wait(Until.hasObject(byTextId(textid)), waitTime()));
     }
 
     protected BySelector byTextId(Integer textId) {
-//    protected UiSelector byTextId(Integer textId) {
         assert textId != null;
         return byText(stringRes(textId));
+    }
+
+    protected UiSelector uiTextId(Integer textId) {
+        assert textId != null;
+        return new UiSelector().text(stringRes(textId));
     }
 
     //    protected UiSelector byText(@NotNull String textStr) {

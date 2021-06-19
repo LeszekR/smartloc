@@ -14,6 +14,8 @@ import smartloc.truckphone.info.infoForPhoneUser.controller.Info;
 import smartloc.truckphone.main.controller.main.AppState;
 import smartloc.truckphone.main.controller.main.Main;
 
+import static smartloc.truckphone.BuildConfig.APPLICATION_ID;
+
 /**
  * All fix-methods are <tt>protected</tt> only for <tt>MockProblemFixer</tt> to mock them for tests.
  */
@@ -155,34 +157,33 @@ public class ProblemFixer {
 
     // MESSAGE EVENT
     protected void fix_MSG_NEW() {
-        if (!appState.isAppVisible()) {
-            Intent intent = main.getPackageManager().getLaunchIntentForPackage("smartloc.truckphone")
-                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-            main.startActivity(intent);
-        }
+        openApp();
 
         if (!appState.isMsgsVisible()) {
             Intent intent = new Intent(main, ActvMessages.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
             main.startActivity(intent);
         }
-        //     ... if not APP_ST.isAppVisible  => ... open app
-        //     ... open MessagesActivity;
     }
 
     // ORDER EVENT
     protected void fix_ORDER_NEW() {
-        if (!appState.isAppVisible()) {
-            Intent intent = main.getPackageManager().getLaunchIntentForPackage("smartloc.truckphone")
+        openApp();
+
+        if (!appState.isAllOrdersVisible()) {
+            Intent intent = new Intent(main, ActvOrdersAll.class)
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
             main.startActivity(intent);
         }
+    }
 
-        if (!appState.isAllOrdersVisible()) {
-            Intent intent = new Intent(main, ActvOrdersAll.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-            main.startActivity(intent);
-        }
-        //     ... if not APP_ST.isAppVisible  => ... open app
-        //     ... open ActvOrdersAll;
+    private void openApp() {
+        if (appState.isAppVisible())
+            return;
+
+        Intent intent = main.getPackageManager()
+                .getLaunchIntentForPackage(APPLICATION_ID)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        main.startActivity(intent);
     }
 
 
@@ -286,7 +287,7 @@ public class ProblemFixer {
     protected void fix_TRACKING_OFF() {
         info.askTrackingUpdateStatus("", null, false);
 //        if (!appState.isAppVisible()) {
-//            Intent intent = main.getPackageManager().getLaunchIntentForPackage("smartloc.truckphone")
+//            Intent intent = main.getPackageManager().getLaunchIntentForPackage(APPLICATION_ID)
 //                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
 //            main.startActivity(intent);
 //        }

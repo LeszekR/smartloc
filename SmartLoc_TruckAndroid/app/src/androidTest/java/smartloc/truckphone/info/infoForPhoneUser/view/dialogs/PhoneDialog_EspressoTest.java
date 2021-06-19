@@ -61,7 +61,7 @@
 //        protected void beforeActivityLaunched() {
 //            super.beforeActivityLaunched();
 //
-//            SharedPreferences preferences = getInstrumentation().getTargetContext().getSharedPreferences("smartloc.truckphone", Context.MODE_PRIVATE);
+//            SharedPreferences preferences = getInstrumentation().getTargetContext().getSharedPreferences(APPLICATION_ID, Context.MODE_PRIVATE);
 //            SharedPreferences.Editor editor = preferences.edit();
 //
 //            editor.putBoolean("firstRun", false);

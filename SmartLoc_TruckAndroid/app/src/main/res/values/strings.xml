@@ -19,6 +19,7 @@
     <!-- ACTIVITY HEADERS -->
     <string name="activity_messages_title">Messages</string>
     <string name="activity_orders_all_title">All received orders</string>
+    <string name="activity_order_current_title">Order</string>
 
 
     <!-- MISC -->

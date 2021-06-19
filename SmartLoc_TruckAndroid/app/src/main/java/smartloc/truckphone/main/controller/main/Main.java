@@ -57,7 +57,7 @@ public class Main extends Application implements Application.ActivityLifecycleCa
     //Constants
     private static final String TAG = "=MainApplication=";
     private static final String DIALOG_TAG = "notification_dialog_fragment";
-    private static final String SHARED_PREFERENCES_NAME = "smartloc.truckphone";
+    private static final String SHARED_PREFERENCES_NAME = "smartloc.truckphone.storage";
 
     @Getter private static Main mainContext;
 

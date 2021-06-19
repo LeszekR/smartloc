@@ -5,6 +5,7 @@ import org.jetbrains.annotations.NotNull;
 import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
+import lombok.Setter;
 import smartloc.truckphone.features.tracking.controller.LocActivator;
 import smartloc.truckphone.info.infoForPhoneUser.controller.Info;
 import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
@@ -20,6 +21,7 @@ import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EPro
 public class SpyProblemFixer extends ProblemFixer {
 
     private final SpyAppState spyAppState;
+    @Setter private boolean useRealMethods = false;
 
     public SpyProblemFixer(
             @NotNull Main main,
@@ -65,66 +67,107 @@ public class SpyProblemFixer extends ProblemFixer {
 
     // MESSAGE EVENT
     protected void fix_MSG_NEW() {
-        spyAppState.killProblem(EProblem.MESSAGE_NEW);
+        if (useRealMethods)
+            super.fix_MSG_NEW();
+        else
+            spyAppState.killProblem(EProblem.MESSAGE_NEW);
     }
 
     // ORDER EVENT
     protected void fix_ORDER_NEW() {
-        spyAppState.killProblem(EProblem.ORDER_NEW);
+        if (useRealMethods)
+            super.fix_ORDER_NEW();
+        else
+            spyAppState.killProblem(EProblem.ORDER_NEW);
     }
 
 
     // PERMISSIONS
     protected void fix_PERMISSIONS_OFF() {
-        spyAppState.killProblem(EProblem.PERMISSIONS_ANY_OFF);
-        spyAppState.killProblem(EProblem.PERMISSION_SMS_OFF);
-        spyAppState.killProblem(EProblem.PERMISSION_NET_OFF);
-        spyAppState.killProblem(EProblem.PERMISSION_LOC_OFF);
+        if (useRealMethods)
+            super.fix_PERMISSIONS_OFF();
+        else {
+            spyAppState.killProblem(EProblem.PERMISSIONS_ANY_OFF);
+            spyAppState.killProblem(EProblem.PERMISSION_SMS_OFF);
+            spyAppState.killProblem(EProblem.PERMISSION_NET_OFF);
+            spyAppState.killProblem(EProblem.PERMISSION_LOC_OFF);
+        }
     }
 
     protected void fix_PERMIS_CAMERA_OFF() {
-        spyAppState.killProblem(EProblem.PERMISSION_CAMERA_OFF);
+        if (useRealMethods)
+            super.fix_PERMIS_CAMERA_OFF();
+        else
+            spyAppState.killProblem(EProblem.PERMISSION_CAMERA_OFF);
     }
 
     protected void fix_PERMIS_FILES_OFF() {
-        spyAppState.killProblem(EProblem.PERMISSION_FILES_OFF);
+        if (useRealMethods)
+            super.fix_PERMIS_FILES_OFF();
+        else
+            spyAppState.killProblem(EProblem.PERMISSION_FILES_OFF);
     }
 
 
     // APP PERSISTENT DATA STATE
     protected void fix_DATA_WIPED() {
-        spyAppState.killProblem(DATA_WIPED);
+        if (useRealMethods)
+            super.fix_DATA_WIPED();
+        else
+            spyAppState.killProblem(DATA_WIPED);
     }
 
     protected void fix_RODO_MISSING() {
-        spyAppState.killProblem(EProblem.RODO_MISSING);
-        spyAppState.killProblem(EProblem.RODO_DENIED);
+        if (useRealMethods)
+            super.fix_RODO_MISSING();
+        else {
+            spyAppState.killProblem(EProblem.RODO_MISSING);
+            spyAppState.killProblem(EProblem.RODO_DENIED);
+        }
     }
 
     protected void fix_PHONE_MISSING() {
-        spyAppState.killProblem(EProblem.PHONE_MISSING);
+        if (useRealMethods)
+            super.fix_PHONE_MISSING();
+        else
+            spyAppState.killProblem(EProblem.PHONE_MISSING);
     }
 
     protected void fix_PASSWORD_MISSING() {
-        spyAppState.killProblem(EProblem.PASSWORD_MISSING);
+        if (useRealMethods)
+            super.fix_PASSWORD_MISSING();
+        else
+            spyAppState.killProblem(EProblem.PASSWORD_MISSING);
     }
 
     protected void fix_FIREBASE_MISSING() {
-        spyAppState.killProblem(EProblem.FIREBASE_MISSING);
+        if (useRealMethods)
+            super.fix_FIREBASE_MISSING();
+        else
+            spyAppState.killProblem(EProblem.FIREBASE_MISSING);
     }
 
 
     // SERVER AND CONNECTIVITY
     protected void fix_SERVER_OUT() {
-        spyAppState.killProblem(SERVER_OUT);
+        if (useRealMethods)
+            super.fix_SERVER_OUT();
+        else
+            spyAppState.killProblem(SERVER_OUT);
     }
 
     protected void fix_SERVER_SMS_ONLY() {
-        spyAppState.killProblem(EProblem.SERVER_SMS_ONLY);
+        if (useRealMethods)
+            super.fix_SERVER_SMS_ONLY();
+        else
+            spyAppState.killProblem(EProblem.SERVER_SMS_ONLY);
     }
 
     protected void fix_SIGNAL_LOST() {
-        spyAppState.killProblem(EProblem.SIGNAL_LOST);
+        if (useRealMethods)
+            super.fix_SIGNAL_LOST();
+        else
+            spyAppState.killProblem(EProblem.SIGNAL_LOST);
     }
 
 
@@ -144,7 +187,10 @@ public class SpyProblemFixer extends ProblemFixer {
     }
 
     protected void fix_PHONE_UNKNOWN() {
-        spyAppState.killProblem(EProblem.SERV_PHONE_UNKNOWN_TO_SERVER);
+        if (useRealMethods)
+            super.fix_PHONE_UNKNOWN();
+        else
+            spyAppState.killProblem(EProblem.SERV_PHONE_UNKNOWN_TO_SERVER);
     }
 
     protected void fix_ACTIV_WINDOW_EXPIRED() {
@@ -153,36 +199,59 @@ public class SpyProblemFixer extends ProblemFixer {
     }
 
     protected void fix_PASSWORD_REJECT() {
-        spyAppState.killProblem(EProblem.SERV_PASSWORD_REJECT);
+        if (useRealMethods)
+            super.fix_PASSWORD_REJECT();
+        else
+            spyAppState.killProblem(EProblem.SERV_PASSWORD_REJECT);
     }
 
 
     // TRACKING
     protected void fix_TRACKING_OFF() {
-        spyAppState.killProblem(EProblem.TRACKING_OFF);
-        spyAppState.killProblem(EProblem.ORDER_ON_TRACKING_OFF);
+        if (useRealMethods)
+            super.fix_TRACKING_OFF();
+        else {
+            spyAppState.killProblem(EProblem.TRACKING_OFF);
+            spyAppState.killProblem(EProblem.ORDER_ON_TRACKING_OFF);
+        }
     }
 
     protected void fix_GPS_OFF() {
-        spyAppState.killProblem(EProblem.GPS_OFF);
+        if (useRealMethods)
+            super.fix_GPS_OFF();
+        else
+            spyAppState.killProblem(EProblem.GPS_OFF);
     }
 
     protected void fix_SWITCH_TO_GPS() {
-        spyAppState.killProblem(EProblem.SWITCH_TO_GPS);
-        spyAppState.killProblem(EProblem.GPS_OFF);
+        if (useRealMethods)
+            super.fix_SWITCH_TO_GPS();
+        else {
+            spyAppState.killProblem(EProblem.SWITCH_TO_GPS);
+            spyAppState.killProblem(EProblem.GPS_OFF);
+        }
     }
 
     protected void fix_NETWORK_OFF() {
-        spyAppState.killProblem(EProblem.NETWORK_OFF);
+        if (useRealMethods)
+            super.fix_NETWORK_OFF();
+        else
+            spyAppState.killProblem(EProblem.NETWORK_OFF);
     }
 
 
     // GOOGLE
     protected void fix_GOOGLE_MISSING() {
-        spyAppState.killProblem(EProblem.GOOGLE_MISSING);
+        if (useRealMethods)
+            super.fix_GOOGLE_MISSING();
+        else
+            spyAppState.killProblem(EProblem.GOOGLE_MISSING);
     }
 
     protected void fix_GOOGLE_OFF() {
-        spyAppState.killProblem(EProblem.GOOGLE_OFF);
+        if (useRealMethods)
+            super.fix_GOOGLE_OFF();
+        else
+            spyAppState.killProblem(EProblem.GOOGLE_OFF);
     }
 }

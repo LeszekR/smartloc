@@ -32,7 +32,7 @@ public class ActvOrderCurrent extends ActvWebView {
 
     @Override
     protected int getLayoutID() {
-        return R.layout.activity_current_order;
+        return R.layout.activity_order_current;
     }
 
     @Override
