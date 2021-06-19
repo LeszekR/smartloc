@@ -4,8 +4,13 @@ import org.junit.Before;
 import org.junit.Test;
 
 import smartloc.truckphone.R;
+import smartloc.truckphone.globals.components.model.ProblemArr;
 import smartloc.truckphone.testInstrImplementations.TestBaseUiAuto;
 
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyLong;
+import static org.mockito.ArgumentMatchers.isNull;
+import static org.mockito.Mockito.doNothing;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.GPS_OFF;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.MESSAGE_NEW;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.ORDER_NEW;
@@ -18,6 +23,10 @@ public class NotificationsTest extends TestBaseUiAuto {
     @Before
     public void setUp() {
         super.setUp();
+        doNothing().when(mainLoopEngineSpy).startLoop(isNull(), anyLong());
+        doNothing().when(mainLoopEngineSpy).startLoop(any(ProblemArr.class), anyLong());
+
+        System.out.println("====> TURN PHONE GPS OFF manually - otherwise some tests will fail here.");
     }
 
     // ============================================================================================
@@ -55,8 +64,7 @@ public class NotificationsTest extends TestBaseUiAuto {
     }
 
     @Test
-    public void showAskRequirements() {
-        // TODO 0: fix the test
+    public void showAskReminders() {
         checkTapNotification(
                 () -> notifications.showAskReminders(),
                 R.string.notif_reminders_title,
@@ -89,7 +97,7 @@ public class NotificationsTest extends TestBaseUiAuto {
 
     @Test
     public void showAskGps() {
-        // TODO 0: fix the test
+        // IMPORTANT: the test will fail if emulator GPS is ON - turn it OFF first
         checkTapNotification(
                 () -> notifications.showAskGps(),
                 R.string.problem_gps_off_notif_title,
@@ -98,7 +106,7 @@ public class NotificationsTest extends TestBaseUiAuto {
 
     @Test
     public void showAskSwitchToGps() {
-        // TODO 0: fix the test
+        // IMPORTANT: the test will fail if emulator GPS is ON - turn it OFF first
         checkTapNotification(
                 () -> notifications.showAskSwitchToGps(),
                 R.string.problem_switch_to_gps_notif_title,
@@ -107,13 +115,16 @@ public class NotificationsTest extends TestBaseUiAuto {
 
     @Test
     public void showTapMultipleNotifications() {
-        // TODO 0: fix the test
+
         notifications.showAskTracking();
         notifications.showNewOrder();
         notifications.showAskSwitchToGps();
         notifications.showNewMessage();
         notifications.showAskReminders();
+
+        // IMPORTANT: the test will fail if emulator GPS is ON - turn it OFF first
         notifications.showAskGps();
+
 
         checkTapNotifAndDialog(ORDER_NEW.notifTitle, R.string.activity_orders_all_title, false);
         checkTapNotifAndDialog(TRACKING_OFF.notifTitle, R.string.dialog_button_cancel, true);
