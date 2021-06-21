@@ -48,10 +48,8 @@ public class VisibilityCheckerTest extends TestBaseUiAuto_AppLaunched {
 
         //================== CHECK IF MAIN ACTIVITY IS VISIBLE =================================
         assertTrue(visibilityChecker.isActivityVisible(ActvMain.class));
-//            assertTrue(visibilityChecker.isActivityVisible(ActvMain.class));
         assertTrue(visibilityChecker.isAppVisible());
         // assertEquals(1, visibilityChecker.getActivityReferences());
-        //======================================================================================
 
         //====== GO TO CURRENT ORDER ACTIVITY AND CHECK IF MAIN ACTIVITY IS NOT VISIBLE ========
         goToActivity("smartloc.truckphone:id/button_current_order", "smartloc.truckphone:id/curr_order_title");
@@ -60,9 +58,7 @@ public class VisibilityCheckerTest extends TestBaseUiAuto_AppLaunched {
         assertTrue(visibilityChecker.isAppVisible());
         // assertEquals(1, visibilityChecker.getActivityReferences());
 
-        //=========================== RETURN TO MAIN ACTIVITY ==================================
         returnToMainActivity();
-
         assertTrue(visibilityChecker.isActivityVisible(ActvMain.class));
         assertTrue(visibilityChecker.isAppVisible());
         // assertEquals(1, visibilityChecker.getActivityReferences());
@@ -74,9 +70,7 @@ public class VisibilityCheckerTest extends TestBaseUiAuto_AppLaunched {
         assertTrue(visibilityChecker.isAppVisible());
         // assertEquals(1, visibilityChecker.getActivityReferences());
 
-        //============================ RETURN TO MAIN ACTIVITY =================================
         returnToMainActivity();
-
         assertTrue(visibilityChecker.isActivityVisible(ActvMain.class));
         assertTrue(visibilityChecker.isAppVisible());
         // assertEquals(1, visibilityChecker.getActivityReferences());
@@ -88,9 +82,10 @@ public class VisibilityCheckerTest extends TestBaseUiAuto_AppLaunched {
         assertTrue(visibilityChecker.isAppVisible());
         // assertEquals(1, visibilityChecker.getActivityReferences());
 
-        //=========================== RETURN TO MAIN ACTIVITY ==================================
         returnToMainActivity();
-
+        // repeat back if first returnToMainActivity() only closed the keyboard
+        if (!device.wait(Until.hasObject(By.res("smartloc.truckphone:id/button_current_order")), waitTime()))
+            device.pressBack();
         assertTrue(visibilityChecker.isActivityVisible(ActvMain.class));
         assertTrue(visibilityChecker.isAppVisible());
         // assertEquals(1, visibilityChecker.getActivityReferences());

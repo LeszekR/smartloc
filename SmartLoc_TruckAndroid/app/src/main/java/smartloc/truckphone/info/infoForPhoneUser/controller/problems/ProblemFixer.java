@@ -301,7 +301,7 @@ public class ProblemFixer {
         //     ... show MainActivity;
     }
 
-    // TODO 1: test fix_GPS_OFF()
+    // TODO 0: test fix_GPS_OFF()
     protected void fix_GPS_OFF() {
         locActivator.askGpsOn();
     }

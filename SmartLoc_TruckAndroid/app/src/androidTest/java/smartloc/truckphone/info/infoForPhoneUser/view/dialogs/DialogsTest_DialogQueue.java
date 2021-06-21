@@ -321,13 +321,13 @@ public class DialogsTest_DialogQueue extends TestBaseDialogs {
         viewWithTextId(R.string.dialog_info_zero_curr_orders).check(doesNotExist());
     }
 
-    @Ignore("So far no DialogFrag_Problems with dropWaitingBrothers() ever returning false")
+    @Ignore("So far no DialogFrag_Problems with dropWaitingBrothers() ever returns false")
     @Test
     public void with_notDropBrothersDialog_multipleScheduled__whenProblemsNotFixed__allShow() {
         throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
     }
 
-    @Ignore("So far no DialogFrag_Problems with dropWaitingBrothers() ever returning false")
+    @Ignore("So far no DialogFrag_Problems with dropWaitingBrothers() ever returns false")
     @Test
     public void with_doDropBrothersDialog_multipleScheduled__whenProblemsAllFixed__neverShowsAgain() {
         throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);

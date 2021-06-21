@@ -265,6 +265,7 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
     @Test
     public void locTrackerStart() {
         doReturn(null).when(appStateSpy).checkForTracking();
+        doReturn(true).when(appStateSpy).isGpsOn();
 
         // prepare app with tracking disabled
         locStorage.setTrackingEnabled(false);
@@ -279,6 +280,8 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
         dialogsSpy.locTrackerStart();
         viewWithTextId(R.string.dialog_button_cancel).perform(click());
         viewWithTextId(R.string.dialog_tracking_start_button_start_now).check(doesNotExist());
+
+        // resulting method calls
         verify(locActivatorSpy, never()).disableAutoActivation();
         verify(locActivatorSpy, never()).enableTracking(isNull());
         verify(locActivatorSpy, never()).activateAfter(acInt.capture(), acInt.capture(), acInt.capture());
@@ -334,7 +337,6 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
 
         dialogsSpy.locTrackerStart();
         viewWithTextId(R.string.dialog_tracking_start_button_start_now).perform(click());
-        // FIXME close dialog "Turn on GPS"
         viewWithTextId(R.string.dialog_tracking_start_button_start_now).check(doesNotExist());
 
         // resulting method calls
@@ -354,6 +356,7 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
 
     @Test
     public void locTrackerStop() {
+        doReturn(true).when(appStateSpy).isGpsOn();
         doNothing().when(locActivatorSpy).activateAfter(anyInt(), anyInt(), anyInt());
 
         // prepare app with tracking disabled

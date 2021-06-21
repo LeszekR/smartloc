@@ -381,7 +381,7 @@ public class Info {
      * {@link MainLoop} to guarantee their interval in <tt>MainLoop</tt> is properly maintained
      * and adjusted.)
      */
-    public void notifiCallShowReminder() {
+    public void notifShowReminder() {
         reminders.notifCheckShowReminders();
     }
 

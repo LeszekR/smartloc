@@ -5,6 +5,7 @@ import org.junit.Test;
 
 import smartloc.truckphone.R;
 import smartloc.truckphone.globals.components.model.ProblemArr;
+import smartloc.truckphone.testInstrImplementations.SwitchState;
 import smartloc.truckphone.testInstrImplementations.TestBaseUiAuto;
 
 import static org.mockito.ArgumentMatchers.any;
@@ -26,7 +27,8 @@ public class NotificationsTest extends TestBaseUiAuto {
         doNothing().when(mainLoopEngineSpy).startLoop(isNull(), anyLong());
         doNothing().when(mainLoopEngineSpy).startLoop(any(ProblemArr.class), anyLong());
 
-        System.out.println("====> TURN PHONE GPS OFF manually - otherwise some tests will fail here.");
+        gpsSwitch(SwitchState.OFF);
+//        System.out.println("====> TURN PHONE GPS OFF manually - otherwise some tests will fail here.");
     }
 
     // ============================================================================================

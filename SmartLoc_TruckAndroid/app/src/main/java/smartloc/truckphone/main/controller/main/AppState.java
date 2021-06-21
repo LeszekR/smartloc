@@ -212,6 +212,7 @@ public class AppState {
     // =============================================================================================
     private final EProblem[] REQUIREMENTS_REMINDERS;
 
+    @Nullable
     public ProblemArr checkForReminders() {
         return checkForFeature(REQUIREMENTS_REMINDERS);
     }

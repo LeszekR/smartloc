@@ -50,57 +50,13 @@ public class PhoneNoDialog_AutomatorTest extends TestBaseUiAuto {
     private static final String COUNTRY_SYMBOL = "IT";
     private static final String COUNTRY_CODE_NO = "39";
 
-//    private UiDevice device;
-//
-//    Context context = getInstrumentation().getContext();
-//
-//
-//    // RULES
-//    //==============================================================================================
-//    @Rule
-//    public GrantPermissionRule runtimePermissionsRule = GrantPermissionRule.grant(Manifest.permission.INTERNET,
-//            Manifest.permission.ACCESS_NETWORK_STATE, Manifest.permission.ACCESS_FINE_LOCATION,
-//            Manifest.permission.ACCESS_COARSE_LOCATION, Manifest.permission.READ_PHONE_STATE,
-//            Manifest.permission.READ_SMS, Manifest.permission.SEND_SMS, Manifest.permission.CAMERA,
-//            Manifest.permission.READ_EXTERNAL_STORAGE, Manifest.permission.WRITE_EXTERNAL_STORAGE);
-//
-//
-//    // SET APP STATE
-//    //==============================================================================================
-//    @Before
-//    public void startMainActivityFromHomeScreen() {
-//        SharedPreferences preferences = context.getSharedPreferences(PREFERENCES_NAME, Context.MODE_PRIVATE);
-//
-//        preferences.edit().putBoolean("firstRun", true).apply();
-//        preferences.edit().putBoolean("rodoAgreement", true).apply();
-//        preferences.edit().putString("phoneNumber", null).apply();
-//
-//        // Initialize UiDevice instance
-//        device = UiDevice.getInstance(getInstrumentation());
-//        device.pressHome();
-//
-//        // Wait for the launcher
-//        final String launcherPackage = device.getLauncherPackageName();
-//        device.wait(Until.hasObject(By.pkg(launcherPackage).depth(0)), waitTime());
-//
-//        // Launch the application
-//        Context context = getInstrumentation().getContext();
-//        Intent intent = context
-//                .getPackageManager().getLaunchIntentForPackage(PACKAGE_NAME)
-//                .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK);
-//        context.startActivity(intent);
-//
-//        // Wait for activity to appear
-//        device.wait(Until.hasObject(By.pkg(PACKAGE_NAME).depth(0)), waitTime());
-//    }
-
 
     // TESTS
     //==============================================================================================
     @Ignore("Restore or remove when app is fully implemented and MainLoop works")
     @Test
     public void phoneDialogShows() {
-        // TODO 0: fix or remove OLD test
+        // TODO 1: restore or remove the test once app full functionality is implemented
 
         List<UiObject2> objectList;
 

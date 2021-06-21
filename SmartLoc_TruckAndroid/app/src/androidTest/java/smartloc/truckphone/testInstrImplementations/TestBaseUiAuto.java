@@ -4,12 +4,13 @@ import android.Manifest;
 import android.content.Context;
 import android.content.Intent;
 import android.os.RemoteException;
+import android.provider.Settings;
 
 import org.jetbrains.annotations.NotNull;
-import org.junit.After;
 import org.junit.Before;
 
 import java.io.IOException;
+import java.util.List;
 import java.util.Objects;
 
 import androidx.test.core.app.ApplicationProvider;
@@ -18,6 +19,8 @@ import androidx.test.uiautomator.By;
 import androidx.test.uiautomator.BySelector;
 import androidx.test.uiautomator.SearchCondition;
 import androidx.test.uiautomator.UiDevice;
+import androidx.test.uiautomator.UiObject;
+import androidx.test.uiautomator.UiObject2;
 import androidx.test.uiautomator.UiObjectNotFoundException;
 import androidx.test.uiautomator.UiSelector;
 import androidx.test.uiautomator.Until;
@@ -95,10 +98,6 @@ public class TestBaseUiAuto {
         device.pressHome();
     }
 
-    @After
-    public void tearDown() throws Exception {
-//        cancelAllNotifications();
-    }
 
     protected void launchApp() {
         // Wait for the launcher
@@ -117,8 +116,11 @@ public class TestBaseUiAuto {
 
     protected void waitForApp() {
         assertTrue(device.wait(
-                Until.hasObject(By.pkg(device.getLauncherPackageName()).depth(0)),
+                Until.hasObject(By.pkg(PACKAGE_NAME).depth(0)),
                 waitTime()));
+//        assertTrue(device.wait(
+//                Until.hasObject(By.pkg(device.getLauncherPackageName()).depth(0)),
+//                waitTime()));
     }
 
     protected void waitForTextId(int textid) {
@@ -135,9 +137,7 @@ public class TestBaseUiAuto {
         return new UiSelector().text(stringRes(textId));
     }
 
-    //    protected UiSelector byText(@NotNull String textStr) {
     protected BySelector byText(@NotNull String textStr) {
-//        return new UiSelector().text(text);
         return By.text(textStr);
     }
 
@@ -172,7 +172,17 @@ public class TestBaseUiAuto {
     protected void click_textIdContains(int textId) {
         assertTrue(device.wait(untilHasByTextContainsId(textId), waitTime()));
         device.findObject(getByTextIdContains(textId)).click();
+    }
 
+    protected boolean click_byText(@NotNull String text, boolean mustFindIt, boolean waitTillGone) {
+        boolean hasIt = device.wait(Until.hasObject(By.text(text)), waitTime());
+        if (mustFindIt)
+            assertTrue(hasIt);
+        if (hasIt)
+            device.findObject(By.text(text)).click();
+        if (waitTillGone)
+            device.wait(Until.gone(By.text(text)), waitTime());
+        return hasIt;
     }
 
     protected String stringRes(int stringInt) {
@@ -202,9 +212,8 @@ public class TestBaseUiAuto {
     }
 
     private void grantPermissions(@NotNull String... permissions) {
-        for (String permission : permissions) {
+        for (String permission : permissions)
             permissionGrant(permission);
-        }
     }
 
 
@@ -266,5 +275,88 @@ public class TestBaseUiAuto {
         device.openNotification();
         assertTrue(device.wait(untilHasByTextContainsId(notifTextId), waitTime()));
         device.findObject(getByTextIdContains(notifTextId)).click();
+    }
+
+    protected void gpsSwitch(SwitchState switchState) {
+        Intent intent = new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        context.startActivity(intent);
+
+        device.wait(Until.hasObject(By.clazz("android.widget.Switch")), waitTime());
+        UiObject button = device.findObject(new UiSelector().className("android.widget.Switch"));
+
+        try {
+            switch (switchState) {
+                case ON:
+                    if (button.getText().equals("OFF"))
+                        button.click();
+                    break;
+                case OFF:
+                    if (button.getText().equals("ON"))
+                        button.click();
+            }
+        } catch (UiObjectNotFoundException e) {
+            e.printStackTrace();
+        }
+
+        device.pressBack();
+        device.wait(Until.hasObject(By.res("smartloc.truckphone:id/button_current_order")), waitTime());
+    }
+
+    protected void wifiSwitch(SwitchState switchState) {
+        Intent intent = new Intent(Settings.ACTION_WIFI_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        context.startActivity(intent);
+        device.wait(Until.hasObject(By.clazz("android.widget.Switch")), waitTime());
+        UiObject button = device.findObject(new UiSelector().className("android.widget.Switch"));
+
+        try {
+            switch (switchState) {
+                case ON:
+                    if (button.getText().equals("OFF"))
+                        button.click();
+                    break;
+                case OFF:
+                    if (button.getText().equals("ON"))
+                        button.click();
+                    break;
+            }
+        } catch (UiObjectNotFoundException e) {
+            e.printStackTrace();
+        }
+
+        device.pressBack();
+        device.wait(Until.hasObject(By.res("smartloc.truckphone:id/button_current_order")), waitTime());
+    }
+
+    protected void gsmDataSwitch(SwitchState switchState) {
+        Intent intent = new Intent(Settings.ACTION_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        context.startActivity(intent);
+
+        boolean hasMenu = click_byText("Data usage", false, true);
+
+        device.wait(Until.hasObject(By.res("com.android.settings:id/switchWidget")), waitTime());
+        List<UiObject2> switchList;
+        switchList = device.findObjects(By.clazz("android.widget.Switch"));
+        if (switchList.size() == 0)
+            switchList = device.findObjects(By.res("com.android.settings:id/switchWidget"));
+
+        UiObject2 switchWidg = switchList.get(0);
+
+        switch (switchState) {
+            case ON:
+                if (switchWidg.getText().equals("OFF") || !switchWidg.isChecked())
+                    switchWidg.click();
+                break;
+            case OFF:
+                if (switchWidg.getText().equals("ON") || switchWidg.isChecked())
+                    switchWidg.click();
+                break;
+        }
+
+        click_byText("OK", false, true);
+
+        device.pressBack();
+        if (hasMenu) device.pressBack();
+
+        device.wait(Until.hasObject(By.res("smartloc.truckphone:id/button_current_order")), waitTime());
     }
 }

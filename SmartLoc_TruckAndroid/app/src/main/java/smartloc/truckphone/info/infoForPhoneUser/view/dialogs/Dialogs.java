@@ -95,7 +95,7 @@ public class Dialogs {
     private Integer messageFixProblemsId;
     private Integer messageAllFixedId;
 
-    // TODO 3: dodać notę prawną? oraz PrivacyPolicy? do przeczytania w telefonie - uzupełnią RODO
+    // TODO 9: dodać notę prawną? oraz PrivacyPolicy? do przeczytania w telefonie - uzupełnią RODO
     //  (notuję byle gdzie, żeby nie zapomnieć - to nie ma związku z Dialogs)
 
 

@@ -93,20 +93,21 @@ public class Reminders implements ILoopTaskSuccessChecker {
             return;
         }
 
-        // We only setProblemsAndSave new set of problems if the reminders-dialog will actually show. We keep
-        // last-shown problems in memory only to setProblemsAndSave the user from repeating reminders too often
-        // when the problems last seen have not changed actually.
+        // We only setProblemsAndSave new set of problems if the reminders-dialog will actually show.
+        // We keep last-shown problems in memory to prevent the user from being nagged by repeated
+        // reminders too often when the problems last seen have not changed actually.
         setProblemsAndSave(newProblems);
 
-        // This will tell MainLoop to slow down task REMINDERS interval to its successInterval (long one)
-        // and set its timeNextRun - time for next show of Reminders dialog - after the long interval
-        // passes. MainLoop will read the value from hasSuccess() here.
+        // This will tell MainLoop to slow down task REMINDERS interval to its successInterval (long
+        // interval - e.g. 1 hour) and set its timeNextRun - time for next show of Reminders dialog
+        // - after the long interval passes. MainLoop will read the value from hasSuccess() here.
         success = true;
 
-        // Remove previously scheduled askReminders dialogs from Dialogs.dialogQueue to
+        // Remove previously scheduled askReminders dialogs from Dialogs.dialogQueue to:
         // - stop them showing old set of problems
         // - guarantee only one reminders dialog will show in short sequence (dialogQueue shows all
-        //   dialogs scheduled there in quick succession).
+        //   dialogs scheduled there in quick succession, hence here we remove other already
+        //   scheduled reminders-dialogs from the queue).
         dialogs.dropDialog(makeBrotherRemindersName());
 
         if (immediately)
