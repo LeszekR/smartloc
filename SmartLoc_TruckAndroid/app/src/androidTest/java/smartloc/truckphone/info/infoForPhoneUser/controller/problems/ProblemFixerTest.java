@@ -4,6 +4,7 @@ import org.junit.Before;
 import org.junit.Test;
 
 import smartloc.truckphone.R;
+import smartloc.truckphone.testInstrImplementations.SwitchState;
 import smartloc.truckphone.testInstrImplementations.TestBaseUiAuto;
 
 public class ProblemFixerTest extends TestBaseUiAuto {
@@ -12,6 +13,22 @@ public class ProblemFixerTest extends TestBaseUiAuto {
     public void setUp() {
         super.setUp();
         problemFixerSpy.setUseRealMethods(true);
+    }
+
+    @Test
+    public void fix_GPS_OFF() {
+        launchApp();
+        gpsSwitch(SwitchState.OFF);
+        problemFixerSpy.fix(EProblem.GPS_OFF);
+        waitForTextContains("OK");
+    }
+
+    @Test
+    public void fix_SWITCH_TO_GPS() {
+        launchApp();
+        gpsSwitch(SwitchState.OFF);
+        problemFixerSpy.fix(EProblem.SWITCH_TO_GPS);
+        waitForTextContains("OK");
     }
 
     @Test

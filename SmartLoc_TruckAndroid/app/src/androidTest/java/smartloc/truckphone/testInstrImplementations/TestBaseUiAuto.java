@@ -127,6 +127,10 @@ public class TestBaseUiAuto {
         assertTrue(device.wait(Until.hasObject(byTextId(textid)), waitTime()));
     }
 
+    protected void waitForTextContains(@NotNull String text) {
+        assertTrue(device.wait(Until.hasObject(By.textContains(text)), waitTime()));
+    }
+
     protected BySelector byTextId(Integer textId) {
         assert textId != null;
         return byText(stringRes(textId));

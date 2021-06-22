@@ -579,6 +579,7 @@ public class AppStateTest {
     // =============================================================================================
     @Test
     public void c02_shouldShowDialog() {
+        // TODO 0: implement test now
         fail("========== Tested method yet unimplemented ==============");
     }
 
@@ -589,6 +590,7 @@ public class AppStateTest {
     // =============================================================================================
     @Test
     public void c06_isAuthStatusShowing() {
+        // TODO 0: implement test now
         fail("========== Tested method yet unimplemented ==============");
     }
 
@@ -611,6 +613,7 @@ public class AppStateTest {
 
     @Test
     public void e04_getServerStatus() {
+        // TODO 0: implement test now
         fail("========== Tested method yet unimplemented ==============");
     }
 
@@ -720,6 +723,7 @@ public class AppStateTest {
 
     @Test
     public void g42_hasNotification() {
+        // TODO 0: implement test now
         fail("========== Tested method yet unimplemented ==============");
     }
 
@@ -1107,6 +1111,7 @@ public class AppStateTest {
 
     @Test
     public void l12_isRoamingEnabled() {
+        // TODO 0: implement test now
         // TODO 9: use shadow in source methods - then implement this test
         throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, "use SHADOW", TAG);
     }
@@ -1155,6 +1160,7 @@ public class AppStateTest {
     // =============================================================================================
     @Test
     public void m02_shouldShowReminder() {
+        // TODO 0: implement test now
         fail("========== Tested method yet unimplemented ==============");
     }
 

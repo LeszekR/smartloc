@@ -301,14 +301,12 @@ public class ProblemFixer {
         //     ... show MainActivity;
     }
 
-    // TODO 0: test fix_GPS_OFF()
     protected void fix_GPS_OFF() {
         locActivator.askGpsOn();
     }
 
     protected void fix_SWITCH_TO_GPS() {
-        throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
-        //     UTILS.openSettings (GPS);
+        locActivator.askGpsOn();
     }
 
     protected void fix_NETWORK_OFF() {
