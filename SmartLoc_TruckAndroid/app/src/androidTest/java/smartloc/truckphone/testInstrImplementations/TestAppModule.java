@@ -29,6 +29,7 @@ import smartloc.truckphone.info.infoForPhoneUser.controller.Reminders;
 import smartloc.truckphone.info.infoForPhoneUser.controller.problems.ProblemFixer;
 import smartloc.truckphone.info.infoForPhoneUser.view.dialogs.Dialogs;
 import smartloc.truckphone.info.infoForPhoneUser.view.notifications.Notifications;
+import smartloc.truckphone.info.infoForPhoneUser.view.sounds.Sound;
 import smartloc.truckphone.info.infoForServer.EventReport;
 import smartloc.truckphone.main.controller.main.AppState;
 import smartloc.truckphone.main.controller.main.Main;
@@ -195,5 +196,11 @@ public class TestAppModule extends AppModule {
                                       @NotNull Dialogs dialogs,
                                       @NotNull ReqsStorage reqsStorage) {
         return spy(new Reminders(appState, dialogs, reqsStorage));
+    }
+
+    @Singleton
+    @Provides
+    public Sound provideSound(Main main) {
+        return spy(new Sound(main));
     }
 }

@@ -83,7 +83,7 @@ public class MainLoop_remindersTask_Test {
         dialogsSpy = spy(new SpyDialogs(appStateMock, reqsStorage));
         remindersSpy = spy(new Reminders(appStateMock, dialogsSpy, reqsStorage));
         notificationsSpy = spy(new Notifications(main));
-        infoSpy = spy(new Info(appStateMock, dialogsSpy, notificationsSpy, remindersSpy));
+        infoSpy = spy(new Info(appStateMock, dialogsSpy, notificationsSpy, remindersSpy, ));
         mainLoopSpy = spy(new SpyMainLoop(config, utilsTimeMock, appStateMock, mainStorage,
                 mainLoopEngineMock, locTrackerMock, locActivatorMock, infoSpy, remindersSpy,
                 waitingRoomMock, senderMock));

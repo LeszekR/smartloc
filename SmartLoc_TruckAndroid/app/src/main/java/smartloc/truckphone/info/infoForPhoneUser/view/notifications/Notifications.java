@@ -6,6 +6,8 @@ import android.app.NotificationManager;
 import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
+import android.media.RingtoneManager;
+import android.net.Uri;
 import android.os.Build;
 
 import org.jetbrains.annotations.NotNull;
@@ -205,10 +207,14 @@ public class Notifications {
                                   @Nullable PendingIntent pendingIntent,
                                   int... specialFlags) {
 
+        //Define sound URI
+        Uri soundUri = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION);
+
         NotificationCompat.Builder notifBuilder = new NotificationCompat.Builder(context, channelId)
                 .setSmallIcon(android.R.drawable.stat_notify_sync_noanim)
                 .setPriority(priority)
-                .setAutoCancel(true);
+                .setAutoCancel(true)
+                .setSound(soundUri);
 
         if (titleId != null)
             notifBuilder.setContentTitle(context.getString(titleId));

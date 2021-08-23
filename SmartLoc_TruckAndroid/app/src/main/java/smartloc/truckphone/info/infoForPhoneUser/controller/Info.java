@@ -8,6 +8,7 @@ import javax.inject.Singleton;
 import smartloc.truckphone.globals.components.model.ProblemArr;
 import smartloc.truckphone.info.infoForPhoneUser.view.dialogs.Dialogs;
 import smartloc.truckphone.info.infoForPhoneUser.view.notifications.Notifications;
+import smartloc.truckphone.info.infoForPhoneUser.view.sounds.Sound;
 import smartloc.truckphone.main.controller.main.AppState;
 import smartloc.truckphone.main.controller.main.mainLoop.MainLoop;
 import smartloc.truckphone.main.view.ActvMain;
@@ -21,6 +22,7 @@ public class Info {
     private final Dialogs dialogs;
     private final Notifications notifications;
     private final Reminders reminders;
+    private final Sound sound;
 
 
     // CONSTRUCTOR
@@ -30,7 +32,8 @@ public class Info {
             @NotNull AppState appState,
             @NotNull Dialogs dialogs,
             @NotNull Notifications notifications,
-            @NotNull Reminders reminders/*,
+            @NotNull Reminders reminders,
+            Sound sound/*,
             @NotNull ProblemFixer problemFixer,
             @NotNull LocActivator locActivator,
             @NotNull LocTracker locTracker*/) {
@@ -39,6 +42,7 @@ public class Info {
         this.dialogs = dialogs;
         this.notifications = notifications;
         this.reminders = reminders;
+        this.sound = sound;
 
 //        // Circular dependencies - must be done out of Dagger DI
 //        problemFixer.setInfo(this);
@@ -46,9 +50,9 @@ public class Info {
 //        locTracker.setInfo(this);
     }
 
+    // TODO 0: replace all calls to Info with external-thread subscription to Observer
     // <= extends OBSERVABLE () {
     // }
-
     // constructor () {
     //     THIS.subscribe (LOC_TRACKER);
     //     THIS.subscribe (MESSAGES);
@@ -56,16 +60,23 @@ public class Info {
     // }
 
 
-    // showNewMsg () {
+    // MESSAGES
+    // ==============================================================================================
+     public void showNewMsg () {
+        // TU PRZERWAŁEM - implement sounds
     //     if APP_ST.isAppVisible
     //         SOUND.playSound;
-    //     // TODO 9: - consider turning off NOTIFICATIONS playing sound on every showNotification if it irks the driver - but then remofe if APP_ST.isAppVisible here!;
-    //     ICONS.addLaunchNewMsgsNo;
+    //     // TODO 9: - consider turning off NOTIFICATIONS playing sound on every showNotification
+    //      if it irks the driver - but then remove if APP_ST.isAppVisible here!;
+
+    // TODO 9: add support for badges ICONS.addLaunchNewMsgsNo;
+
     //     if not APP_ST.isAppVisible
     //         NOTIFICATIONS.showNotification (MSG_NEW)
     //     else if APP_ST.isMainActvVisible
+         // TU PRZERWAŁEM - implement updateButtonMsgs
     //         THIS.updateButtonMsgs;
-    // }
+     }
 
 
     // hideNewMsg () {

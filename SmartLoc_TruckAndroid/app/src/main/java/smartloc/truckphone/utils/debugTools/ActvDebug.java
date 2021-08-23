@@ -34,6 +34,7 @@ import smartloc.truckphone.globals.utils.UtilsTime;
 import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.truckphone.info.infoForPhoneUser.view.dialogs.Dialogs;
 import smartloc.truckphone.info.infoForPhoneUser.view.notifications.Notifications;
+import smartloc.truckphone.info.infoForPhoneUser.view.sounds.Sound;
 import smartloc.truckphone.main.controller.main.AppState;
 import smartloc.truckphone.main.controller.main.Main;
 import smartloc.truckphone.main.model.ReqsStorage;
@@ -62,6 +63,7 @@ public class ActvDebug extends BaseActivity {
     @Inject protected UtilsTime utilsTime;
     @Inject protected Dialogs dialogs;
     @Inject protected Notifications notifications;
+    @Inject protected Sound sound;
     // TODO 9: create Dagger Module providing Lazy<HttpsTester>
     @Inject Lazy<HttpsTester> httpsTesterLazy;
 
@@ -99,6 +101,12 @@ public class ActvDebug extends BaseActivity {
         httpsTesterLazy.get().execute();
     }
 
+
+    // SOUND
+    // ============================================================================================
+    public void buttonSoundOnClick(View view) {
+        sound.playSound();
+    }
 
     // NOTIFICATIONS
     // ============================================================================================
