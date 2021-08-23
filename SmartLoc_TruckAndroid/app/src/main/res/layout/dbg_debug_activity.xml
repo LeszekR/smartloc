@@ -76,8 +76,8 @@
 <!--                    android:layout_width="match_parent"-->
 <!--                    android:layout_height="match_parent"-->
 <!--                    android:layout_weight="1"-->
-<!--                    android:onClick="buttonNotifAskTracking"-->
-<!--                    android:text="notification:\nAsk TRACKING" />-->
+<!--                    android:onClick="buttonServerOnClick"-->
+<!--                    android:text="server status" />-->
             </LinearLayout>
 
             <!-- DIALOGS SPECIALIZED -->

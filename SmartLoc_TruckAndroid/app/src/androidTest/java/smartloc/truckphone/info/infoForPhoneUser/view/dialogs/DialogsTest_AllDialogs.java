@@ -272,7 +272,7 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
         mainThread(() -> appGraph.info().askTrackingUpdateStatus("", null, false));
         assertFalse(appStateSpy.isTrackingOn());
         assertTrue(isNotifShowing(R.id.notif_ask_tracking));
-        viewWithId(R.id.button_tracking).check(matches(matchesBackgroundColor(R.color.background_button_tracking_off)));
+        viewWithId(R.id.button_tracking).check(matches(matchesBackgroundColor(R.color.background_button_main_alarm)));
 
 
         // Cancel
@@ -289,7 +289,7 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
         // app state after cancel
         assertFalse(appStateSpy.isTrackingOn());
         assertTrue(isNotifShowing(R.id.notif_ask_tracking));
-        viewWithId(R.id.button_tracking).check(matches(matchesBackgroundColor(R.color.background_button_tracking_off)));
+        viewWithId(R.id.button_tracking).check(matches(matchesBackgroundColor(R.color.background_button_main_alarm)));
 
 
         // Start delayed
@@ -326,7 +326,7 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
         verify(locTrackerSpy, never()).startTaskLoop(isNull());
         verify(eventReportSpy, never()).sendEventPosition(eq(EEventReport.TRACKING_ON));
         assertTrue(isNotifShowing(R.id.notif_ask_tracking));
-        viewWithId(R.id.button_tracking).check(matches(matchesBackgroundColor(R.color.background_button_tracking_off)));
+        viewWithId(R.id.button_tracking).check(matches(matchesBackgroundColor(R.color.background_button_main_alarm)));
 
 
         // Start immediately
@@ -351,7 +351,7 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
         verify(locTrackerSpy, times(1)).startTaskLoop(isNull());  // we mocked appState to return null
         verify(eventReportSpy, times(1)).sendEventPosition(eq(EEventReport.TRACKING_ON));
         assertFalse(isNotifShowing(R.id.notif_ask_tracking));
-        viewWithId(R.id.button_tracking).check(matches(matchesBackgroundColor(R.color.background_button_tracking_on_gps_on)));
+        viewWithId(R.id.button_tracking).check(matches(matchesBackgroundColor(R.color.background_button_main_ok)));
     }
 
     @Test
@@ -364,7 +364,7 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
         mainThread(() -> appGraph.info().askTrackingUpdateStatus("", null, false));
         assertTrue(appStateSpy.isTrackingOn());
         assertFalse(isNotifShowing(R.id.notif_ask_tracking));
-        viewWithId(R.id.button_tracking).check(matches(matchesBackgroundColor(R.color.background_button_tracking_on_gps_on)));
+        viewWithId(R.id.button_tracking).check(matches(matchesBackgroundColor(R.color.background_button_main_ok)));
 
 
         // Do not stop
@@ -380,7 +380,7 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
         assertTrue(appStateSpy.isTrackingOn());
         verify(locTrackerSpy, never()).stopTaskLoop();
         assertFalse(isNotifShowing(R.id.notif_ask_tracking));
-        viewWithId(R.id.button_tracking).check(matches(matchesBackgroundColor(R.color.background_button_tracking_on_gps_on)));
+        viewWithId(R.id.button_tracking).check(matches(matchesBackgroundColor(R.color.background_button_main_ok)));
         verify(eventReportSpy, never()).sendEventPosition(eq(EEventReport.TRACKING_OFF));
 
 
@@ -418,7 +418,7 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
         verify(mainLoopSpy, times(1)).enableTaskSingleRun(eq(EMainTask.AUTOSTART_TRACKING), eq(false), eq(false));
         verify(eventReportSpy, times(1)).sendEventPosition(eq(EEventReport.TRACKING_OFF));
         assertTrue(isNotifShowing(R.id.notif_ask_tracking));
-        viewWithId(R.id.button_tracking).check(matches(matchesBackgroundColor(R.color.background_button_tracking_off)));
+        viewWithId(R.id.button_tracking).check(matches(matchesBackgroundColor(R.color.background_button_main_alarm)));
     }
 
     @Test

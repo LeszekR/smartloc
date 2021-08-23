@@ -16,6 +16,7 @@
         <item name="android:foregroundGravity">center_vertical</item>
         <item name="android:gravity">center</item>
         <item name="android:textSize">@dimen/font_size_05</item>
+        <item name="android:textStyle">bold</item>
     </style>
 
     <style name="but_language_background">

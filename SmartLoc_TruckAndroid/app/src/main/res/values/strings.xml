@@ -17,6 +17,7 @@
     </string-array>
 
     <!-- ACTIVITY HEADERS -->
+    <string name="app_title">SmartLoc</string>
     <string name="activity_messages_title">Messages</string>
     <string name="activity_orders_all_title">All received orders</string>
     <string name="activity_order_current_title">Order</string>
@@ -92,7 +93,9 @@
     <!--MAIN MENU BUTTONS-->
     <string name="button_main_current_order">Current order</string>
     <string name="button_main_all_orders">All orders</string>
+    <string name="button_main_all_orders_new">All orders (NEW ORDER)</string>
     <string name="button_main_messages">Messages</string>
+    <string name="button_main_messages_new">Messages (NEW MESSAGE)</string>
     <string name="button_main_driving_style">Driving style</string>
     <string name="button_main_tracking_enable">Enable GPS tracking</string>
     <string name="button_tracking_disable">Disable GPS tracking</string>

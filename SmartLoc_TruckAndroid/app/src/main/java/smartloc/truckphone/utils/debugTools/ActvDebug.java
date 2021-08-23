@@ -38,6 +38,7 @@ import smartloc.truckphone.info.infoForPhoneUser.view.sounds.Sound;
 import smartloc.truckphone.main.controller.main.AppState;
 import smartloc.truckphone.main.controller.main.Main;
 import smartloc.truckphone.main.model.ReqsStorage;
+import smartloc.truckphone.main.view.ActvMain;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerMailbox;
 import smartloc.truckphone.netGsmComm.model.SendStorage;
 import smartloc.truckphone.netGsmComm.model.packet.PacketToServer;
@@ -102,11 +103,12 @@ public class ActvDebug extends BaseActivity {
     }
 
 
-    // SOUND
+    // SOUND, SERVER
     // ============================================================================================
     public void buttonSoundOnClick(View view) {
         sound.playSound();
     }
+
 
     // NOTIFICATIONS
     // ============================================================================================
@@ -116,7 +118,7 @@ public class ActvDebug extends BaseActivity {
     private boolean showingNotifAskSwitchToGps;
     private boolean showingNotifNewMessage;
     private boolean showingNotifNewOrder;
-    
+
     public void buttonNotifAskRequirements(View view) {
         if (showingNotifAskRequirements)
             notifications.cancelAskReminders();
@@ -124,7 +126,7 @@ public class ActvDebug extends BaseActivity {
             reqsStorage.setReminders(null);
             notifications.showAskReminders();
         }
-        showingNotifAskRequirements = !showingNotifAskRequirements; 
+        showingNotifAskRequirements = !showingNotifAskRequirements;
     }
 
     public void buttonNotifAskTracking(View view) {

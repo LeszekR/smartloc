@@ -5,7 +5,9 @@ import android.graphics.PorterDuff;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
+import android.widget.ImageButton;
 
+import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import javax.inject.Inject;
@@ -72,6 +74,10 @@ public class ActvMain extends BaseActivity {
         super.onResume();
         runIntentAction();
         updateTrackingButton();
+        updateServerButton(false);
+        // TODO 0: uncomment when appState hasNewMessage() and hasNewOrder() are implemented
+//        updateMessagesButton();
+//        updateOrdersAllButton();
     }
 
     /**
@@ -88,7 +94,7 @@ public class ActvMain extends BaseActivity {
         if (intent == null || intent.getExtras() == null) {
             MyLog.v(LOG_TAG,
                     "....>> runIntentAction(): intent = " + (intent == null ? "NULL" : "NOT NULL")
-                    + (intent == null ? "" : ", getExtras() = " + (intent.getExtras() == null ? "NULL" : "NOT NULL")));
+                            + (intent == null ? "" : ", getExtras() = " + (intent.getExtras() == null ? "NULL" : "NOT NULL")));
             return;
         }
 
@@ -173,24 +179,91 @@ public class ActvMain extends BaseActivity {
         if (!appState.isTrackingOn())
             setButtonTextAndColor(trackingButton,
                     R.string.button_main_tracking_enable,
-                    R.color.background_button_tracking_off);
+                    R.color.background_button_main_alarm);
 
         else if (!appState.isGpsOn())
             setButtonTextAndColor(trackingButton,
                     R.string.button_tracking_disable,
-                    R.color.background_button_tracking_on_gps_off);
+                    R.color.background_button_main_warning);
 
         else
             setButtonTextAndColor(trackingButton,
                     R.string.button_tracking_disable,
-                    R.color.background_button_tracking_on_gps_on);
+                    R.color.background_button_main_ok);
     }
 
-    private void setButtonTextAndColor(Button trackingButton, int p, int p2) {
-        trackingButton.setText(p);
-        trackingButton.getBackground().setColorFilter(
-                ContextCompat.getColor(main, p2),
+    public void updateMessagesButton() {
+        final Button messagesButton = findViewById(R.id.button_messages_main);
+
+        if (appState.hasNewMsg())
+            setButtonTextAndColor(messagesButton,
+                    R.string.button_main_messages_new,
+                    R.color.background_button_main_warning);
+        else
+            setButtonTextAndColor(messagesButton,
+                    R.string.button_main_messages,
+                    R.color.background_button_main_ok);
+    }
+
+    public void updateOrdersAllButton() {
+        final Button ordersButton = findViewById(R.id.button_all_orders);
+
+        if (appState.hasNewMsg())
+            setButtonTextAndColor(ordersButton,
+                    R.string.button_main_all_orders_new,
+                    R.color.background_button_main_warning);
+        else
+            setButtonTextAndColor(ordersButton,
+                    R.string.button_main_all_orders,
+                    R.color.background_button_main_ok);
+    }
+
+    // ****************************8
+    // TODO 0: remove after manual test
+    private boolean serverOk;
+    public void buttonServerOnClick(View view) {
+        serverOk = !serverOk;
+        ((ActvMain) appState.getCurrActivity()).updateServerButton(serverOk);
+    }
+    // ****************************
+
+    public void updateServerButton(boolean serverOk) {
+        final ImageButton serverButton = findViewById(R.id.but_server);
+
+        if (serverOk)
+            setButtonIconAndColor(serverButton,
+                    R.drawable.icons8_online_48,
+                    R.color.background_button_main_ok);
+
+        else
+            setButtonIconAndColor(serverButton,
+                    R.drawable.icons8_offline_48,
+                    R.color.background_button_main_alarm);
+    }
+
+    private void setButtonIconAndColor(@NotNull ImageButton button, int iconId, @Nullable Integer colorId) {
+        button.setImageDrawable(getResources().getDrawable(iconId));
+        setButtonColor(button, colorId);
+    }
+
+    private void setButtonColor(@NotNull Button button, @Nullable Integer colorId) {
+        button.getBackground().setColorFilter(
+                ContextCompat.getColor(main, colorId),
                 PorterDuff.Mode.MULTIPLY);
+    }
+
+    private void setButtonTextAndColor(@NotNull Button button, int stringId, @Nullable Integer colorId) {
+        button.setText(stringId);
+        setButtonColor(button, colorId);
+    }
+
+    private void setButtonColor(@NotNull ImageButton button, @Nullable Integer colorId) {
+        if (colorId != null)
+            button.getBackground().setColorFilter(
+                    ContextCompat.getColor(main, colorId),
+                    PorterDuff.Mode.MULTIPLY);
+        else
+            button.getBackground().setColorFilter(null);
     }
 
 

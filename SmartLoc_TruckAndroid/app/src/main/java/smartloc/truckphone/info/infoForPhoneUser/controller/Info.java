@@ -62,79 +62,147 @@ public class Info {
 
     // MESSAGES
     // ==============================================================================================
-     public void showNewMsg () {
-        // TU PRZERWAŁEM - implement sounds
-    //     if APP_ST.isAppVisible
-    //         SOUND.playSound;
-    //     // TODO 9: - consider turning off NOTIFICATIONS playing sound on every showNotification
-    //      if it irks the driver - but then remove if APP_ST.isAppVisible here!;
+    public void showNewMsg() {
+        // TODO 9: - consider turning off NOTIFICATIONS playing sound on every showNotification
+        //      if it irks the driver - play them remove if APP_ST.isAppVisible here;
 
-    // TODO 9: add support for badges ICONS.addLaunchNewMsgsNo;
+        // TODO 2: add support for badges ICONS.addLaunchNewMsgsNo;
 
-    //     if not APP_ST.isAppVisible
-    //         NOTIFICATIONS.showNotification (MSG_NEW)
-    //     else if APP_ST.isMainActvVisible
-         // TU PRZERWAŁEM - implement updateButtonMsgs
-    //         THIS.updateButtonMsgs;
-     }
+        if (!appState.isAppVisible())
+            // TODO 0: TEST when app NOT visible then new msg
+            //  + shows new-msg-notification
+            //  + plays sound
+            // notification will play sound
+            notifications.showNewMessage();
+
+        else {
+            // TODO 0: TEST with app VISIBLE new msg
+            //  + does not show notification
+            //  + plays sound
+            sound.playSound();
+
+            if (appState.isMainActvVisible())
+                // TODO 0: TEST when app VISIBLE and ActvMain VISIBLE then new msg
+                //  + changes Messages-button to yellow
+                //  + changes Messages-button text to text with "NEW MESSAGE"
+                updateMainButtonMessages();
+
+            else if (appState.isMsgsVisible()) {
+                // TODO 0: implement update ActvMessages with new message
+                // TODO 0: TEST when app VISIBLE + ActvMessgaes VISIBLE then new message
+                //  + appears in ActvMessages
+//                ((ActvMessages) appState.getCurrActivity()).showMessage...();
+            }
+        }
+    }
 
 
-    // hideNewMsg () {
-    //     ICONS.decrLaunchNewMsgsNo;
-    //     NOTIFICATIONS.clearNotification (MSG_NEW)
-    //     THIS.updateButtonMsgs;
-    // }
+    public void hideNewMsg() {
+        // TODO 0: when new-message-notification SHOWN + new-msg notification SHOWING then READING new msg
+        //  + cancels new-msg notification
+        notifications.cancelNewMessage();
+
+        if (appState.isMainActvVisible()) {
+            // TODO 0: TEST when app VISIBLE + ActvMain VISIBLE then SHOWING new msg
+            //  + changes Messages-button to green
+            //  + changes Messages-button text to one WITHOUT "NEW MESSAGE"
+            updateMainButtonMessages();
+        }
+
+        // TODO 2: add support for badges ICONS.addLaunchNewMsgsNo;
+        // ICONS.decrLaunchNewMsgsNo;
+    }
+
+    private void updateMainButtonMessages() {
+        ((ActvMain) appState.getCurrActivity()).updateMessagesButton();
+    }
 
 
     // ORDERS
     // ==============================================================================================
-    // showNewOrder () {
-    //     if APP_ST.isAppVisible
-    //         SOUND.playSound;
-    //     // TODO 9: - consider turning off NOTIFICATIONS playing sound on every showNotification if it irks the driver - but then remofe if APP_ST.isAppVisible here!;
-    //     ICONS.addLaunchNewMsgsNo;
-    //     if not APP_ST.isAppVisible
-    //         NOTIFICATIONS.showNotification (ORDER_NEW)
-    //     else if APP_ST.isMainActvVisible
-    //         THIS.updateButtonOrder;
-    // }
+    public void showNewOrder() {
+        // TODO 2: add support for badges ICONS.addLaunchNewMsgsNo;
 
+        if (!appState.isAppVisible())
+            // TODO 0: TEST when app NOT visible then new order
+            //  + shows new-order-notification
+            //  + plays sound
+            // notification will play sound
+            notifications.showNewOrder();
 
-    // hideNewOrder () {
-    //     ICONS.decrLaunchNewMsgsNo;
-    //     NOTIFICATIONS.clearNotification (ORDER_NEW)
-    //     THIS.updateButtonOrder;
-    // }
+        else {
+            // TODO 0: TEST with app VISIBLE new order
+            //  + does not show notification
+            //  + plays sound
+            sound.playSound();
 
+            if (appState.isMainActvVisible())
+                // TODO 0: TEST when app VISIBLE and ActvMain VISIBLE then new order
+                //  + changes orders-all-button to yellow
+                //  + changes orders-all-button text to text with "NEW ORDER"
+                updateMainButtonOrdersAll();
 
-    // noCurrentOrder () {
-    //     DIALOGS.dlgInfoZeroCurrOrders;
-    // }
+            else if (appState.isAllOrdersVisible()) {
+                // TODO 0: implement update ActvOrdersAll with new order
+                // TODO 0: TEST when app VISIBLE + ActvOrdersAll VISIBLE then new order
+                //  + appears in ActvOrdersAll
+//                ((ActvMessages) appState.getCurrActivity()).showMessage...();
+            }
+        }
+    }
 
+    private void updateMainButtonOrdersAll() {
+        ((ActvMain) appState.getCurrActivity()).updateOrdersAllButton();
+    }
 
-    // noCopyFromUreadOrder () {
-    //     DIALOGS.dlgCantCopyFromUnreadOrd;
-    // }
+    public void hideNewOrder() {
+        // TODO 0: when new-order notification SHOWING then OPENING new the order
+        //  + cancels new-order notification
+        notifications.cancelNewOrder();
+
+        if (appState.isMainActvVisible()) {
+            // TODO 0: TEST when app VISIBLE + ActvMain VISIBLE then OPENING new order
+            //  + changes orders-all-button to green
+            //  + changes orders-all-button text to one WITHOUT "NEW ORDER"
+            updateMainButtonOrdersAll();
+        }
+
+        // TODO 2: add support for badges ICONS.addLaunchNewMsgsNo;
+        // ICONS.decrLaunchNewMsgsNo;
+    }
+
+     public void noCurrentOrder () {
+         dialogs.infoZeroCurrOrders();
+     }
+
+     public void noCopyFromUreadOrder () {
+         dialogs.cantCopyFromUnreadOrd();
+     }
 
 
     // SERVER STATUS
     // ==============================================================================================
+    private void updateMainButtonServer() {
+        ((ActvMain) appState.getCurrActivity()).updateOrdersAllButton();
+    }
+
     // showServerStatus (problems[]) {
     //     if APP_ST.isAppVisible
     //         MAIN_ACTV.updateServerConnButt (problems);
-    //     DIALOGS.dlgInfoServerStatus (problems[]);
+    //         DIALOGS.dlgInfoServerStatus (problems[]);
     //     if APP_ST.isNetAvailable
     //         THIS.clearAskEnableNetwork;
+
     //     switch APP_ST.defServerStatus (problems)
     //     case: Enum.SERV_STATUS.HTTP_OK
     //         THIS.hideServerBad (SERVER_OUT);
-    //     THIS.hideServerBad (SERVER_SMS_ONLY);
+    //         THIS.hideServerBad (SERVER_SMS_ONLY);
     //     case: Enum.SERV_STATUS.SMS_OK
     //         THIS.hideServerBad (SERVER_OUT);
-    //     THIS.showServerBad (SERVER_SMS_ONLY);
+    //         THIS.showServerBad (SERVER_SMS_ONLY);
     //     case: Enum.SERV_STATUS.OUT
     //         THIS.hideServerBad (SERVER_SMS_ONLY);
-    //     THIS.showServerBad (SERVER_OUT);
+    //         THIS.showServerBad (SERVER_OUT);
     // }
 
 
@@ -361,14 +429,10 @@ public class Info {
     // }
 
 
-    // updateButtonMsgs () {
-    //     if APP_ST.hasNewMsg
-    //         MAIN_ACTV.showMsgNewIcon;
-    //     MAIN_ACTV.setButtonColor (messages, YELLOW);
-    //     else
-    //         MAIN_ACTV.hideMsgNewIcon;
-    //     MAIN_ACTV.setButtonColor (messages, GREEN);
-    // }
+//    public void updateButtonMsgs() {
+//        if (appState.isMainActvVisible())
+//            ((ActvMain) appState.getCurrActivity()).updateMessagesButton();
+//    }
 
 
     // updateButtonOrder () {
@@ -385,6 +449,7 @@ public class Info {
     // ==============================================================================================
     // DONE directly in MainLoop -> Reminders - to keep both call to showReminders and
     // Reminders successChecker in one place
+
     /**
      * Only to be called in {@link Notifications} from notification "Reminders".
      * <br><br>

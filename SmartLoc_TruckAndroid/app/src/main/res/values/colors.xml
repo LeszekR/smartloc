@@ -21,9 +21,9 @@
     <color name="font_color_exit_button">#900</color>
 
     <!--main activity TOGGLE TRACKING button -->
-    <color name="background_button_tracking_on_gps_on">#DBFDC8</color>
-    <color name="background_button_tracking_on_gps_off">#FAF2A4</color>
-    <color name="background_button_tracking_off">#FFC4C4</color>
+    <color name="background_button_main_ok">#DBFDC8</color>
+    <color name="background_button_main_warning">#FAF2A4</color>
+    <color name="background_button_main_alarm">#FFC4C4</color>
 
     <!--activity backgrounds-->
     <color name="activity_title_background">#99cc00</color>
