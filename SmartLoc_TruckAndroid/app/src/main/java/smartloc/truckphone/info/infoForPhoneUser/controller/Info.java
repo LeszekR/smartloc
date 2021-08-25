@@ -7,6 +7,7 @@ import javax.inject.Inject;
 import javax.inject.Singleton;
 
 import smartloc.truckphone.globals.components.model.ProblemArr;
+import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.truckphone.info.infoForPhoneUser.view.dialogs.Dialogs;
 import smartloc.truckphone.info.infoForPhoneUser.view.notifications.Notifications;
 import smartloc.truckphone.info.infoForPhoneUser.view.sounds.Sound;
@@ -65,7 +66,7 @@ public class Info {
     // ==============================================================================================
     public void showNewMsg() {
         // TODO 9: - consider turning off NOTIFICATIONS playing sound on every showNotification
-        //      if it irks the driver - play them remove if APP_ST.isAppVisible here;
+        //      if it irks the driver - play them remove if appState.isAppVisible() here;
 
         // TODO 2: add support for badges ICONS.addLaunchNewMsgsNo;
 
@@ -247,39 +248,37 @@ public class Info {
     }
 
     // TODO 0: TEST clearAskGoogle()
-     public void clearAskGoogle () {
-         checkCancelRemindersNotif();
-     }
+    public void clearAskGoogle() {
+        checkCancelRemindersNotif();
+    }
 
     private void checkCancelRemindersNotif() {
         if (appState.checkForReminders() == null)
-           notifications.cancelAskReminders();
+            notifications.cancelAskReminders();
     }
 
 
     // RODO
-    // ==============================================================================================
-    // infAskRodo () {
-    //     if APP_ST.isAppVisible
-    //         bool hasPhone = APP_ST.hasPhoneNo;
-    //     DIALOGS.dlgAskRodo (hasPhone);
-    //     else
-    //         NOTIFICATIONS.showNotification (DATA_WIPED)
-    // }
+    // =============================================================================================
+    public void infAskRodo() {
+        if (appState.isAppVisible())
+            dialogs.askRodo();
+        else
+            notifications.showAskReminders();
+    }
 
 
-    // askPhone () {
-    //     if APP_ST.isAppVisible
-    //         bool hasPhone = APP_ST.hasPhoneNo;
-    //     DIALOGS.dlgAskPhoneNo (hasPhone);
-    //     else
-    //         NOTIFICATIONS.showNotification (DATA_WIPED)
-    // }
+    public void askPhone() {
+        if (appState.isAppVisible())
+            dialogs.askPhoneNo();
+        else
+            notifications.showAskReminders();
+    }
 
 
-    // clearAskRodoPhone () {
-    //     NOTIFICATIONS.clearNotification (DATA_WIPED)
-    // }
+    public void clearAskRodoPhone() {
+        checkCancelRemindersNotif();
+    }
 
 
     // TRACKING
@@ -314,14 +313,14 @@ public class Info {
         //     APP_ST.isNetAvailable;
         //     APP_ST.hasPermisLoc;
         //     APP_ST.isRodoAccepted;
-        //     APP_ST.isAppVisible;
+        //     appState.isAppVisible();
         //     APP_ST.isMainActvVisible;
         //     APP_ST.hasStatusIcon (other);
         //     APP_ST.apstHasNotification (type);
         //     APP_ST.hasReminder;
         //     APP_ST.isDialogShowing;
         //     (follow "track_status" sheet);
-        //         ... DIALOGS.dlgAskEnableTracking ... txt, buttStop ... ...;
+        //         ... DIALOGS.askEnableTracking ... txt, buttStop ... ...;
         //     (follow "track_status" sheet);
         //         ICONS.switchStatusIcon ... TRACKING_ON ..._OFF ...;
         //     (follow "track_status" sheet);
@@ -333,25 +332,24 @@ public class Info {
     }
 
 
-    // askLocTrackerStart () {
-    //     DIALOGS.dlgLocTrackerStart;
-    // }
+    public void askLocTrackerStart() {
+        dialogs.locTrackerStart();
+    }
 
 
-    // askLocTrackerStop () {
-    //     DIALOGS.dlgLocTrackerStop;
-    // }
+    public void askLocTrackerStop() {
+        dialogs.locTrackerStop();
+    }
 
 
     // NETWORK
     // ==============================================================================================
-    // askEnableNetwork () {
-    //     if APP_ST.isAppVisible& APP_ST.shouldShowDialog (Enum.dialogType.Network_DLG, true)
-    //         DIALOGS.dlgAskEnableNetwork;
-    //     else
-    //         NOTIFICATIONS.showNotification (NETWORK_OFF)
-    //     REMINDERS.enableReminders (NETWORK_OFF);
-    // }
+    public void askEnableNetwork() {
+        if (appState.isAppVisible())
+            dialogs.askEnableNetwork();
+        else
+            notifications.showAskNetwork();
+    }
 
     public void clearAskEnableNetwork() {
         notifications.cancelAskNetwork();
@@ -360,45 +358,44 @@ public class Info {
 
     // CAMERA
     // ==============================================================================================
-    // askEnableCamera () {
-    //     if APP_ST.isAppVisible
-    //         DIALOGS.dlgAskEnableCamera;
-    // }
+    public void askEnableCamera() {
+        if (appState.isAppVisible())
+            dialogs.askEnableCamera();
+    }
 
 
-    // askEnableFiles () {
-    //     if APP_ST.isAppVisible
-    //         DIALOGS.dlgAskEnableFiles;
-    // }
+    public void askEnableGallery() {
+        if (appState.isAppVisible())
+            dialogs.askEnableGallery();
+    }
 
 
     // PERMISSIONS
     // ==============================================================================================
-    // askPermissionsAll () {
-    //     if APP_ST.isAppVisible
-    //         … DIALOGS   PERMISSIONS … show what needed;
-    //     else
-    //         NOTIFICATIONS.showNotification (PERMISSIONS_OFF)
-    //     REMINDERS.enableReminders (PERMISSIONS_OFF);
-    // }
+     public void askPermissionsAll () {
+         if (appState.isAppVisible())
+             dialogs.askPermissionsAll();
+         else
+             notifications.showAskReminders();
+     }
 
 
-    // clearAskPermissionsAll () {
-    //     NOTIFICATIONS.clearNotification (PERMISSIONS_OFF)
-    //     REMINDERS.disableReminders (PERMISSIONS_OFF);
-    // }
+     public void clearAskPermissionsAll () {
+         checkCancelRemindersNotif();
+     }
 
-
-    // infAskPermission (Enum.PROBLEMS permission) {
-    //     DIALOGS.dlgAskPermission (permission);
-    // }
+     public void infAskPermission (EProblem permissionProblem) {
+        // TU PRZERWAŁEM - continue - is infAskPermission necessary at all? If so - add case in
+         // ProblemFixer for each single permission that got don't-ask-again, etc
+//         dialogs.askPermission (permissionProblem);
+     }
 
 
     // AUTHENTICATION
     // ==============================================================================================
     // askAuthentication (problems[], hasFirebase) {
-    //     if APP_ST.isAppVisible
-    //         DIALOGS.dlgAskEnableAuth (problems[], hasFirebase);
+    //     if (appState.isAppVisible())
+    //         DIALOGS.askEnableAuth (problems[], hasFirebase);
     //     else
     //         NOTIFICATIONS.showNotification (PASSWORD_MISSING)
     //     REMINDERS.enableReminders (PASSWORD_MISSING);
@@ -481,8 +478,7 @@ public class Info {
         notifications.showAskReminders();
     }
 
-    // infAskDoNotExit () {
-    //     DIALOGS.dlgAskDoNotExit;
-    // }
-
+     public void infAskDoNotExit () {
+         dialogs.askDoNotExit();
+     }
 }
