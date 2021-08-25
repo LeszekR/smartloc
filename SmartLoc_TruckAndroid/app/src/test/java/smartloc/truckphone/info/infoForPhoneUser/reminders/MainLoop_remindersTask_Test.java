@@ -18,6 +18,7 @@ import smartloc.truckphone.globals.utils.UtilsTime;
 import smartloc.truckphone.info.infoForPhoneUser.controller.Info;
 import smartloc.truckphone.info.infoForPhoneUser.controller.Reminders;
 import smartloc.truckphone.info.infoForPhoneUser.view.notifications.Notifications;
+import smartloc.truckphone.info.infoForPhoneUser.view.sounds.Sound;
 import smartloc.truckphone.main.controller.main.AppState;
 import smartloc.truckphone.main.controller.main.Main;
 import smartloc.truckphone.main.controller.main.mainLoop.EMainTask;
@@ -56,6 +57,7 @@ public class MainLoop_remindersTask_Test {
     private Reminders remindersSpy;
     private SpyDialogs dialogsSpy;
     private Notifications notificationsSpy;
+    private Sound soundSpy;
     private Info infoSpy;
 
     @Mock private UtilsTime utilsTimeMock;
@@ -83,7 +85,8 @@ public class MainLoop_remindersTask_Test {
         dialogsSpy = spy(new SpyDialogs(appStateMock, reqsStorage));
         remindersSpy = spy(new Reminders(appStateMock, dialogsSpy, reqsStorage));
         notificationsSpy = spy(new Notifications(main));
-        infoSpy = spy(new Info(appStateMock, dialogsSpy, notificationsSpy, remindersSpy, ));
+        soundSpy = spy(new Sound(main));
+        infoSpy = spy(new Info(appStateMock, dialogsSpy, notificationsSpy, remindersSpy, soundSpy));
         mainLoopSpy = spy(new SpyMainLoop(config, utilsTimeMock, appStateMock, mainStorage,
                 mainLoopEngineMock, locTrackerMock, locActivatorMock, infoSpy, remindersSpy,
                 waitingRoomMock, senderMock));

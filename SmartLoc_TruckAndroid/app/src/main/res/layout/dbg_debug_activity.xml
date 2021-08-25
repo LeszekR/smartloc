@@ -135,6 +135,26 @@
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:layout_weight="1"
+                    android:onClick="buttonNotifAskNetwork"
+                    android:text="notification:\nAsk NETWORK" />
+<!--                <Button-->
+<!--                    style="@style/but_debug"-->
+<!--                    android:layout_width="match_parent"-->
+<!--                    android:layout_height="match_parent"-->
+<!--                    android:layout_weight="1"-->
+<!--                    android:onClick="buttonNotifAskSwitchToGps"-->
+<!--                    android:text="notification:\nAsk SWITCH TO GPS" />-->
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+                <Button
+                    style="@style/but_debug"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
                     android:onClick="buttonNotifNewMessage"
                     android:text="notification:\nNew MESSAGE" />
                 <Button
@@ -308,6 +328,28 @@
                     android:layout_weight="1"
                     android:onClick="buttonEnableCameraClick"
                     android:text="dialog:\naskEnableCamera" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+                <Button
+                    android:id="@+id/but_ask_enable_sending"
+                    style="@style/but_debug"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:onClick="buttonAskEnableSendingClick"
+                    android:text="dialog:\nasEnableSending" />
+<!--                <Button-->
+<!--                    android:id="@+id/but_ask_enable_auth_has_fireb"-->
+<!--                    style="@style/but_debug"-->
+<!--                    android:layout_width="match_parent"-->
+<!--                    android:layout_height="match_parent"-->
+<!--                    android:layout_weight="1"-->
+<!--                    android:onClick="buttonEnableAuthClickNoFireb"-->
+<!--                    android:text="dialog:\nasEnableAuth(false)" />-->
             </LinearLayout>
 
             <LinearLayout

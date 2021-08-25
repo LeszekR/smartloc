@@ -60,7 +60,7 @@ import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EPro
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.GPS_OFF;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.HTTP_CONN_TIMEOUT;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.HTTP_SERV_NOT_FOUND;
-import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.NETWORK_OFF;
+import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.NETWORK_LONG_OFF;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.ORDER_ON_TRACKING_OFF;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.PASSWORD_MISSING;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.PERMISSIONS_ANY_OFF;
@@ -245,7 +245,7 @@ public class AppState {
     };
     private final EProblem[] REQUIREMENTS_SERVER_HTTP = {
             PERMISSION_NET_OFF,
-            NETWORK_OFF,
+            NETWORK_LONG_OFF,
             HTTP_CONN_TIMEOUT,
             HTTP_SERV_NOT_FOUND,
             SERV_INTERNAL_ERR,
@@ -269,7 +269,7 @@ public class AppState {
     private final EProblem[] REQUIREMENTS_TRACKING = {
             PERMISSION_LOC_OFF,
             RODO_DENIED,
-            NETWORK_OFF,
+            NETWORK_LONG_OFF,
             SIGNAL_LOST,
             ORDER_ON_TRACKING_OFF,
             TRACKING_OFF,
@@ -293,7 +293,7 @@ public class AppState {
             RODO_DENIED,
             PHONE_MISSING,
             PASSWORD_MISSING,
-            NETWORK_OFF,
+            NETWORK_LONG_OFF,
             SIGNAL_LOST
     };
 
@@ -309,7 +309,7 @@ public class AppState {
 
     private final EProblem[] REQUIREMENTS_AUTH = {
             PERMISSION_NET_OFF,
-            NETWORK_OFF,
+            NETWORK_LONG_OFF,
             SIGNAL_LOST,
             GOOGLE_MISSING,
             GOOGLE_OFF
@@ -328,7 +328,7 @@ public class AppState {
 
     private final EProblem[] REQUIREMENTS_NETWORK = {
             PERMISSION_NET_OFF,
-            NETWORK_OFF,
+            NETWORK_LONG_OFF,
             SIGNAL_LOST
     };
 
@@ -466,7 +466,7 @@ public class AppState {
 
             // SERVER AND CONNECTIVITY
             // =====================================================================================
-            case NETWORK_OFF:
+            case NETWORK_LONG_OFF:
                 return !isNetAvailable();
 
             case SERVER_OUT:

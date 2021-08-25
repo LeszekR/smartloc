@@ -23,6 +23,7 @@ import smartloc.truckphone.features.tracking.model.LocStorage;
 import smartloc.truckphone.features.tracking.model.PositionFactory;
 import smartloc.truckphone.globals.configuration.Config;
 import smartloc.truckphone.globals.dagger.AppModule;
+import smartloc.truckphone.globals.utils.Util;
 import smartloc.truckphone.globals.utils.UtilsTime;
 import smartloc.truckphone.info.infoForPhoneUser.controller.Info;
 import smartloc.truckphone.info.infoForPhoneUser.controller.Reminders;
@@ -88,8 +89,9 @@ public class TestAppModule extends AppModule {
     protected ProblemFixer provideProblemFixer(@NonNull Main main,
                                                @NonNull AppState appState,
                                                @NonNull Info info,
-                                               @NonNull LocActivator locActivator) {
-        return spy(new SpyProblemFixer(main, appState, info, locActivator));
+                                               @NonNull LocActivator locActivator,
+                                               @NonNull Util util) {
+        return spy(new SpyProblemFixer(main, appState, info, locActivator, util));
     }
 
     @Override

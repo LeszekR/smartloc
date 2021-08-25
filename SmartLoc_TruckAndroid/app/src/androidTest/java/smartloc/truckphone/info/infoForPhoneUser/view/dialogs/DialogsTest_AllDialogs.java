@@ -48,7 +48,7 @@ import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EPro
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.GPS_OFF;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.HTTP_CONN_TIMEOUT;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.HTTP_SERV_NOT_FOUND;
-import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.NETWORK_OFF;
+import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.NETWORK_LONG_OFF;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.ORDER_ON_TRACKING_OFF;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.PASSWORD_MISSING;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.PERMISSIONS_ANY_OFF;
@@ -153,7 +153,7 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
                 SERV_ACTIVATE_WINDOW_EXPIRED,
                 SERV_PASSWORD_REJECT,
                 PERMISSION_NET_OFF,
-                NETWORK_OFF,
+                NETWORK_LONG_OFF,
                 HTTP_CONN_TIMEOUT,
                 HTTP_SERV_NOT_FOUND,
                 SERV_INTERNAL_ERR,
@@ -170,7 +170,7 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
         tapFixProblem(PHONE_MISSING);
         tapFixProblem(RODO_DENIED);
         tapFixProblem(PERMISSIONS_ANY_OFF);
-        tapFixProblem(NETWORK_OFF);
+        tapFixProblem(NETWORK_LONG_OFF);
         tapFixProblem(SIGNAL_LOST);
         tapFixProblem(GOOGLE_MISSING);
         tapFixProblem(GOOGLE_OFF);
@@ -197,7 +197,7 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
                 SERV_ACTIVATE_WINDOW_EXPIRED,
                 SERV_PASSWORD_REJECT,
                 PERMISSION_NET_OFF,
-                NETWORK_OFF,
+                NETWORK_LONG_OFF,
                 HTTP_CONN_TIMEOUT,
                 HTTP_SERV_NOT_FOUND,
                 SERV_INTERNAL_ERR,
@@ -212,7 +212,7 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
         tapFixProblem(RODO_DENIED);
         tapFixProblem(PHONE_MISSING);
         tapFixProblem(PERMISSIONS_ANY_OFF);
-        tapFixProblem(NETWORK_OFF);
+        tapFixProblem(NETWORK_LONG_OFF);
         tapFixProblem(SIGNAL_LOST);
         tapFixProblem(GOOGLE_MISSING);
         tapFixProblem(GOOGLE_OFF);
@@ -232,7 +232,7 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
         appStateSpy.prepProblems(makeProblemArr(
                 SIGNAL_LOST,
                 PERMISSION_NET_OFF,
-                NETWORK_OFF,
+                NETWORK_LONG_OFF,
                 GOOGLE_MISSING,
                 GOOGLE_OFF,
                 PERMISSION_SMS_OFF
@@ -250,7 +250,7 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
         tapFixProblem(PERMISSIONS_ANY_OFF);
         verify(dialogsSpy, times(1)).repeatInfoServerStatus();
 
-        tapFixProblem(NETWORK_OFF);
+        tapFixProblem(NETWORK_LONG_OFF);
         verify(dialogsSpy, times(2)).repeatInfoServerStatus();
 
         tapFixProblem(SIGNAL_LOST);
@@ -426,7 +426,7 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
         ProblemArr problemArr = makeProblemArr(
                 PERMISSION_LOC_OFF,
                 RODO_DENIED,
-                NETWORK_OFF,
+                NETWORK_LONG_OFF,
                 SIGNAL_LOST,
                 ORDER_ON_TRACKING_OFF,
                 TRACKING_OFF,
@@ -461,7 +461,7 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
 
         tapFixProblem(RODO_DENIED);
         tapFixProblem(PERMISSIONS_ANY_OFF);
-        tapFixProblem(NETWORK_OFF);
+        tapFixProblem(NETWORK_LONG_OFF);
         tapFixProblem(TRACKING_OFF);
         tapFixProblem(SWITCH_TO_GPS);
         tapFixProblem(SIGNAL_LOST);
@@ -481,14 +481,14 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
     public void askEnableNetwork() {
         appStateSpy.prepProblems(makeProblemArr(
                 PERMISSION_NET_OFF,
-                NETWORK_OFF,
+                NETWORK_LONG_OFF,
                 SIGNAL_LOST
         ));
         dialogsSpy.askEnableNetwork();
         viewWithTextId(R.string.dialog_problems_network).check(isShowing());
 
         tapFixProblem(PERMISSIONS_ANY_OFF);
-        tapFixProblem(NETWORK_OFF);
+        tapFixProblem(NETWORK_LONG_OFF);
         tapFixProblem(SIGNAL_LOST);
 
         viewWithTextId(R.string.dialog_problems_network_ok).check(isShowing());
@@ -539,7 +539,7 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
     public void askEnableAuth() {
         appStateSpy.prepProblems(makeProblemArr(
                 PERMISSION_NET_OFF,
-                NETWORK_OFF,
+                NETWORK_LONG_OFF,
                 SIGNAL_LOST,
                 GOOGLE_MISSING,
                 GOOGLE_OFF
@@ -548,7 +548,7 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
         viewWithTextId(R.string.dialog_problems_auth).check(isShowing());
 
         tapFixProblem(PERMISSIONS_ANY_OFF);
-        tapFixProblem(NETWORK_OFF);
+        tapFixProblem(NETWORK_LONG_OFF);
         tapFixProblem(SIGNAL_LOST);
         tapFixProblem(GOOGLE_MISSING);
         tapFixProblem(GOOGLE_OFF);

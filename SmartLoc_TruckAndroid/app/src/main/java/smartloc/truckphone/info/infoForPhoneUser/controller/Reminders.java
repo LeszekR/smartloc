@@ -16,6 +16,7 @@ import smartloc.truckphone.info.infoForPhoneUser.view.dialogs.Dialogs;
 import smartloc.truckphone.main.controller.main.AppState;
 import smartloc.truckphone.main.controller.main.mainLoop.MainLoop;
 import smartloc.truckphone.main.model.ReqsStorage;
+import smartloc.truckphone.main.view.ActvMain;
 import smartloc.truckphone.utils.debugTools.MyLog;
 
 import static smartloc.truckphone.info.infoForPhoneUser.view.dialogs.DialogFrag_Problems.brothersId_Problems;
@@ -81,6 +82,17 @@ public class Reminders implements ILoopTaskSuccessChecker {
 //        showReminders(problems, true);
     }
 
+    /**
+     * @param newProblems Problems passed here WILL NOT REPLACE but WILL BE ADDED to memorized
+     *                    problems - this way one class can ask reminders only with problems
+     *                    important to it, while not affecting other problems found in other parts
+     *                    of the app. E.g. {@link Info#showServerBad()} triggered by server-status
+     *                    button in {@link ActvMain} will add server-problems if they arose after
+     *                    the last run of {@link MainLoop#runAllTasks()} <br><br>
+     *
+     * @param immediately will show reminders dialog immediately - not waiting for other
+     *                    dialogs in {@link Dialogs#dialogQueue}
+     */
     public void showReminders(@Nullable ProblemArr newProblems, boolean immediately) {
 
         // We assume that between check appState.isAppVisible() and showing the dialog
@@ -93,6 +105,9 @@ public class Reminders implements ILoopTaskSuccessChecker {
             return;
         }
 
+        // Problems passed here WILL NOT REPLACE but WILL BE ADDED to memorized problems - this way
+        // e.g. Info can ask reminders with server problems only, while not affecting other problems
+        // found in other parts of the app.
         // We only setProblemsAndSave new set of problems if the reminders-dialog will actually show.
         // We keep last-shown problems in memory to prevent the user from being nagged by repeated
         // reminders too often when the problems last seen have not changed actually.

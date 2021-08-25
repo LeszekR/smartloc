@@ -58,11 +58,11 @@ public class DialogFrag_Problems extends DialogFragBase {
      * to front of {@link Dialogs#dialogQueue} and its {@link DialogFragBase#showDialog()} is called
      * it will call <tt>checkProblemArrCall.call()</tt> and:
      * <ul>
-     * <li>if any of the problems persist - it wĄill show with message for <tt>messageFixProblemsId</tt>.
+     * <li>if any of the problems persist - it will show with message for <tt>messageFixProblemsId</tt>.
      *   <br> In such a case {@link Dialogs#showNextDialog()} will be called in {@link DialogFragBase#onDestroy()},
      *   </li>
      * <li>if all the problems have been fixed - it will show with message for <tt>messageAllFixedId</tt>,
-     *   unless <tt>messageAllFixedId==null</tt> when it will not show at all.<br> In such a case
+     *   unless <tt>messageAllFixedId==null</tt> when this dialog will not show at all.<br> In such a case
      *   {@link Dialogs#showNextDialog()} will be called immediately.
      * <p>
      * </ul?

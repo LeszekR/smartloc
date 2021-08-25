@@ -7,6 +7,7 @@ import javax.inject.Singleton;
 import androidx.annotation.NonNull;
 import lombok.Setter;
 import smartloc.truckphone.features.tracking.controller.LocActivator;
+import smartloc.truckphone.globals.utils.Util;
 import smartloc.truckphone.info.infoForPhoneUser.controller.Info;
 import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.truckphone.info.infoForPhoneUser.controller.problems.ProblemFixer;
@@ -27,8 +28,9 @@ public class SpyProblemFixer extends ProblemFixer {
             @NotNull Main main,
             @NotNull AppState testAppState,
             @NonNull Info info,
-            @NonNull LocActivator locActivator) {
-        super(main, testAppState, info, locActivator);
+            @NonNull LocActivator locActivator,
+            @NonNull Util util) {
+        super(main, testAppState, info, locActivator, util);
         this.spyAppState = (SpyAppState) appState;
     }
 
@@ -236,7 +238,7 @@ public class SpyProblemFixer extends ProblemFixer {
         if (useRealMethods)
             super.fix_NETWORK_OFF();
         else
-            spyAppState.killProblem(EProblem.NETWORK_OFF);
+            spyAppState.killProblem(EProblem.NETWORK_LONG_OFF);
     }
 
 

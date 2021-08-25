@@ -13,6 +13,7 @@ import smartloc.truckphone.info.infoForPhoneUser.view.dialogs.DialogFrag_Problem
 
 import static smartloc.truckphone.info.infoForPhoneUser.view.notifications.Notifications.CHANNEL_ID_MSG;
 import static smartloc.truckphone.info.infoForPhoneUser.view.notifications.Notifications.CHANNEL_ID_ORDER;
+import static smartloc.truckphone.info.infoForPhoneUser.view.notifications.Notifications.CHANNEL_ID_REQUIREMENTS;
 import static smartloc.truckphone.info.infoForPhoneUser.view.notifications.Notifications.CHANNEL_ID_TRACKING;
 
 public enum EProblem {
@@ -136,7 +137,14 @@ public enum EProblem {
     // ============================================================================================
     NETWORK_OFF(
             R.string.problem_network_off_dialog,
-            R.string.problem_network_off_remind,
+            R.string.problem_network_long_off_remind,
+            R.string.problem_network_off_notif_title,
+            R.string.problem_network_off_notif_text,
+            CHANNEL_ID_REQUIREMENTS),
+
+    NETWORK_LONG_OFF(
+            R.string.problem_network_long_off_dialog,
+            R.string.problem_network_long_off_remind,
             R.id.notif_ask_requirements),
 
     SERVER_OUT(
@@ -271,7 +279,7 @@ public enum EProblem {
             PERMISSION_CAMERA_OFF,
             PERMISSIONS_ANY_OFF,
 
-            NETWORK_OFF,
+            NETWORK_LONG_OFF,
             GOOGLE_MISSING,
             GOOGLE_OFF,
             FIREBASE_MISSING,
@@ -335,14 +343,14 @@ public enum EProblem {
                 RODO_DENIED, RODO_MISSING,
                 PHONE_MISSING,
                 FIREBASE_MISSING,
-                NETWORK_OFF, SIGNAL_LOST,
+                NETWORK_LONG_OFF, SIGNAL_LOST,
                 HTTP_CONN_TIMEOUT, HTTP_SERV_NOT_FOUND,
                 SERV_INTERNAL_ERR, SERV_PHONE_UNKNOWN_TO_SERVER, SERV_ACTIVATE_WINDOW_EXPIRED);
 
         FIREBASE_MISSING.setHidingParents(
                 PERMISSION_NET_OFF,
                 PHONE_MISSING,
-                NETWORK_OFF,
+                NETWORK_LONG_OFF,
                 SIGNAL_LOST,
                 GOOGLE_MISSING,
                 GOOGLE_OFF
@@ -354,7 +362,7 @@ public enum EProblem {
 
         // CONNECTION
         // ...........................................................
-        SIGNAL_LOST.setHidingParents(PERMISSION_NET_OFF, NETWORK_OFF);
+        SIGNAL_LOST.setHidingParents(PERMISSION_NET_OFF, NETWORK_LONG_OFF);
         HTTP_CONN_TIMEOUT.setHidingParents(SIGNAL_LOST);
         HTTP_SERV_NOT_FOUND.setHidingParents(SIGNAL_LOST);
         SERV_INTERNAL_ERR.setHidingParents(SIGNAL_LOST);
@@ -367,7 +375,7 @@ public enum EProblem {
         // ...........................................................
         GOOGLE_MISSING.setHidingParents(
                 PERMISSION_NET_OFF,
-                NETWORK_OFF,
+                NETWORK_LONG_OFF,
                 SIGNAL_LOST);
 
         GOOGLE_OFF.setHidingParents(GOOGLE_MISSING);

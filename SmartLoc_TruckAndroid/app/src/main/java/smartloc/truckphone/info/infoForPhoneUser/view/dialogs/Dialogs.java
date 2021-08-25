@@ -4,6 +4,7 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.concurrent.Callable;
 
 import javax.inject.Singleton;
 
@@ -116,7 +117,7 @@ public class Dialogs {
     /**
      * Middle-stop between the call <tt>showFragment()</tt> and actual showing the dialog. This method
      * guards multithreaded access to <tt>Dialogs</tt> queueing dialog requests and showing
-     * them one-after-another in FIFO.
+     * them one-after-one in FIFO.
      *
      * @param dialogId DialogFragBase implementation to be shown
      */
@@ -126,14 +127,20 @@ public class Dialogs {
             // 2. Later, when the app comes back from background to top then Main it will trigger Dialogs.showRestoredDialog().
             showDialogById(dialogId);
 
-        } else if (showImmediately) {
+        }
+        // This will put the dialog at the very front of the dialogQueue because another dialog is
+        // showing at the moment. Dialog at the front of the dialogQueue will be shown immediately
+        // as next the moment the dialog currently visible on screen is dismissed.
+        else if (showImmediately) {
             ArrayDeque<String> deque = new ArrayDeque<>(dialogQueue);
             dialogQueue.clear();
             dialogQueue.add(dialogId);
             dialogQueue.addAll(deque);
             storeDialogQueue();
 
-        } else {
+        }
+        // This will put the dialog at the end of the dialogQueue
+        else {
             dialogQueue.add(dialogId);
             storeDialogQueue();
         }
@@ -322,6 +329,10 @@ public class Dialogs {
             } else if (messageFixProblemsId == R.string.dialog_problems_auth) {
                 dialogP.setParentDialogCall(this::repeatAskEnableAuth);
                 dialogP.setCheckProblemArrCall(appState::checkForAuth);
+
+            } else if (messageFixProblemsId == R.string.dialog_problems_sender_with_problems) {
+                dialogP.setParentDialogCall(this::repeatAskEnableSending);
+                dialogP.setCheckProblemArrCall(appState::checkForSending);
             }
         }
 
@@ -331,8 +342,8 @@ public class Dialogs {
             ((DialogFrag_Problems_EnableTracking) dialog).setMessageAllFixedId(messageAllFixedId);
 
 
-        } /*else
-            throw MException.get(EProdException.DIALOG_UNKNOWN_INJECTION, dialogClass);*/
+        } else
+            throw MException.get(EProdException.DIALOG_UNKNOWN_INJECTION, dialogClass);
     }
 
     /**
@@ -354,7 +365,10 @@ public class Dialogs {
     }
 
     /**
-     * Can be called by <tt>Dialogs</tt> :
+     * Before use you must add case in {@link Dialogs#inject(DialogFragBase)} here - for the
+     * Problems-dialog to set its problem-checking <tt>Callable</tt> in {@link DialogFrag_Problems#setCheckProblemArrCall(Callable)}
+     * <br><br>
+     * Showing a dialog here can be called by <tt>Dialogs</tt> :
      * <ul>
      *     <li>immediately - when <tt>dialogQueue</tt> is empty; in such a case
      *     {@link DialogFrag_Problems}, will show not-null {@link EProblem} list
@@ -498,6 +512,23 @@ public class Dialogs {
                 showFirst,
                 R.string.dialog_problems_network,
                 R.string.dialog_problems_network_ok);
+    }
+
+    // ---------------------------------------------------------------------------------------------
+    public synchronized void askEnableSending() {
+        scheduleAskEnableSending(false);
+    }
+
+    public void repeatAskEnableSending() {
+        scheduleAskEnableSending(true);
+    }
+
+    // TODO 0: TEST add test of showing dialog scheduleAskEnableSending
+    private void scheduleAskEnableSending(boolean showFirst) {
+        scheduleProblemMultiFix(
+                showFirst,
+                R.string.dialog_problems_sender_with_problems,
+                R.string.dialog_problems_sender_ok);
     }
 
     // ---------------------------------------------------------------------------------------------

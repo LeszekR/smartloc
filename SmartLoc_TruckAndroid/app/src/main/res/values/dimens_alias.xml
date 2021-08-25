@@ -5,6 +5,7 @@
 
     <!--ACTIVITY MAIN-->
     <!--.............................................................-->
+    <dimen name="main_button_server_padding">@dimen/offset_small_7</dimen>
     <dimen name="main_button_font_size">@dimen/font_size_03</dimen>
     <dimen name="main_button_group_margin">@dimen/offset_small_4</dimen>
     <dimen name="main_but_icon_offset">@dimen/offset_small_6</dimen>

@@ -30,7 +30,7 @@ import static org.mockito.Mockito.doNothing;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.Reminders.makeBrotherRemindersName;
-import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.NETWORK_OFF;
+import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.NETWORK_LONG_OFF;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.PASSWORD_MISSING;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.PERMISSION_LOC_OFF;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.RODO_DENIED;
@@ -218,7 +218,7 @@ public class RemindersTestUiAuto extends TestBaseUiAuto {
 
 
         // CREATE SOME PROBLEMS FOR REMINDERS
-        appStateSpy.prepProblems(makeProblemArr(NETWORK_OFF, PERMISSION_LOC_OFF));
+        appStateSpy.prepProblems(makeProblemArr(NETWORK_LONG_OFF, PERMISSION_LOC_OFF));
 
 
         //  SCENARIO - some dialog on top - with problems

@@ -353,4 +353,22 @@ public class Notifications {
     public void cancelAskSwitchToGps() {
         cancelNotification(R.id.notif_ask_switch_to_gps);
     }
+
+    /**
+     * GPS
+     */
+    // ...........................................................
+    public void showAskNetwork() {
+        makeAndShowNotification(
+                CHANNEL_ID_TRACKING,
+                NotificationCompat.PRIORITY_DEFAULT,
+                R.id.notif_ask_network,
+                ActvMain.class,
+                EProblem.NETWORK_OFF,
+                R.id.action_turn_on_network);
+    }
+
+    public void cancelAskNetwork() {
+        cancelNotification(R.id.notif_ask_network);
+    }
 }

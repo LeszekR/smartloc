@@ -61,7 +61,7 @@ public class RemindersTest {
 
         // MORE PROBLEMS
         // ...........................................................
-        newProblems.add(EProblem.NETWORK_OFF);
+        newProblems.add(EProblem.NETWORK_LONG_OFF);
         newProblems.add(EProblem.PASSWORD_MISSING);
         newProblems.add(EProblem.GOOGLE_OFF);
 
@@ -82,7 +82,7 @@ public class RemindersTest {
 
         // LESS PROBLEMS
         // ...........................................................
-        newProblems.remove(EProblem.NETWORK_OFF);
+        newProblems.remove(EProblem.NETWORK_LONG_OFF);
 
         assertFalse(reminders.shouldRunOnStart(newProblems));
         reminders.showReminders(newProblems, false);      // here new problems are set in reminders

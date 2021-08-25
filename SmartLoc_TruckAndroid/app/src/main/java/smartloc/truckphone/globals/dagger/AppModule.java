@@ -25,6 +25,7 @@ import smartloc.truckphone.features.tracking.controller.locProvider.LocProvider;
 import smartloc.truckphone.features.tracking.model.LocStorage;
 import smartloc.truckphone.features.tracking.model.PositionFactory;
 import smartloc.truckphone.globals.configuration.Config;
+import smartloc.truckphone.globals.utils.Util;
 import smartloc.truckphone.globals.utils.UtilsTime;
 import smartloc.truckphone.info.infoForPhoneUser.controller.Info;
 import smartloc.truckphone.info.infoForPhoneUser.controller.Reminders;
@@ -147,8 +148,8 @@ public class AppModule {
 
     @Singleton
     @Provides
-    protected ProblemFixer provideProblemFixer(Main main, AppState appState, Info info, LocActivator locActivator) {
-        return new ProblemFixer(main, appState, info, locActivator);
+    protected ProblemFixer provideProblemFixer(Main main, AppState appState, Info info, LocActivator locActivator, Util util) {
+        return new ProblemFixer(main, appState, info, locActivator, util);
     }
 
     @Singleton

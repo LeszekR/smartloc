@@ -38,7 +38,6 @@ import smartloc.truckphone.info.infoForPhoneUser.view.sounds.Sound;
 import smartloc.truckphone.main.controller.main.AppState;
 import smartloc.truckphone.main.controller.main.Main;
 import smartloc.truckphone.main.model.ReqsStorage;
-import smartloc.truckphone.main.view.ActvMain;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerMailbox;
 import smartloc.truckphone.netGsmComm.model.SendStorage;
 import smartloc.truckphone.netGsmComm.model.packet.PacketToServer;
@@ -116,6 +115,8 @@ public class ActvDebug extends BaseActivity {
     private boolean showingNotifAskTracking;
     private boolean showingNotifAskGps;
     private boolean showingNotifAskSwitchToGps;
+    private boolean showingNotifAskNetwork;
+    private boolean showingNotifAskEnableSending;
     private boolean showingNotifNewMessage;
     private boolean showingNotifNewOrder;
 
@@ -151,6 +152,14 @@ public class ActvDebug extends BaseActivity {
         else
             notifications.showAskSwitchToGps();
         showingNotifAskSwitchToGps = !showingNotifAskSwitchToGps;
+    }
+
+    public void buttonNotifAskNetwork(View view) {
+        if (showingNotifAskNetwork)
+            notifications.cancelAskNetwork();
+        else
+            notifications.showAskNetwork();
+        showingNotifAskNetwork = !showingNotifAskNetwork;
     }
 
     public void buttonNotifNewMessage(View view) {
@@ -243,6 +252,8 @@ public class ActvDebug extends BaseActivity {
         /* 100 */
         dialogs.askEnableNetwork();
         /* 100 */
+        dialogs.askEnableSending();
+        /* 100 */
         dialogs.askEnableCamera();
         /* 100 */
         dialogs.askEnableGallery();
@@ -282,6 +293,11 @@ public class ActvDebug extends BaseActivity {
 
     public void buttonAskEnableNetworkClick(View view) {
         dialogs.askEnableNetwork(
+        );
+    }
+
+    public void buttonAskEnableSendingClick(View view) {
+        dialogs.askEnableSending(
         );
     }
 

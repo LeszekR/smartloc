@@ -253,7 +253,12 @@
     <string name="problem_firebase_missing_notif_title">SmartLoc cann\'t receive messages</string>
     <string name="problem_firebase_missing_notif_text">Tap here to get Firebase Id from Google</string>
     <!-- .......................................................................... -->
-    <string name="problem_network_off_dialog">Network has long been off and SmartLoc needs to connect to server. Tap here to turn it on.</string>
+    <string name="problem_network_long_off_dialog">Network has long been off and SmartLoc needs to connect to server. Tap here to turn it on.</string>
+    <string name="problem_network_long_off_remind">Turn on network</string>
+    <string name="problem_network_long_off_notif_title">SmartLoc needs network</string>
+    <string name="problem_network_long_off_notif_text">Tap here to turn it on</string>
+    <!-- .......................................................................... -->
+    <string name="problem_network_off_dialog">Network is off and SmartLoc needs to connect to server. Tap here to turn it on.</string>
     <string name="problem_network_off_remind">Turn on network</string>
     <string name="problem_network_off_notif_title">SmartLoc needs network</string>
     <string name="problem_network_off_notif_text">Tap here to turn it on</string>
@@ -306,6 +311,9 @@
     <string name="dialog_problems_server_out">Server is unreachable.\n\nTap each of the following problems to fix it:</string>
     <string name="dialog_problems_server_out_long">Server has been unreachable now for\n   ~.\n\nYou may have pending messages.\n\nTap each of the following problems to fix it:</string>
     <string name="dialog_problems_server_ok">Server connection is OK</string>
+    <!-- .......................................................................... -->
+    <string name="dialog_problems_sender_with_problems">To send messages you must to fix the following problems:</string>
+    <string name="dialog_problems_sender_ok">You can send messages now - all problems are fixed</string>
     <!-- .......................................................................... -->
     <string name="dialog_reminders_with_problems">SmartLoc needs you to fix the following problems:</string>
     <string name="dialog_reminders_ok">SmartLoc can run now - all problems are fixed</string>

@@ -19,8 +19,9 @@
         <item name="android:textStyle">bold</item>
     </style>
 
+<!--        <item name="android:background">@drawable/button_language_background</item>-->
     <style name="but_language_background">
-        <item name="android:background">@drawable/button_language_background</item>
+        <item name="android:background">@drawable/button_main_background</item>
         <item name="android:textColor">@color/button_language_front</item>
         <item name="android:layout_marginEnd">@dimen/offset_small_1</item>
         <item name="android:layout_marginRight">@dimen/offset_small_1</item>

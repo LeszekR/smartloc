@@ -98,7 +98,7 @@ public class SpyAppState extends AppState {
             EProblem.PHONE_MISSING,
             EProblem.PASSWORD_MISSING,
             EProblem.FIREBASE_MISSING,
-            EProblem.NETWORK_OFF,
+            EProblem.NETWORK_LONG_OFF,
             EProblem.SERVER_OUT,
             EProblem.SERVER_SMS_ONLY,
             EProblem.SIGNAL_LOST,

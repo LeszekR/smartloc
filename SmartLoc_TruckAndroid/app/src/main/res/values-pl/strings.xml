@@ -182,9 +182,9 @@
     <string name="problem_password_missing_remind">Password for communication with SmartLoc server is missing. Please wait, it will be established automatically.</string>
     <string name="problem_firebase_missing_notif_text">SmartLoc needs to get Firebase Id from Google. Tap here to fix it.</string>
     <string name="problem_firebase_missing_remind">Firebase Id for receiving msgs from server is missing. Tap here to make sure Google Services is on and then wait, Firebase will be established automatically.</string>
-    <string name="problem_network_off_dialog">Network has long been off and SmartLoc needs to connect to server. Tap here to turn it on.</string>
-    <string name="problem_network_off_notif_text">SmartLoc needs network. Tap here to turn it on.</string>
-    <string name="problem_network_off_remind">Access to network is needed but it is off. Tap here to turn it on.</string>
+    <string name="problem_network_long_off_dialog">Network has long been off and SmartLoc needs to connect to server. Tap here to turn it on.</string>
+    <string name="problem_network_long_off_notif_text">SmartLoc needs network. Tap here to turn it on.</string>
+    <string name="problem_network_long_off_remind">Access to network is needed but it is off. Tap here to turn it on.</string>
     <string name="problem_server_out_notif_text">SmartLoc server is out, you may have pending messages. Tap here to fix it.</string>
     <string name="problem_server_out_remind">SmartLoc server is out of reach. You may have pending messages. Tap here to fix it.</string>
     <string name="problem_server_sms_only_notif_text">Smartloc uses sms because net is off or unavailable. You may have pending messages sent over net. Tap here to fix it.</string>

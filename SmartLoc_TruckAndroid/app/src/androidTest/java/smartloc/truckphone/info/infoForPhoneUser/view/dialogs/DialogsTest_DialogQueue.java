@@ -26,7 +26,7 @@ import static org.mockito.Mockito.verify;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.GOOGLE_MISSING;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.GOOGLE_OFF;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.GPS_OFF;
-import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.NETWORK_OFF;
+import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.NETWORK_LONG_OFF;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.ORDER_ON_TRACKING_OFF;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.PERMISSIONS_ANY_OFF;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.PERMISSION_CAMERA_OFF;
@@ -231,7 +231,7 @@ public class DialogsTest_DialogQueue extends TestBaseDialogs {
     public void whenProblemsFound__shows_theProblems__andAfterProblemFix_returnsImmediately() {
         appStateSpy.prepProblems(makeProblemArr(
                 PERMISSION_NET_OFF,
-                NETWORK_OFF
+                NETWORK_LONG_OFF
         ));
         dialogsSpy.askEnableAuth();
 
@@ -239,7 +239,7 @@ public class DialogsTest_DialogQueue extends TestBaseDialogs {
         tapFixProblem(PERMISSIONS_ANY_OFF);
 
         viewWithTextId(R.string.dialog_problems_auth).check(isShowing());
-        tapFixProblem(NETWORK_OFF);
+        tapFixProblem(NETWORK_LONG_OFF);
 
         viewWithTextId(R.string.dialog_problems_auth_ok).check(isShowing());
         viewWithTextId(R.string.dialog_button_ok).perform(click());
@@ -262,12 +262,12 @@ public class DialogsTest_DialogQueue extends TestBaseDialogs {
     @Test
     public void whenOneProblemFound__showsTheProblem__andWhenProblemFixed__shows_noProblemsVersion_immediately() {
         appStateSpy.prepProblems(makeProblemArr(
-                NETWORK_OFF
+                NETWORK_LONG_OFF
         ));
         dialogsSpy.infoServerStatus();
 
         viewWithTextId(R.string.dialog_problems_server_out).check(isShowing());
-        viewWithProblem(NETWORK_OFF).perform(click());
+        viewWithProblem(NETWORK_LONG_OFF).perform(click());
 
         viewWithTextId(R.string.dialog_problems_server_ok).check(isShowing());
         viewWithTextId(R.string.dialog_button_ok).perform(click());
@@ -285,7 +285,7 @@ public class DialogsTest_DialogQueue extends TestBaseDialogs {
 
     @Test
     public void whenNullProblemsFound__andNullStringAllFixed__neverShowsAgain() {
-        appStateSpy.prepProblems(makeProblemArr(NETWORK_OFF));
+        appStateSpy.prepProblems(makeProblemArr(NETWORK_LONG_OFF));
 
         // We show another dialog for the test to prove that it never found askEnableGallery
         // not because it looked for it before it had a chance to show, but because it really
@@ -420,7 +420,7 @@ public class DialogsTest_DialogQueue extends TestBaseDialogs {
         appStateSpy.prepProblems(makeProblemArr(
                 PERMISSION_LOC_OFF,
                 RODO_DENIED,
-                NETWORK_OFF,
+                NETWORK_LONG_OFF,
                 SIGNAL_LOST,
                 ORDER_ON_TRACKING_OFF,
                 TRACKING_OFF,

@@ -2,6 +2,8 @@ package smartloc.truckphone.info.infoForPhoneUser.controller.problems;
 
 import android.content.Intent;
 
+import org.jetbrains.annotations.NotNull;
+
 import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
@@ -10,6 +12,8 @@ import smartloc.truckphone.exceptions.MException;
 import smartloc.truckphone.features.messages.view.ActvMessages;
 import smartloc.truckphone.features.orders.view.ActvOrdersAll;
 import smartloc.truckphone.features.tracking.controller.LocActivator;
+import smartloc.truckphone.globals.utils.EPhoneSettings;
+import smartloc.truckphone.globals.utils.Util;
 import smartloc.truckphone.info.infoForPhoneUser.controller.Info;
 import smartloc.truckphone.main.controller.main.AppState;
 import smartloc.truckphone.main.controller.main.Main;
@@ -29,6 +33,7 @@ public class ProblemFixer {
     protected final AppState appState;
     protected final Info info;
     protected final LocActivator locActivator;
+    protected final Util util;
 //    @Setter protected Info info;
 
 
@@ -36,11 +41,12 @@ public class ProblemFixer {
             @NonNull Main main,
             @NonNull AppState appState,
             @NonNull Info info,
-            @NonNull LocActivator locActivator) {
+            @NonNull LocActivator locActivator, @NotNull Util util) {
         this.main = main;
         this.appState = appState;
         this.info = info;
         this.locActivator = locActivator;
+        this.util = util;
     }
 
     // PUBLIC
@@ -126,6 +132,12 @@ public class ProblemFixer {
             case SERV_PASSWORD_REJECT:
                 fix_PASSWORD_REJECT();
                 break;
+            case NETWORK_OFF:
+                fix_NETWORK_OFF();
+                break;
+            case NETWORK_LONG_OFF:
+                fix_NETWORK_OFF();
+                break;
 
             // TRACKING
             case TRACKING_OFF:
@@ -136,9 +148,6 @@ public class ProblemFixer {
                 break;
             case SWITCH_TO_GPS:
                 fix_SWITCH_TO_GPS();
-                break;
-            case NETWORK_OFF:
-                fix_NETWORK_OFF();
                 break;
 
             // GOOGLE
@@ -310,8 +319,8 @@ public class ProblemFixer {
     }
 
     protected void fix_NETWORK_OFF() {
-        throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
-        //     UTILS.openSettings (WIFI, GSM_DATA);
+//        throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
+             util.openPhoneSettings (EPhoneSettings.MOBILE_DATA);
     }
 
 

@@ -1,6 +1,7 @@
 package smartloc.truckphone.info.infoForPhoneUser.controller;
 
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import javax.inject.Inject;
 import javax.inject.Singleton;
@@ -33,7 +34,7 @@ public class Info {
             @NotNull Dialogs dialogs,
             @NotNull Notifications notifications,
             @NotNull Reminders reminders,
-            Sound sound/*,
+            @NotNull Sound sound/*,
             @NotNull ProblemFixer problemFixer,
             @NotNull LocActivator locActivator,
             @NotNull LocTracker locTracker*/) {
@@ -151,10 +152,6 @@ public class Info {
         }
     }
 
-    private void updateMainButtonOrdersAll() {
-        ((ActvMain) appState.getCurrActivity()).updateOrdersAllButton();
-    }
-
     public void hideNewOrder() {
         // TODO 0: when new-order notification SHOWING then OPENING new the order
         //  + cancels new-order notification
@@ -171,77 +168,93 @@ public class Info {
         // ICONS.decrLaunchNewMsgsNo;
     }
 
-     public void noCurrentOrder () {
-         dialogs.infoZeroCurrOrders();
-     }
+    private void updateMainButtonOrdersAll() {
+        ((ActvMain) appState.getCurrActivity()).updateOrdersAllButton();
+    }
 
-     public void noCopyFromUreadOrder () {
-         dialogs.cantCopyFromUnreadOrd();
-     }
+    public void noCurrentOrder() {
+        dialogs.infoZeroCurrOrders();
+    }
+
+    public void noCopyFromUreadOrder() {
+        dialogs.cantCopyFromUnreadOrd();
+    }
 
 
     // SERVER STATUS
     // ==============================================================================================
-    private void updateMainButtonServer() {
-        ((ActvMain) appState.getCurrActivity()).updateOrdersAllButton();
+    public void showServerStatus(@Nullable ProblemArr problems) {
+
+        // TODO 0: TEST when app is visible
+        //  - server status showing bad + server now is ok => updates server button to green + shows dialog server ok
+        //  - server status showing ok + server now is ok => shows dialog server ok
+        //  - server status showing bad + server now is ok => updates server button to red + shows dialog server bad
+        //  - server status showing bad + server now is bad => shows dialog server bad
+        // If app is visible - immediately show the user the server status
+        if (appState.isAppVisible()) {
+            updateMainButtonServer(problems);
+
+            // infoServerStatus() will show dialog which will check the problems by itself
+            // This is necessary since the dialog may not be first in Dialogs.dialogQueue and then,
+            // between this call and actual showing the dialog the problems may have changed or
+            // even been all fixed
+            dialogs.infoServerStatus();
+        }
+
+        // TODO 0: TEST when notif askNetwork showing + now net available then notif gets cancelled
+        if (appState.isNetAvailable())
+            clearAskEnableNetwork();
+
+        // problems == null
+        // If server problems existed before and now are fixed:
+        // - Reminders will check current problems on their next call and they will not show
+        // - reminders-notification will be cancelled by MainLoop in next call to runAllTasks()
+        // (In case the notification persists while all problems were solved - tapping it will show
+        // dialog "All problems are fixed now")
+
+        // TODO 0: TEST when problems not null then
+        //  + Reminders.showReminders is called
+        //  + notification askReminders is shown
+        if (problems != null) {
+            reminders.showReminders(problems, false);
+            notifications.showAskReminders();
+        } else
+            checkCancelRemindersNotif();
     }
 
-    // showServerStatus (problems[]) {
-    //     if APP_ST.isAppVisible
-    //         MAIN_ACTV.updateServerConnButt (problems);
-    //         DIALOGS.dlgInfoServerStatus (problems[]);
-    //     if APP_ST.isNetAvailable
-    //         THIS.clearAskEnableNetwork;
-
-    //     switch APP_ST.defServerStatus (problems)
-    //     case: Enum.SERV_STATUS.HTTP_OK
-    //         THIS.hideServerBad (SERVER_OUT);
-    //         THIS.hideServerBad (SERVER_SMS_ONLY);
-    //     case: Enum.SERV_STATUS.SMS_OK
-    //         THIS.hideServerBad (SERVER_OUT);
-    //         THIS.showServerBad (SERVER_SMS_ONLY);
-    //     case: Enum.SERV_STATUS.OUT
-    //         THIS.hideServerBad (SERVER_SMS_ONLY);
-    //         THIS.showServerBad (SERVER_OUT);
-    // }
-
-
-    // private showServerBad (type) {
-    //     REMINDERS.enableReminders (types[]);
-    //     if not APP_ST.isAppVisible
-    //         NOTIFICATIONS.showNotification (type)
-    // }
-
-
-    // private hideServerBad (type) {
-    //     REMINDERS.disableReminders (types[]);
-    //     NOTIFICATIONS.clearNotification (type)
-    // }
-
+    private void updateMainButtonServer(@Nullable ProblemArr problems) {
+        ((ActvMain) appState.getCurrActivity()).updateServerButton(problems == null);
+    }
 
     // SENDER
     // ==============================================================================================
-    // askEnableSender (problems[], forceDialog) {
-    //     if APP_ST.shouldShowDialog (Enum.dialogType.Sender_DLG, forceDialog)
-    //         DIALOGS.askEnableSender (problems[]);
-    // }
+    public void askEnableSender(@NotNull ProblemArr problems) {
+        dialogs.repeatAskEnableSending();
+    }
 
 
     // GOOGLE
     // ==============================================================================================
-    // askGoogle (problem) {
-    //     if APP_ST.isAppVisible
-    //         DIALOGS.dlgAskGetGoogle (problem);
-    //     else
-    //         NOTIFICATIONS.showNotification (problem)
-    //     REMINDERS.enableReminders (problems[]);
-    // }
+    // TODO 0: TEST all cases of askGoogle()
+    public void askGoogle() {
+        if (appState.isAppVisible())
+            if (!appState.isGoogleInstalled())
+                dialogs.askInstallGoogle();
+            else
+                dialogs.askTurnOnGoogle();
+        else
+            notifications.showAskReminders();
+    }
 
+    // TODO 0: TEST clearAskGoogle()
+     public void clearAskGoogle () {
+         checkCancelRemindersNotif();
+     }
 
-    // clearAskGoogle (problem) {
-    //     REMINDERS.disableReminders (problems[]);
-    //     NOTIFICATIONS.clearNotification (problem)
-    // }
+    private void checkCancelRemindersNotif() {
+        if (appState.checkForReminders() == null)
+           notifications.cancelAskReminders();
+    }
 
 
     // RODO
@@ -340,10 +353,9 @@ public class Info {
     //     REMINDERS.enableReminders (NETWORK_OFF);
     // }
 
-    // clearAskEnableNetwork () {
-    //     NOTIFICATIONS.clearNotification (NETWORK_OFF)
-    //     REMINDERS.disableReminders (NETWORK_OFF);
-    // }
+    public void clearAskEnableNetwork() {
+        notifications.cancelAskNetwork();
+    }
 
 
     // CAMERA

@@ -21,6 +21,7 @@ import smartloc.truckphone.features.orders.view.ActvOrderCurrent;
 import smartloc.truckphone.features.orders.view.ActvOrdersAll;
 import smartloc.truckphone.features.tracking.controller.LocActivator;
 import smartloc.truckphone.globals.components.activityComponents.BaseActivity;
+import smartloc.truckphone.globals.utils.EPhoneSettings;
 import smartloc.truckphone.globals.utils.Util;
 import smartloc.truckphone.info.infoForPhoneUser.controller.Info;
 import smartloc.truckphone.info.infoForPhoneUser.view.dialogs.Dialogs;
@@ -104,9 +105,11 @@ public class ActvMain extends BaseActivity {
         else if (isIntentAction(R.id.action_turn_on_gps))
             locActivator.askGpsOn();
 
-        else if (isIntentAction(R.id.action_turn_on_tracking)) {
+        else if (isIntentAction(R.id.action_turn_on_tracking))
             dialogs.locTrackerStart();
-        }
+
+        else if (isIntentAction(R.id.action_turn_on_network))
+            util.openPhoneSettings(EPhoneSettings.MOBILE_DATA);
 
         intent = null;
     }
