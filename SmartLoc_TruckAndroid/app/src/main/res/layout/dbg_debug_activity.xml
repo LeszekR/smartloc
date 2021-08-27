@@ -341,7 +341,7 @@
                     android:layout_height="match_parent"
                     android:layout_weight="1"
                     android:onClick="buttonAskEnableSendingClick"
-                    android:text="dialog:\nasEnableSending" />
+                    android:text="dialog:\nAskEnableSending" />
 <!--                <Button-->
 <!--                    android:id="@+id/but_ask_enable_auth_has_fireb"-->
 <!--                    style="@style/but_debug"-->
@@ -363,7 +363,7 @@
                     android:layout_height="match_parent"
                     android:layout_weight="1"
                     android:onClick="buttonEnableAuthClickHasFireb"
-                    android:text="dialog:\nasEnableAuth(true)" />
+                    android:text="dialog:\nAskEnableAuth(true)" />
                 <Button
                     android:id="@+id/but_ask_enable_auth_has_fireb"
                     style="@style/but_debug"
@@ -371,7 +371,7 @@
                     android:layout_height="match_parent"
                     android:layout_weight="1"
                     android:onClick="buttonEnableAuthClickNoFireb"
-                    android:text="dialog:\nasEnableAuth(false)" />
+                    android:text="dialog:\nAskEnableAuth(false)" />
             </LinearLayout>
 
             <LinearLayout
@@ -453,7 +453,7 @@
                     android:layout_height="match_parent"
                     android:layout_weight="1"
                     android:onClick="buttonGetGoogleMissingClick"
-                    android:text="dialog:\nGetGoogleMissing" />
+                    android:text="dialog:\nAskInstallGoogle" />
                 <Button
                     android:id="@+id/but_get_google_off"
                     style="@style/but_debug"
@@ -461,7 +461,7 @@
                     android:layout_height="match_parent"
                     android:layout_weight="1"
                     android:onClick="buttonGetGoogleOffClick"
-                    android:text="dialog:\nGetGoogleOff" />
+                    android:text="dialog:\nAskTurnGoogleOn" />
             </LinearLayout>
             <LinearLayout
                 android:layout_width="match_parent"

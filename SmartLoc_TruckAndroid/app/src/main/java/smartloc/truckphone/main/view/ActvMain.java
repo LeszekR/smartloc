@@ -24,7 +24,6 @@ import smartloc.truckphone.globals.components.activityComponents.BaseActivity;
 import smartloc.truckphone.globals.utils.EPhoneSettings;
 import smartloc.truckphone.globals.utils.Util;
 import smartloc.truckphone.info.infoForPhoneUser.controller.Info;
-import smartloc.truckphone.info.infoForPhoneUser.view.dialogs.Dialogs;
 import smartloc.truckphone.main.controller.language.LanguageCodes;
 import smartloc.truckphone.main.controller.main.AppState;
 import smartloc.truckphone.main.controller.main.Main;
@@ -49,7 +48,6 @@ public class ActvMain extends BaseActivity {
 
     @Inject protected AppState appState;
     @Inject protected MainLoop mainLoop;
-    @Inject protected Dialogs dialogs;
     @Inject protected LocActivator locActivator;
     @Inject protected Info info;
     @Inject protected MessageUIUtility messageUIUtility;
@@ -106,7 +104,7 @@ public class ActvMain extends BaseActivity {
             locActivator.askGpsOn();
 
         else if (isIntentAction(R.id.action_turn_on_tracking))
-            dialogs.locTrackerStart();
+            info.askLocTrackerStart();
 
         else if (isIntentAction(R.id.action_turn_on_network))
             util.openPhoneSettings(EPhoneSettings.MOBILE_DATA);
@@ -170,7 +168,7 @@ public class ActvMain extends BaseActivity {
     }
 
     public void buttonExitOnClick(View view) {
-        dialogs.askDoExit();
+        info.infAskDoExit();
     }
 
 
@@ -282,9 +280,9 @@ public class ActvMain extends BaseActivity {
 
     private void toggleTracking() {
         if (appState.isTrackingOn())
-            dialogs.locTrackerStop();
+            info.askLocTrackerStop();
         else
-            dialogs.locTrackerStart();
+            info.askLocTrackerStart();
     }
 
     private void addDebugButton() {

@@ -32,6 +32,7 @@ import smartloc.truckphone.globals.dagger.MainModule;
 import smartloc.truckphone.globals.utils.GlobalJavascriptInterface;
 import smartloc.truckphone.globals.utils.Util;
 import smartloc.truckphone.globals.utils.UtilsTime;
+import smartloc.truckphone.info.infoForPhoneUser.controller.Info;
 import smartloc.truckphone.info.infoForPhoneUser.view.dialogs.Dialogs;
 import smartloc.truckphone.info.infoForServer.EEventReport;
 import smartloc.truckphone.info.infoForServer.EventReport;
@@ -99,6 +100,7 @@ public class Main extends Application implements Application.ActivityLifecycleCa
     @Inject protected UtilsTime utilsTime;
     @Inject protected DebugSettings debugSettings;
     @Inject protected Dialogs dialogs;
+    @Inject protected Info info;
     @Inject protected VisibilityChecker visibilityChecker;
 
 
@@ -356,22 +358,20 @@ public class Main extends Application implements Application.ActivityLifecycleCa
         // RODO
         if (!appState.isRodoAccepted()) {
             locActivator.disableTracking();
-            if (appState.isAppVisible())
-                dialogs.askRodo();
+            info.infAskRodo();
             return true;
         }
 
         // CHECK IF GPS IS TURNED OFF
         if (!appState.isGpsOn()) {
             if (appState.isAppVisible())
-                dialogs.locTrackerStart();
+                info.askLocTrackerStart();
             return true;
         }
 
         // PHONE NO
         if (reqsStorage.getPhoneNo() == null) {
-            if (appState.isAppVisible())
-                dialogs.askPhoneNo();
+            info.askPhone();
             return true;
         }
 
@@ -426,7 +426,7 @@ public class Main extends Application implements Application.ActivityLifecycleCa
         // .............................................................
         else if (!baseActivity.isDontAskAgainChecked())
             // TODO 9: this is only TEMPORARY MOCK! the params here must be set properly in MainLoop
-            dialogs.askPermissionsAll();
+            info.askPermissionsAll();
     }
 
     private void provideGooglePlayServices(Activity activity) {

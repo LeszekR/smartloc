@@ -7,7 +7,6 @@ import javax.inject.Inject;
 import javax.inject.Singleton;
 
 import smartloc.truckphone.globals.components.model.ProblemArr;
-import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.truckphone.info.infoForPhoneUser.view.dialogs.Dialogs;
 import smartloc.truckphone.info.infoForPhoneUser.view.notifications.Notifications;
 import smartloc.truckphone.info.infoForPhoneUser.view.sounds.Sound;
@@ -384,26 +383,30 @@ public class Info {
          checkCancelRemindersNotif();
      }
 
-     public void infAskPermission (EProblem permissionProblem) {
-        // TU PRZERWAŁEM - continue - is infAskPermission necessary at all? If so - add case in
-         // ProblemFixer for each single permission that got don't-ask-again, etc
-//         dialogs.askPermission (permissionProblem);
-     }
+     // TODO 0: remove after full implementation if proves redundant - for now only necessary for
+     //  Permissions.checkAskPermission() which only is used while trying to add photo from gallery
+     //  to message - but this is already solved with Dialogs.askEnableGallery()
+//     public void infAskPermission (EProblem permissionProblem) {
+//        // TU PRZERWAŁEM - continue - is infAskPermission necessary at all? If so - add case in
+//         // ProblemFixer for each single permission that got don't-ask-again, etc
+////         dialogs.askPermission (permissionProblem);
+//     }
 
 
     // AUTHENTICATION
     // ==============================================================================================
-    // askAuthentication (problems[], hasFirebase) {
-    //     if (appState.isAppVisible())
-    //         DIALOGS.askEnableAuth (problems[], hasFirebase);
-    //     else
-    //         NOTIFICATIONS.showNotification (PASSWORD_MISSING)
-    //     REMINDERS.enableReminders (PASSWORD_MISSING);
-    //     0;
-    //     if not hasFirebase
-    //         NOTIFICATIONS.showNotification (FIREBASE_MISSING)
-    //     REMINDERS.enableReminders (FIREBASE_MISSING);
-    // }
+    // TU PRZERWAŁEM - implement this
+//     public void askAuthentication (problems[], hasFirebase) {
+//         if (appState.isAppVisible())
+//             dialogs.askEnableAuth (, hasFirebase);
+//         else
+//             NOTIFICATIONS.showNotification (PASSWORD_MISSING)
+//             REMINDERS.enableReminders (PASSWORD_MISSING);
+//         0;
+//         if not hasFirebase
+//             NOTIFICATIONS.showNotification (FIREBASE_MISSING)
+//             REMINDERS.enableReminders (FIREBASE_MISSING);
+//     }
 
 
     // clearAskAuthentication (clearPassInfo) {
@@ -412,9 +415,9 @@ public class Info {
     //     if clearPassInfo
     //         NOTIFICATIONS.clearNotification (FIREBASE_MISSING)
     //     REMINDERS.disableReminders (FIREBASE_MISSING);
+
+
     // }
-
-
     // showAuthProgres (hasFireb, hasPass) {
     //     if APP_ST.isAuthStatusShowing
     //         ... dismiss DIALOGS.dlgInfoAuthStatus    // or instead of dismiss-show - just refresh it to new state following hasFireb and hasPass;
@@ -438,29 +441,13 @@ public class Info {
     // }
 
 
-//    public void updateButtonMsgs() {
-//        if (appState.isMainActvVisible())
-//            ((ActvMain) appState.getCurrActivity()).updateMessagesButton();
-//    }
-
-
-    // updateButtonOrder () {
-    //     if APP_ST.hasNewOrder
-    //         MAIN_ACTV.showOrderNewIcon;
-    //     MAIN_ACTV.setButtonColor (order, YELLOW);
-    //     else
-    //         MAIN_ACTV.hideOrderNewIcon;
-    //     MAIN_ACTV.setButtonColor (order, GREEN);
-    // }
-
-
     // REMINDERS
     // ==============================================================================================
     // DONE directly in MainLoop -> Reminders - to keep both call to showReminders and
     // Reminders successChecker in one place
 
     /**
-     * Only to be called in {@link Notifications} from notification "Reminders".
+     * Must ONLY to be called in {@link ActvMain} by notification created in {@link Notifications#showAskReminders()}.
      * <br><br>
      * (Other than that {@link Reminders#showReminders(ProblemArr, boolean)} should only be called by
      * {@link MainLoop} to guarantee their interval in <tt>MainLoop</tt> is properly maintained
@@ -470,13 +457,18 @@ public class Info {
         reminders.notifCheckShowReminders();
     }
 
-    public void cancelNotifReminders() {
+    public void cancelNotifDialogReminders() {
+        dialogs.dropDialog(Reminders.makeBrotherRemindersName());
         notifications.cancelAskReminders();
     }
 
     public void showNotifReminders() {
         notifications.showAskReminders();
     }
+
+     public void infAskDoExit () {
+         dialogs.askDoExit();
+     }
 
      public void infAskDoNotExit () {
          dialogs.askDoNotExit();

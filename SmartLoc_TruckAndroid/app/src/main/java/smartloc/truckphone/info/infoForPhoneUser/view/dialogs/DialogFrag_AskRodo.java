@@ -47,11 +47,11 @@ public class DialogFrag_AskRodo extends DialogFragBase {
                 R.layout.dialog_info,
                 getString(R.string.rodo_dialog_message))
                 .buttonYes(DialogParams.addButton(
-                        getString(R.string.rodo_reject_button_text),
-                        makeRejectClickListener()))
-                .buttonNo(DialogParams.addButton(
                         getString(R.string.rodo_accept_button_text),
                         makeAcceptClickListener()))
+                .buttonNo(DialogParams.addButton(
+                        getString(R.string.rodo_reject_button_text),
+                        makeRejectClickListener()))
                 .build();
     }
 
@@ -66,7 +66,8 @@ public class DialogFrag_AskRodo extends DialogFragBase {
     private View.OnClickListener makeRejectClickListener() {
         return (v) -> {
             reqsStorage.setRodoAccepted(false);
-            main.exitWithLocationSave();
+            main.exitNoLocationSave();
+//            main.exitWithLocationSave();
         };
     }
 }

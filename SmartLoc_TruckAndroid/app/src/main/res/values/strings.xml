@@ -116,7 +116,7 @@
     <!-- GDPR SECTION -->
     <string name="rodo_dialog_message">According to GDPR regulations your personal data passed here will be managed by Rudniccy-Magetra.  You can withdraw your consent to processing them at any moment. \n\nHow to do it and all the details of your GDPR rights are on our webpage: www.rudniccy-magetra.pl.</string>
     <string name="rodo_accept_button_text">Accept</string>
-    <string name="rodo_reject_button_text">Reject and close</string>
+    <string name="rodo_reject_button_text">Quit SmartLoc</string>
 
     <!-- GDPR NOTIFICATION DIALOG SECTION -->
     <string name="rodo_notification_title">CAUTION</string>
@@ -296,7 +296,7 @@
     <string name="rodo_title">GDPR</string>
 
     <!-- DIALOG MESSAGES -->
-    <string name="dialog_problems_auth">Password needs to be received from server bu it is not possible now.\n\nTap each of the following problems to fix it:</string>
+    <string name="dialog_problems_auth">Password needs to be received from server but it is not possible now.\n\nTap each of the following problems to fix it:</string>
     <string name="dialog_problems_auth_ok">Server connection is now established.</string>
     <!-- .......................................................................... -->
     <string name="dialog_problems_files">To add photo from gallery now tap each of the following problems to fix it:</string>
