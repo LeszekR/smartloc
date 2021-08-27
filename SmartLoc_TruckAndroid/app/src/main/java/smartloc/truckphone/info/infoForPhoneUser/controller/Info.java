@@ -26,8 +26,6 @@ public class Info {
     private final Sound sound;
 
 
-    // CONSTRUCTOR
-    //==============================================================================================
     @Inject
     public Info(
             @NotNull AppState appState,
@@ -61,7 +59,7 @@ public class Info {
     // }
 
 
-    // MESSAGES
+    // MESSAGES */
     // ==============================================================================================
     public void showNewMsg() {
         // TODO 9: - consider turning off NOTIFICATIONS playing sound on every showNotification
@@ -97,7 +95,6 @@ public class Info {
         }
     }
 
-
     public void hideNewMsg() {
         // TODO 0: when new-message-notification SHOWN + new-msg notification SHOWING then READING new msg
         //  + cancels new-msg notification
@@ -119,7 +116,7 @@ public class Info {
     }
 
 
-    // ORDERS
+    // ORDERS */
     // ==============================================================================================
     public void showNewOrder() {
         // TODO 2: add support for badges ICONS.addLaunchNewMsgsNo;
@@ -168,10 +165,6 @@ public class Info {
         // ICONS.decrLaunchNewMsgsNo;
     }
 
-    private void updateMainButtonOrdersAll() {
-        ((ActvMain) appState.getCurrActivity()).updateOrdersAllButton();
-    }
-
     public void noCurrentOrder() {
         dialogs.infoZeroCurrOrders();
     }
@@ -180,8 +173,12 @@ public class Info {
         dialogs.cantCopyFromUnreadOrd();
     }
 
+    private void updateMainButtonOrdersAll() {
+        ((ActvMain) appState.getCurrActivity()).updateOrdersAllButton();
+    }
 
-    // SERVER STATUS
+
+    // SERVER STATUS */
     // ==============================================================================================
     public void showServerStatus(@Nullable ProblemArr problems) {
 
@@ -233,7 +230,7 @@ public class Info {
     }
 
 
-    // GOOGLE
+    // GOOGLE */
     // ==============================================================================================
     // TODO 0: TEST all cases of askGoogle()
     public void askGoogle() {
@@ -257,7 +254,7 @@ public class Info {
     }
 
 
-    // RODO
+    // RODO */
     // =============================================================================================
     public void infAskRodo() {
         if (appState.isAppVisible())
@@ -266,7 +263,6 @@ public class Info {
             notifications.showAskReminders();
     }
 
-
     public void askPhone() {
         if (appState.isAppVisible())
             dialogs.askPhoneNo();
@@ -274,19 +270,15 @@ public class Info {
             notifications.showAskReminders();
     }
 
-
     public void clearAskRodoPhone() {
         checkCancelRemindersNotif();
     }
 
 
-    // TRACKING
-
-    /**
-     * TODO: implement properly along "Smartloc_projekt_UNKNOWN/track_status"
-     * remove arg "trackActive"
-     */
+    // TRACKING */
+    // =============================================================================================
     public void askTrackingUpdateStatus(String txt, ProblemArr problems, boolean buttStop) {
+        // TU PRZERWAŁEM - implement following "track_status" excel blueprint sheet
         // TODO 9: replace temp mock with full implementation
 
         // TODO
@@ -330,22 +322,25 @@ public class Info {
         //         ... THIS.updateButtonTracking  ...;
     }
 
-
     public void askLocTrackerStart() {
-        dialogs.locTrackerStart();
+        dialogs.dlgLocTrackerStart();
     }
-
 
     public void askLocTrackerStop() {
-        dialogs.locTrackerStop();
+        dialogs.dlgLocTrackerStop();
+    }
+
+    public void updateButtonTracking () {
+        if (appState.isMainActvVisible())
+            ((ActvMain) appState.getCurrActivity()).updateTrackingButton();
     }
 
 
-    // NETWORK
+    // NETWORK */
     // ==============================================================================================
     public void askEnableNetwork() {
         if (appState.isAppVisible())
-            dialogs.askEnableNetwork();
+            dialogs.dlgAskEnableNetwork();
         else
             notifications.showAskNetwork();
     }
@@ -355,93 +350,63 @@ public class Info {
     }
 
 
-    // CAMERA
+    // CAMERA */
     // ==============================================================================================
     public void askEnableCamera() {
         if (appState.isAppVisible())
-            dialogs.askEnableCamera();
+            dialogs.dlgAskEnableCamera();
     }
-
 
     public void askEnableGallery() {
         if (appState.isAppVisible())
-            dialogs.askEnableGallery();
+            dialogs.dlgAskEnableGallery();
     }
 
 
-    // PERMISSIONS
+    // PERMISSIONS */
     // ==============================================================================================
      public void askPermissionsAll () {
          if (appState.isAppVisible())
-             dialogs.askPermissionsAll();
+             dialogs.dlgAskPermissionsAll();
          else
              notifications.showAskReminders();
      }
-
 
      public void clearAskPermissionsAll () {
          checkCancelRemindersNotif();
      }
 
-     // TODO 0: remove after full implementation if proves redundant - for now only necessary for
-     //  Permissions.checkAskPermission() which only is used while trying to add photo from gallery
-     //  to message - but this is already solved with Dialogs.askEnableGallery()
+    // TODO 0: remove after full implementation if proves redundant - for now only necessary for
+    //  Permissions.checkAskPermission() which only is used while trying to add photo from gallery
+    //  to message - but this is already solved with Dialogs.dlgAskEnableGallery()
+    //  Is infAskPermission necessary at all? If so - add case in ProblemFixer for each single
+    //  permission that got don't-ask-again, etc
 //     public void infAskPermission (EProblem permissionProblem) {
-//        // TU PRZERWAŁEM - continue - is infAskPermission necessary at all? If so - add case in
-//         // ProblemFixer for each single permission that got don't-ask-again, etc
 ////         dialogs.askPermission (permissionProblem);
 //     }
 
 
-    // AUTHENTICATION
+    // AUTHENTICATION */
     // ==============================================================================================
-    // TU PRZERWAŁEM - implement this
-//     public void askAuthentication (problems[], hasFirebase) {
-//         if (appState.isAppVisible())
-//             dialogs.askEnableAuth (, hasFirebase);
-//         else
-//             NOTIFICATIONS.showNotification (PASSWORD_MISSING)
-//             REMINDERS.enableReminders (PASSWORD_MISSING);
-//         0;
-//         if not hasFirebase
-//             NOTIFICATIONS.showNotification (FIREBASE_MISSING)
-//             REMINDERS.enableReminders (FIREBASE_MISSING);
-//     }
+     public void askAuthentication () {
+          if (appState.isAppVisible())
+             dialogs.dlgAskEnableAuth();
+         else
+             notifications.showAskReminders();
+     }
+
+     public void clearAskAuthentication () {
+        checkCancelRemindersNotif();
+     }
+
+     public void showAuthProgres () {
+         if (appState.isAuthStatusShowing())
+                 return;
+         dialogs.dlgShowAuthProgres();
+     }
 
 
-    // clearAskAuthentication (clearPassInfo) {
-    //     NOTIFICATIONS.clearNotification (PASSWORD_MISSING)
-    //     REMINDERS.disableReminders (PASSWORD_MISSING);
-    //     if clearPassInfo
-    //         NOTIFICATIONS.clearNotification (FIREBASE_MISSING)
-    //     REMINDERS.disableReminders (FIREBASE_MISSING);
-
-
-    // }
-    // showAuthProgres (hasFireb, hasPass) {
-    //     if APP_ST.isAuthStatusShowing
-    //         ... dismiss DIALOGS.dlgInfoAuthStatus    // or instead of dismiss-show - just refresh it to new state following hasFireb and hasPass;
-    //     if not hasFireb || not hasPass
-    //         DIALOGS.dlgInfoAuthStatus (hasFireb, hasPass);
-    // }
-
-
-    // BUTTONS
-    // ==============================================================================================
-    // updateButtonTracking (status) {
-    //     status = GREEN;
-    //         MAIN_ACTV.showTrackingEnabledIcon;
-    //     MAIN_ACTV.setButtonColor (tracking, GREEN);
-    //     status =  YELLOW;
-    //         MAIN_ACTV.showTrackingEnabledIcon;
-    //     MAIN_ACTV.setButtonColor (tracking, YELLOW);
-    //     status = RED;
-    //         MAIN_ACTV.showTrackingDisabledIcon;
-    //     MAIN_ACTV.setButtonColor (tracking, RED);
-    // }
-
-
-    // REMINDERS
+    // REMINDERS */
     // ==============================================================================================
     // DONE directly in MainLoop -> Reminders - to keep both call to showReminders and
     // Reminders successChecker in one place

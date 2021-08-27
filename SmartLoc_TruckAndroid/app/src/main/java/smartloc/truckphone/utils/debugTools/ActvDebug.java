@@ -81,7 +81,7 @@ public class ActvDebug extends BaseActivity {
         super.onCreate(savedInstanceState);
 
         // TODO 9: remove this line as soon as Info is actually used in any class - this line
-        //  only creates Info for ActvDebug not to crash on locTrackerStart()
+        //  only creates Info for ActvDebug not to crash on dlgLocTrackerStart()
         //  This is due to circular deps between info and several other classes which are only
         //  set in Info constructor - maybe better solution is possible?
         Main.getMainContext().appGraph.info();
@@ -202,15 +202,15 @@ public class ActvDebug extends BaseActivity {
 
         // PROBLEM MULTI-FIX
         dialogs.askReminders();
-        dialogs.askEnableGallery();
+        dialogs.dlgAskEnableGallery();
 
         // PROBLEM SINGLE-FIX
         dialogs.askInstallGoogle();
         dialogs.askTurnOnGoogle();
-        dialogs.askPermissionsAll();
+        dialogs.dlgAskPermissionsAll();
 
         // OTHER
-        dialogs.showAuthProgres();
+        dialogs.dlgShowAuthProgres();
     }
 
     public void buttonRestoreAfterKill(View view) {
@@ -222,7 +222,7 @@ public class ActvDebug extends BaseActivity {
         dialogs.askPhoneNo();
         // ---------------------------
         /* 9 */
-        dialogs.locTrackerStart();
+        dialogs.dlgLocTrackerStart();
         /* 8 */
         dialogs.cantCopyFromUnreadOrd();
         /* 7 */
@@ -232,7 +232,7 @@ public class ActvDebug extends BaseActivity {
         /* 5 */
         dialogs.askDoNotExit();
         /* 4 */
-        dialogs.locTrackerStop();
+        dialogs.dlgLocTrackerStop();
         /* 3 */
         dialogs.askEnableTracking(true, R.string.dialog_enable_tracking_on_but_doesnt_work, R.string.dialog_enable_tracking_all_fixed);
         /* 2 */
@@ -244,21 +244,21 @@ public class ActvDebug extends BaseActivity {
         /* 100 */
         dialogs.askTurnOnGoogle();
         /* 100 */
-        dialogs.askPermissionsAll();
+        dialogs.dlgAskPermissionsAll();
         /* 100 */
-        dialogs.showAuthProgres();
+        dialogs.dlgShowAuthProgres();
         /* 100 */
         dialogs.infoServerStatus();
         /* 100 */
-        dialogs.askEnableNetwork();
+        dialogs.dlgAskEnableNetwork();
         /* 100 */
         dialogs.askEnableSending();
         /* 100 */
-        dialogs.askEnableCamera();
+        dialogs.dlgAskEnableCamera();
         /* 100 */
-        dialogs.askEnableGallery();
+        dialogs.dlgAskEnableGallery();
         /* 100 */
-        dialogs.askEnableAuth();
+        dialogs.dlgAskEnableAuth();
         /* 100 */
         dialogs.askEnableTracking(false, R.string.dialog_enable_tracking_wont_start_until_fix, R.string.dialog_enable_tracking_all_fixed);
     }
@@ -272,27 +272,27 @@ public class ActvDebug extends BaseActivity {
     }
 
     public void buttonEnableCameraClick(View view) {
-        dialogs.askEnableCamera(
+        dialogs.dlgAskEnableCamera(
         );
     }
 
     public void buttonEnableAuthClickHasFireb(View view) {
-        dialogs.askEnableAuth(
+        dialogs.dlgAskEnableAuth(
         );
     }
 
     public void buttonEnableAuthClickNoFireb(View view) {
-        dialogs.askEnableAuth(
+        dialogs.dlgAskEnableAuth(
         );
     }
 
     public void buttonAskEnableGallery(View view) {
-        dialogs.askEnableGallery(
+        dialogs.dlgAskEnableGallery(
         );
     }
 
     public void buttonAskEnableNetworkClick(View view) {
-        dialogs.askEnableNetwork(
+        dialogs.dlgAskEnableNetwork(
         );
     }
 
@@ -369,7 +369,7 @@ public class ActvDebug extends BaseActivity {
     }
 
     public void buttonAskPermissionsAllClick(View view) {
-        dialogs.askPermissionsAll();
+        dialogs.dlgAskPermissionsAll();
     }
 
     public void buttonAskPhoneNoClick(View view) {
@@ -381,7 +381,7 @@ public class ActvDebug extends BaseActivity {
     }
 
     public void buttonAskMultiProblems(View view) {
-        dialogs.askEnableNetwork();
+        dialogs.dlgAskEnableNetwork();
     }
 
     public void buttonGetGoogleMissingClick(View view) {
@@ -402,7 +402,7 @@ public class ActvDebug extends BaseActivity {
 
     public void buttonShowAuthProgres(View view) {
         DebugSettings.DEBUG_SESSION = true;
-        dialogs.showAuthProgres();
+        dialogs.dlgShowAuthProgres();
     }
 
     public void buttonInfoServerStatusOk(View view) {
@@ -424,11 +424,11 @@ public class ActvDebug extends BaseActivity {
     }
 
     public void buttonLocTrackerStartOnClick(View view) {
-        dialogs.locTrackerStart();
+        dialogs.dlgLocTrackerStart();
     }
 
     public void buttonLocTrackerStopOnClick(View view) {
-        dialogs.locTrackerStop();
+        dialogs.dlgLocTrackerStop();
     }
 
 //    public void button-Click(View view) {

@@ -405,7 +405,7 @@ public class Dialogs {
         scheduleDialog(true, brothersId_InfoMessage(R.string.dialog_info_zero_curr_orders));
     }
 
-    public synchronized void showAuthProgres() {
+    public synchronized void dlgShowAuthProgres() {
         scheduleDialog(false, brothersId_ProgressAuth());
     }
 
@@ -414,11 +414,11 @@ public class Dialogs {
      * TRACKING DIALOGS
      */
     // =============================================================================================
-    public synchronized void locTrackerStart() {
+    public synchronized void dlgLocTrackerStart() {
         scheduleDialog(true, brothersId_LocTrackerStart());
     }
 
-    public synchronized void locTrackerStop() {
+    public synchronized void dlgLocTrackerStop() {
         scheduleDialog(true, brothersId_LocTrackerStop());
     }
 
@@ -499,7 +499,7 @@ public class Dialogs {
     }
 
     // ---------------------------------------------------------------------------------------------
-    public synchronized void askEnableNetwork() {
+    public synchronized void dlgAskEnableNetwork() {
         scheduleAskEnableNetwork(false);
     }
 
@@ -532,7 +532,7 @@ public class Dialogs {
     }
 
     // ---------------------------------------------------------------------------------------------
-    public synchronized void askEnableCamera() {
+    public synchronized void dlgAskEnableCamera() {
         scheduleAskEnableCamera(false);
     }
 
@@ -548,7 +548,7 @@ public class Dialogs {
     }
 
     // ---------------------------------------------------------------------------------------------
-    public synchronized void askEnableGallery() {
+    public synchronized void dlgAskEnableGallery() {
         scheduleAskEnableGallery(false);
     }
 
@@ -564,7 +564,7 @@ public class Dialogs {
     }
 
     // ---------------------------------------------------------------------------------------------
-    public synchronized void askEnableAuth() {
+    public synchronized void dlgAskEnableAuth() {
         scheduleAskEnableAuth(false);
     }
 
@@ -603,7 +603,7 @@ public class Dialogs {
         scheduleProblemSingleFix(GOOGLE_OFF);
     }
 
-    public synchronized void askPermissionsAll() {
+    public synchronized void dlgAskPermissionsAll() {
         scheduleProblemSingleFix(PERMISSIONS_ANY_OFF);
     }
 

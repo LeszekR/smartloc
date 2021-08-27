@@ -181,8 +181,7 @@ public class LocActivator {
 //    }
 
     private void updateTrackingButton() {
-        if (appState.isMainActvVisible())
-            ((ActvMain) appState.getCurrActivity()).updateTrackingButton();
+        info.updateButtonTracking();
     }
 
 

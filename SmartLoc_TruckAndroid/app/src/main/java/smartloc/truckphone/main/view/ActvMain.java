@@ -182,7 +182,7 @@ public class ActvMain extends BaseActivity {
                     R.string.button_main_tracking_enable,
                     R.color.background_button_main_alarm);
 
-        else if (!appState.isGpsOn())
+        else if (!appState.isGpsOn() && appState.isNetAvailable())
             setButtonTextAndColor(trackingButton,
                     R.string.button_tracking_disable,
                     R.color.background_button_main_warning);

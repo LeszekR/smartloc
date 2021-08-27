@@ -122,7 +122,7 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
     public void showAuthProgres() {
         when(appStateSpy.isAuthCheckerWorking()).thenReturn(true);
 
-        dialogsSpy.showAuthProgres();
+        dialogsSpy.dlgShowAuthProgres();
 
         // Espresso hangs on ProgressBars - we must replace animated drawable with static one
         stopPasswordProgressAnimation();
@@ -277,7 +277,7 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
 
         // Cancel
         // ...........................................................
-        dialogsSpy.locTrackerStart();
+        dialogsSpy.dlgLocTrackerStart();
         viewWithTextId(R.string.dialog_button_cancel).perform(click());
         viewWithTextId(R.string.dialog_tracking_start_button_start_now).check(doesNotExist());
 
@@ -300,7 +300,7 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
         int minutesExpect = 48;
         Date dateExpect = new Date(daysExpect * Config.ONE_DAY + hoursExpect * Config.ONE_HOUR + minutesExpect * Config.ONE_MINUTE);
 
-        dialogsSpy.locTrackerStart();
+        dialogsSpy.dlgLocTrackerStart();
         viewWithId(R.id.dialog_tracking_spinner_days).perform(setNumber(daysExpect));
         viewWithId(R.id.dialog_tracking_spinner_hours).perform(setNumber(hoursExpect));
         viewWithId(R.id.dialog_tracking_spinner_minutes).perform(setNumber(minutesExpect));
@@ -335,7 +335,7 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
         doNothing().when(locTrackerSpy).startTaskLoop(isNull());
         doNothing().when(eventReportSpy).sendEventPosition(eq(EEventReport.TRACKING_ON));
 
-        dialogsSpy.locTrackerStart();
+        dialogsSpy.dlgLocTrackerStart();
         viewWithTextId(R.string.dialog_tracking_start_button_start_now).perform(click());
         viewWithTextId(R.string.dialog_tracking_start_button_start_now).check(doesNotExist());
 
@@ -369,7 +369,7 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
 
         // Do not stop
         // ...........................................................
-        dialogsSpy.locTrackerStop();
+        dialogsSpy.dlgLocTrackerStop();
         viewWithTextId(R.string.dialog_tracking_stop_button_dont_stop).perform(click());
         viewWithTextId(R.string.dialog_tracking_stop_button_dont_stop).check(doesNotExist());
         verify(locActivatorSpy, never()).disableAutoActivation();
@@ -394,7 +394,7 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
         int hoursExpect = 23;
         int minutesExpect = 59;
 
-        dialogsSpy.locTrackerStop();
+        dialogsSpy.dlgLocTrackerStop();
         viewWithId(R.id.dialog_tracking_spinner_days).perform(setNumber(daysExpect));
         viewWithId(R.id.dialog_tracking_spinner_hours).perform(setNumber(hoursExpect));
         viewWithId(R.id.dialog_tracking_spinner_minutes).perform(setNumber(minutesExpect));
@@ -484,7 +484,7 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
                 NETWORK_LONG_OFF,
                 SIGNAL_LOST
         ));
-        dialogsSpy.askEnableNetwork();
+        dialogsSpy.dlgAskEnableNetwork();
         viewWithTextId(R.string.dialog_problems_network).check(isShowing());
 
         tapFixProblem(PERMISSIONS_ANY_OFF);
@@ -502,7 +502,7 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
                 PERMISSION_FILES_OFF,
                 PERMISSION_CAMERA_OFF
         ));
-        dialogsSpy.askEnableCamera();
+        dialogsSpy.dlgAskEnableCamera();
         viewWithTextId(R.string.dialog_problems_camera).check(isShowing());
 
         tapFixProblem(PERMISSION_FILES_OFF);
@@ -521,14 +521,14 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
 
         // Cancel
         // ...........................................................
-        dialogsSpy.askEnableGallery();
+        dialogsSpy.dlgAskEnableGallery();
         viewWithTextId(R.string.dialog_problems_files).check(isShowing());
         onView(withText(R.string.dialog_button_cancel)).perform(click());
         viewWithTextId(R.string.dialog_problems_files_ok).check(doesNotExist());
 
         // Fix - no message, the dialog just disappears
         // ...........................................................
-        dialogsSpy.askEnableGallery();
+        dialogsSpy.dlgAskEnableGallery();
         viewWithTextId(R.string.dialog_problems_files).check(isShowing());
 
         tapFixProblem(PERMISSION_FILES_OFF);
@@ -544,7 +544,7 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
                 GOOGLE_MISSING,
                 GOOGLE_OFF
         ));
-        dialogsSpy.askEnableAuth();
+        dialogsSpy.dlgAskEnableAuth();
         viewWithTextId(R.string.dialog_problems_auth).check(isShowing());
 
         tapFixProblem(PERMISSIONS_ANY_OFF);
@@ -801,14 +801,14 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
         assertTrue(appStateSpy.hasProblem(PERMISSIONS_ANY_OFF));
 
         // Cancel
-        dialogsSpy.askPermissionsAll();
+        dialogsSpy.dlgAskPermissionsAll();
         viewWithTextId(PERMISSIONS_ANY_OFF.dialogTxt).check(matches(isDisplayed()));
         viewWithTextId(R.string.dialog_button_fix_problem).check(matches(isDisplayed()));
         viewWithTextId(R.string.dialog_button_cancel).perform(click());
         assertTrue(appStateSpy.hasProblem(PERMISSIONS_ANY_OFF));
 
         // Fix
-        dialogsSpy.askPermissionsAll();
+        dialogsSpy.dlgAskPermissionsAll();
         viewWithTextId(PERMISSIONS_ANY_OFF.dialogTxt).check(matches(isDisplayed()));
         viewWithTextId(R.string.dialog_button_fix_problem).perform(click());
         assertFalse(appStateSpy.hasProblem(PERMISSIONS_ANY_OFF));

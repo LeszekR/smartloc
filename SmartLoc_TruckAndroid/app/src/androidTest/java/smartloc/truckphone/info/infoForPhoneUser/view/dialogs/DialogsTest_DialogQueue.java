@@ -46,25 +46,25 @@ public class DialogsTest_DialogQueue extends TestBaseDialogs {
 
 //    // SCHEDULED AT QUEUE FRONT
 //    /* 1 */ dialogsSpy.askPhoneNo();
-//    /* 1 */ dialogsSpy.locTrackerStart();
+//    /* 1 */ dialogsSpy.dlgLocTrackerStart();
 //    /* 1 */ dialogsSpy.cantCopyFromUnreadOrd();
 //    /* 1 */ dialogsSpy.infoZeroCurrOrders();
 //    /* 1 */ dialogsSpy.askDoExit();
 //    /* 1 */ dialogsSpy.askDoNotExit();
-//    /* 1 */ dialogsSpy.locTrackerStop();
+//    /* 1 */ dialogsSpy.dlgLocTrackerStop();
 //    /* 1 */ dialogsSpy.askEnableTracking(true, R.string.dialog_enable_tracking_on_but_doesnt_work, R.string.dialog_enable_tracking_all_fixed);
 //    /* 1 */ dialogsSpy.askRodo();
 //
 //    // SCHEDULED AT QUEUE END
 //    /* 100 */ dialogsSpy.askInstallGoogle();
 //    /* 100 */ dialogsSpy.askTurnOnGoogle();
-//    /* 100 */ dialogsSpy.askPermissionsAll();
-//    /* 100 */ dialogsSpy.showAuthProgres();
+//    /* 100 */ dialogsSpy.dlgAskPermissionsAll();
+//    /* 100 */ dialogsSpy.dlgShowAuthProgres();
 //    /* 100 */ dialogsSpy.infoServerStatus();
-//    /* 100 */ dialogsSpy.askEnableNetwork();
-//    /* 100 */ dialogsSpy.askEnableCamera();
-//    /* 100 */ dialogsSpy.askEnableGallery();
-//    /* 100 */ dialogsSpy.askEnableAuth(null);
+//    /* 100 */ dialogsSpy.dlgAskEnableNetwork();
+//    /* 100 */ dialogsSpy.dlgAskEnableCamera();
+//    /* 100 */ dialogsSpy.dlgAskEnableGallery();
+//    /* 100 */ dialogsSpy.dlgAskEnableAuth(null);
 //    /* 100 */ dialogsSpy.askEnableTracking(false, R.string.dialog_enable_tracking_wont_start_until_fix, R.string.dialog_enable_tracking_all_fixed);
 
     // MULTIPLE DIALOGS
@@ -102,7 +102,7 @@ public class DialogsTest_DialogQueue extends TestBaseDialogs {
         appStateSpy.prepProblems(makeProblemArr(GOOGLE_MISSING, PERMISSIONS_ANY_OFF));
         dialogsSpy.askDoNotExit();          // Dialogs schedule it FIRST in dialogQueue
         dialogsSpy.askInstallGoogle();      // Dialogs schedule it LAST in dialogQueue
-        dialogsSpy.askPermissionsAll();     // Dialogs schedule it LAST in dialogQueue
+        dialogsSpy.dlgAskPermissionsAll();     // Dialogs schedule it LAST in dialogQueue
 
         viewWithTextId(R.string.dialog_really_quit).check(isShowing());
         viewWithTextId(R.string.dialog_button_dont_quit).perform(click());
@@ -119,7 +119,7 @@ public class DialogsTest_DialogQueue extends TestBaseDialogs {
         appStateSpy.prepProblems(makeProblemArr(GOOGLE_MISSING, PERMISSIONS_ANY_OFF));
 
         dialogsSpy.askInstallGoogle();      // Dialogs schedule it LAST in dialogQueue
-        dialogsSpy.askPermissionsAll();     // Dialogs schedule it LAST in dialogQueue
+        dialogsSpy.dlgAskPermissionsAll();     // Dialogs schedule it LAST in dialogQueue
         dialogsSpy.askDoNotExit();          // Dialogs schedule it FIRST in dialogQueue
 
         viewWithTextId(GOOGLE_MISSING.dialogTxt).check(isShowing());
@@ -143,7 +143,7 @@ public class DialogsTest_DialogQueue extends TestBaseDialogs {
         // 2.
         dialogsSpy.askTurnOnGoogle();
         // 3.
-        dialogsSpy.askEnableNetwork();
+        dialogsSpy.dlgAskEnableNetwork();
 
         // let's fix the problem befor askTurnOnGoogle() shows - so it should not show
         assertTrue(appStateSpy.hasProblem(GOOGLE_OFF));
@@ -173,7 +173,7 @@ public class DialogsTest_DialogQueue extends TestBaseDialogs {
         // 2
         dialogsSpy.askInstallGoogle();      // should show - and we click fix the problem here
         // 3
-        dialogsSpy.askPermissionsAll();     // should show
+        dialogsSpy.dlgAskPermissionsAll();     // should show
         // 4
         dialogsSpy.askInstallGoogle();      // should NOT SHOW - the problem has been fixed by now
         // 5
@@ -219,7 +219,7 @@ public class DialogsTest_DialogQueue extends TestBaseDialogs {
                 PERMISSION_FILES_OFF,
                 PERMISSION_CAMERA_OFF
         ));
-        dialogsSpy.askEnableCamera();
+        dialogsSpy.dlgAskEnableCamera();
 
         viewWithTextId(R.string.dialog_problems_camera).check(isShowing());
         viewWithTextId(R.string.dialog_button_cancel).perform(click());
@@ -233,7 +233,7 @@ public class DialogsTest_DialogQueue extends TestBaseDialogs {
                 PERMISSION_NET_OFF,
                 NETWORK_LONG_OFF
         ));
-        dialogsSpy.askEnableAuth();
+        dialogsSpy.dlgAskEnableAuth();
 
         viewWithTextId(R.string.dialog_problems_auth).check(isShowing());
         tapFixProblem(PERMISSIONS_ANY_OFF);
@@ -278,7 +278,7 @@ public class DialogsTest_DialogQueue extends TestBaseDialogs {
 
     @Test
     public void whenNullProblemsFound__andNotNullStringAllFixed__shows_noProblemsVersion_immediately() {
-        dialogsSpy.askEnableAuth();
+        dialogsSpy.dlgAskEnableAuth();
         viewWithTextId(R.string.dialog_problems_auth_ok).check(isShowing());
         viewWithTextId(R.string.dialog_button_ok).check(isShowing());
     }
@@ -287,12 +287,12 @@ public class DialogsTest_DialogQueue extends TestBaseDialogs {
     public void whenNullProblemsFound__andNullStringAllFixed__neverShowsAgain() {
         appStateSpy.prepProblems(makeProblemArr(NETWORK_LONG_OFF));
 
-        // We show another dialog for the test to prove that it never found askEnableGallery
+        // We show another dialog for the test to prove that it never found dlgAskEnableGallery
         // not because it looked for it before it had a chance to show, but because it really
         // never showed. (debug DialogFrag_Problems.onDetach() - you'll see it is called after
         // first assertion here)
-        dialogsSpy.askEnableGallery();
-        dialogsSpy.askEnableNetwork();
+        dialogsSpy.dlgAskEnableGallery();
+        dialogsSpy.dlgAskEnableNetwork();
 
         viewWithTextId(R.string.dialog_problems_files).check(doesNotExist());
         viewWithTextId(R.string.dialog_problems_network).check(isShowing());
@@ -344,7 +344,7 @@ public class DialogsTest_DialogQueue extends TestBaseDialogs {
         // 2
         dialogsSpy.askInstallGoogle();      // should show - we click CANCEL
         // 3
-        dialogsSpy.askPermissionsAll();     // should show
+        dialogsSpy.dlgAskPermissionsAll();     // should show
         // 4
         dialogsSpy.askInstallGoogle();      // should NOT show - problems still not fixed (cancelled) - BUT we clicked CANCEL
         // 5
