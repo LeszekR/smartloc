@@ -3,9 +3,9 @@ package smartloc.truckphone.info.infoForPhoneUser.controller;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-import javax.inject.Inject;
 import javax.inject.Singleton;
 
+import lombok.Setter;
 import smartloc.truckphone.globals.components.model.ProblemArr;
 import smartloc.truckphone.info.infoForPhoneUser.view.dialogs.Dialogs;
 import smartloc.truckphone.info.infoForPhoneUser.view.notifications.Notifications;
@@ -25,28 +25,21 @@ public class Info {
     private final Reminders reminders;
     private final Sound sound;
 
+    @Setter MainLoop mainLoop;
 
-    @Inject
+
     public Info(
             @NotNull AppState appState,
             @NotNull Dialogs dialogs,
             @NotNull Notifications notifications,
             @NotNull Reminders reminders,
-            @NotNull Sound sound/*,
-            @NotNull ProblemFixer problemFixer,
-            @NotNull LocActivator locActivator,
-            @NotNull LocTracker locTracker*/) {
+            @NotNull Sound sound) {
 
         this.appState = appState;
         this.dialogs = dialogs;
         this.notifications = notifications;
         this.reminders = reminders;
         this.sound = sound;
-
-//        // Circular dependencies - must be done out of Dagger DI
-//        problemFixer.setInfo(this);
-//        locActivator.setInfo(this);
-//        locTracker.setInfo(this);
     }
 
     // TODO 0: replace all calls to Info with external-thread subscription to Observer
@@ -251,7 +244,7 @@ public class Info {
 
     private void checkCancelRemindersNotif() {
         if (appState.checkForReminders() == null)
-            notifications.cancelAskReminders();
+            cancelNotifDialogReminders();
     }
 
 
@@ -276,53 +269,44 @@ public class Info {
     }
 
 
-    // TRACKING */
+    // TRACKING
     // =============================================================================================
-    public void askTrackingUpdateStatus(String txt, ProblemArr problems, boolean buttStop) {
-        // TU PRZERWAŁEM - implement following "track_status" excel blueprint sheet
-        // TODO 9: replace temp mock with full implementation
 
-        // TODO
-        //  - circular dependency dialogs-> LocActivator - set it out of constructor
-        if (appState.isMainActvVisible())
-            ((ActvMain) appState.getCurrActivity()).updateTrackingButton();
+    /**
+     * @param forceShowProblems <ul>
+     *                          <li> <tt>false</tt> for {@link MainLoop} which should not ask for
+     *                          tracking but should only update tracking-button and notification
+     *                          <br>(<tt>MainLoop</tt> will ask for solving tracking problems anyway
+     *                          with its call to {@link Reminders} who also check tracking problems), </li>
+     *                          <li> <tt>true</tt> always when triggered by the user trying to do
+     *                          sth that requires tracking which is unavailable now due to the problems.
+     *                          </li>
+     *                          </ul>
+     */
+    public void askTrackingUpdateStatus(int messageFixProblemsId, int messageAllFixedId,
+                                        ProblemArr problems, boolean forceShowProblems) {
 
-        if (appState.isTrackingOn())
+        if (problems == null) {
             notifications.cancelAskTracking();
-        else
+            checkCancelRemindersNotif();    // in case tracking problems were the only problems left
+
+        } else if (!appState.isAppVisible())
             notifications.showAskTracking();
 
+        else {
+            updateButtonTracking();
+
+            if (forceShowProblems)
+                dialogs.askEnableTracking(true, messageFixProblemsId, messageAllFixedId);
+        }
 
         // TODO 9: - if:
         //  - tracking is off while should be on (order under way) - ask user for turning on and solving problems.
         //  - tracking is off while does not have to be on - do NOT ask the user for tracking and solving
         //  - tracking is on but problems stop it - ask user to solve the problems
         //  (follow "track_status" sheet in SmartLoc_project_01.xls)
-        // TODO: restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD,"checkForTracking", TAG);
-        //     APP_ST.setLastTrackProblems (problems);
-        //     APP_ST.isTrackingOn;
-        //     APP_ST.isOrderUnderWay;
-        //     APP_ST.isGpsOn;
-        //     APP_ST.isNetAvailable;
-        //     APP_ST.hasPermisLoc;
-        //     APP_ST.isRodoAccepted;
-        //     appState.isAppVisible();
-        //     APP_ST.isMainActvVisible;
-        //     APP_ST.hasStatusIcon (other);
-        //     APP_ST.apstHasNotification (type);
-        //     APP_ST.hasReminder;
-        //     APP_ST.isDialogShowing;
-        //     (follow "track_status" sheet);
-        //         ... DIALOGS.askEnableTracking ... txt, buttStop ... ...;
-        //     (follow "track_status" sheet);
-        //         ICONS.switchStatusIcon ... TRACKING_ON ..._OFF ...;
-        //     (follow "track_status" sheet);
-        //         ... for each problem if shouldNOTIFICATIONS.showNotification (problem)  ||NOTIFICATION.clearNotification (problem)  ...;
-        //     (follow "track_status" sheet);
-        //         ... for each problem if should REMINDERS.enableReminders (problems[])  || REMINDERS.disableReminders (problems[])  ...;
-        //     (follow "track_status" sheet);
-        //         ... THIS.updateButtonTracking  ...;
     }
+
 
     public void askLocTrackerStart() {
         dialogs.dlgLocTrackerStart();
@@ -332,7 +316,7 @@ public class Info {
         dialogs.dlgLocTrackerStop();
     }
 
-    public void updateButtonTracking () {
+    public void updateButtonTracking() {
         if (appState.isMainActvVisible())
             ((ActvMain) appState.getCurrActivity()).updateTrackingButton();
     }
@@ -367,16 +351,16 @@ public class Info {
 
     // PERMISSIONS */
     // ==============================================================================================
-     public void askPermissionsAll () {
-         if (appState.isAppVisible())
-             dialogs.dlgAskPermissionsAll();
-         else
-             notifications.showAskReminders();
-     }
+    public void askPermissionsAll() {
+        if (appState.isAppVisible())
+            dialogs.dlgAskPermissionsAll();
+        else
+            notifications.showAskReminders();
+    }
 
-     public void clearAskPermissionsAll () {
-         checkCancelRemindersNotif();
-     }
+    public void clearAskPermissionsAll() {
+        checkCancelRemindersNotif();
+    }
 
     // TODO 0: remove after full implementation if proves redundant - for now only necessary for
     //  Permissions.checkAskPermission() which only is used while trying to add photo from gallery
@@ -390,22 +374,22 @@ public class Info {
 
     // AUTHENTICATION */
     // ==============================================================================================
-     public void askAuthentication () {
-          if (appState.isAppVisible())
-             dialogs.dlgAskEnableAuth();
-         else
-             notifications.showAskReminders();
-     }
+    public void askAuthentication() {
+        if (appState.isAppVisible())
+            dialogs.dlgAskEnableAuth();
+        else
+            notifications.showAskReminders();
+    }
 
-     public void clearAskAuthentication () {
+    public void clearAskAuthentication() {
         checkCancelRemindersNotif();
-     }
+    }
 
-     public void showAuthProgres () {
-         if (appState.isAuthStatusShowing())
-                 return;
-         dialogs.dlgShowAuthProgres();
-     }
+    public void showAuthProgres() {
+        if (appState.isAuthStatusShowing())
+            return;
+        dialogs.dlgShowAuthProgres();
+    }
 
 
     // REMINDERS */
@@ -420,8 +404,8 @@ public class Info {
      * {@link MainLoop} to guarantee their interval in <tt>MainLoop</tt> is properly maintained
      * and adjusted.)
      */
-    public void notifShowReminder() {
-        reminders.notifCheckShowReminders();
+    public void actionNotifShowReminder() {
+        reminders.checkShowReminders();
     }
 
     public void cancelNotifDialogReminders() {
@@ -433,11 +417,20 @@ public class Info {
         notifications.showAskReminders();
     }
 
-     public void infAskDoExit () {
-         dialogs.askDoExit();
-     }
+    public void askDoExit() {
+        dialogs.dlgAskDoExit();
+    }
 
-     public void infAskDoNotExit () {
-         dialogs.askDoNotExit();
-     }
+    public void askDoNotExit() {
+        dialogs.dlgAskDoNotExit();
+    }
+
+    // Dialogs API
+    public boolean noDialogOnTop() {
+        return dialogs.dlgNoDialogOnTop();
+    }
+
+    public void showRestoredDialog() {
+        dialogs.dlgShowRestoredDialog();
+    }
 }

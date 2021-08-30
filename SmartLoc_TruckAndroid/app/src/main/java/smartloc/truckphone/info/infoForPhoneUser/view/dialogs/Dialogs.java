@@ -16,6 +16,7 @@ import smartloc.truckphone.R;
 import smartloc.truckphone.exceptions.EProdException;
 import smartloc.truckphone.exceptions.MException;
 import smartloc.truckphone.info.infoForPhoneUser.controller.Info;
+import smartloc.truckphone.info.infoForPhoneUser.controller.Reminders;
 import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.truckphone.main.controller.main.AppState;
 import smartloc.truckphone.main.model.ReqsStorage;
@@ -41,8 +42,14 @@ import static smartloc.truckphone.info.infoForPhoneUser.view.dialogs.DialogFrag_
 
 /**
  * Central hub for showing all dialogs in the app.
- * <br>Must ONLY be used by {@link Info} which is central hub for all UI elements other than
- * <tt>Activities</tt> providing communication with the user.
+ * <br>Must ONLY be used by
+ *
+ * <ul>
+ *     <li>{@link Info} which is central hub for all UI elements other than <tt>Activities</tt>
+ *     providing communication with the user,</li>
+ *     <li>{@link Reminders} whose purpose contains direct control over showing reminders dialog
+ *     and which is part of <tt>smartloc.truckphone.info.infoForPhoneUser</tt> package where
+ *     {@link Info} resides.</li>
  * <br><br>
  * Rules of showing dialogs:
  * <ul>
@@ -134,9 +141,9 @@ public class Dialogs {
      * @param dialogId DialogFragBase implementation to be shown
      */
     private void scheduleDialog(boolean showImmediately, @NotNull String dialogId) {
-        if (noDialogOnTop() && appState.isAppVisible()) {
+        if (dlgNoDialogOnTop() && appState.isAppVisible()) {
             // 1. If the app is not on top now then dialog.showDialogById() will return with no action.
-            // 2. Later, when the app comes back from background to top then Main it will trigger Dialogs.showRestoredDialog().
+            // 2. Later, when the app comes back from background to top then Main it will trigger Dialogs.dlgShowRestoredDialog().
             showDialogById(dialogId);
 
         }
@@ -201,7 +208,7 @@ public class Dialogs {
      *     will show no dialog at all.</li>
      * </ul>
      */
-    public void showRestoredDialog() {
+    public void dlgShowRestoredDialog() {
         final String storedDialogId = reqsStorage.getDialogId();
 
         if (storedDialogId != null)
@@ -254,7 +261,7 @@ public class Dialogs {
         dialogQueue.removeAll(brothers);
     }
 
-    public boolean noDialogOnTop() {
+    public boolean dlgNoDialogOnTop() {
         return dialogShowingNow == null;
     }
 
@@ -619,11 +626,11 @@ public class Dialogs {
         scheduleProblemSingleFix(PERMISSIONS_ANY_OFF);
     }
 
-    public synchronized void askDoExit() {
+    public synchronized void dlgAskDoExit() {
         scheduleDialog(true, brothersId_AskDoExit());
     }
 
-    public synchronized void askDoNotExit() {
+    public synchronized void dlgAskDoNotExit() {
         scheduleDialog(true, brothersId_AskDoNotExit());
     }
 }

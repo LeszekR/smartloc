@@ -294,17 +294,8 @@ public class ProblemFixer {
 
     // TRACKING
     protected void fix_TRACKING_OFF() {
-        info.askTrackingUpdateStatus("", null, false);
-//        if (!appState.isAppVisible()) {
-//            Intent intent = main.getPackageManager().getLaunchIntentForPackage(APPLICATION_ID)
-//                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-//            main.startActivity(intent);
-//        }
-//
-//        if (!appState.isMainActvVisible()) {
-//            Intent intent = new Intent(main, ActvMain.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-//            main.startActivity(intent);
-//        }
+        info.askLocTrackerStart();
+//        info.askTrackingUpdateStatus("", null);
 
         //     ... if not APP_ST.isAppVisible  => open app
         //     ... show MainActivity;

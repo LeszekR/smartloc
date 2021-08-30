@@ -33,7 +33,6 @@ import smartloc.truckphone.globals.utils.GlobalJavascriptInterface;
 import smartloc.truckphone.globals.utils.Util;
 import smartloc.truckphone.globals.utils.UtilsTime;
 import smartloc.truckphone.info.infoForPhoneUser.controller.Info;
-import smartloc.truckphone.info.infoForPhoneUser.view.dialogs.Dialogs;
 import smartloc.truckphone.info.infoForServer.EEventReport;
 import smartloc.truckphone.info.infoForServer.EventReport;
 import smartloc.truckphone.main.controller.requirements.AuthenticationChecker;
@@ -99,7 +98,6 @@ public class Main extends Application implements Application.ActivityLifecycleCa
     @Inject protected Util util;
     @Inject protected UtilsTime utilsTime;
     @Inject protected DebugSettings debugSettings;
-    @Inject protected Dialogs dialogs;
     @Inject protected Info info;
     @Inject protected VisibilityChecker visibilityChecker;
 
@@ -165,11 +163,11 @@ public class Main extends Application implements Application.ActivityLifecycleCa
          * {@link Dialogs#dialogQueue} in time before the app went to background and now need to
          * be shown as soon as the app comes back.
          */
-//        MyLog.d(TAG, "+++> MAIN: BEFORE CALLING dialogs.showRestoredDialog()");
-        if (appState.isComingFromBackground() && dialogs.noDialogOnTop()) {
-//            MyLog.d(TAG, "+++> MAIN: ACTUALLY CALLING dialogs.showRestoredDialog()");
+//        MyLog.d(TAG, "+++> MAIN: BEFORE CALLING info.showRestoredDialog()");
+        if (appState.isComingFromBackground() && info.noDialogOnTop()) {
+//            MyLog.d(TAG, "+++> MAIN: ACTUALLY CALLING info.showRestoredDialog()");
             DebugSettings.NO_PROBLEMS = false;
-            dialogs.showRestoredDialog();
+            info.showRestoredDialog();
         }
 
         // TODO 9: do NOT remove, uncomment and refactor or remove while implementing new check-permissions-etc
@@ -242,7 +240,7 @@ public class Main extends Application implements Application.ActivityLifecycleCa
 ////                // set password to null because it's invalid
 ////                mainStorage.setPassword(null);
 //
-//            dialogs.showNetworkErrorDialog(statusCode, lastNetworkRequestStatus.getResponse());
+//            info.showNetworkErrorDialog(statusCode, lastNetworkRequestStatus.getResponse());
 //
 //            //            }
 //            reqsStorage.setLastNetworkRequestStatus(null); // Assume now everything will be =button_ok
@@ -470,7 +468,7 @@ public class Main extends Application implements Application.ActivityLifecycleCa
         // Clean up dialog queue and last seen dialog - they are kept in storage for the app to
         // restore them whey OS kills the app (or the user closes it from recent - what does not
         // work since the app will restart immediately). If the user really exits the app via
-        // QuitSmartloc dialog - we want to clean up the dialogs.
+        // QuitSmartloc dialog - we want to clean up all dialogs pending in Dialogs.dialogQueue
         reqsStorage.setDialogQueue(null);
         reqsStorage.setDialogId(null);
 

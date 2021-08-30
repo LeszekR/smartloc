@@ -228,9 +228,9 @@ public class ActvDebug extends BaseActivity {
         /* 7 */
         dialogs.infoZeroCurrOrders();
         /* 6 */
-        dialogs.askDoExit();
+        dialogs.dlgAskDoExit();
         /* 5 */
-        dialogs.askDoNotExit();
+        dialogs.dlgAskDoNotExit();
         /* 4 */
         dialogs.dlgLocTrackerStop();
         /* 3 */
@@ -268,7 +268,7 @@ public class ActvDebug extends BaseActivity {
     }
 
     public void buttonAskDoNotExitClick(View view) {
-        dialogs.askDoNotExit();
+        dialogs.dlgAskDoNotExit();
     }
 
     public void buttonEnableCameraClick(View view) {

@@ -49,7 +49,7 @@ public class DialogsTest_AllDialogs_UiAuto extends TestBaseUiAuto {
 
 
         // schedule multiple dialogs
-        dialogsSpy.askDoExit();
+        dialogsSpy.dlgAskDoExit();
         dialogsSpy.askInstallGoogle();
         dialogsSpy.askEnableTracking(false, R.string.dialog_enable_tracking_smartloc_needs_location, R.string.dialog_enable_tracking_all_fixed);
 
@@ -132,7 +132,7 @@ public class DialogsTest_AllDialogs_UiAuto extends TestBaseUiAuto {
 
 
         // schedule multiple dialogs
-        dialogsSpy.askDoExit();
+        dialogsSpy.dlgAskDoExit();
         dialogsSpy.askInstallGoogle();
         dialogsSpy.askEnableTracking(false, R.string.dialog_enable_tracking_smartloc_needs_location, R.string.dialog_enable_tracking_all_fixed);
 

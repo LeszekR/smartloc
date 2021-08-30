@@ -171,7 +171,7 @@ public class RemindersTestUiAuto extends TestBaseUiAuto {
 
         // first we show any other dialog to prevent first-scheduled reminders from
         // showing and purging Dialogs.dialogQueue from its brothers
-        dialogsSpy.askDoExit();
+        dialogsSpy.dlgAskDoExit();
 
         // 1.
         problems = makeProblemArr(
@@ -322,7 +322,7 @@ public class RemindersTestUiAuto extends TestBaseUiAuto {
     // =============================================================================================
     private void showSomeDialog_addRemindersToDialogQueue(String brothersId) {
         // show some dialog + put askReminders dialog in Dialogs.dialogQueue
-        dialogsSpy.askDoExit();     // to stop showing first askReminders() but force adding it to dialogQueue
+        dialogsSpy.dlgAskDoExit();     // to stop showing first askReminders() but force adding it to dialogQueue
         dialogsSpy.askReminders();  // simulate other reminders waiting to show (just one, Reminders drop others on scheduling new)
         assertEquals(1, dialogsSpy.countBrothers(brothersId));
         waitForTextId(R.string.dialog_button_dont_quit);

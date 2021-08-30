@@ -67,8 +67,7 @@ public class MainLoop extends TaskRunner<Void> {
         this.sender = sender;
 
         reminders.setMainLoop(this);
-
-// setCircularDependencies(locTracker, locActivator);
+        info.setMainLoop(this);
     }
 
 //
@@ -253,9 +252,9 @@ public class MainLoop extends TaskRunner<Void> {
         reminderProblems.addAllElementsUnique(serverProblems);
         reminderProblems.addAllElementsUnique(trackProblems);
         boolean runOnStart = reminders.shouldRunOnStart(reminderProblems);
-        remindersToggle(reminderProblems, runOnStart, false);
+        remindersToggle(runOnStart);
 
-        // TU PRZERWAŁEM - do it as right after finishing Info class
+        // TU PRZERWAŁEM - do it right after finishing Info class
         // TODO 0:
         //  przestawić rodo na koniec sprawdzania - żeby można było wysłac na serwer odmowę rodo
         //  wymagania
@@ -278,14 +277,11 @@ public class MainLoop extends TaskRunner<Void> {
         //  -	nastepne taski: nie wzbudzają żądania wymagań
     }
 
-    private void remindersToggle(@Nullable ProblemArr problems, boolean runOnStart, boolean showOkMessage) {
+    private void remindersToggle(boolean runOnStart) {
 
-        if (problems == null || problems.isEmpty()) {
+        if (reminderProblems == null || reminderProblems.isEmpty()) {
             getTask(REMINDERS).setActive(false);
-            if (showOkMessage)
-                reminders.showReminders(null, true);
-
-//     getTask(REMINDERS_NOTIFICATION).setActive(false);
+            getTask(REMINDERS_NOTIFICATION).setActive(false);
             info.cancelNotifDialogReminders();
 
         } else {
@@ -300,18 +296,19 @@ public class MainLoop extends TaskRunner<Void> {
             // interval short until Reminders dialog is shown successfully - at which moment MainLoop
             // will restore EMainTask.REMINDER.interval to its LoopTask.successInterval
 
-            if (!getTask(REMINDERS).isActive() || runOnStart)
+//            if (!getTask(REMINDERS).isActive() || runOnStart)
                 enableTaskRepsUnlimited(REMINDERS, runOnStart, runOnStart);
 
-            if (!getTask(REMINDERS_NOTIFICATION).isActive())
-                enableTaskRepsUnlimited(REMINDERS_NOTIFICATION, true, true);
+//            if (!getTask(REMINDERS_NOTIFICATION).isActive())
+//                enableTaskRepsUnlimited(REMINDERS_NOTIFICATION, true, true);
+                enableTaskRepsUnlimited(REMINDERS_NOTIFICATION, runOnStart, runOnStart);
         }
     }
 
-    public void notifReminderShowToggleEnabled(@Nullable ProblemArr problems) {
+    public void remindersSetProblemsAndToggle(@Nullable ProblemArr problems) {
         reminderProblems.clear();
         reminderProblems.addAllElementsUnique(problems);
-        remindersToggle(problems, true, true);
+        remindersToggle(true);
     }
 
     public void slowDownReminders() {

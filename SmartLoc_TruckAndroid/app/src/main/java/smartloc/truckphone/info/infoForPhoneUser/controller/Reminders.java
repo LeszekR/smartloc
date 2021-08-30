@@ -12,6 +12,7 @@ import smartloc.truckphone.R;
 import smartloc.truckphone.globals.components.model.ProblemArr;
 import smartloc.truckphone.globals.components.taskRunner.IELoopTask;
 import smartloc.truckphone.globals.components.taskRunner.ILoopTaskSuccessChecker;
+import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.truckphone.info.infoForPhoneUser.view.dialogs.Dialogs;
 import smartloc.truckphone.main.controller.main.AppState;
 import smartloc.truckphone.main.controller.main.mainLoop.MainLoop;
@@ -21,7 +22,21 @@ import smartloc.truckphone.utils.debugTools.MyLog;
 
 import static smartloc.truckphone.info.infoForPhoneUser.view.dialogs.DialogFrag_Problems.brothersId_Problems;
 
-
+/**
+ * Class controlling showing reminders-dialog.
+ * <br><br>
+ * Its purposes:
+ * <ul>
+ *     <li>keep track of last shown {@link EProblem}s</li>
+ *     <li>supply information for {@link MainLoop} whether the dialog should bo shown (new problems
+ *     appeared)</li>
+ *     <li>supply information for {@link MainLoop} whether the dialog has been shown at the last attempt
+ *     (the app was visible, the dialog appeared)</li>
+ *     <li>etc.</li>
+ *     // TODO 2: finish javadoc here
+ *     <li></li>
+ * </ul>
+ */
 @Singleton
 public class Reminders implements ILoopTaskSuccessChecker {
 
@@ -66,18 +81,22 @@ public class Reminders implements ILoopTaskSuccessChecker {
     /**
      * Only to be called from notification.
      */
-    public void notifCheckShowReminders() {
+    public void checkShowReminders() {
         final ProblemArr problems = appState.checkForReminders();
 
-        // We set MainLoop.task[REMINDERS].interval to successInterval since we show it now
-        // and reminders interval depends on showing success - once shown we slow it down.
-        // Slowing-down MUST be done before notifReminderShowToggleEnabled since there mainLoop (as TaskRunner)
+        // We set MainLoop.task[REMINDERS].interval to successInterval since we show reminders right
+        // now and reminders interval depends on showing success - once shown we slow it down.
+        // Slowing-down MUST be done before remindersSetProblemsAndToggle since there mainLoop (as TaskRunner)
         // only enables the task (if we have problems) during which it only reads its current
         // interval, never changes it - hence we must set it to slow-interval prior to enabling.
+        // And we do not want reminders-task to be run shortly after with fast-interval.
         mainLoop.slowDownReminders();
 
         // Set MainLoop.task[REMINDERS].timeNextRun - since this is called outside MainLoop
-        mainLoop.notifReminderShowToggleEnabled(problems);
+        mainLoop.remindersSetProblemsAndToggle(problems);
+
+        if (problems == null)
+            showReminders(null, true);
 
 //        showReminders(problems, true);
     }

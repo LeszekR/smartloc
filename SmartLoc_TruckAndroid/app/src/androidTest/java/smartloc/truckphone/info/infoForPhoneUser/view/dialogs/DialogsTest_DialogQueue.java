@@ -49,8 +49,8 @@ public class DialogsTest_DialogQueue extends TestBaseDialogs {
 //    /* 1 */ dialogsSpy.dlgLocTrackerStart();
 //    /* 1 */ dialogsSpy.dlgCantCopyFromUnreadOrd();
 //    /* 1 */ dialogsSpy.infoZeroCurrOrders();
-//    /* 1 */ dialogsSpy.askDoExit();
-//    /* 1 */ dialogsSpy.askDoNotExit();
+//    /* 1 */ dialogsSpy.dlgAskDoExit();
+//    /* 1 */ dialogsSpy.dlgAskDoNotExit();
 //    /* 1 */ dialogsSpy.dlgLocTrackerStop();
 //    /* 1 */ dialogsSpy.askEnableTracking(true, R.string.dialog_enable_tracking_on_but_doesnt_work, R.string.dialog_enable_tracking_all_fixed);
 //    /* 1 */ dialogsSpy.askRodo();
@@ -75,7 +75,7 @@ public class DialogsTest_DialogQueue extends TestBaseDialogs {
         // SCHEDULED AT QUEUE FRONT
         // ...........................................................
         dialogsSpy.infoZeroCurrOrders();
-        dialogsSpy.askDoExit();
+        dialogsSpy.dlgAskDoExit();
 
         viewWithTextId(R.string.dialog_info_zero_curr_orders).check(isShowing());
         viewWithTextId(R.string.dialog_button_ok).perform(click());
@@ -100,7 +100,7 @@ public class DialogsTest_DialogQueue extends TestBaseDialogs {
     public void withTwoDialogsScheduled__whenScheduleAnother_asLast__itShows_last() {
         // ask...() dialogs check if problem persists before show, and do not show if it doesn't
         appStateSpy.prepProblems(makeProblemArr(GOOGLE_MISSING, PERMISSIONS_ANY_OFF));
-        dialogsSpy.askDoNotExit();          // Dialogs schedule it FIRST in dialogQueue
+        dialogsSpy.dlgAskDoNotExit();          // Dialogs schedule it FIRST in dialogQueue
         dialogsSpy.askInstallGoogle();      // Dialogs schedule it LAST in dialogQueue
         dialogsSpy.dlgAskPermissionsAll();     // Dialogs schedule it LAST in dialogQueue
 
@@ -120,7 +120,7 @@ public class DialogsTest_DialogQueue extends TestBaseDialogs {
 
         dialogsSpy.askInstallGoogle();      // Dialogs schedule it LAST in dialogQueue
         dialogsSpy.dlgAskPermissionsAll();     // Dialogs schedule it LAST in dialogQueue
-        dialogsSpy.askDoNotExit();          // Dialogs schedule it FIRST in dialogQueue
+        dialogsSpy.dlgAskDoNotExit();          // Dialogs schedule it FIRST in dialogQueue
 
         viewWithTextId(GOOGLE_MISSING.dialogTxt).check(isShowing());
         viewWithTextId(R.string.dialog_button_cancel).perform(click());
@@ -139,7 +139,7 @@ public class DialogsTest_DialogQueue extends TestBaseDialogs {
         appStateSpy.prepProblems(makeProblemArr(GOOGLE_OFF, PERMISSIONS_ANY_OFF));
 
         // 1.
-        dialogsSpy.askDoExit();
+        dialogsSpy.dlgAskDoExit();
         // 2.
         dialogsSpy.askTurnOnGoogle();
         // 3.
@@ -169,7 +169,7 @@ public class DialogsTest_DialogQueue extends TestBaseDialogs {
         appStateSpy.prepProblems(makeProblemArr(GOOGLE_MISSING, PERMISSIONS_ANY_OFF));
 
         // 1
-        dialogsSpy.askDoNotExit();          // should show
+        dialogsSpy.dlgAskDoNotExit();          // should show
         // 2
         dialogsSpy.askInstallGoogle();      // should show - and we click fix the problem here
         // 3
@@ -340,7 +340,7 @@ public class DialogsTest_DialogQueue extends TestBaseDialogs {
         appStateSpy.prepProblems(makeProblemArr(GOOGLE_MISSING, PERMISSIONS_ANY_OFF));
 
         // 1
-        dialogsSpy.askDoNotExit();          // should show
+        dialogsSpy.dlgAskDoNotExit();          // should show
         // 2
         dialogsSpy.askInstallGoogle();      // should show - we click CANCEL
         // 3
@@ -396,7 +396,7 @@ public class DialogsTest_DialogQueue extends TestBaseDialogs {
 
         showDialogOnTime(timeStart + offset, () -> dialogsSpy.dlgCantCopyFromUnreadOrd(), "dlgCantCopyFromUnreadOrd");
         showDialogOnTime(timeStart + offset, () -> dialogsSpy.infoZeroCurrOrders(), "infoZeroCurrOrders");
-        showDialogOnTime(timeStart + offset, () -> dialogsSpy.askDoExit(), "askDoExit");
+        showDialogOnTime(timeStart + offset, () -> dialogsSpy.dlgAskDoExit(), "dlgAskDoExit");
 
         assertTrue(checkDialogShowing(
                 new DialogShowCheck(R.string.dialog_info_cant_copy_unread_order, R.string.dialog_button_ok),

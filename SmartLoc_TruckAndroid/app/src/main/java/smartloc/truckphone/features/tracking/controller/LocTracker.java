@@ -129,7 +129,8 @@ public class LocTracker extends TaskRunner<Location> {
         ProblemArr problems = appState.checkForTracking();
         String title = main.getString(R.string.info_title_tracking);
         // TODO 9: MOCK implementation! restore impl without first arg~!
-        info.askTrackingUpdateStatus(title, problems, false);
+        // TU PRZERWAŁEM - poprawić args, uruchomić testy
+        info.askTrackingUpdateStatus(title, problems);
 //        info.askTrackingUpdateStatus(title, problems, false);
         return problems;
     }

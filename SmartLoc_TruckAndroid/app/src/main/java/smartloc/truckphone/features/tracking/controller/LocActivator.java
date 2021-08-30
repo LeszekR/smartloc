@@ -85,7 +85,7 @@ public class LocActivator {
         eventReport.sendEventPosition(EEventReport.TRACKING_ON);
 
         // TODO 2: these are only MOCK args!! - replace with proper ones
-        info.askTrackingUpdateStatus("", null, false);
+        info.askTrackingUpdateStatus("", null);
     }
 
     public void disableTracking() {
@@ -95,7 +95,7 @@ public class LocActivator {
         eventReport.sendEventPosition(EEventReport.TRACKING_OFF);
 
         // TODO 2: these are only MOCK args!! - replace with proper ones
-        info.askTrackingUpdateStatus("", null, false);
+        info.askTrackingUpdateStatus("", null);
     }
 
 //    /** Starts tracking if the period of waiting expired. */

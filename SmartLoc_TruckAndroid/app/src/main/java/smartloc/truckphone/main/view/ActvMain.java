@@ -98,7 +98,7 @@ public class ActvMain extends BaseActivity {
         }
 
         if (isIntentAction(R.id.action_show_reminders))
-            info.notifShowReminder();
+            info.actionNotifShowReminder();
 
         else if (isIntentAction(R.id.action_turn_on_gps))
             locActivator.askGpsOn();
@@ -168,7 +168,7 @@ public class ActvMain extends BaseActivity {
     }
 
     public void buttonExitOnClick(View view) {
-        info.infAskDoExit();
+        info.askDoExit();
     }
 
 

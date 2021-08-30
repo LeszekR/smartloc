@@ -205,4 +205,16 @@ public class TestAppModule extends AppModule {
     public Sound provideSound(Main main) {
         return spy(new Sound(main));
     }
+
+    @Singleton
+    @Provides
+    public Info provideInfo(
+            @NotNull AppState appState,
+            @NotNull Dialogs dialogs,
+            @NotNull Notifications notifications,
+            @NotNull Reminders reminders,
+            @NotNull Sound sound) {
+
+        return spy(new Info(appState, dialogs, notifications, reminders, sound));
+    }
 }

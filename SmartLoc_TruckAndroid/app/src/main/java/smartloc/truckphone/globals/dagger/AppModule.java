@@ -219,4 +219,15 @@ public class AppModule {
     public Sound provideSound(Main main) {
         return new Sound(main);
     }
+
+    @Singleton
+    @Provides
+    public Info provideInfo(
+            @NotNull AppState appState,
+            @NotNull Dialogs dialogs,
+            @NotNull Notifications notifications,
+            @NotNull Reminders reminders,
+            @NotNull Sound sound) {
+        return new Info(appState, dialogs, notifications, reminders, sound);
+    }
 }
