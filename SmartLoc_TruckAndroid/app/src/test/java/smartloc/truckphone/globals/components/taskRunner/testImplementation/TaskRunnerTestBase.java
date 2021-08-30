@@ -1,4 +1,4 @@
-package smartloc.truckphone.unitTestTools;
+package smartloc.truckphone.globals.components.taskRunner.testImplementation;
 
 import org.junit.After;
 import org.junit.Before;
@@ -17,14 +17,6 @@ import androidx.test.core.app.ApplicationProvider;
 import smartloc.truckphone.globals.components.model.ProblemArr;
 import smartloc.truckphone.globals.components.taskRunner.LoopTask;
 import smartloc.truckphone.globals.components.taskRunner.TaskRunnerStorage;
-import smartloc.truckphone.globals.components.taskRunner.testImplementation.EFakeTask;
-import smartloc.truckphone.globals.components.taskRunner.testImplementation.FakeConfig;
-import smartloc.truckphone.globals.components.taskRunner.testImplementation.FakeTaskOwner;
-import smartloc.truckphone.globals.components.taskRunner.testImplementation.FakeTaskOwnerWithSuccess;
-import smartloc.truckphone.globals.components.taskRunner.testImplementation.FakeTaskRunnerEngineInput;
-import smartloc.truckphone.globals.components.taskRunner.testImplementation.FakeTaskRunnerEngineVoid;
-import smartloc.truckphone.globals.components.taskRunner.testImplementation.FakeTaskRunnerInput;
-import smartloc.truckphone.globals.components.taskRunner.testImplementation.FakeTaskRunnerVoid;
 import smartloc.truckphone.globals.utils.UtilsTime;
 import smartloc.truckphone.test_helpers.waiting_counters.WaitingThread;
 

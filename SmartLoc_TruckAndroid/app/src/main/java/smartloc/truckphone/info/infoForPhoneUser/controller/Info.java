@@ -62,10 +62,10 @@ public class Info {
     // MESSAGES */
     // ==============================================================================================
     public void showNewMsg() {
+        // TODO 2: add support for badges ICONS.addLaunchNewMsgsNo;
+
         // TODO 9: - consider turning off NOTIFICATIONS playing sound on every showNotification
         //      if it irks the driver - play them remove if appState.isAppVisible() here;
-
-        // TODO 2: add support for badges ICONS.addLaunchNewMsgsNo;
 
         if (!appState.isAppVisible())
             // TODO 0: TEST when app NOT visible then new msg
@@ -169,8 +169,8 @@ public class Info {
         dialogs.infoZeroCurrOrders();
     }
 
-    public void noCopyFromUreadOrder() {
-        dialogs.cantCopyFromUnreadOrd();
+    public void cantCopyFromUnreadOrder() {
+        dialogs.dlgCantCopyFromUnreadOrd();
     }
 
     private void updateMainButtonOrdersAll() {
@@ -202,7 +202,7 @@ public class Info {
         if (appState.isNetAvailable())
             clearAskEnableNetwork();
 
-        // problems == null
+        // CASE 1: problems == null
         // If server problems existed before and now are fixed:
         // - Reminders will check current problems on their next call and they will not show
         // - reminders-notification will be cancelled by MainLoop in next call to runAllTasks()
@@ -212,6 +212,7 @@ public class Info {
         // TODO 0: TEST when problems not null then
         //  + Reminders.showReminders is called
         //  + notification askReminders is shown
+        // CASE 2: problems != null
         if (problems != null) {
             reminders.showReminders(problems, false);
             notifications.showAskReminders();
@@ -282,7 +283,7 @@ public class Info {
         // TODO 9: replace temp mock with full implementation
 
         // TODO
-        //  - circular dependency dialogs-> LocActitor - set it out of constructor
+        //  - circular dependency dialogs-> LocActivator - set it out of constructor
         if (appState.isMainActvVisible())
             ((ActvMain) appState.getCurrActivity()).updateTrackingButton();
 
@@ -290,6 +291,7 @@ public class Info {
             notifications.cancelAskTracking();
         else
             notifications.showAskTracking();
+
 
         // TODO 9: - if:
         //  - tracking is off while should be on (order under way) - ask user for turning on and solving problems.

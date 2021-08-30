@@ -4,7 +4,7 @@ import org.junit.Test;
 import org.junit.function.ThrowingRunnable;
 
 import smartloc.truckphone.globals.components.taskRunner.testImplementation.EFakeTask;
-import smartloc.truckphone.unitTestTools.TaskRunnerTestBase;
+import smartloc.truckphone.globals.components.taskRunner.testImplementation.TaskRunnerTestBase;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;

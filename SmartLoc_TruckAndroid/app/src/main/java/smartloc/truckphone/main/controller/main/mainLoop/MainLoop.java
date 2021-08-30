@@ -20,6 +20,7 @@ import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.Sender;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerPositionedWaitingRoom;
 
 import static smartloc.truckphone.main.controller.main.mainLoop.EMainTask.REMINDERS;
+import static smartloc.truckphone.main.controller.main.mainLoop.EMainTask.REMINDERS_NOTIFICATION;
 
 
 @Singleton
@@ -67,18 +68,18 @@ public class MainLoop extends TaskRunner<Void> {
 
         reminders.setMainLoop(this);
 
-//        setCircularDependencies(locTracker, locActivator);
+// setCircularDependencies(locTracker, locActivator);
     }
 
 //
 //    private void setCircularDependencies(@NonNull LocTracker locTracker, @NonNull LocActivator locActivator) {
-//        // For LocTracker to disableAutoActivation task SLOW_DOWN_TRACKING.
-//        locTracker.setMainLoop(this);
+// // For LocTracker to disableAutoActivation task SLOW_DOWN_TRACKING.
+// locTracker.setMainLoop(this);
 //
-//        // For LocActivator to start MainLoop counting time to activating LocTracker again.
-//        // Could be avoided by separating LocActivator with LocDeactivator - left both actions in
-//        // one class for better code clarity for now.
-//        locActivator.setMainLoop(this);
+// // For LocActivator to start MainLoop counting time to activating LocTracker again.
+// // Could be avoided by separating LocActivator with LocDeactivator - left both actions in
+// // one class for better code clarity for now.
+// locActivator.setMainLoop(this);
 //    }
 
     public long getCheckReqsInterval() {
@@ -215,7 +216,7 @@ public class MainLoop extends TaskRunner<Void> {
                 false);
 
         addRepsUnlimitedTask(
-                EMainTask.REMINDERS_NOTIFICATION,
+                REMINDERS_NOTIFICATION,
                 config.INTERVAL_CHECK_REQUIREMENTS_NORMAL,
                 null,
                 this::reminderNotification,
@@ -253,6 +254,28 @@ public class MainLoop extends TaskRunner<Void> {
         reminderProblems.addAllElementsUnique(trackProblems);
         boolean runOnStart = reminders.shouldRunOnStart(reminderProblems);
         remindersToggle(reminderProblems, runOnStart, false);
+
+        // TU PRZERWAŁEM - do it as right after finishing Info class
+        // TODO 0:
+        //  przestawić rodo na koniec sprawdzania - żeby można było wysłac na serwer odmowę rodo
+        //  wymagania
+        //  -	permissions
+        //  -	phone
+        //  -	server
+        //  -	rodo - jesli odmowa - wysłać info na serwer
+        //  scenariusze
+        //  -	main loop widoczna
+        //          o	sprawdza wszystko i wrzuca do kolejki wszytkie dialogi
+        //  -	mail loop niewidoczna
+        //          o	po pierwszym nie spełnionym - nie sprawdza dalej i wrzuca reminders i notyfikcaję -
+        //            lub sprawdza do końca ponieważ wszystke robią to samo - uruchamiają reminders i notyfikcaję
+        //  -	punktowo: autentykacja, permissions
+        //  main loop
+        //  -	cyklicznie wykonuje
+        //  -	pierszy task: sprawdza wymagania
+        //  -	pierwszy task: włącza i wyłącza notyfikację i reminder
+        //  -	następne taski: same sprawdzają wymagania
+        //  -	nastepne taski: nie wzbudzają żądania wymagań
     }
 
     private void remindersToggle(@Nullable ProblemArr problems, boolean runOnStart, boolean showOkMessage) {
@@ -262,7 +285,7 @@ public class MainLoop extends TaskRunner<Void> {
             if (showOkMessage)
                 reminders.showReminders(null, true);
 
-//            getTask(REMINDERS_NOTIFICATION).setActive(false);
+//     getTask(REMINDERS_NOTIFICATION).setActive(false);
             info.cancelNotifDialogReminders();
 
         } else {
@@ -280,8 +303,8 @@ public class MainLoop extends TaskRunner<Void> {
             if (!getTask(REMINDERS).isActive() || runOnStart)
                 enableTaskRepsUnlimited(REMINDERS, runOnStart, runOnStart);
 
-//            if (!getTask(REMINDERS_NOTIFICATION).isActive())
-//                enableTaskRepsUnlimited(REMINDERS_NOTIFICATION, true, true);
+            if (!getTask(REMINDERS_NOTIFICATION).isActive())
+                enableTaskRepsUnlimited(REMINDERS_NOTIFICATION, true, true);
         }
     }
 
@@ -298,56 +321,8 @@ public class MainLoop extends TaskRunner<Void> {
     protected void slowDownCheckReqs() {
         // reqsProblems ...
         // TODO 9: only check problems still not checked in checkRequirements
-//        serverProblems = ...
+// serverProblems = ...
         // TODO: restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "slowDownCheckReqs", TAG);
-
-
-//        czy athentication checker wyświetla / nie wyświetla pasek postępu zależnie
-//        -	wyświetlić tylko jesli użytkownik ręcznie uruchomił uzyskanie hasła
-//
-//        przestawić rodo na koniec sprawdzania - żeby można było wysłac na serwer odmowę rodo
-//
-//        wymagania
-//        -	permissions
-//        -	phone
-//        -	server
-//        -	rodo
-//
-//        scenariusze
-//        -	main loop widoczna
-//                o	sprawdza wszystko i wrzuca do kolejki wszytkie dialogi
-//        -	mail loop niewidoczna
-//                o	po pierwszym nie spełnionym - nie sprawdza dalej i wrzuca reminders i notyfikcaję - lub sprawdza do końca ponieważ wszystke robią to samo - uruchamiają reminders i notyfikcaję
-//        -	punktowo: autentykacja, permissions
-//        -	authentication cechekr
-//                o	jeśli już ma firebase i hasło - to ma nie wyświetlić progressbaru
-//                o	być może dodać dialog że hjasło już jest - zakóńczono - po pobraniu obu - jeśli pzredtem widoczny był progressbar
-//                o	wyświetlać za pierwszym otwarciem / po utracie hasła - przy pierwszej próbie authentication checker ? - a przy kolejnych już nie?
-//                o	jeśli przyszedł timeout - nie wyświetlać ponownie - rozwiązać to gdy tiemout powoduje że autentykacja jest wywoływana co chwila
-//
-//        wątki
-//        -	główny (dialogi)
-//        -	serwis
-//        -	TimerTask
-//
-//        main loop
-//        -	cyklicznie wykonuje
-//        -	pierszy task: sprawdza wymagania
-//        -	pierwszy task: włącza i wyłącza notyfikację i reminder
-//        -	następne taski: same sprawdzają wymagania
-//        -	nastepne taski: nie wzbudzają żądania wymagań
-//
-//        dialogi
-//        -	kolejka
-//        -	dlatego taki jak reminders - sam sprawdza aktualny stan i się nie wyświetla jeśli fixed
-//
-//        Wątki -
-//        -	czy można wywołać dialog z wątku innego niż główny
-//        -	Dialogs = observer
-//        -	klasy wywołujące = Observables
-//        -	Dialogs dostaje hadler do wątków gdzie
-
-
     }
 
 
@@ -374,7 +349,7 @@ public class MainLoop extends TaskRunner<Void> {
         // reqsProblems ...
         // serverProblems ...
         // TODO 9: only check problems still not checked in checkRequirements, checkServer
-//        trackProblems = ...
+// trackProblems = ...
         // TODO: restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "checkTracking", TAG);
     }
 
@@ -390,7 +365,7 @@ public class MainLoop extends TaskRunner<Void> {
 
     protected void slowDownTracking() {
         locTracker.slowDownTracking();
-//        locTracker.setLocSaveInterval();
+// locTracker.setLocSaveInterval();
     }
 
 

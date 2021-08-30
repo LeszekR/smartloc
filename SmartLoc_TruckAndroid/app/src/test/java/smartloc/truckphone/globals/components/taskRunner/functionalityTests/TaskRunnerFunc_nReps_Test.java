@@ -2,7 +2,7 @@ package smartloc.truckphone.globals.components.taskRunner.functionalityTests;
 
 import org.junit.Test;
 
-import smartloc.truckphone.unitTestTools.TaskRunnerTestBase;
+import smartloc.truckphone.globals.components.taskRunner.testImplementation.TaskRunnerTestBase;
 
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;

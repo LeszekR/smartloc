@@ -101,6 +101,14 @@ public class AuthenticationChecker {
 
             // TODO 9: why do we keep asking new firebaseId here? How can we detect our id is stale and
             //  only request new one then?
+
+            // TODO 0: show dialog with progress
+            //  - czy athentication checker wyświetla / nie wyświetla pasek postępu zależnie
+            //  - wyświetlić tylko jesli użytkownik ręcznie uruchomił uzyskanie hasła
+            //  - jeśli już ma firebase i hasło - to ma nie wyświetlić progressbaru
+            //  - być może dodać dialog że hjasło już jest - zakóńczono - po pobraniu obu - jeśli pzredtem widoczny był progressbar
+            //  - wyświetlać za pierwszym otwarciem / po utracie hasła - przy pierwszej próbie authentication checker ? - a przy kolejnych już nie?
+            //  - jeśli przyszedł timeout - nie wyświetlać ponownie - rozwiązać to gdy tiemout powoduje że autentykacja jest wywoływana co chwila
             String firebaseId = rawReceiverPush.getCurrentFirebaseInstanceId();
 
             if (firebaseId == null) {

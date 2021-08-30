@@ -95,6 +95,18 @@ public class Dialogs {
     private String dialogClass;
     private Integer messageFixProblemsId;
     private Integer messageAllFixedId;
+    
+    // TODO 0: Wątki
+    //        -	główny (dialogi)
+    //        -	serwis
+    //        -	TimerTask
+    //  - czy można wywołać dialog z wątku innego niż główny
+    //  - Dialogs = observer
+    //  - klasy wywołujące = Observables
+    //  - Dialogs dostaje hadler do wątków gdzie są wywoływane?
+    //  - lub Dialogs pracuje w wątku background i tylko wywołuje okna dialogowe w wątku głównym -
+    //    sprawdzić czy w takich przypadku wątki obsługuje  programista czy OS po prostu wyświetla
+    //    wątku głównym
 
     // TODO 9: dodać notę prawną? oraz PrivacyPolicy? do przeczytania w telefonie - uzupełnią RODO
     //  (notuję byle gdzie, żeby nie zapomnieć - to nie ma związku z Dialogs)
@@ -397,7 +409,7 @@ public class Dialogs {
      * INFO DIALOGS
      */
     // =============================================================================================
-    public synchronized void cantCopyFromUnreadOrd() {
+    public synchronized void dlgCantCopyFromUnreadOrd() {
         scheduleDialog(true, brothersId_InfoMessage(R.string.dialog_info_cant_copy_unread_order));
     }
 

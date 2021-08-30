@@ -107,7 +107,7 @@ public class DialogsTest_AllDialogs_UiAuto extends TestBaseUiAuto {
         // schedule some dialogs
         dialogsSpy.dlgAskEnableNetwork();          // should show as second - FIFO
         dialogsSpy.dlgAskEnableGallery();          // should show as third - FIFO
-        dialogsSpy.cantCopyFromUnreadOrd();         // should show as first - is scheduled LIFO
+        dialogsSpy.dlgCantCopyFromUnreadOrd();         // should show as first - is scheduled LIFO
 
         // come back to top
         returnToApplicationFromRecent(device);

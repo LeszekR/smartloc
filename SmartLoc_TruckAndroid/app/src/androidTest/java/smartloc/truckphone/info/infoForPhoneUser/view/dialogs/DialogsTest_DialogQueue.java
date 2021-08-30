@@ -47,7 +47,7 @@ public class DialogsTest_DialogQueue extends TestBaseDialogs {
 //    // SCHEDULED AT QUEUE FRONT
 //    /* 1 */ dialogsSpy.askPhoneNo();
 //    /* 1 */ dialogsSpy.dlgLocTrackerStart();
-//    /* 1 */ dialogsSpy.cantCopyFromUnreadOrd();
+//    /* 1 */ dialogsSpy.dlgCantCopyFromUnreadOrd();
 //    /* 1 */ dialogsSpy.infoZeroCurrOrders();
 //    /* 1 */ dialogsSpy.askDoExit();
 //    /* 1 */ dialogsSpy.askDoNotExit();
@@ -304,10 +304,10 @@ public class DialogsTest_DialogQueue extends TestBaseDialogs {
     // =============================================================================================
     @Test
     public void with_infoMessageDialog_multipleScheduled__onlyFirstShows() {
-        dialogsSpy.cantCopyFromUnreadOrd();
+        dialogsSpy.dlgCantCopyFromUnreadOrd();
         dialogsSpy.infoZeroCurrOrders();
-        dialogsSpy.cantCopyFromUnreadOrd();
-        dialogsSpy.cantCopyFromUnreadOrd();
+        dialogsSpy.dlgCantCopyFromUnreadOrd();
+        dialogsSpy.dlgCantCopyFromUnreadOrd();
         dialogsSpy.infoZeroCurrOrders();
         dialogsSpy.infoZeroCurrOrders();
 
@@ -394,7 +394,7 @@ public class DialogsTest_DialogQueue extends TestBaseDialogs {
         long timeStart = System.currentTimeMillis() + 100;
         long offset = 0;
 
-        showDialogOnTime(timeStart + offset, () -> dialogsSpy.cantCopyFromUnreadOrd(), "cantCopyFromUnreadOrd");
+        showDialogOnTime(timeStart + offset, () -> dialogsSpy.dlgCantCopyFromUnreadOrd(), "dlgCantCopyFromUnreadOrd");
         showDialogOnTime(timeStart + offset, () -> dialogsSpy.infoZeroCurrOrders(), "infoZeroCurrOrders");
         showDialogOnTime(timeStart + offset, () -> dialogsSpy.askDoExit(), "askDoExit");
 

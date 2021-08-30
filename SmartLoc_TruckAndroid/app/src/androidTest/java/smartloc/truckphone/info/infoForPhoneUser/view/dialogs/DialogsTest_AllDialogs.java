@@ -99,7 +99,7 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
         String message = mockMain.getString(R.string.dialog_info_cant_copy_unread_order);
         String buttonText = mockMain.getString(R.string.dialog_button_ok);
 
-        dialogsSpy.cantCopyFromUnreadOrd();
+        dialogsSpy.dlgCantCopyFromUnreadOrd();
 
         viewWithText(message).check(isShowing());
         viewWithText(buttonText).check(isShowing()).perform(click());

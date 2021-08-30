@@ -16,8 +16,6 @@ import smartloc.truckphone.info.infoForPhoneUser.view.dialogs.Dialogs;
 @Singleton
 public class VisibilityChecker {
 
-    private final String TAG = getClass().getSimpleName();
-
     private int activityReferences = 0;
     private boolean isActivityChangingConfiguration = false;
     private boolean isGoneToBackground = true;
@@ -27,7 +25,7 @@ public class VisibilityChecker {
 
     @Inject
     public VisibilityChecker() {
-        System.out.println( ">>>>> CRETED VisibilityChecker(): isGoneToBackground = " + isGoneToBackground);
+        System.out.println( ">>>>> CREATED VisibilityChecker(): isGoneToBackground = " + isGoneToBackground);
     }
 
     public void startVisibility(@NotNull FragmentActivity activity) {

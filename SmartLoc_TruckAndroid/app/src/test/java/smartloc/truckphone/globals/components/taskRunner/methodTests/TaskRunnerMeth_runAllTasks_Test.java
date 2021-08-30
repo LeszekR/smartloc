@@ -8,7 +8,7 @@ import smartloc.truckphone.globals.components.model.ProblemArr;
 import smartloc.truckphone.globals.components.taskRunner.testImplementation.FakeTaskOwner;
 import smartloc.truckphone.globals.components.taskRunner.testImplementation.FakeTaskRunnerVoid;
 import smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils;
-import smartloc.truckphone.unitTestTools.TaskRunnerTestBase;
+import smartloc.truckphone.globals.components.taskRunner.testImplementation.TaskRunnerTestBase;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;

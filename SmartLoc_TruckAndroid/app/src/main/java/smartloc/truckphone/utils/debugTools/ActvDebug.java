@@ -224,7 +224,7 @@ public class ActvDebug extends BaseActivity {
         /* 9 */
         dialogs.dlgLocTrackerStart();
         /* 8 */
-        dialogs.cantCopyFromUnreadOrd();
+        dialogs.dlgCantCopyFromUnreadOrd();
         /* 7 */
         dialogs.infoZeroCurrOrders();
         /* 6 */
@@ -393,7 +393,7 @@ public class ActvDebug extends BaseActivity {
     }
 
     public void buttonCantCopyFromUnreadClick(View view) {
-        dialogs.cantCopyFromUnreadOrd();
+        dialogs.dlgCantCopyFromUnreadOrd();
     }
 
     public void buttonInfoZeroCurrOrdersClick(View view) {

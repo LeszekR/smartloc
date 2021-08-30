@@ -10,6 +10,7 @@ import java.util.Set;
 import javax.inject.Inject;
 import javax.inject.Singleton;
 
+import smartloc.truckphone.R;
 import smartloc.truckphone.features.messages.controller.Messages;
 import smartloc.truckphone.features.orders.controller.Orders;
 import smartloc.truckphone.features.orders.model.Order;
@@ -17,8 +18,7 @@ import smartloc.truckphone.features.orders.model.OrdersStorage;
 import smartloc.truckphone.features.orders.view.ActvOrderCurrent;
 import smartloc.truckphone.features.orders.view.ActvWebView;
 import smartloc.truckphone.globals.components.activityComponents.BaseActivity;
-import smartloc.truckphone.info.infoForPhoneUser.view.dialogs.Dialogs;
-import smartloc.truckphone.R;
+import smartloc.truckphone.info.infoForPhoneUser.controller.Info;
 
 
 @Singleton
@@ -27,7 +27,7 @@ public class GlobalJavascriptInterface {
     public static final String NAME_IN_JAVASCRIPT = "Android";
 
     private final UtilsTime utilsTime;
-    private final Dialogs dialogs;
+    private final Info info;
     private final Orders orders;
     private final Messages messages;
     private final OrdersStorage ordersStorage;
@@ -39,14 +39,14 @@ public class GlobalJavascriptInterface {
     @Inject
     public GlobalJavascriptInterface(
             @NotNull UtilsTime utilsTime,
-            @NotNull Dialogs dialogs,
+            @NotNull Info info,
             @NotNull Orders orders,
             @NotNull Messages messages,
             @NotNull OrdersStorage ordersStorage,
             @NotNull Util util) {
 
         this.utilsTime = utilsTime;
-        this.dialogs = dialogs;
+        this.info = info;
         this.orders = orders;
         this.messages = messages;
         this.ordersStorage = ordersStorage;
@@ -62,7 +62,7 @@ public class GlobalJavascriptInterface {
 
         if (!orders.currentOrderReadOrNoCurrentOrder()) {
             if (activity != null)
-                dialogs.cantCopyFromUnreadOrd();
+                info.cantCopyFromUnreadOrder();
             return;
         }
 
