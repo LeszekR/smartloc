@@ -11,6 +11,7 @@ import smartloc.truckphone.features.tracking.controller.LocTracker;
 import smartloc.truckphone.globals.components.model.ProblemArr;
 import smartloc.truckphone.globals.components.taskRunner.TaskRunner;
 import smartloc.truckphone.globals.configuration.Config;
+import smartloc.truckphone.globals.utils.Util;
 import smartloc.truckphone.globals.utils.UtilsTime;
 import smartloc.truckphone.info.infoForPhoneUser.controller.Info;
 import smartloc.truckphone.info.infoForPhoneUser.controller.Reminders;
@@ -35,6 +36,7 @@ public class MainLoop extends TaskRunner<Void> {
     private final Reminders reminders;
     private final SchedulerPositionedWaitingRoom waitingRoom;
     private final Sender sender;
+    private final Util util;
 
     private final ProblemArr reminderProblems = new ProblemArr();
     private ProblemArr reqsProblems = null;
@@ -54,7 +56,8 @@ public class MainLoop extends TaskRunner<Void> {
             @NonNull Info info,
             @NonNull Reminders reminders,
             @NonNull SchedulerPositionedWaitingRoom waitingRoom,
-            @NonNull Sender sender) {
+            @NonNull Sender sender,
+            @NonNull Util util) {
 
         super(config, mainStorage, utilsTime, mainLoopEngine, reminders, waitingRoom, sender);
 
@@ -65,6 +68,7 @@ public class MainLoop extends TaskRunner<Void> {
         this.reminders = reminders;
         this.waitingRoom = waitingRoom;
         this.sender = sender;
+        this.util = util;
 
         reminders.setMainLoop(this);
         info.setMainLoop(this);
@@ -279,7 +283,7 @@ public class MainLoop extends TaskRunner<Void> {
 
     private void remindersToggle(boolean runOnStart) {
 
-        if (reminderProblems == null || reminderProblems.isEmpty()) {
+        if (util.isArrayEmpty(reminderProblems)) {
             getTask(REMINDERS).setActive(false);
             getTask(REMINDERS_NOTIFICATION).setActive(false);
             info.cancelNotifDialogReminders();

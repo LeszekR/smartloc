@@ -27,6 +27,7 @@ import smartloc.truckphone.netGsmComm.model.SendStorage;
 import smartloc.truckphone.utils.debugTools.DebugSettings;
 
 import static org.mockito.Mockito.doReturn;
+import static org.mockito.Mockito.when;
 
 /**
  * Extension of {@link AppState} with sole purpose of making {@link AppState#hasProblem} public for tests.
@@ -79,6 +80,10 @@ public class SpyAppState extends AppState {
 
     public void makeProblem(@NotNull EProblem problem) {
         doReturn(true).when(this).hasProblem(problem);
+    }
+
+    public void realCheckProblem(@NotNull EProblem problem) {
+        when(this.hasProblem(problem)).thenCallRealMethod();
     }
 
 

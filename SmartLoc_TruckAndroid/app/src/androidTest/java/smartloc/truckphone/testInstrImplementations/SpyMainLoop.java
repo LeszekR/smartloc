@@ -8,6 +8,7 @@ import smartloc.truckphone.features.tracking.controller.LocTracker;
 import smartloc.truckphone.globals.components.taskRunner.IELoopTask;
 import smartloc.truckphone.globals.components.taskRunner.LoopTask;
 import smartloc.truckphone.globals.configuration.Config;
+import smartloc.truckphone.globals.utils.Util;
 import smartloc.truckphone.globals.utils.UtilsTime;
 import smartloc.truckphone.info.infoForPhoneUser.controller.Info;
 import smartloc.truckphone.info.infoForPhoneUser.controller.Reminders;
@@ -30,9 +31,11 @@ public class SpyMainLoop extends MainLoop {
                        @NonNull Info info,
                        @NonNull Reminders reminders,
                        @NonNull SchedulerPositionedWaitingRoom waitingRoom,
-                       @NonNull Sender sender) {
+                       @NonNull Sender sender,
+                       @NonNull Util util) {
 
-        super(config, utilsTime, appState, mainStorage, mainLoopEngine, locTracker, locActivator, info, reminders, waitingRoom, sender);
+        super(config, utilsTime, appState, mainStorage, mainLoopEngine, locTracker, locActivator,
+                info, reminders, waitingRoom, sender, util);
     }
 
     public LoopTask getTask(@NotNull IELoopTask id) {

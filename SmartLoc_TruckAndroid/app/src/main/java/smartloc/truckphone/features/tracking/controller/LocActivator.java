@@ -35,15 +35,14 @@ import smartloc.truckphone.main.view.ActvMain;
 import static android.app.Activity.RESULT_CANCELED;
 import static android.app.Activity.RESULT_OK;
 import static smartloc.truckphone.globals.utils.UtilStatic.showToast;
+import static smartloc.truckphone.info.infoForPhoneUser.controller.Info.EShowAskEnableTracking.DIALOG_IF_HAS_PROBLEMS;
+import static smartloc.truckphone.info.infoForPhoneUser.controller.Info.EShowAskEnableTracking.DIALOG_IF_HAS_PROBLEMS_EXCEPT_TRACKINGOFF;
 
 /**
  * Starts and stops tracking locations and updates TrackingButton accordingly.
  */
 @Singleton
 public class LocActivator {
-
-
-    private final String TAG = getClass().getSimpleName();
 
     private static final int REQUEST_CODE_ASK_GPS = 999;
 
@@ -84,8 +83,11 @@ public class LocActivator {
         locTracker.startTaskLoop(problems);
         eventReport.sendEventPosition(EEventReport.TRACKING_ON);
 
-        // TODO 2: these are only MOCK args!! - replace with proper ones
-        info.askTrackingUpdateStatus("", null);
+        info.askTrackingUpdateStatus(
+                R.string.dialog_enable_tracking_locactivator_enable,
+                R.string.dialog_enable_tracking_all_fixed,
+                problems,
+                DIALOG_IF_HAS_PROBLEMS);
     }
 
     public void disableTracking() {
@@ -94,8 +96,16 @@ public class LocActivator {
         mainLoop.enableTaskSingleRun(EMainTask.AUTOSTART_TRACKING, false, false);
         eventReport.sendEventPosition(EEventReport.TRACKING_OFF);
 
-        // TODO 2: these are only MOCK args!! - replace with proper ones
-        info.askTrackingUpdateStatus("", null);
+//        ProblemArr problems = appState.checkForTracking();
+//        if (problems != null)
+//            problems.remove(EProblem.TRACKING_OFF);
+
+//        if (problems != null && !problems.isEmpty())
+        info.askTrackingUpdateStatus(
+                R.string.dialog_enable_tracking_locactivator_disable,
+                R.string.dialog_enable_tracking_all_fixed,
+                appState.checkForTracking(),
+                DIALOG_IF_HAS_PROBLEMS_EXCEPT_TRACKINGOFF);
     }
 
 //    /** Starts tracking if the period of waiting expired. */
@@ -180,10 +190,6 @@ public class LocActivator {
 //        mNotifyMgr.notify(NOTIFICATION_ID, notification);
 //    }
 
-    private void updateTrackingButton() {
-        info.updateButtonTracking();
-    }
-
 
     // Sources:
     // https://stackoverflow.com/questions/4721449/how-can-i-enable-or-disable-the-gps-programmatically-on-android
@@ -219,12 +225,12 @@ public class LocActivator {
         task.addOnSuccessListener(
                 actvMain,
                 locationSettingsResponse -> {
-                    updateTrackingButton();
+                    info.updateButtonTracking();
                     showToast(actvMain, actvMain.getString(R.string.toast_gps_on));
                 });
 
         task.addOnFailureListener(actvMain, e -> {
-            updateTrackingButton();
+            info.updateButtonTracking();
             if (e instanceof ResolvableApiException) {
                 // GPS is off, but this can be fixed by showing the user a dialog.
                 try {
@@ -242,7 +248,7 @@ public class LocActivator {
      * Only to be called in {@link ActvMain#onActivityResult(int, int, android.content.Intent)}
      */
     public void onGpsRequestResult(int requestCode, int resultCode, @Nullable Intent data) {
-        updateTrackingButton();
+        info.updateButtonTracking();
         if (requestCode == REQUEST_CODE_ASK_GPS) {
             if (resultCode == RESULT_OK)
                 showToast(actvMain, actvMain.getString(R.string.toast_gps_on));

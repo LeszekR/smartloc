@@ -43,6 +43,7 @@ import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
+import static smartloc.truckphone.info.infoForPhoneUser.controller.Info.EShowAskEnableTracking.DIALOG_NEVER;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.GOOGLE_MISSING;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.GOOGLE_OFF;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.GPS_OFF;
@@ -270,7 +271,10 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
 
         // prepare app with tracking disabled
         locStorage.setTrackingEnabled(false);
-        mainThread(() -> appGraph.info().askTrackingUpdateStatus("", problems));
+        mainThread(() -> appGraph.info().askTrackingUpdateStatus(
+                R.string.dialog_enable_tracking_loctracker,
+                R.string.dialog_enable_tracking_all_fixed,
+                problems, DIALOG_NEVER));
         assertFalse(appStateSpy.isTrackingOn());
         assertTrue(isNotifShowing(R.id.notif_ask_tracking));
         viewWithId(R.id.button_tracking).check(matches(matchesBackgroundColor(R.color.background_button_main_alarm)));
@@ -364,7 +368,10 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
 
         // prepare app with tracking disabled
         locStorage.setTrackingEnabled(true);
-        mainThread(() -> appGraph.info().askTrackingUpdateStatus("", null));
+        mainThread(() -> appGraph.info().askTrackingUpdateStatus(
+                R.string.dialog_enable_tracking_loctracker,
+                R.string.dialog_enable_tracking_all_fixed,
+                null, DIALOG_NEVER));
         assertTrue(appStateSpy.isTrackingOn());
         assertFalse(isNotifShowing(R.id.notif_ask_tracking));
         viewWithId(R.id.button_tracking).check(matches(matchesBackgroundColor(R.color.background_button_main_ok)));
@@ -392,6 +399,7 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
         doNothing().when(locTrackerSpy).stopTaskLoop();
         doNothing().when(mainLoopSpy).enableTaskSingleRun(eq(EMainTask.AUTOSTART_TRACKING), anyBoolean(), anyBoolean());
         doNothing().when(eventReportSpy).sendEventPosition(eq(EEventReport.TRACKING_OFF));
+        appStateSpy.realCheckProblem(TRACKING_OFF);
 
         int daysExpect = 7;
         int hoursExpect = 23;
@@ -442,25 +450,25 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
         // ...........................................................
         appStateSpy.prepProblems(problemArr);
         dialogsSpy.askEnableTracking(
-                false, R.string.dialog_enable_tracking_smartloc_needs_location,
+                false, R.string.dialog_enable_tracking_loctracker,
                 R.string.dialog_enable_tracking_all_fixed
         );
 
-        viewWithTextId(R.string.dialog_enable_tracking_smartloc_needs_location).check(isShowing());
+        viewWithTextId(R.string.dialog_enable_tracking_loctracker).check(isShowing());
         viewWithTextId(R.string.dialog_enable_tracking_all_fixed).check(doesNotExist());
         viewWithTextId(R.string.dialog_button_cancel).perform(click());
-        viewWithTextId(R.string.dialog_enable_tracking_smartloc_needs_location).check(doesNotExist());
+        viewWithTextId(R.string.dialog_enable_tracking_loctracker).check(doesNotExist());
 
 
         // with problems, clicked each PROBLEM one-by-one
         // ...........................................................
         appStateSpy.prepProblems(problemArr);
         dialogsSpy.askEnableTracking(
-                false, R.string.dialog_enable_tracking_smartloc_needs_location,
+                false, R.string.dialog_enable_tracking_loctracker,
                 R.string.dialog_enable_tracking_all_fixed
         );
 
-        viewWithTextId(R.string.dialog_enable_tracking_smartloc_needs_location).check(isShowing());
+        viewWithTextId(R.string.dialog_enable_tracking_loctracker).check(isShowing());
 
         tapFixProblem(RODO_DENIED);
         tapFixProblem(PERMISSIONS_ANY_OFF);
@@ -473,10 +481,10 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
 
         // ...with NO problems
         // ...........................................................
-        viewWithTextId(R.string.dialog_enable_tracking_smartloc_needs_location).check(doesNotExist());
+        viewWithTextId(R.string.dialog_enable_tracking_loctracker).check(doesNotExist());
         viewWithTextId(R.string.dialog_enable_tracking_all_fixed).check(isShowing());
         viewWithTextId(R.string.dialog_button_ok).perform(click());
-        viewWithTextId(R.string.dialog_enable_tracking_smartloc_needs_location).check(doesNotExist());
+        viewWithTextId(R.string.dialog_enable_tracking_loctracker).check(doesNotExist());
         viewWithTextId(R.string.dialog_enable_tracking_all_fixed).check(doesNotExist());
     }
 
@@ -580,7 +588,8 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
         // ...........................................................
         reqsStorage.setRodoAccepted(false);
         assertFalse(appStateSpy.isRodoAccepted());
-        doNothing().when(mockMain).exitWithLocationSave();
+//        doNothing().when(mockMain).exitWithLocationSave();
+        doNothing().when(mockMain).exitNoLocationSave();
 
         dialogsSpy.askRodo();
 
@@ -589,7 +598,7 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
         viewWithTextId(R.string.rodo_reject_button_text).perform(click());
         viewWithTextId(R.string.rodo_dialog_message).check(doesNotExist());
         assertFalse(appStateSpy.isRodoAccepted());
-        verify(mockMain, times(1)).exitWithLocationSave();
+        verify(mockMain, times(1)).exitNoLocationSave();
     }
 
     @Test

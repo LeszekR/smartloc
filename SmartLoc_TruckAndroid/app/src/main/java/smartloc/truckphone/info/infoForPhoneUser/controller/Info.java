@@ -7,6 +7,8 @@ import javax.inject.Singleton;
 
 import lombok.Setter;
 import smartloc.truckphone.globals.components.model.ProblemArr;
+import smartloc.truckphone.globals.utils.Util;
+import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.truckphone.info.infoForPhoneUser.view.dialogs.Dialogs;
 import smartloc.truckphone.info.infoForPhoneUser.view.notifications.Notifications;
 import smartloc.truckphone.info.infoForPhoneUser.view.sounds.Sound;
@@ -24,6 +26,7 @@ public class Info {
     private final Notifications notifications;
     private final Reminders reminders;
     private final Sound sound;
+    private final Util util;
 
     @Setter MainLoop mainLoop;
 
@@ -33,13 +36,15 @@ public class Info {
             @NotNull Dialogs dialogs,
             @NotNull Notifications notifications,
             @NotNull Reminders reminders,
-            @NotNull Sound sound) {
+            @NotNull Sound sound,
+            @NotNull Util util) {
 
         this.appState = appState;
         this.dialogs = dialogs;
         this.notifications = notifications;
         this.reminders = reminders;
         this.sound = sound;
+        this.util = util;
     }
 
     // TODO 0: replace all calls to Info with external-thread subscription to Observer
@@ -214,7 +219,7 @@ public class Info {
     }
 
     private void updateMainButtonServer(@Nullable ProblemArr problems) {
-        ((ActvMain) appState.getCurrActivity()).updateServerButton(problems == null);
+        ((ActvMain) appState.getCurrActivity()).updateServerButton(util.isArrayEmpty(problems));
     }
 
     // SENDER
@@ -271,9 +276,35 @@ public class Info {
 
     // TRACKING
     // =============================================================================================
+    public enum EShowAskEnableTracking {
+        DIALOG_NEVER,
+        DIALOG_ALWAYS,
+        DIALOG_IF_HAS_PROBLEMS,
+        DIALOG_IF_HAS_PROBLEMS_EXCEPT_TRACKINGOFF
+    }
+
+    private boolean shouldShowAskEnableTracking(@Nullable ProblemArr problems, @NotNull EShowAskEnableTracking eShowAskEnableTracking){
+        switch (eShowAskEnableTracking) {
+            case DIALOG_NEVER:
+                return false;
+            case DIALOG_ALWAYS:
+                return true;
+            case DIALOG_IF_HAS_PROBLEMS:
+                return !util.isArrayEmpty(problems);
+            case DIALOG_IF_HAS_PROBLEMS_EXCEPT_TRACKINGOFF: {
+                if (util.isArrayEmpty(problems))
+                    return false;
+                if (problems.size() == 1 && problems.contains(EProblem.TRACKING_OFF))
+                    return false;
+                return true;
+            }
+            default:
+                return true;
+        }
+    }
 
     /**
-     * @param forceShowProblems <ul>
+     * @param eShowProblems <ul>
      *                          <li> <tt>false</tt> for {@link MainLoop} which should not ask for
      *                          tracking but should only update tracking-button and notification
      *                          <br>(<tt>MainLoop</tt> will ask for solving tracking problems anyway
@@ -284,19 +315,19 @@ public class Info {
      *                          </ul>
      */
     public void askTrackingUpdateStatus(int messageFixProblemsId, int messageAllFixedId,
-                                        ProblemArr problems, boolean forceShowProblems) {
+                                        ProblemArr problems, EShowAskEnableTracking eShowProblems) {
 
-        if (problems == null) {
+        if (util.isArrayEmpty(problems)) {
             notifications.cancelAskTracking();
             checkCancelRemindersNotif();    // in case tracking problems were the only problems left
 
-        } else if (!appState.isAppVisible())
+        } else
             notifications.showAskTracking();
 
-        else {
+        if (appState.isAppVisible()) {
             updateButtonTracking();
 
-            if (forceShowProblems)
+            if (shouldShowAskEnableTracking(problems, eShowProblems))
                 dialogs.askEnableTracking(true, messageFixProblemsId, messageAllFixedId);
         }
 
@@ -306,7 +337,6 @@ public class Info {
         //  - tracking is on but problems stop it - ask user to solve the problems
         //  (follow "track_status" sheet in SmartLoc_project_01.xls)
     }
-
 
     public void askLocTrackerStart() {
         dialogs.dlgLocTrackerStart();

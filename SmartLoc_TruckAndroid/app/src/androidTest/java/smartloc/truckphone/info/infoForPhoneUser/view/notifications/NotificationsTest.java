@@ -118,6 +118,8 @@ public class NotificationsTest extends TestBaseUiAuto {
     @Test
     public void showTapMultipleNotifications() {
 
+        // TU PRZERWAŁEM - test fails
+
         notifications.showAskTracking();
         notifications.showNewOrder();
         notifications.showAskSwitchToGps();

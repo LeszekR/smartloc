@@ -29,6 +29,8 @@ import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.schedul
 import smartloc.truckphone.R;
 import smartloc.truckphone.utils.debugTools.MyLog;
 
+import static smartloc.truckphone.info.infoForPhoneUser.controller.Info.EShowAskEnableTracking.DIALOG_ALWAYS;
+import static smartloc.truckphone.info.infoForPhoneUser.controller.Info.EShowAskEnableTracking.DIALOG_NEVER;
 import static smartloc.truckphone.main.controller.main.mainLoop.EMainTask.RELEASE_PACKETS_IF_LOCATING_RESTORED;
 
 
@@ -68,6 +70,8 @@ public class LocTracker extends TaskRunner<Location> {
 
     @Setter
     private MainLoop mainLoop;
+
+    private Info.EShowAskEnableTracking showProblemsDialog = DIALOG_NEVER;
 
 
     // CONSTRUCTOR
@@ -127,12 +131,19 @@ public class LocTracker extends TaskRunner<Location> {
     @Override
     protected ProblemArr checkProblems() {
         ProblemArr problems = appState.checkForTracking();
-        String title = main.getString(R.string.info_title_tracking);
-        // TODO 9: MOCK implementation! restore impl without first arg~!
-        // TU PRZERWAŁEM - poprawić args, uruchomić testy
-        info.askTrackingUpdateStatus(title, problems);
-//        info.askTrackingUpdateStatus(title, problems, false);
+        info.askTrackingUpdateStatus(
+                R.string.dialog_enable_tracking_loctracker,
+                R.string.dialog_enable_tracking_all_fixed,
+                problems,
+                showProblemsDialog);
         return problems;
+    }
+
+    private ProblemArr checkProblemsWithDialog(boolean showDialog) {
+        showProblemsDialog = DIALOG_ALWAYS;
+        ProblemArr problems = checkProblems();
+        showProblemsDialog = DIALOG_NEVER;
+        return  problems;
     }
 
 
@@ -208,7 +219,7 @@ public class LocTracker extends TaskRunner<Location> {
 
             // Fresh Position request is pending in SchedulerPositionedWaitingRoom
             if (shouldAskForTracking()) {
-                checkProblems();
+                checkProblemsWithDialog(true);
                 waitForLocation(true);
                 enableTaskRepsUnlimited(ELocTask.RELEASE_PACKETS_WITH_POSITION, false, false);
                 return;
@@ -229,7 +240,7 @@ public class LocTracker extends TaskRunner<Location> {
         // We activate waitForLocation for cases when before location is provided (asynchronously)
         // it became blocked by some problem (like switch-off or whatever). This way
         // we guarantee attempts to run tasks will continue.
-        if (locProvider.isLocatingAvailable(checkProblems())) {
+        if (locProvider.isLocatingAvailable(checkProblemsWithDialog(false))) {
             waitForLocation(true);
             enableTaskRepsUnlimited(ELocTask.RELEASE_PACKETS_WITH_POSITION, false, false);
             return;

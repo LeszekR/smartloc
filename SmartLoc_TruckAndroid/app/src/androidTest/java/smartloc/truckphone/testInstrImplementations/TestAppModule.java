@@ -177,11 +177,12 @@ public class TestAppModule extends AppModule {
                                        @NonNull Info info,
                                        @NonNull Reminders reminders,
                                        @NonNull SchedulerPositionedWaitingRoom waitingRoom,
-                                       @NonNull Sender sender) {
+                                       @NonNull Sender sender,
+                                       @NonNull Util util) {
 
         MainLoop mainLoop = spy(new SpyMainLoop(
                 config, utilsTime, appState, mainStorage, mainLoopEngine, locTracker, locActivator,
-                info, reminders, waitingRoom, sender));
+                info, reminders, waitingRoom, sender, util));
 
         reminders.setMainLoop(mainLoop);
         mainLoopEngine.setListener(mainLoop);
@@ -213,8 +214,9 @@ public class TestAppModule extends AppModule {
             @NotNull Dialogs dialogs,
             @NotNull Notifications notifications,
             @NotNull Reminders reminders,
-            @NotNull Sound sound) {
+            @NotNull Sound sound,
+            @NotNull Util util) {
 
-        return spy(new Info(appState, dialogs, notifications, reminders, sound));
+        return spy(new Info(appState, dialogs, notifications, reminders, sound, util));
     }
 }

@@ -15,6 +15,7 @@ import android.view.View;
 
 import java.io.PrintWriter;
 import java.io.StringWriter;
+import java.util.ArrayList;
 import java.util.Locale;
 
 import javax.inject.Inject;
@@ -41,6 +42,9 @@ public class Util {
         this.main = main;
     }
 
+    public boolean isArrayEmpty(@Nullable ArrayList arrayList) {
+        return arrayList == null || arrayList.isEmpty();
+    }
 
     public String translate(int id) {
         return main.getString(id);

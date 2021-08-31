@@ -51,7 +51,7 @@ public class DialogsTest_AllDialogs_UiAuto extends TestBaseUiAuto {
         // schedule multiple dialogs
         dialogsSpy.dlgAskDoExit();
         dialogsSpy.askInstallGoogle();
-        dialogsSpy.askEnableTracking(false, R.string.dialog_enable_tracking_smartloc_needs_location, R.string.dialog_enable_tracking_all_fixed);
+        dialogsSpy.askEnableTracking(false, R.string.dialog_enable_tracking_loctracker, R.string.dialog_enable_tracking_all_fixed);
 
         // check first dialog shows
         // ...........................................................
@@ -77,7 +77,7 @@ public class DialogsTest_AllDialogs_UiAuto extends TestBaseUiAuto {
 
         // close the dialog and check if next dialog shows
         device.findObject(byTextId(R.string.dialog_button_fix_problem)).click();
-        waitForTextId(R.string.dialog_enable_tracking_smartloc_needs_location);
+        waitForTextId(R.string.dialog_enable_tracking_loctracker);
         // for unknown reason Mockito calls inject() on verify - causing it crash on null argument
 //        verify(dialogsSpy, times(2)).inject(any(DialogFragBase.class));
 
@@ -85,7 +85,7 @@ public class DialogsTest_AllDialogs_UiAuto extends TestBaseUiAuto {
         // check restored dialog shows
         // ...........................................................
         goToBackground_AndBackToTop();
-        waitForTextId(R.string.dialog_enable_tracking_smartloc_needs_location);
+        waitForTextId(R.string.dialog_enable_tracking_loctracker);
         // for unknown reason Mockito calls inject() on verify - causing it crash on null argument
 //        verify(dialogsSpy, times(2)).inject(any(DialogFragBase.class));
     }
@@ -134,7 +134,7 @@ public class DialogsTest_AllDialogs_UiAuto extends TestBaseUiAuto {
         // schedule multiple dialogs
         dialogsSpy.dlgAskDoExit();
         dialogsSpy.askInstallGoogle();
-        dialogsSpy.askEnableTracking(false, R.string.dialog_enable_tracking_smartloc_needs_location, R.string.dialog_enable_tracking_all_fixed);
+        dialogsSpy.askEnableTracking(false, R.string.dialog_enable_tracking_loctracker, R.string.dialog_enable_tracking_all_fixed);
 
         // check first dialog shows
         // This is NO-PARAMS DIALOG - DOES NOT need field injection in Dialogs.inject()
@@ -161,7 +161,7 @@ public class DialogsTest_AllDialogs_UiAuto extends TestBaseUiAuto {
         device.findObject(byTextId(R.string.dialog_button_fix_problem)).click();
 
         // close the dialog and check if next dialog shows
-        assertNotNull(device.findObject(byTextId(R.string.dialog_enable_tracking_smartloc_needs_location)));
+        assertNotNull(device.findObject(byTextId(R.string.dialog_enable_tracking_loctracker)));
         verify(dialogsSpy, times(3)).inject(any(DialogFragBase.class));
 
 
@@ -169,7 +169,7 @@ public class DialogsTest_AllDialogs_UiAuto extends TestBaseUiAuto {
         // check restored dialog shows
         // ...........................................................
         goToBackground_Kill_AndBackToTop();
-        assertNotNull(device.findObject(byTextId(R.string.dialog_enable_tracking_smartloc_needs_location)));
+        assertNotNull(device.findObject(byTextId(R.string.dialog_enable_tracking_loctracker)));
         verify(dialogsSpy, times(4)).inject(any(DialogFragBase.class));
     }
 }

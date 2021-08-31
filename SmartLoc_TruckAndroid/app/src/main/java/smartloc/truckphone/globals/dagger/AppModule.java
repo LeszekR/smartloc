@@ -107,11 +107,12 @@ public class AppModule {
             @NonNull Info info,
             @NonNull Reminders reminders,
             @NonNull SchedulerPositionedWaitingRoom waitingRoom,
-            @NonNull Sender sender) {
+            @NonNull Sender sender,
+            @NonNull Util util) {
 
         return new MainLoop(
                 config, utilsTime, appState, mainStorage, mainLoopEngine, locTracker, locActivator,
-                info, reminders, waitingRoom, sender);
+                info, reminders, waitingRoom, sender, util);
     }
 
     @Singleton
@@ -227,7 +228,8 @@ public class AppModule {
             @NotNull Dialogs dialogs,
             @NotNull Notifications notifications,
             @NotNull Reminders reminders,
-            @NotNull Sound sound) {
-        return new Info(appState, dialogs, notifications, reminders, sound);
+            @NotNull Sound sound,
+            @NotNull Util util) {
+        return new Info(appState, dialogs, notifications, reminders, sound, util);
     }
 }

@@ -318,8 +318,20 @@
     <string name="dialog_reminders_with_problems">SmartLoc needs you to fix the following problems:</string>
     <string name="dialog_reminders_ok">SmartLoc can run now - all problems are fixed</string>
     <!-- .......................................................................... -->
+    <string name="dialog_enable_tracking_order_current">You are carrying an order.\nTracking is obligatory during order drive but it can not start now.\n\nTap each of the following problems to fix it:</string>
+    <string name="dialog_enable_tracking_order_next">You are carrying next order now.\nTracking is obligatory during order drive but it can not start now.\n\nTap each of the following problems to fix it:</string>
+    <string name="dialog_enable_tracking_locactivator_enable">Trackingwill not work now.\n\nTap each of the following problems to fix it:</string>
+    <string name="dialog_enable_tracking_locactivator_disable">When tracking starts again it will not work yet.\n\nTap each of the following problems to fix it:</string>
+    <string name="dialog_enable_tracking_loctracker">SmartLoc needs your location, but it can\'t get it now.\n\nTap each of the following problems to fix it:</string>
+    <string name="dialog_enable_tracking_mainservice">You are carrying an order.\nTracking is obligatory during order drive but it can not start now.\n\nTap each of the following problems to fix it:</string>
+    <string name="dialog_enable_tracking_mainactivity">Tracking is on but it will not work now.\n\nTap each of the following problems to fix it:</string>
+<!--    <string name="dialog_enable_tracking_locactivator">When tracking starts it will not work due to the problems shown below.\n\nTap each of the following problems to fix it:</string>-->
+    <string name="dialog_enable_tracking_all_fixed">All problems fixed.\n\nTracking will work now.</string>
+    <string name="dialog_enable_tracking_button_start_tracking">Keep tracking</string>
+    <string name="dialog_enable_tracking_button_stop_tracking">Stop tracking</string>
+    <!-- .......................................................................... -->
     <string name="dialog_info_zero_curr_orders">You have no current order.</string>
-    <string name="dialog_info_cant_copy_unread_order">To be able to copy coords read the whole order first.</string>
+    <string name="dialog_info_cant_copy_unread_order">To be able to copy coordinates read the whole order first.</string>
     <string name="dialog_problem_camera_permissions">To add new photo you must grant permissions:</string>
     <string name="dialog_button_fix_problem">Fix problem</string>
     <string name="dialog_phone_change">You are changing your phone number.\n\nIf you proceed then you will have to call the office and register new SmartLoc account.</string>
@@ -328,13 +340,6 @@
     <string name="dialog_auth_password">Password</string>
     <string name="dialog_info_auth_in_progres">Smartloc is establishing connection with the server...\n\nYou may close this window - SmartLoc will continue. You can always check status of server connection by tapping server icon in top-right corner of the app.</string>
     <string name="dialog_auth_connected_succesfully">Smartloc has successfully connected to the server.</string>
-    <string name="dialog_enable_tracking_button_start_tracking">Keep tracking</string>
-    <string name="dialog_enable_tracking_button_stop_tracking">Stop tracking</string>
-    <string name="dialog_enable_tracking_you_have_order">You are carrying an order.\nTracking is obligatory during order drive but it can not start now.\n\nTap each of the following problems to fix it:</string>
-    <string name="dialog_enable_tracking_wont_start_until_fix">When tracking starts it will not work due to the problems shown below.\n\nTap each of the following problems to fix it:</string>
-    <string name="dialog_enable_tracking_smartloc_needs_location">SmartLoc needs to get your location, but it can\'t now.\n\nTap each of the following problems to fix it:</string>
-    <string name="dialog_enable_tracking_on_but_doesnt_work">Tracking is on but it will not work now.\n\nTap each of the following problems to fix it:</string>
-    <string name="dialog_enable_tracking_all_fixed">All problems fixed.\n\nTracking will work now.</string>
 
     <!-- NOTIFICATION CHANNELS -->
     <string name="channel_name_requirements">Necessary requirements</string>

@@ -14,6 +14,7 @@ import smartloc.truckphone.features.tracking.controller.LocTracker;
 import smartloc.truckphone.globals.components.taskRunner.LoopTask;
 import smartloc.truckphone.globals.configuration.Config;
 import smartloc.truckphone.globals.dagger.AppGraph;
+import smartloc.truckphone.globals.utils.Util;
 import smartloc.truckphone.globals.utils.UtilsTime;
 import smartloc.truckphone.info.infoForPhoneUser.controller.Info;
 import smartloc.truckphone.info.infoForPhoneUser.controller.Reminders;
@@ -81,15 +82,16 @@ public class MainLoop_remindersTask_Test {
         config = appGraph.config();
         mainStorage = appGraph.mainStorage();
         reqsStorage = appGraph.reqsStorage();
+        Util util = appGraph.util();
 
         dialogsSpy = spy(new SpyDialogs(appStateMock, reqsStorage));
         remindersSpy = spy(new Reminders(appStateMock, dialogsSpy, reqsStorage));
         notificationsSpy = spy(new Notifications(main));
         soundSpy = spy(new Sound(main));
-        infoSpy = spy(new Info(appStateMock, dialogsSpy, notificationsSpy, remindersSpy, soundSpy));
+        infoSpy = spy(new Info(appStateMock, dialogsSpy, notificationsSpy, remindersSpy, soundSpy, util));
         mainLoopSpy = spy(new SpyMainLoop(config, utilsTimeMock, appStateMock, mainStorage,
                 mainLoopEngineMock, locTrackerMock, locActivatorMock, infoSpy, remindersSpy,
-                waitingRoomMock, senderMock));
+                waitingRoomMock, senderMock, util));
 
         remindersTask = mainLoopSpy.getTask(EMainTask.REMINDERS);
         remindersNotificationTask = mainLoopSpy.getTask(EMainTask.REMINDERS_NOTIFICATION);

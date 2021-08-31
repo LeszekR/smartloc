@@ -52,7 +52,7 @@ public class DialogsTest_DialogQueue extends TestBaseDialogs {
 //    /* 1 */ dialogsSpy.dlgAskDoExit();
 //    /* 1 */ dialogsSpy.dlgAskDoNotExit();
 //    /* 1 */ dialogsSpy.dlgLocTrackerStop();
-//    /* 1 */ dialogsSpy.askEnableTracking(true, R.string.dialog_enable_tracking_on_but_doesnt_work, R.string.dialog_enable_tracking_all_fixed);
+//    /* 1 */ dialogsSpy.askEnableTracking(true, R.string.dialog_enable_tracking_mainactivity, R.string.dialog_enable_tracking_all_fixed);
 //    /* 1 */ dialogsSpy.askRodo();
 //
 //    // SCHEDULED AT QUEUE END
@@ -430,11 +430,11 @@ public class DialogsTest_DialogQueue extends TestBaseDialogs {
 
         dialogsSpy.askEnableTracking(
                 false,
-                R.string.dialog_enable_tracking_you_have_order,
+                R.string.dialog_enable_tracking_order_current,
                 R.string.dialog_enable_tracking_all_fixed
         );
 
-        viewWithTextId(R.string.dialog_enable_tracking_you_have_order).check(isShowing());
+        viewWithTextId(R.string.dialog_enable_tracking_order_current).check(isShowing());
         viewWithProblem(PERMISSIONS_ANY_OFF).check(isShowing());
 
         // Other thread fixes the problem

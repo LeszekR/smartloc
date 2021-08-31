@@ -95,14 +95,18 @@ public class Dialogs {
     private final AppState appState;
     private final ReqsStorage reqsStorage;
 
-    /** Only protected for tests */
+    /**
+     * Only protected for tests
+     */
     protected final DialogQueue dialogQueue = new DialogQueue();
 
-    @Setter @Getter private DialogFragBase dialogShowingNow;
+    @Setter
+    @Getter
+    private DialogFragBase dialogShowingNow;
     private String dialogClass;
     private Integer messageFixProblemsId;
     private Integer messageAllFixedId;
-    
+
     // TODO 0: Wątki
     //        -	główny (dialogi)
     //        -	serwis
@@ -217,7 +221,9 @@ public class Dialogs {
             showNextDialog();
     }
 
-    /** <tt>protected</tt> only for test implementation : test.smartloc.truckphone.testImplementations.SpyDialogs */
+    /**
+     * <tt>protected</tt> only for test implementation : test.smartloc.truckphone.testImplementations.SpyDialogs
+     */
     protected void showDialogById(@NotNull String dialogId) {
 
         // This must NOT be moved in createDialog() because it sets the dialogs params which
@@ -242,7 +248,7 @@ public class Dialogs {
         dialog.showDialog();
     }
 
-    public void saveCurrentDialog(@Nullable String dialogId, @Nullable  DialogFragBase dialog) {
+    public void saveCurrentDialog(@Nullable String dialogId, @Nullable DialogFragBase dialog) {
         reqsStorage.setDialogId(dialogId);
         dialogShowingNow = dialog;
     }
@@ -359,9 +365,11 @@ public class Dialogs {
         else if (dialogClass.equals(DialogFrag_Problems_EnableTracking.class.getName())) {
             ((DialogFrag_Problems_EnableTracking) dialog).setMessageFixProblemsId(messageFixProblemsId);
             ((DialogFrag_Problems_EnableTracking) dialog).setMessageAllFixedId(messageAllFixedId);
+        }
 
-
-        } else
+        // EXCLUDE CLASSES INHERITING AFTER DialogFrag_Problems BUT NOT NEEDING ANY INJECTION
+        // THROW IF NOT ONE OF THEM
+        else if (!dialogClass.equals(DialogFrag_Problems_ServerStatus.class.getName()))
             throw MException.get(EProdException.DIALOG_UNKNOWN_INJECTION, dialogClass);
     }
 
@@ -510,8 +518,8 @@ public class Dialogs {
     }
 
     private void scheduleAskEnableTracking(boolean showFirst,
-                                           Integer messageFixProblemsId,
-                                           Integer messageAllFixedId) {
+                                           int messageFixProblemsId,
+                                           int messageAllFixedId) {
         scheduleDialog(
                 showFirst,
                 brothersId_EnableTracking(messageFixProblemsId, messageAllFixedId));
