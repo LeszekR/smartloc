@@ -265,7 +265,7 @@ public class MainLoop extends TaskRunner<Void> {
         //  -	permissions
         //  -	phone
         //  -	server
-        //  -	rodo - jesli odmowa - wysłać info na serwer
+        //  -	rodo - jesli odmowa - wysłać info na serwer bez pozycji (bo odmowa RODO)
         //  scenariusze
         //  -	main loop widoczna
         //          o	sprawdza wszystko i wrzuca do kolejki wszytkie dialogi

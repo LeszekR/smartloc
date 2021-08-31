@@ -75,6 +75,29 @@ task clean(type: Delete) {
     delete rootProject.buildDir
 }
 
+//source:
+// https://developer.android.com/training/testing/espresso/setup
+// To avoid flakiness, we highly recommend that you turn off system animations on the virtual
+// or physical devices used for testing. On your device, under Settings > Developer options,
+// disable the following 3 settings:
+// - Window animation scale
+// - Transition animation scale
+// - Animator duration scale
+
+//source:
+// https://blog.termian.dev/pl/posty/espresso-problemy-z-animacjami/
+//task disableAnimations(type: Exec) {
+//    def adb = "$System.env.ANDROID_HOME/platform-tools/adb"
+//    commandLine "$adb", 'shell', 'settings', 'put', 'global', 'window_animation_scale', '0'
+//    commandLine "$adb", 'shell', 'settings', 'put', 'global', 'transition_animation_scale', '0'
+//    commandLine "$adb", 'shell', 'settings', 'put', 'global', 'animator_duration_scale', '0'
+//}
+//
+//project.gradle.taskGraph.whenReady {
+//    connectedAndroidTest.dependsOn disableAnimations
+//    connectedDevDebugAndroidTest.dependsOn disableAnimations
+//}
+
 // Define versions in a single place.
 // This block encapsulates custom properties and makes them available to all
 // modules in the project.

@@ -35,7 +35,6 @@ import static smartloc.truckphone.main.controller.main.mainLoop.EMainTask.RELEAS
 
 
 /**
- * _________________________________________________________<br><br>
  * MECHANIZM REJESTROWANIA POZYCJI:<br>
  * 1. metoda Main.init()-> LocTracker.startTracking() uruchamia
  * serwis Android, który cyklicznie wywołuje callback LocationTrackerProvider.onLocationChanged()
@@ -103,8 +102,7 @@ public class LocTracker extends TaskRunner<Location> {
 
         isInputNullable = true;
 
-        // Circular dependency
-        // For LocProvider to call runAllTasks(location) callback here
+        // Circular dependency for LocProvider to call runAllTasks(location) callback here
         locProvider.setListener(this);
     }
 

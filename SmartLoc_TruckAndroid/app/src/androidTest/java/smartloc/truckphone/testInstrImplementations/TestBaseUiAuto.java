@@ -67,6 +67,8 @@ public class TestBaseUiAuto {
 
     @Before
     public void setUp() {
+        InstrTestUtils.disableAnimationsOnEmulator();
+
         grantPermissions(
                 Manifest.permission.INTERNET,
                 Manifest.permission.ACCESS_NETWORK_STATE, Manifest.permission.ACCESS_FINE_LOCATION,

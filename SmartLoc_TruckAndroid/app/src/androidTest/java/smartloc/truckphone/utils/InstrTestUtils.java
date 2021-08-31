@@ -2,6 +2,7 @@ package smartloc.truckphone.utils;
 
 import android.app.ActivityManager;
 import android.app.NotificationManager;
+import android.app.UiAutomation;
 import android.content.Context;
 import android.os.RemoteException;
 import android.service.notification.StatusBarNotification;
@@ -76,6 +77,13 @@ public class InstrTestUtils {
     public static final int LAUNCH_TIMEOUT = 2000;
     public static final String PREFERENCES_NAME = "smartloc.truckphone.storage.test";
 
+
+    public static void disableAnimationsOnEmulator() {
+        final UiAutomation uiAutomation = InstrumentationRegistry.getInstrumentation().getUiAutomation();
+        uiAutomation.executeShellCommand("settings put global $WINDOW_ANIMATION_SCALE 0");
+        uiAutomation.executeShellCommand("settings put global $TRANSITION_ANIMATION_SCALE 0");
+        uiAutomation.executeShellCommand("settings put global $ANIMATOR_DURATION_SCALE 0");
+    }
 
     public static void mainThread(@NotNull Runnable runnable) {
         InstrumentationRegistry.getInstrumentation().runOnMainSync(runnable);

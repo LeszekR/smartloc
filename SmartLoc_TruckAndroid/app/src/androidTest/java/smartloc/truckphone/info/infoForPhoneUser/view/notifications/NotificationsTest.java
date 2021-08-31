@@ -118,7 +118,7 @@ public class NotificationsTest extends TestBaseUiAuto {
     @Test
     public void showTapMultipleNotifications() {
 
-        // TU PRZERWAŁEM - test fails
+        // TU PRZERWAŁEM - test fails if run among others, passes when run as single test
 
         notifications.showAskTracking();
         notifications.showNewOrder();

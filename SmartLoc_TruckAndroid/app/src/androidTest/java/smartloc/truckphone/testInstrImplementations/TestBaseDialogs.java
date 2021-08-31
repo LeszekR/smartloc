@@ -23,6 +23,7 @@ import smartloc.truckphone.main.view.ActvMain;
 
 import static android.content.Context.MODE_PRIVATE;
 import static org.mockito.Mockito.reset;
+import static smartloc.truckphone.utils.InstrTestUtils.disableAnimationsOnEmulator;
 
 @FixMethodOrder(MethodSorters.NAME_ASCENDING)
 public class TestBaseDialogs {
@@ -57,6 +58,7 @@ public class TestBaseDialogs {
 
     @Before
     public void setUp() {
+        disableAnimationsOnEmulator();
         appGraph = ((MockMain) Main.getMainContext()).appGraph;
 
         mockMain = (MockMain) appGraph.main();
