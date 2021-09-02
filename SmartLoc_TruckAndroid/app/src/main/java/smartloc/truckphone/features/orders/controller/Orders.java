@@ -15,6 +15,8 @@ import smartloc.truckphone.globals.utils.UtilsTime;
 @Singleton
 public class Orders {
 
+    // TODO 1: extend ViewModel, bind with ActvOrders
+
     private final UtilsTime utilsTime;
     private final OrdersStorage ordersStorage;
 

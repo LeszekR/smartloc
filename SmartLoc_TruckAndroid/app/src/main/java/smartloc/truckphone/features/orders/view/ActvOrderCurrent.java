@@ -21,6 +21,8 @@ import smartloc.truckphone.utils.debugTools.MyLog;
 // TODO 9: - add Dagger scope annotation here and to its dependencies
 public class ActvOrderCurrent extends ActvWebView {
 
+    // TODO 1: introduce with ViewModel here
+
     private static final String LOG_TAG = "ActvOrderCurrent";
 
     @Inject

@@ -212,7 +212,7 @@ public class TaskRunnerMeth_adjustEngineSpeed_Test extends TaskRunnerTestBase {
         // when - new loopInterval different = 2, ProblemArr = null
         noEngineRestart = false;
         problems = new ProblemArr();
-        problems.add(EProblem.NETWORK_LONG_OFF);
+        problems.add(EProblem.NETWORK_OFF);
         problems.add(EProblem.PASSWORD_MISSING);
         expInterval = interval3;
         prepTask(fConfig, false, timeNow + interval1, void_1_unlimit);

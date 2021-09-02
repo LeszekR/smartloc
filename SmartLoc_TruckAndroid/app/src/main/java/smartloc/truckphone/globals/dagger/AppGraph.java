@@ -43,6 +43,7 @@ import smartloc.truckphone.main.controller.requirements.Permissions;
 import smartloc.truckphone.main.model.MainStorage;
 import smartloc.truckphone.main.model.ReqsStorage;
 import smartloc.truckphone.main.view.ActvMain;
+import smartloc.truckphone.main.view.ActvMainViewModel;
 import smartloc.truckphone.netGsmComm.controller.compression.CompressorTools;
 import smartloc.truckphone.netGsmComm.controller.compression.PositionCompareByTime;
 import smartloc.truckphone.netGsmComm.controller.compression.PositionsCompressor;
@@ -156,6 +157,8 @@ public interface AppGraph {
     PositionsCompressor positionsCompressor();
     PositionCompareByTime positionCompareByTime();
     CompressorTools compressorTools();
+
+    ActvMainViewModel acvMainViewModel();
 
     MessagesStorage messagesStorage();
     Messages messages();

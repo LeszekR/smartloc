@@ -135,9 +135,9 @@ public class ProblemFixer {
             case NETWORK_OFF:
                 fix_NETWORK_OFF();
                 break;
-            case NETWORK_LONG_OFF:
-                fix_NETWORK_OFF();
-                break;
+//            case NETWORK_LONG_x_OFF:
+//                fix_NETWORK_OFF();
+//                break;
 
             // TRACKING
             case TRACKING_OFF:

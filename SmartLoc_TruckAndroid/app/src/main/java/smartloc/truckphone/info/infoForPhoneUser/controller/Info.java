@@ -16,6 +16,7 @@ import smartloc.truckphone.info.infoForPhoneUser.view.sounds.Sound;
 import smartloc.truckphone.main.controller.main.AppState;
 import smartloc.truckphone.main.controller.main.mainLoop.MainLoop;
 import smartloc.truckphone.main.view.ActvMain;
+import smartloc.truckphone.main.view.ActvMainViewModel;
 
 @Singleton
 public class Info {
@@ -31,6 +32,8 @@ public class Info {
 
     @Setter MainLoop mainLoop;
 
+    private final ActvMainViewModel actvMainViewModel;
+
 
     public Info(
             @NotNull AppState appState,
@@ -38,7 +41,8 @@ public class Info {
             @NotNull Notifications notifications,
             @NotNull Reminders reminders,
             @NotNull Sound sound,
-            @NotNull Util util) {
+            @NotNull Util util,
+            @NotNull ActvMainViewModel actvMainViewModel) {
 
         this.appState = appState;
         this.dialogs = dialogs;
@@ -46,6 +50,7 @@ public class Info {
         this.reminders = reminders;
         this.sound = sound;
         this.util = util;
+        this.actvMainViewModel = actvMainViewModel;
     }
 
     // TODO 1: replace all calls to Info with external-thread subscription to Observer
@@ -355,8 +360,9 @@ public class Info {
     }
 
     public void updateButtonTracking() {
-        if (appState.isMainActvVisible())
-            ((ActvMain) appState.getCurrActivity()).updateButtonTracking();
+        actvMainViewModel.updateButtonTracking();
+//        if (appState.isMainActvVisible())
+//            ((ActvMain) appState.getCurrActivity()).updateButtonTracking();
     }
 
 

@@ -42,6 +42,7 @@ import smartloc.truckphone.main.controller.main.mainLoop.MainLoopEngine;
 import smartloc.truckphone.main.controller.requirements.Permissions;
 import smartloc.truckphone.main.model.MainStorage;
 import smartloc.truckphone.main.model.ReqsStorage;
+import smartloc.truckphone.main.view.ActvMainViewModel;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.Sender;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerMailbox;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerPositioned;
@@ -81,6 +82,15 @@ public class AppModule {
     GoogleApiAvailability provideGoogleApiAvailability(@NonNull Main main) {
         return GoogleApiAvailability.getInstance();
     }
+
+    @Singleton
+    @Provides
+    protected ActvMainViewModel provideActvMainViewModel () {
+        return new ActvMainViewModel ();
+    }
+//    protected ActvMainViewModel provideActvMainViewModel (@NotNull AppState appState) {
+//        return new ActvMainViewModel (appState);
+//    }
 
     @Singleton
     @Provides
@@ -228,7 +238,8 @@ public class AppModule {
             @NotNull Notifications notifications,
             @NotNull Reminders reminders,
             @NotNull Sound sound,
-            @NotNull Util util) {
-        return new Info(appState, dialogs, notifications, reminders, sound, util);
+            @NotNull Util util,
+            @NotNull ActvMainViewModel actvMainViewModel) {
+        return new Info(appState, dialogs, notifications, reminders, sound, util, actvMainViewModel);
     }
 }

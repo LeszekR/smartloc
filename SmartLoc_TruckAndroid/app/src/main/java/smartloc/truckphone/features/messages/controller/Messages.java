@@ -27,6 +27,8 @@ import smartloc.truckphone.utils.debugTools.MyLog;
 @Singleton
 public class Messages {
 
+    // TODO 1: extend ViewModel, bind with ActvMessages
+
     private final String TAG = getClass().getSimpleName();
 
     private final MessagesStorage messagesStorage;

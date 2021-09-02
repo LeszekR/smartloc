@@ -10,6 +10,9 @@ import smartloc.truckphone.utils.debugTools.MyLog;
 
 
 public class ActvDrivingStyle extends BaseActivity {
+
+    // TODO 9: introduce with ViewModel here
+
     //Constants
     private static final String LOG_TAG = "ActvDrivingStyle";
 

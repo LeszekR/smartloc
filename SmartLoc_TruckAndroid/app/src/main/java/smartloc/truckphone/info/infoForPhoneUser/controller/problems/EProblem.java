@@ -142,10 +142,10 @@ public enum EProblem {
             R.string.problem_network_off_notif_text,
             CHANNEL_ID_REQUIREMENTS),
 
-    NETWORK_LONG_OFF(
-            R.string.problem_network_long_off_dialog,
-            R.string.problem_network_long_off_remind,
-            R.id.notif_ask_requirements),
+//    NETWORK_LONG_x_OFF(
+//            R.string.problem_network_long_off_dialog,
+//            R.string.problem_network_long_off_remind,
+//            R.id.notif_ask_requirements),
 
     SERVER_OUT(
             null, // (dialogTxt is created by DIALOGS.dlgInfoServerStatus),
@@ -279,7 +279,8 @@ public enum EProblem {
             PERMISSION_CAMERA_OFF,
             PERMISSIONS_ANY_OFF,
 
-            NETWORK_LONG_OFF,
+            NETWORK_OFF,
+//            NETWORK_LONG_x_OFF,
             GOOGLE_MISSING,
             GOOGLE_OFF,
             FIREBASE_MISSING,
@@ -343,14 +344,14 @@ public enum EProblem {
                 RODO_DENIED, RODO_MISSING,
                 PHONE_MISSING,
                 FIREBASE_MISSING,
-                NETWORK_LONG_OFF, SIGNAL_LOST,
+                NETWORK_OFF, SIGNAL_LOST,
                 HTTP_CONN_TIMEOUT, HTTP_SERV_NOT_FOUND,
                 SERV_INTERNAL_ERR, SERV_PHONE_UNKNOWN_TO_SERVER, SERV_ACTIVATE_WINDOW_EXPIRED);
 
         FIREBASE_MISSING.setHidingParents(
                 PERMISSION_NET_OFF,
                 PHONE_MISSING,
-                NETWORK_LONG_OFF,
+                NETWORK_OFF,
                 SIGNAL_LOST,
                 GOOGLE_MISSING,
                 GOOGLE_OFF
@@ -362,7 +363,7 @@ public enum EProblem {
 
         // CONNECTION
         // ...........................................................
-        SIGNAL_LOST.setHidingParents(PERMISSION_NET_OFF, NETWORK_LONG_OFF);
+        SIGNAL_LOST.setHidingParents(PERMISSION_NET_OFF, NETWORK_OFF);
         HTTP_CONN_TIMEOUT.setHidingParents(SIGNAL_LOST);
         HTTP_SERV_NOT_FOUND.setHidingParents(SIGNAL_LOST);
         SERV_INTERNAL_ERR.setHidingParents(SIGNAL_LOST);
@@ -375,7 +376,7 @@ public enum EProblem {
         // ...........................................................
         GOOGLE_MISSING.setHidingParents(
                 PERMISSION_NET_OFF,
-                NETWORK_LONG_OFF,
+                NETWORK_OFF,
                 SIGNAL_LOST);
 
         GOOGLE_OFF.setHidingParents(GOOGLE_MISSING);

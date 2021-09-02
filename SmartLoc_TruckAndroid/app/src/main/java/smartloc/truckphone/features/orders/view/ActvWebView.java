@@ -19,6 +19,8 @@ import smartloc.truckphone.globals.utils.GlobalJavascriptInterface;
 
 public abstract class ActvWebView extends BaseActivity {
 
+    // TODO 1: introduce with ViewModel here
+
     //Data
     private static Animation fadeInAnimation;
     private String previousWebViewContents;

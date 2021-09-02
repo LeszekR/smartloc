@@ -17,6 +17,8 @@ import smartloc.truckphone.globals.utils.Util;
 
 public class ActvMessagesQuick extends BaseActivity {
 
+    // TODO 1: introduce with ViewModel here
+
     //Constants
     private static final String LOG_TAG = "ActvMessagesQuick";
 

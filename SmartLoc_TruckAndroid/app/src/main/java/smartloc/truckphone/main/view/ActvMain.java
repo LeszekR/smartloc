@@ -13,6 +13,7 @@ import org.jetbrains.annotations.Nullable;
 import javax.inject.Inject;
 
 import androidx.core.content.ContextCompat;
+import androidx.lifecycle.ViewModelProvider;
 import smartloc.truckphone.R;
 import smartloc.truckphone.features.drivingStyle.view.ActvDrivingStyle;
 import smartloc.truckphone.features.messages.controller.MessageUIUtility;
@@ -20,6 +21,7 @@ import smartloc.truckphone.features.messages.view.ActvMessagesQuick;
 import smartloc.truckphone.features.orders.view.ActvOrderCurrent;
 import smartloc.truckphone.features.orders.view.ActvOrdersAll;
 import smartloc.truckphone.features.tracking.controller.LocActivator;
+import smartloc.truckphone.globals.components.model.ActvButtonTextColor;
 import smartloc.truckphone.globals.components.activityComponents.BaseActivity;
 import smartloc.truckphone.globals.utils.EPhoneSettings;
 import smartloc.truckphone.globals.utils.Util;
@@ -64,15 +66,24 @@ public class ActvMain extends BaseActivity {
         ((Main) getApplicationContext()).appGraph.inject(this);
         super.onCreate(savedInstanceState);
         locActivator.setActvMain(this);
-        addDebugButton();
         intent = getIntent();
+        addDebugButtonIfShould();
+        observeViewModel();
+    }
+
+    private void observeViewModel() {
+        ActvMainViewModel viewModel = new ViewModelProvider(this).get(ActvMainViewModel.class);
+        viewModel.getLiveDataButTracking().observe(this, liveData ->
+                setButtonTextAndColor(
+                        findViewById(R.id.button_tracking),
+                        liveData));
     }
 
     @Override
     public void onResume() {
         super.onResume();
         runIntentAction();
-        updateButtonTracking();
+//        updateButtonTracking();
         updateButtonServer(false);
         // TODO 1: uncomment when appState hasNewMessage() and hasNewOrder() are implemented
 //        updateButtonMessages();
@@ -174,6 +185,7 @@ public class ActvMain extends BaseActivity {
     // ****************************8
     // TODO 1: remove after creating test for ActvMain.updateButtonServer()
     private boolean serverOk;
+
     // ****************************
     public void buttonServerOnClick(View view) {
         // TODO 1: replace after manual test with call to appState.getServerStatus() and setting
@@ -189,24 +201,28 @@ public class ActvMain extends BaseActivity {
 
     // PUBLIC
     //==============================================================================================
-    public void updateButtonTracking() {
-        final Button trackingButton = findViewById(R.id.button_tracking);
-
-        if (!appState.isTrackingOn())
-            setButtonTextAndColor(trackingButton,
-                    R.string.button_main_tracking_enable,
-                    R.color.background_button_main_alarm);
-
-        else if (!appState.isGpsOn() && appState.isNetAvailable())
-            setButtonTextAndColor(trackingButton,
-                    R.string.button_tracking_disable,
-                    R.color.background_button_main_warning);
-
-        else
-            setButtonTextAndColor(trackingButton,
-                    R.string.button_tracking_disable,
-                    R.color.background_button_main_ok);
-    }
+//    public void updateButtonTracking(@NotNull Button button, int textId, int colorId) {
+//        final Button trackingButton = findViewById(R.id.button_tracking);
+//        setButtonTextAndColor(trackingButton, textId, colorId);
+//    }
+//    public void updateButtonTracking() {
+//        final Button trackingButton = findViewById(R.id.button_tracking);
+//
+//        if (!appState.isTrackingOn())
+//            setButtonTextAndColor(trackingButton,
+//                    R.string.button_main_tracking_enable,
+//                    R.color.background_button_main_alarm);
+//
+//        else if (!appState.isGpsOn() && appState.isNetAvailable())
+//            setButtonTextAndColor(trackingButton,
+//                    R.string.button_tracking_disable,
+//                    R.color.background_button_main_warning);
+//
+//        else
+//            setButtonTextAndColor(trackingButton,
+//                    R.string.button_tracking_disable,
+//                    R.color.background_button_main_ok);
+//    }
 
     public void updateButtonMessages() {
         // TODO 0: TEST updateButtonMessages()
@@ -267,6 +283,11 @@ public class ActvMain extends BaseActivity {
         setButtonColor(button, colorId);
     }
 
+    private void setButtonTextAndColor(@NotNull Button button, @NotNull ActvButtonTextColor actvButtonTextColor) {
+        button.setText(actvButtonTextColor.getTextId());
+        setButtonColor(button, actvButtonTextColor.getColorId());
+    }
+
     private void setButtonColor(@NotNull ImageButton button, @Nullable Integer colorId) {
         if (colorId != null)
             button.getBackground().setColorFilter(
@@ -294,7 +315,7 @@ public class ActvMain extends BaseActivity {
             info.askLocTrackerStart();
     }
 
-    private void addDebugButton() {
+    private void addDebugButtonIfShould() {
         if (!debugSettings.ADD_DEBUG_BUTTON)
             return;
 

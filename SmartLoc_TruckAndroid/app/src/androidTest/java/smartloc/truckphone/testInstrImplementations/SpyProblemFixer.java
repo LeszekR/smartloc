@@ -238,7 +238,7 @@ public class SpyProblemFixer extends ProblemFixer {
         if (useRealMethods)
             super.fix_NETWORK_OFF();
         else
-            spyAppState.killProblem(EProblem.NETWORK_LONG_OFF);
+            spyAppState.killProblem(EProblem.NETWORK_OFF);
     }
 
 

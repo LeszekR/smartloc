@@ -40,6 +40,7 @@ import smartloc.truckphone.main.controller.main.mainLoop.MainLoopEngine;
 import smartloc.truckphone.main.controller.requirements.Permissions;
 import smartloc.truckphone.main.model.MainStorage;
 import smartloc.truckphone.main.model.ReqsStorage;
+import smartloc.truckphone.main.view.ActvMainViewModel;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.Sender;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerMailbox;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerPositioned;
@@ -50,6 +51,16 @@ import smartloc.truckphone.utils.debugTools.DebugSettings;
 import static org.mockito.Mockito.spy;
 
 public class TestAppModule extends AppModule {
+
+    @Override
+    @Singleton
+    @Provides
+    protected ActvMainViewModel provideActvMainViewModel() {
+        return spy(new ActvMainViewModel());
+    }
+//    protected ActvMainViewModel provideActvMainViewModel(@NotNull AppState appState) {
+//        return spy(new ActvMainViewModel(appState));
+//    }
 
     @Override
     @Singleton
@@ -214,8 +225,9 @@ public class TestAppModule extends AppModule {
             @NotNull Notifications notifications,
             @NotNull Reminders reminders,
             @NotNull Sound sound,
-            @NotNull Util util) {
+            @NotNull Util util,
+            @NotNull ActvMainViewModel actvMainViewModel) {
 
-        return spy(new Info(appState, dialogs, notifications, reminders, sound, util));
+        return spy(new Info(appState, dialogs, notifications, reminders, sound, util, actvMainViewModel));
     }
 }
