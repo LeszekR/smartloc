@@ -79,10 +79,23 @@ public class InstrTestUtils {
 
 
     public static void disableAnimationsOnEmulator() {
+        //source:
+        // https://developer.android.com/training/testing/espresso/setup
+        // To avoid flakiness, we highly recommend that you turn off system animations on the virtual
+        // or physical devices used for testing. On your device, under Settings > Developer options,
+        // disable the following 3 settings:
+        // - Window animation scale
+        // - Transition animation scale
+        // - Animator duration scale
+
         final UiAutomation uiAutomation = InstrumentationRegistry.getInstrumentation().getUiAutomation();
         uiAutomation.executeShellCommand("settings put global $WINDOW_ANIMATION_SCALE 0");
         uiAutomation.executeShellCommand("settings put global $TRANSITION_ANIMATION_SCALE 0");
         uiAutomation.executeShellCommand("settings put global $ANIMATOR_DURATION_SCALE 0");
+
+        uiAutomation.executeShellCommand("settings put global window_animation_scale 0");
+        uiAutomation.executeShellCommand("settings put global transition_animation_scale 0");
+        uiAutomation.executeShellCommand("settings put global animator_duration_scale 0");
     }
 
     public static void mainThread(@NotNull Runnable runnable) {

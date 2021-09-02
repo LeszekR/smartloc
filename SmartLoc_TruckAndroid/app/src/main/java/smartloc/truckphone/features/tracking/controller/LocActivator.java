@@ -127,7 +127,7 @@ public class LocActivator {
 ////                // update tracking state_list_button_main
 ////                BaseActivity currentActivity = BaseActivity.getCurrentActivity();
 ////                if (currentActivity instanceof ActvMain)
-////                    ((ActvMain)currentActivity).updateTrackingButton();
+////                    ((ActvMain)currentActivity).updateButtonTracking();
 //            }
 //        }
 //    }
@@ -219,7 +219,7 @@ public class LocActivator {
 
         final Task<LocationSettingsResponse> task = client.checkLocationSettings(request);
 
-        // TODO 2: test this:
+        // TODO 3: test this:
         //  - toggle GPS changes color of ActvMain toggle-tracking button
         //  - with some dialog in dialogQueue the dialog is shown immediately after askGpsOn dialog
         task.addOnSuccessListener(

@@ -55,7 +55,7 @@ public class DialogFrag_LocTrackerStart extends DialogFragBaseLocTracker {
 
         locActivator.enableTracking(null);
 
-        // TODO 2: make sure the event should not be sent by LocActivator
+        // TODO 3: make sure the event should not be sent by LocActivator
 //        eventReport.sendEventPosition(EEventReport.TRACKING_ON);
     }
 

@@ -72,11 +72,11 @@ public class ActvMain extends BaseActivity {
     public void onResume() {
         super.onResume();
         runIntentAction();
-        updateTrackingButton();
-        updateServerButton(false);
-        // TODO 0: uncomment when appState hasNewMessage() and hasNewOrder() are implemented
-//        updateMessagesButton();
-//        updateOrdersAllButton();
+        updateButtonTracking();
+        updateButtonServer(false);
+        // TODO 1: uncomment when appState hasNewMessage() and hasNewOrder() are implemented
+//        updateButtonMessages();
+//        updateButtonOrdersAll();
     }
 
     /**
@@ -171,10 +171,25 @@ public class ActvMain extends BaseActivity {
         info.askDoExit();
     }
 
+    // ****************************8
+    // TODO 1: remove after creating test for ActvMain.updateButtonServer()
+    private boolean serverOk;
+    // ****************************
+    public void buttonServerOnClick(View view) {
+        // TODO 1: replace after manual test with call to appState.getServerStatus() and setting
+        //  color of server-button to red-yellow-green
+        serverOk = !serverOk;
+        updateButtonServer(serverOk);
+
+        // TODO 9:
+        //  - set color of server-button to red-yellow-green for : OUT, SMS_ONLY, HTTLP_OK
+        //  - add dialog asking to enable net if server is on sms only
+    }
+
 
     // PUBLIC
     //==============================================================================================
-    public void updateTrackingButton() {
+    public void updateButtonTracking() {
         final Button trackingButton = findViewById(R.id.button_tracking);
 
         if (!appState.isTrackingOn())
@@ -193,7 +208,8 @@ public class ActvMain extends BaseActivity {
                     R.color.background_button_main_ok);
     }
 
-    public void updateMessagesButton() {
+    public void updateButtonMessages() {
+        // TODO 0: TEST updateButtonMessages()
         final Button messagesButton = findViewById(R.id.button_messages_main);
 
         if (appState.hasNewMsg())
@@ -206,7 +222,8 @@ public class ActvMain extends BaseActivity {
                     R.color.background_button_main_ok);
     }
 
-    public void updateOrdersAllButton() {
+    public void updateButtonOrdersAll() {
+        // TODO 0: TEST updateButtonOrdersAll()
         final Button ordersButton = findViewById(R.id.button_all_orders);
 
         if (appState.hasNewMsg())
@@ -219,16 +236,8 @@ public class ActvMain extends BaseActivity {
                     R.color.background_button_main_ok);
     }
 
-    // ****************************8
-    // TODO 0: remove after manual test
-    private boolean serverOk;
-    public void buttonServerOnClick(View view) {
-        serverOk = !serverOk;
-        ((ActvMain) appState.getCurrActivity()).updateServerButton(serverOk);
-    }
-    // ****************************
-
-    public void updateServerButton(boolean serverOk) {
+    public void updateButtonServer(boolean serverOk) {
+        // TODO 0: TEST updateButtonServer()
         final ImageButton serverButton = findViewById(R.id.but_server);
 
         if (serverOk)

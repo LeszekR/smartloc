@@ -132,8 +132,7 @@ public class TestAppModule extends AppModule {
     @Override
     @Singleton
     @Provides
-    protected LocTracker provideLocTracker(@NonNull Main main,
-                                           @NonNull Config config,
+    protected LocTracker provideLocTracker(@NonNull Config config,
                                            @NotNull UtilsTime utilsTime,
                                            @NonNull AppState appState,
                                            @NonNull LocStorage locStorage,
@@ -144,7 +143,7 @@ public class TestAppModule extends AppModule {
                                            @NonNull Info info) {
 
         LocTracker locTracker = spy(new LocTracker(
-                main, config, utilsTime, appState, locStorage, locProvider,
+                config, utilsTime, appState, locStorage, locProvider,
                 positionFactory, schedulerMailbox, waitingRoom, info));
 
         locProvider.setListener(locTracker);

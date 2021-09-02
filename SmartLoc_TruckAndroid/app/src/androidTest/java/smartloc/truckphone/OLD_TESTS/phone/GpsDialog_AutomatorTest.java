@@ -88,7 +88,7 @@ public class GpsDialog_AutomatorTest {
     @Ignore("Restore or remove when app is fully implemented and MainLoop works")
     @Test
     public void shouldShowGpsDialogOnlyOnce() {
-        // TODO 1: restore or remove the test once app full functionality is implemented
+        // TODO 3: restore or remove the test once app full functionality is implemented
         List<UiObject2> objects;
 
         // Check if GPS dialog is displayed
@@ -116,7 +116,7 @@ public class GpsDialog_AutomatorTest {
     @Ignore("Restore or remove when app is fully implemented and MainLoop works")
     @Test
     public void shouldShowDialogIfGpsWasNotEnabledByUserInSettingPane() {
-        // TODO 1: restore the test once app full functionality is implemented
+        // TODO 3: restore the test once app full functionality is implemented
         List<UiObject2> objects;
 
         objects = device.findObjects(By.text(InstrumentationRegistry.getTargetContext().getString(R.string.gps_ok_button_text)));
@@ -136,7 +136,7 @@ public class GpsDialog_AutomatorTest {
     @Ignore("Restore or remove when app is fully implemented and MainLoop works")
     @Test
     public void shouldNotShowDialogIfGpsWasEnabledByUserInSettingsPane() throws UiObjectNotFoundException {
-        // TODO 1: restore the test once app full functionality is implemented
+        // TODO 3: restore the test once app full functionality is implemented
         List<UiObject2> objects;
 
         objects = device.findObjects(By.text(InstrumentationRegistry.getTargetContext().getString(R.string.gps_ok_button_text)));

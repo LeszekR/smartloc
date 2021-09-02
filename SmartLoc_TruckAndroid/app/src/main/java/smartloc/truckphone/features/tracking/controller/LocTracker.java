@@ -4,12 +4,12 @@ import android.location.Location;
 
 import org.jetbrains.annotations.NotNull;
 
-import javax.inject.Inject;
 import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import lombok.Setter;
+import smartloc.truckphone.R;
 import smartloc.truckphone.features.tracking.controller.locProvider.LocProvider;
 import smartloc.truckphone.features.tracking.model.LocStorage;
 import smartloc.truckphone.features.tracking.model.Position;
@@ -20,13 +20,11 @@ import smartloc.truckphone.globals.configuration.Config;
 import smartloc.truckphone.globals.utils.UtilsTime;
 import smartloc.truckphone.info.infoForPhoneUser.controller.Info;
 import smartloc.truckphone.main.controller.main.AppState;
-import smartloc.truckphone.main.controller.main.Main;
 import smartloc.truckphone.main.controller.main.mainLoop.EMainTask;
 import smartloc.truckphone.main.controller.main.mainLoop.MainLoop;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.Sender;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerMailbox;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerPositionedWaitingRoom;
-import smartloc.truckphone.R;
 import smartloc.truckphone.utils.debugTools.MyLog;
 
 import static smartloc.truckphone.info.infoForPhoneUser.controller.Info.EShowAskEnableTracking.DIALOG_ALWAYS;
@@ -57,7 +55,6 @@ public class LocTracker extends TaskRunner<Location> {
 
     private final String TAG = "LocTracker";
 
-    private final Main main;
     private final AppState appState;
     private final LocStorage locStorage;
     private final LocProvider locProvider;
@@ -65,7 +62,6 @@ public class LocTracker extends TaskRunner<Location> {
     private final SchedulerMailbox schedulerMailbox;
     private final SchedulerPositionedWaitingRoom waitingRoom;
     private final Info info;
-//    @Setter private Info info;
 
     @Setter
     private MainLoop mainLoop;
@@ -75,9 +71,8 @@ public class LocTracker extends TaskRunner<Location> {
 
     // CONSTRUCTOR
     //==============================================================================================
-    @Inject
+//    @Inject
     public LocTracker(
-            @NonNull Main main,
             @NonNull Config config,
             @NotNull UtilsTime utilsTime,
             @NonNull AppState appState,
@@ -90,7 +85,6 @@ public class LocTracker extends TaskRunner<Location> {
 
         super(config, locStorage, utilsTime, locProvider, waitingRoom);
 
-        this.main = main;
         this.config = config;
         this.appState = appState;
         this.locProvider = locProvider;
@@ -138,6 +132,8 @@ public class LocTracker extends TaskRunner<Location> {
     }
 
     private ProblemArr checkProblemsWithDialog(boolean showDialog) {
+        // checkProblems is abstrac TaskRunner.checkProblems() implementation - therefore we
+        // cannot pass showProblesDialog as argument here
         showProblemsDialog = DIALOG_ALWAYS;
         ProblemArr problems = checkProblems();
         showProblemsDialog = DIALOG_NEVER;

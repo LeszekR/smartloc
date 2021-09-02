@@ -12,6 +12,8 @@ import smartloc.truckphone.utils.EInstrTestException;
         "Once you find a way of testing quit/kill the app without crash - finish the tests.")
 public class TaskRunnerFunc_nReps_UiAuto_Test {
 
+    // TODO 2: UiAutomator TaskRunner tests - up till noww this seemed impossible to test since this
+    //  action kills the app - UIAutomator cannot cope with this situation.
 
     private final String TAG = getClass().getSimpleName();
 
@@ -29,8 +31,6 @@ public class TaskRunnerFunc_nReps_UiAuto_Test {
     // 2 - task runs sooner than its interval
     // 3 - task runs its last rep and gets disabled
     // x - task is disabled
-
-    // TODO 1: UiAutomator TaskRunner tests
 
 
     // TASK WITH NREPS RUNS ONLY NREPS

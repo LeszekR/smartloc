@@ -107,7 +107,7 @@ public class Dialogs {
     private Integer messageFixProblemsId;
     private Integer messageAllFixedId;
 
-    // TODO 0: Wątki
+    // TODO 1: Wątki
     //        -	główny (dialogi)
     //        -	serwis
     //        -	TimerTask

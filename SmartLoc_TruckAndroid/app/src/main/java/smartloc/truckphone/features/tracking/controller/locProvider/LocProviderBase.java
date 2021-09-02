@@ -39,7 +39,7 @@ abstract class LocProviderBase implements LocationListener {
     @Nullable private Location lastLocation = null;
 
 
-    // TODO 1: implement test wyrzucić po testach
+    // TODO 2: implement test wyrzucić po testach
     private Location testLoc;
 
 

@@ -61,6 +61,7 @@ import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EPro
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.HTTP_CONN_TIMEOUT;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.HTTP_SERV_NOT_FOUND;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.NETWORK_LONG_OFF;
+import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.NETWORK_OFF;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.ORDER_ON_TRACKING_OFF;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.PASSWORD_MISSING;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.PERMISSIONS_ANY_OFF;
@@ -245,7 +246,8 @@ public class AppState {
     };
     private final EProblem[] REQUIREMENTS_SERVER_HTTP = {
             PERMISSION_NET_OFF,
-            NETWORK_LONG_OFF,
+            NETWORK_OFF,
+//            NETWORK_LONG_OFF,
             HTTP_CONN_TIMEOUT,
             HTTP_SERV_NOT_FOUND,
             SERV_INTERNAL_ERR,
@@ -528,40 +530,10 @@ public class AppState {
 
 
     /**
-     * SHOULD SHOW DIALOG
-     */
-    // =============================================================================================
-    public boolean shouldShowDialog(Enum<?> dialogType, boolean currState, boolean forceShow) {
-        //     if currState = true
-        //         dialogStates [dialogType] = true;
-        //     showFragment = false;
-        //     else if oldState = true
-        //         dialogStates [dialogType] = false;
-        //     showFragment = true;
-        //     if showFragment = true || forceShow
-        //         showFragment = false;
-        //     return true;
-        //     return false;
-        throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
-    }
-
-
-    /**
-     * FIREBASE AUTHENTICATION STATUS
-     */
-    // =============================================================================================
-    public boolean isAuthStatusShowing() {
-        //     … is dialog dlgInfoAuthStatus visible;
-        throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
-    }
-
-
-    /**
      * SERVER STATUS
      */
     // =============================================================================================
     public boolean isServerLongOut() {
-        //     return STORAGE.getTimeServerLost > Config.SERVER_LOST_LONG_MS;
         final Long timeServerLost = reqsStorage.getTimeServerLost();
 
         if (timeServerLost == null)
@@ -571,10 +543,9 @@ public class AppState {
     }
 
     public EServerStatus getServerStatus() {
-        return defServerStatus(checkForServer());
-    }
-
-    private EServerStatus defServerStatus(ProblemArr problemArr) {
+        ProblemArr problemArr = checkForServer();
+        if (problemArr == null || problemArr.isEmpty())
+            return HTTP_OK;
         if (problemArr.containsAny(REQUIREMENTS_SERVER_COMMON))
             return OUT;
         else if (problemArr.containsNone(REQUIREMENTS_SERVER_HTTP))
@@ -624,22 +595,13 @@ public class AppState {
         throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
     }
 
-    public boolean hasStatusIcon(int type) {
-        //     … return ANDROID.andrHasStatusIcon (type) …;
-        throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
-    }
-
-    public boolean hasNotification(int type) {
-        //     … return ANDROID.andrHasNotification (type) …;
-        throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
-    }
-
 
     /**
      * MESSAGES
      */
     // =============================================================================================
     public boolean hasNewMsg() {
+        // Check in storage?
         throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
     }
 
@@ -649,6 +611,7 @@ public class AppState {
      */
     // =============================================================================================
     public boolean hasNewOrder() {
+        // Check in storage?
         throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
     }
 
@@ -704,15 +667,12 @@ public class AppState {
                 || locStorage.isWaitingForFreshLoc();
     }
 
-    // DOMINIK ...............................
-    // TODO 9: verify if still needed and where - refactor if not
     public boolean hasFreshLocationRequest() {
         for (PacketToServer packet : locStorage.getPacketsWaitingForPosition())
             if (packet.getEPacketToServer().equals(POSITION_REPORT))
                 return true;
         return false;
     }
-    // DOMINIK ...............................
 
 
     /**
@@ -759,7 +719,7 @@ public class AppState {
     }
 
     // DOMINIK .................................
-    // TODO 9:  USE IT wherever net is required (or make sure checking for roaming is NOT required or)
+    // TODO 9:  remove or USE IT wherever net is required (or make sure checking for roaming is NOT required or)
     public boolean isRoamingEnabled(final Context context) {
         try {
             if (Build.VERSION.SDK_INT < 17)
@@ -770,7 +730,7 @@ public class AppState {
         }
     }
 
-    // TODO 9:  USE IT wherever net is required (or make sure checking for roaming is NOT required or)
+    // TODO 9:  remove or USE IT wherever net is required (or make sure checking for roaming is NOT required or)
     public boolean isNetworkConnected() {
         NetworkInfo netInfo = connectivityManager.getActiveNetworkInfo();
         return netInfo != null && netInfo.isConnected();
@@ -783,14 +743,9 @@ public class AppState {
 
 
     /**
-     * DIALOG'S REQUIREMENTS
+     * APP VISIBILITY
      */
     // =============================================================================================
-    public boolean shouldShowReminder() {
-        //     return STORAGE.getTimeForReminder != null& STORAGE.getTimeForReminder <= now();
-        throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
-    }
-
     public FragmentActivity getCurrActivity() {
         return visibilityChecker.getActivity();
     }
@@ -916,20 +871,4 @@ public class AppState {
         long interval = mainStorage.readInterval(makeStorageId_interval(EMainTask.CHECK_REQUIREMENTS), defaultVal);
         return interval < defaultVal;
     }
-
-//
-//    //TOOLS
-//    // ============================================================================================
-//    // public static for tests
-//    public static final Comparator<EProblem> problemSorter = new Comparator<EProblem>() {
-//        @Override
-//        public int compare(EProblem a, EProblem b) {
-//            if (a.getSortOrder() == b.getSortOrder())
-//                throw new RuntimeException(
-//                        "EProblem must have unique sortOrder for every item, now it has: " +
-//                                a.name() + ": " + a.getSortOrder() + ", " + b.name() + ": " + b.getSortOrder()
-//                );
-//            return a.getSortOrder() > b.getSortOrder() ? 1 : -1;
-//        }
-//    };
 }

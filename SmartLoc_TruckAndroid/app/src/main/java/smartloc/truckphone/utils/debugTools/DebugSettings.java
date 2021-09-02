@@ -31,8 +31,8 @@ public class DebugSettings {
 
     // not final FOR TESTS and ActvDebug to access and set it
     // ...........................................................
-    public static boolean DEBUG_SESSION = false;
-    public static boolean NO_PROBLEMS;      // this is set from storage in init
+    public static boolean DEBUG_SESSION = false;    // must be here - or prod app will follow debug settings
+    public static boolean NO_PROBLEMS;              // this is set from storage in init
     public static long SERVER_LONG_OUT;
 
 

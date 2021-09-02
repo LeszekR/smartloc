@@ -12,16 +12,11 @@ public class EventReport {
     private final SchedulerPositioned schedulerPositioned;
 
 
-//    @Inject
     public EventReport(
             @NonNull SchedulerPositioned schedulerPositioned,
             @NonNull LocTracker locTracker) {
 
         this.schedulerPositioned = schedulerPositioned;
-
-        // This creates circular dependency.
-        // It is necessary for LocTracker to report its switching off.
-//        locTracker.setEventReport(this);
     }
 
 

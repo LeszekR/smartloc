@@ -13,7 +13,7 @@ import smartloc.truckphone.unitTestTools.EUnitTestException;
 @FixMethodOrder(MethodSorters.NAME_ASCENDING)
 public class LocTrackerFunc_ShowInfo_Test {
 
-    // TODO 1: implement test
+    // TODO 0: implement test
 
     private final String TAG = getClass().getSimpleName();
 

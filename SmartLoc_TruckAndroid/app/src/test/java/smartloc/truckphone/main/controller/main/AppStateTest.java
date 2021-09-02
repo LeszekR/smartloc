@@ -12,6 +12,7 @@ import android.telephony.TelephonyManager;
 import com.google.android.gms.common.ConnectionResult;
 import com.google.android.gms.common.GoogleApiAvailability;
 
+import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.junit.Before;
 import org.junit.FixMethodOrder;
@@ -46,6 +47,7 @@ import smartloc.truckphone.globals.configuration.Config;
 import smartloc.truckphone.globals.utils.Util;
 import smartloc.truckphone.globals.utils.UtilsTime;
 import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
+import smartloc.truckphone.info.infoForPhoneUser.model.EServerStatus;
 import smartloc.truckphone.main.controller.main.mainLoop.EMainTask;
 import smartloc.truckphone.main.controller.requirements.EServerErr;
 import smartloc.truckphone.main.controller.requirements.Permissions;
@@ -64,6 +66,7 @@ import static androidx.test.core.app.ApplicationProvider.getApplicationContext;
 import static com.google.android.gms.common.ConnectionResult.SERVICE_DISABLED;
 import static com.google.android.gms.common.ConnectionResult.SERVICE_MISSING;
 import static com.google.android.gms.common.ConnectionResult.SUCCESS;
+import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
@@ -76,12 +79,20 @@ import static org.mockito.Mockito.spy;
 import static org.robolectric.Shadows.shadowOf;
 import static org.robolectric.shadow.api.Shadow.extract;
 import static smartloc.truckphone.globals.components.taskRunner.TaskRunnerStorage.makeStorageId_interval;
+import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.GOOGLE_MISSING;
+import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.NETWORK_OFF;
+import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.PERMISSION_NET_OFF;
+import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.PERMISSION_SMS_OFF;
+import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.PHONE_MISSING;
+import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.SERV_PASSWORD_REJECT;
+import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.SERV_PHONE_UNKNOWN_TO_SERVER;
 import static smartloc.truckphone.main.controller.requirements.EServerErr.ERR_HTTP_CONN_TIMEOUT;
 import static smartloc.truckphone.main.controller.requirements.EServerErr.ERR_HTTP_SERV_INTERNAL_ERR;
 import static smartloc.truckphone.main.controller.requirements.EServerErr.ERR_HTTP_SERV_NOT_FOUND;
 import static smartloc.truckphone.main.controller.requirements.EServerErr.ERR_SERV_ACTIV_WINDOW_EXPIRED;
 import static smartloc.truckphone.main.controller.requirements.EServerErr.ERR_SERV_PASSWORD_REJECT;
 import static smartloc.truckphone.main.controller.requirements.EServerErr.ERR_SERV_PHONE_UNKNOWN;
+import static smartloc.truckphone.unitTestTools.UnitTestUtils.makeProblemArr;
 
 @RunWith(RobolectricTestRunner.class)
 @FixMethodOrder(MethodSorters.NAME_ASCENDING)
@@ -142,7 +153,7 @@ public class AppStateTest {
 
     // =============================================================================================
     @Test
-    public void a00_getActiveNetworkInfo_shouldInitializeItself() {
+    public void getActiveNetworkInfo_shouldInitializeItself() {
         assertNotNull(connectivityManager.getActiveNetworkInfo());
     }
 
@@ -151,7 +162,7 @@ public class AppStateTest {
      */
     // =============================================================================================
     @Test
-    public void a02_checkForServer() {
+    public void checkForServer() {
         ProblemArr problemArr = new ProblemArr();
         clearProblems(problemArr);          // must be done since phone after first install has many problems
 
@@ -289,7 +300,7 @@ public class AppStateTest {
     }
 
     @Test
-    public void a04_checkForTracking() {
+    public void checkForTracking() {
         ProblemArr problemArr = new ProblemArr();
         clearProblems(problemArr);          // must be done since phone after first install has many problems
 
@@ -380,7 +391,7 @@ public class AppStateTest {
     }
 
     @Test
-    public void a05_checkForSending() {
+    public void checkForSending() {
         ProblemArr problemArr = new ProblemArr();
         clearProblems(problemArr);          // must be done since phone after first install has many problems
 
@@ -454,7 +465,7 @@ public class AppStateTest {
     }
 
     @Test
-    public void a06_checkForAuth() {
+    public void checkForAuth() {
         ProblemArr problemArr = new ProblemArr();
         clearProblems(problemArr);          // must be done since phone after first install has many problems
 
@@ -526,7 +537,7 @@ public class AppStateTest {
     }
 
     @Test
-    public void a08_checkForCamera() {
+    public void checkForCamera() {
         ProblemArr problemArr = new ProblemArr();
         clearProblems(problemArr);          // must be done since phone after first install has many problems
 
@@ -556,7 +567,7 @@ public class AppStateTest {
     }
 
     @Test
-    public void a10_checkForFiles() {
+    public void checkForFiles() {
         ProblemArr problemArr = new ProblemArr();
         clearProblems(problemArr);          // must be done since phone after first install has many problems
 
@@ -574,33 +585,11 @@ public class AppStateTest {
 
 
     /**
-     * SHOULD SHOW DIALOG
-     */
-    // =============================================================================================
-    @Test
-    public void c02_shouldShowDialog() {
-        // TODO 0: implement test now
-        fail("========== Tested method yet unimplemented ==============");
-    }
-
-
-    /**
-     * FIREBASE AUTHENTICATION STATUS
-     */
-    // =============================================================================================
-    @Test
-    public void c06_isAuthStatusShowing() {
-        // TODO 0: implement test now
-        fail("========== Tested method yet unimplemented ==============");
-    }
-
-
-    /**
      * SERVER STATUS
      */
     // =============================================================================================
     @Test
-    public void e02_isServerLongOut() {
+    public void isServerLongOut() {
         reqsStorage.setTimeServerLost(null);
         assertFalse(appState.isServerLongOut());
 
@@ -612,9 +601,42 @@ public class AppStateTest {
     }
 
     @Test
-    public void e04_getServerStatus() {
-        // TODO 0: implement test now
-        fail("========== Tested method yet unimplemented ==============");
+    public void getServerStatus() {
+        AppState appStateSpy =  spy(appState);
+        ProblemArr problems;
+
+        // OUT ON REQUIREMENTS
+        returnProblemsOnCheckForServer(appStateSpy, SERV_PHONE_UNKNOWN_TO_SERVER);
+        assertEquals(EServerStatus.OUT, appStateSpy.getServerStatus());
+
+        returnProblemsOnCheckForServer(appStateSpy, PHONE_MISSING, SERV_PASSWORD_REJECT);
+        assertEquals(EServerStatus.OUT, appStateSpy.getServerStatus());
+
+
+        // OUT ON HTTP AND SMS THOUGH REQUIREMENTS ARE OK
+        returnProblemsOnCheckForServer(appStateSpy, NETWORK_OFF, PERMISSION_SMS_OFF);
+        assertEquals(EServerStatus.OUT, appStateSpy.getServerStatus());
+
+
+        // HTTP_OK
+        returnProblemsOnCheckForServer(appStateSpy, PERMISSION_SMS_OFF);
+        assertEquals(EServerStatus.HTTP_OK, appStateSpy.getServerStatus());
+
+        returnProblemsOnCheckForServer(appStateSpy);
+        assertEquals(EServerStatus.HTTP_OK, appStateSpy.getServerStatus());
+
+        doReturn(null).when(appStateSpy).checkForServer();
+        assertEquals(EServerStatus.HTTP_OK, appStateSpy.getServerStatus());
+
+
+        // SMS_OK
+        returnProblemsOnCheckForServer(appStateSpy, NETWORK_OFF, PERMISSION_NET_OFF, GOOGLE_MISSING);
+        assertEquals(EServerStatus.SMS_OK, appStateSpy.getServerStatus());
+    }
+
+    private void returnProblemsOnCheckForServer(@NotNull AppState appStateSpy, @Nullable EProblem... eProblems) {
+        ProblemArr problems = makeProblemArr(eProblems);
+        doReturn(problems).when(appStateSpy).checkForServer();
     }
 
 
@@ -623,7 +645,7 @@ public class AppStateTest {
      */
     // =============================================================================================
     @Test
-    public void g02_isAppVisible() {
+    public void isAppVisible() {
         ActvMain activity_1 = new ActvMain();
         ActvOrdersAll activity_2 = new ActvOrdersAll();
         ActvMessages activity_3 = new ActvMessages();
@@ -685,45 +707,34 @@ public class AppStateTest {
     }
 
     @Test
-    public void g04_isMsgsVisible() {
+    public void isMsgsVisible() {
         testActivityVisibility(new ActvMain(), new ActvMessages(), appState::isMsgsVisible);
     }
 
     @Test
-    public void g06_isQuickMsgsVisible() {
+    public void isQuickMsgsVisible() {
         testActivityVisibility(new ActvMain(), new ActvMessagesQuick(), appState::isQuickMsgsVisible);
     }
 
     @Test
-    public void g08_isMainActvVisible() {
+    public void isMainActvVisible() {
         testActivityVisibility(new ActvMessages(), new ActvMain(), appState::isMainActvVisible);
     }
 
     @Test
-    public void g10_isAllOrdersVisible() {
+    public void isAllOrdersVisible() {
         testActivityVisibility(new ActvMain(), new ActvOrdersAll(), appState::isAllOrdersVisible);
     }
 
     @Test
-    public void g12_isCurrentOrderVisible() {
+    public void isCurrentOrderVisible() {
         // TODO 9: add check for id of the visible order - for now only temporarily it is NOT checked
 //        testActivityVisibility(new ActvMain(), new ActvOrderCurrent(), appState::isCurrentOrderVisible);
         fail("========== Tested method yet NOT FULLY implemented (only part is ready) ==============");
     }
 
     @Test
-    public void g24_isWholeOrdVisible() {
-        fail("========== Tested method yet unimplemented ==============");
-    }
-
-    @Test
-    public void g32_hasStatusIcon() {
-        fail("========== Tested method yet unimplemented ==============");
-    }
-
-    @Test
-    public void g42_hasNotification() {
-        // TODO 0: implement test now
+    public void isWholeOrdVisible() {
         fail("========== Tested method yet unimplemented ==============");
     }
 
@@ -733,7 +744,7 @@ public class AppStateTest {
      */
     // =============================================================================================
     @Test
-    public void h02_hasNewMsg() {
+    public void hasNewMsg() {
         fail("========== Tested method yet unimplemented ==============");
     }
 
@@ -743,17 +754,17 @@ public class AppStateTest {
      */
     // =============================================================================================
     @Test
-    public void i02_hasNewOrder() {
+    public void hasNewOrder() {
         fail("========== Tested method yet unimplemented ==============");
     }
 
     @Test
-    public void i04_isOrderUnderWay() {
+    public void isOrderUnderWay() {
         fail("========== Tested method yet unimplemented ==============");
     }
 
     @Test
-    public void i06_hasOrdBeenRead() {
+    public void hasOrdBeenRead() {
         fail("========== Tested method yet unimplemented ==============");
     }
 
@@ -763,12 +774,12 @@ public class AppStateTest {
      */
     // =============================================================================================
     @Test
-    public void j02_hasGeofencAny() {
+    public void hasGeofencAny() {
         fail("========== Tested method dependency (method in GeofStorage) yet unimplemented ==============");
     }
 
     @Test
-    public void j04_hasGeofencPoint() {
+    public void hasGeofencPoint() {
         fail("========== Tested method yet unimplemented ==============");
     }
 
@@ -778,7 +789,7 @@ public class AppStateTest {
      */
     // =============================================================================================
     @Test
-    public void k02_isGpsOn() {
+    public void isGpsOn() {
         doReturn(false).when(locationManagerSpy).isProviderEnabled(anyString());
         assertFalse(appState.isGpsOn());
 
@@ -787,7 +798,7 @@ public class AppStateTest {
     }
 
     @Test
-    public void k04_isTrackingOn() {
+    public void isTrackingOn() {
         assertFalse(appState.isTrackingOn());
 
         locStorage.setTrackingEnabled(true);
@@ -798,7 +809,7 @@ public class AppStateTest {
     }
 
     @Test
-    public void k06_isFastTracking() {
+    public void isFastTracking() {
         assertFalse(appState.isFastTracking());
 
         locStorage.setTimeEndFastTracking(utilsTime.currentTimestamp() + 10000);
@@ -824,7 +835,7 @@ public class AppStateTest {
     }
 
     @Test
-    public void k08_hasFreshLocationRequest() {
+    public void hasFreshLocationRequest() {
         assertFalse(appState.hasFreshLocationRequest());
 
         locStorage.addPacketToWaitingRoom(new PacketToServer(1, EPacketToServer.ACTIVATE));
@@ -843,7 +854,7 @@ public class AppStateTest {
      */
     // =============================================================================================
     @Test
-    public void l02_isWifiOn() {
+    public void isWifiOn() {
         doReturn(false).when(wifiManagerSpy).isWifiEnabled();
         assertFalse(appState.isWifiOn());
 
@@ -852,7 +863,7 @@ public class AppStateTest {
     }
 
     @Test
-    public void l04_hasWifiSignal() {
+    public void hasWifiSignal() {
         doReturn(false).when(wifiManagerSpy).isWifiEnabled();
         assertFalse(appState.hasWifiSignal());
 
@@ -874,7 +885,7 @@ public class AppStateTest {
 
     @org.robolectric.annotation.Config(minSdk = 15, maxSdk = 25)
     @Test
-    public void l06_isGsmDataOn_SDK15() {
+    public void isGsmDataOn_SDK15() {
         // sim-state NOT ready, data NOT sconnected
         // ...........................................................
         doReturn(TelephonyManager.SIM_STATE_NOT_READY).when(telephonyManager).getSimState();
@@ -941,7 +952,7 @@ public class AppStateTest {
 
     @org.robolectric.annotation.Config(minSdk = 26, maxSdk = 28)
     @Test
-    public void l06_isGsmDataOn_SDK28() {
+    public void isGsmDataOn_SDK28() {
         doReturn(false).when(telephonyManager).isDataEnabled();
         assertFalse(appState.isGsmDataOn());
 
@@ -950,7 +961,7 @@ public class AppStateTest {
     }
 
     @Test
-    public void l08_hasGsmSignal() {
+    public void hasGsmSignal() {
         // sim-state NOT ready, data NOT connected
         // ...........................................................
         doReturn(TelephonyManager.SIM_STATE_NOT_READY).when(telephonyManager).getSimState();
@@ -1017,7 +1028,7 @@ public class AppStateTest {
 
     @org.robolectric.annotation.Config(minSdk = 26, maxSdk = 28)
     @Test
-    public void l10_isNetAvailable() {
+    public void isNetAvailable() {
         ShadowApplication shadowApp = extract(main);
         shadowApp.grantPermissions(INTERNET);
         ShadowWifiInfo shadowWifiInfo = shadowOf(wifiManager.getConnectionInfo());
@@ -1110,14 +1121,14 @@ public class AppStateTest {
     }
 
     @Test
-    public void l12_isRoamingEnabled() {
-        // TODO 0: implement test now
+    public void isRoamingEnabled() {
+        // TODO 1: implement test if needed
         // TODO 9: use shadow in source methods - then implement this test
         throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, "use SHADOW", TAG);
     }
 
     @Test
-    public void l14_isNetworkConnected() {
+    public void isNetworkConnected() {
         ShadowNetworkInfo shadowNetworkInfo = shadowOf(connectivityManager.getActiveNetworkInfo());
 
         shadowNetworkInfo.setConnectionStatus(NetworkInfo.State.CONNECTING);
@@ -1141,7 +1152,7 @@ public class AppStateTest {
     }
 
     @Test
-    public void l16_hasSentPasswordRequest() {
+    public void hasSentPasswordRequest() {
         // no such packet
         assertFalse(appState.hasSentPasswordRequest());
 
@@ -1155,22 +1166,11 @@ public class AppStateTest {
 
 
     /**
-     * DIALOG'S REQUIREMENTS
-     */
-    // =============================================================================================
-    @Test
-    public void m02_shouldShowReminder() {
-        // TODO 0: implement test now
-        fail("========== Tested method yet unimplemented ==============");
-    }
-
-
-    /**
      * PACKETS
      */
     // =============================================================================================
     @Test
-    public void n02_hasPacketsToSend() {
+    public void hasPacketsToSend() {
         assertFalse(appState.hasPacketsToSend());
 
         Set<PacketToServer> packets = new HashSet<>();
@@ -1188,7 +1188,7 @@ public class AppStateTest {
     }
 
     @Test
-    public void n04_shouldSendNowAll() {
+    public void shouldSendNowAll() {
         assertFalse(appState.shouldSendNowAll());
 
         sendStorage.setSendNowMode(ESendNowMode.ALL);
@@ -1207,7 +1207,7 @@ public class AppStateTest {
     // https://www.codota.com/code/java/methods/org.robolectric.shadows.ShadowApplication/grantPermissions
     // https://chromium.googlesource.com/external/robolectric/+/master/robolectric/src/test/java/org/robolectric/shadows/ShadowPackageManagerTest.java
     @Test
-    public void o02_apstHasPermission() {
+    public void apstHasPermission() {
         assertFalse(appState.hasPermission(Manifest.permission.READ_SMS));
 
         ShadowApplication shadowApp = extract(main);
@@ -1223,7 +1223,7 @@ public class AppStateTest {
 
     @Test
     @org.robolectric.annotation.Config(sdk = {16, 18, 22, 23, 28})
-    public void o04_isDontAskAgain() {
+    public void isDontAskAgain() {
         final String pCamera = Manifest.permission.CAMERA;
         final String pInternet = Manifest.permission.INTERNET;
         ActvMain actvMainMock = mock(ActvMain.class);
@@ -1289,7 +1289,7 @@ public class AppStateTest {
     }
 
     @Test
-    public void o06_anyDontAskAgain() {
+    public void anyDontAskAgain() {
         final String pSms = Manifest.permission.READ_SMS;
         final String pInternet = INTERNET;
         ActvMain actvMainMock = mock(ActvMain.class);
@@ -1321,7 +1321,7 @@ public class AppStateTest {
     }
 
     @Test
-    public void o08_isRodoAccepted() {
+    public void isRodoAccepted() {
         assertFalse(appState.isRodoAccepted());
 
         reqsStorage.setRodoAccepted(true);
@@ -1332,7 +1332,7 @@ public class AppStateTest {
     }
 
     @Test
-    public void o10_isGoogleInstalled() {
+    public void isGoogleInstalled() {
         doReturn(SERVICE_DISABLED).when(googleApiAvailability).isGooglePlayServicesAvailable(main);
         assertTrue(appState.isGoogleInstalled());
 
@@ -1354,7 +1354,7 @@ public class AppStateTest {
     }
 
     @Test
-    public void o12_isGoogleOn() {
+    public void isGoogleOn() {
         doReturn(SERVICE_DISABLED).when(googleApiAvailability).isGooglePlayServicesAvailable(main);
         assertFalse(appState.isGoogleOn());
 
@@ -1377,7 +1377,7 @@ public class AppStateTest {
     }
 
     @Test
-    public void o14_hasPhoneNo() {
+    public void hasPhoneNo() {
         assertFalse(appState.hasPhoneNo());
 
         reqsStorage.setPhoneNo("111222555");
@@ -1385,7 +1385,7 @@ public class AppStateTest {
     }
 
     @Test
-    public void o16_hasFirebase() {
+    public void hasFirebase() {
         assertFalse(appState.hasFirebase());
 
         reqsStorage.setFirebaseId("123123123123");
@@ -1393,7 +1393,7 @@ public class AppStateTest {
     }
 
     @Test
-    public void o18_hasPassword() {
+    public void hasPassword() {
         assertFalse(appState.hasPassword());
 
         reqsStorage.setPassword("abcd000kkk");
@@ -1406,7 +1406,7 @@ public class AppStateTest {
      */
     // =============================================================================================
     @Test
-    public void po2_isCheckReqsFast() {
+    public void isCheckReqsFast() {
         assertFalse(appState.isCheckReqsFast());
 
         mainStorage.saveInterval(makeStorageId_interval(EMainTask.CHECK_REQUIREMENTS), config.INTERVAL_CHECK_REQUIREMENTS_FAST);
