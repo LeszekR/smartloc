@@ -450,7 +450,7 @@ public class ActvDebug extends BaseActivity {
         location.setTime(utilsTime.currentTimestamp());
         location.setLongitude(18);
         location.setLatitude(54);
-        schedulerMailbox.savePosition(positionFactory.getShort(location));
+        schedulerMailbox.savePosition(positionFactory.getWithShortTimestamp(location));
         try {
             Thread.sleep(100);
         } catch (InterruptedException e) {
@@ -459,7 +459,7 @@ public class ActvDebug extends BaseActivity {
         location.setTime(utilsTime.currentTimestamp());
         location.setLongitude(19);
         location.setLatitude(53);
-        schedulerMailbox.savePosition(positionFactory.getShort(location));
+        schedulerMailbox.savePosition(positionFactory.getWithShortTimestamp(location));
         try {
             Thread.sleep(100);
         } catch (InterruptedException e) {
@@ -468,7 +468,7 @@ public class ActvDebug extends BaseActivity {
         location.setTime(utilsTime.currentTimestamp());
         location.setLongitude(21);
         location.setLatitude(50);
-        schedulerMailbox.savePosition(positionFactory.getShort(location));
+        schedulerMailbox.savePosition(positionFactory.getWithShortTimestamp(location));
         try {
             Thread.sleep(100);
         } catch (InterruptedException e) {
@@ -477,7 +477,7 @@ public class ActvDebug extends BaseActivity {
         location.setTime(utilsTime.currentTimestamp());
         location.setLongitude(12);
         location.setLatitude(59);
-        schedulerMailbox.savePosition(positionFactory.getShort(location));
+        schedulerMailbox.savePosition(positionFactory.getWithShortTimestamp(location));
     }
 
     public void buttonRemoveAllTextMessagesOnClick(View view) {
@@ -561,7 +561,7 @@ public class ActvDebug extends BaseActivity {
     }
 
     public void buttonShowLocationWeCanSendNowOnClick(View view) {
-        Position position = positionFactory.getShort(locTracker.getLastLocation());
+        Position position = positionFactory.getWithShortTimestamp(locTracker.getLastLocation());
         showLocation(position);
     }
 

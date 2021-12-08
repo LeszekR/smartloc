@@ -28,7 +28,7 @@ public class ServerCommandExecutor {
     // SERVER REQUESTS
     // ==============================================================================================
     public void singlePositionRequest() {
-        schedulerPositioned.scheduleSinglePositionReport();
+        schedulerPositioned.scheduleCurrentPositionReport();
     }
 
     public void speedUpTracking(long fastTrackingDuration) {

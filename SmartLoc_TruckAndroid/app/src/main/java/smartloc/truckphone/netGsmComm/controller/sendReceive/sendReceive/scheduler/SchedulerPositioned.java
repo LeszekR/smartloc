@@ -19,11 +19,9 @@ import smartloc.truckphone.main.controller.main.mainLoop.MainLoop;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.Receiver;
 import smartloc.truckphone.netGsmComm.model.packet.PacketToServer;
 import smartloc.truckphone.netGsmComm.model.packetFromServerHandlers.PacketFromServerHandler_Message;
-import smartloc.truckphone.netGsmComm.model.packetToServerHandlers.PacketToServerHandler_Activate;
 import smartloc.truckphone.netGsmComm.model.packetToServerHandlers.PacketToServerHandler_ConfirmMessageReception;
 import smartloc.truckphone.netGsmComm.model.packetToServerHandlers.PacketToServerHandler_ConfirmMessageView;
 import smartloc.truckphone.netGsmComm.model.packetToServerHandlers.PacketToServerHandler_EventReport;
-import smartloc.truckphone.netGsmComm.model.packetToServerHandlers.PacketToServerHandler_Message;
 import smartloc.truckphone.netGsmComm.model.packetToServerHandlers.PacketToServerHandler_MessageWithImage;
 import smartloc.truckphone.netGsmComm.model.packetToServerHandlers.PacketToServerHandler_PositionReport;
 
@@ -35,7 +33,7 @@ import smartloc.truckphone.netGsmComm.model.packetToServerHandlers.PacketToServe
  * to <tt>{@link SchedulerOutbox}</tt>.
  * <br>_________________________________________________________________________________________<br>
  * <br>
- * <tt>LocTracker</tt> activates the task in its <tt>runTaskWithFreshLoc()</tt> running the following steps:
+ * <tt>LocTracker</tt> activates the task in its <tt>releasePacketsWaitingForPosition()</tt> running the following steps:
  * <br><br>If <tt>LocTracker</tt> has fresh enough <tt>Location</tt> - then runs the
  * <tt>LoopTask.callback</tt> using this location.
  * <p><br>
@@ -53,7 +51,7 @@ import smartloc.truckphone.netGsmComm.model.packetToServerHandlers.PacketToServe
  * and getting fresh location is still impossible - calls the <tt>LoopTask.callback</tt>
  * with <tt>Location = null</tt>.
  * <p><br>
- * If timeout has not run yet - does nothing (<tt>runTaskWithFreshLoc()</tt> will be called again by
+ * If timeout has not run yet - does nothing (<tt>releasePacketsWaitingForPosition()</tt> will be called again by
  * <tt>{@link MainLoop}</tt>).
  * <p><br>
  * Finally if it is the first call and the above
@@ -70,11 +68,11 @@ public class SchedulerPositioned {
 
     private final LocTracker locTracker;
     private final SchedulerPositionedWaitingRoom waitingRoom;
-    private final PacketToServerHandler_Activate packetToServerHandler_Activate;
+//    private final PacketToServerHandler_Activate packetToServerHandler_Activate;
     private final PacketToServerHandler_ConfirmMessageReception packetToServerHandler_ConfirmMessageReception;
     private final PacketToServerHandler_ConfirmMessageView packetToServerHandler_ConfirmMessageView;
     private final PacketToServerHandler_EventReport packetToServerHandler_EventReport;
-    private final PacketToServerHandler_Message packetToServerHandler_Message;
+//    private final PacketToServerHandler_Message packetToServerHandler_Message;
     private final PacketToServerHandler_MessageWithImage packetToServerHandler_MessageWithImage;
     private final PacketToServerHandler_PositionReport packetToServerHandler_PositionReport;
 
@@ -85,11 +83,11 @@ public class SchedulerPositioned {
     public SchedulerPositioned(
             @NonNull LocTracker locTracker,
             @NonNull SchedulerPositionedWaitingRoom waitingRoom,
-            @NonNull PacketToServerHandler_Activate packetToServerHandler_Activate,
+//            @NonNull PacketToServerHandler_Activate packetToServerHandler_Activate,
             @NonNull PacketToServerHandler_ConfirmMessageReception packetToServerHandler_ConfirmMessageReception,
             @NonNull PacketToServerHandler_ConfirmMessageView packetToServerHandler_ConfirmMessageView,
             @NonNull PacketToServerHandler_EventReport packetToServerHandler_EventReport,
-            @NonNull PacketToServerHandler_Message packetToServerHandler_Message,
+//            @NonNull PacketToServerHandler_Message packetToServerHandler_Message,
             @NonNull PacketToServerHandler_MessageWithImage packetToServerHandler_MessageWithImage,
             @NonNull PacketToServerHandler_PositionReport packetToServerHandler_PositionReport,
             @NonNull PacketFromServerHandler_Message packetFromServerHandler_Message,
@@ -97,11 +95,11 @@ public class SchedulerPositioned {
 
         this.locTracker = locTracker;
         this.waitingRoom = waitingRoom;
-        this.packetToServerHandler_Activate = packetToServerHandler_Activate;
+//        this.packetToServerHandler_Activate = packetToServerHandler_Activate;
         this.packetToServerHandler_ConfirmMessageReception = packetToServerHandler_ConfirmMessageReception;
         this.packetToServerHandler_ConfirmMessageView = packetToServerHandler_ConfirmMessageView;
         this.packetToServerHandler_EventReport = packetToServerHandler_EventReport;
-        this.packetToServerHandler_Message = packetToServerHandler_Message;
+//        this.packetToServerHandler_Message = packetToServerHandler_Message;
         this.packetToServerHandler_MessageWithImage = packetToServerHandler_MessageWithImage;
         this.packetToServerHandler_PositionReport = packetToServerHandler_PositionReport;
 
@@ -125,27 +123,33 @@ public class SchedulerPositioned {
         scheduleWithPosition(packet);
     }
 
+    // TODO 9: now if problems prevent getting current position - new message will not be sent
+    //  immediately because the app will wait Config.TRACK_WAIT_FOR_FRESH_LOC_TIMEOUT for the user
+    //  to fix the problems. Only when the problems are fixed or timeout expired the message will be
+    //  sent. If this causes unwelcome delays in sending messages (some of them should be sent
+    //  asap while the timeout is several minutes) then add code sending messages immediately with
+    //  null position if fresh one is not available.
     public void scheduleMessage(@NonNull String text, @Nullable Bitmap photo, int textMessageID) {
         PacketToServer packet = packetToServerHandler_MessageWithImage.build(text, photo, textMessageID);
         scheduleWithPosition(packet);
     }
 
-    public void schedulePasswordRequest(@NonNull String firebaseId) {
-        PacketToServer packet = packetToServerHandler_Activate.build(firebaseId);
-        scheduleWithPosition(packet);
-    }
+//    public void schedulePasswordRequest(@NonNull String firebaseId) {
+//        PacketToServer packet = packetToServerHandler_Activate.build(firebaseId);
+//        scheduleWithPosition(packet);
+//    }
 
-    public void scheduleConfirmedMessageReception(int textMessageID) {
+    public void scheduleConfirmMessageReceived(int textMessageID) {
         PacketToServer packet = packetToServerHandler_ConfirmMessageReception.build(textMessageID);
         scheduleWithPosition(packet);
     }
 
-    public void scheduleConfirmedMessageView(int textMessageID) {
+    public void scheduleConfirmMessageViewed(int textMessageID) {
         PacketToServer packet = packetToServerHandler_ConfirmMessageView.build(textMessageID);
         scheduleWithPosition(packet);
     }
 
-    public void scheduleSinglePositionReport() {
+    public void scheduleCurrentPositionReport() {
         PacketToServer packet = packetToServerHandler_PositionReport.buildEmpty();
         scheduleWithPosition(packet);
     }
@@ -177,6 +181,6 @@ public class SchedulerPositioned {
 
     private void scheduleWithPosition(PacketToServer packet) {
         waitingRoom.addPacket(packet);
-        locTracker.runTaskWithFreshLoc();
+        locTracker.releasePacketsWaitingForPosition();
     }
 }

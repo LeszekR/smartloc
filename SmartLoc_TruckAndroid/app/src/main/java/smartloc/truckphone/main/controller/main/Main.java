@@ -121,7 +121,7 @@ public class Main extends Application implements Application.ActivityLifecycleCa
         appGraph.inject(this);
 
         // FOR TESTS ONLY - this changes originally set Main to mock created for tests
-        // and since the mock has appGraph field empty after building off real Main we also
+        // and since the mock has appGraph field empty after being built with real Main we also
         // must restore the appGraph field here
         mainContext = appGraph.main();
         mainContext.appGraph = appGraph;

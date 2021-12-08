@@ -258,7 +258,6 @@ public class MainLoop extends TaskRunner<Void> {
         boolean runOnStart = reminders.shouldRunOnStart(reminderProblems);
         remindersToggle(runOnStart);
 
-        // TU PRZERWAŁEM - do it right after finishing Info class
         // TODO 1:
         //  przestawić rodo na koniec sprawdzania - żeby można było wysłac na serwer odmowę rodo
         //  wymagania
@@ -375,7 +374,7 @@ public class MainLoop extends TaskRunner<Void> {
      */
     // ...........................................................................
     protected void releasePacketsIfLocatingRestored() {
-        locTracker.runTaskWithFreshLoc();
+        locTracker.releasePacketsWaitingForPosition();
     }
 
 

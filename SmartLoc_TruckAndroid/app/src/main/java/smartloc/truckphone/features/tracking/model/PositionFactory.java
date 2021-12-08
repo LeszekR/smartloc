@@ -36,7 +36,7 @@ public class PositionFactory {
         return makePosition(location, true);
     }
 
-    public Position getShort(@Nullable Location location) {
+    public Position getWithShortTimestamp(@Nullable Location location) {
         return makePosition(location, false);
     }
 

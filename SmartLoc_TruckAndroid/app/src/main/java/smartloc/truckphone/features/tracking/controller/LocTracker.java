@@ -41,12 +41,12 @@ import static smartloc.truckphone.main.controller.main.mainLoop.EMainTask.RELEAS
  * oraz zmiana pozycji przekroczy próg zadeklarowany w Cofig.java:<br>
  * - zapamiętuje najnowszą odczytana pozycję<br>
  * - wywołuje LocationReadSave_receiver.saveCurrentLocation() - zapisuje odczytaną
- * pozycję w schedulerze aby została później wysłana<br>
+ * pozycję w schedulerze aby została później wysłana
  * <br><br>
  * 3. pozycja zapamiętana w ten sposób:<br>
  * - w LocationTrackerProvider'ze - jest odczytywana przez inne metody, które
  * potrzebują dostać aktualną pozycję - np metoda wysyłająca wiadomość, pobiera tu pozycję<br>
- * - w schedulerMailbox'ze - jest umieszczana w array z pozycjami i innymi wiadomościami
+ * - w schedulerMailbox'sie - jest umieszczana w array z pozycjami i innymi wiadomościami
  * do wysłania (Packet'ami) a następnie wysyłana do serwera przez schedulerMailbox.update()
  * <br><br>
  */
@@ -71,7 +71,6 @@ public class LocTracker extends TaskRunner<Location> {
 
     // CONSTRUCTOR
     //==============================================================================================
-//    @Inject
     public LocTracker(
             @NonNull Config config,
             @NotNull UtilsTime utilsTime,
@@ -101,7 +100,9 @@ public class LocTracker extends TaskRunner<Location> {
     }
 
 
-    /** TASK_RUNNER */
+    /**
+     * TASK_RUNNER
+     */
     //==============================================================================================
     @Override
     protected void createTasks() {
@@ -113,7 +114,7 @@ public class LocTracker extends TaskRunner<Location> {
                 false);
 
         addSingleRunTask(
-                ELocTask.RELEASE_PACKETS_WITH_POSITION,
+                ELocTask.RELEASE_PACKETS_WAITING_FOR_POSITION,
                 config.INTERVAL_TRACKING_IMMEDIATE,
                 SchedulerPositionedWaitingRoom.class,
                 this::releaseWaitingPackets,
@@ -131,23 +132,27 @@ public class LocTracker extends TaskRunner<Location> {
         return problems;
     }
 
-    private ProblemArr checkProblemsWithDialog(boolean showDialog) {
-        // checkProblems is abstrac TaskRunner.checkProblems() implementation - therefore we
-        // cannot pass showProblesDialog as argument here
+    private void checkShowProblemsDialog() {
+        // checkProblems is implementation of abstract TaskRunner.checkProblems() - therefore we
+        // cannot pass showProblemsDialog as argument there, so we set the flag instead and then
+        // call checkProblems()
         showProblemsDialog = DIALOG_ALWAYS;
-        ProblemArr problems = checkProblems();
+        checkProblems();
         showProblemsDialog = DIALOG_NEVER;
-        return  problems;
     }
 
 
     /** TASK CALLBACKS */
     // ==============================================================================================
-    /**  SAVE POSTION */
-    private void saveNewPosition() {
-        schedulerMailbox.savePosition(positionFactory.getShort(input));
 
-        Position position = positionFactory.getShort(input);
+    /**
+     * SAVE POSTION
+     */
+    private void saveNewPosition() {
+        schedulerMailbox.savePosition(positionFactory.getWithShortTimestamp(input));
+
+        // TODO test-cleanup: usunąc po testach
+        Position position = positionFactory.getWithShortTimestamp(input);
         MyLog.d(TAG, "NEW LOCATION: time: " + position.getTime() + ", lat: " + position.getLatitude() + ", lng: " + position.getLongitude());
     }
 
@@ -169,22 +174,23 @@ public class LocTracker extends TaskRunner<Location> {
         // is called asynchronously as callback to onLocationChanged from LocProvider.
         // We can stop waiting for location only after releasing packets, what happens here and
         // is not controlled by LocTracker.
-        waitForLocation(false);
-        waitingRoom.scheduleAllPackets(input);
+        repeatUntilTrackingProblemsFixed(false);
+        waitingRoom.sendAllPackets(input);
     }
 
 
     /** RUN TASK IMMEDIATELY WITH FRESH LOCATION - GET THE LOCATION IF NECESSARY */
     // ==============================================================================================
+
     /**
-     * Runs task immediately with either fresh of <tt>null Position</tt> according to the following:
+     * Runs task immediately with either fresh or <tt>null Position</tt> according to the following:
      * <p><br>
      * If the user turned tracking off - then runs the <tt>LoopTask.callback</tt> using null
      * location.
      * <p><br>
-     * Else if has fresh enough <tt>Location</tt> - then runs the <tt>LoopTask.callback</tt> using this
-     * location - <tt>Location</tt> is considered fresh when its <tt>timestamp</tt> is no older than
-     * <tt>{@link Config#MAX_AGE_LAST_LOC}</tt>.
+     * Else if has fresh enough <tt>Location</tt> - then runs the {@link ELocTask#RELEASE_PACKETS_WAITING_FOR_POSITION}
+     * using this <tt>location</tt> - <tt>Location</tt> is considered fresh when its
+     * <tt>timestamp</tt> is no older than <tt>{@link Config#MAX_AGE_LAST_LOC}</tt>.
      * <p><br>
      * Else if has no fresh <tt>Location</tt> but can get one now:
      * <br>1. enables <tt>RELEASE_PACKETS_WITH_POSITION</tt> task,
@@ -206,79 +212,77 @@ public class LocTracker extends TaskRunner<Location> {
      * waiting for fresh location by setting timeout in <tt>{@link LocStorage}</tt> and activating
      * <tt>{@link MainLoop}.RELEASE_PACKETS_IF_LOCATING_RESTORED</tt> task.
      */
-    public void runTaskWithFreshLoc() {
+    public void releasePacketsWaitingForPosition() {
 
-        // The user turned tracking off
-        if (!appState.isTrackingOn()) {
-
-            // Fresh Position request is pending in SchedulerPositionedWaitingRoom
-            if (shouldAskForTracking()) {
-                checkProblemsWithDialog(true);
-                waitForLocation(true);
-                enableTaskRepsUnlimited(ELocTask.RELEASE_PACKETS_WITH_POSITION, false, false);
-                return;
-            }
-            // No fresh Position request is pending
-            runTask(ELocTask.RELEASE_PACKETS_WITH_POSITION, null);
-            return;
-        }
-
-        // We have fresh location.
+        // We have fresh location. We use it and do not speed-up LocTracker saving energy.
         Location location = getLastLocation();
         if (location != null) {
-            runTask(ELocTask.RELEASE_PACKETS_WITH_POSITION, location);
-            return;
+            runTask(ELocTask.RELEASE_PACKETS_WAITING_FOR_POSITION, location);
         }
 
         // No fresh location but we can get one.
-        // We activate waitForLocation for cases when before location is provided (asynchronously)
-        // it became blocked by some problem (like switch-off or whatever). This way
-        // we guarantee attempts to run tasks will continue.
-        if (locProvider.isLocatingAvailable(checkProblemsWithDialog(false))) {
-            waitForLocation(true);
-            enableTaskRepsUnlimited(ELocTask.RELEASE_PACKETS_WITH_POSITION, false, false);
-            return;
-        }
-
-        // No fresh location and we can't get one at the moment.
-        // We have waited 5 min, and problems are not fixed - we run tasks with null location.
-        if (waitingForLocationIsOver()) {
-            runTask(ELocTask.RELEASE_PACKETS_WITH_POSITION, null);
-            return;
-        }
-
-        // No fresh location and we can't get one at the moment.
-        // We are waiting for location.
-        if (locStorage.getTimeoutWaitFreshLoc() > 0)
-            return;
-
-        // No fresh location and we can't get one at the moment.
-        // We start waiting 5 min (or whatever is set in Config) for the user to enable tracking.
+        // We activate repeatUntilTrackingProblemsFixed = we activate MainLoop.RELEASE_PACKETS_IF_LOCATING_RESTORED
+        // It starts waiting 5 min (or whatever is set in Config) for the user to fix problems.
         // Only when this timeout expires and still locating is unavailable - we will run the task
         // with null location (look above).
-        waitForLocation(true);
+        // This is for cases when before location is provided (asynchronously, by LocProvider)
+        // it became blocked by some problem (like GPS switch-off or whatever). This way
+        // we guarantee MainLoop will continue attempts to run tasks by repeatedly calling
+        // runTasksWithFreshLoc() until fresh loc is provided or timeout expired.
+        else if (locProvider.isLocatingAvailable(checkProblems())) {
+            enableTaskSingleRun(ELocTask.RELEASE_PACKETS_WAITING_FOR_POSITION, false, false);
+            repeatUntilTrackingProblemsFixed(true);
+        }
+
+        // No fresh location and we can't get one at the moment, and:
+        // - either no current Position request is pending in SchedulerPositionedWaitingRoom
+        // - or we have waited full timeout (approx. 5 min), and problems are still not fixed.
+        // We:
+        // - run tasks with null location.
+        // - turn off MainLoop.RELEASE_PACKETS_IF_LOCATING_RESTORED()
+        else if (!appState.hasFreshLocationRequest() || finishedWaitingForLocation()) {
+            runTask(ELocTask.RELEASE_PACKETS_WAITING_FOR_POSITION, null);
+            repeatUntilTrackingProblemsFixed(false);
+        }
+
+        // No fresh location and we can't get one at the moment and
+        // Current Position request is pending in SchedulerPositionedWaitingRoom.
+        // We show the user dialog demanding they fix location problems.
+        // We activate repeatUntilTrackingProblemsFixed (explained above) to guarantee repeated attempts here.
+        else {
+            checkShowProblemsDialog();
+            enableTaskSingleRun(ELocTask.RELEASE_PACKETS_WAITING_FOR_POSITION, false, false);
+            repeatUntilTrackingProblemsFixed(true);
+        }
     }
 
     /**
-     * Makes app wait for the user to fix problems with getting fresh location.
+     * Makes app repeat for the user to fix problems with getting fresh location.
      * <br><br>
-     * This gives <tt>PacketS</tt> waiting for being sent with fresh <tt>Position</tt>
+     * This gives <tt>Packets</tt> waiting for being sent with fresh <tt>Position</tt>
      * the chance to receive it whenever for some reason <tt>LocTracker</tt> does not have fresh one
      * and can not receive one at the moment.
      * <br><br>
-     * Waiting time is set in <tt>{@link Config#TRACK_WAIT_FOR_FRESH_LOC_TIMEOUT}</tt>.
-     * It should be in the region of 5 min.
+     * The waiting is done in {@link MainLoop} by repeatedly calling {@link LocTracker#releasePacketsWaitingForPosition()}
+     * and is stopped the moment fresh <tt>Location</tt> is obtained. <br>
+     * During the repeat {@link LocTracker#releasePacketsWaitingForPosition()} does nothing until it gets fresh
+     * <tt>Location</tt>.
      * <br><br>
+     * Waiting time is set in <tt>{@link Config#TRACK_WAIT_FOR_FRESH_LOC_TIMEOUT}</tt>.
+     * It should be in the region of 5 min. Once it expired {@link LocTracker#releasePacketsWaitingForPosition()}
+     * releases packets waiting for position with <tt>Location</tt> <tt>null</tt>.
      *
-     * @param wait <tt>true</tt>: start waiting | <tt>false</tt>: stop waiting
+     * @param repeat <tt>true</tt>: start waiting | <tt>false</tt>: stop waiting
      */
-    private void waitForLocation(boolean wait) {
+    // TODO 2: possibly trackingAutoActivator will start LocTracker soon after all its problems
+    //  have been fixed. Then repeatUntilTrackingProblemsFixed will be redundant since LocTracker tasks will start
+    //  immediately then including RELEASE_PACKETS_WAITING_FOR_POSITION
+    private void repeatUntilTrackingProblemsFixed(boolean repeat) {
 
-        if (wait) {
-            long timeout = timeMillisNow() + config.TRACK_WAIT_FOR_FRESH_LOC_TIMEOUT;
-
+        if (repeat && !isWaitingForFreshLocation()) {
+            final long timeout = timeMillisNow() + config.TRACK_WAIT_FOR_FRESH_LOC_TIMEOUT;
             locStorage.setTimeoutWaitFreshLoc(timeout);
-            mainLoop.enableTaskRepsUnlimited(RELEASE_PACKETS_IF_LOCATING_RESTORED, false, false);
+            mainLoop.enableTaskSingleRun(RELEASE_PACKETS_IF_LOCATING_RESTORED, false, false);
 
         } else {
             locStorage.setTimeoutWaitFreshLoc(-1);
@@ -286,7 +290,11 @@ public class LocTracker extends TaskRunner<Location> {
         }
     }
 
-    private boolean waitingForLocationIsOver() {
+    private boolean isWaitingForFreshLocation() {
+        return locStorage.getTimeoutWaitFreshLoc() > 0;
+    }
+
+    private boolean finishedWaitingForLocation() {
         return timeMillisNow() > locStorage.getTimeoutWaitFreshLoc();
     }
 
@@ -298,6 +306,7 @@ public class LocTracker extends TaskRunner<Location> {
 
     /** SPEED-UP, SLOW-DOWN TRACKING */
     // ==============================================================================================
+
     /**
      * <p>1. Enables <tt>MainLoop's</tt> task <tt>SLOW_DOWN_TRACKING</tt> which will
      * automatically slow down tracking to <tt>{@link Config#INTERVAL_TRACKING_SLOW}</tt>
@@ -310,7 +319,7 @@ public class LocTracker extends TaskRunner<Location> {
      * @param fastTrackDuration time in s for which server asked for tracking to keep fast frequency
      */
     public void speedUpTracking(long fastTrackDuration) {
-        // TODO 9: check units!!  ms mixed with s ?? with min??
+        // TODO 0: check units!!  ms mixed with s ?? with min??
         long extension = Math.min(fastTrackDuration, config.TRACK_FAST_MAX_DURATION);
         long endTime = timeMillisNow() + extension; // TODO? extension * 1000 ? ... * 3600000 ?
         locStorage.setTimeEndFastTracking(endTime);
@@ -326,12 +335,5 @@ public class LocTracker extends TaskRunner<Location> {
         enableTaskRepsUnlimited(ELocTask.SAVE_POSITION, false, true);
 
         mainLoop.disableTask(EMainTask.SLOW_DOWN_TRACKING);
-    }
-
-
-    /** PRIVATE */
-    // =============================================================================================
-    private boolean shouldAskForTracking() {
-        return appState.hasFreshLocationRequest();
     }
 }

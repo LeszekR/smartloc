@@ -7,6 +7,8 @@ import smartloc.truckphone.unitTestTools.EUnitTestException;
 
 public class LocTrackerFunc_ReleasePacketsWaiting_Test {
 
+    // TU PRZERWAŁEM - uzupełnić testy w SmartLoc_docs => dodać je do projektu, zaimplementować
+    //  komplet testów LocTrackera
     // TODO 0: implement test
 
     private final String TAG = getClass().getSimpleName();

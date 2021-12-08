@@ -58,7 +58,7 @@ public class SchedulerPositionedWaitingRoom implements ILoopTaskSuccessChecker {
     // ILoopTaskSuccessChecker
     // =============================================================================================
     public boolean hasSuccess(IELoopTask id) {
-        return locStorage.getPacketsWaitingForPosition().isEmpty();
+        return isEmpty();
     }
 
 
@@ -86,7 +86,7 @@ public class SchedulerPositionedWaitingRoom implements ILoopTaskSuccessChecker {
      *
      * @param location fresh <tt>Location</tt> just arrived from <tt>LocProvider</tt> implementation.
      */
-    public void scheduleAllPackets(@Nullable Location location) {
+    public void sendAllPackets(@Nullable Location location) {
 
         Set<PacketToServer> packets;
 
@@ -120,7 +120,7 @@ public class SchedulerPositionedWaitingRoom implements ILoopTaskSuccessChecker {
             return;
 
         // If location is null then packet will be sent with no coords and timestamp of its creation.
-        // Don't send Packets to the server here yet - you will at the end of scheduleAllPackets,
+        // Don't send Packets to the server here yet - you will at the end of sendAllPackets,
         // that is why tryToSendImmediately=false here.
         schedulerOutbox.schedule(packet, false);
     }

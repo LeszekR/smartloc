@@ -127,7 +127,7 @@ public class ActvMessages extends ActvWebView {
         Set<TextMessage> messages = messagesStorage.getMessagesSet();
         for (TextMessage message : messages) {
             if (message.isFromServer() && !message.getViewConfirmationSentToServer()) {
-                schedulerPositioned.scheduleConfirmedMessageView(message.getTextMessageIDAssignedByServer());
+                schedulerPositioned.scheduleConfirmMessageViewed(message.getTextMessageIDAssignedByServer());
                 message.setViewConfirmationSentToServer(true);
                 changedAnything = true;
             }
