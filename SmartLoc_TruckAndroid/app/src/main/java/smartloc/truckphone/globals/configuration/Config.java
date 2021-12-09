@@ -59,7 +59,7 @@ public class Config {
 
     public final long INTERVAL_CHECK_TRACKING = ONE_MINUTE;
     public final long INTERVAL_TRY_START_TRACKING = ONE_MINUTE;
-    public final long INTERVAL_CHECK_LOCATING_RESTORED = 15 * ONE_SECOND;
+    public final long INTERVAL_TIMEOUT_WAIT_FOR_LOCATION = 30 * ONE_SECOND; // see comment in MainLoop where we create task RELEASE_PACKETS_IF_TIMEOUT_EXPIRED
     public final long INTERVAL_AUTOSTART_TRACKING = ONE_MINUTE;
     public final long INTERVAL_SLOW_DOWN_TRACKING = ONE_MINUTE;
 

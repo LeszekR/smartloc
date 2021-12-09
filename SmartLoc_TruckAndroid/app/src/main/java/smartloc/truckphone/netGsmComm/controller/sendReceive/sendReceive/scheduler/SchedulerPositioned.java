@@ -57,7 +57,7 @@ import smartloc.truckphone.netGsmComm.model.packetToServerHandlers.PacketToServe
  * Finally if it is the first call and the above
  * conditions were not fulfilled - activates
  * waiting for fresh location by setting timeout in <tt>{@link LocStorage}</tt> and activating
- * <tt>{@link MainLoop}.RELEASE_PACKETS_IF_LOCATING_RESTORED</tt> task.
+ * <tt>{@link MainLoop}.RELEASE_PACKETS_IF_TIMEOUT_EXPIRED</tt> task.
  * <br><br>
  * Clients: <tt>{@link Messages}</tt>, <tt>{@link EventReport}</tt>, <tt>{@link Receiver}</tt>.
  */

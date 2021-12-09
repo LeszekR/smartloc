@@ -172,11 +172,21 @@ public class MainLoop extends TaskRunner<Void> {
 
         // RELEASE PACKETS WAITING FOR POSITION IN SCHEDULER-POSITIONED-WAITING-ROOM
         // ...........................................................................
+        // This task's sole purpose is to repeat once LocTracker.releasePacketsWaitingForPosition
+        // in case for any reason LocProvider failed to call LocTracker.releasePacketsWaitingForPosition
+        // (via TaskRunner.runAllTasks) after ELocTask.RELEASE_PACKETS_WAITING_FOR_POSITION was activated.
+        // This task speeds-up LocProvider and asynchronously waits for it to call
+        // LocTracker.releasePacketsWaitingForPosition. This being asynchronous is the reason
+        // for us to make sure we never wait indefinitely for the call. To avoid it here we
+        // create single-run task which will fire in case timeout expired and this way by force
+        // will release packets waiting (in vain) for new location (they will go with null location).
+        // Therefore its interval must be longer than LocTracker ELocTask.RELEASE_PACKETS_WAITING_FOR_POSITION
+        // whose interval is config.INTERVAL_TRACKING_IMMEDIATE
         addSingleRunTask(
-                EMainTask.RELEASE_PACKETS_IF_LOCATING_RESTORED,
-                config.INTERVAL_CHECK_LOCATING_RESTORED,
+                EMainTask.RELEASE_PACKETS_IF_TIMEOUT_EXPIRED,
+                config.INTERVAL_TIMEOUT_WAIT_FOR_LOCATION,
                 SchedulerPositionedWaitingRoom.class,
-                this::releasePacketsIfLocatingRestored,
+                this::releasePacketsIfTimeout,
                 false);
 
 
@@ -348,6 +358,13 @@ public class MainLoop extends TaskRunner<Void> {
     protected void checkTracking() {
         // reqsProblems ...
         // serverProblems ...
+        // TODO 1:
+        //  - keep in storage last status of locating - available / not available
+        //  - on change of status save it in storage and send EventReport.LOCATING_ON / OFF
+        //  - very important! this EventReport now replaces PostionReport in cases when the
+        //  request came while locating was unavailable (because then the PositionReport package
+        //  got scrapped and no location info was sent back to the server).
+
         // TODO 9: only check problems still not checked in checkRequirements, checkServer
 // trackProblems = ...
         // TODO 1: implement method or restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "checkTracking", TAG);
@@ -373,7 +390,7 @@ public class MainLoop extends TaskRunner<Void> {
      * RELEASE PACKETS WAITING FOR POSITION IN SCHEDULER-POSITIONED-WAITING-ROOM
      */
     // ...........................................................................
-    protected void releasePacketsIfLocatingRestored() {
+    protected void releasePacketsIfTimeout() {
         locTracker.releasePacketsWaitingForPosition();
     }
 

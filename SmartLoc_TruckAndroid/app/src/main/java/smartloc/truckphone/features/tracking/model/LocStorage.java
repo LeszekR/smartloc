@@ -75,13 +75,13 @@ public class LocStorage extends TaskRunnerStorage {
         return readBool(ELocStorage.FAST_LOCATING_FREQUENCY, false);
     }
 
-    public void setTimeoutWaitFreshLoc(long time) {
-        commitLong(ELocStorage.TIMEOUT_WAIT_FOR_FRESH_LOCATION, time);
-    }
-
-    public long getTimeoutWaitFreshLoc() {
-        return readLong(ELocStorage.TIMEOUT_WAIT_FOR_FRESH_LOCATION, 0);
-    }
+//    public void setTimeoutWaitFreshLoc(long time) {
+//        commitLong(ELocStorage.TIMEOUT_WAIT_FOR_FRESH_LOCATION, time);
+//    }
+//
+//    public long getTimeoutWaitFreshLoc() {
+//        return readLong(ELocStorage.TIMEOUT_WAIT_FOR_FRESH_LOCATION, 0);
+//    }
 
 
     /** PACKETS WAITING ROOM */

@@ -78,7 +78,7 @@ public class SpyMainLoop extends MainLoop {
     }
 
     @Override
-    protected void releasePacketsIfLocatingRestored() {
+    protected void releasePacketsIfTimeout() {
     }
 
     @Override
