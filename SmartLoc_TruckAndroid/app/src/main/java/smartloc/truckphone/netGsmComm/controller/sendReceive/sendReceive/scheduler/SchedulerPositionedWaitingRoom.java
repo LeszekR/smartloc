@@ -65,7 +65,18 @@ public class SchedulerPositionedWaitingRoom implements ILoopTaskSuccessChecker {
     // PUBLIC
     // ==============================================================================================
     void addPacket(@NonNull PacketToServer packet) {
+        // We do not want multiple position requests to be sent with the same position - one will
+        // suffice all waiting people. After several quick requests only one will return.
+        if (isPositionRequest(packet) && hasPositionRequestWaiting())
+            return;
         locStorage.addPacketToWaitingRoom(packet);
+    }
+
+    private boolean hasPositionRequestWaiting() {
+        for (PacketToServer packet : locStorage.getPacketsWaitingForPosition())
+            if (isPositionRequest(packet))
+                return true;
+        return false;
     }
 
     public boolean isEmpty() {
@@ -115,8 +126,13 @@ public class SchedulerPositionedWaitingRoom implements ILoopTaskSuccessChecker {
         if (location != null)
             packetToServerUtil.setPositionInPacket(packet, location);
 
-        // location is null => Packets that are created to carry position to server are thrown away
+            // location is null => Packets that are created to carry position to server are thrown away
         else if (isPositionRequest(packet))
+            // TODO 9: if the office states need for info that currently location is unavailable
+            //  then create method "private PacketToServer getLocationUnavailableMsgPacket()"
+            //  and schedule such packet here - possibly with full list of problems preventing
+            //  locating. This message will show in the office's browser UI. Use just ordinary
+            //  message packet filling it with short info and list of problems.
             return;
 
         // If location is null then packet will be sent with no coords and timestamp of its creation.
@@ -134,10 +150,12 @@ public class SchedulerPositionedWaitingRoom implements ILoopTaskSuccessChecker {
      * <br>In such situation <tt>LocTracker</tt> will have scheduled
      * <tt>{@link EventReport}.LOCATING_UNAVAILABLE</tt> informing the office that getting
      * fresh location is impossible at the moment.
+     *
      * @param packet <tt>{@link PacketToServer}</tt> to check for type
      * @return <tt>true</tt>: packet that should deliver fresh <tt>{@link Position}</tt> to server
      */
     private boolean isPositionRequest(PacketToServer packet) {
         return packet.getEPacketToServer().equals(EPacketToServer.POSITION_REPORT);
     }
+
 }

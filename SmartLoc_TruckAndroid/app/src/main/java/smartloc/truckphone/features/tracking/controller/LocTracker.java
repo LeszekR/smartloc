@@ -214,12 +214,6 @@ public class LocTracker extends TaskRunner<Location> {
      */
     public void releasePacketsWaitingForPosition() {
 
-        // We have fresh location. We use it and do not speed-up LocTracker saving energy.
-        Location location = getLastLocation();
-        if (location != null) {
-            runTask(ELocTask.RELEASE_PACKETS_WAITING_FOR_POSITION, location);
-        }
-
         // No fresh location but we can get one.
         // We activate repeatUntilTrackingProblemsFixed = we activate MainLoop.RELEASE_PACKETS_IF_LOCATING_RESTORED
         // It starts waiting 5 min (or whatever is set in Config) for the user to fix problems.
@@ -229,9 +223,13 @@ public class LocTracker extends TaskRunner<Location> {
         // it became blocked by some problem (like GPS switch-off or whatever). This way
         // we guarantee MainLoop will continue attempts to run tasks by repeatedly calling
         // runTasksWithFreshLoc() until fresh loc is provided or timeout expired.
-        else if (locProvider.isLocatingAvailable(checkProblems())) {
-            enableTaskSingleRun(ELocTask.RELEASE_PACKETS_WAITING_FOR_POSITION, false, false);
-            repeatUntilTrackingProblemsFixed(true);
+        if (locProvider.isLocatingAvailable(checkProblems())) {
+            releasePacketsWhenLocationComes();
+        }
+
+        // We have fresh location. We use it and do not speed-up LocTracker saving energy.
+        else if (getLastLocation() != null) {
+            releasePacketsNow(getLastLocation());
         }
 
         // No fresh location and we can't get one at the moment, and:
@@ -241,19 +239,28 @@ public class LocTracker extends TaskRunner<Location> {
         // - run tasks with null location.
         // - turn off MainLoop.RELEASE_PACKETS_IF_LOCATING_RESTORED()
         else if (!appState.hasFreshLocationRequest() || finishedWaitingForLocation()) {
-            runTask(ELocTask.RELEASE_PACKETS_WAITING_FOR_POSITION, null);
-            repeatUntilTrackingProblemsFixed(false);
+            releasePacketsNow(null);
         }
 
         // No fresh location and we can't get one at the moment and
         // Current Position request is pending in SchedulerPositionedWaitingRoom.
-        // We show the user dialog demanding they fix location problems.
+        // We show the user dialog demanding they fix location problems. (The dialog will only show
+        // if the app is visible, otherwise it will be scheduled in dialogQueue - this is taken care of in Dialogs).
         // We activate repeatUntilTrackingProblemsFixed (explained above) to guarantee repeated attempts here.
         else {
             checkShowProblemsDialog();
-            enableTaskSingleRun(ELocTask.RELEASE_PACKETS_WAITING_FOR_POSITION, false, false);
-            repeatUntilTrackingProblemsFixed(true);
+            releasePacketsWhenLocationComes();
         }
+    }
+
+    private void releasePacketsNow(Location location) {
+        runTask(ELocTask.RELEASE_PACKETS_WAITING_FOR_POSITION, location);
+        repeatUntilTrackingProblemsFixed(false);
+    }
+
+    private void releasePacketsWhenLocationComes() {
+        enableTaskSingleRun(ELocTask.RELEASE_PACKETS_WAITING_FOR_POSITION, false, false);
+        repeatUntilTrackingProblemsFixed(true);
     }
 
     /**
