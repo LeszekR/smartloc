@@ -32,9 +32,9 @@ public class TestBaseDialogs {
 
     protected AppGraph appGraph;
     protected MockMain mockMain;
-    protected SpyAppState appStateSpy;
+    protected TestAppState appStateSpy;
     protected UtilsTime utilsTimeSpy;
-    protected SpyProblemFixer problemFixerSpy;
+    protected TestProblemFixer problemFixerSpy;
     protected Dialogs dialogsSpy;
     protected Notifications notificationsSpy;
     protected EventReport eventReportSpy;
@@ -62,9 +62,9 @@ public class TestBaseDialogs {
         appGraph = ((MockMain) Main.getMainContext()).appGraph;
 
         mockMain = (MockMain) appGraph.main();
-        appStateSpy = (SpyAppState) appGraph.appState();
+        appStateSpy = (TestAppState) appGraph.appState();
         utilsTimeSpy = appGraph.utilsTime();
-        problemFixerSpy = (SpyProblemFixer) appGraph.problemFixer();
+        problemFixerSpy = (TestProblemFixer) appGraph.problemFixer();
         eventReportSpy = appGraph.eventReport();
         locActivatorSpy = appGraph.locActivator();
         dialogsSpy = appGraph.dialogs();

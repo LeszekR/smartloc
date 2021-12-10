@@ -1,4 +1,4 @@
-package smartloc.truckphone.features.tracking.controllerTest.locTrackerTest.integrationTests;
+package smartloc.truckphone.features.tracking.controllerTest.locTrackerTest.functionalityTests;
 
 import org.junit.After;
 import org.junit.Before;
@@ -13,7 +13,7 @@ import smartloc.truckphone.unitTestTools.EUnitTestException;
 @FixMethodOrder(MethodSorters.NAME_ASCENDING)
 public class LocTrackerFunc_SavePositions_Test {
 
-    // TODO 0: implement test
+    // TODO 2: implement test
 
     private final String TAG = getClass().getSimpleName();
 
@@ -26,7 +26,7 @@ public class LocTrackerFunc_SavePositions_Test {
     }
 
 
-    // SAVIG POSITIONS
+    // SAVING POSITIONS
     // =============================================================================================
     @Test
     public void d02_withTrackingPossible__savesPositionAtRegularInterval() {

@@ -7,9 +7,9 @@ import smartloc.truckphone.info.infoForPhoneUser.view.dialogs.Dialogs;
 import smartloc.truckphone.main.controller.main.AppState;
 import smartloc.truckphone.main.model.ReqsStorage;
 
-public class SpyDialogs extends Dialogs {
+public class TestDialogs extends Dialogs {
 
-    public SpyDialogs(@NonNull AppState appState, @NotNull ReqsStorage reqsStorage) {
+    public TestDialogs(@NonNull AppState appState, @NotNull ReqsStorage reqsStorage) {
         super(appState, reqsStorage);
     }
 

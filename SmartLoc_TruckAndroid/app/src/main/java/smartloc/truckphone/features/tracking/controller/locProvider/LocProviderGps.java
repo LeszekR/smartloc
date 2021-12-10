@@ -30,7 +30,8 @@ public class LocProviderGps extends LocProviderBase {
                 utilsTime,
                 permissions,
                 locationManager,
-                LocationManager.GPS_PROVIDER, debugSettings);
+                LocationManager.GPS_PROVIDER,
+                debugSettings);
     }
 
     @Override

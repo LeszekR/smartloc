@@ -14,6 +14,7 @@ import smartloc.truckphone.features.tracking.model.LocStorage;
 import smartloc.truckphone.features.tracking.model.Position;
 import smartloc.truckphone.features.tracking.model.PositionFactory;
 import smartloc.truckphone.globals.components.model.ProblemArr;
+import smartloc.truckphone.globals.components.taskRunner.IELoopTask;
 import smartloc.truckphone.globals.components.taskRunner.TaskRunner;
 import smartloc.truckphone.globals.configuration.Config;
 import smartloc.truckphone.globals.utils.UtilsTime;
@@ -264,8 +265,7 @@ public class LocTracker extends TaskRunner<Location> {
      * <br>  - <tt>fastTrackDuration</tt>
      * <br>  - <tt>{@link Config#TRACK_FAST_MAX_DURATION}</tt>
      * <br><br> 2. Sets <tt>SAVE_POSITION</tt> task interval to <tt>{@link Config#INTERVAL_TRACKING_FAST}</tt>
-     * <br><br>3. Adjusts <tt>loopInterval</tt>
-     *
+     * <br><br>3. Adjusts <tt>loopInterval</tt> - via {@link TaskRunner#enableTaskRepsLimited(IELoopTask, boolean, Integer, boolean)}.     *
      * @param fastTrackDuration time in s for which server asked for tracking to keep fast frequency
      */
     public void speedUpTracking(long fastTrackDuration) {

@@ -11,7 +11,7 @@ import java.io.IOException;
 import androidx.test.uiautomator.UiObject;
 import androidx.test.uiautomator.UiObjectNotFoundException;
 import smartloc.truckphone.R;
-import smartloc.truckphone.testInstrImplementations.SpyDialogs;
+import smartloc.truckphone.testInstrImplementations.TestDialogs;
 import smartloc.truckphone.testInstrImplementations.TestBaseUiAuto;
 
 import static org.junit.Assert.assertNotNull;
@@ -29,14 +29,14 @@ import static smartloc.truckphone.utils.InstrTestUtils.returnToApplicationFromRe
 
 public class DialogsTest_AllDialogs_UiAuto extends TestBaseUiAuto {
 
-    protected SpyDialogs dialogsSpy;
+    protected TestDialogs dialogsSpy;
     private UiObject uiObject;
 
 
     @Before
     public void setUp() {
         super.setUp();
-        dialogsSpy = (SpyDialogs) appGraph.dialogs();
+        dialogsSpy = (TestDialogs) appGraph.dialogs();
         launchApp();
     }
 

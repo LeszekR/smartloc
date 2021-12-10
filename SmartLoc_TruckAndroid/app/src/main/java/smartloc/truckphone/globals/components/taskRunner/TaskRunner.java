@@ -729,6 +729,7 @@ public abstract class TaskRunner<T> {
      * - to avoid calling twice  {@link TaskRunner#adjustEngineSpeedIfShould(boolean, ProblemArr, Long)}.
      * <br>(Otherwise it will be called both in <tt>disableTask()</tt> and at the end of
      * {@link TaskRunner#runAllTasks(Object)} immediately one by one)
+     *
      * @param id
      */
     public synchronized void disableTask(@NotNull IELoopTask id) {
@@ -753,8 +754,13 @@ public abstract class TaskRunner<T> {
     }
 
     private void checkInputValid(@Nullable T input) {
-        if ((isVoidInputType || isInputNullable) == (input == null))
-            return;
+        if (isVoidInputType) {
+            if (input == null)
+                return;
+        } else {
+            if (isInputNullable || input != null)
+                return;
+        }
 
         // Exception
         String inputClass = (input == null) ? "Void" : input.getClass().getSimpleName();

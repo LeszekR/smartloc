@@ -49,10 +49,10 @@ public class TestBaseUiAuto {
     protected AppGraph appGraph;
     protected MockMain mockMain;
     protected MainLoopEngine mainLoopEngineSpy;
-    protected SpyMainLoop mainLoopSpy;
-    protected SpyAppState appStateSpy;
-    protected SpyProblemFixer problemFixerSpy;
-    protected SpyDialogs dialogsSpy;
+    protected TestMainLoop mainLoopSpy;
+    protected TestAppState appStateSpy;
+    protected TestProblemFixer problemFixerSpy;
+    protected TestDialogs dialogsSpy;
     protected Reminders reminders;
 
     protected Notifications notifications;
@@ -81,11 +81,11 @@ public class TestBaseUiAuto {
 
         // Mocks, Spies
         mockMain = (MockMain) appGraph.main();
-        mainLoopSpy = (SpyMainLoop) appGraph.mainLoop();
+        mainLoopSpy = (TestMainLoop) appGraph.mainLoop();
         mainLoopEngineSpy = appGraph.mainLoopEngine();
-        appStateSpy = (SpyAppState) appGraph.appState();
-        problemFixerSpy = (SpyProblemFixer) appGraph.problemFixer();
-        dialogsSpy = (SpyDialogs) appGraph.dialogs();
+        appStateSpy = (TestAppState) appGraph.appState();
+        problemFixerSpy = (TestProblemFixer) appGraph.problemFixer();
+        dialogsSpy = (TestDialogs) appGraph.dialogs();
         reset(mockMain, mainLoopSpy, appStateSpy, problemFixerSpy, dialogsSpy);
 
         // real objects

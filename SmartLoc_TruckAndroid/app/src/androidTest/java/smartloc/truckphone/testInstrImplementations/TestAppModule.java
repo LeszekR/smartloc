@@ -76,7 +76,7 @@ public class TestAppModule extends AppModule {
                                        @NotNull VisibilityChecker visibilityChecker,
                                        @NotNull DebugSettings debugSettings) {
 
-        return spy(new SpyAppState(
+        return spy(new TestAppState(
                 telephonyManager, locationManager, wifiManager, connectivityManager, googleApiAvailability,
                 main, config, utilsTime,
                 mainStorage, reqsStorage, locStorage, sendStorage, messagesStorage, ordersStorage, geofStorage,
@@ -91,7 +91,7 @@ public class TestAppModule extends AppModule {
                                                @NonNull Info info,
                                                @NonNull LocActivator locActivator,
                                                @NonNull Util util) {
-        return spy(new SpyProblemFixer(main, appState, info, locActivator, util));
+        return spy(new TestProblemFixer(main, appState, info, locActivator, util));
     }
 
     @Override
@@ -119,7 +119,7 @@ public class TestAppModule extends AppModule {
     @Provides
     protected Dialogs provideDialogs(@NonNull AppState appState,
                                      @NotNull ReqsStorage reqsStorage) {
-        return spy(new SpyDialogs(appState, reqsStorage));
+        return spy(new TestDialogs(appState, reqsStorage));
     }
 
     @Override
@@ -179,7 +179,7 @@ public class TestAppModule extends AppModule {
                                        @NonNull Sender sender,
                                        @NonNull Util util) {
 
-        MainLoop mainLoop = spy(new SpyMainLoop(
+        MainLoop mainLoop = spy(new TestMainLoop(
                 config, utilsTime, appState, mainStorage, mainLoopEngine, locTracker, locActivator,
                 info, reminders, waitingRoom, sender, util));
 

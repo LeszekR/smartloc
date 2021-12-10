@@ -19,20 +19,20 @@ import smartloc.truckphone.main.model.MainStorage;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.Sender;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerPositionedWaitingRoom;
 
-public class SpyMainLoop extends MainLoop {
+public class TestMainLoop extends MainLoop {
 
-    public SpyMainLoop(@NonNull Config config,
-                       @NotNull UtilsTime utilsTime,
-                       @NonNull AppState appState,
-                       @NonNull MainStorage mainStorage,
-                       @NonNull MainLoopEngine mainLoopEngine,
-                       @NonNull LocTracker locTracker,
-                       @NonNull LocActivator locActivator,
-                       @NonNull Info info,
-                       @NonNull Reminders reminders,
-                       @NonNull SchedulerPositionedWaitingRoom waitingRoom,
-                       @NonNull Sender sender,
-                       @NonNull Util util) {
+    public TestMainLoop(@NonNull Config config,
+                        @NotNull UtilsTime utilsTime,
+                        @NonNull AppState appState,
+                        @NonNull MainStorage mainStorage,
+                        @NonNull MainLoopEngine mainLoopEngine,
+                        @NonNull LocTracker locTracker,
+                        @NonNull LocActivator locActivator,
+                        @NonNull Info info,
+                        @NonNull Reminders reminders,
+                        @NonNull SchedulerPositionedWaitingRoom waitingRoom,
+                        @NonNull Sender sender,
+                        @NonNull Util util) {
 
         super(config, utilsTime, appState, mainStorage, mainLoopEngine, locTracker, locActivator,
                 info, reminders, waitingRoom, sender, util);

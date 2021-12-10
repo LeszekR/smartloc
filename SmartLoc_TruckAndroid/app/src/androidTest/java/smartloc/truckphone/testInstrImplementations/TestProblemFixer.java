@@ -19,19 +19,19 @@ import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EPro
 
 
 @Singleton
-public class SpyProblemFixer extends ProblemFixer {
+public class TestProblemFixer extends ProblemFixer {
 
-    private final SpyAppState spyAppState;
+    private final TestAppState testAppState;
     @Setter private boolean useRealMethods = false;
 
-    public SpyProblemFixer(
+    public TestProblemFixer(
             @NotNull Main main,
             @NotNull AppState testAppState,
             @NonNull Info info,
             @NonNull LocActivator locActivator,
             @NonNull Util util) {
         super(main, testAppState, info, locActivator, util);
-        this.spyAppState = (SpyAppState) appState;
+        this.testAppState = (TestAppState) appState;
     }
 
 
@@ -58,7 +58,7 @@ public class SpyProblemFixer extends ProblemFixer {
                 fix_ACTIV_WINDOW_EXPIRED();
                 break;
             case PERMISSION_LOC_OFF:
-                spyAppState.killProblem(EProblem.PERMISSION_LOC_OFF);
+                testAppState.killProblem(EProblem.PERMISSION_LOC_OFF);
                 break;
 
             // REGULAR PROBLEMS - the user CAN solve those
@@ -72,7 +72,7 @@ public class SpyProblemFixer extends ProblemFixer {
         if (useRealMethods)
             super.fix_MSG_NEW();
         else
-            spyAppState.killProblem(EProblem.MESSAGE_NEW);
+            testAppState.killProblem(EProblem.MESSAGE_NEW);
     }
 
     // ORDER EVENT
@@ -80,7 +80,7 @@ public class SpyProblemFixer extends ProblemFixer {
         if (useRealMethods)
             super.fix_ORDER_NEW();
         else
-            spyAppState.killProblem(EProblem.ORDER_NEW);
+            testAppState.killProblem(EProblem.ORDER_NEW);
     }
 
 
@@ -89,10 +89,10 @@ public class SpyProblemFixer extends ProblemFixer {
         if (useRealMethods)
             super.fix_PERMISSIONS_OFF();
         else {
-            spyAppState.killProblem(EProblem.PERMISSIONS_ANY_OFF);
-            spyAppState.killProblem(EProblem.PERMISSION_SMS_OFF);
-            spyAppState.killProblem(EProblem.PERMISSION_NET_OFF);
-            spyAppState.killProblem(EProblem.PERMISSION_LOC_OFF);
+            testAppState.killProblem(EProblem.PERMISSIONS_ANY_OFF);
+            testAppState.killProblem(EProblem.PERMISSION_SMS_OFF);
+            testAppState.killProblem(EProblem.PERMISSION_NET_OFF);
+            testAppState.killProblem(EProblem.PERMISSION_LOC_OFF);
         }
     }
 
@@ -100,14 +100,14 @@ public class SpyProblemFixer extends ProblemFixer {
         if (useRealMethods)
             super.fix_PERMIS_CAMERA_OFF();
         else
-            spyAppState.killProblem(EProblem.PERMISSION_CAMERA_OFF);
+            testAppState.killProblem(EProblem.PERMISSION_CAMERA_OFF);
     }
 
     protected void fix_PERMIS_FILES_OFF() {
         if (useRealMethods)
             super.fix_PERMIS_FILES_OFF();
         else
-            spyAppState.killProblem(EProblem.PERMISSION_FILES_OFF);
+            testAppState.killProblem(EProblem.PERMISSION_FILES_OFF);
     }
 
 
@@ -116,15 +116,15 @@ public class SpyProblemFixer extends ProblemFixer {
         if (useRealMethods)
             super.fix_DATA_WIPED();
         else
-            spyAppState.killProblem(DATA_WIPED);
+            testAppState.killProblem(DATA_WIPED);
     }
 
     protected void fix_RODO_MISSING() {
         if (useRealMethods)
             super.fix_RODO_MISSING();
         else {
-            spyAppState.killProblem(EProblem.RODO_MISSING);
-            spyAppState.killProblem(EProblem.RODO_DENIED);
+            testAppState.killProblem(EProblem.RODO_MISSING);
+            testAppState.killProblem(EProblem.RODO_DENIED);
         }
     }
 
@@ -132,21 +132,21 @@ public class SpyProblemFixer extends ProblemFixer {
         if (useRealMethods)
             super.fix_PHONE_MISSING();
         else
-            spyAppState.killProblem(EProblem.PHONE_MISSING);
+            testAppState.killProblem(EProblem.PHONE_MISSING);
     }
 
     protected void fix_PASSWORD_MISSING() {
         if (useRealMethods)
             super.fix_PASSWORD_MISSING();
         else
-            spyAppState.killProblem(EProblem.PASSWORD_MISSING);
+            testAppState.killProblem(EProblem.PASSWORD_MISSING);
     }
 
     protected void fix_FIREBASE_MISSING() {
         if (useRealMethods)
             super.fix_FIREBASE_MISSING();
         else
-            spyAppState.killProblem(EProblem.FIREBASE_MISSING);
+            testAppState.killProblem(EProblem.FIREBASE_MISSING);
     }
 
 
@@ -155,56 +155,56 @@ public class SpyProblemFixer extends ProblemFixer {
         if (useRealMethods)
             super.fix_SERVER_OUT();
         else
-            spyAppState.killProblem(SERVER_OUT);
+            testAppState.killProblem(SERVER_OUT);
     }
 
     protected void fix_SERVER_SMS_ONLY() {
         if (useRealMethods)
             super.fix_SERVER_SMS_ONLY();
         else
-            spyAppState.killProblem(EProblem.SERVER_SMS_ONLY);
+            testAppState.killProblem(EProblem.SERVER_SMS_ONLY);
     }
 
     protected void fix_SIGNAL_LOST() {
         if (useRealMethods)
             super.fix_SIGNAL_LOST();
         else
-            spyAppState.killProblem(EProblem.SIGNAL_LOST);
+            testAppState.killProblem(EProblem.SIGNAL_LOST);
     }
 
 
     protected void fix_CONN_TIMEOUT() {
         // TESTS ONLY!    user cannot fix it from within the app
-        spyAppState.killProblem(EProblem.HTTP_CONN_TIMEOUT);
+        testAppState.killProblem(EProblem.HTTP_CONN_TIMEOUT);
     }
 
     protected void fix_SERV_NOT_FOUND() {
         // TESTS ONLY!    user cannot fix it from within the app
-        spyAppState.killProblem(EProblem.HTTP_SERV_NOT_FOUND);
+        testAppState.killProblem(EProblem.HTTP_SERV_NOT_FOUND);
     }
 
     protected void fix_SERV_INTERNAL_ERR() {
         // TESTS ONLY!    user cannot fix it from within the app
-        spyAppState.killProblem(EProblem.SERV_INTERNAL_ERR);
+        testAppState.killProblem(EProblem.SERV_INTERNAL_ERR);
     }
 
     protected void fix_PHONE_UNKNOWN() {
         if (useRealMethods)
             super.fix_PHONE_UNKNOWN();
         else
-            spyAppState.killProblem(EProblem.SERV_PHONE_UNKNOWN_TO_SERVER);
+            testAppState.killProblem(EProblem.SERV_PHONE_UNKNOWN_TO_SERVER);
     }
 
     protected void fix_ACTIV_WINDOW_EXPIRED() {
         // TESTS ONLY!    user cannot fix it from within the app
-        spyAppState.killProblem(EProblem.SERV_ACTIVATE_WINDOW_EXPIRED);
+        testAppState.killProblem(EProblem.SERV_ACTIVATE_WINDOW_EXPIRED);
     }
 
     protected void fix_PASSWORD_REJECT() {
         if (useRealMethods)
             super.fix_PASSWORD_REJECT();
         else
-            spyAppState.killProblem(EProblem.SERV_PASSWORD_REJECT);
+            testAppState.killProblem(EProblem.SERV_PASSWORD_REJECT);
     }
 
 
@@ -213,8 +213,8 @@ public class SpyProblemFixer extends ProblemFixer {
         if (useRealMethods)
             super.fix_TRACKING_OFF();
         else {
-            spyAppState.killProblem(EProblem.TRACKING_OFF);
-            spyAppState.killProblem(EProblem.ORDER_ON_TRACKING_OFF);
+            testAppState.killProblem(EProblem.TRACKING_OFF);
+            testAppState.killProblem(EProblem.ORDER_ON_TRACKING_OFF);
         }
     }
 
@@ -222,15 +222,15 @@ public class SpyProblemFixer extends ProblemFixer {
         if (useRealMethods)
             super.fix_GPS_OFF();
         else
-            spyAppState.killProblem(EProblem.GPS_OFF);
+            testAppState.killProblem(EProblem.GPS_OFF);
     }
 
     protected void fix_SWITCH_TO_GPS() {
         if (useRealMethods)
             super.fix_SWITCH_TO_GPS();
         else {
-            spyAppState.killProblem(EProblem.SWITCH_TO_GPS);
-            spyAppState.killProblem(EProblem.GPS_OFF);
+            testAppState.killProblem(EProblem.SWITCH_TO_GPS);
+            testAppState.killProblem(EProblem.GPS_OFF);
         }
     }
 
@@ -238,7 +238,7 @@ public class SpyProblemFixer extends ProblemFixer {
         if (useRealMethods)
             super.fix_NETWORK_OFF();
         else
-            spyAppState.killProblem(EProblem.NETWORK_LONG_OFF);
+            testAppState.killProblem(EProblem.NETWORK_LONG_OFF);
     }
 
 
@@ -247,13 +247,13 @@ public class SpyProblemFixer extends ProblemFixer {
         if (useRealMethods)
             super.fix_GOOGLE_MISSING();
         else
-            spyAppState.killProblem(EProblem.GOOGLE_MISSING);
+            testAppState.killProblem(EProblem.GOOGLE_MISSING);
     }
 
     protected void fix_GOOGLE_OFF() {
         if (useRealMethods)
             super.fix_GOOGLE_OFF();
         else
-            spyAppState.killProblem(EProblem.GOOGLE_OFF);
+            testAppState.killProblem(EProblem.GOOGLE_OFF);
     }
 }
