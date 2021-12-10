@@ -24,7 +24,7 @@ import smartloc.truckphone.features.messages.model.TextMessage;
 import smartloc.truckphone.features.miscServerRequests.controller.ServerCommandExecutor;
 import smartloc.truckphone.features.orders.model.Order;
 import smartloc.truckphone.features.orders.model.OrdersStorage;
-import smartloc.truckphone.features.tracking.controller.LocTracker;
+import smartloc.truckphone.features.tracking.controller.locProvider.LocProvider;
 import smartloc.truckphone.features.tracking.model.Position;
 import smartloc.truckphone.features.tracking.model.PositionFactory;
 import smartloc.truckphone.globals.components.activityComponents.BaseActivity;
@@ -57,7 +57,7 @@ public class ActvDebug extends BaseActivity {
     @Inject protected MessagesStorage messagesStorage;
     @Inject protected PacketToServerUtil packetToServerUtil;
     @Inject protected SchedulerMailbox schedulerMailbox;
-    @Inject protected LocTracker locTracker;
+    @Inject protected LocProvider locProvider;
     @Inject protected PositionFactory positionFactory;
     @Inject protected ServerCommandExecutor serverCommandExecutor;
     @Inject protected UtilsTime utilsTime;
@@ -561,12 +561,12 @@ public class ActvDebug extends BaseActivity {
     }
 
     public void buttonShowLocationWeCanSendNowOnClick(View view) {
-        Position position = positionFactory.getWithShortTimestamp(locTracker.getLastLocation());
+        Position position = positionFactory.getWithShortTimestamp(locProvider.getLastGoodLocation());
         showLocation(position);
     }
 
     public void buttonShowLocationOnClick(View view) {
-        Position position = positionFactory.getFull(locTracker.getLastLocation());
+        Position position = positionFactory.getWithShortTimestamp(locProvider.getLastGoodLocation());
         showLocation(position);
     }
 

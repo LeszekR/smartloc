@@ -99,7 +99,9 @@ public class Sender implements ILoopTaskSuccessChecker {
      */
     public void trySendScheduledPackets() {
 
-        // TODO
+        // TODO 9: move sending Packets with Positions to other thread ?
+
+        // TODO 1:
         //  1. Sender - nie usuwać ze Storage wysłanych packets, tylko oflagować do czasu
         //     potwierdzenia, że poszły - dopóki sa oflagowane wyłączyć z kolejnych transmisji; jeśli
         //     sukces - usunąć, jesli nie udało się - usunąć flagę (na wypadek np zamknięcia aplikacji

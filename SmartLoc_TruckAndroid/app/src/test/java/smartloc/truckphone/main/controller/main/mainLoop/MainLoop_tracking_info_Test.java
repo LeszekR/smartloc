@@ -1,4 +1,4 @@
-package smartloc.truckphone.features.tracking.controllerTest.locTrackerTest.functionalityTests;
+package smartloc.truckphone.main.controller.main.mainLoop;
 
 import org.junit.After;
 import org.junit.Before;
@@ -11,7 +11,7 @@ import smartloc.truckphone.unitTestTools.EUnitTestException;
 
 
 @FixMethodOrder(MethodSorters.NAME_ASCENDING)
-public class LocTrackerFunc_ShowInfo_Test {
+public class MainLoop_tracking_info_Test {
 
     // TODO 0: implement test
 
@@ -42,4 +42,10 @@ public class LocTrackerFunc_ShowInfo_Test {
     public void d06_onTrackingBecameUnavailable_andMainActivityOnTop__runAllTasksChangesTrackingButton() {
         throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
     }
+
+    @Test
+    public void d08_onTrackingBecameAvailable_andMainAcrivityOnTop__changesTrackingButton_toGreen() {
+        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
+    }
+
 }

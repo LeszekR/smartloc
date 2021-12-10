@@ -99,25 +99,24 @@ public class SchedulerPositionedWaitingRoom implements ILoopTaskSuccessChecker {
      */
     public void sendAllPackets(@Nullable Location location) {
 
+        // Packets may be added to waiting room while we were sending previous batch.
+        // If that happens then once sendAllPackets finished LocTracker will check its task
+        // RELEASE_PACKETS_WAITING_FOR_POSITION's runSetter (namely SchedulerPositionedWaitingRoom),
+        // for success. There will be no success there since the SchedulerPositionedWaitingRoom
+        // reports it only when it is empty of waiting packets. As a result
+        // RELEASE_PACKETS_WAITING_FOR_POSITION will not be disabled and will run again to
+        // send newly arrived packets.
+
         Set<PacketToServer> packets;
 
-        // Packets may be added to waiting room while we were sending previous batch
-        // hence we have to keep pulling them from LocStorage until none are left there.
-        while (true) {
-
-            synchronized (new AtomicBoolean()) {
-                packets = locStorage.getPacketsWaitingForPosition();
-                locStorage.clearPacketsWaitingForPosition();
-            }
-
-            if (packets.isEmpty())
-                break;
-
-            for (PacketToServer packet : packets)
-                schedulePacket(packet, location);
+        synchronized (new AtomicBoolean()) {
+            packets = locStorage.getPacketsWaitingForPosition();
+            locStorage.clearPacketsWaitingForPosition();
         }
 
-        // TODO 9: move sending Packets with Positions to other thread ?
+        for (PacketToServer packet : packets)
+            schedulePacket(packet, location);
+
         sender.trySendScheduledPackets();
     }
 
@@ -128,11 +127,12 @@ public class SchedulerPositionedWaitingRoom implements ILoopTaskSuccessChecker {
 
             // location is null => Packets that are created to carry position to server are thrown away
         else if (isPositionRequest(packet))
-            // TODO 9: if the office states need for info that currently location is unavailable
+            // TODO 9: if the office users state the need for info that currently location is unavailable
             //  then create method "private PacketToServer getLocationUnavailableMsgPacket()"
             //  and schedule such packet here - possibly with full list of problems preventing
             //  locating. This message will show in the office's browser UI. Use just ordinary
-            //  message packet filling it with short info and list of problems.
+            //  message packet filling it with short info and list of problems for the office
+            //  to know the phone status and be able to advice the driver what to do.
             return;
 
         // If location is null then packet will be sent with no coords and timestamp of its creation.

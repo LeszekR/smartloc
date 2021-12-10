@@ -18,6 +18,7 @@ import smartloc.truckphone.globals.utils.UtilsTime;
 import smartloc.truckphone.info.infoForPhoneUser.controller.Info;
 import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.truckphone.main.controller.main.AppState;
+import smartloc.truckphone.main.controller.main.mainLoop.MainLoop;
 
 import static smartloc.truckphone.test_helpers.TestUtils.getTimeMs;
 import static smartloc.truckphone.test_helpers.TestUtils.getTimeMsNs;
@@ -319,7 +320,8 @@ public abstract class TaskRunner<T> {
 
     /**
      * Utility method for implementations of {@link TaskRunner} parametrized with <tt>Void</tt>.
-     * <br>Will throw when used with implementations requiring non-null input.
+     * <br>Example of such implementation: {@link MainLoop}.
+     * <br><br>Will throw when used with implementations requiring non-null input.
      */
     public synchronized void runAllTasks() {
         if (!isVoidInputType)
@@ -789,6 +791,10 @@ public abstract class TaskRunner<T> {
      * Use this method in {@link TaskRunner#createTasks()} to retrieve the one
      * {@link ILoopTaskSuccessChecker} which has to be set as {@link LoopTask#nextRunSetter} in given
      * <tt>LoopTask</tt>
+     * <br><br>We cannot pass ready objects to <tt>createTasks</tt> since <tt>TaskRunner</tt> is generic
+     * and concrete objects will only be set in its implementations in any number and type as needed
+     * by them. Hence we only set <tt>runSetterClass</tt> for the implementation to look it up in
+     * its array of runSetters passed to constructor.
      *
      * @param runSetterClass class of the <tt>ILoopTaskSuccessChecker</tt> we want to get from the array
      * @return one <tt>ILoopTaskSuccessChecker</tt>

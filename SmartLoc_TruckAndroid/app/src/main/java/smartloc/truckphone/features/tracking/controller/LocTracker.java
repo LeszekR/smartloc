@@ -7,7 +7,6 @@ import org.jetbrains.annotations.NotNull;
 import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
 import lombok.Setter;
 import smartloc.truckphone.R;
 import smartloc.truckphone.features.tracking.controller.locProvider.LocProvider;
@@ -240,8 +239,8 @@ public class LocTracker extends TaskRunner<Location> {
         // We have fresh location. We:
         // - use it and do not speed-up LocTracker (saving resources).
         // - turn off MainLoop.RELEASE_PACKETS_IF_TIMEOUT_EXPIRED()
-        else if (getLastLocation() != null) {
-            runTask(ELocTask.RELEASE_PACKETS_WAITING_FOR_POSITION, getLastLocation());
+        else if (locProvider.getLastGoodLocation() != null) {
+            runTask(ELocTask.RELEASE_PACKETS_WAITING_FOR_POSITION, locProvider.getLastGoodLocation());
         }
 
         // No fresh location and we can't get one at the moment, we have waited full timeout
@@ -253,11 +252,6 @@ public class LocTracker extends TaskRunner<Location> {
             runTask(ELocTask.RELEASE_PACKETS_WAITING_FOR_POSITION, null);
             checkShowProblemsDialog();
         }
-    }
-
-    @Nullable
-    public Location getLastLocation() {
-        return locProvider.getLastGoodLocation();
     }
 
 

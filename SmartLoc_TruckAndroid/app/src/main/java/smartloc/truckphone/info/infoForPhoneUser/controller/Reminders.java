@@ -102,12 +102,13 @@ public class Reminders implements ILoopTaskSuccessChecker {
     }
 
     /**
-     * @param newProblems Problems passed here WILL NOT REPLACE but WILL BE ADDED to memorized
-     *                    problems - this way one class can ask reminders only with problems
+     * @param newProblems Problems passed here WILL NOT REPLACE but WILL BE ADDED to problems saved
+     *                    before - this way any class can ask reminders only with problems
      *                    important to it, while not affecting other problems found in other parts
-     *                    of the app. E.g. {@link Info#showServerBad()} triggered by server-status
-     *                    button in {@link ActvMain} will add server-problems if they arose after
-     *                    the last run of {@link MainLoop#runAllTasks()} <br><br>
+     *                    of the app. E.g. {@link Info#showServerStatus(ProblemArr)} erverBad()}
+     *                    triggered by server-status button in {@link ActvMain} will add
+     *                    server-problems if they arose after the last run of
+     *                    {@link MainLoop#runAllTasks()} <br><br>
      *
      * @param immediately will show reminders dialog immediately - not waiting for other
      *                    dialogs in {@link Dialogs#dialogQueue}
