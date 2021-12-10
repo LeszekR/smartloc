@@ -9,7 +9,7 @@ import org.junit.runners.MethodSorters;
 @FixMethodOrder(MethodSorters.NAME_ASCENDING)
 public class LocTrackerMeth_OtherMethods_Test {
 
-    // TODO 2: implement test
+    // TODO 0: implement test
 
     private final String TAG = getClass().getSimpleName();
 

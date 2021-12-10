@@ -15,7 +15,9 @@ import smartloc.truckphone.features.tracking.model.LocStorage;
 import smartloc.truckphone.features.tracking.model.Position;
 import smartloc.truckphone.globals.components.taskRunner.IELoopTask;
 import smartloc.truckphone.globals.components.taskRunner.ILoopTaskSuccessChecker;
+import smartloc.truckphone.info.infoForServer.EEventReport;
 import smartloc.truckphone.info.infoForServer.EventReport;
+import smartloc.truckphone.main.controller.main.mainLoop.MainLoop;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.Sender;
 import smartloc.truckphone.netGsmComm.model.packet.EPacketToServer;
 import smartloc.truckphone.netGsmComm.model.packet.PacketToServer;
@@ -147,8 +149,9 @@ public class SchedulerPositionedWaitingRoom implements ILoopTaskSuccessChecker {
      * <br><br>
      * If the <tt>Packet</tt> results from server's <tt>singlePositionRequest</tt> and the
      * <tt>Location</tt> is <tt>null</tt> then it makes no sense to send the packet.
-     * <br>In such situation <tt>LocTracker</tt> will have scheduled
-     * <tt>{@link EventReport}.LOCATING_UNAVAILABLE</tt> informing the office that getting
+     * <br>In such situation {@link MainLoop} should have scheduled
+     * <tt>{@link EventReport}-{@link EEventReport#LOCATING_UNAVAILABLE}
+     * informing the office that getting
      * fresh location is impossible at the moment.
      *
      * @param packet <tt>{@link PacketToServer}</tt> to check for type
@@ -157,5 +160,4 @@ public class SchedulerPositionedWaitingRoom implements ILoopTaskSuccessChecker {
     private boolean isPositionRequest(PacketToServer packet) {
         return packet.getEPacketToServer().equals(EPacketToServer.POSITION_REPORT);
     }
-
 }

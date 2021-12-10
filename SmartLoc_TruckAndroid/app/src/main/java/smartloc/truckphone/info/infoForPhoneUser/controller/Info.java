@@ -181,7 +181,7 @@ public class Info {
     // ==============================================================================================
     public void showServerStatus(@Nullable ProblemArr problems) {
 
-        // TODO 0: TEST when app is visible
+        // TODO 1: TEST when app is visible
         //  - server-button is updated
         //  - server-status dialog is shown
         // If app is visible - immediately show the user the server status
@@ -220,7 +220,7 @@ public class Info {
     }
 
     private void updateMainButtonServer(@Nullable ProblemArr problems) {
-        // TODO 0: TEST
+        // TODO 1: TEST
         //  - server status showing bad + server now is ok => updates server button to green + shows dialog server ok
         //  - server status showing ok + server now is ok => shows dialog server ok
         //  - server status showing bad + server now is ok => updates server button to red + shows dialog server bad

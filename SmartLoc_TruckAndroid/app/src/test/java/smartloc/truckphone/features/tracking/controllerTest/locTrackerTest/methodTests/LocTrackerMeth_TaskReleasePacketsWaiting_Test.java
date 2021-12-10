@@ -11,9 +11,9 @@ import smartloc.truckphone.unitTestTools.EUnitTestException;
 
 
 @FixMethodOrder(MethodSorters.NAME_ASCENDING)
-public class LocTrackerMeth_WaitingRoomTask_Test {
+public class LocTrackerMeth_TaskReleasePacketsWaiting_Test {
 
-    // TODO 2: implement test
+    // TODO 0: implement test
 
     private final String TAG = getClass().getSimpleName();
 
@@ -26,30 +26,27 @@ public class LocTrackerMeth_WaitingRoomTask_Test {
     }
 
 
-    /** disableFinishedTasks() */
-    // ==============================================================================================
+    /** DISABLE FINISHED TASKS */
+    // =============================================================================================
     @Test
-    public void d02_with_hasPacketsWaitingPosition_RELEASE_PACKETS_WAITING_isActive__doesntDeactivateIt() {
+    public void h14_with_hasPacketsWaitingPosition_andRELEASEPACKETSWAITING_isActive__doesntDeactivateIt() {
         throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
     }
 
-
     @Test
-    public void d04_with_noPacketsWaitingPosition_RELEASE_PACKETS_WAITING_isActive__deactivatesIt() {
+    public void h16_with_noPacketsWaitingPosition_RELEASEPACKETSWAITING_isActive__itsDeactivated_andIntervalSlowsDown() {
         throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
     }
 
-
-    /** enableFinishedTasks() */
-    // ==============================================================================================
+    /** ENABLE UNFINISHED TASKS */
+    // =============================================================================================
     @Test
-    public void f06_with_hasPacketsWaitingForPosition_andLocTrackerIsStarted__RELEASE_PACKETS_WAITING_isActivated() {
+    public void j18_when_packetsWaitingPosition_scheduled_andLocTracker_killedBeforeReleasePackets_andLocTracker_created__RELEASEPACKETSWAITING_runsImmediately() {
         throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
     }
 
-
     @Test
-    public void f08_with_noPacketsWaitingForPosition_andLocTrackerIsStarted__RELEASE_PACKETS_WAITING_isNOTActivated() {
+    public void j20_when_noPacketsWaitingPosition_scheduled_andLocTracker_killedBeforeReleasePackets_andLocTracker_created__RELEASEPACKETSWAITING_isNotEnabled() {
         throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
     }
 }

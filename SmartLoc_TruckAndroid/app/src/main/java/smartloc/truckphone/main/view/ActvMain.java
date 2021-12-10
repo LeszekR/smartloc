@@ -209,7 +209,7 @@ public class ActvMain extends BaseActivity {
     }
 
     public void updateButtonMessages() {
-        // TODO 0: TEST updateButtonMessages()
+        // TODO 1: TEST updateButtonMessages()
         final Button messagesButton = findViewById(R.id.button_messages_main);
 
         if (appState.hasNewMsg())
@@ -223,7 +223,7 @@ public class ActvMain extends BaseActivity {
     }
 
     public void updateButtonOrdersAll() {
-        // TODO 0: TEST updateButtonOrdersAll()
+        // TODO 1: TEST updateButtonOrdersAll()
         final Button ordersButton = findViewById(R.id.button_all_orders);
 
         if (appState.hasNewMsg())
@@ -237,7 +237,7 @@ public class ActvMain extends BaseActivity {
     }
 
     public void updateButtonServer(boolean serverOk) {
-        // TODO 0: TEST updateButtonServer()
+        // TODO 1: TEST updateButtonServer()
         final ImageButton serverButton = findViewById(R.id.but_server);
 
         if (serverOk)

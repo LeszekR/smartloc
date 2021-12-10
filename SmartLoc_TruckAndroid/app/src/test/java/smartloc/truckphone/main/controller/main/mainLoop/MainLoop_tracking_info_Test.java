@@ -13,7 +13,7 @@ import smartloc.truckphone.unitTestTools.EUnitTestException;
 @FixMethodOrder(MethodSorters.NAME_ASCENDING)
 public class MainLoop_tracking_info_Test {
 
-    // TODO 0: implement test
+    // TODO 1: implement test
 
     private final String TAG = getClass().getSimpleName();
 

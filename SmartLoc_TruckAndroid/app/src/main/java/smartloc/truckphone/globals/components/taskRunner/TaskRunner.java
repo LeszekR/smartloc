@@ -672,6 +672,7 @@ public abstract class TaskRunner<T> {
         // TODO test-cleanup: remove log after tests
         System.out.println(getMyId() + " => TaskRunner enableTask()  time " + getTimeMsNs() + " , task: " + id);
 
+        // default params in the absence of specified ones
         if (params == null)
             params = new TaskEnableParams();
 

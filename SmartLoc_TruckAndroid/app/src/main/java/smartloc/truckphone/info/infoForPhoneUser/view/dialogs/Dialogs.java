@@ -550,7 +550,7 @@ public class Dialogs {
         scheduleAskEnableSending(true);
     }
 
-    // TODO 0: TEST add test of showing dialog scheduleAskEnableSending
+    // TODO 1: TEST add test of showing dialog scheduleAskEnableSending
     private void scheduleAskEnableSending(boolean showFirst) {
         scheduleProblemMultiFix(
                 showFirst,
