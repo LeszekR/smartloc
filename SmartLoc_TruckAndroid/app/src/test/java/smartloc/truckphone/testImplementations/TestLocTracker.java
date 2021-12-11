@@ -12,6 +12,7 @@ import smartloc.truckphone.features.tracking.controller.LocTracker;
 import smartloc.truckphone.features.tracking.controller.locProvider.LocProvider;
 import smartloc.truckphone.features.tracking.model.LocStorage;
 import smartloc.truckphone.features.tracking.model.PositionFactory;
+import smartloc.truckphone.globals.components.model.ProblemArr;
 import smartloc.truckphone.globals.components.taskRunner.IELoopTask;
 import smartloc.truckphone.globals.components.taskRunner.LoopTask;
 import smartloc.truckphone.globals.configuration.Config;
@@ -64,6 +65,15 @@ public class TestLocTracker extends LocTracker {
         return (Class<Location>)
                 ((ParameterizedType) clazz.getGenericSuperclass())
                         .getActualTypeArguments()[0];
+    }
+
+    public void setShowProblemDialog(Info.EShowAskEnableTracking show) {
+        this.showProblemsDialog = show;
+    }
+
+    @Override
+    public ProblemArr checkProblems() {
+        return super.checkProblems();
     }
 
     @Override

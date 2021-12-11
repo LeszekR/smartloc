@@ -29,6 +29,15 @@ public class TaskRunnerTestBase {
 
     protected final String TAG = getClass().getSimpleName();
 
+    // possible problems
+//    PERMISSION_LOC_OFF,
+//    RODO_DENIED,
+//    NETWORK_LONG_OFF,
+//    SIGNAL_LOST,
+//    ORDER_ON_TRACKING_OFF,
+//    TRACKING_OFF,
+//    GPS_OFF,
+//    SWITCH_TO_GPS
 
     protected FakeConfig fConfig;
     protected TaskRunnerStorage fStorage;

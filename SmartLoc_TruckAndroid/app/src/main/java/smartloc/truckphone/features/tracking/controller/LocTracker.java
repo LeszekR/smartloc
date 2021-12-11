@@ -67,7 +67,8 @@ public class LocTracker extends TaskRunner<Location> {
     @Setter
     private MainLoop mainLoop;
 
-    private Info.EShowAskEnableTracking showProblemsDialog = DIALOG_NEVER;
+    // protected for tests only - must be accessible in TestLocTracker
+    protected Info.EShowAskEnableTracking showProblemsDialog = DIALOG_NEVER;
 
 
     // CONSTRUCTOR
@@ -125,11 +126,12 @@ public class LocTracker extends TaskRunner<Location> {
     @Override
     protected ProblemArr checkProblems() {
         ProblemArr problems = appState.checkForTracking();
-        info.askTrackingUpdateStatus(
-                R.string.dialog_enable_tracking_loctracker,
-                R.string.dialog_enable_tracking_all_fixed,
-                problems,
-                showProblemsDialog);
+        if (problems != null)
+            info.askTrackingUpdateStatus(
+                    R.string.dialog_enable_tracking_loctracker,
+                    R.string.dialog_enable_tracking_all_fixed,
+                    problems,
+                    showProblemsDialog);
         return problems;
     }
 
@@ -258,6 +260,7 @@ public class LocTracker extends TaskRunner<Location> {
 
     /** SPEED-UP, SLOW-DOWN TRACKING */
     // ==============================================================================================
+
     /**
      * <p>1. Enables <tt>MainLoop's</tt> task <tt>SLOW_DOWN_TRACKING</tt> which will
      * automatically slow down tracking to <tt>{@link Config#INTERVAL_TRACKING_SLOW}</tt>
@@ -266,6 +269,7 @@ public class LocTracker extends TaskRunner<Location> {
      * <br>  - <tt>{@link Config#TRACK_FAST_MAX_DURATION}</tt>
      * <br><br> 2. Sets <tt>SAVE_POSITION</tt> task interval to <tt>{@link Config#INTERVAL_TRACKING_FAST}</tt>
      * <br><br>3. Adjusts <tt>loopInterval</tt> - via {@link TaskRunner#enableTaskRepsLimited(IELoopTask, boolean, Integer, boolean)}.     *
+     *
      * @param fastTrackDuration time in s for which server asked for tracking to keep fast frequency
      */
     public void speedUpTracking(long fastTrackDuration) {
