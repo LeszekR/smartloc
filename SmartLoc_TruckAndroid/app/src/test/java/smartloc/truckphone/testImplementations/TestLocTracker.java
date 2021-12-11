@@ -35,8 +35,26 @@ public class TestLocTracker extends LocTracker {
         super(config, utilsTime, appState, locStorage, locProvider, positionFactory, schedulerMailbox, waitingRoom, info);
     }
 
-    // TestLocTracker does not descend directly from TaskRunner - hence we must override here
-    // with passing additional layer of class inheritance.
+    /**
+     * After creating spy from TestLocTracker the spy's tasks array holds LoopTask-objects
+     * created in TestLocTracker constructor. Therefore the LoopTasks' callbacks point now
+     * to TestLocTracker-object's methods and its "input" field - while the spy has just
+     * created its own methods and "input" field.
+     * Since, obviously, we want the LoopTasks to point to the spy methods, we must first remove
+     * old tasks, because they are pointing to wrong object (TestLocTracker - it will not be called
+     * in tests) and create LoopTasks anew so they now point to our spy's methods and its "input"
+     * field.
+     */
+    @Override
+    public void createTasks() {
+        tasks.clear();
+        super.createTasks();
+    }
+
+    /**
+     * TestLocTracker does not descend directly from TaskRunner - hence we must override here
+     * with passing additional layer of class inheritance.
+     */
     @Override
     protected Class<Location> getParameterClass() {
         Class clazz = getClass().getSuperclass();
@@ -48,12 +66,16 @@ public class TestLocTracker extends LocTracker {
                         .getActualTypeArguments()[0];
     }
 
+    @Override
+    public LoopTask getTask(@NotNull IELoopTask id) {
+        return super.getTask(id);
+    }
+
     public ArrayList<LoopTask> getTasks() {
         return tasks;
     }
 
-    @Override
-    public LoopTask getTask(@NotNull IELoopTask id){
-        return super.getTask(id);
+    public long getLoopInterval() {
+        return loopInterval;
     }
 }

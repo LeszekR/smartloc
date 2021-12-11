@@ -2,23 +2,21 @@ package smartloc.truckphone.features.tracking.controllerTest.locTrackerTest.meth
 
 import android.location.Location;
 
-import org.junit.FixMethodOrder;
 import org.junit.Test;
-import org.junit.runners.MethodSorters;
 
 import smartloc.truckphone.features.tracking.controller.ELocTask;
 import smartloc.truckphone.features.tracking.model.Position;
-import smartloc.truckphone.testImplementations.TestBaseLocTracker;
+import smartloc.truckphone.testImplementations.LocTrackerTestBase;
 
 import static org.junit.Assert.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
+import static smartloc.truckphone.unitTestTools.UnitTestUtils.prepTask;
 
-
-@FixMethodOrder(MethodSorters.NAME_ASCENDING)
-public class LocTrackerMeth_OtherMethods_Test extends TestBaseLocTracker {
+public class LocTrackerMeth_OtherMethods_TestTestBase extends LocTrackerTestBase {
 
 
     private final String TAG = getClass().getSimpleName();
@@ -33,7 +31,6 @@ public class LocTrackerMeth_OtherMethods_Test extends TestBaseLocTracker {
 
     @Test
     public void runAllTasks() {
-        // TU PRZERWAŁEM - Location is never created - is null - why??
         Location location = new Location("LR");
         double alt = 1.1;
         double lat = 2.2;
@@ -42,11 +39,19 @@ public class LocTrackerMeth_OtherMethods_Test extends TestBaseLocTracker {
         final Position position = new Position("155", Double.toString(alt), Double.toString(lat));
 
         when(utilsTimeMock.nowMillis()).thenReturn(500L);
-        when(positionFactoryMock.getWithShortTimestamp(any())).thenReturn(position);
-        locTrackerSpy.getTask(ELocTask.SAVE_POSITION).setActive(true);
 
+        // only save position
+        prepTask(fConfig, true, 0, savePositions);
         locTrackerSpy.runAllTasks(location);
-        verify(schedulerMailboxMock, times(1)).savePosition(position);
+        verify(schedulerMailboxMock, times(1)).savePosition(any());
+        verify(waitingRoomMock, never()).sendAllPackets(location);
+
+        // all tasks
+        prepTask(fConfig, true, 0, savePositions);
+        prepTask(fConfig, true, 0, releasePacketsWaiting);
+        locTrackerSpy.runAllTasks(location);
+        verify(schedulerMailboxMock, times(2)).savePosition(any());
+        verify(waitingRoomMock, times(1)).sendAllPackets(location);
     }
 
     @Test

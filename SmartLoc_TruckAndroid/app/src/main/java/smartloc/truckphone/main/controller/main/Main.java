@@ -209,8 +209,6 @@ public class Main extends Application implements Application.ActivityLifecycleCa
 
         // instantiate late-created components
 
-        // debug init
-        debugSettings.doDebugInit();
         MyLog.v(TAG, "Initializing.");
 
         // Start the loop of regular sending data, requests, turning on activityComponents, etc.

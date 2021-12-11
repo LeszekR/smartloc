@@ -145,14 +145,15 @@ public class FakeTaskRunnerVoid extends TaskRunner<Void> {
         return loopInterval;
     }
 
-    public void setLoopNextTime(long timeMs) {
-        loopNextTime = timeMs;
-    }
-
     public void setLoopInterval(long interval) {
         loopInterval = interval;
     }
 
+
+    /**
+     * TEST LOOP TASKS
+     */
+    // =============================================================================================
     public LoopTask addVoid_1_unlimit(boolean active) {
         addRepsUnlimitedTask(
                 EFakeTask.VOID_1_UNLIMIT,

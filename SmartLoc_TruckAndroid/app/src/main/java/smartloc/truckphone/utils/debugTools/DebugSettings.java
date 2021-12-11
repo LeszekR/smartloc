@@ -48,9 +48,8 @@ public class DebugSettings {
     public final String FAKE_PHONE_NUMBER = "607572007";
 
     @NonNull
-    public static HashMap<String, Boolean> debugConf = new HashMap<String, Boolean>();
+    public static HashMap<String, Boolean> debugConf;
 
-    private final Config config;
     private final ReqsStorage reqsStorage;
     private final SendStorage sendStorage;
     private final OrdersStorage ordersStorage;
@@ -66,7 +65,6 @@ public class DebugSettings {
             @NonNull SendStorage sendStorage,
             @NonNull OrdersStorage ordersStorage) {
 
-        this.config = config;
         this.reqsStorage = reqsStorage;
         this.sendStorage = sendStorage;
         this.ordersStorage = ordersStorage;
@@ -74,28 +72,33 @@ public class DebugSettings {
         SERVER_LAN_IP = config.SERVER_IP_LAN_LR;
     }
 
+    static {
+        debugConf = new HashMap<String, Boolean>();
+        setDebugConf();
+    }
+
 
     // PUBLIC
     //==============================================================================================
     public void doDebugInit() {
-        setDebugConf();
         clearPacketsToSend();
         readIsNoProblems();
         //addExampleOrder();
     }
 
-    public void doDebugLateInit() {
-    }
-
 
     // PRIVATE
     //==============================================================================================
+    private void clearPacketsToSend() {
+        sendStorage.setPacketsToSend(new HashSet<PacketToServer>());
+    }
+
     private void readIsNoProblems() {
         NO_PROBLEMS = reqsStorage.isNoProblems();
         reqsStorage.setNoProblems(false);
     }
 
-    private void setDebugConf() {
+    private static void setDebugConf() {
 
         setConf("CHECK", true);
 
@@ -149,12 +152,8 @@ public class DebugSettings {
         setConf("LocationSend_SERV", true);
     }
 
-    private void setConf(@NonNull String key, boolean value) {
+    private static void setConf(@NonNull String key, boolean value) {
         debugConf.put(key, Boolean.valueOf(value));
-    }
-
-    private void clearPacketsToSend() {
-        sendStorage.setPacketsToSend(new HashSet<PacketToServer>());
     }
 
 //    //    public void logAllPacketsInList(@NonNull Set<Packet> packets, boolean sort) {
