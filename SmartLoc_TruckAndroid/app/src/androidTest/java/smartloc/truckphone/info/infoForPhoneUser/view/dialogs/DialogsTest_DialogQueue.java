@@ -8,7 +8,7 @@ import lombok.AllArgsConstructor;
 import smartloc.truckphone.R;
 import smartloc.truckphone.exceptions.MException;
 import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
-import smartloc.truckphone.testInstrImplementations.TestBaseDialogs;
+import smartloc.truckphone.instrTestImplementations.instrTestSuperclasses.BaseInstrTestDialogs;
 import smartloc.truckphone.test_helpers.waiting_counters.WaitingThread;
 import smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils;
 import smartloc.truckphone.utils.EInstrTestException;
@@ -42,7 +42,7 @@ import static smartloc.truckphone.utils.InstrTestUtils.makeProblemArr;
 import static smartloc.truckphone.utils.InstrTestUtils.viewWithProblem;
 import static smartloc.truckphone.utils.InstrTestUtils.viewWithTextId;
 
-public class DialogsTest_DialogQueue extends TestBaseDialogs {
+public class DialogsTest_DialogQueue extends BaseInstrTestDialogs {
 
 //    // SCHEDULED AT QUEUE FRONT
 //    /* 1 */ dialogsSpy.askPhoneNo();

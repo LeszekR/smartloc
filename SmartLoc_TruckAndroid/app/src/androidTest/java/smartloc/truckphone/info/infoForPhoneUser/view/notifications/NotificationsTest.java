@@ -5,8 +5,8 @@ import org.junit.Test;
 
 import smartloc.truckphone.R;
 import smartloc.truckphone.globals.components.model.ProblemArr;
-import smartloc.truckphone.testInstrImplementations.SwitchState;
-import smartloc.truckphone.testInstrImplementations.TestBaseUiAuto;
+import smartloc.truckphone.instrTestImplementations.instrTestTools.SwitchState;
+import smartloc.truckphone.instrTestImplementations.instrTestSuperclasses.BaseInstrTestUiAuto;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyLong;
@@ -18,7 +18,7 @@ import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EPro
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.SWITCH_TO_GPS;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.TRACKING_OFF;
 
-public class NotificationsTest extends TestBaseUiAuto {
+public class NotificationsTest extends BaseInstrTestUiAuto {
 
 
     @Before
@@ -118,7 +118,7 @@ public class NotificationsTest extends TestBaseUiAuto {
     @Test
     public void showTapMultipleNotifications() {
 
-        // TU PRZERWAŁEM - test fails if run among others, passes when run as single test
+        // FIXME 1: test fails if run among others, passes when run as single test
 
         notifications.showAskTracking();
         notifications.showNewOrder();

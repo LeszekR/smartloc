@@ -15,13 +15,13 @@ import org.robolectric.RobolectricTestRunner;
 
 import androidx.test.core.app.ApplicationProvider;
 import smartloc.truckphone.globals.components.taskRunner.TaskRunnerStorage;
-import smartloc.truckphone.globals.components.taskRunner.testImplementation.FakeConfig;
-import smartloc.truckphone.globals.components.taskRunner.testImplementation.FakeTaskOwner;
-import smartloc.truckphone.globals.components.taskRunner.testImplementation.FakeTaskOwnerWithSuccess;
-import smartloc.truckphone.globals.components.taskRunner.testImplementation.FakeTaskRunnerEngineInput;
-import smartloc.truckphone.globals.components.taskRunner.testImplementation.FakeTaskRunnerEngineVoid;
-import smartloc.truckphone.globals.components.taskRunner.testImplementation.FakeTaskRunnerInput;
-import smartloc.truckphone.globals.components.taskRunner.testImplementation.FakeTaskRunnerVoid;
+import smartloc.truckphone.unitTestImplementations.unitTestOverrideClasses.unitTestTaskRunner.FakeConfig;
+import smartloc.truckphone.unitTestImplementations.unitTestOverrideClasses.unitTestTaskRunner.FakeTaskOwner;
+import smartloc.truckphone.unitTestImplementations.unitTestOverrideClasses.unitTestTaskRunner.FakeTaskOwnerWithSuccess;
+import smartloc.truckphone.unitTestImplementations.unitTestOverrideClasses.unitTestTaskRunner.FakeTaskRunnerEngineInput;
+import smartloc.truckphone.unitTestImplementations.unitTestOverrideClasses.unitTestTaskRunner.FakeTaskRunnerEngineVoid;
+import smartloc.truckphone.unitTestImplementations.unitTestOverrideClasses.unitTestTaskRunner.FakeTaskRunnerInput;
+import smartloc.truckphone.unitTestImplementations.unitTestOverrideClasses.unitTestTaskRunner.FakeTaskRunnerVoid;
 import smartloc.truckphone.globals.utils.UtilsTime;
 
 import static org.junit.Assert.assertEquals;
@@ -33,12 +33,12 @@ import static smartloc.truckphone.globals.components.taskRunner.TaskRunnerStorag
 import static smartloc.truckphone.globals.components.taskRunner.TaskRunnerStorage.makeStorageId_interval;
 import static smartloc.truckphone.globals.components.taskRunner.TaskRunnerStorage.makeStorageId_nReps;
 import static smartloc.truckphone.globals.components.taskRunner.TaskRunnerStorage.makeStorageId_timeNextRun;
-import static smartloc.truckphone.globals.components.taskRunner.testImplementation.EFakeTask.INPUT_1_UNLIMIT_RUNSETTER;
-import static smartloc.truckphone.globals.components.taskRunner.testImplementation.EFakeTask.INPUT_2_NREPS_2;
-import static smartloc.truckphone.globals.components.taskRunner.testImplementation.EFakeTask.INPUT_2_UNLIMIT;
-import static smartloc.truckphone.globals.components.taskRunner.testImplementation.EFakeTask.VOID_1_NREPS_2;
-import static smartloc.truckphone.globals.components.taskRunner.testImplementation.EFakeTask.VOID_1_UNLIMIT;
-import static smartloc.truckphone.globals.components.taskRunner.testImplementation.EFakeTask.VOID_3_NREPS_1;
+import static smartloc.truckphone.unitTestImplementations.unitTestOverrideClasses.unitTestTaskRunner.EFakeTask.INPUT_1_UNLIMIT_RUNSETTER;
+import static smartloc.truckphone.unitTestImplementations.unitTestOverrideClasses.unitTestTaskRunner.EFakeTask.INPUT_2_NREPS_2;
+import static smartloc.truckphone.unitTestImplementations.unitTestOverrideClasses.unitTestTaskRunner.EFakeTask.INPUT_2_UNLIMIT;
+import static smartloc.truckphone.unitTestImplementations.unitTestOverrideClasses.unitTestTaskRunner.EFakeTask.VOID_1_NREPS_2;
+import static smartloc.truckphone.unitTestImplementations.unitTestOverrideClasses.unitTestTaskRunner.EFakeTask.VOID_1_UNLIMIT;
+import static smartloc.truckphone.unitTestImplementations.unitTestOverrideClasses.unitTestTaskRunner.EFakeTask.VOID_3_NREPS_1;
 
 @RunWith(RobolectricTestRunner.class)
 @FixMethodOrder(MethodSorters.NAME_ASCENDING)

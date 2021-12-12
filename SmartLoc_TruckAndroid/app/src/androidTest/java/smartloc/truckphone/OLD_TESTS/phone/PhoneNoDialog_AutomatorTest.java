@@ -21,7 +21,7 @@ import androidx.test.uiautomator.UiScrollable;
 import androidx.test.uiautomator.UiSelector;
 import androidx.test.uiautomator.Until;
 import smartloc.truckphone.R;
-import smartloc.truckphone.testInstrImplementations.TestBaseUiAuto;
+import smartloc.truckphone.instrTestImplementations.instrTestSuperclasses.BaseInstrTestUiAuto;
 
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.hasSize;
@@ -44,7 +44,7 @@ import static smartloc.truckphone.utils.InstrTestUtils.waitTime;
 @SdkSuppress(minSdkVersion = 18)
 @MediumTest
 // TODO 9: TEST: fix, restore or remove OLD TEST
-public class PhoneNoDialog_AutomatorTest extends TestBaseUiAuto {
+public class PhoneNoDialog_AutomatorTest extends BaseInstrTestUiAuto {
 
     private static final String PHONE_NUMBER = "536171969";
     private static final String COUNTRY_SYMBOL = "IT";
@@ -94,7 +94,7 @@ public class PhoneNoDialog_AutomatorTest extends TestBaseUiAuto {
         // ..........................................................................
         // Close spinner
         countryCode.clickAndWaitForNewWindow();
-        // TU PRZERWAŁEM - PICKING COUNTRY CODE does not put it in country code dropbox
+        // FIXME 1: PICKING COUNTRY CODE does not put it in country code dropbox
         device.wait(Until.hasObject(By.res(String.valueOf(R.id.phone_number_edit_text))), waitTime());
 //            editText = device.findObject(new UiSelector().resourceId("smartloc.truckphone:id/phone_number_edit_text"));
 //            HOW TO CHECK FOCUS?? assertThat(...);

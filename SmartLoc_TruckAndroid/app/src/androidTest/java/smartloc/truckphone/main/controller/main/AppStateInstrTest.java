@@ -3,14 +3,14 @@ package smartloc.truckphone.main.controller.main;
 import org.junit.Ignore;
 import org.junit.Test;
 
-import smartloc.truckphone.testInstrImplementations.SwitchState;
-import smartloc.truckphone.testInstrImplementations.TestBaseUiAuto_AppLaunched;
+import smartloc.truckphone.instrTestImplementations.instrTestTools.SwitchState;
+import smartloc.truckphone.instrTestImplementations.instrTestSuperclasses.BaseInstrTestUiAuto_AppLaunched;
 
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
 
-public class AppStateInstrTest extends TestBaseUiAuto_AppLaunched {
+public class AppStateInstrTest extends BaseInstrTestUiAuto_AppLaunched {
 
     @Test
     public void gpsOnTest() {

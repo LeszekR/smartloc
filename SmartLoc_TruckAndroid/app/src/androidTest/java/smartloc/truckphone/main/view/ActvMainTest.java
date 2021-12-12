@@ -2,11 +2,9 @@ package smartloc.truckphone.main.view;
 
 import org.junit.Test;
 
-import smartloc.truckphone.testInstrImplementations.TestBaseUiAuto;
+import smartloc.truckphone.instrTestImplementations.instrTestSuperclasses.BaseInstrTestUiAuto;
 
-import static org.junit.Assert.*;
-
-public class ActvMainTest extends TestBaseUiAuto {
+public class ActvMainTest extends BaseInstrTestUiAuto {
 
     @Test
     public void updateButtonTracking() {

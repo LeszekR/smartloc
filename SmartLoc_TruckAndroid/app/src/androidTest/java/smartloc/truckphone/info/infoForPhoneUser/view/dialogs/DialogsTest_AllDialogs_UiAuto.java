@@ -11,8 +11,8 @@ import java.io.IOException;
 import androidx.test.uiautomator.UiObject;
 import androidx.test.uiautomator.UiObjectNotFoundException;
 import smartloc.truckphone.R;
-import smartloc.truckphone.testInstrImplementations.TestDialogs;
-import smartloc.truckphone.testInstrImplementations.TestBaseUiAuto;
+import smartloc.truckphone.instrTestImplementations.instrTestOverrideClasses.InstrTestDialogs;
+import smartloc.truckphone.instrTestImplementations.instrTestSuperclasses.BaseInstrTestUiAuto;
 
 import static org.junit.Assert.assertNotNull;
 import static org.mockito.ArgumentMatchers.any;
@@ -27,16 +27,16 @@ import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EPro
 import static smartloc.truckphone.utils.InstrTestUtils.makeProblemArr;
 import static smartloc.truckphone.utils.InstrTestUtils.returnToApplicationFromRecent;
 
-public class DialogsTest_AllDialogs_UiAuto extends TestBaseUiAuto {
+public class DialogsTest_AllDialogs_UiAuto extends BaseInstrTestUiAuto {
 
-    protected TestDialogs dialogsSpy;
+    protected InstrTestDialogs dialogsSpy;
     private UiObject uiObject;
 
 
     @Before
     public void setUp() {
         super.setUp();
-        dialogsSpy = (TestDialogs) appGraph.dialogs();
+        dialogsSpy = (InstrTestDialogs) appGraph.dialogs();
         launchApp();
     }
 

@@ -54,31 +54,31 @@ public class AppModule {
 
     @Singleton
     @Provides
-    LocationManager provideLocationManager(@NonNull Main main) {
+    protected LocationManager provideLocationManager(@NonNull Main main) {
         return (LocationManager) main.getSystemService(Context.LOCATION_SERVICE);
     }
 
     @Singleton
     @Provides
-    TelephonyManager provideTelephonyManager(@NonNull Main main) {
+    protected TelephonyManager provideTelephonyManager(@NonNull Main main) {
         return (TelephonyManager) main.getSystemService(Context.TELEPHONY_SERVICE);
     }
 
     @Singleton
     @Provides
-    WifiManager provideWifiManager(@NonNull Main main) {
+    protected WifiManager provideWifiManager(@NonNull Main main) {
         return (WifiManager) main.getApplicationContext().getSystemService(Context.WIFI_SERVICE);
     }
 
     @Singleton
     @Provides
-    ConnectivityManager provideConnectivityManager(@NonNull Main main) {
+    protected ConnectivityManager provideConnectivityManager(@NonNull Main main) {
         return (ConnectivityManager) main.getSystemService(Context.CONNECTIVITY_SERVICE);
     }
 
     @Singleton
     @Provides
-    GoogleApiAvailability provideGoogleApiAvailability(@NonNull Main main) {
+    protected GoogleApiAvailability provideGoogleApiAvailability(@NonNull Main main) {
         return GoogleApiAvailability.getInstance();
     }
 

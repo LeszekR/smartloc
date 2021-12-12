@@ -2,9 +2,9 @@ package smartloc.truckphone.globals.components.taskRunner.methodTests;
 
 import org.junit.Test;
 
-import smartloc.truckphone.globals.components.taskRunner.testImplementation.TaskRunnerTestBase;
+import smartloc.truckphone.unitTestImplementations.unitTestOverrideClasses.unitTestTaskRunner.TestBaseTaskRunner;
 
-public class TaskRunnerMeth_SetTaskEnableParams_Test  extends TaskRunnerTestBase {
+public class TaskRunnerMeth_SetTaskEnableParams_Test  extends TestBaseTaskRunner {
 
     // SET TASK INTERVAL()
     // ==============================================================================================

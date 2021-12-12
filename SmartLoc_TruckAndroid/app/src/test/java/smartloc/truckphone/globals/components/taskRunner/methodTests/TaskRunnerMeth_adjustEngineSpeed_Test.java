@@ -3,12 +3,12 @@ package smartloc.truckphone.globals.components.taskRunner.methodTests;
 import org.junit.Test;
 
 import smartloc.truckphone.globals.components.model.ProblemArr;
-import smartloc.truckphone.globals.components.taskRunner.testImplementation.EFakeTask;
-import smartloc.truckphone.globals.components.taskRunner.testImplementation.FakeConfig;
+import smartloc.truckphone.unitTestImplementations.unitTestOverrideClasses.unitTestTaskRunner.EFakeTask;
+import smartloc.truckphone.unitTestImplementations.unitTestOverrideClasses.unitTestTaskRunner.FakeConfig;
 import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.truckphone.test_helpers.waiting_counters.WaitingThread;
 import smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils;
-import smartloc.truckphone.globals.components.taskRunner.testImplementation.TaskRunnerTestBase;
+import smartloc.truckphone.unitTestImplementations.unitTestOverrideClasses.unitTestTaskRunner.TestBaseTaskRunner;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
@@ -26,7 +26,7 @@ import static smartloc.truckphone.unitTestTools.UnitTestUtils.prepTaskWithInterv
 import static smartloc.truckphone.unitTestTools.UnitTestUtils.printCaseSeparator;
 
 
-public class TaskRunnerMeth_adjustEngineSpeed_Test extends TaskRunnerTestBase {
+public class TaskRunnerMeth_adjustEngineSpeed_Test extends TestBaseTaskRunner {
 
     // LEGEND
     // T - engine restarts twice with interval = DELAY_INSTANT_RUN_ONCE => time to closest task

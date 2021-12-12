@@ -2,7 +2,7 @@ package smartloc.truckphone.globals.components.taskRunner.functionalityTests;
 
 import org.junit.Test;
 
-import smartloc.truckphone.globals.components.taskRunner.testImplementation.TaskRunnerTestBase;
+import smartloc.truckphone.unitTestImplementations.unitTestOverrideClasses.unitTestTaskRunner.TestBaseTaskRunner;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
@@ -16,7 +16,7 @@ import static smartloc.truckphone.unitTestTools.UnitTestUtils.prepTask;
 import static smartloc.truckphone.unitTestTools.UnitTestUtils.prepTaskWithInterval;
 
 
-public class TaskRunnerFunc_AutoAdjustEngineSpeed_Test extends TaskRunnerTestBase {
+public class TaskRunnerFunc_AutoAdjustEngineSpeed_Test extends TestBaseTaskRunner {
 
     /** LEGEND */
     // T - engine restarts twice with interval = DELAY_INSTANT_RUN_ONCE => time to closest task

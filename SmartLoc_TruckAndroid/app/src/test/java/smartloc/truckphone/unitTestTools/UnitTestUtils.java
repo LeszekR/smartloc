@@ -1,7 +1,5 @@
 package smartloc.truckphone.unitTestTools;
 
-import android.os.SystemClock;
-
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.powermock.api.mockito.PowerMockito;
@@ -17,7 +15,7 @@ import smartloc.truckphone.exceptions.EProdException;
 import smartloc.truckphone.exceptions.MException;
 import smartloc.truckphone.globals.components.model.ProblemArr;
 import smartloc.truckphone.globals.components.taskRunner.LoopTask;
-import smartloc.truckphone.globals.components.taskRunner.testImplementation.FakeConfig;
+import smartloc.truckphone.unitTestImplementations.unitTestOverrideClasses.unitTestTaskRunner.FakeConfig;
 import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
 
 import static org.mockito.Mockito.when;

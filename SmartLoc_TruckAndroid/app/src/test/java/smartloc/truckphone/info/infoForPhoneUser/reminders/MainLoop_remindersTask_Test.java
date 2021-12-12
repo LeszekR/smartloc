@@ -28,8 +28,8 @@ import smartloc.truckphone.main.model.MainStorage;
 import smartloc.truckphone.main.model.ReqsStorage;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.Sender;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerPositionedWaitingRoom;
-import smartloc.truckphone.testImplementations.SpyDialogs;
-import smartloc.truckphone.testImplementations.SpyMainLoop;
+import smartloc.truckphone.unitTestImplementations.unitTestOverrideClasses.UnitTestDialogs;
+import smartloc.truckphone.unitTestImplementations.unitTestOverrideClasses.UnitTestMainLoop;
 
 import static org.junit.Assert.assertEquals;
 import static org.mockito.Mockito.doReturn;
@@ -54,9 +54,9 @@ public class MainLoop_remindersTask_Test {
     private MainStorage mainStorage;
     private ReqsStorage reqsStorage;
 
-    private SpyMainLoop mainLoopSpy;
+    private UnitTestMainLoop mainLoopSpy;
     private Reminders remindersSpy;
-    private SpyDialogs dialogsSpy;
+    private UnitTestDialogs dialogsSpy;
     private Notifications notificationsSpy;
     private Sound soundSpy;
     private Info infoSpy;
@@ -84,12 +84,12 @@ public class MainLoop_remindersTask_Test {
         reqsStorage = appGraph.reqsStorage();
         Util util = appGraph.util();
 
-        dialogsSpy = spy(new SpyDialogs(appStateMock, reqsStorage));
+        dialogsSpy = spy(new UnitTestDialogs(appStateMock, reqsStorage));
         remindersSpy = spy(new Reminders(appStateMock, dialogsSpy, reqsStorage));
         notificationsSpy = spy(new Notifications(main));
         soundSpy = spy(new Sound(main));
         infoSpy = spy(new Info(appStateMock, dialogsSpy, notificationsSpy, remindersSpy, soundSpy, util));
-        mainLoopSpy = spy(new SpyMainLoop(config, utilsTimeMock, appStateMock, mainStorage,
+        mainLoopSpy = spy(new UnitTestMainLoop(config, utilsTimeMock, appStateMock, mainStorage,
                 mainLoopEngineMock, locTrackerMock, locActivatorMock, infoSpy, remindersSpy,
                 waitingRoomMock, senderMock, util));
 

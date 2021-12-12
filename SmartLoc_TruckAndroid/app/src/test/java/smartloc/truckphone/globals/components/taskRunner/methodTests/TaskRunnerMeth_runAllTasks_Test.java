@@ -5,10 +5,10 @@ import org.mockito.ArgumentCaptor;
 import org.mockito.Captor;
 
 import smartloc.truckphone.globals.components.model.ProblemArr;
-import smartloc.truckphone.globals.components.taskRunner.testImplementation.FakeTaskOwner;
-import smartloc.truckphone.globals.components.taskRunner.testImplementation.FakeTaskRunnerVoid;
+import smartloc.truckphone.unitTestImplementations.unitTestOverrideClasses.unitTestTaskRunner.FakeTaskOwner;
+import smartloc.truckphone.unitTestImplementations.unitTestOverrideClasses.unitTestTaskRunner.FakeTaskRunnerVoid;
 import smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils;
-import smartloc.truckphone.globals.components.taskRunner.testImplementation.TaskRunnerTestBase;
+import smartloc.truckphone.unitTestImplementations.unitTestOverrideClasses.unitTestTaskRunner.TestBaseTaskRunner;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
@@ -27,7 +27,7 @@ import static smartloc.truckphone.unitTestTools.UnitTestUtils.prepTask;
 import static smartloc.truckphone.unitTestTools.UnitTestUtils.printCaseSeparator;
 
 
-public class TaskRunnerMeth_runAllTasks_Test extends TaskRunnerTestBase {
+public class TaskRunnerMeth_runAllTasks_Test extends TestBaseTaskRunner {
 
     @Captor private ArgumentCaptor<Integer> captor = ArgumentCaptor.forClass(Integer.class);
 
