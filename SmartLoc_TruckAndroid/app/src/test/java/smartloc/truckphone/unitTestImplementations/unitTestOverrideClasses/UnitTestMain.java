@@ -8,6 +8,11 @@ import smartloc.truckphone.unitTestImplementations.unitTestModules.UnitTestMainM
 
 public class UnitTestMain extends Main {
 
+    // TU PRZERWAŁEM
+    // create custom
+    // http://robolectric.org/custom-test-runner/
+
+
     @Override
     protected AppGraph createAppGraph() {
         AppGraph appGraph = DaggerAppGraph.builder()

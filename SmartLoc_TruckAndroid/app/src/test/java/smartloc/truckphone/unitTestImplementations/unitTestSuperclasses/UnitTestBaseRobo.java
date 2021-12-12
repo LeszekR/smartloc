@@ -1,12 +1,11 @@
 package smartloc.truckphone.unitTestImplementations.unitTestSuperclasses;
 
-import android.content.Context;
-
 import org.junit.Before;
 import org.junit.FixMethodOrder;
 import org.junit.runner.RunWith;
 import org.junit.runners.MethodSorters;
 import org.robolectric.RobolectricTestRunner;
+import org.robolectric.annotation.Config;
 
 import androidx.test.core.app.ApplicationProvider;
 import smartloc.truckphone.features.tracking.model.LocStorage;
@@ -23,11 +22,11 @@ import static org.mockito.Mockito.reset;
 
 @RunWith(RobolectricTestRunner.class)
 @FixMethodOrder(MethodSorters.NAME_ASCENDING)
+@Config (application = UnitTestMain.class)   // http://robolectric.org/configuring/
 public class UnitTestBaseRobo {
 
     protected final String TAG = getClass().getSimpleName();
 
-    protected Context context;
     protected AppGraph appGraph;
 
     protected MainStorage mainStorage;
@@ -47,8 +46,7 @@ public class UnitTestBaseRobo {
 //                Manifest.permission.READ_SMS, Manifest.permission.SEND_SMS, Manifest.permission.CAMERA,
 //                Manifest.permission.READ_EXTERNAL_STORAGE, Manifest.permission.WRITE_EXTERNAL_STORAGE);
 
-        context = ApplicationProvider.getApplicationContext();
-        appGraph = ((Main) context).appGraph;
+        appGraph = ((Main) ApplicationProvider.getApplicationContext()).appGraph;
 
         // Mocks, Spies
         mainSpy = (UnitTestMain) appGraph.main();
