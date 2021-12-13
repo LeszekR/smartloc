@@ -1,6 +1,5 @@
 package smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.scheduler;
 
-import javax.inject.Inject;
 import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
@@ -22,7 +21,6 @@ public class SchedulerMailbox {
 
     /** CONSTRUCTOR */
     // ==============================================================================================
-    @Inject
     public SchedulerMailbox(
             @NonNull SchedulerOutbox schedulerOutbox,
             @NonNull PacketToServerHandler_Activate packetToServerHandler_Activate,

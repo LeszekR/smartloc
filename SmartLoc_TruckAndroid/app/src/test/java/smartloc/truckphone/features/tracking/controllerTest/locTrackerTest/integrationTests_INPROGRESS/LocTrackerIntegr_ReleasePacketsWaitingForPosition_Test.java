@@ -1,4 +1,4 @@
-package smartloc.truckphone.features.tracking.controllerTest.locTrackerTest.integrationTests_UNIMPLEMENTED;
+package smartloc.truckphone.features.tracking.controllerTest.locTrackerTest.integrationTests_INPROGRESS;
 
 import org.junit.Test;
 

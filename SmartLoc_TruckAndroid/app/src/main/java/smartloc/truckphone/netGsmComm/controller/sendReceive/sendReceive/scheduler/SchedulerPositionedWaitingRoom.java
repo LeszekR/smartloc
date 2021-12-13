@@ -5,7 +5,6 @@ import android.location.Location;
 import java.util.Set;
 import java.util.concurrent.atomic.AtomicBoolean;
 
-import javax.inject.Inject;
 import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
@@ -43,7 +42,6 @@ public class SchedulerPositionedWaitingRoom implements ILoopTaskSuccessChecker {
 
     // CONSTRUCTOR
     // ==============================================================================================
-    @Inject
     public SchedulerPositionedWaitingRoom(
             @NonNull LocStorage locStorage,
             @NonNull SchedulerOutbox schedulerOutbox,

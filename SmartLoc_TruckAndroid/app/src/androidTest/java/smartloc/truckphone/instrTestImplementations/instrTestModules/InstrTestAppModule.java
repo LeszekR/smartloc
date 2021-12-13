@@ -46,6 +46,7 @@ import smartloc.truckphone.main.model.MainStorage;
 import smartloc.truckphone.main.model.ReqsStorage;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.Sender;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerMailbox;
+import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerOutbox;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerPositioned;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerPositionedWaitingRoom;
 import smartloc.truckphone.netGsmComm.model.SendStorage;
@@ -53,6 +54,9 @@ import smartloc.truckphone.instrTestImplementations.instrTestOverrideClasses.Ins
 import smartloc.truckphone.instrTestImplementations.instrTestOverrideClasses.InstrTestDialogs;
 import smartloc.truckphone.instrTestImplementations.instrTestOverrideClasses.InstrTestMainLoop;
 import smartloc.truckphone.instrTestImplementations.instrTestOverrideClasses.InstrTestProblemFixer;
+import smartloc.truckphone.netGsmComm.model.packet.PacketToServerUtil;
+import smartloc.truckphone.netGsmComm.model.packetToServerHandlers.PacketToServerHandler_Activate;
+import smartloc.truckphone.netGsmComm.model.packetToServerHandlers.PacketToServerHandler_PositionReport;
 import smartloc.truckphone.utils.debugTools.DebugSettings;
 
 import static org.mockito.Mockito.spy;
@@ -245,6 +249,7 @@ public class InstrTestAppModule extends AppModule {
         return locTracker;
     }
 
+    @Override
     @Singleton
     @Provides
     protected UtilsTime provideUtilsTime() {
@@ -261,6 +266,7 @@ public class InstrTestAppModule extends AppModule {
         return spy(new Reminders(appState, dialogs, reqsStorage));
     }
 
+    @Override
     @Singleton
     @Provides
     public Sound provideSound(Main main) {
@@ -278,5 +284,27 @@ public class InstrTestAppModule extends AppModule {
             @NotNull Util util) {
 
         return spy(new Info(appState, dialogs, notifications, reminders, sound, util));
+    }
+
+    @Override
+    @Singleton
+    @Provides
+    public SchedulerMailbox provideSchedulerMailbox(
+            @NonNull SchedulerOutbox schedulerOutbox,
+            @NonNull PacketToServerHandler_Activate packetToServerHandler_Activate,
+            @NonNull PacketToServerHandler_PositionReport packetToServerHandler_PositionReport) {
+
+        return spy(new SchedulerMailbox(schedulerOutbox, packetToServerHandler_Activate, packetToServerHandler_PositionReport));
+    }
+
+    @Override
+    @Singleton
+    @Provides
+    public SchedulerPositionedWaitingRoom provideSchedulerPositionedWaitingRoom(
+            @NonNull LocStorage locStorage,
+            @NonNull SchedulerOutbox schedulerOutbox,
+            @NonNull Sender sender,
+            @NonNull PacketToServerUtil packetToServerUtil) {
+        return spy(new SchedulerPositionedWaitingRoom(locStorage, schedulerOutbox, sender, packetToServerUtil));
     }
 }
