@@ -2,7 +2,7 @@ package smartloc.truckphone.globals.components.taskRunner.methodTests;
 
 import org.junit.Test;
 
-import smartloc.truckphone.unitTestImplementations.unitTestOverrideClasses.unitTestTaskRunner.TestBaseTaskRunner;
+import smartloc.truckphone.unitTestImplementations.unitTestSuperclasses.UnitTestBase_TaskRunner;
 
 import static org.junit.Assert.assertFalse;
 import static org.mockito.ArgumentMatchers.any;
@@ -16,7 +16,7 @@ import static smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils.jus
 import static smartloc.truckphone.unitTestTools.UnitTestUtils.prepTask;
 import static smartloc.truckphone.unitTestTools.UnitTestUtils.prepTaskWithInterval;
 
-public class TaskRunnerMeth_StartStopTaskLoop_Test extends TestBaseTaskRunner {
+public class TaskRunnerMeth_StartStopTaskLoop_Test extends UnitTestBase_TaskRunner {
 
 
     /** START TASK LOOP() */

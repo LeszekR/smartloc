@@ -15,7 +15,7 @@ import smartloc.truckphone.exceptions.EProdException;
 import smartloc.truckphone.exceptions.MException;
 import smartloc.truckphone.globals.components.model.ProblemArr;
 import smartloc.truckphone.globals.components.taskRunner.LoopTask;
-import smartloc.truckphone.unitTestImplementations.unitTestOverrideClasses.unitTestTaskRunner.FakeConfig;
+import smartloc.truckphone.unitTestImplementations.unitTestOverrideClasses.UnitTestConfig;
 import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
 
 import static org.mockito.Mockito.when;
@@ -76,7 +76,7 @@ public final class UnitTestUtils {
                 throw new RuntimeException("You must add case in updateFinalField() for value-type: " + value.getClass().getSimpleName());
 
             // TODO 9: remove after tests
-            System.out.println(String.format(
+                System.out.println(String.format(
                     "Class: %s, oldValue: %s, newValue: %s, field: %s",
                     object.getClass().getSimpleName(), oldValue.toString(), newValue.toString(), fieldName));
 
@@ -153,11 +153,11 @@ public final class UnitTestUtils {
 //        doReturn(instant.toEpochMilli()).when(timeNowMillis());
     }
 
-    public static void prepTask(@NotNull FakeConfig fConfig, boolean active, @Nullable Integer nReps, long timeNextRun, LoopTask task) {
+    public static void prepTask(@NotNull UnitTestConfig fConfig, boolean active, @Nullable Integer nReps, long timeNextRun, LoopTask task) {
         prepTaskWithInterval(fConfig, active, nReps, timeNextRun, task.getInterval(), task);
     }
 
-    public static void prepTaskWithInterval(@NotNull FakeConfig fConfig, boolean active, @Nullable Integer nReps, long timeNextRun, long interval, LoopTask task) {
+    public static void prepTaskWithInterval(@NotNull UnitTestConfig fConfig, boolean active, @Nullable Integer nReps, long timeNextRun, long interval, LoopTask task) {
         if (interval < fConfig.DELAY_INSTANT_RUN_ONCE)
             throw MException.get(EProdException.BAD_TASK_INTERVAL_TOO_SHORT, "(task: " + task.id + ", interval: " + interval + ", delayInstant: " + fConfig.DELAY_INSTANT_RUN_ONCE + ")", "UnitTestUtils");
 
@@ -170,11 +170,11 @@ public final class UnitTestUtils {
         task.setInterval(interval);
     }
 
-    public static void prepTask(@NotNull FakeConfig fConfig, boolean active, long timeNextRun, LoopTask task) {
+    public static void prepTask(@NotNull UnitTestConfig fConfig, boolean active, long timeNextRun, LoopTask task) {
         prepTaskWithInterval(fConfig, active, timeNextRun, task.getInterval(), task);
     }
 
-    public static void prepTaskWithInterval(@NotNull FakeConfig fConfig, boolean active, long timeNextRun, long interval, LoopTask task) {
+    public static void prepTaskWithInterval(@NotNull UnitTestConfig fConfig, boolean active, long timeNextRun, long interval, LoopTask task) {
         if (interval < fConfig.DELAY_INSTANT_RUN_ONCE)
             throw MException.get(EProdException.BAD_TASK_INTERVAL_TOO_SHORT, "(task: " + task.id + ", interval: " + interval + ", delayInstant: " + fConfig.DELAY_INSTANT_RUN_ONCE + ")", "UnitTestUtils");
 

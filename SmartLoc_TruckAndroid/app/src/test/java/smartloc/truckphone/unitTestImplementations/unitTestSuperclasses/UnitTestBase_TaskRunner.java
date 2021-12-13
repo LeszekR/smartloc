@@ -1,4 +1,4 @@
-package smartloc.truckphone.unitTestImplementations.unitTestOverrideClasses.unitTestTaskRunner;
+package smartloc.truckphone.unitTestImplementations.unitTestSuperclasses;
 
 import org.junit.After;
 import org.junit.Before;
@@ -19,13 +19,21 @@ import smartloc.truckphone.globals.components.taskRunner.LoopTask;
 import smartloc.truckphone.globals.components.taskRunner.TaskRunnerStorage;
 import smartloc.truckphone.globals.utils.UtilsTime;
 import smartloc.truckphone.test_helpers.waiting_counters.WaitingThread;
+import smartloc.truckphone.unitTestImplementations.unitTestOverrideClasses.UnitTestConfig;
+import smartloc.truckphone.unitTestImplementations.unitTestOverrideClasses.unitTestTaskRunner.EFakeTask;
+import smartloc.truckphone.unitTestImplementations.unitTestOverrideClasses.unitTestTaskRunner.FakeTaskOwner;
+import smartloc.truckphone.unitTestImplementations.unitTestOverrideClasses.unitTestTaskRunner.FakeTaskOwnerWithSuccess;
+import smartloc.truckphone.unitTestImplementations.unitTestOverrideClasses.unitTestTaskRunner.FakeTaskRunnerEngineInput;
+import smartloc.truckphone.unitTestImplementations.unitTestOverrideClasses.unitTestTaskRunner.FakeTaskRunnerEngineVoid;
+import smartloc.truckphone.unitTestImplementations.unitTestOverrideClasses.unitTestTaskRunner.FakeTaskRunnerInput;
+import smartloc.truckphone.unitTestImplementations.unitTestOverrideClasses.unitTestTaskRunner.FakeTaskRunnerVoid;
 
 import static org.mockito.Mockito.spy;
 import static smartloc.truckphone.unitTestTools.UnitTestUtils.prepTask;
 
 @RunWith(RobolectricTestRunner.class)
 @FixMethodOrder(MethodSorters.NAME_ASCENDING)
-public class TestBaseTaskRunner {
+public class UnitTestBase_TaskRunner {
 
     protected final String TAG = getClass().getSimpleName();
 
@@ -39,7 +47,7 @@ public class TestBaseTaskRunner {
 //    GPS_OFF,
 //    SWITCH_TO_GPS
 
-    protected FakeConfig fConfig;
+    protected UnitTestConfig fConfig;
     protected TaskRunnerStorage fStorage;
 
     protected FakeTaskRunnerVoid runnerVoid;
@@ -70,10 +78,10 @@ public class TestBaseTaskRunner {
     @Rule public MockitoRule mockitoRule = MockitoJUnit.rule();
 
     protected int delayInstant;
-    protected int timeNewTimerTask, /*timeRestartEngine,*/ timeRunTasks;
-    protected int interval1, interval2, interval3, interval4, waitInterval;
     protected WaitingThread waitingThread_A, waitingThread_B, waitingThread_C, waitingThread_D;
+    protected int interval1, interval2, interval3, interval4, waitInterval;
     protected int timeoutMs_A, timeoutMs_B, timeoutMs_C, timeoutMs_D;
+    protected int timeNewTimerTask, /*timeRestartEngine,*/ timeRunTasks;
     protected int nVoid1, nVoid2, nVoid3, nVoid4;
     protected int nInput1, nInput1_rs, nInput2, nInput3, nInput4;
     protected int nStartLoop;
@@ -81,7 +89,7 @@ public class TestBaseTaskRunner {
 
     @Before
     public void setUp() {
-        fConfig = new FakeConfig();
+        fConfig = new UnitTestConfig();
         fStorage = new TaskRunnerStorage(ApplicationProvider.getApplicationContext(), "TEST_STORAGE");
         utilsTime = spy(new UtilsTime());
 
@@ -118,7 +126,7 @@ public class TestBaseTaskRunner {
         delayInstant = (int) fConfig.DELAY_INSTANT_RUN_ONCE;
         timeNewTimerTask = 10;
         timeRunTasks = 3;
-        interval1 = (int) FakeConfig.UNIT_1;
+        interval1 = (int) UnitTestConfig.UNIT_1;
         interval2 = interval1 * 2;
         interval3 = interval1 * 3;
         interval4 = interval1 * 4;

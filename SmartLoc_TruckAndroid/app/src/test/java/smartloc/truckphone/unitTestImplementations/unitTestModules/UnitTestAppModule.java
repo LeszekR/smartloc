@@ -19,6 +19,8 @@ import smartloc.truckphone.features.orders.model.OrdersStorage;
 import smartloc.truckphone.features.tracking.controller.LocActivator;
 import smartloc.truckphone.features.tracking.controller.LocTracker;
 import smartloc.truckphone.features.tracking.controller.locProvider.LocProvider;
+import smartloc.truckphone.features.tracking.controller.locProvider.LocProviderGps;
+import smartloc.truckphone.features.tracking.controller.locProvider.LocProviderNet;
 import smartloc.truckphone.features.tracking.model.LocStorage;
 import smartloc.truckphone.features.tracking.model.PositionFactory;
 import smartloc.truckphone.globals.configuration.Config;
@@ -46,7 +48,9 @@ import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.schedul
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerPositionedWaitingRoom;
 import smartloc.truckphone.netGsmComm.model.SendStorage;
 import smartloc.truckphone.unitTestImplementations.unitTestOverrideClasses.UnitTestAppState;
+import smartloc.truckphone.unitTestImplementations.unitTestOverrideClasses.UnitTestConfig;
 import smartloc.truckphone.unitTestImplementations.unitTestOverrideClasses.UnitTestDialogs;
+import smartloc.truckphone.unitTestImplementations.unitTestOverrideClasses.UnitTestLocTracker;
 import smartloc.truckphone.unitTestImplementations.unitTestOverrideClasses.UnitTestMainLoop;
 import smartloc.truckphone.unitTestImplementations.unitTestOverrideClasses.UnitTestProblemFixer;
 import smartloc.truckphone.utils.debugTools.DebugSettings;
@@ -54,6 +58,13 @@ import smartloc.truckphone.utils.debugTools.DebugSettings;
 import static org.mockito.Mockito.spy;
 
 public class UnitTestAppModule extends AppModule {
+
+    @Override
+    @Singleton
+    @Provides
+    protected Config provideConfig() {
+        return new UnitTestConfig();
+    }
 
 //    @Override
 //    @Singleton
@@ -92,6 +103,7 @@ public class UnitTestAppModule extends AppModule {
                 config, utilsTime, appState, mainStorage, mainLoopEngine, locTracker, locActivator,
                 info, reminders, waitingRoom, sender, util));
 
+        info.setMainLoop(mainLoop);
         reminders.setMainLoop(mainLoop);
         mainLoopEngine.setListener(mainLoop);
         locTracker.setMainLoop(mainLoop);
@@ -181,6 +193,50 @@ public class UnitTestAppModule extends AppModule {
     @Override
     @Singleton
     @Provides
+    protected LocProviderGps provideLocProviderGps(
+            @NonNull Main main,
+            @NonNull Config config,
+            @NonNull UtilsTime utilsTime,
+            @NonNull Permissions permissions,
+            @NonNull LocationManager locationManager,
+            @NonNull DebugSettings debugSettings) {
+
+        return spy(new LocProviderGps(main, config, utilsTime, permissions, locationManager, debugSettings));
+    }
+
+    @Override
+    @Singleton
+    @Provides
+    protected LocProviderNet provideLocProviderNet(
+            @NonNull Main main,
+            @NonNull Config config,
+            @NonNull UtilsTime utilsTime,
+            @NonNull Permissions permissions,
+            @NonNull LocationManager locationManager,
+            @NonNull DebugSettings debugSettings) {
+        return spy(new LocProviderNet(main, config, utilsTime, permissions, locationManager, debugSettings));
+    }
+
+    @Override
+    @Singleton
+    @Provides
+    protected LocProvider provideLocProvider(
+            @NonNull Config config,
+            @NonNull LocProviderGps locProviderGps,
+            @NonNull LocProviderNet locProviderNet,
+            @NonNull UtilsTime utilsTime) {
+
+        LocProvider locProvider = spy(new LocProvider(config, locProviderGps, locProviderNet, utilsTime));
+
+        locProviderGps.setLocProvider(locProvider);
+        locProviderNet.setLocProvider(locProvider);
+
+        return locProvider;
+    }
+
+    @Override
+    @Singleton
+    @Provides
     protected LocTracker provideLocTracker(@NonNull Config config,
                                            @NotNull UtilsTime utilsTime,
                                            @NonNull AppState appState,
@@ -191,7 +247,7 @@ public class UnitTestAppModule extends AppModule {
                                            @NonNull SchedulerPositionedWaitingRoom waitingRoom,
                                            @NonNull Info info) {
 
-        LocTracker locTracker = spy(new LocTracker(
+        LocTracker locTracker = spy(new UnitTestLocTracker(
                 config, utilsTime, appState, locStorage, locProvider,
                 positionFactory, schedulerMailbox, waitingRoom, info));
 

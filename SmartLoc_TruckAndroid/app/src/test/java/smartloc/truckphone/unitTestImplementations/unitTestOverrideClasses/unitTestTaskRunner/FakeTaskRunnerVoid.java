@@ -16,6 +16,7 @@ import smartloc.truckphone.globals.components.taskRunner.TaskRunner;
 import smartloc.truckphone.globals.components.taskRunner.TaskRunnerEngine;
 import smartloc.truckphone.globals.components.taskRunner.TaskRunnerStorage;
 import smartloc.truckphone.globals.utils.UtilsTime;
+import smartloc.truckphone.unitTestImplementations.unitTestOverrideClasses.UnitTestConfig;
 
 import static smartloc.truckphone.test_helpers.TestUtils.getTimeNs;
 
@@ -38,7 +39,7 @@ public class FakeTaskRunnerVoid extends TaskRunner<Void> {
 
 
     public FakeTaskRunnerVoid(
-            @NonNull FakeConfig config,
+            @NonNull UnitTestConfig config,
             @NonNull TaskRunnerStorage storage,
             @NotNull UtilsTime utilsTime,
             @NonNull TaskRunnerEngine<Void> engine,
@@ -57,7 +58,7 @@ public class FakeTaskRunnerVoid extends TaskRunner<Void> {
     }
 
     public FakeTaskRunnerVoid(
-            @NonNull FakeConfig config,
+            @NonNull UnitTestConfig config,
             @NonNull TaskRunnerStorage storage,
             @NotNull UtilsTime utilsTime,
             @NonNull TaskRunnerEngine<Void> engine,
@@ -157,7 +158,7 @@ public class FakeTaskRunnerVoid extends TaskRunner<Void> {
     public LoopTask addVoid_1_unlimit(boolean active) {
         addRepsUnlimitedTask(
                 EFakeTask.VOID_1_UNLIMIT,
-                FakeConfig.UNIT_1,
+                UnitTestConfig.UNIT_1,
                 null,
                 this::VOID_1_UNLIMIT_callback,
                 active);
@@ -167,7 +168,7 @@ public class FakeTaskRunnerVoid extends TaskRunner<Void> {
     public LoopTask addVoid_1_nReps_2(boolean active) {
         addRepsLimitedTask(
                 EFakeTask.VOID_1_NREPS_2,
-                FakeConfig.UNIT_1,
+                UnitTestConfig.UNIT_1,
                 null,
                 this::VOID_1_NREPS_2_callback,
                 2,
@@ -178,7 +179,7 @@ public class FakeTaskRunnerVoid extends TaskRunner<Void> {
     public LoopTask addVoid_2_single_runSetter(boolean active, Class<? extends ILoopTaskSuccessChecker> ownerWithSuccessClass) {
         addSingleRunTask(
                 EFakeTask.VOID_2_SINGLE_RUNSETTER,
-                FakeConfig.UNIT_2,
+                UnitTestConfig.UNIT_2,
                 ownerWithSuccessClass,
                 this::VOID_2_SINGLE_RUNSETTER,
                 active);
@@ -188,7 +189,7 @@ public class FakeTaskRunnerVoid extends TaskRunner<Void> {
     public LoopTask addVoid_3_nReps_1(boolean active) {
         addRepsLimitedTask(
                 EFakeTask.VOID_3_NREPS_1,
-                FakeConfig.UNIT_3,
+                UnitTestConfig.UNIT_3,
                 null,
                 this::VOID_3_NREPS_3_callback,
                 1,
@@ -200,7 +201,7 @@ public class FakeTaskRunnerVoid extends TaskRunner<Void> {
 //    public LoopTask addVoid_4_nReps_3_runSetter(boolean active, ILoopTaskSuccessChecker ownerWithSuccess) {
         addRepsLimitedTask(
                 EFakeTask.VOID_4_NREPS_3_RUNSETTER,
-                FakeConfig.UNIT_4,
+                UnitTestConfig.UNIT_4,
                 ownerWithSuccessClass,
                 this::VOID_4_NREPS_RUNSETTER_callback,
                 3,
@@ -211,7 +212,7 @@ public class FakeTaskRunnerVoid extends TaskRunner<Void> {
     public LoopTask addVoid_4_permanent() {
         addPermanentTask(
                 EFakeTask.VOID_4_PERMANENT,
-                FakeConfig.UNIT_4,
+                UnitTestConfig.UNIT_4,
                 null,
                 this::VOID_4_PERMANENT_callback);
         return tasks.get(tasks.size() - 1);

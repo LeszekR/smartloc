@@ -8,7 +8,7 @@ import smartloc.truckphone.globals.components.model.ProblemArr;
 import smartloc.truckphone.unitTestImplementations.unitTestOverrideClasses.unitTestTaskRunner.FakeTaskOwner;
 import smartloc.truckphone.unitTestImplementations.unitTestOverrideClasses.unitTestTaskRunner.FakeTaskRunnerVoid;
 import smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils;
-import smartloc.truckphone.unitTestImplementations.unitTestOverrideClasses.unitTestTaskRunner.TestBaseTaskRunner;
+import smartloc.truckphone.unitTestImplementations.unitTestSuperclasses.UnitTestBase_TaskRunner;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
@@ -27,7 +27,7 @@ import static smartloc.truckphone.unitTestTools.UnitTestUtils.prepTask;
 import static smartloc.truckphone.unitTestTools.UnitTestUtils.printCaseSeparator;
 
 
-public class TaskRunnerMeth_runAllTasks_Test extends TestBaseTaskRunner {
+public class TaskRunnerMeth_runAllTasks_Test extends UnitTestBase_TaskRunner {
 
     @Captor private ArgumentCaptor<Integer> captor = ArgumentCaptor.forClass(Integer.class);
 

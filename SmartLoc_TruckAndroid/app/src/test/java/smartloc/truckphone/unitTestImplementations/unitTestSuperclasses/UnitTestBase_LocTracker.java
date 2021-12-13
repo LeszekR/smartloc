@@ -24,8 +24,8 @@ import smartloc.truckphone.main.controller.main.mainLoop.MainLoop;
 import smartloc.truckphone.netGsmComm.controller.compression.CompressorTools;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerMailbox;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerPositionedWaitingRoom;
+import smartloc.truckphone.unitTestImplementations.unitTestOverrideClasses.UnitTestConfig;
 import smartloc.truckphone.unitTestImplementations.unitTestOverrideClasses.UnitTestLocTracker;
-import smartloc.truckphone.unitTestImplementations.unitTestOverrideClasses.unitTestTaskRunner.FakeConfig;
 
 import static org.mockito.Mockito.spy;
 
@@ -38,7 +38,7 @@ public class UnitTestBase_LocTracker {
     protected LoopTask savePositions;
     protected LoopTask releasePacketsWaiting;
 
-    protected FakeConfig fConfig;
+    protected UnitTestConfig fConfig;
     protected LocStorage fLocStorage;
     protected PositionFactory positionFactorySpy;
 
@@ -55,7 +55,7 @@ public class UnitTestBase_LocTracker {
 
     @Before
     public void setUp() throws Exception {
-        fConfig = new FakeConfig();
+        fConfig = new UnitTestConfig();
         fLocStorage = new LocStorage(ApplicationProvider.getApplicationContext());
 
         positionFactorySpy = spy(new PositionFactory(new CompressorTools(), utilsTimeMock));

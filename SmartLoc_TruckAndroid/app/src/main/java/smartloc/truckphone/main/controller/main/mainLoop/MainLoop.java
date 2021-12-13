@@ -30,13 +30,11 @@ public class MainLoop extends TaskRunner<Void> {
     private final String TAG = "MainLoop";
 
     private final AppState appState;
+    private final Info info;
+    private final Util util;
     private final LocTracker locTracker;
     private final LocActivator locActivator;
-    private final Info info;
-    private final Reminders reminders;
-    private final SchedulerPositionedWaitingRoom waitingRoom;
     private final Sender sender;
-    private final Util util;
 
     private final ProblemArr reminderProblems = new ProblemArr();
     private ProblemArr reqsProblems = null;
@@ -62,13 +60,11 @@ public class MainLoop extends TaskRunner<Void> {
         super(config, mainStorage, utilsTime, mainLoopEngine, reminders, waitingRoom, sender);
 
         this.appState = appState;
+        this.info = info;
+        this.util = util;
         this.locTracker = locTracker;
         this.locActivator = locActivator;
-        this.info = info;
-        this.reminders = reminders;
-        this.waitingRoom = waitingRoom;
         this.sender = sender;
-        this.util = util;
 
         reminders.setMainLoop(this);
         info.setMainLoop(this);
@@ -265,7 +261,7 @@ public class MainLoop extends TaskRunner<Void> {
         reminderProblems.addAllElementsUnique(reqsProblems);
         reminderProblems.addAllElementsUnique(serverProblems);
         reminderProblems.addAllElementsUnique(trackProblems);
-        boolean runOnStart = reminders.shouldRunOnStart(reminderProblems);
+        boolean runOnStart = info.shouldRunRemindersOnStart(reminderProblems);
         remindersToggle(runOnStart);
 
         // TODO 1:
@@ -382,7 +378,6 @@ public class MainLoop extends TaskRunner<Void> {
 
     protected void slowDownTracking() {
         locTracker.slowDownTracking();
-// locTracker.setLocSaveInterval();
     }
 
 
@@ -443,7 +438,7 @@ public class MainLoop extends TaskRunner<Void> {
         if (reminderProblems.size() == 0)
             getTask(REMINDERS).setActive(false);
         else
-            reminders.showReminders(reminderProblems, false);
+            info.scheduleShowReminders(reminderProblems, false);
     }
 
     protected void reminderNotification() {

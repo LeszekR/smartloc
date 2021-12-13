@@ -3,12 +3,12 @@ package smartloc.truckphone.globals.components.taskRunner.methodTests;
 import org.junit.Test;
 
 import smartloc.truckphone.globals.components.model.ProblemArr;
+import smartloc.truckphone.unitTestImplementations.unitTestOverrideClasses.UnitTestConfig;
 import smartloc.truckphone.unitTestImplementations.unitTestOverrideClasses.unitTestTaskRunner.EFakeTask;
-import smartloc.truckphone.unitTestImplementations.unitTestOverrideClasses.unitTestTaskRunner.FakeConfig;
 import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.truckphone.test_helpers.waiting_counters.WaitingThread;
 import smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils;
-import smartloc.truckphone.unitTestImplementations.unitTestOverrideClasses.unitTestTaskRunner.TestBaseTaskRunner;
+import smartloc.truckphone.unitTestImplementations.unitTestSuperclasses.UnitTestBase_TaskRunner;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
@@ -26,7 +26,7 @@ import static smartloc.truckphone.unitTestTools.UnitTestUtils.prepTaskWithInterv
 import static smartloc.truckphone.unitTestTools.UnitTestUtils.printCaseSeparator;
 
 
-public class TaskRunnerMeth_adjustEngineSpeed_Test extends TestBaseTaskRunner {
+public class TaskRunnerMeth_adjustEngineSpeed_Test extends UnitTestBase_TaskRunner {
 
     // LEGEND
     // T - engine restarts twice with interval = DELAY_INSTANT_RUN_ONCE => time to closest task
@@ -83,7 +83,7 @@ public class TaskRunnerMeth_adjustEngineSpeed_Test extends TestBaseTaskRunner {
         final int delayInstant = (int) fConfig.DELAY_INSTANT_RUN_ONCE;
         final int timeNewTimerTask = 10;
         final int timeRunTasks = 5;
-        final int interval1 = (int) FakeConfig.UNIT_1;
+        final int interval1 = (int) UnitTestConfig.UNIT_1;
         final int interval3 = interval1 * 3;
         int timeoutMs_SMALL, timeoutMs_BIG;
         int nVoid1 = 0, nVoid3 = 0, nRestart = 0;

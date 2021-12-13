@@ -59,8 +59,8 @@ public class LocStorage extends TaskRunnerStorage {
         return readBool(ELocStorage.TRACKING_ENABLED, false);
     }
 
-    public void setTimeEndFastTracking(@NonNull Long endTime) {
-        commitLong(ELocStorage.TIMEOUT_FAST_TRACKING, endTime);
+    public void setTimeEndFastTracking(@NonNull Long endTimestamp) {
+        commitLong(ELocStorage.TIMEOUT_FAST_TRACKING, endTimestamp);
     }
 
     public long getTimeEndFastTracking() {

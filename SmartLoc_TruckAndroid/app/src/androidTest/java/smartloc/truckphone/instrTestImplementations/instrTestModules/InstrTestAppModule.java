@@ -20,6 +20,8 @@ import smartloc.truckphone.features.orders.model.OrdersStorage;
 import smartloc.truckphone.features.tracking.controller.LocActivator;
 import smartloc.truckphone.features.tracking.controller.LocTracker;
 import smartloc.truckphone.features.tracking.controller.locProvider.LocProvider;
+import smartloc.truckphone.features.tracking.controller.locProvider.LocProviderGps;
+import smartloc.truckphone.features.tracking.controller.locProvider.LocProviderNet;
 import smartloc.truckphone.features.tracking.model.LocStorage;
 import smartloc.truckphone.features.tracking.model.PositionFactory;
 import smartloc.truckphone.globals.configuration.Config;
@@ -33,6 +35,7 @@ import smartloc.truckphone.info.infoForPhoneUser.view.dialogs.Dialogs;
 import smartloc.truckphone.info.infoForPhoneUser.view.notifications.Notifications;
 import smartloc.truckphone.info.infoForPhoneUser.view.sounds.Sound;
 import smartloc.truckphone.info.infoForServer.EventReport;
+import smartloc.truckphone.instrTestImplementations.instrTestOverrideClasses.InstrTestConfig;
 import smartloc.truckphone.main.controller.main.AppState;
 import smartloc.truckphone.main.controller.main.Main;
 import smartloc.truckphone.main.controller.main.VisibilityChecker;
@@ -55,6 +58,13 @@ import smartloc.truckphone.utils.debugTools.DebugSettings;
 import static org.mockito.Mockito.spy;
 
 public class InstrTestAppModule extends AppModule {
+
+    @Override
+    @Singleton
+    @Provides
+    protected Config provideConfig() {
+        return new InstrTestConfig();
+    }
 
     @Override
     @Singleton
@@ -167,6 +177,50 @@ public class InstrTestAppModule extends AppModule {
     @Provides
     protected Notifications provideNotifications(@NonNull Main main) {
         return spy(new Notifications(main));
+    }
+
+    @Override
+    @Singleton
+    @Provides
+    protected LocProviderGps provideLocProviderGps(
+            @NonNull Main main,
+            @NonNull Config config,
+            @NonNull UtilsTime utilsTime,
+            @NonNull Permissions permissions,
+            @NonNull LocationManager locationManager,
+            @NonNull DebugSettings debugSettings) {
+
+        return spy(new LocProviderGps(main, config, utilsTime, permissions, locationManager, debugSettings));
+    }
+
+    @Override
+    @Singleton
+    @Provides
+    protected LocProviderNet provideLocProviderNet(
+            @NonNull Main main,
+            @NonNull Config config,
+            @NonNull UtilsTime utilsTime,
+            @NonNull Permissions permissions,
+            @NonNull LocationManager locationManager,
+            @NonNull DebugSettings debugSettings) {
+        return spy(new LocProviderNet(main, config, utilsTime, permissions, locationManager, debugSettings));
+    }
+
+    @Override
+    @Singleton
+    @Provides
+    protected LocProvider provideLocProvider(
+            @NonNull Config config,
+            @NonNull LocProviderGps locProviderGps,
+            @NonNull LocProviderNet locProviderNet,
+            @NonNull UtilsTime utilsTime) {
+
+        LocProvider locProvider = spy(new LocProvider(config, locProviderGps, locProviderNet, utilsTime));
+
+        locProviderGps.setLocProvider(locProvider);
+        locProviderNet.setLocProvider(locProvider);
+
+        return locProvider;
     }
 
     @Override

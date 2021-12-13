@@ -1,5 +1,7 @@
 package smartloc.truckphone.globals.dagger;
 
+import android.location.LocationManager;
+
 import javax.inject.Singleton;
 
 import dagger.Component;
@@ -83,6 +85,8 @@ import smartloc.truckphone.utils.debugTools.DebugSettings;
 @Singleton
 @Component (modules = {AppModule.class, MainModule.class})
 public interface AppGraph {
+
+    LocationManager locationManager();
 
     Main main();
     Config config();

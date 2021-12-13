@@ -2,7 +2,7 @@ package smartloc.truckphone.globals.components.taskRunner.methodTests;
 
 import org.junit.Test;
 
-import smartloc.truckphone.unitTestImplementations.unitTestOverrideClasses.unitTestTaskRunner.TestBaseTaskRunner;
+import smartloc.truckphone.unitTestImplementations.unitTestSuperclasses.UnitTestBase_TaskRunner;
 import smartloc.truckphone.unitTestImplementations.unitTestOverrideClasses.unitTestTaskRunner.EFakeTask;
 
 import static org.junit.Assert.assertEquals;
@@ -15,7 +15,7 @@ import static smartloc.truckphone.unitTestTools.UnitTestUtils.prepTask;
 import static smartloc.truckphone.unitTestTools.UnitTestUtils.prepTaskWithInterval;
 import static smartloc.truckphone.unitTestTools.UnitTestUtils.restoreTaskSuccessInterval;
 
-public class TaskRunnerMeth_setTasksNrepsIntervalTime_Test extends TestBaseTaskRunner {
+public class TaskRunnerMeth_setTasksNrepsIntervalTime_Test extends UnitTestBase_TaskRunner {
 
     @Test
     public void j44_taskWithNextRunSetter__whenFails__doesntDisableTheTask() {

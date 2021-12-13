@@ -19,4 +19,5 @@ public class TestUtils {
 
         return device.equals("robolectric") && product.equals("robolectric");
     }
+
 }

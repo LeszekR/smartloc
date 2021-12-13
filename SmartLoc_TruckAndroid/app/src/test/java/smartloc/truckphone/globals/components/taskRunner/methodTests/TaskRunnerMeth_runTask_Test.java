@@ -17,7 +17,7 @@ import org.robolectric.RobolectricTestRunner;
 
 import androidx.test.core.app.ApplicationProvider;
 import smartloc.truckphone.globals.components.taskRunner.TaskRunnerStorage;
-import smartloc.truckphone.unitTestImplementations.unitTestOverrideClasses.unitTestTaskRunner.FakeConfig;
+import smartloc.truckphone.unitTestImplementations.unitTestOverrideClasses.UnitTestConfig;
 import smartloc.truckphone.unitTestImplementations.unitTestOverrideClasses.unitTestTaskRunner.FakeTaskOwner;
 import smartloc.truckphone.unitTestImplementations.unitTestOverrideClasses.unitTestTaskRunner.FakeTaskOwnerWithSuccess;
 import smartloc.truckphone.unitTestImplementations.unitTestOverrideClasses.unitTestTaskRunner.FakeTaskRunnerEngineInput;
@@ -37,7 +37,7 @@ import static smartloc.truckphone.unitTestImplementations.unitTestOverrideClasse
 @FixMethodOrder(MethodSorters.NAME_ASCENDING)
 public class TaskRunnerMeth_runTask_Test {
 
-    private FakeConfig fConfig;
+    private UnitTestConfig fConfig;
     private TaskRunnerStorage fStorage;
     private FakeTaskRunnerVoid runnerVoid;
     private FakeTaskRunnerInput runnerInput;
@@ -55,7 +55,7 @@ public class TaskRunnerMeth_runTask_Test {
     // ==============================================================================================
     @Before
     public void setUp() throws Exception {
-        fConfig = new FakeConfig();
+        fConfig = new UnitTestConfig();
         fStorage = new TaskRunnerStorage(ApplicationProvider.getApplicationContext(), "TEST_STORAGE");
         utilsTime = spy(new UtilsTime());
     }

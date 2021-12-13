@@ -11,7 +11,7 @@ import org.mockito.junit.MockitoRule;
 import androidx.test.core.app.ApplicationProvider;
 import smartloc.truckphone.globals.components.taskRunner.LoopTask;
 import smartloc.truckphone.globals.components.taskRunner.TaskRunnerStorage;
-import smartloc.truckphone.unitTestImplementations.unitTestOverrideClasses.unitTestTaskRunner.FakeConfig;
+import smartloc.truckphone.unitTestImplementations.unitTestOverrideClasses.UnitTestConfig;
 import smartloc.truckphone.unitTestImplementations.unitTestOverrideClasses.unitTestTaskRunner.FakeTaskOwner;
 import smartloc.truckphone.unitTestImplementations.unitTestOverrideClasses.unitTestTaskRunner.FakeTaskOwnerWithSuccess;
 import smartloc.truckphone.unitTestImplementations.unitTestOverrideClasses.unitTestTaskRunner.FakeTaskRunnerVoid;
@@ -22,7 +22,7 @@ import static org.mockito.Mockito.spy;
 
 public class TaskRunnerEngine_Test {
 
-    private FakeConfig fConfig;
+    private UnitTestConfig fConfig;
     private TaskRunnerStorage fStorage;
 
     private FakeTaskRunnerVoid runnerVoid;
@@ -42,7 +42,7 @@ public class TaskRunnerEngine_Test {
     // ==============================================================================================
     @Before
     public void setUp() throws Exception {
-        fConfig = new FakeConfig();
+        fConfig = new UnitTestConfig();
         fStorage = new TaskRunnerStorage(ApplicationProvider.getApplicationContext(), "TEST_STORAGE");
         utilsTime = spy(new UtilsTime());
 

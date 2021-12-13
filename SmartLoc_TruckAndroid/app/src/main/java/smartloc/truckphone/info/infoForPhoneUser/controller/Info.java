@@ -282,7 +282,6 @@ public class Info {
     }
 
 
-
     // TRACKING
     // =============================================================================================
     // TODO 9: - if:
@@ -290,6 +289,7 @@ public class Info {
     //  - tracking is off while does not have to be on - do NOT ask the user for tracking and solving
     //  - tracking is on but problems stop it - ask user to solve the problems
     //  (follow "track_status" sheet in SmartLoc_project_01.xls)
+
     /**
      * @param eShowProblems <ul>
      *                      <li> <tt>false</tt> for {@link MainLoop} which should not ask for
@@ -434,6 +434,13 @@ public class Info {
     // ==============================================================================================
     // DONE directly in MainLoop -> Reminders - to keep both call to showReminders and
     // Reminders successChecker in one place
+    public boolean shouldRunRemindersOnStart(ProblemArr reminderProblems) {
+        return reminders.shouldRunOnStart(reminderProblems);
+    }
+
+    public void scheduleShowReminders(ProblemArr reminderProblems, boolean showImmediately) {
+        reminders.showReminders(reminderProblems, showImmediately);
+    }
 
     /**
      * Must ONLY to be called in {@link ActvMain} by notification created in {@link Notifications#showAskReminders()}.

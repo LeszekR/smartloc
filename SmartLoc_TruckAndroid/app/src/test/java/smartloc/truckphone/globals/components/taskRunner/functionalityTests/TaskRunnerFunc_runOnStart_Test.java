@@ -4,7 +4,7 @@ import org.junit.Test;
 import org.junit.function.ThrowingRunnable;
 
 import smartloc.truckphone.unitTestImplementations.unitTestOverrideClasses.unitTestTaskRunner.EFakeTask;
-import smartloc.truckphone.unitTestImplementations.unitTestOverrideClasses.unitTestTaskRunner.TestBaseTaskRunner;
+import smartloc.truckphone.unitTestImplementations.unitTestSuperclasses.UnitTestBase_TaskRunner;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
@@ -19,7 +19,7 @@ import static smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils.jus
 import static smartloc.truckphone.unitTestTools.UnitTestUtils.prepTaskWithInterval;
 
 
-public class TaskRunnerFunc_runOnStart_Test extends TestBaseTaskRunner {
+public class TaskRunnerFunc_runOnStart_Test extends UnitTestBase_TaskRunner {
 
     // LEGEND
     // T - engine restarts twice with interval = DELAY_INSTANT_RUN_ONCE => time to closest task

@@ -2,7 +2,7 @@ package smartloc.truckphone.globals.components.taskRunner.functionalityTests;
 
 import org.junit.Test;
 
-import smartloc.truckphone.unitTestImplementations.unitTestOverrideClasses.unitTestTaskRunner.TestBaseTaskRunner;
+import smartloc.truckphone.unitTestImplementations.unitTestSuperclasses.UnitTestBase_TaskRunner;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
@@ -19,7 +19,7 @@ import static smartloc.truckphone.unitTestTools.UnitTestUtils.prepTaskWithInterv
 import static smartloc.truckphone.unitTestTools.UnitTestUtils.printCaseSeparator;
 
 
-public class TaskRunnerFunc_EnableDisable_Test extends TestBaseTaskRunner {
+public class TaskRunnerFunc_EnableDisable_Test extends UnitTestBase_TaskRunner {
 
     // LEGEND
     // T - engine restarts twice with interval = DELAY_INSTANT_RUN_ONCE => time to closest task

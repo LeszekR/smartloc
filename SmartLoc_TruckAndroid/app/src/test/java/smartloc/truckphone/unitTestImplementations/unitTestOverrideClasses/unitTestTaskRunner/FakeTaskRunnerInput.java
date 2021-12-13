@@ -13,6 +13,7 @@ import smartloc.truckphone.globals.components.taskRunner.TaskRunner;
 import smartloc.truckphone.globals.components.taskRunner.TaskRunnerEngine;
 import smartloc.truckphone.globals.components.taskRunner.TaskRunnerStorage;
 import smartloc.truckphone.globals.utils.UtilsTime;
+import smartloc.truckphone.unitTestImplementations.unitTestOverrideClasses.UnitTestConfig;
 
 import static smartloc.truckphone.test_helpers.TestUtils.getTimeNs;
 
@@ -36,7 +37,7 @@ public class FakeTaskRunnerInput extends TaskRunner<Integer> {
 
 
     public FakeTaskRunnerInput(
-            @NonNull FakeConfig config,
+            @NonNull UnitTestConfig config,
             @NonNull TaskRunnerStorage storage,
             @NotNull UtilsTime utilsTime,
             @NonNull TaskRunnerEngine<Integer> engine,
@@ -54,21 +55,21 @@ public class FakeTaskRunnerInput extends TaskRunner<Integer> {
     protected void createTasks() {
         addRepsUnlimitedTask(
                 EFakeTask.INPUT_1_UNLIMIT,
-                FakeConfig.UNIT_1,
+                UnitTestConfig.UNIT_1,
                 null,
                 this::INPUT_1_UNLIMIT_callback,
                 true);
 
         addRepsUnlimitedTask(
                 EFakeTask.INPUT_1_UNLIMIT_RUNSETTER,
-                FakeConfig.UNIT_1,
+                UnitTestConfig.UNIT_1,
                 FakeTaskOwnerWithSuccess.class,
                 this::INPUT_1_UNLIMIT_RUNSETTER_callback,
                 false);
 
         addRepsLimitedTask(
                 EFakeTask.INPUT_1_NREPS_9_RUNSETTER,
-                FakeConfig.UNIT_1,
+                UnitTestConfig.UNIT_1,
                 FakeTaskOwnerWithSuccess.class,
                 this::INPUT_1_NREPS_9_RUNSETTER_callback,
                 9,
@@ -76,7 +77,7 @@ public class FakeTaskRunnerInput extends TaskRunner<Integer> {
 
         addRepsLimitedTask(
                 EFakeTask.INPUT_2_NREPS_2,
-                FakeConfig.UNIT_2,
+                UnitTestConfig.UNIT_2,
                 null,
                 this::INPUT_2_NREPS_2_callback,
                 2,
@@ -84,14 +85,14 @@ public class FakeTaskRunnerInput extends TaskRunner<Integer> {
 
         addRepsUnlimitedTask(
                 EFakeTask.INPUT_2_UNLIMIT,
-                FakeConfig.UNIT_2,
+                UnitTestConfig.UNIT_2,
                 null,
                 this::INPUT_2_UNLIMIT_callback,
                 false);
 
         addSingleRunTask(
                 EFakeTask.INPUT_2_SINGLE_RUNSETTER,
-                FakeConfig.UNIT_2,
+                UnitTestConfig.UNIT_2,
                 FakeTaskOwnerWithSuccess.class,
                 this::INPUT_2_SINGLE_RUNSETTER_callback,
                 false);

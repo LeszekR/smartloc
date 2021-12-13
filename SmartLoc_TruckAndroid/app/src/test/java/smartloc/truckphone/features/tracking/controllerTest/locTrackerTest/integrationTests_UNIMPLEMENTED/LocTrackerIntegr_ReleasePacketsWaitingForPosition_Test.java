@@ -3,11 +3,11 @@ package smartloc.truckphone.features.tracking.controllerTest.locTrackerTest.inte
 import org.junit.Test;
 
 import smartloc.truckphone.exceptions.MException;
-import smartloc.truckphone.unitTestImplementations.unitTestSuperclasses.UnitTestBase_LocTracker;
+import smartloc.truckphone.unitTestImplementations.unitTestSuperclasses.UnitTestBaseRobo_LocTracker;
 import smartloc.truckphone.unitTestTools.EUnitTestException;
 
 
-public class LocTrackerIntegr_ReleasePacketsWaitingForPosition_Test extends UnitTestBase_LocTracker {
+public class LocTrackerIntegr_ReleasePacketsWaitingForPosition_Test extends UnitTestBaseRobo_LocTracker {
 
     private final String TAG = getClass().getSimpleName();
 

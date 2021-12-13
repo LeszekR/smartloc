@@ -15,7 +15,7 @@ import org.robolectric.RobolectricTestRunner;
 
 import androidx.test.core.app.ApplicationProvider;
 import smartloc.truckphone.globals.components.taskRunner.TaskRunnerStorage;
-import smartloc.truckphone.unitTestImplementations.unitTestOverrideClasses.unitTestTaskRunner.FakeConfig;
+import smartloc.truckphone.unitTestImplementations.unitTestOverrideClasses.UnitTestConfig;
 import smartloc.truckphone.unitTestImplementations.unitTestOverrideClasses.unitTestTaskRunner.FakeTaskOwner;
 import smartloc.truckphone.unitTestImplementations.unitTestOverrideClasses.unitTestTaskRunner.FakeTaskOwnerWithSuccess;
 import smartloc.truckphone.unitTestImplementations.unitTestOverrideClasses.unitTestTaskRunner.FakeTaskRunnerEngineInput;
@@ -47,7 +47,7 @@ public class TaskRunnerMeth_constructor_Test {
 
     private final String TAG = getClass().getSimpleName();
 
-    private FakeConfig fConfig;
+    private UnitTestConfig fConfig;
     private TaskRunnerStorage fStorage;
     private FakeTaskRunnerVoid runnerVoid;
     private FakeTaskRunnerInput runnerInput;
@@ -64,7 +64,7 @@ public class TaskRunnerMeth_constructor_Test {
 
     @Before
     public void setUp() throws Exception {
-        fConfig = new FakeConfig();
+        fConfig = new UnitTestConfig();
         fStorage = new TaskRunnerStorage(ApplicationProvider.getApplicationContext(), "TEST_STORAGE");
         utilsTime = spy(new UtilsTime());
     }
@@ -121,13 +121,13 @@ public class TaskRunnerMeth_constructor_Test {
 
         // INTERVAL
         // ...........................................................
-        assertEquals(FakeConfig.UNIT_1, runnerVoid.getOneTask(VOID_1_UNLIMIT).getInterval());
-        assertEquals(FakeConfig.UNIT_1, runnerVoid.getOneTask(VOID_1_NREPS_2).getInterval());
-        assertEquals(FakeConfig.UNIT_3, runnerVoid.getOneTask(VOID_3_NREPS_1).getInterval());
+        assertEquals(UnitTestConfig.UNIT_1, runnerVoid.getOneTask(VOID_1_UNLIMIT).getInterval());
+        assertEquals(UnitTestConfig.UNIT_1, runnerVoid.getOneTask(VOID_1_NREPS_2).getInterval());
+        assertEquals(UnitTestConfig.UNIT_3, runnerVoid.getOneTask(VOID_3_NREPS_1).getInterval());
 
-        assertEquals(FakeConfig.UNIT_1, runnerInput.getOneTask(INPUT_1_UNLIMIT_RUNSETTER).getInterval());
-        assertEquals(FakeConfig.UNIT_2, runnerInput.getOneTask(INPUT_2_NREPS_2).getInterval());
-        assertEquals(FakeConfig.UNIT_2, runnerInput.getOneTask(INPUT_2_UNLIMIT).getInterval());
+        assertEquals(UnitTestConfig.UNIT_1, runnerInput.getOneTask(INPUT_1_UNLIMIT_RUNSETTER).getInterval());
+        assertEquals(UnitTestConfig.UNIT_2, runnerInput.getOneTask(INPUT_2_NREPS_2).getInterval());
+        assertEquals(UnitTestConfig.UNIT_2, runnerInput.getOneTask(INPUT_2_UNLIMIT).getInterval());
 
 
         // NREPS
@@ -193,13 +193,13 @@ public class TaskRunnerMeth_constructor_Test {
 
         // INTERVAL
         // ...........................................................
-        long interval_void_1_unlimit = FakeConfig.UNIT_1;
-        long interval_void_1_nReps_2 = FakeConfig.UNIT_4;
-        long interval_void_3_nReps_1 = FakeConfig.UNIT_1;
+        long interval_void_1_unlimit = UnitTestConfig.UNIT_1;
+        long interval_void_1_nReps_2 = UnitTestConfig.UNIT_4;
+        long interval_void_3_nReps_1 = UnitTestConfig.UNIT_1;
 
-        long interval_input_1_unlimit_runsetter = FakeConfig.UNIT_1;
-        long interval_input_2_nReps_2 = FakeConfig.UNIT_1 / 2;
-        long interval_input_2_unlimit = FakeConfig.UNIT_1 / 4;
+        long interval_input_1_unlimit_runsetter = UnitTestConfig.UNIT_1;
+        long interval_input_2_nReps_2 = UnitTestConfig.UNIT_1 / 2;
+        long interval_input_2_unlimit = UnitTestConfig.UNIT_1 / 4;
 
         fStorage.saveInterval(makeStorageId_interval(VOID_1_UNLIMIT), interval_void_1_unlimit);
         fStorage.saveInterval(makeStorageId_interval(VOID_1_NREPS_2), interval_void_1_nReps_2);

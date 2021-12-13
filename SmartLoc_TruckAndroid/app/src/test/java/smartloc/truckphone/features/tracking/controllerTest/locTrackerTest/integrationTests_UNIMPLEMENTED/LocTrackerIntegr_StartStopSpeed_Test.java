@@ -1,28 +1,25 @@
 package smartloc.truckphone.features.tracking.controllerTest.locTrackerTest.integrationTests_UNIMPLEMENTED;
 
-import org.junit.After;
-import org.junit.Before;
 import org.junit.FixMethodOrder;
 import org.junit.Test;
 import org.junit.runners.MethodSorters;
 
 import smartloc.truckphone.exceptions.MException;
+import smartloc.truckphone.unitTestImplementations.unitTestSuperclasses.UnitTestBaseRobo_LocTracker;
 import smartloc.truckphone.unitTestTools.EUnitTestException;
 
 
 @FixMethodOrder(MethodSorters.NAME_ASCENDING)
-public class LocTrackerIntegr_StartStopSpeed_Test {
-
-    // TODO 0: implement test
+public class LocTrackerIntegr_StartStopSpeed_Test extends UnitTestBaseRobo_LocTracker {
 
     private final String TAG = getClass().getSimpleName();
 
-    @Before
-    public void setUp() throws Exception {
-    }
 
-    @After
-    public void tearDown() throws Exception {
+    /** SAVING POSITIONS */
+    // =============================================================================================
+    @Test
+    public void d01_withTrackingPossible__savesPositionAtRegularInterval() {
+        long interval = fConfig.INTERVAL_TRACKING_IMMEDIATE;
     }
 
     /** SPEEDUPTRACKING() */

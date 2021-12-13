@@ -2,7 +2,6 @@ package smartloc.truckphone.features.tracking.controller.locProvider;
 
 import android.location.LocationManager;
 
-import javax.inject.Inject;
 import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
@@ -15,8 +14,7 @@ import smartloc.truckphone.utils.debugTools.DebugSettings;
 @Singleton
 public class LocProviderNet extends LocProviderBase {
 
-    @Inject
-    LocProviderNet(
+    public LocProviderNet(
             @NonNull Main main,
             @NonNull Config config,
             @NonNull UtilsTime utilsTime,

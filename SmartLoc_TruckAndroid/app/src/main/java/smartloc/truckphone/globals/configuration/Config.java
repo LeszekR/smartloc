@@ -1,6 +1,5 @@
 package smartloc.truckphone.globals.configuration;
 
-import javax.inject.Inject;
 import javax.inject.Singleton;
 
 
@@ -15,7 +14,6 @@ import javax.inject.Singleton;
 public class Config {
 
 
-    @Inject
     public Config() { }
 
 
@@ -59,9 +57,9 @@ public class Config {
 
     public final long INTERVAL_CHECK_TRACKING = ONE_MINUTE;
     public final long INTERVAL_TRY_START_TRACKING = ONE_MINUTE;
-    public final long INTERVAL_TIMEOUT_WAIT_FOR_LOCATION = 30 * ONE_SECOND; // see comment in MainLoop where we create task RELEASE_PACKETS_IF_TIMEOUT_EXPIRED
     public final long INTERVAL_AUTOSTART_TRACKING = ONE_MINUTE;
-    public final long INTERVAL_SLOW_DOWN_TRACKING = ONE_MINUTE;
+    public /*final*/ long INTERVAL_SLOW_DOWN_TRACKING = ONE_MINUTE;
+    public /*final*/ long INTERVAL_TIMEOUT_WAIT_FOR_LOCATION = 30 * ONE_SECOND; // see comment in MainLoop where we create task RELEASE_PACKETS_IF_TIMEOUT_EXPIRED
 
     public final long INTERVAL_TRY_SEND_NOW = ONE_MINUTE;
     public final long INTERVAL_TRY_SEND_ROUTE_VIA_NETWORK = 6 * ONE_HOUR;
@@ -79,13 +77,12 @@ public class Config {
 
     // TRACKING
     // ........................................................................
-    public final long INTERVAL_TRACKING_IMMEDIATE = ONE_SECOND / 4;       // immediate location read - e.g. event_report
-    public final long INTERVAL_TRACKING_FAST = ONE_MINUTE;           // e.g. geofencing
-    public final long INTERVAL_TRACKING_SLOW = 15 * ONE_MINUTE;          // default - location save
+    public /*final*/ long INTERVAL_TRACKING_IMMEDIATE = ONE_SECOND / 4;         // immediate location read - e.g. event_report
+    public /*final*/ long INTERVAL_TRACKING_FAST = ONE_MINUTE;                  // e.g. geofencing
+    public /*final*/ long INTERVAL_TRACKING_SLOW = 15 * ONE_MINUTE;             // default - location save
 
-    public final long TRACK_FAST_MAX_DURATION = ONE_HOUR;
-    public final long TRACK_WAIT_FOR_FRESH_LOC_TIMEOUT = 5 * ONE_MINUTE;
-    public final long MAX_AGE_LAST_LOC = 5 * ONE_MINUTE;
+    public /*final*/ long TRACK_WAIT_FOR_FRESH_LOC_TIMEOUT = 5 * ONE_MINUTE;
+    public /*final*/ long MAX_AGE_LAST_LOC = 5 * ONE_MINUTE;
 
     public final int MIN_DISTANCE_CHANGE_M = 10;
     // TODO test-cleanup: usunąc po testach

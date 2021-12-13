@@ -150,7 +150,7 @@ public abstract class TaskRunner<T> {
 
     private final String TAG = getClass().getSimpleName();
 
-    protected Config config;
+    protected final Config config;
     private final UtilsTime utilsTime;
     private final TaskRunnerEngine<T> engine;
     private final TaskRunnerStorage storage;
@@ -257,11 +257,11 @@ public abstract class TaskRunner<T> {
      *
      * @param problems {@link ProblemArr} of problems preventing this <tt>TaskRunner</tt> from running
      */
-    public void startTaskLoop(ProblemArr problems) {
+    public final void startTaskLoop(ProblemArr problems) {
         adjustEngineSpeedIfShould(true, problems, timeMillisNow());
     }
 
-    public void stopTaskLoop() {
+    public final void stopTaskLoop() {
         // TODO test-cleanup: remove log after tests
         System.out.println("++ TaskRunner stopTaskLoop() time; " + getTimeMsNs() + " ++");
         engine.stopLoop();
@@ -272,7 +272,7 @@ public abstract class TaskRunner<T> {
      * CREATE, DELETE, ENABLE, DISABLE TASKS
      */
     // ==============================================================================================
-    protected void addSingleRunTask(
+    protected final void addSingleRunTask(
             @NotNull IELoopTask id,
             long interval,
             @Nullable Class<? extends ILoopTaskSuccessChecker> nextRunSetterClass,
@@ -282,7 +282,7 @@ public abstract class TaskRunner<T> {
         tasks.add(new LoopTaskSingleRun(storage, config, id, findRunSetter(nextRunSetterClass), callback, interval, active));
     }
 
-    protected void addRepsLimitedTask(
+    protected final void addRepsLimitedTask(
             @NotNull IELoopTask id,
             long interval,
             @Nullable Class<? extends ILoopTaskSuccessChecker> nextRunSetterClass,
@@ -293,7 +293,7 @@ public abstract class TaskRunner<T> {
         tasks.add(new LoopTaskRepsLimited(storage, config, id, findRunSetter(nextRunSetterClass), callback, interval, nReps, active));
     }
 
-    protected void addRepsUnlimitedTask(
+    protected final void addRepsUnlimitedTask(
             @NotNull IELoopTask id,
             long interval,
             @Nullable Class<? extends ILoopTaskSuccessChecker> nextRunSetterClass,
@@ -303,7 +303,7 @@ public abstract class TaskRunner<T> {
         tasks.add(new LoopTaskRepsUnlimited(storage, config, id, findRunSetter(nextRunSetterClass), callback, interval, active));
     }
 
-    protected void addPermanentTask(
+    protected final void addPermanentTask(
             @NotNull IELoopTask id,
             long interval,
             @Nullable Class<? extends ILoopTaskSuccessChecker> nextRunSetterClass,
@@ -323,7 +323,7 @@ public abstract class TaskRunner<T> {
      * <br>Example of such implementation: {@link MainLoop}.
      * <br><br>Will throw when used with implementations requiring non-null input.
      */
-    public synchronized void runAllTasks() {
+    public final synchronized void runAllTasks() {
         if (!isVoidInputType)
             throw MException.get(EProdException.NULL_INPUT_FOR_NONNULL_TASK_RUNNER, TAG);
         runAllTasks(null);
@@ -336,7 +336,7 @@ public abstract class TaskRunner<T> {
      *
      * @param input
      */
-    public synchronized void runAllTasks(T input) {
+    public final synchronized void runAllTasks(T input) {
         setInput(input);
 
         // TODO test-cleanup: remove log after tests
@@ -438,7 +438,7 @@ public abstract class TaskRunner<T> {
      * @param input <tt>input</tt> to be used by the <tt>LoopTask</tt>
      */
     @VisibleForTesting(otherwise = VisibleForTesting.PROTECTED)
-    public void runTask(@NotNull IELoopTask id, @Nullable T input) {
+    public final void runTask(@NotNull IELoopTask id, @Nullable T input) {
         setInput(input);
         getTask(id).callback.run();
     }
@@ -701,21 +701,21 @@ public abstract class TaskRunner<T> {
 //    }
 
     // TODO 9: test it
-    public void enableTaskRepsLimited(@NotNull IELoopTask id, boolean runOnStart, @NotNull Integer nReps, boolean taskRestart) {
+    public final void enableTaskRepsLimited(@NotNull IELoopTask id, boolean runOnStart, @NotNull Integer nReps, boolean taskRestart) {
         if (!(getTask(id) instanceof LoopTaskRepsLimited))
             throw MException.get(EProdException.FORBIDDEN_TASK_TYPE_FOR_ENABLE_LIMITED, TAG);
         enableTask(id, new TaskEnableParams(runOnStart, nReps, taskRestart));
     }
 
     // TODO 9: test it
-    public void enableTaskRepsUnlimited(@NotNull IELoopTask id, boolean runOnStart, boolean taskRestart) {
+    public final void enableTaskRepsUnlimited(@NotNull IELoopTask id, boolean runOnStart, boolean taskRestart) {
         if (!(getTask(id) instanceof LoopTaskRepsUnlimited))
             throw MException.get(EProdException.FORBIDDEN_TASK_TYPE_FOR_ENABLE_UNLIMITED, TAG);
         enableTask(id, new TaskEnableParams(runOnStart, null, taskRestart));
     }
 
     // TODO 9: test it
-    public void enableTaskSingleRun(@NotNull IELoopTask id, boolean runOnStart, boolean taskRestart) {
+    public final void enableTaskSingleRun(@NotNull IELoopTask id, boolean runOnStart, boolean taskRestart) {
         if (!(getTask(id) instanceof LoopTaskSingleRun))
             throw MException.get(EProdException.FORBIDDEN_TASK_TYPE_FOR_ENABLE_SINGLERUN, TAG);
         enableTask(id, new TaskEnableParams(runOnStart, 1, taskRestart));
@@ -732,7 +732,7 @@ public abstract class TaskRunner<T> {
      *
      * @param id
      */
-    public synchronized void disableTask(@NotNull IELoopTask id) {
+    public final synchronized void disableTask(@NotNull IELoopTask id) {
         // TODO test-cleanup: remove log after tests
         System.out.println(getMyId() + " => TaskRunner disableTask()  time " + getTimeMsNs() + " , task: " + id);
 
@@ -820,7 +820,7 @@ public abstract class TaskRunner<T> {
     }
 
     // TODO 9: android test tasks' params at creation and then at app-kill -> recreation
-    protected void restoreTaskParamsFromStorage() {
+    protected final void restoreTaskParamsFromStorage() {
         for (LoopTask task : tasks)
             task.readParams();
     }
@@ -836,8 +836,12 @@ public abstract class TaskRunner<T> {
     /**
      * Private clock of the task-runner - unifies time reads for all its purposes.
      */
-    protected long timeMillisNow() {
+    protected final long timeMillisNow() {
         return utilsTime.nowMillis(); // timeNowMillis();
+    }
+
+    protected final long timeSecondsNow() {
+        return utilsTime.currentTimestamp(); // timeNowMillis();
     }
 
 //    // source:

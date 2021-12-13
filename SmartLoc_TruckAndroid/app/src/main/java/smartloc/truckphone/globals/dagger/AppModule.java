@@ -22,6 +22,8 @@ import smartloc.truckphone.features.orders.model.OrdersStorage;
 import smartloc.truckphone.features.tracking.controller.LocActivator;
 import smartloc.truckphone.features.tracking.controller.LocTracker;
 import smartloc.truckphone.features.tracking.controller.locProvider.LocProvider;
+import smartloc.truckphone.features.tracking.controller.locProvider.LocProviderGps;
+import smartloc.truckphone.features.tracking.controller.locProvider.LocProviderNet;
 import smartloc.truckphone.features.tracking.model.LocStorage;
 import smartloc.truckphone.features.tracking.model.PositionFactory;
 import smartloc.truckphone.globals.configuration.Config;
@@ -80,6 +82,12 @@ public class AppModule {
     @Provides
     protected GoogleApiAvailability provideGoogleApiAvailability(@NonNull Main main) {
         return GoogleApiAvailability.getInstance();
+    }
+
+    @Singleton
+    @Provides
+    protected Config provideConfig() {
+        return new Config();
     }
 
     @Singleton
@@ -163,6 +171,41 @@ public class AppModule {
             @NonNull LocStorage locStorage,
             @NonNull Info info) {
         return new LocActivator(appState, utilsTime, locTracker, eventReport, locStorage, info);
+    }
+
+    @Singleton
+    @Provides
+    protected LocProvider provideLocProvider(
+            @NonNull Config config,
+            @NonNull LocProviderGps locProviderGps,
+            @NonNull LocProviderNet locProviderNet,
+            @NonNull UtilsTime utilsTime) {
+
+        return new LocProvider(config, locProviderGps, locProviderNet, utilsTime);
+    }
+
+    @Singleton
+    @Provides
+    protected LocProviderGps provideLocProviderGps(
+            @NonNull Main main,
+            @NonNull Config config,
+            @NonNull UtilsTime utilsTime,
+            @NonNull Permissions permissions,
+            @NonNull LocationManager locationManager,
+            @NonNull DebugSettings debugSettings) {
+        return new LocProviderGps(main, config, utilsTime, permissions, locationManager, debugSettings);
+    }
+
+    @Singleton
+    @Provides
+    protected LocProviderNet provideLocProviderNet(
+            @NonNull Main main,
+            @NonNull Config config,
+            @NonNull UtilsTime utilsTime,
+            @NonNull Permissions permissions,
+            @NonNull LocationManager locationManager,
+            @NonNull DebugSettings debugSettings) {
+        return new LocProviderNet(main, config, utilsTime, permissions, locationManager, debugSettings);
     }
 
     @Singleton
