@@ -226,11 +226,12 @@ public class UnitTestAppModule extends AppModule {
     @Provides
     protected LocProvider provideLocProvider(
             @NonNull Config config,
+            @NonNull AppState appState,
             @NonNull LocProviderGps locProviderGps,
             @NonNull LocProviderNet locProviderNet,
             @NonNull UtilsTime utilsTime) {
 
-        LocProvider locProvider = spy(new LocProvider(config, locProviderGps, locProviderNet, utilsTime));
+        LocProvider locProvider = spy(new LocProvider(config, appState, locProviderGps, locProviderNet, utilsTime));
 
         locProviderGps.setLocProvider(locProvider);
         locProviderNet.setLocProvider(locProvider);

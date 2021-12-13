@@ -181,11 +181,12 @@ public class AppModule {
     @Provides
     protected LocProvider provideLocProvider(
             @NonNull Config config,
+            @NonNull AppState appState,
             @NonNull LocProviderGps locProviderGps,
             @NonNull LocProviderNet locProviderNet,
             @NonNull UtilsTime utilsTime) {
 
-        return new LocProvider(config, locProviderGps, locProviderNet, utilsTime);
+        return new LocProvider(config, appState, locProviderGps, locProviderNet, utilsTime);
     }
 
     @Singleton

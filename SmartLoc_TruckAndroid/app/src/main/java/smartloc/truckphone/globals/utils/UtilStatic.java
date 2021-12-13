@@ -11,6 +11,7 @@ import org.jetbrains.annotations.Nullable;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
+import java.util.ArrayList;
 import java.util.regex.Pattern;
 
 import androidx.annotation.NonNull;
@@ -211,4 +212,48 @@ public class UtilStatic {
         bd = bd.setScale(places, RoundingMode.HALF_UP);
         return bd.doubleValue();
     }
+
+    @Nullable
+    public static String[] joinStringArraysUnique(@Nullable String[]... listOfStringArrays){
+//        return joinArraysUnique(listOfStringArrays);
+
+        if (listOfStringArrays == null)
+            return null;
+
+        ArrayList<String> arrayList = new ArrayList<>();
+        for (String[] stringArr : listOfStringArrays)
+            for (String s : stringArr)
+                if (!arrayList.contains(s))
+                    arrayList.add(s);
+
+        if (arrayList.size() == 0)
+            return null;
+
+        String[] problemArray = new String[arrayList.size()];
+        for (int i = 0; i < arrayList.size(); i++)
+            problemArray[i] = arrayList.get(i);
+
+        return problemArray;
+    }
+
+//    @Nullable
+//    private static <T> T[] joinArraysUnique(@Nullable T[]... listOfArrays) {
+//        if (listOfArrays == null)
+//            return null;
+//
+//        ArrayList<T> arrayList = new ArrayList<>();
+//
+//        for (T[] stringArr : listOfArrays)
+//            for (T s : stringArr)
+//                if (!arrayList.contains(s))
+//                    arrayList.add(s);
+//
+//        if (arrayList.size() == 0)
+//            return null;
+//
+//        //noinspection unchecked
+//        T[] result = new T[arrayList.size()]{};
+//
+//        return (T[]) arrayList.toArray();
+//    }
 }

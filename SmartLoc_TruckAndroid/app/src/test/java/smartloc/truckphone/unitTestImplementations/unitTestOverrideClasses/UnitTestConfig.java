@@ -29,5 +29,7 @@ public class UnitTestConfig extends Config {
         INTERVAL_SLOW_DOWN_TRACKING = UNIT_5 * 2;
         INTERVAL_TIMEOUT_WAIT_FOR_LOCATION = UNIT_5 * 2;
         MAX_AGE_LAST_LOC = UNIT_5 * 2;
+
+        MIN_DISTANCE_CHANGE_M = 0;
     }
 }

@@ -1,5 +1,8 @@
 package smartloc.truckphone.features.tracking.controllerTest.locTrackerTest.integrationTests_INPROGRESS;
 
+import android.location.Location;
+import android.location.LocationManager;
+
 import org.junit.FixMethodOrder;
 import org.junit.Test;
 import org.junit.runners.MethodSorters;
@@ -26,16 +29,24 @@ public class LocTrackerIntegr_StartStopSpeed_Test extends UnitTestBaseRobo_LocTr
 
     private final String TAG = getClass().getSimpleName();
 
+    private Location location(String provider, double latitude, double longitude) {
+        Location location = new Location(provider);
+        location.setLatitude(latitude);
+        location.setLongitude(longitude);
+        location.setTime(System.currentTimeMillis());
+        return location;
+    }
 
     /** SAVING POSITIONS */
     // =============================================================================================
     @Test
     public void d01_withTrackingPossible__savesPosition_AtRegularInterval() {
 
+
         // ...........................................................
-        // engine_____    --i----\----\----\----  ------\----
+        // engine_____    --i----\----\----\----  -----------
         // savePositions  --1----\----\----\----  -----------
-        // releasePackets ----------------------  ------\----
+        // releasePackets ----------------------  -----------
         //                --1-2---------------3-  -----------
 
         // with - 1 rep
@@ -52,6 +63,10 @@ public class LocTrackerIntegr_StartStopSpeed_Test extends UnitTestBaseRobo_LocTr
         waitingThread_A = justStartWaiting(timeoutMs_A, waitInterval);
         waitingThread_B = justStartWaiting(timeoutMs_B, waitInterval);
         locTrackerSpy.enableTaskRepsUnlimited(ELocTask.SAVE_POSITION, true, true);
+
+        // TODO 0: PROWIZORKA!! replace with shadowLocationManager override rhytmically simulatingPositions !!! *******
+        shadowLocationManager.simulateLocation(location(LocationManager.GPS_PROVIDER, 1.1, 3.3));
+        // **************************************
         // ...........
         joinWaitingThread(waitingThread_A);
         // then
@@ -67,6 +82,11 @@ public class LocTrackerIntegr_StartStopSpeed_Test extends UnitTestBaseRobo_LocTr
         verify(schedulerMailboxSpy, times(nSavePos)).savePosition(any());
         verify(waitingRoomSpy, never()).sendAllPackets(any());
         // ...........
+        // TODO 0: PROWIZORKA!! replace with shadowLocationManager override rhytmically simulatingPositions !!! *******
+        shadowLocationManager.simulateLocation(location(LocationManager.GPS_PROVIDER, 1.1, 3.3));
+        shadowLocationManager.simulateLocation(location(LocationManager.GPS_PROVIDER, 1.1, 3.3));
+        shadowLocationManager.simulateLocation(location(LocationManager.GPS_PROVIDER, 1.1, 3.3));
+        // **************************************
         joinWaitingThread(waitingThread_B);
         locTrackerSpy.disableTask(ELocTask.SAVE_POSITION);
         // ...........

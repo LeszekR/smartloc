@@ -1,8 +1,11 @@
 package smartloc.truckphone.unitTestTools;
 
+import android.app.Application;
+
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.powermock.api.mockito.PowerMockito;
+import org.robolectric.Shadows;
 
 import java.lang.reflect.Field;
 import java.lang.reflect.Modifier;
@@ -11,14 +14,17 @@ import java.time.Instant;
 import java.time.ZoneId;
 import java.util.Arrays;
 
+import androidx.test.core.app.ApplicationProvider;
 import smartloc.truckphone.exceptions.EProdException;
 import smartloc.truckphone.exceptions.MException;
 import smartloc.truckphone.globals.components.model.ProblemArr;
 import smartloc.truckphone.globals.components.taskRunner.LoopTask;
-import smartloc.truckphone.unitTestImplementations.unitTestOverrideClasses.UnitTestConfig;
 import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
+import smartloc.truckphone.unitTestImplementations.unitTestOverrideClasses.UnitTestConfig;
 
 import static org.mockito.Mockito.when;
+import static smartloc.truckphone.main.controller.requirements.Permissions.TEST_PERMISSIONS_ALL;
+import static smartloc.truckphone.test_helpers.test_utils.TestUtils.isRobolectricTest;
 
 public final class UnitTestUtils {
 
@@ -76,7 +82,7 @@ public final class UnitTestUtils {
                 throw new RuntimeException("You must add case in updateFinalField() for value-type: " + value.getClass().getSimpleName());
 
             // TODO 9: remove after tests
-                System.out.println(String.format(
+            System.out.println(String.format(
                     "Class: %s, oldValue: %s, newValue: %s, field: %s",
                     object.getClass().getSimpleName(), oldValue.toString(), newValue.toString(), fieldName));
 
@@ -192,5 +198,38 @@ public final class UnitTestUtils {
 
     public static void printCaseSeparator(int caseNo) {
         System.out.println("\n\n\t== case " + caseNo + " ==============================\n");
+    }
+
+
+    // PERMISSIONS
+    // =============================================================================================
+    public static void roboGrantPermissionsAll() {
+        roboGrantPermissions(TEST_PERMISSIONS_ALL);
+    }
+
+    public static void roboDenyPermissionsAll() {
+        roboDenyPermissions(TEST_PERMISSIONS_ALL);
+    }
+
+    public static void roboGrantPermissions(@NotNull String... permissionList) {
+        roboTogglePermissions(true, permissionList);
+    }
+
+    public static void roboDenyPermissions(@NotNull String... permissionList) {
+        roboTogglePermissions(false, permissionList);
+    }
+
+    private static void roboTogglePermissions(boolean grant, @NotNull String... permissionList) {
+        final String testTAG = "Robolectric test";
+
+        if (!isRobolectricTest())
+            throw MException.get(EUnitTestException.REQUIRES_ROBOLECTRIC, testTAG);
+        if (testTAG == null)
+            throw MException.get(EUnitTestException.NULL_ARGUMENT, "testTag", testTAG);
+
+        if (grant)
+            Shadows.shadowOf((Application) ApplicationProvider.getApplicationContext()).grantPermissions(permissionList);
+        else
+            Shadows.shadowOf((Application) ApplicationProvider.getApplicationContext()).denyPermissions(permissionList);
     }
 }

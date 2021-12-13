@@ -13,11 +13,12 @@ import smartloc.truckphone.info.infoForPhoneUser.controller.Info;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerMailbox;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerPositionedWaitingRoom;
 import smartloc.truckphone.test_helpers.waiting_counters.WaitingThread;
+import smartloc.truckphone.unitTestImplementations.unitTestOverrideClasses.UnitTestConfig;
 import smartloc.truckphone.unitTestImplementations.unitTestOverrideClasses.UnitTestLocTracker;
 import smartloc.truckphone.unitTestImplementations.unitTestOverrideClasses.UnitTestMainLoop;
-import smartloc.truckphone.unitTestImplementations.unitTestOverrideClasses.UnitTestConfig;
 
 import static smartloc.truckphone.unitTestTools.UnitTestUtils.prepTask;
+import static smartloc.truckphone.unitTestTools.UnitTestUtils.roboGrantPermissionsAll;
 
 public class UnitTestBaseRobo_LocTracker extends UnitTestBaseRobo {
 
@@ -62,6 +63,8 @@ public class UnitTestBaseRobo_LocTracker extends UnitTestBaseRobo {
     @Before
     public void setUp() {
         super.setUp();
+
+        roboGrantPermissionsAll();
 
         shadowLocationManager = Shadows.shadowOf(appGraph.locationManager());
 

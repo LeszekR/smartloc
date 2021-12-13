@@ -84,7 +84,7 @@ public class Config {
     public /*final*/ long TRACK_WAIT_FOR_FRESH_LOC_TIMEOUT = 5 * ONE_MINUTE;
     public /*final*/ long MAX_AGE_LAST_LOC = 5 * ONE_MINUTE;
 
-    public final int MIN_DISTANCE_CHANGE_M = 10;
+    public /*final*/ int MIN_DISTANCE_CHANGE_M = 10;
     // TODO test-cleanup: usunąc po testach
 //    public final int MIN_DISTANCE_CHANGE_M = 0;
 

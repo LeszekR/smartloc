@@ -62,7 +62,6 @@ import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EPro
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.HTTP_SERV_NOT_FOUND;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.NETWORK_LONG_OFF;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.NETWORK_OFF;
-import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.ORDER_ON_TRACKING_OFF;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.PASSWORD_MISSING;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.PERMISSIONS_ANY_OFF;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.PERMISSION_CAMERA_OFF;
@@ -78,7 +77,6 @@ import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EPro
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.SERV_PASSWORD_REJECT;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.SERV_PHONE_UNKNOWN_TO_SERVER;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.SIGNAL_LOST;
-import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.SWITCH_TO_GPS;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.TRACKING_OFF;
 import static smartloc.truckphone.info.infoForPhoneUser.model.EServerStatus.HTTP_OK;
 import static smartloc.truckphone.info.infoForPhoneUser.model.EServerStatus.OUT;
@@ -89,6 +87,7 @@ import static smartloc.truckphone.main.controller.requirements.EServerErr.ERR_HT
 import static smartloc.truckphone.main.controller.requirements.EServerErr.ERR_SERV_ACTIV_WINDOW_EXPIRED;
 import static smartloc.truckphone.main.controller.requirements.EServerErr.ERR_SERV_PASSWORD_REJECT;
 import static smartloc.truckphone.main.controller.requirements.EServerErr.ERR_SERV_PHONE_UNKNOWN;
+import static smartloc.truckphone.main.controller.requirements.Permissions.PHONE_NO_PERMISSIONS_ARR;
 import static smartloc.truckphone.netGsmComm.model.packet.EPacketToServer.POSITION_REPORT;
 
 
@@ -178,8 +177,18 @@ public class AppState {
 
         REQUIREMENTS_REMINDERS = joinReqsArrays(
                 REQUIREMENTS_SERVER_ALL,
-                REQUIREMENTS_TRACKING,
+                REQUIREMENTS_TRACKING_ANY,
+                REQUIREMENTS_TRACKING_GPS,
+                REQUIREMENTS_TRACKING_NET,
                 REQUIREMENTS_SENDING);
+
+        REQUIREMENTS_TRACKING_GPS_ALL = joinReqsArrays(
+                REQUIREMENTS_TRACKING_ANY,
+                REQUIREMENTS_TRACKING_GPS);
+
+        REQUIREMENTS_TRACKING_NET_ALL = joinReqsArrays(
+                REQUIREMENTS_TRACKING_ANY,
+                REQUIREMENTS_TRACKING_NET);
     }
 
     private EProblem[] joinReqsArrays(@NotNull EProblem[]... problemCheckLists) {
@@ -265,18 +274,37 @@ public class AppState {
     // ---------------------------------------------------------------------------------------------
     @Nullable
     public ProblemArr checkForTracking() {
-        return checkForFeature(REQUIREMENTS_TRACKING);
+        ProblemArr problemsTrackingAny = checkForFeature(REQUIREMENTS_TRACKING_ANY);
+        ProblemArr problemsTrackingGps = checkForFeature(REQUIREMENTS_TRACKING_GPS);
+        ProblemArr problemsTrackingNet = checkForFeature(REQUIREMENTS_TRACKING_NET);
+
+        if (problemsTrackingAny == null && (problemsTrackingGps == null || problemsTrackingNet == null))
+            return null;
+        else {
+            ProblemArr problems = new ProblemArr().prepForProblemList();
+            problems.addAllElementsUnique(problemsTrackingAny);
+            problems.addAllElementsUnique(problemsTrackingGps);
+            problems.addAllElementsUnique(problemsTrackingNet);
+            return problems;
+        }
     }
 
-    private final EProblem[] REQUIREMENTS_TRACKING = {
+    // Theese are created in constructor by combining all three following server-connect-problem arrays
+    public final EProblem[] REQUIREMENTS_TRACKING_GPS_ALL;
+    public final EProblem[] REQUIREMENTS_TRACKING_NET_ALL;
+
+    private final EProblem[] REQUIREMENTS_TRACKING_ANY = {
             PERMISSION_LOC_OFF,
             RODO_DENIED,
-            NETWORK_LONG_OFF,
-            SIGNAL_LOST,
-            ORDER_ON_TRACKING_OFF,
-            TRACKING_OFF,
-            GPS_OFF,
-            SWITCH_TO_GPS
+            TRACKING_OFF
+//            ORDER_ON_TRACKING_OFF,
+//            SWITCH_TO_GPS
+    };
+    private final EProblem[] REQUIREMENTS_TRACKING_GPS = {
+            GPS_OFF
+    };
+    private final EProblem[] REQUIREMENTS_TRACKING_NET = {
+            SIGNAL_LOST
     };
 
 
@@ -817,12 +845,13 @@ public class AppState {
         return googleApiAvailability.isGooglePlayServicesAvailable(main) == ConnectionResult.SUCCESS;
     }
 
-    /** Reading phone No problems:
-     *  - permissions.... requestPermission() is asynchronous - requires onRequestPermissionsResult()
-     *    in activity to run once result is obtained - we need to do it synchronously
-     *  - returned phone No contains country code - and we have no means to know how many characters
-     *    of it there are - we cannot always extract it from the number
-     *    Hence for now we will not use this method - it is left here for possible future employment
+    /**
+     * Reading phone No problems:
+     * - permissions.... requestPermission() is asynchronous - requires onRequestPermissionsResult()
+     * in activity to run once result is obtained - we need to do it synchronously
+     * - returned phone No contains country code - and we have no means to know how many characters
+     * of it there are - we cannot always extract it from the number
+     * Hence for now we will not use this method - it is left here for possible future employment
      */
     @SuppressLint("HardwareIds")
     public String getPhoneNumber() {
@@ -831,7 +860,7 @@ public class AppState {
         // https://android-developers.googleblog.com/2017/10/effective-phone-number-verification.html
 
         boolean hasPhoneNoPermissions = true;
-        final String[] permissionArr = permissions.getPHONE_NO_PERMISSIONS_ARR();
+        final String[] permissionArr = PHONE_NO_PERMISSIONS_ARR;
 
         for (String permission : permissionArr)
             hasPhoneNoPermissions &= ActivityCompat.checkSelfPermission(main, permission) == PackageManager.PERMISSION_GRANTED;

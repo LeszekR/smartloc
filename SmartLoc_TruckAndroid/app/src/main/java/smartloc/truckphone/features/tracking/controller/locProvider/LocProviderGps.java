@@ -34,9 +34,6 @@ public class LocProviderGps extends LocProviderBase {
 
     @Override
     protected boolean checkPermission() {
-        // TODO 9: when implementation of AppState and Permissions is finished then verify and adjust
-        //  or maybe even remove this call to make it as small as necessary for compiler to
-        //  accept in startTracking()
         return permissions.hasGpsPermissions();
     }
 }

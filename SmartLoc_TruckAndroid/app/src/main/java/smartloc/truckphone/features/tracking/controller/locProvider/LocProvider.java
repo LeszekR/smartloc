@@ -10,6 +10,7 @@ import smartloc.truckphone.globals.components.model.ProblemArr;
 import smartloc.truckphone.globals.components.taskRunner.TaskRunnerEngine;
 import smartloc.truckphone.globals.configuration.Config;
 import smartloc.truckphone.globals.utils.UtilsTime;
+import smartloc.truckphone.main.controller.main.AppState;
 
 
 @Singleton
@@ -18,6 +19,7 @@ public class LocProvider extends TaskRunnerEngine<Location> {
     private final String TAG = getClass().getSimpleName();
 
     private final Config config;
+    private final AppState appState;
     private final LocProviderGps locProviderGps;
     private final LocProviderNet locProviderNet;
     private final UtilsTime utilsTime;
@@ -25,11 +27,13 @@ public class LocProvider extends TaskRunnerEngine<Location> {
 
     public LocProvider(
             @NonNull Config config,
+            @NonNull AppState appState,
             @NonNull LocProviderGps locProviderGps,
             @NonNull LocProviderNet locProviderNet,
             @NonNull UtilsTime utilsTime) {
 
         this.config = config;
+        this.appState = appState;
         this.locProviderGps = locProviderGps;
         this.locProviderNet = locProviderNet;
         this.utilsTime = utilsTime;
@@ -43,8 +47,8 @@ public class LocProvider extends TaskRunnerEngine<Location> {
     // TASK_RUNNER_ENGINE
     // =============================================================================================
     @Override
-    public void startLoop(ProblemArr problems, long interval) {
-        if (isGPSLocatingAvailable(problems)) {
+    public void startLoop(@Nullable ProblemArr problems, long interval) {
+        if (isGpsLocatingAvailable(problems)) {
             locProviderNet.stopTracking();
 
             if (!locProviderGps.isRunning())
@@ -52,7 +56,7 @@ public class LocProvider extends TaskRunnerEngine<Location> {
             else if (locProviderGps.getLastInterval() != interval)
                 locProviderGps.restartTracking(interval);
 
-        } else if (isNETLocatingAvailable(problems)) {
+        } else if (isNetLocatingAvailable(problems)) {
             locProviderGps.stopTracking();
 
             if (!locProviderNet.isRunning())
@@ -112,23 +116,15 @@ public class LocProvider extends TaskRunnerEngine<Location> {
 
     // IS LOCATING POSSIBLE
     // ==============================================================================================
-    public boolean isLocatingAvailable(ProblemArr problems) {
-        return isGPSLocatingAvailable(problems) || isNETLocatingAvailable(problems);
+    public boolean isLocatingAvailable(@Nullable ProblemArr problems) {
+        return problems == null || isGpsLocatingAvailable(problems) || isNetLocatingAvailable(problems);
     }
 
-
-    private boolean isGPSLocatingAvailable(ProblemArr problems) {
-        // TODO 9: implement gpsLocatingAvailable
-        // TODO: restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "gpsLocatingAvailable", TAG);
-        // TODO 9: remove temp stub!
-        return false;
+    private boolean isGpsLocatingAvailable(@Nullable ProblemArr problems) {
+        return problems == null || problems.containsNone(appState.REQUIREMENTS_TRACKING_GPS_ALL);
     }
 
-
-    private boolean isNETLocatingAvailable(ProblemArr problems) {
-        // TODO 9: implement netLocatingAvailable
-        // TODO: restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "netLocatingAvailable", TAG);
-        // TODO 9: remove temp stub!
-        return false;
+    private boolean isNetLocatingAvailable(@Nullable ProblemArr problems) {
+        return problems == null || problems.containsNone(appState.REQUIREMENTS_TRACKING_NET_ALL);
     }
 }

@@ -39,10 +39,6 @@ abstract class LocProviderBase implements LocationListener {
     @Nullable private Location lastLocation = null;
 
 
-    // TODO 2: implement test wyrzucić po testach
-    private Location testLoc;
-
-
     // ABSTRACT
     //==============================================================================================
     /** This method with name "checkPermission" is required by compiler to accept call to
@@ -140,13 +136,15 @@ abstract class LocProviderBase implements LocationListener {
     // FOR MANUAL TESTS ONLY
     //==============================================================================================
     // TODO test-cleanup: wyrzucić po testach
+    private Location testLoc;
+
+    // TODO test-cleanup: wyrzucić po testach
     private void makeFakeLocation() {
         testLoc = new Location("nikt");
         testLoc.setTime(utilsTime.nowMillis() / 1000);
         testLoc.setLongitude(18.589007);
         testLoc.setLatitude(54.403768);
     }
-
 
     // TODO test-cleanup: wyrzucić po testach
     private void setFakeLocation() {
