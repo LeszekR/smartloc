@@ -1,4 +1,4 @@
-package smartloc.truckphone.features.tracking.controllerTest.locTrackerTest.integrationTests_READY;
+package smartloc.truckphone.features.tracking.controllerTest.locTrackerTest.unitIntegrationTests_READY;
 
 import android.content.Context;
 import android.location.Location;
@@ -30,7 +30,7 @@ import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EPro
 import static smartloc.truckphone.utilsForUnitTests.unitTestTools.UnitTestUtils.makeProblemArr;
 import static smartloc.truckphone.utilsForUnitTests.unitTestTools.UnitTestUtils.prepTask;
 
-public class LocTrackerMeth_OtherMethods_Test extends UnitTestBase_LocTracker {
+public class LocTracker_OtherMethods_Test extends UnitTestBase_LocTracker {
 
     private final String TAG = getClass().getSimpleName();
 

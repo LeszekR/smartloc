@@ -1,7 +1,6 @@
 package smartloc.truckphone.features.tracking.controller.instrIntegrationTests_INPROGRESS;
 
 import android.location.Location;
-import android.location.LocationManager;
 
 import org.junit.Assert;
 import org.junit.FixMethodOrder;
@@ -10,10 +9,10 @@ import org.junit.runners.MethodSorters;
 
 import smartloc.truckphone.exceptions.MException;
 import smartloc.truckphone.features.tracking.controller.ELocTask;
-import smartloc.truckphone.utilsForUnitTests.unitTestImplementations.unitTestSuperclasses.UnitTestBaseRobo_LocTracker;
-import smartloc.truckphone.utilsForUnitTests.unitTestTools.EUnitTestException;
+import smartloc.truckphone.utilsForInstrTests.instrTestImplementations.instrTestSuperclasses.InstrTestBase_LocTracker;
+import smartloc.truckphone.utilsForInstrTests.instrTestTools.EInstrTestException;
+import smartloc.truckphone.utilsForInstrTests.instrTestTools.InstrTestUtils;
 
-import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
@@ -22,11 +21,10 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils.joinWaitingThread;
 import static smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils.justStartWaiting;
-import static smartloc.truckphone.utilsForUnitTests.unitTestTools.UnitTestUtils.prepTask;
 
 
 @FixMethodOrder(MethodSorters.NAME_ASCENDING)
-public class LocTrackerIntegr_StartStopSpeed_Test extends UnitTestBaseRobo_LocTracker {
+public class LocTracker_StartStopSpeed_Test extends InstrTestBase_LocTracker {
 
     private final String TAG = getClass().getSimpleName();
 
@@ -51,8 +49,8 @@ public class LocTrackerIntegr_StartStopSpeed_Test extends UnitTestBaseRobo_LocTr
         //                --1-2---------------3-  -----------
 
         // with - 1 rep
-        UnitTestUtils.prepTask(fConfig, false, 0, savePositions);
-        UnitTestUtils.prepTask(fConfig, false, 0, 0, releasePackets);
+        InstrTestUtils.prepTask(fConfig, false, 0, savePositions);
+        InstrTestUtils.prepTask(fConfig, false, 0, 0, releasePackets);
 
         // when
         timeoutMs_A =
@@ -64,16 +62,16 @@ public class LocTrackerIntegr_StartStopSpeed_Test extends UnitTestBaseRobo_LocTr
         waitingThread_A = justStartWaiting(timeoutMs_A, waitInterval);
         waitingThread_B = justStartWaiting(timeoutMs_B, waitInterval);
 
-        shadowLocationManager.setLocationEnabled(true);
-        shadowLocationManager.setProviderEnabled(LocationManager.GPS_PROVIDER, true);
-        Location loc = new Location(LocationManager.GPS_PROVIDER);
-        loc.setLatitude(9.9);
-        loc.setAltitude(8.8);
-        shadowLocationManager.setLastKnownLocation(LocationManager.GPS_PROVIDER, loc);
+//        shadowLocationManager.setLocationEnabled(true);
+//        shadowLocationManager.setProviderEnabled(LocationManager.GPS_PROVIDER, true);
+//        Location loc = new Location(LocationManager.GPS_PROVIDER);
+//        loc.setLatitude(9.9);
+//        loc.setAltitude(8.8);
+//        shadowLocationManager.setLastKnownLocation(LocationManager.GPS_PROVIDER, loc);
 
         locTrackerSpy.enableTaskRepsUnlimited(ELocTask.SAVE_POSITION, true, true);
 
-        shadowLocationManager.simulateLocation(location(LocationManager.GPS_PROVIDER, 1.1, 3.3));
+//        shadowLocationManager.simulateLocation(location(LocationManager.GPS_PROVIDER, 1.1, 3.3));
         // ...........
         joinWaitingThread(waitingThread_A);
         // then
@@ -88,18 +86,18 @@ public class LocTrackerIntegr_StartStopSpeed_Test extends UnitTestBaseRobo_LocTr
         nReleasePack = 0;
         verify(schedulerMailboxSpy, times(nSavePos)).savePosition(any());
         verify(waitingRoomSpy, never()).sendAllPackets(any());
-        // ...........
-        // TODO 0: PROWIZORKA!! replace with shadowLocationManager override rhytmically simulatingPositions !!! *******
-        waitingThread_C = justStartWaiting(505,50);
-        joinWaitingThread(waitingThread_C);
-        shadowLocationManager.simulateLocation(location(LocationManager.GPS_PROVIDER, 1.2, 3.3));
-        waitingThread_C = justStartWaiting(505,50);
-        joinWaitingThread(waitingThread_C);
-        shadowLocationManager.simulateLocation(location(LocationManager.GPS_PROVIDER, 1.3, 3.3));
-        waitingThread_C = justStartWaiting(505,50);
-        joinWaitingThread(waitingThread_C);
-        shadowLocationManager.simulateLocation(location(LocationManager.GPS_PROVIDER, 1.4, 3.3));
-        // **************************************
+//        // ...........
+//        // TODO 0: PROWIZORKA!! replace with shadowLocationManager override rhytmically simulatingPositions !!! *******
+//        waitingThread_C = justStartWaiting(505,50);
+//        joinWaitingThread(waitingThread_C);
+//        shadowLocationManager.simulateLocation(location(LocationManager.GPS_PROVIDER, 1.2, 3.3));
+//        waitingThread_C = justStartWaiting(505,50);
+//        joinWaitingThread(waitingThread_C);
+//        shadowLocationManager.simulateLocation(location(LocationManager.GPS_PROVIDER, 1.3, 3.3));
+//        waitingThread_C = justStartWaiting(505,50);
+//        joinWaitingThread(waitingThread_C);
+//        shadowLocationManager.simulateLocation(location(LocationManager.GPS_PROVIDER, 1.4, 3.3));
+//        // **************************************
         joinWaitingThread(waitingThread_B);
         locTrackerSpy.disableTask(ELocTask.SAVE_POSITION);
         // ...........
@@ -119,32 +117,32 @@ public class LocTrackerIntegr_StartStopSpeed_Test extends UnitTestBaseRobo_LocTr
     // =============================================================================================
     @Test
     public void d02_speedUpTracking__speedsUp_SavingPosition() {
-        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
+        throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
     }
 
     /** SLOWDOWNTRACKING() */
     // =============================================================================================
     @Test
     public void f04_slowDownTracking__slowsDown_SavingPosition() {
-        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
+        throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
     }
 
     /** STARTTASKLOOP() - STOPTASKLOOP() */
     // =============================================================================================
     @Test
     public void h06_stopTaskLoop__stopsBoth_LocProviders() {
-        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
+        throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
     }
 
 
     @Test
     public void h08_startTaskLoop__whenGPSAvailable__startsLocProviderGPS() {
-        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
+        throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
     }
 
 
     @Test
     public void h10_startLoop__whenGPSUnavailable__startsLocProviderNET() {
-        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
+        throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
     }
 }

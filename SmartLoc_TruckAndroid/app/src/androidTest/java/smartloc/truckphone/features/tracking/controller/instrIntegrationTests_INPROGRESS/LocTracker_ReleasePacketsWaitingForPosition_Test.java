@@ -3,20 +3,17 @@ package smartloc.truckphone.features.tracking.controller.instrIntegrationTests_I
 import org.junit.Test;
 
 import smartloc.truckphone.exceptions.MException;
-import smartloc.truckphone.utilsForUnitTests.unitTestImplementations.unitTestSuperclasses.UnitTestBaseRobo_LocTracker;
-import smartloc.truckphone.utilsForUnitTests.unitTestTools.EUnitTestException;
+import smartloc.truckphone.utilsForInstrTests.instrTestImplementations.instrTestSuperclasses.InstrTestBase_LocTracker;
+import smartloc.truckphone.utilsForInstrTests.instrTestTools.EInstrTestException;
 
 
-public class LocTrackerIntegr_ReleasePacketsWaitingForPosition_Test extends UnitTestBaseRobo_LocTracker {
-
-    private final String TAG = getClass().getSimpleName();
+public class LocTracker_ReleasePacketsWaitingForPosition_Test extends InstrTestBase_LocTracker {
 
     // TU PRZERWAŁEM
     // use:
     // http://robolectric.org/extending/
     // https://www.vogella.com/tutorials/Robolectric/article.html
     // https://stackoverflow.com/questions/7250086/how-does-exactly-custom-shadow-objects-work-in-robolectric
-
 
 
     /** DISABLE TASK "RELEASE_PACKETS_WAITING_FOR_POSITION" */
@@ -28,18 +25,18 @@ public class LocTrackerIntegr_ReleasePacketsWaitingForPosition_Test extends Unit
 
     @Test
     public void d04_with_noPacketsWaitingPosition_RELEASEPACKETSWAITING_isActive__itsDeactivated_andIntervalSlowsDown() {
-        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
+        throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
     }
 
     /** ENABLE TASK "RELEASE_PACKETS_WAITING_FOR_POSITION" */
     // =============================================================================================
     @Test
     public void f06_when_packetsWaitingPosition_scheduled_andLocTracker_killedBeforeReleasePackets_andLocTracker_created__RELEASEPACKETSWAITING_runsImmediately() {
-        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
+        throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
     }
 
     @Test
     public void f08_when_noPacketsWaitingPosition_scheduled_andLocTracker_killedBeforeReleasePackets_andLocTracker_created__RELEASEPACKETSWAITING_isNotEnabled() {
-        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
+        throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
     }
 }
