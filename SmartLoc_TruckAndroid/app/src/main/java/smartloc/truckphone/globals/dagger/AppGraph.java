@@ -78,8 +78,8 @@ import smartloc.truckphone.netGsmComm.model.packetToServerHandlers.PacketToServe
 import smartloc.truckphone.netGsmComm.model.packetToServerHandlers.PacketToServerHandler_MessageWithImage;
 import smartloc.truckphone.netGsmComm.model.packetToServerHandlers.PacketToServerHandler_PositionReport;
 import smartloc.truckphone.trySome.HttpsTester;
-import smartloc.truckphone.utils.debugTools.ActvDebug;
-import smartloc.truckphone.utils.debugTools.DebugSettings;
+import smartloc.truckphone.testTools.ActvDebug;
+import smartloc.truckphone.testTools.DebugSettings;
 
 
 @Singleton

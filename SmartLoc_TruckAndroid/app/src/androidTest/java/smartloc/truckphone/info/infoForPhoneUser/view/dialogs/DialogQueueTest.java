@@ -4,13 +4,13 @@ import org.junit.Before;
 import org.junit.Test;
 
 import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
-import smartloc.truckphone.instrTestImplementations.instrTestSuperclasses.BaseInstrTestDialogs;
+import smartloc.truckphone.utilsForInstrTests.instrTestImplementations.instrTestSuperclasses.InstrTestBase;
 
 import static org.junit.Assert.assertArrayEquals;
 import static org.junit.Assert.assertEquals;
 import static smartloc.truckphone.globals.configuration.StringConstants.SAVED_LIST_SEPARATOR;
 
-public class DialogQueueTest extends BaseInstrTestDialogs {
+public class DialogQueueTest extends InstrTestBase {
 
     private DialogQueue dialogQueue;
     private String expected, actual;

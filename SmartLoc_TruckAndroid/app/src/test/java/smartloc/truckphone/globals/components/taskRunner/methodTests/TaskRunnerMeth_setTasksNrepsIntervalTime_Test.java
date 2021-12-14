@@ -2,8 +2,8 @@ package smartloc.truckphone.globals.components.taskRunner.methodTests;
 
 import org.junit.Test;
 
-import smartloc.truckphone.unitTestImplementations.unitTestSuperclasses.UnitTestBase_TaskRunner;
-import smartloc.truckphone.unitTestImplementations.unitTestOverrideClasses.unitTestTaskRunner.EFakeTask;
+import smartloc.truckphone.utilsForUnitTests.unitTestImplementations.unitTestSuperclasses.UnitTestBase_TaskRunner;
+import smartloc.truckphone.utilsForUnitTests.unitTestImplementations.unitTestOverrideClasses.unitTestTaskRunner.EFakeTask;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
@@ -11,9 +11,9 @@ import static org.junit.Assert.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyLong;
 import static org.mockito.Mockito.doNothing;
-import static smartloc.truckphone.unitTestTools.UnitTestUtils.prepTask;
-import static smartloc.truckphone.unitTestTools.UnitTestUtils.prepTaskWithInterval;
-import static smartloc.truckphone.unitTestTools.UnitTestUtils.restoreTaskSuccessInterval;
+import static smartloc.truckphone.utilsForUnitTests.unitTestTools.UnitTestUtils.prepTask;
+import static smartloc.truckphone.utilsForUnitTests.unitTestTools.UnitTestUtils.prepTaskWithInterval;
+import static smartloc.truckphone.utilsForUnitTests.unitTestTools.UnitTestUtils.restoreTaskSuccessInterval;
 
 public class TaskRunnerMeth_setTasksNrepsIntervalTime_Test extends UnitTestBase_TaskRunner {
 

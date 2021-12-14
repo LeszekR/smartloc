@@ -8,7 +8,7 @@ import smartloc.truckphone.globals.utils.Util;
 import smartloc.truckphone.netGsmComm.model.packet.CompositePacketFromServer;
 import smartloc.truckphone.netGsmComm.model.packet.PacketFromServer;
 import smartloc.truckphone.netGsmComm.model.packetFromServerHandlers.PacketFromServerHandlerBox;
-import smartloc.truckphone.utils.debugTools.MyLog;
+import smartloc.truckphone.testTools.MyLog;
 
 
 @Singleton

@@ -30,7 +30,7 @@ import smartloc.truckphone.features.orders.view.ActvOrdersAll;
 import smartloc.truckphone.features.orders.view.ActvWebView;
 import smartloc.truckphone.globals.utils.Util;
 import smartloc.truckphone.globals.utils.UtilsTime;
-import smartloc.truckphone.utils.debugTools.MyLog;
+import smartloc.truckphone.testTools.MyLog;
 
 
 /**

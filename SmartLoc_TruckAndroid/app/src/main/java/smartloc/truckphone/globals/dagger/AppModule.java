@@ -53,7 +53,7 @@ import smartloc.truckphone.netGsmComm.model.SendStorage;
 import smartloc.truckphone.netGsmComm.model.packet.PacketToServerUtil;
 import smartloc.truckphone.netGsmComm.model.packetToServerHandlers.PacketToServerHandler_Activate;
 import smartloc.truckphone.netGsmComm.model.packetToServerHandlers.PacketToServerHandler_PositionReport;
-import smartloc.truckphone.utils.debugTools.DebugSettings;
+import smartloc.truckphone.testTools.DebugSettings;
 
 @Module
 public class AppModule {

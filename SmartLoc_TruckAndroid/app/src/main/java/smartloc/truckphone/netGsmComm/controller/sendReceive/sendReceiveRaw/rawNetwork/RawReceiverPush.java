@@ -16,7 +16,7 @@ import javax.inject.Inject;
 import androidx.annotation.NonNull;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceiveRaw.RawReceiver;
 import smartloc.truckphone.main.model.ReqsStorage;
-import smartloc.truckphone.utils.debugTools.MyLog;
+import smartloc.truckphone.testTools.MyLog;
 
 import static smartloc.truckphone.globals.configuration.StringConstants.COMPOSITE_PACKET_KEY;
 

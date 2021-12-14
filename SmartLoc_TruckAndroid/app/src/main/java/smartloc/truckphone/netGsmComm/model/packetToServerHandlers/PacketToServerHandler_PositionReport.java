@@ -12,7 +12,7 @@ import smartloc.truckphone.netGsmComm.model.SendStorage;
 import smartloc.truckphone.netGsmComm.model.packet.EPacketToServer;
 import smartloc.truckphone.netGsmComm.model.packet.PacketToServer;
 import smartloc.truckphone.netGsmComm.model.packet.PacketToServerFactory;
-import smartloc.truckphone.utils.debugTools.MyLog;
+import smartloc.truckphone.testTools.MyLog;
 
 
 @Singleton

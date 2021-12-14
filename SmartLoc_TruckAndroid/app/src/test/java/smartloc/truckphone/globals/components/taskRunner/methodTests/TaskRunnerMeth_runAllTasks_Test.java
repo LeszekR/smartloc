@@ -5,10 +5,10 @@ import org.mockito.ArgumentCaptor;
 import org.mockito.Captor;
 
 import smartloc.truckphone.globals.components.model.ProblemArr;
-import smartloc.truckphone.unitTestImplementations.unitTestOverrideClasses.unitTestTaskRunner.FakeTaskOwner;
-import smartloc.truckphone.unitTestImplementations.unitTestOverrideClasses.unitTestTaskRunner.FakeTaskRunnerVoid;
+import smartloc.truckphone.utilsForUnitTests.unitTestImplementations.unitTestOverrideClasses.unitTestTaskRunner.FakeTaskOwner;
+import smartloc.truckphone.utilsForUnitTests.unitTestImplementations.unitTestOverrideClasses.unitTestTaskRunner.FakeTaskRunnerVoid;
 import smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils;
-import smartloc.truckphone.unitTestImplementations.unitTestSuperclasses.UnitTestBase_TaskRunner;
+import smartloc.truckphone.utilsForUnitTests.unitTestImplementations.unitTestSuperclasses.UnitTestBase_TaskRunner;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
@@ -23,8 +23,8 @@ import static org.mockito.Mockito.spy;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static smartloc.truckphone.globals.components.taskRunner.TaskRunnerStorage.makeStorageId_timeNextRun;
-import static smartloc.truckphone.unitTestTools.UnitTestUtils.prepTask;
-import static smartloc.truckphone.unitTestTools.UnitTestUtils.printCaseSeparator;
+import static smartloc.truckphone.utilsForUnitTests.unitTestTools.UnitTestUtils.prepTask;
+import static smartloc.truckphone.utilsForUnitTests.unitTestTools.UnitTestUtils.printCaseSeparator;
 
 
 public class TaskRunnerMeth_runAllTasks_Test extends UnitTestBase_TaskRunner {

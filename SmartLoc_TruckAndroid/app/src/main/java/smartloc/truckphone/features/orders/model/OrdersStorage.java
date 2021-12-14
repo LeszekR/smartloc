@@ -16,7 +16,7 @@ import smartloc.truckphone.exceptions.MException;
 import smartloc.truckphone.globals.components.model.StorageBase;
 import smartloc.truckphone.globals.components.model.JsonEntry;
 import smartloc.truckphone.main.controller.main.Main;
-import smartloc.truckphone.utils.debugTools.MyLog;
+import smartloc.truckphone.testTools.MyLog;
 
 @Singleton
 public class OrdersStorage extends StorageBase {

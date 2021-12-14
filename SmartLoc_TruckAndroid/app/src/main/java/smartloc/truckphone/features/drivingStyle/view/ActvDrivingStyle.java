@@ -4,7 +4,7 @@ import android.os.Bundle;
 
 import smartloc.truckphone.globals.components.activityComponents.BaseActivity;
 import smartloc.truckphone.R;
-import smartloc.truckphone.utils.debugTools.MyLog;
+import smartloc.truckphone.testTools.MyLog;
 
 //import smartloc.truckphone.R;
 

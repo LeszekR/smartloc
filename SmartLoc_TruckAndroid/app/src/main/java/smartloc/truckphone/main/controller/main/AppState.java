@@ -51,7 +51,7 @@ import smartloc.truckphone.main.view.ActvMain;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.ESendNowMode;
 import smartloc.truckphone.netGsmComm.model.SendStorage;
 import smartloc.truckphone.netGsmComm.model.packet.PacketToServer;
-import smartloc.truckphone.utils.debugTools.DebugSettings;
+import smartloc.truckphone.testTools.DebugSettings;
 
 import static smartloc.truckphone.globals.components.taskRunner.TaskRunnerStorage.makeStorageId_interval;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.FIREBASE_MISSING;

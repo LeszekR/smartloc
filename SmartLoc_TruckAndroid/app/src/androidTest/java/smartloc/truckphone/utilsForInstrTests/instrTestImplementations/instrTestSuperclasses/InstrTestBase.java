@@ -1,0 +1,111 @@
+package smartloc.truckphone.utilsForInstrTests.instrTestImplementations.instrTestSuperclasses;
+
+import org.junit.Before;
+import org.junit.FixMethodOrder;
+import org.junit.Rule;
+import org.junit.runners.MethodSorters;
+import org.mockito.ArgumentCaptor;
+
+import androidx.test.rule.ActivityTestRule;
+import smartloc.truckphone.features.tracking.controller.LocActivator;
+import smartloc.truckphone.features.tracking.controller.LocTracker;
+import smartloc.truckphone.features.tracking.model.LocStorage;
+import smartloc.truckphone.globals.dagger.AppGraph;
+import smartloc.truckphone.globals.utils.UtilsTime;
+import smartloc.truckphone.info.infoForPhoneUser.controller.Reminders;
+import smartloc.truckphone.info.infoForPhoneUser.view.dialogs.Dialogs;
+import smartloc.truckphone.info.infoForPhoneUser.view.notifications.Notifications;
+import smartloc.truckphone.info.infoForServer.EventReport;
+import smartloc.truckphone.main.controller.main.Main;
+import smartloc.truckphone.main.model.MainStorage;
+import smartloc.truckphone.main.model.ReqsStorage;
+import smartloc.truckphone.main.view.ActvMain;
+import smartloc.truckphone.utilsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestAppState;
+import smartloc.truckphone.utilsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestMain;
+import smartloc.truckphone.utilsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestMainLoop;
+import smartloc.truckphone.utilsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestProblemFixer;
+
+import static android.content.Context.MODE_PRIVATE;
+import static org.mockito.Mockito.reset;
+import static smartloc.truckphone.utilsForInstrTests.instrTestTools.InstrTestUtils.disableAnimationsOnEmulator;
+
+@FixMethodOrder(MethodSorters.NAME_ASCENDING)
+public class InstrTestBase {
+
+    protected final String TAG = getClass().getSimpleName();
+
+    protected AppGraph appGraph;
+    protected InstrTestMain mainSpy;
+    protected InstrTestAppState appStateSpy;
+    protected UtilsTime utilsTimeSpy;
+    protected InstrTestProblemFixer problemFixerSpy;
+    protected Dialogs dialogsSpy;
+    protected Notifications notificationsSpy;
+    protected EventReport eventReportSpy;
+    protected LocActivator locActivatorSpy;
+    protected LocTracker locTrackerSpy;
+    protected InstrTestMainLoop mainLoopSpy;
+//    protected MainLoop mainLoopSpy;
+    protected Reminders remindersSpy;
+
+    protected MainStorage mainStorage;
+    protected ReqsStorage reqsStorage;
+    protected LocStorage locStorage;
+
+    protected ArgumentCaptor<Integer> acInt = ArgumentCaptor.forClass(Integer.class);
+
+    @Rule
+    public ActivityTestRule<ActvMain> activityTestRule = new ActivityTestRule<ActvMain>(ActvMain.class, false, true) {
+        @Override
+        protected void beforeActivityLaunched() {
+            super.beforeActivityLaunched();
+        }
+    };
+
+    @Before
+    public void setUp() {
+////        grantPermissions(
+////                Manifest.permission.INTERNET,
+////                Manifest.permission.ACCESS_NETWORK_STATE, Manifest.permission.ACCESS_FINE_LOCATION,
+////                Manifest.permission.ACCESS_COARSE_LOCATION, Manifest.permission.READ_PHONE_STATE,
+////                Manifest.permission.READ_SMS, Manifest.permission.SEND_SMS, Manifest.permission.CAMERA,
+////                Manifest.permission.READ_EXTERNAL_STORAGE, Manifest.permission.WRITE_EXTERNAL_STORAGE);
+
+        disableAnimationsOnEmulator();
+        appGraph = ((InstrTestMain) Main.getMainContext()).appGraph;
+
+        mainSpy = (InstrTestMain) appGraph.main();
+        mainLoopSpy = (InstrTestMainLoop) appGraph.mainLoop();
+//        mainLoopSpy = appGraph.mainLoop();
+        appStateSpy = (InstrTestAppState) appGraph.appState();
+        utilsTimeSpy = appGraph.utilsTime();
+        problemFixerSpy = (InstrTestProblemFixer) appGraph.problemFixer();
+        eventReportSpy = appGraph.eventReport();
+        locActivatorSpy = appGraph.locActivator();
+        dialogsSpy = appGraph.dialogs();
+        notificationsSpy = appGraph.notifications();
+        locTrackerSpy = appGraph.locTracker();
+        remindersSpy = appGraph.reminders();
+
+        // real objects
+        mainStorage = appGraph.mainStorage();
+        reqsStorage = appGraph.reqsStorage();
+        locStorage = appGraph.locStorage();
+
+        // Mocks, Spies
+        reset(mainSpy, appStateSpy, problemFixerSpy, eventReportSpy, locActivatorSpy,
+                dialogsSpy, notificationsSpy, locTrackerSpy, mainLoopSpy, remindersSpy);
+
+        // Initialize clean app
+        mainLoopSpy.stopTaskLoop();
+        mainSpy.getSharedPreferences(locStorage.sharedPrefsId, MODE_PRIVATE).edit().clear().commit();
+        mainSpy.getSharedPreferences(reqsStorage.sharedPrefsId, MODE_PRIVATE).edit().clear().commit();
+
+        appStateSpy.killProblemsAll();
+        appGraph.debugSettings().doDebugInit();
+    }
+
+    protected String stringRes(int stringId) {
+        return mainSpy.getString(stringId);
+    }
+}

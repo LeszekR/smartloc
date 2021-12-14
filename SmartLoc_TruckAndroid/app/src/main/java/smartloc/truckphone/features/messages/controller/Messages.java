@@ -22,7 +22,7 @@ import smartloc.truckphone.globals.components.activityComponents.BaseActivity;
 import smartloc.truckphone.main.model.ReqsStorage;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerPositioned;
 import smartloc.truckphone.globals.utils.Util;
-import smartloc.truckphone.utils.debugTools.MyLog;
+import smartloc.truckphone.testTools.MyLog;
 
 @Singleton
 public class Messages {

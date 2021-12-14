@@ -11,7 +11,7 @@ import androidx.annotation.NonNull;
 import smartloc.truckphone.features.tracking.model.Position;
 import smartloc.truckphone.netGsmComm.model.packet.PacketFormat;
 import smartloc.truckphone.netGsmComm.model.packet.PacketToServer;
-import smartloc.truckphone.utils.debugTools.MyLog;
+import smartloc.truckphone.testTools.MyLog;
 
 
 /**

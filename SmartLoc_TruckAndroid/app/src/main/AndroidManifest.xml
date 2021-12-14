@@ -87,12 +87,12 @@
         <!--            android:launchMode="singleTask" />-->
 
         <activity
-            android:name="smartloc.truckphone.utils.debugTools.ActvDebug"
+            android:name=".testTools.ActvDebug"
             android:configChanges="orientation|screenSize" />
         <!--            android:launchMode="singleTask" />-->
 
         <activity
-            android:name="smartloc.truckphone.utils.debugTools.ActvLog"
+            android:name=".testTools.ActvLog"
             android:configChanges="orientation|screenSize" />
         <!--            android:launchMode="singleTask" />-->
 

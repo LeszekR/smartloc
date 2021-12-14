@@ -11,7 +11,7 @@ import smartloc.truckphone.globals.components.activityComponents.BaseActivity;
 import smartloc.truckphone.features.messages.controller.Messages;
 import smartloc.truckphone.main.controller.main.Main;
 import smartloc.truckphone.main.view.ActvMain;
-import smartloc.truckphone.utils.debugTools.MyLog;
+import smartloc.truckphone.testTools.MyLog;
 import smartloc.truckphone.globals.utils.Util;
 
 

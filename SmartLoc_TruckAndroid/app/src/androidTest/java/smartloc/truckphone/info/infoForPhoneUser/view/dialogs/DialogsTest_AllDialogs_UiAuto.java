@@ -11,8 +11,8 @@ import java.io.IOException;
 import androidx.test.uiautomator.UiObject;
 import androidx.test.uiautomator.UiObjectNotFoundException;
 import smartloc.truckphone.R;
-import smartloc.truckphone.instrTestImplementations.instrTestOverrideClasses.InstrTestDialogs;
-import smartloc.truckphone.instrTestImplementations.instrTestSuperclasses.BaseInstrTestUiAuto;
+import smartloc.truckphone.utilsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestDialogs;
+import smartloc.truckphone.utilsForInstrTests.instrTestImplementations.instrTestSuperclasses.InstrTestBaseUiAuto;
 
 import static org.junit.Assert.assertNotNull;
 import static org.mockito.ArgumentMatchers.any;
@@ -24,10 +24,10 @@ import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EPro
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.NETWORK_LONG_OFF;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.PERMISSIONS_ANY_OFF;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.PERMISSION_FILES_OFF;
-import static smartloc.truckphone.utils.InstrTestUtils.makeProblemArr;
-import static smartloc.truckphone.utils.InstrTestUtils.returnToApplicationFromRecent;
+import static smartloc.truckphone.utilsForInstrTests.instrTestTools.InstrTestUtils.makeProblemArr;
+import static smartloc.truckphone.utilsForInstrTests.instrTestTools.InstrTestUtils.returnToApplicationFromRecent;
 
-public class DialogsTest_AllDialogs_UiAuto extends BaseInstrTestUiAuto {
+public class DialogsTest_AllDialogs_UiAuto extends InstrTestBaseUiAuto {
 
     protected InstrTestDialogs dialogsSpy;
     private UiObject uiObject;

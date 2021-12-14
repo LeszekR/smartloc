@@ -4,10 +4,10 @@ import org.junit.Before;
 import org.junit.Test;
 
 import smartloc.truckphone.R;
-import smartloc.truckphone.instrTestImplementations.instrTestTools.SwitchState;
-import smartloc.truckphone.instrTestImplementations.instrTestSuperclasses.BaseInstrTestUiAuto;
+import smartloc.truckphone.utilsForInstrTests.instrTestTools.SwitchState;
+import smartloc.truckphone.utilsForInstrTests.instrTestImplementations.instrTestSuperclasses.InstrTestBaseUiAuto;
 
-public class ProblemFixer_Test extends BaseInstrTestUiAuto {
+public class ProblemFixer_Test extends InstrTestBaseUiAuto {
 
     @Before
     public void setUp() {

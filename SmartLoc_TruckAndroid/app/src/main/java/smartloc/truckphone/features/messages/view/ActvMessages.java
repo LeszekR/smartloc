@@ -38,7 +38,7 @@ import smartloc.truckphone.main.controller.main.Main;
 import smartloc.truckphone.main.view.ActvMain;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerPositioned;
 import smartloc.truckphone.R;
-import smartloc.truckphone.utils.debugTools.MyLog;
+import smartloc.truckphone.testTools.MyLog;
 
 // TODO 9: - add Dagger scope annotation here and to its dependencies
 public class ActvMessages extends ActvWebView {

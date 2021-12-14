@@ -12,8 +12,8 @@ import androidx.annotation.NonNull;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceiveRaw.RawReceiver;
 import smartloc.truckphone.globals.configuration.Config;
 import smartloc.truckphone.main.controller.main.Main;
-import smartloc.truckphone.utils.debugTools.DebugSettings;
-import smartloc.truckphone.utils.debugTools.MyLog;
+import smartloc.truckphone.testTools.DebugSettings;
+import smartloc.truckphone.testTools.MyLog;
 
 
 @Singleton

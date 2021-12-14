@@ -16,7 +16,7 @@ import smartloc.truckphone.netGsmComm.model.BinaryDataWrapper;
 import smartloc.truckphone.netGsmComm.model.packet.CompositePacketToServer;
 import smartloc.truckphone.netGsmComm.model.packet.PacketToServer;
 import smartloc.truckphone.netGsmComm.model.packet.PacketToServerUtil;
-import smartloc.truckphone.utils.debugTools.MyLog;
+import smartloc.truckphone.testTools.MyLog;
 
 import static smartloc.truckphone.globals.configuration.StringConstants.COMPOSITE_PACKET_KEY;
 import static smartloc.truckphone.globals.configuration.StringConstants.PASSWORD_KEY;

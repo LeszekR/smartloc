@@ -363,7 +363,6 @@ public abstract class TaskRunner<T> {
         // does not run if it is
         tasksToRun.clear();
 
-
         adjustEngineSpeedIfShould(false, null, timeNow);
     }
 

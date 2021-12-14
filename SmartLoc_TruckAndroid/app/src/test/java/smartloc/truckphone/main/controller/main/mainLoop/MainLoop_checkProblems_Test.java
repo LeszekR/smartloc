@@ -7,7 +7,7 @@ import org.junit.Test;
 import org.junit.runners.MethodSorters;
 
 import smartloc.truckphone.exceptions.MException;
-import smartloc.truckphone.unitTestTools.EUnitTestException;
+import smartloc.truckphone.utilsForUnitTests.unitTestTools.EUnitTestException;
 
 @FixMethodOrder(MethodSorters.NAME_ASCENDING)
 public class MainLoop_checkProblems_Test {

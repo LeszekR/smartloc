@@ -23,14 +23,14 @@ import androidx.test.uiautomator.UiObject2;
 import androidx.test.uiautomator.UiObjectNotFoundException;
 import androidx.test.uiautomator.UiSelector;
 import androidx.test.uiautomator.Until;
-import smartloc.truckphone.utils.InstrTestUtils;
+import smartloc.truckphone.utilsForInstrTests.instrTestTools.InstrTestUtils;
 
 import static androidx.test.platform.app.InstrumentationRegistry.getInstrumentation;
 import static org.hamcrest.Matchers.hasSize;
 import static org.junit.Assert.assertThat;
-import static smartloc.truckphone.utils.InstrTestUtils.PACKAGE_NAME;
-import static smartloc.truckphone.utils.InstrTestUtils.PREFERENCES_NAME;
-import static smartloc.truckphone.utils.InstrTestUtils.waitTime;
+import static smartloc.truckphone.utilsForInstrTests.instrTestTools.InstrTestUtils.PACKAGE_NAME;
+import static smartloc.truckphone.utilsForInstrTests.instrTestTools.InstrTestUtils.PREFERENCES_NAME;
+import static smartloc.truckphone.utilsForInstrTests.instrTestTools.InstrTestUtils.waitTime;
 
 
 /**

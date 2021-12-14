@@ -14,7 +14,7 @@ import smartloc.truckphone.globals.configuration.Config;
 import smartloc.truckphone.globals.utils.UtilsTime;
 import smartloc.truckphone.main.controller.main.Main;
 import smartloc.truckphone.main.controller.requirements.Permissions;
-import smartloc.truckphone.utils.debugTools.DebugSettings;
+import smartloc.truckphone.testTools.DebugSettings;
 
 /**
  * Retrieves location from Android and passes it immediately to {@link LocTracker} via

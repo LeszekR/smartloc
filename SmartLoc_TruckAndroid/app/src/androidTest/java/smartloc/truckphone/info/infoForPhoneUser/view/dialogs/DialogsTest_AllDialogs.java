@@ -15,7 +15,7 @@ import smartloc.truckphone.globals.configuration.Config;
 import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.truckphone.info.infoForServer.EEventReport;
 import smartloc.truckphone.main.controller.main.mainLoop.EMainTask;
-import smartloc.truckphone.instrTestImplementations.instrTestSuperclasses.BaseInstrTestDialogs;
+import smartloc.truckphone.utilsForInstrTests.instrTestImplementations.instrTestSuperclasses.InstrTestBase;
 import smartloc.truckphone.test_helpers.waiting_counters.WaitingThread;
 import smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils;
 
@@ -67,20 +67,20 @@ import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EPro
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.SIGNAL_LOST;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.SWITCH_TO_GPS;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.TRACKING_OFF;
-import static smartloc.truckphone.instrTestImplementations.instrTestTools.ColorMatcherBackground.matchesBackgroundColor;
-import static smartloc.truckphone.instrTestImplementations.instrTestTools.ColorMatcherText.withTextColor;
-import static smartloc.truckphone.utils.InstrTestUtils.isNotifShowing;
-import static smartloc.truckphone.utils.InstrTestUtils.isShowing;
-import static smartloc.truckphone.utils.InstrTestUtils.mainThread;
-import static smartloc.truckphone.utils.InstrTestUtils.makeProblemArr;
-import static smartloc.truckphone.utils.InstrTestUtils.selectSpinnerInDialog;
-import static smartloc.truckphone.utils.InstrTestUtils.setNumber;
-import static smartloc.truckphone.utils.InstrTestUtils.viewWithId;
-import static smartloc.truckphone.utils.InstrTestUtils.viewWithProblem;
-import static smartloc.truckphone.utils.InstrTestUtils.viewWithText;
-import static smartloc.truckphone.utils.InstrTestUtils.viewWithTextId;
+import static smartloc.truckphone.utilsForInstrTests.instrTestTools.ColorMatcherBackground.matchesBackgroundColor;
+import static smartloc.truckphone.utilsForInstrTests.instrTestTools.ColorMatcherText.withTextColor;
+import static smartloc.truckphone.utilsForInstrTests.instrTestTools.InstrTestUtils.isNotifShowing;
+import static smartloc.truckphone.utilsForInstrTests.instrTestTools.InstrTestUtils.isShowing;
+import static smartloc.truckphone.utilsForInstrTests.instrTestTools.InstrTestUtils.mainThread;
+import static smartloc.truckphone.utilsForInstrTests.instrTestTools.InstrTestUtils.makeProblemArr;
+import static smartloc.truckphone.utilsForInstrTests.instrTestTools.InstrTestUtils.selectSpinnerInDialog;
+import static smartloc.truckphone.utilsForInstrTests.instrTestTools.InstrTestUtils.setNumber;
+import static smartloc.truckphone.utilsForInstrTests.instrTestTools.InstrTestUtils.viewWithId;
+import static smartloc.truckphone.utilsForInstrTests.instrTestTools.InstrTestUtils.viewWithProblem;
+import static smartloc.truckphone.utilsForInstrTests.instrTestTools.InstrTestUtils.viewWithText;
+import static smartloc.truckphone.utilsForInstrTests.instrTestTools.InstrTestUtils.viewWithTextId;
 
-public class DialogsTest_AllDialogs extends BaseInstrTestDialogs {
+public class DialogsTest_AllDialogs extends InstrTestBase {
 
     @Test
     public void a03_androidDaggerMocking() {
@@ -97,8 +97,8 @@ public class DialogsTest_AllDialogs extends BaseInstrTestDialogs {
 
     @Test
     public void cantCopyFromUnreadOrd() {
-        String message = testMain.getString(R.string.dialog_info_cant_copy_unread_order);
-        String buttonText = testMain.getString(R.string.dialog_button_ok);
+        String message = mainSpy.getString(R.string.dialog_info_cant_copy_unread_order);
+        String buttonText = mainSpy.getString(R.string.dialog_button_ok);
 
         dialogsSpy.dlgCantCopyFromUnreadOrd();
 
@@ -109,8 +109,8 @@ public class DialogsTest_AllDialogs extends BaseInstrTestDialogs {
 
     @Test
     public void infoZeroCurrOrders() {
-        String message = testMain.getString(R.string.dialog_info_zero_curr_orders);
-        String buttonText = testMain.getString(R.string.dialog_button_ok);
+        String message = mainSpy.getString(R.string.dialog_info_zero_curr_orders);
+        String buttonText = mainSpy.getString(R.string.dialog_button_ok);
 
         dialogsSpy.infoZeroCurrOrders();
 
@@ -589,7 +589,7 @@ public class DialogsTest_AllDialogs extends BaseInstrTestDialogs {
         reqsStorage.setRodoAccepted(false);
         assertFalse(appStateSpy.isRodoAccepted());
 //        doNothing().when(testMain).exitWithLocationSave();
-        doNothing().when(testMain).exitNoLocationSave();
+        doNothing().when(mainSpy).exitNoLocationSave();
 
         dialogsSpy.askRodo();
 
@@ -598,7 +598,7 @@ public class DialogsTest_AllDialogs extends BaseInstrTestDialogs {
         viewWithTextId(R.string.rodo_reject_button_text).perform(click());
         viewWithTextId(R.string.rodo_dialog_message).check(doesNotExist());
         assertFalse(appStateSpy.isRodoAccepted());
-        verify(testMain, times(1)).exitNoLocationSave();
+        verify(mainSpy, times(1)).exitNoLocationSave();
     }
 
     @Test
@@ -611,7 +611,7 @@ public class DialogsTest_AllDialogs extends BaseInstrTestDialogs {
         // TODO 9: test askPhoneNo and other dialogs in UiAutomator for situation when some external
         //  action pushed SmartLoc to background - what happens when it comes back to front (sms,
         //  phone call, switching to other app, locking the phone, etc)
-        doNothing().when(testMain).exitNoLocationSave();
+        doNothing().when(mainSpy).exitNoLocationSave();
 
         // clear saved dialog state from prev tests
         dialogsSpy.askPhoneNo();
@@ -629,7 +629,7 @@ public class DialogsTest_AllDialogs extends BaseInstrTestDialogs {
 
         viewWithTextId(R.string.dialog_button_quit_smartloc).perform(click());
         assertNull(reqsStorage.getPhoneNo());
-        verify(testMain, times(2)).exitNoLocationSave();
+        verify(mainSpy, times(2)).exitNoLocationSave();
         viewWithTextId(R.string.dialog_phone_first_declare).check(doesNotExist());
 
 
@@ -676,11 +676,11 @@ public class DialogsTest_AllDialogs extends BaseInstrTestDialogs {
         // cancel before saving phone
         // - nothing is saved
         // - app is exited
-        doNothing().when(testMain).exitNoLocationSave();
+        doNothing().when(mainSpy).exitNoLocationSave();
         countryName = "UA";
         selectSpinnerInDialog(R.id.phone_country_code_spinner, countryName);
         viewWithTextId(R.string.dialog_button_quit_smartloc).perform(click());
-        verify(testMain, times(3)).exitNoLocationSave();
+        verify(mainSpy, times(3)).exitNoLocationSave();
         viewWithTextId(R.string.dialog_phone_change).check(doesNotExist());
         assertNull(dialogsSpy.getDialogShowingNow());
         assertNull(reqsStorage.getPhoneCountryName());
@@ -828,36 +828,36 @@ public class DialogsTest_AllDialogs extends BaseInstrTestDialogs {
 
     @Test
     public void askDoExit() {
-        doNothing().when(testMain).exitWithLocationSave();
+        doNothing().when(mainSpy).exitWithLocationSave();
 
         // Cancel
         dialogsSpy.dlgAskDoExit();
         viewWithTextId(R.string.dialog_quit).check(matches(isDisplayed()));
         viewWithTextId(R.string.dialog_button_quit_smartloc).check(matches(isDisplayed()));
         viewWithTextId(R.string.dialog_button_dont_quit).perform(click());
-        verify(testMain, never()).exitWithLocationSave();
+        verify(mainSpy, never()).exitWithLocationSave();
 
         // Quit
         dialogsSpy.dlgAskDoExit();
         viewWithTextId(R.string.dialog_button_quit_smartloc).perform(click());
-        verify(testMain, times(1)).exitWithLocationSave();
+        verify(mainSpy, times(1)).exitWithLocationSave();
     }
 
     @Test
     public void askDoNotExit() {
-        doNothing().when(testMain).exitWithLocationSave();
+        doNothing().when(mainSpy).exitWithLocationSave();
 
         // Cancel
         dialogsSpy.dlgAskDoNotExit();
         viewWithTextId(R.string.dialog_really_quit).check(matches(isDisplayed()));
         viewWithTextId(R.string.dialog_button_quit_smartloc).check(matches(isDisplayed()));
         viewWithTextId(R.string.dialog_button_dont_quit).perform(click());
-        verify(testMain, never()).exitWithLocationSave();
+        verify(mainSpy, never()).exitWithLocationSave();
 
         // Quit
         dialogsSpy.dlgAskDoNotExit();
         viewWithTextId(R.string.dialog_button_quit_smartloc).perform(click());
-        verify(testMain, times(1)).exitWithLocationSave();
+        verify(mainSpy, times(1)).exitWithLocationSave();
     }
 
 

@@ -15,7 +15,7 @@ import smartloc.truckphone.features.orders.model.Order;
 import smartloc.truckphone.main.controller.main.Main;
 import smartloc.truckphone.main.view.ActvMain;
 import smartloc.truckphone.globals.utils.Util;
-import smartloc.truckphone.utils.debugTools.MyLog;
+import smartloc.truckphone.testTools.MyLog;
 
 
 // TODO 9: - add Dagger scope annotation here and to its dependencies

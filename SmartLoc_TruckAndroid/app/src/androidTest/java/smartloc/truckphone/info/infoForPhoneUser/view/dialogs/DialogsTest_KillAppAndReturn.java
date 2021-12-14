@@ -5,16 +5,16 @@ import org.junit.Test;
 
 import smartloc.truckphone.R;
 import smartloc.truckphone.exceptions.MException;
-import smartloc.truckphone.instrTestImplementations.instrTestSuperclasses.BaseInstrTestUiAuto_AppLaunched;
-import smartloc.truckphone.utils.EInstrTestException;
+import smartloc.truckphone.utilsForInstrTests.instrTestImplementations.instrTestSuperclasses.InstrTestBaseUiAuto_AppLaunched;
+import smartloc.truckphone.utilsForInstrTests.instrTestTools.EInstrTestException;
 
-import static smartloc.truckphone.utils.InstrTestUtils.isShowing;
-import static smartloc.truckphone.utils.InstrTestUtils.killApp;
-import static smartloc.truckphone.utils.InstrTestUtils.returnToApplicationFromRecent;
-import static smartloc.truckphone.utils.InstrTestUtils.viewWithTextId;
+import static smartloc.truckphone.utilsForInstrTests.instrTestTools.InstrTestUtils.isShowing;
+import static smartloc.truckphone.utilsForInstrTests.instrTestTools.InstrTestUtils.killApp;
+import static smartloc.truckphone.utilsForInstrTests.instrTestTools.InstrTestUtils.returnToApplicationFromRecent;
+import static smartloc.truckphone.utilsForInstrTests.instrTestTools.InstrTestUtils.viewWithTextId;
 
 @Ignore("Can't kill app in mid-test - test framework crashes then")
-public class DialogsTest_KillAppAndReturn extends BaseInstrTestUiAuto_AppLaunched {
+public class DialogsTest_KillAppAndReturn extends InstrTestBaseUiAuto_AppLaunched {
 
     // ALL TESTS HERE ARE REPLACED WITH ActvDebug - button: restoreDialogsAfterAppKilled
     // there you can manually test killing the app and restoring dialogs

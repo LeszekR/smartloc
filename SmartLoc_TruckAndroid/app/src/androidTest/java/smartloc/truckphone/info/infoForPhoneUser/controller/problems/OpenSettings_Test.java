@@ -9,10 +9,10 @@ import androidx.test.uiautomator.UiSelector;
 import androidx.test.uiautomator.Until;
 import smartloc.truckphone.globals.utils.EPhoneSettings;
 import smartloc.truckphone.globals.utils.Util;
-import smartloc.truckphone.instrTestImplementations.instrTestSuperclasses.BaseInstrTestUiAuto_AppLaunched;
+import smartloc.truckphone.utilsForInstrTests.instrTestImplementations.instrTestSuperclasses.InstrTestBaseUiAuto_AppLaunched;
 
 import static org.junit.Assert.assertNotNull;
-import static smartloc.truckphone.utils.InstrTestUtils.waitTime;
+import static smartloc.truckphone.utilsForInstrTests.instrTestTools.InstrTestUtils.waitTime;
 
 /**
  * This class contains methods that test opening various device settings
@@ -20,7 +20,7 @@ import static smartloc.truckphone.utils.InstrTestUtils.waitTime;
  * @author Dominik Kreński
  * @since 06/02/2020
  */
-public class OpenSettings_Test extends BaseInstrTestUiAuto_AppLaunched {
+public class OpenSettings_Test extends InstrTestBaseUiAuto_AppLaunched {
 
     Util util;
 

@@ -13,17 +13,17 @@ import smartloc.truckphone.features.messages.view.ActvMessagesQuick;
 import smartloc.truckphone.features.orders.view.ActvOrderCurrent;
 import smartloc.truckphone.features.orders.view.ActvOrdersAll;
 import smartloc.truckphone.main.view.ActvMain;
-import smartloc.truckphone.instrTestImplementations.instrTestSuperclasses.BaseInstrTestUiAuto_AppLaunched;
+import smartloc.truckphone.utilsForInstrTests.instrTestImplementations.instrTestSuperclasses.InstrTestBaseUiAuto_AppLaunched;
 
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
-import static smartloc.truckphone.utils.InstrTestUtils.waitTime;
+import static smartloc.truckphone.utilsForInstrTests.instrTestTools.InstrTestUtils.waitTime;
 
 /**
  * @author Dominik Kreński (adjusted: LR)
  */
-public class VisibilityCheckerTest extends BaseInstrTestUiAuto_AppLaunched {
+public class VisibilityCheckerTest extends InstrTestBaseUiAuto_AppLaunched {
 
     private VisibilityChecker visibilityChecker;
     @Before

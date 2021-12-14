@@ -9,7 +9,7 @@ import lombok.Setter;
 import smartloc.truckphone.globals.utils.UtilsTime;
 import smartloc.truckphone.main.model.ReqsStorage;
 import smartloc.truckphone.R;
-import smartloc.truckphone.utils.debugTools.DebugSettings;
+import smartloc.truckphone.testTools.DebugSettings;
 
 public class DialogFrag_Problems_ServerStatus extends DialogFrag_Problems {
 
