@@ -75,7 +75,7 @@ public class InstrTestBaseUiAuto {
     public void setUp() {
         InstrTestUtils.disableAnimationsOnEmulator();
 
-        grantPermissions(
+        InstrTestUtils.grantPermissions(
                 Manifest.permission.INTERNET,
                 Manifest.permission.ACCESS_NETWORK_STATE, Manifest.permission.ACCESS_FINE_LOCATION,
                 Manifest.permission.ACCESS_COARSE_LOCATION, Manifest.permission.READ_PHONE_STATE,
@@ -213,19 +213,6 @@ public class InstrTestBaseUiAuto {
         returnToApplicationFromRecent(device);
         device.wait(Until.hasObject(By.res(PACKAGE_NAME)), waitTime());
         int i = 0;
-    }
-
-    protected void permissionGrant(@NotNull String permission) {
-        InstrTestUtils.adbExec("pm", "grant", PACKAGE_NAME, permission);
-    }
-
-    protected void permissionRevoke(@NotNull String permission) {
-        InstrTestUtils.adbExec("pm", "revoke", PACKAGE_NAME, permission);
-    }
-
-    private void grantPermissions(@NotNull String... permissions) {
-        for (String permission : permissions)
-            permissionGrant(permission);
     }
 
 

@@ -7,6 +7,7 @@ import org.junit.runners.MethodSorters;
 import org.mockito.ArgumentCaptor;
 
 import androidx.test.rule.ActivityTestRule;
+import androidx.test.rule.GrantPermissionRule;
 import smartloc.truckphone.features.tracking.controller.LocActivator;
 import smartloc.truckphone.features.tracking.controller.LocTracker;
 import smartloc.truckphone.features.tracking.model.LocStorage;
@@ -17,6 +18,7 @@ import smartloc.truckphone.info.infoForPhoneUser.view.dialogs.Dialogs;
 import smartloc.truckphone.info.infoForPhoneUser.view.notifications.Notifications;
 import smartloc.truckphone.info.infoForServer.EventReport;
 import smartloc.truckphone.main.controller.main.Main;
+import smartloc.truckphone.main.controller.requirements.Permissions;
 import smartloc.truckphone.main.model.MainStorage;
 import smartloc.truckphone.main.model.ReqsStorage;
 import smartloc.truckphone.main.view.ActvMain;
@@ -55,21 +57,19 @@ public class InstrTestBase {
     protected ArgumentCaptor<Integer> acInt = ArgumentCaptor.forClass(Integer.class);
 
     @Rule
+    public GrantPermissionRule runtimePermissionsRule = GrantPermissionRule.grant(Permissions.TEST_PERMISSIONS_ALL);
+
+    @Rule
     public ActivityTestRule<ActvMain> activityTestRule = new ActivityTestRule<ActvMain>(ActvMain.class, false, true) {
-        @Override
-        protected void beforeActivityLaunched() {
-            super.beforeActivityLaunched();
-        }
+//        @Override
+//        protected void beforeActivityLaunched() {
+//            super.beforeActivityLaunched();
+//        }
     };
 
     @Before
     public void setUp() {
-////        grantPermissions(
-////                Manifest.permission.INTERNET,
-////                Manifest.permission.ACCESS_NETWORK_STATE, Manifest.permission.ACCESS_FINE_LOCATION,
-////                Manifest.permission.ACCESS_COARSE_LOCATION, Manifest.permission.READ_PHONE_STATE,
-////                Manifest.permission.READ_SMS, Manifest.permission.SEND_SMS, Manifest.permission.CAMERA,
-////                Manifest.permission.READ_EXTERNAL_STORAGE, Manifest.permission.WRITE_EXTERNAL_STORAGE);
+//        InstrTestUtils.grantPermissions(Permissions.TEST_PERMISSIONS_ALL);
 
         disableAnimationsOnEmulator();
         appGraph = ((InstrTestMain) Main.getMainContext()).appGraph;

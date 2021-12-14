@@ -51,6 +51,10 @@ public class LocTracker_OtherMethods_Test extends UnitTestBase_LocTracker {
         final Position position = new Position("155", Double.toString(alt), Double.toString(lat));
 
         when(utilsTimeMock.nowMillis()).thenReturn(500L);
+//        ArgumentCaptor<IELoopTask> captor = ArgumentCaptor.forClass(IELoopTask.class);
+//        doNothing().when(mainLoopMock).disableTask(captor.capture());
+//        doNothing().when(mainLoopMock).disableTask(isA(IELoopTask.class));
+//        doNothing().when(mainLoopMock).disableTask(EMainTask.RELEASE_PACKETS_IF_TIMEOUT_EXPIRED);
 
         // only save position
         prepTask(fConfig, true, 0, savePositions);

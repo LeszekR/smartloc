@@ -71,7 +71,6 @@ public class LocTracker_StartStopSpeed_Test extends InstrTestBase_LocTracker {
 
         locTrackerSpy.enableTaskRepsUnlimited(ELocTask.SAVE_POSITION, true, true);
 
-//        shadowLocationManager.simulateLocation(location(LocationManager.GPS_PROVIDER, 1.1, 3.3));
         // ...........
         joinWaitingThread(waitingThread_A);
         // then

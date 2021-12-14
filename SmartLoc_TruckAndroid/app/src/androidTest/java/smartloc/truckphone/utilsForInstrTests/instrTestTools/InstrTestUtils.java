@@ -262,6 +262,19 @@ public class InstrTestUtils {
         return false;
     }
 
+    public static void permissionGrant(@NotNull String permission) {
+        adbExec("pm", "grant", PACKAGE_NAME, permission);
+    }
+
+    protected static void permissionRevoke(@NotNull String permission) {
+        adbExec("pm", "revoke", PACKAGE_NAME, permission);
+    }
+
+    public static void grantPermissions(@NotNull String... permissions) {
+        for (String permission : permissions)
+            permissionGrant(permission);
+    }
+
     public enum ProblemTextType {DIALOG, PROBLEM_LIST, NOTIF}
 
     @NotNull
