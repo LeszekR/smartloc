@@ -10,7 +10,7 @@ import java.util.Timer;
 import lombok.Setter;
 import smartloc.truckphone.exceptions.EProdException;
 import smartloc.truckphone.exceptions.MException;
-import smartloc.truckphone.features.tracking.controller.locProvider.LocProvider;
+import smartloc.truckphone.features.tracking.controller.locReceiver.LocReceiver;
 import smartloc.truckphone.globals.components.model.ProblemArr;
 import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
 
@@ -59,7 +59,7 @@ public abstract class TaskRunnerEngine<T> {
      * <tt>{@link ProblemArr}</tt> of identified <tt>{@link EProblem}</tt> must be passed to both
      * <tt>startLoop()</tt> and <tt>restartLoop()</tt> for the implementation to decide wheteher to start
      * or not since implementation may have its own options for different sets of <tt>{@link EProblem}</tt>.
-     * <br><br>(Exaple:  <tt>{@link LocProvider}</tt> with two sources of <tt>Location</tt>
+     * <br><br>(Exaple:  <tt>{@link LocReceiver}</tt> with two sources of <tt>Location</tt>
      * to be used depending on <tt>problems</tt> contents.)
      *
      * @param problems <tt>ArrayList</tt> of {@link EProblem}

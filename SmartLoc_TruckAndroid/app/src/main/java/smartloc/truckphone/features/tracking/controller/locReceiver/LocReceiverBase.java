@@ -1,4 +1,4 @@
-package smartloc.truckphone.features.tracking.controller.locProvider;
+package smartloc.truckphone.features.tracking.controller.locReceiver;
 
 import android.location.Location;
 import android.location.LocationListener;
@@ -18,10 +18,10 @@ import smartloc.truckphone.testTools.DebugSettings;
 
 /**
  * Retrieves location from Android and passes it immediately to {@link LocTracker} via
- * <tt>{@link LocProvider}</tt> in its <tt>{@link smartloc.truckphone.globals.components.taskRunner.TaskRunnerEngine#runListenerTasks(Object)}}</tt>.
+ * <tt>{@link LocReceiver}</tt> in its <tt>{@link smartloc.truckphone.globals.components.taskRunner.TaskRunnerEngine#runListenerTasks(Object)}}</tt>.
  * <br><br>Must be implemented with the use of Android <tt>{@link LocationManager}</tt>.
  */
-abstract class LocProviderBase implements LocationListener {
+abstract class LocReceiverBase implements LocationListener {
 
     protected Main main;
     protected Config config;
@@ -30,7 +30,7 @@ abstract class LocProviderBase implements LocationListener {
     private final LocationManager locationManager;
     private final DebugSettings debugSettings;
 
-    @Setter private LocProvider locProvider;
+    @Setter private LocReceiver locReceiver;
 
     private final String providerType;
 
@@ -49,7 +49,7 @@ abstract class LocProviderBase implements LocationListener {
 
     // CONSTRUCTOR
     //==============================================================================================
-    LocProviderBase(
+    LocReceiverBase(
             @NonNull Main main,
             @NonNull Config config,
             @NonNull UtilsTime utilsTime,
@@ -115,14 +115,14 @@ abstract class LocProviderBase implements LocationListener {
     //==============================================================================================
     /**
      * Android interface intended to implement app reaction to the phone location change. <p>
-     * It keeps {@link LocProviderBase#lastLocation} constantly updated to the newest
+     * It keeps {@link LocReceiverBase#lastLocation} constantly updated to the newest
      * location calculated by Android.
      */
     @Override
     public void onLocationChanged(Location location) {
         lastLocation = location;
-        assert locProvider != null;
-        locProvider.runLocTrackerTasks(location);
+        assert locReceiver != null;
+        locReceiver.runLocTrackerTasks(location);
     }
 
     @Override

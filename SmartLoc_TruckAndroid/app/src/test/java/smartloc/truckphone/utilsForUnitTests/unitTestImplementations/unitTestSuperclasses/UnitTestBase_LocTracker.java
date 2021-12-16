@@ -13,7 +13,7 @@ import org.robolectric.RobolectricTestRunner;
 
 import androidx.test.core.app.ApplicationProvider;
 import smartloc.truckphone.features.tracking.controller.ELocTask;
-import smartloc.truckphone.features.tracking.controller.locProvider.LocProvider;
+import smartloc.truckphone.features.tracking.controller.locReceiver.LocReceiver;
 import smartloc.truckphone.features.tracking.model.LocStorage;
 import smartloc.truckphone.features.tracking.model.PositionFactory;
 import smartloc.truckphone.globals.components.taskRunner.LoopTask;
@@ -44,7 +44,7 @@ public class UnitTestBase_LocTracker {
 
     @Mock protected UtilsTime utilsTimeMock;
     @Mock protected AppState appStateMock;
-    @Mock protected LocProvider locProviderSpy;
+    @Mock protected LocReceiver locReceiverSpy;
     @Mock protected SchedulerMailbox schedulerMailboxMock;
     @Mock protected SchedulerPositionedWaitingRoom waitingRoomMock;
     @Mock protected Info infoMock;
@@ -65,7 +65,7 @@ public class UnitTestBase_LocTracker {
                 utilsTimeMock,
                 appStateMock,
                 fLocStorage,
-                locProviderSpy,
+                locReceiverSpy,
                 positionFactorySpy,
                 schedulerMailboxMock,
                 waitingRoomMock,
@@ -80,7 +80,7 @@ public class UnitTestBase_LocTracker {
         releasePacketsWaiting = testLocTracker.getTask(ELocTask.RELEASE_PACKETS_WAITING_FOR_POSITION);
 
         // uncomment if spy is needed
-//        locProviderMock.setListener(locTrackerSpy);
+//        locReceiverMock.setListener(locTrackerSpy);
     }
 
     @After

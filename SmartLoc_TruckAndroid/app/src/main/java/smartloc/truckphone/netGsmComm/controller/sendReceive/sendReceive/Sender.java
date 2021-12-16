@@ -95,7 +95,7 @@ public class Sender implements ILoopTaskSuccessChecker {
 
     /**
      * Tries to send all packets recorded in SharedPreferences, which ar not yet being sent.
-     * First will try to send them via locProviderNet, if that fails - via sms.
+     * First will try to send them via locReceiverNet, if that fails - via sms.
      */
     public void trySendScheduledPackets() {
 
@@ -139,7 +139,7 @@ public class Sender implements ILoopTaskSuccessChecker {
 
 
         // ---SMS---
-        // Sending via locProviderNet will have removed all successfully sent packets,
+        // Sending via locReceiverNet will have removed all successfully sent packets,
         // hence we need to get new packetsToSend and check if there are any left.
         // See : RawSenderHttp.handleAsyncHttpRequestResponse()
         packetsToSend = sendStorage.getPacketsToSend();

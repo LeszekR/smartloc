@@ -1,4 +1,4 @@
-package smartloc.truckphone.features.tracking.controller.locProvider;
+package smartloc.truckphone.features.tracking.controller.locReceiver;
 
 import android.location.LocationManager;
 
@@ -12,9 +12,9 @@ import smartloc.truckphone.main.controller.requirements.Permissions;
 import smartloc.truckphone.testTools.DebugSettings;
 
 @Singleton
-public class LocProviderNet extends LocProviderBase {
+public class LocReceiverGps extends LocReceiverBase {
 
-    public LocProviderNet(
+    public LocReceiverGps(
             @NonNull Main main,
             @NonNull Config config,
             @NonNull UtilsTime utilsTime,
@@ -28,14 +28,12 @@ public class LocProviderNet extends LocProviderBase {
                 utilsTime,
                 permissions,
                 locationManager,
-                LocationManager.NETWORK_PROVIDER, debugSettings);
+                LocationManager.GPS_PROVIDER,
+                debugSettings);
     }
 
     @Override
     protected boolean checkPermission() {
-        // TODO 9: when implementation of AppState and Permissions is finished then verify and adjust
-        //  or maybe even remove this call to make it as small as necessary for compiler to
-        //  accept in startTracking()
-        return permissions.hasNetLocationPermission();
+        return permissions.hasGpsPermissions();
     }
 }

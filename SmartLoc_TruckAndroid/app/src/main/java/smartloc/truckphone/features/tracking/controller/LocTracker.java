@@ -9,7 +9,7 @@ import javax.inject.Singleton;
 import androidx.annotation.NonNull;
 import lombok.Setter;
 import smartloc.truckphone.R;
-import smartloc.truckphone.features.tracking.controller.locProvider.LocProvider;
+import smartloc.truckphone.features.tracking.controller.locReceiver.LocReceiver;
 import smartloc.truckphone.features.tracking.model.LocStorage;
 import smartloc.truckphone.features.tracking.model.Position;
 import smartloc.truckphone.features.tracking.model.PositionFactory;
@@ -58,7 +58,7 @@ public class LocTracker extends TaskRunner<Location> {
 
     private final AppState appState;
     private final LocStorage locStorage;
-    private final LocProvider locProvider;
+    private final LocReceiver locReceiver;
     private final PositionFactory positionFactory;
     private final SchedulerMailbox schedulerMailbox;
     private final SchedulerPositionedWaitingRoom waitingRoom;
@@ -78,16 +78,16 @@ public class LocTracker extends TaskRunner<Location> {
             @NotNull UtilsTime utilsTime,
             @NonNull AppState appState,
             @NonNull LocStorage locStorage,
-            @NonNull LocProvider locProvider,
+            @NonNull LocReceiver locReceiver,
             @NonNull PositionFactory positionFactory,
             @NonNull SchedulerMailbox schedulerMailbox,
             @NonNull SchedulerPositionedWaitingRoom waitingRoom,
             @NonNull Info info) {
 
-        super(config, locStorage, utilsTime, locProvider, waitingRoom);
+        super(config, locStorage, utilsTime, locReceiver, waitingRoom);
 
         this.appState = appState;
-        this.locProvider = locProvider;
+        this.locReceiver = locReceiver;
         this.locStorage = locStorage;
         this.schedulerMailbox = schedulerMailbox;
         this.positionFactory = positionFactory;
@@ -96,8 +96,8 @@ public class LocTracker extends TaskRunner<Location> {
 
         isInputNullable = true;
 
-        // Circular dependency for LocProvider to call runAllTasks(location) callback here
-        locProvider.setListener(this);
+        // Circular dependency for LocReceiver to call runAllTasks(location) callback here
+        locReceiver.setListener(this);
     }
 
 
@@ -173,7 +173,7 @@ public class LocTracker extends TaskRunner<Location> {
      */
     private void releaseWaitingPackets() {
         // The following line must NOT be moved to LocTracker since this method
-        // is called asynchronously as callback to onLocationChanged from LocProvider.
+        // is called asynchronously as callback to onLocationChanged from LocReceiver.
         // We can stop waiting for location only after releasing packets, what happens here and
         // is not controlled by LocTracker.
         mainLoop.disableTask(RELEASE_PACKETS_IF_TIMEOUT_EXPIRED);
@@ -190,10 +190,10 @@ public class LocTracker extends TaskRunner<Location> {
      * <p><br>
      * <ul><li>
      * If has no fresh <tt>Location</tt> but can get one now:
-     * <br>1. enables <tt>RELEASE_PACKETS_WAITING_FOR_POSITION</tt> task (this speeds up <tt>LocProvider</tt> to get the new location as soon as possible),
+     * <br>1. enables <tt>RELEASE_PACKETS_WAITING_FOR_POSITION</tt> task (this speeds up <tt>LocReceiver</tt> to get the new location as soon as possible),
      * <br>2. enables <tt>MainLoop.RELEASE_PACKETS_IF_TIMEOUT_EXPIRED</tt> task as safety-timeout
      * (read on below for explanation)
-     * <br>3. the moment fresh <tt>Location</tt> is delivered by the <tt>{@link LocProvider}</tt> calls
+     * <br>3. the moment fresh <tt>Location</tt> is delivered by the <tt>{@link LocReceiver}</tt> calls
      * <tt>runAllTasks</tt> => which will call <tt>RELEASE_PACKETS_WAITING_FOR_POSITION.callback</tt>
      * => which will set <tt>{@link Location}</tt> in every <tt>{@link PacketToServer}</tt> waiting in
      * <tt>{@link SchedulerPositionedWaitingRoom}</tt> for fresh location and then call <tt>{@link Sender}</tt>
@@ -216,8 +216,8 @@ public class LocTracker extends TaskRunner<Location> {
      * <br>2. if by the time the timeout expired it has not been disabled then it calls once
      * <tt>LocTracker.RELEASE_PACKETS_WAITING_FOR_POSITION.callback</tt>
      * <br>3. now all packets waiting for location get released - either with last location (if fresh
-     * enough can be provided by {@link LocProvider}) or with null location.
-     * <br>This is a safety-valve for cases when <tt>LocProvider</tt>, who should call
+     * enough can be provided by {@link LocReceiver}) or with null location.
+     * <br>This is a safety-valve for cases when <tt>LocReceiver</tt>, who should call
      * {@link LocTracker#releaseWaitingPackets()} fails to do so for any reason.
      */
     public void releasePacketsWaitingForPosition() {
@@ -228,12 +228,12 @@ public class LocTracker extends TaskRunner<Location> {
         //    It starts waiting 30s (or whatever is set in Config.INTERVAL_TIMEOUT_WAIT_FOR_LOCATION).
         //    When this timeout expires and we did not get new location- we will run the task
         //    with null location (look above).
-        //    This is for cases when before location is provided (asynchronously, by LocProvider)
+        //    This is for cases when before location is provided (asynchronously, by LocReceiver)
         //    it became blocked by some problem (like GPS switch-off or whatever). This way
         //    we guarantee MainLoop will repeat call to releasePacketsWaitingForPosition after timeout.
         //    If location comes before timeout then MainLoop.RELEASE_PACKETS_IF_TIMEOUT_EXPIRED
         //    will be turned off in repeatReleaseIfTimeout(false) - see the following code.
-        if (locProvider.isLocatingAvailable(checkProblems())) {
+        if (locReceiver.isLocatingAvailable(checkProblems())) {
             enableTaskSingleRun(ELocTask.RELEASE_PACKETS_WAITING_FOR_POSITION, false, false);
             mainLoop.enableTaskSingleRun(RELEASE_PACKETS_IF_TIMEOUT_EXPIRED, false, false);
         }
@@ -241,8 +241,8 @@ public class LocTracker extends TaskRunner<Location> {
         // We have fresh location. We:
         // - use it and do not speed-up LocTracker (saving resources).
         // - turn off MainLoop.RELEASE_PACKETS_IF_TIMEOUT_EXPIRED()
-        else if (locProvider.getLastGoodLocation() != null) {
-            runTask(ELocTask.RELEASE_PACKETS_WAITING_FOR_POSITION, locProvider.getLastGoodLocation());
+        else if (locReceiver.getLastGoodLocation() != null) {
+            runTask(ELocTask.RELEASE_PACKETS_WAITING_FOR_POSITION, locReceiver.getLastGoodLocation());
         }
 
         // No fresh location and we can't get one at the moment, we have waited full timeout

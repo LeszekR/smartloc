@@ -169,9 +169,9 @@ public class MainLoop extends TaskRunner<Void> {
         // RELEASE PACKETS WAITING FOR POSITION IN SCHEDULER-POSITIONED-WAITING-ROOM
         // ...........................................................................
         // This task's sole purpose is to repeat once LocTracker.releasePacketsWaitingForPosition
-        // in case for any reason LocProvider failed to call LocTracker.releasePacketsWaitingForPosition
+        // in case for any reason LocReceiver failed to call LocTracker.releasePacketsWaitingForPosition
         // (via TaskRunner.runAllTasks) after ELocTask.RELEASE_PACKETS_WAITING_FOR_POSITION was activated.
-        // This task speeds-up LocProvider and asynchronously waits for it to call
+        // This task speeds-up LocReceiver and asynchronously waits for it to call
         // LocTracker.releasePacketsWaitingForPosition. This being asynchronous is the reason
         // for us to make sure we never wait indefinitely for the call. To avoid it here we
         // create single-run task which will fire in case timeout expired and this way by force

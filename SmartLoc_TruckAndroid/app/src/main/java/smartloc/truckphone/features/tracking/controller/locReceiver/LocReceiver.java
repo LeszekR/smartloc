@@ -1,4 +1,4 @@
-package smartloc.truckphone.features.tracking.controller.locProvider;
+package smartloc.truckphone.features.tracking.controller.locReceiver;
 
 import android.location.Location;
 
@@ -14,34 +14,35 @@ import smartloc.truckphone.main.controller.main.AppState;
 
 
 @Singleton
-public class LocProvider extends TaskRunnerEngine<Location> {
+public class LocReceiver extends TaskRunnerEngine<Location> {
 
     private final String TAG = getClass().getSimpleName();
 
     private final Config config;
     private final AppState appState;
-    private final LocProviderGps locProviderGps;
-    private final LocProviderNet locProviderNet;
+    private final LocReceiverGps locReceiverGps;
+    private final LocReceiverNet locReceiverNet;
     private final UtilsTime utilsTime;
 
+    // TODO 2: possibly use more providers  https://learntutorials.net/pl/android/topic/1837/lokalizacja
 
-    public LocProvider(
+    public LocReceiver(
             @NonNull Config config,
             @NonNull AppState appState,
-            @NonNull LocProviderGps locProviderGps,
-            @NonNull LocProviderNet locProviderNet,
+            @NonNull LocReceiverGps locReceiverGps,
+            @NonNull LocReceiverNet locReceiverNet,
             @NonNull UtilsTime utilsTime) {
 
         this.config = config;
         this.appState = appState;
-        this.locProviderGps = locProviderGps;
-        this.locProviderNet = locProviderNet;
+        this.locReceiverGps = locReceiverGps;
+        this.locReceiverNet = locReceiverNet;
         this.utilsTime = utilsTime;
 
         // Circular dependencies
-        // For LocProviderGps and LocProviderNet to call runLocTrackerTasks(location) callback here
-        this.locProviderGps.setLocProvider(this);
-        this.locProviderNet.setLocProvider(this);
+        // For LocReceiverGps and LocReceiverNet to call runLocTrackerTasks(location) callback here
+        this.locReceiverGps.setLocReceiver(this);
+        this.locReceiverNet.setLocReceiver(this);
     }
 
     // TASK_RUNNER_ENGINE
@@ -49,36 +50,36 @@ public class LocProvider extends TaskRunnerEngine<Location> {
     @Override
     public void startLoop(@Nullable ProblemArr problems, long interval) {
         if (isGpsLocatingAvailable(problems)) {
-            locProviderNet.stopTracking();
+            locReceiverNet.stopTracking();
 
-            if (!locProviderGps.isRunning())
-                locProviderGps.startTracking(interval);
-            else if (locProviderGps.getLastInterval() != interval)
-                locProviderGps.restartTracking(interval);
+            if (!locReceiverGps.isRunning())
+                locReceiverGps.startTracking(interval);
+            else if (locReceiverGps.getLastInterval() != interval)
+                locReceiverGps.restartTracking(interval);
 
         } else if (isNetLocatingAvailable(problems)) {
-            locProviderGps.stopTracking();
+            locReceiverGps.stopTracking();
 
-            if (!locProviderNet.isRunning())
-                locProviderNet.startTracking(interval);
-            else if (locProviderNet.getLastInterval() != interval)
-                locProviderNet.restartTracking(interval);
+            if (!locReceiverNet.isRunning())
+                locReceiverNet.startTracking(interval);
+            else if (locReceiverNet.getLastInterval() != interval)
+                locReceiverNet.restartTracking(interval);
         }
         else {
-            if (locProviderGps.isRunning()) locProviderGps.stopTracking();
-            if (locProviderNet.isRunning()) locProviderNet.stopTracking();
+            if (locReceiverGps.isRunning()) locReceiverGps.stopTracking();
+            if (locReceiverNet.isRunning()) locReceiverNet.stopTracking();
         }
     }
 
     @Override
     public void stopLoop() {
-        locProviderGps.stopTracking();
-        locProviderNet.stopTracking();
+        locReceiverGps.stopTracking();
+        locReceiverNet.stopTracking();
     }
 
     @Override
     public  boolean isRunning() {
-        return locProviderGps.isRunning() || locProviderNet.isRunning();
+        return locReceiverGps.isRunning() || locReceiverNet.isRunning();
     }
 
 
@@ -86,11 +87,11 @@ public class LocProvider extends TaskRunnerEngine<Location> {
     public Location getLastGoodLocation() {
         Location location;
 
-        location = locProviderGps.getLocation();
+        location = locReceiverGps.getLocation();
         if (isLocationGood(location))
             return location;
 
-        location = locProviderNet.getLocation();
+        location = locReceiverNet.getLocation();
         if (isLocationGood(location))
             return location;
 

@@ -1,11 +1,13 @@
 package smartloc.truckphone.utilsForInstrTests.instrTestImplementations.instrTestSuperclasses;
 
+import android.os.Looper;
+
 import org.junit.Before;
 
 import smartloc.truckphone.features.tracking.controller.ELocTask;
-import smartloc.truckphone.features.tracking.controller.locProvider.LocProvider;
-import smartloc.truckphone.features.tracking.controller.locProvider.LocProviderGps;
-import smartloc.truckphone.features.tracking.controller.locProvider.LocProviderNet;
+import smartloc.truckphone.features.tracking.controller.locReceiver.LocReceiver;
+import smartloc.truckphone.features.tracking.controller.locReceiver.LocReceiverGps;
+import smartloc.truckphone.features.tracking.controller.locReceiver.LocReceiverNet;
 import smartloc.truckphone.globals.components.taskRunner.LoopTask;
 import smartloc.truckphone.info.infoForPhoneUser.controller.Info;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerMailbox;
@@ -36,9 +38,9 @@ public class InstrTestBase_LocTracker extends InstrTestBase {
     protected InstrTestLocTracker locTrackerSpy;
     protected Info infoSpy;
     protected InstrTestMainLoop mainLoopSpy;
-    protected LocProvider locProviderSpy;
-    protected LocProviderNet locProviderNetSpy;
-    protected LocProviderGps locProviderGpsSpy;
+    protected LocReceiver locReceiverSpy;
+    protected LocReceiverNet locReceiverNetSpy;
+    protected LocReceiverGps locReceiverGpsSpy;
     protected SchedulerMailbox schedulerMailboxSpy;
     protected SchedulerPositionedWaitingRoom waitingRoomSpy;
 
@@ -64,9 +66,9 @@ public class InstrTestBase_LocTracker extends InstrTestBase {
         infoSpy = appGraph.info();
         mainLoopSpy = (InstrTestMainLoop) appGraph.mainLoop();
         locTrackerSpy = (InstrTestLocTracker) appGraph.locTracker();
-        locProviderSpy = appGraph.locProvider();
-        locProviderGpsSpy = appGraph.locProviderGps();
-        locProviderNetSpy = appGraph.locProviderNet();
+        locReceiverSpy = appGraph.locReceiver();
+        locReceiverGpsSpy = appGraph.locReceiverGps();
+        locReceiverNetSpy = appGraph.locReceiverNet();
         schedulerMailboxSpy = appGraph.schedulerMailbox();
         waitingRoomSpy = appGraph.schedulerPositionWaitingRoom();
 
@@ -88,5 +90,7 @@ public class InstrTestBase_LocTracker extends InstrTestBase {
         timeRunTasks = 3;
 
         nSavePos = nReleasePack = 0;
+
+        Looper.prepare();
     }
 }

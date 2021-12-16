@@ -19,9 +19,9 @@ import smartloc.truckphone.features.orders.view.ActvOrderCurrent;
 import smartloc.truckphone.features.orders.view.ActvOrdersAll;
 import smartloc.truckphone.features.tracking.controller.LocActivator;
 import smartloc.truckphone.features.tracking.controller.LocTracker;
-import smartloc.truckphone.features.tracking.controller.locProvider.LocProvider;
-import smartloc.truckphone.features.tracking.controller.locProvider.LocProviderGps;
-import smartloc.truckphone.features.tracking.controller.locProvider.LocProviderNet;
+import smartloc.truckphone.features.tracking.controller.locReceiver.LocReceiver;
+import smartloc.truckphone.features.tracking.controller.locReceiver.LocReceiverGps;
+import smartloc.truckphone.features.tracking.controller.locReceiver.LocReceiverNet;
 import smartloc.truckphone.features.tracking.model.LocStorage;
 import smartloc.truckphone.features.tracking.model.PositionFactory;
 import smartloc.truckphone.globals.configuration.Config;
@@ -151,9 +151,9 @@ public interface AppGraph {
 
     LocTracker locTracker();
     LocStorage locStorage();
-    LocProvider locProvider();
-    LocProviderGps locProviderGps();
-    LocProviderNet locProviderNet();
+    LocReceiver locReceiver();
+    LocReceiverGps locReceiverGps();
+    LocReceiverNet locReceiverNet();
     LocActivator locActivator();
 
     PositionFactory positionFactory();

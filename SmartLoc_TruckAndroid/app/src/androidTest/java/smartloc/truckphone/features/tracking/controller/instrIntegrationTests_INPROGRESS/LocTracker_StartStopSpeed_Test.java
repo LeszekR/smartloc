@@ -69,6 +69,19 @@ public class LocTracker_StartStopSpeed_Test extends InstrTestBase_LocTracker {
 //        loc.setAltitude(8.8);
 //        shadowLocationManager.setLastKnownLocation(LocationManager.GPS_PROVIDER, loc);
 
+        // TU PRZERWAŁEM - mock locations
+        // https://docs.huihoo.com/android/4.4/training/location/location-testing.html
+        // https://docs.huihoo.com/android/4.4/tools/device.html#setting-up
+        // https://stackoverflow.com/questions/57557046/how-to-send-mock-location-coordinates-when-androidtest-is-running
+        // https://riptutorial.com/android/example/18995/requesting-location-updates-on-a-separate-thread-using-locationmanager
+        // https://medium.com/@msaudi/android-test-location-services-and-gps-with-fake-gps-data-mock-locations-in-emulators-or-real-df211de4d891
+        // ITNERVALS
+        // the GPS provider can't send a new location more often than once per second, and the Wi-Fi
+        // provider can't send a new location more often than once every five seconds.
+        // https://docs.huihoo.com/android/4.4/training/location/location-testing.html
+
+
+
         locTrackerSpy.enableTaskRepsUnlimited(ELocTask.SAVE_POSITION, true, true);
 
         // ...........
@@ -129,19 +142,19 @@ public class LocTracker_StartStopSpeed_Test extends InstrTestBase_LocTracker {
     /** STARTTASKLOOP() - STOPTASKLOOP() */
     // =============================================================================================
     @Test
-    public void h06_stopTaskLoop__stopsBoth_LocProviders() {
+    public void h06_stopTaskLoop__stopsBoth_LocReceivers() {
         throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
     }
 
 
     @Test
-    public void h08_startTaskLoop__whenGPSAvailable__startsLocProviderGPS() {
+    public void h08_startTaskLoop__whenGPSAvailable__startsLocReceiverGPS() {
         throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
     }
 
 
     @Test
-    public void h10_startLoop__whenGPSUnavailable__startsLocProviderNET() {
+    public void h10_startLoop__whenGPSUnavailable__startsLocReceiverNET() {
         throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
     }
 }

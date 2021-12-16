@@ -26,7 +26,7 @@ public class LocTracker_ReleasePacketsWaitingLocation_Test extends InstrTestBase
     }
 
     @Test
-    public void d06_with_locatingAvailable_andLocProviderNeverCallsOnLocationChanged___sendsPacketsWithTimestampOnly_afterMax2sec_triggeredByMainLoopRELEASEPACKETSIFTIMEOUTEXPIRED() {
+    public void d06_with_locatingAvailable_andLocReceiverNeverCallsOnLocationChanged___sendsPacketsWithTimestampOnly_afterMax2sec_triggeredByMainLoopRELEASEPACKETSIFTIMEOUTEXPIRED() {
         throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
     }
 

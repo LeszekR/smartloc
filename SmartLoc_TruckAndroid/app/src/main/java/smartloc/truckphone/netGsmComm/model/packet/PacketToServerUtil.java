@@ -55,7 +55,7 @@ public class PacketToServerUtil {
      * with their <tt>build</tt> methods that skip adding position to packet.
      * (E.g. <tt>PacketToServerHandler_Message</tt> and the likes). Those packet-handlers are only to
      * be used in <tt>SchedulerMailbox</tt>.
-     * @param location <tt>Location</tt> received from <tt>LocProvider</tt> implementation
+     * @param location <tt>Location</tt> received from <tt>LocReceiver</tt> implementation
      * @param packet <tt>Packet</tt> without <tt>Position</tt> waiting to be filled with one
 //     * @param increment small number adding seconds to consecutive <tt>PositionS</tt> in order to
 //     *                  keep original order of <tt>PacketS</tt> being sent in the system - it must
@@ -193,7 +193,7 @@ public class PacketToServerUtil {
 //    /**
 //     * The packets MUST be of type with NO packet-id.
 //     * @param packet <tt>Packet</tt> without <tt>Position</tt> waiting to be filled with one
-//     * @param position <tt>Position</tt> received from <tt>LocProvider</tt> implementation
+//     * @param position <tt>Position</tt> received from <tt>LocReceiver</tt> implementation
 //     */
 //    private void setPositionWhenNoId(@NonNull Packet packet, @NonNull Position position) { //}, long increment) {
 ////        List<String> oldVars = packet.getVars();
@@ -214,7 +214,7 @@ public class PacketToServerUtil {
 //    //    /**
 //     * The packets MUST be of type WITH packet-id.
 //     * @param packet <tt>Packet</tt> without <tt>Position</tt> waiting to be filled with one
-//     * @param position <tt>Position</tt> received from <tt>LocProvider</tt> implementation
+//     * @param position <tt>Position</tt> received from <tt>LocReceiver</tt> implementation
 //     */
 //    private void setPositionWhenHasId(@NonNull Packet packet, @NonNull Position position) { //, long increment) {
 //        List<String> oldVars = packet.getVars();

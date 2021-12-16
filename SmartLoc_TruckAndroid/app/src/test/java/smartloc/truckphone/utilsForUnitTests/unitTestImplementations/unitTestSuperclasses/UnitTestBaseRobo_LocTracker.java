@@ -5,15 +5,15 @@ import org.robolectric.Shadows;
 import org.robolectric.shadows.ShadowLocationManager;
 
 import smartloc.truckphone.features.tracking.controller.ELocTask;
-import smartloc.truckphone.features.tracking.controller.locProvider.LocProviderGps;
-import smartloc.truckphone.features.tracking.controller.locProvider.LocProviderNet;
+import smartloc.truckphone.features.tracking.controller.locReceiver.LocReceiverGps;
+import smartloc.truckphone.features.tracking.controller.locReceiver.LocReceiverNet;
 import smartloc.truckphone.globals.components.taskRunner.LoopTask;
 import smartloc.truckphone.info.infoForPhoneUser.controller.Info;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerMailbox;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerPositionedWaitingRoom;
 import smartloc.truckphone.test_helpers.waiting_counters.WaitingThread;
 import smartloc.truckphone.utilsForUnitTests.unitTestImplementations.unitTestOverrideClasses.UnitTestConfig;
-import smartloc.truckphone.utilsForUnitTests.unitTestImplementations.unitTestOverrideClasses.UnitTestLocProvider;
+import smartloc.truckphone.utilsForUnitTests.unitTestImplementations.unitTestOverrideClasses.UnitTestLocReceiver;
 import smartloc.truckphone.utilsForUnitTests.unitTestImplementations.unitTestOverrideClasses.UnitTestLocTracker;
 import smartloc.truckphone.utilsForUnitTests.unitTestImplementations.unitTestOverrideClasses.UnitTestMainLoop;
 
@@ -40,9 +40,9 @@ public class UnitTestBaseRobo_LocTracker extends UnitTestBaseRobo {
     protected UnitTestLocTracker locTrackerSpy;
     protected Info infoSpy;
     protected UnitTestMainLoop mainLoopSpy;
-    protected UnitTestLocProvider locProviderSpy;
-    protected LocProviderNet locProviderNetSpy;
-    protected LocProviderGps locProviderGpsSpy;
+    protected UnitTestLocReceiver locReceiverSpy;
+    protected LocReceiverNet locReceiverNetSpy;
+    protected LocReceiverGps locReceiverGpsSpy;
     protected SchedulerMailbox schedulerMailboxSpy;
     protected SchedulerPositionedWaitingRoom waitingRoomSpy;
 
@@ -72,9 +72,9 @@ public class UnitTestBaseRobo_LocTracker extends UnitTestBaseRobo {
         infoSpy = appGraph.info();
         mainLoopSpy = (UnitTestMainLoop) appGraph.mainLoop();
         locTrackerSpy = (UnitTestLocTracker) appGraph.locTracker();
-        locProviderSpy = (UnitTestLocProvider) appGraph.locProvider();
-        locProviderGpsSpy = appGraph.locProviderGps();
-        locProviderNetSpy = appGraph.locProviderNet();
+        locReceiverSpy = (UnitTestLocReceiver) appGraph.locReceiver();
+        locReceiverGpsSpy = appGraph.locReceiverGps();
+        locReceiverNetSpy = appGraph.locReceiverNet();
         schedulerMailboxSpy = appGraph.schedulerMailbox();
         waitingRoomSpy = appGraph.schedulerPositionWaitingRoom();
 

@@ -19,9 +19,9 @@ import smartloc.truckphone.features.messages.model.MessagesStorage;
 import smartloc.truckphone.features.orders.model.OrdersStorage;
 import smartloc.truckphone.features.tracking.controller.LocActivator;
 import smartloc.truckphone.features.tracking.controller.LocTracker;
-import smartloc.truckphone.features.tracking.controller.locProvider.LocProvider;
-import smartloc.truckphone.features.tracking.controller.locProvider.LocProviderGps;
-import smartloc.truckphone.features.tracking.controller.locProvider.LocProviderNet;
+import smartloc.truckphone.features.tracking.controller.locReceiver.LocReceiver;
+import smartloc.truckphone.features.tracking.controller.locReceiver.LocReceiverGps;
+import smartloc.truckphone.features.tracking.controller.locReceiver.LocReceiverNet;
 import smartloc.truckphone.features.tracking.model.LocStorage;
 import smartloc.truckphone.features.tracking.model.PositionFactory;
 import smartloc.truckphone.globals.configuration.Config;
@@ -187,7 +187,7 @@ public class InstrTestAppModule extends AppModule {
     @Override
     @Singleton
     @Provides
-    protected LocProviderGps provideLocProviderGps(
+    protected LocReceiverGps provideLocReceiverGps(
             @NonNull Main main,
             @NonNull Config config,
             @NonNull UtilsTime utilsTime,
@@ -195,38 +195,38 @@ public class InstrTestAppModule extends AppModule {
             @NonNull LocationManager locationManager,
             @NonNull DebugSettings debugSettings) {
 
-        return spy(new LocProviderGps(main, config, utilsTime, permissions, locationManager, debugSettings));
+        return spy(new LocReceiverGps(main, config, utilsTime, permissions, locationManager, debugSettings));
     }
 
     @Override
     @Singleton
     @Provides
-    protected LocProviderNet provideLocProviderNet(
+    protected LocReceiverNet provideLocReceiverNet(
             @NonNull Main main,
             @NonNull Config config,
             @NonNull UtilsTime utilsTime,
             @NonNull Permissions permissions,
             @NonNull LocationManager locationManager,
             @NonNull DebugSettings debugSettings) {
-        return spy(new LocProviderNet(main, config, utilsTime, permissions, locationManager, debugSettings));
+        return spy(new LocReceiverNet(main, config, utilsTime, permissions, locationManager, debugSettings));
     }
 
     @Override
     @Singleton
     @Provides
-    protected LocProvider provideLocProvider(
+    protected LocReceiver provideLocReceiver(
             @NonNull Config config,
             @NonNull AppState appState,
-            @NonNull LocProviderGps locProviderGps,
-            @NonNull LocProviderNet locProviderNet,
+            @NonNull LocReceiverGps locReceiverGps,
+            @NonNull LocReceiverNet locReceiverNet,
             @NonNull UtilsTime utilsTime) {
 
-        LocProvider locProvider = spy(new LocProvider(config, appState, locProviderGps, locProviderNet, utilsTime));
+        LocReceiver locReceiver = spy(new LocReceiver(config, appState, locReceiverGps, locReceiverNet, utilsTime));
 
-        locProviderGps.setLocProvider(locProvider);
-        locProviderNet.setLocProvider(locProvider);
+        locReceiverGps.setLocReceiver(locReceiver);
+        locReceiverNet.setLocReceiver(locReceiver);
 
-        return locProvider;
+        return locReceiver;
     }
 
     @Override
@@ -236,17 +236,17 @@ public class InstrTestAppModule extends AppModule {
                                            @NotNull UtilsTime utilsTime,
                                            @NonNull AppState appState,
                                            @NonNull LocStorage locStorage,
-                                           @NonNull LocProvider locProvider,
+                                           @NonNull LocReceiver locReceiver,
                                            @NonNull PositionFactory positionFactory,
                                            @NonNull SchedulerMailbox schedulerMailbox,
                                            @NonNull SchedulerPositionedWaitingRoom waitingRoom,
                                            @NonNull Info info) {
 
         LocTracker locTracker = spy(new InstrTestLocTracker(
-                config, utilsTime, appState, locStorage, locProvider,
+                config, utilsTime, appState, locStorage, locReceiver,
                 positionFactory, schedulerMailbox, waitingRoom, info));
 
-        locProvider.setListener(locTracker);
+        locReceiver.setListener(locTracker);
 
         return locTracker;
     }

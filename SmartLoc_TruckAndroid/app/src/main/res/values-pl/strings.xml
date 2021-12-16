@@ -189,8 +189,8 @@
     <string name="problem_server_out_remind">SmartLoc server is out of reach. You may have pending messages. Tap here to fix it.</string>
     <string name="problem_server_sms_only_notif_text">Smartloc uses sms because net is off or unavailable. You may have pending messages sent over net. Tap here to fix it.</string>
     <string name="problem_server_sms_only_remind">Smartloc uses sms because net is off or unavailable. You may have pending messages sent over net. Tap here to fix it.</string>
-    <string name="problem_signal_lost_notif_text">SmartLoc needs locProviderNet but there is no signal here where you are now.</string>
-    <string name="problem_signal_lost_remind">No gsm signal. To restore it move where your phone detects gsm locProviderNet.</string>
+    <string name="problem_signal_lost_notif_text">SmartLoc needs locReceiverNet but there is no signal here where you are now.</string>
+    <string name="problem_signal_lost_remind">No gsm signal. To restore it move where your phone detects gsm locReceiverNet.</string>
     <string name="problem_http_conn_timeout_remind">Timeout in waiting for server. If it persists please call the office for support.</string>
     <string name="problem_http_serv_not_found_remind">SmartLoc server could not be found, it may be off. Please call the office for support.</string>
     <string name="problem_http_serv_internal_err_remind">SmartLoc server returned internal error. Please call the office for support.</string>

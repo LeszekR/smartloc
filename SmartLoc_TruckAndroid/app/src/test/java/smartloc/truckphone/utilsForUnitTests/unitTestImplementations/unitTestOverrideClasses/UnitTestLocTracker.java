@@ -9,7 +9,7 @@ import java.util.ArrayList;
 
 import androidx.annotation.NonNull;
 import smartloc.truckphone.features.tracking.controller.LocTracker;
-import smartloc.truckphone.features.tracking.controller.locProvider.LocProvider;
+import smartloc.truckphone.features.tracking.controller.locReceiver.LocReceiver;
 import smartloc.truckphone.features.tracking.model.LocStorage;
 import smartloc.truckphone.features.tracking.model.PositionFactory;
 import smartloc.truckphone.globals.components.model.ProblemArr;
@@ -28,12 +28,12 @@ public class UnitTestLocTracker extends LocTracker {
                               @NotNull UtilsTime utilsTime,
                               @NonNull AppState appState,
                               @NonNull LocStorage locStorage,
-                              @NonNull LocProvider locProvider,
+                              @NonNull LocReceiver locReceiver,
                               @NonNull PositionFactory positionFactory,
                               @NonNull SchedulerMailbox schedulerMailbox,
                               @NonNull SchedulerPositionedWaitingRoom waitingRoom,
                               @NonNull Info info) {
-        super(config, utilsTime, appState, locStorage, locProvider, positionFactory, schedulerMailbox, waitingRoom, info);
+        super(config, utilsTime, appState, locStorage, locReceiver, positionFactory, schedulerMailbox, waitingRoom, info);
     }
 
     /**

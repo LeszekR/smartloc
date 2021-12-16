@@ -40,8 +40,8 @@ import smartloc.truckphone.netGsmComm.model.packetToServerHandlers.PacketToServe
  * If <tt>LocTracker</tt> has no fresh <tt>Location</tt> but can get one now:
  * <br>1. enables <tt>RELEASE_PACKETS_WITH_POSITION</tt>
  * task
- * <br>2. speeds up <tt>LocProvider</tt> to get the new location as soon as possible,
- * <br>3. the moment fresh <tt>Location</tt> is delivered by the <tt>LocProvider</tt> it calls
+ * <br>2. speeds up <tt>LocReceiver</tt> to get the new location as soon as possible,
+ * <br>3. the moment fresh <tt>Location</tt> is delivered by the <tt>LocReceiver</tt> it calls
  * <tt>runAllTasks</tt> => which will call <tt>RELEASE_PACKETS_WITH_POSITION.callback</tt>
  * => which will set <tt>Location</tt> in every task waiting in <tt>SchedulerPositionedWaitingRoom</tt>
  * for fresh location and then call <tt>Sender</tt> to try and them all immediately.

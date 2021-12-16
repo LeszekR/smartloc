@@ -295,11 +295,11 @@ public class Main extends Application implements Application.ActivityLifecycleCa
      */
     private void triggerUpdateOfEverything() {
 
-//        // Permisssions and locProviderGps can be switched off by the user while SmartLoc is active but in background.
+//        // Permisssions and locReceiverGps can be switched off by the user while SmartLoc is active but in background.
 //        // Therefore they have to be checked regularly here, not only in BaseActivity.onResume().
 //        // If the user switched any of them off - here they will be prompted to switch back on.
 //        // (RODO, phone No and Google services can not but for the sake of code clarity they are
-//        // checked together with permissions and locProviderGps in one function. Resuliting verhead is negligible
+//        // checked together with permissions and locReceiverGps in one function. Resuliting verhead is negligible
 //        // since only simple values have to be read from shared preferences to check those.)
 //        if (waitPermisRodoPhoneGoogle())
 //            return;

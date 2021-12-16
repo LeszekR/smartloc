@@ -25,7 +25,7 @@ import smartloc.truckphone.netGsmComm.model.packet.PacketToServerUtil;
 /**
  * Releases <tt>{@link PacketToServer}s</tt> waiting for fresh <tt>Location</tt>.
  * <br>
- * The moment new <tt>Location</tt> comes from implementation of <tt>LocProvider</tt> -
+ * The moment new <tt>Location</tt> comes from implementation of <tt>LocReceiver</tt> -
  * <tt>SchedulerPositionedWaitingRoom</tt> calls <tt>{@link Scheduler}</tt> to schedule them all for
  * immediate sending to server.
  */
@@ -95,7 +95,7 @@ public class SchedulerPositionedWaitingRoom implements ILoopTaskSuccessChecker {
      * <br>
      * 4. Sends all packets immediately with <tt>Sender</tt>.
      *
-     * @param location fresh <tt>Location</tt> just arrived from <tt>LocProvider</tt> implementation.
+     * @param location fresh <tt>Location</tt> just arrived from <tt>LocReceiver</tt> implementation.
      */
     public void sendAllPackets(@Nullable Location location) {
 

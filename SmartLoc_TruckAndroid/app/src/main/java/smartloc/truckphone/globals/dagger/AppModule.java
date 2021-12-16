@@ -21,9 +21,9 @@ import smartloc.truckphone.features.messages.model.MessagesStorage;
 import smartloc.truckphone.features.orders.model.OrdersStorage;
 import smartloc.truckphone.features.tracking.controller.LocActivator;
 import smartloc.truckphone.features.tracking.controller.LocTracker;
-import smartloc.truckphone.features.tracking.controller.locProvider.LocProvider;
-import smartloc.truckphone.features.tracking.controller.locProvider.LocProviderGps;
-import smartloc.truckphone.features.tracking.controller.locProvider.LocProviderNet;
+import smartloc.truckphone.features.tracking.controller.locReceiver.LocReceiver;
+import smartloc.truckphone.features.tracking.controller.locReceiver.LocReceiverGps;
+import smartloc.truckphone.features.tracking.controller.locReceiver.LocReceiverNet;
 import smartloc.truckphone.features.tracking.model.LocStorage;
 import smartloc.truckphone.features.tracking.model.PositionFactory;
 import smartloc.truckphone.globals.configuration.Config;
@@ -179,38 +179,38 @@ public class AppModule {
 
     @Singleton
     @Provides
-    protected LocProvider provideLocProvider(
+    protected LocReceiver provideLocReceiver(
             @NonNull Config config,
             @NonNull AppState appState,
-            @NonNull LocProviderGps locProviderGps,
-            @NonNull LocProviderNet locProviderNet,
+            @NonNull LocReceiverGps locReceiverGps,
+            @NonNull LocReceiverNet locReceiverNet,
             @NonNull UtilsTime utilsTime) {
 
-        return new LocProvider(config, appState, locProviderGps, locProviderNet, utilsTime);
+        return new LocReceiver(config, appState, locReceiverGps, locReceiverNet, utilsTime);
     }
 
     @Singleton
     @Provides
-    protected LocProviderGps provideLocProviderGps(
+    protected LocReceiverGps provideLocReceiverGps(
             @NonNull Main main,
             @NonNull Config config,
             @NonNull UtilsTime utilsTime,
             @NonNull Permissions permissions,
             @NonNull LocationManager locationManager,
             @NonNull DebugSettings debugSettings) {
-        return new LocProviderGps(main, config, utilsTime, permissions, locationManager, debugSettings);
+        return new LocReceiverGps(main, config, utilsTime, permissions, locationManager, debugSettings);
     }
 
     @Singleton
     @Provides
-    protected LocProviderNet provideLocProviderNet(
+    protected LocReceiverNet provideLocReceiverNet(
             @NonNull Main main,
             @NonNull Config config,
             @NonNull UtilsTime utilsTime,
             @NonNull Permissions permissions,
             @NonNull LocationManager locationManager,
             @NonNull DebugSettings debugSettings) {
-        return new LocProviderNet(main, config, utilsTime, permissions, locationManager, debugSettings);
+        return new LocReceiverNet(main, config, utilsTime, permissions, locationManager, debugSettings);
     }
 
     @Singleton
@@ -220,14 +220,14 @@ public class AppModule {
             @NotNull UtilsTime utilsTime,
             @NonNull AppState appState,
             @NonNull LocStorage locStorage,
-            @NonNull LocProvider locProvider,
+            @NonNull LocReceiver locReceiver,
             @NonNull PositionFactory positionFactory,
             @NonNull SchedulerMailbox schedulerMailbox,
             @NonNull SchedulerPositionedWaitingRoom waitingRoom,
             @NonNull Info info) {
 
         return new LocTracker(
-                config, utilsTime, appState, locStorage, locProvider,
+                config, utilsTime, appState, locStorage, locReceiver,
                 positionFactory, schedulerMailbox, waitingRoom, info);
     }
 

@@ -293,10 +293,16 @@ public class AppState {
     public final EProblem[] REQUIREMENTS_TRACKING_GPS_ALL;
     public final EProblem[] REQUIREMENTS_TRACKING_NET_ALL;
 
+    // Location Services is part of the Google Play services APK. Since it's hard to anticipate
+    // the state of the user's device, you should always check that the APK is installed before you
+    // attempt to connect to Location Services.
+    // https://docs.huihoo.com/android/4.4/training/location/retrieve-current.html
     private final EProblem[] REQUIREMENTS_TRACKING_ANY = {
             PERMISSION_LOC_OFF,
             RODO_DENIED,
-            TRACKING_OFF
+            TRACKING_OFF,
+            GOOGLE_MISSING,
+            GOOGLE_OFF
 //            ORDER_ON_TRACKING_OFF,
 //            SWITCH_TO_GPS
     };
