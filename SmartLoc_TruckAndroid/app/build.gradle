@@ -35,14 +35,14 @@ android {
 
         vectorDrawables.useSupportLibrary = true
 
-        javaCompileOptions {
-            annotationProcessorOptions {
-                arguments = [
-                        "room.schemaLocation"  : "$projectDir/schemas".toString(),
-                        "room.incremental"     : "true",
-                        "room.expandProjection": "true"]
-            }
-        }
+//        javaCompileOptions {
+//            annotationProcessorOptions {
+//                arguments = [
+//                        "room.schemaLocation"  : "$projectDir/schemas".toString(),
+//                        "room.incremental"     : "true",
+//                        "room.expandProjection": "true"]
+//            }
+//        }
 
         // Custom test runner for mocking in Android instrumented tests
         // sources:
@@ -272,6 +272,43 @@ android {
 //        force "com.android.support.test.uiautomator:uiautomator-v18:${rootProject.ext.uiAutomatorV18Version}"
 //    }
 //}
+
+// ==================================================================================================
+// Set the phone to accept mock locations in tests
+// https://stackoverflow.com/questions/57557046/how-to-send-mock-location-coordinates-when-androidtest-is-running
+
+task enableMockLocationForTestsOnDevice(type: Exec) {
+    project.logger.lifecycle("------enableMockLocationForTestsOnDevice------\n")
+
+    project.logger.lifecycle("------enabled------\n")
+    Properties properties = new Properties()
+    properties.load(project.rootProject.file('local.properties').newDataInputStream())
+    def sdkDir = properties.getProperty('sdk.dir')
+    def adb = "$sdkDir/platform-tools/adb"
+    description 'enable mock location on connected android device before executing any android test'
+    commandLine "$adb", 'shell', 'appops', 'set', 'smartloc.truckphone.uiautomator', 'android:mock_location', 'allow'
+}
+
+task mockLocPrint {
+    println "------enableMockLocationForTestsOnDevice------\n"
+}
+
+afterEvaluate {
+    // Note: the app must be already installed on device in order to this to run!
+    connectedDevDebugAndroidTest.dependsOn mockLocPrint
+    connectedAndroidTest.dependsOn mockLocPrint
+//    connectedDevDebugAndroidTest.dependsOn enableMockLocationForTestsOnDevice
+//    connectedAndroidTest.dependsOn enableMockLocationForTestsOnDevice
+}
+
+tasks.whenTaskAdded { task ->
+    if (task.name == 'assembleDevDebug') {
+        task.dependsOn('mockLocPrint')
+    }
+//    if (task.name == 'assembleDevDebug') {
+//        task.dependsOn('enableMockLocationForTestsOnDevice')
+//    }
+}
 
 // ==================================================================================================
 dependencies {

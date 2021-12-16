@@ -129,7 +129,7 @@ public class LocTracker_StartStopSpeed_Test extends InstrTestBase_LocTracker {
     // =============================================================================================
     @Test
     public void d02_speedUpTracking__speedsUp_SavingPosition() {
-        throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
+//        throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
     }
 
     /** SLOWDOWNTRACKING() */
