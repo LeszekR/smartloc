@@ -481,7 +481,7 @@ apply plugin: 'com.google.gms.google-services'
 
 
 // ==================================================================================================
-// Set the phone to accept mock locations in tests
+// Enable mock-locations for tests on the phone or emulator
 // https://stackoverflow.com/questions/57557046/how-to-send-mock-location-coordinates-when-androidtest-is-running
 
 def sdkDir

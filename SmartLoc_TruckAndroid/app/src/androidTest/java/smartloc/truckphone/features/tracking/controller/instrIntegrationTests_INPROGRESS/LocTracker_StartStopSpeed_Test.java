@@ -2,7 +2,6 @@ package smartloc.truckphone.features.tracking.controller.instrIntegrationTests_I
 
 import android.location.Location;
 
-import org.junit.Assert;
 import org.junit.FixMethodOrder;
 import org.junit.Test;
 import org.junit.runners.MethodSorters;
@@ -13,6 +12,7 @@ import smartloc.truckphone.utilsForInstrTests.instrTestImplementations.instrTest
 import smartloc.truckphone.utilsForInstrTests.instrTestTools.EInstrTestException;
 import smartloc.truckphone.utilsForInstrTests.instrTestTools.InstrTestUtils;
 
+import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
@@ -54,13 +54,15 @@ public class LocTracker_StartStopSpeed_Test extends InstrTestBase_LocTracker {
 
         // when
         timeoutMs_A =
-                /* 1 */ timeRestartLocManager + delayInstant + timeRunTasks
-                /* 2 */ + intervalSavePosSlow / 2;
+                /* 1 */ timeRestartLocManager + delayInstant;
         timeoutMs_B = timeoutMs_A
-                /* 3 */ + intervalSavePosSlow * 3;
+                /* 2 */ + intervalSavePosSlow / 2;
+        timeoutMs_C = timeoutMs_B
+                /* 3 */ + timeRunTasks + intervalSavePosSlow * 3;
 
         waitingThread_A = justStartWaiting(timeoutMs_A, waitInterval);
         waitingThread_B = justStartWaiting(timeoutMs_B, waitInterval);
+        waitingThread_C = justStartWaiting(timeoutMs_C, waitInterval);
 
 //        shadowLocationManager.setLocationEnabled(true);
 //        shadowLocationManager.setProviderEnabled(LocationManager.GPS_PROVIDER, true);
@@ -80,12 +82,16 @@ public class LocTracker_StartStopSpeed_Test extends InstrTestBase_LocTracker {
         // provider can't send a new location more often than once every five seconds.
         // https://docs.huihoo.com/android/4.4/training/location/location-testing.html
 
-
-
         locTrackerSpy.enableTaskRepsUnlimited(ELocTask.SAVE_POSITION, true, true);
 
         // ...........
+//        // TODO 0: PROWIZORKA!! replace with shadowLocationManager override rhytmically simulatingPositions !!! *******
+        setLocationGps(1.0, 2.0, 500L);
         joinWaitingThread(waitingThread_A);
+//        // TODO 0: PROWIZORKA!! replace with shadowLocationManager override rhytmically simulatingPositions !!! *******
+        setLocationGps(1.1, 2.2, 900L);
+        // ...........
+        joinWaitingThread(waitingThread_B);
         // then
         // - interval is INTERVAL_SAVE_POSITIONS_SLOW
         // - SAVE_POSITIONS task is active
@@ -98,26 +104,15 @@ public class LocTracker_StartStopSpeed_Test extends InstrTestBase_LocTracker {
         nReleasePack = 0;
         verify(schedulerMailboxSpy, times(nSavePos)).savePosition(any());
         verify(waitingRoomSpy, never()).sendAllPackets(any());
-//        // ...........
-//        // TODO 0: PROWIZORKA!! replace with shadowLocationManager override rhytmically simulatingPositions !!! *******
-//        waitingThread_C = justStartWaiting(505,50);
-//        joinWaitingThread(waitingThread_C);
-//        shadowLocationManager.simulateLocation(location(LocationManager.GPS_PROVIDER, 1.2, 3.3));
-//        waitingThread_C = justStartWaiting(505,50);
-//        joinWaitingThread(waitingThread_C);
-//        shadowLocationManager.simulateLocation(location(LocationManager.GPS_PROVIDER, 1.3, 3.3));
-//        waitingThread_C = justStartWaiting(505,50);
-//        joinWaitingThread(waitingThread_C);
-//        shadowLocationManager.simulateLocation(location(LocationManager.GPS_PROVIDER, 1.4, 3.3));
-//        // **************************************
-        joinWaitingThread(waitingThread_B);
+        // ...........
+        joinWaitingThread(waitingThread_C);
         locTrackerSpy.disableTask(ELocTask.SAVE_POSITION);
         // ...........
         // then
         // - interval is INTERVAL_SAVE_POSITIONS_SLOW
         // - SAVE_POSITIONS task is disabled
         // - SAVE_POSITIONS has run 4 times
-        Assert.assertEquals(intervalSavePosSlow, locTrackerSpy.getLoopInterval());  // small loopInterval
+        assertEquals(intervalSavePosSlow, locTrackerSpy.getLoopInterval());  // small loopInterval
         assertFalse(savePositions.isActive());
         nSavePos += 3;
         nReleasePack = 0;

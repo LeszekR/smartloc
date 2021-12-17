@@ -1,6 +1,9 @@
 package smartloc.truckphone.utilsForInstrTests.instrTestImplementations.instrTestSuperclasses;
 
+import android.location.Location;
+import android.location.LocationManager;
 import android.os.Looper;
+import android.os.SystemClock;
 
 import org.junit.Before;
 
@@ -17,12 +20,15 @@ import smartloc.truckphone.utilsForInstrTests.instrTestImplementations.instrTest
 import smartloc.truckphone.utilsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestLocTracker;
 import smartloc.truckphone.utilsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestMainLoop;
 
+import static smartloc.truckphone.globals.utils.UtilStatic.minVersion_JELLY_BEAN;
 import static smartloc.truckphone.utilsForInstrTests.instrTestTools.InstrTestUtils.prepTask;
 
 
 public class InstrTestBase_LocTracker extends InstrTestBase {
 
-    /** LEGEND */
+    /**
+     * LEGEND
+     */
     // T - engine restarts twice with interval = DELAY_INSTANT_RUN_ONCE => time to closest task
     // S - engine restarts twice with interval = DELAY_INSTANT_RUN_ONCE => shortest task interval
     // c - engine restarts once with interval = time to closest task
@@ -33,6 +39,8 @@ public class InstrTestBase_LocTracker extends InstrTestBase {
     // 2 - task runs sooner than its interval
     // 3 - task runs its last rep and gets disabled
     // x - task is disabled
+
+    protected LocationManager locationManager;
 
     protected InstrTestConfig fConfig;
     protected InstrTestLocTracker locTrackerSpy;
@@ -49,7 +57,7 @@ public class InstrTestBase_LocTracker extends InstrTestBase {
 
     protected int delayInstant;
     protected int intervalSavePosFast, intervalSavePosSlow, intervalReleasePack, intervalTrackingImmed;
-    protected int timeRestartLocManager, /*timeRestartEngine,*/ timeRunTasks;
+    protected int timeRestartLocManager, /*timeRestartEngine,*/timeRunTasks;
 
     protected WaitingThread waitingThread_A, waitingThread_B, waitingThread_C, waitingThread_D;
     protected int timeoutMs_A, timeoutMs_B, timeoutMs_C, timeoutMs_D, waitInterval;
@@ -61,6 +69,8 @@ public class InstrTestBase_LocTracker extends InstrTestBase {
     @Before
     public void setUp() {
         super.setUp();
+
+        locationManager = appGraph.locationManager();
 
         fConfig = (InstrTestConfig) appGraph.config();
         infoSpy = appGraph.info();
@@ -83,14 +93,54 @@ public class InstrTestBase_LocTracker extends InstrTestBase {
         intervalSavePosFast = (int) fConfig.INTERVAL_TRACKING_FAST;
         intervalReleasePack = (int) fConfig.INTERVAL_TIMEOUT_WAIT_FOR_LOCATION;
         intervalTrackingImmed = (int) fConfig.INTERVAL_TRACKING_IMMEDIATE;
-        waitInterval = intervalSavePosFast / 4;
 
         delayInstant = (int) fConfig.DELAY_INSTANT_RUN_ONCE;
-        timeRestartLocManager = 20;  // IMPORTANT - log the time in test, correct the value
+        timeRestartLocManager = 50;  // IMPORTANT - log the time in test, correct the value
         timeRunTasks = 3;
+        waitInterval = timeRestartLocManager / 2;
 
         nSavePos = nReleasePack = 0;
 
         Looper.prepare();
+        locationManager.addTestProvider(
+                LocationManager.GPS_PROVIDER,
+                false, true, false,
+                false, false, false, false,
+                0, 5);
+        locationManager.setTestProviderEnabled(LocationManager.GPS_PROVIDER, true);
+
+        locationManager.addTestProvider(
+                LocationManager.NETWORK_PROVIDER,
+                true, false, true,
+                false, false, false, false,
+                0, 5);
+        locationManager.setTestProviderEnabled(LocationManager.NETWORK_PROVIDER, true);
+
+        // simpler but not explored:
+        // https://stackoverflow.com/questions/57557046/how-to-send-mock-location-coordinates-when-androidtest-is-running
+//        LocationServices.getFusedLocationProviderClient(mainSpy).setMockMode(true);
+    }
+
+    protected Location makeLocationGps(double lat, double lon, long time) {
+        Location location = new Location(LocationManager.GPS_PROVIDER);
+        location.setLatitude(lat);
+        location.setLongitude(lon);
+        location.setTime(time);
+        location.setAccuracy(5.0f);
+//        location.setAltitude(0.0);
+//        location.setSpeed(50.0f);
+//        location.setBearing(0.0f);
+
+        // https://stackoverflow.com/questions/29927799/settestproviderlocation-error-location-not-being-set-despite-all-parameters
+        if (minVersion_JELLY_BEAN())
+            location.setElapsedRealtimeNanos(SystemClock.elapsedRealtimeNanos());
+
+        return location;
+    }
+
+    protected Location setLocationGps(double lat, double lon, long time) {
+        final Location location = makeLocationGps(lat, lon, time);
+        locationManager.setTestProviderLocation(LocationManager.GPS_PROVIDER, location);
+        return location;
     }
 }

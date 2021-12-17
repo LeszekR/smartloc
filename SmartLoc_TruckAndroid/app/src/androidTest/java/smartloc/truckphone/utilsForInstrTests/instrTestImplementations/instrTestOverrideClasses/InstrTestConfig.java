@@ -8,6 +8,10 @@ public class InstrTestConfig extends Config {
     // of new TimerTask() is not precise enough, and Timer, TimerTask creation, runAllTasks() - all take
     // too big part of shorter UNIT - tests may fail not because code is bad but because with
     // such short UNIT time margins get mixed.
+
+    // TU PRZERWAŁEM - possibly UNIT/intervals - too long for LocationManager, who only can
+    // send new location every secone
+//    private static final long UNIT = 4100;
     private static final long UNIT = 200;
 
     public static final long UNIT_1 = UNIT;
