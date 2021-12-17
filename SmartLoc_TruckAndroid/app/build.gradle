@@ -1,5 +1,6 @@
 import com.android.ddmlib.IDevice
 import com.android.ddmlib.NullOutputReceiver
+
 /*
 The module-level build.gradle file, located in each project/module/ directory, allows you to
 configure build settings for the specific module it is located in.
@@ -274,43 +275,6 @@ android {
 //}
 
 // ==================================================================================================
-// Set the phone to accept mock locations in tests
-// https://stackoverflow.com/questions/57557046/how-to-send-mock-location-coordinates-when-androidtest-is-running
-
-task enableMockLocationForTestsOnDevice(type: Exec) {
-    project.logger.lifecycle("------enableMockLocationForTestsOnDevice------\n")
-
-    project.logger.lifecycle("------enabled------\n")
-    Properties properties = new Properties()
-    properties.load(project.rootProject.file('local.properties').newDataInputStream())
-    def sdkDir = properties.getProperty('sdk.dir')
-    def adb = "$sdkDir/platform-tools/adb"
-    description 'enable mock location on connected android device before executing any android test'
-    commandLine "$adb", 'shell', 'appops', 'set', 'smartloc.truckphone.uiautomator', 'android:mock_location', 'allow'
-}
-
-task mockLocPrint {
-    println "------enableMockLocationForTestsOnDevice------\n"
-}
-
-afterEvaluate {
-    // Note: the app must be already installed on device in order to this to run!
-    connectedDevDebugAndroidTest.dependsOn mockLocPrint
-    connectedAndroidTest.dependsOn mockLocPrint
-//    connectedDevDebugAndroidTest.dependsOn enableMockLocationForTestsOnDevice
-//    connectedAndroidTest.dependsOn enableMockLocationForTestsOnDevice
-}
-
-tasks.whenTaskAdded { task ->
-    if (task.name == 'assembleDevDebug') {
-        task.dependsOn('mockLocPrint')
-    }
-//    if (task.name == 'assembleDevDebug') {
-//        task.dependsOn('enableMockLocationForTestsOnDevice')
-//    }
-}
-
-// ==================================================================================================
 dependencies {
 //    implementation fileTree(include: ['*.jar'], dir: 'libs')
 //    implementation 'com.android.support:appcompat-v7:28.0.0'
@@ -514,3 +478,31 @@ IDevice.metaClass.setZeroScale {
 
 // ==================================================================================================
 apply plugin: 'com.google.gms.google-services'
+
+
+// ==================================================================================================
+// Set the phone to accept mock locations in tests
+// https://stackoverflow.com/questions/57557046/how-to-send-mock-location-coordinates-when-androidtest-is-running
+
+def sdkDir
+def adb
+task prepAdb {
+    Properties properties = new Properties()
+    properties.load(project.rootProject.file('local.properties').newDataInputStream())
+    sdkDir = properties.getProperty('sdk.dir')
+    adb = "$sdkDir/platform-tools/adb"
+}
+task enableMockLocationForTestsOnDevice(type: Exec, dependsOn: prepAdb) {
+    description 'enable mock location on connected android device before executing any android test'
+    commandLine "$adb", 'wait-for-device', 'shell', 'appops', 'set', 'smartloc.truckphone', 'android:mock_location', 'allow'
+}
+// Note: the app must be already installed on device in order to this to run!
+afterEvaluate {
+    connectedDevDebugAndroidTest.dependsOn enableMockLocationForTestsOnDevice
+    connectedAndroidTest.dependsOn enableMockLocationForTestsOnDevice
+}
+tasks.whenTaskAdded { task ->
+    if (task.name == 'assembleDevDebug') {
+        task.dependsOn('enableMockLocationForTestsOnDevice')
+    }
+}
