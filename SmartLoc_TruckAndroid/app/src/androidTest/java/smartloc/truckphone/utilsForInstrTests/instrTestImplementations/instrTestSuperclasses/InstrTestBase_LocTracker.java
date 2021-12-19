@@ -5,6 +5,8 @@ import android.location.LocationManager;
 import android.os.Looper;
 import android.os.SystemClock;
 
+import com.google.android.gms.location.LocationServices;
+
 import org.junit.Before;
 
 import smartloc.truckphone.features.tracking.controller.ELocTask;
@@ -21,6 +23,7 @@ import smartloc.truckphone.utilsForInstrTests.instrTestImplementations.instrTest
 import smartloc.truckphone.utilsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestMainLoop;
 
 import static smartloc.truckphone.globals.utils.UtilStatic.minVersion_JELLY_BEAN;
+import static smartloc.truckphone.utilsForInstrTests.instrTestTools.InstrTestUtils.enablePhoneGps;
 import static smartloc.truckphone.utilsForInstrTests.instrTestTools.InstrTestUtils.prepTask;
 
 
@@ -102,19 +105,21 @@ public class InstrTestBase_LocTracker extends InstrTestBase {
         nSavePos = nReleasePack = 0;
 
         Looper.prepare();
-        locationManager.addTestProvider(
-                LocationManager.GPS_PROVIDER,
-                false, true, false,
-                false, false, false, false,
-                0, 5);
-        locationManager.setTestProviderEnabled(LocationManager.GPS_PROVIDER, true);
+        enablePhoneGps();
 
-        locationManager.addTestProvider(
-                LocationManager.NETWORK_PROVIDER,
-                true, false, true,
-                false, false, false, false,
-                0, 5);
-        locationManager.setTestProviderEnabled(LocationManager.NETWORK_PROVIDER, true);
+//        locationManager.addTestProvider(
+//                LocationManager.GPS_PROVIDER,
+//                false, true, false,
+//                false, false, false, false,
+//                0, 5);
+//        locationManager.setTestProviderEnabled(LocationManager.GPS_PROVIDER, true);
+//
+//        locationManager.addTestProvider(
+//                LocationManager.NETWORK_PROVIDER,
+//                true, false, true,
+//                false, false, false, false,
+//                0, 5);
+//        locationManager.setTestProviderEnabled(LocationManager.NETWORK_PROVIDER, true);
 
         // simpler but not explored:
         // https://stackoverflow.com/questions/57557046/how-to-send-mock-location-coordinates-when-androidtest-is-running
@@ -138,9 +143,34 @@ public class InstrTestBase_LocTracker extends InstrTestBase {
         return location;
     }
 
-    protected Location setLocationGps(double lat, double lon, long time) {
+    protected Location setMockLocationGps(double lat, double lon, long time) {
         final Location location = makeLocationGps(lat, lon, time);
-        locationManager.setTestProviderLocation(LocationManager.GPS_PROVIDER, location);
+        location.setProvider(LocationManager.GPS_PROVIDER);
+
+        LocationServices.getFusedLocationProviderClient(mainSpy).setMockMode(true);
+        LocationServices.getFusedLocationProviderClient(mainSpy).setMockLocation(location);
+
+//        try {
+//            locationManager.setTestProviderStatus(
+//                    LocationManager.GPS_PROVIDER,
+//                    LocationProvider.AVAILABLE,
+//                    null,
+//                    System.currentTimeMillis());
+//            locationManager.setTestProviderLocation(LocationManager.GPS_PROVIDER, location);
+//            // TODO 0: test-cleanup REMOVE
+//            System.out.println(">>>>>>>>>>>>> SUCCESS setMockLocationGps");
+//        } catch (Exception e) {
+//            // TODO 0: test-cleanup REMOVE
+//            System.out.println(">>>>>>>>>>>>> FAILED setMockLocationGps");
+//            e.printStackTrace();
+//        }
+//
+//
+//        try {
+//            Thread.sleep(1500);
+//        } catch(InterruptedException e) {
+//            e.printStackTrace();
+//        }
         return location;
     }
 }

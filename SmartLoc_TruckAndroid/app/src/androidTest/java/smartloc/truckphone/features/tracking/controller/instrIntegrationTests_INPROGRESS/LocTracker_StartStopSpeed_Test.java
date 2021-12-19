@@ -36,6 +36,17 @@ public class LocTracker_StartStopSpeed_Test extends InstrTestBase_LocTracker {
         return location;
     }
 
+    @Test
+    public void a01_receiveMockLocation() {
+        locReceiverGpsSpy.startTracking(1000);
+//        verify(locReceiverGpsSpy, times(1)).onLocationChanged(any(Location.class));
+        setMockLocationGps(1.0, 2.0, System.currentTimeMillis());
+        timeoutMs_A = 1500;
+        waitingThread_A = justStartWaiting(timeoutMs_A, waitInterval);
+        joinWaitingThread(waitingThread_A);
+        verify(locReceiverGpsSpy, times(1)).onLocationChanged(any());
+    }
+
     /** SAVING POSITIONS */
     // =============================================================================================
     @Test
@@ -86,10 +97,10 @@ public class LocTracker_StartStopSpeed_Test extends InstrTestBase_LocTracker {
 
         // ...........
 //        // TODO 0: PROWIZORKA!! replace with shadowLocationManager override rhytmically simulatingPositions !!! *******
-        setLocationGps(1.0, 2.0, 500L);
+        setMockLocationGps(1.0, 2.0, 500L);
         joinWaitingThread(waitingThread_A);
 //        // TODO 0: PROWIZORKA!! replace with shadowLocationManager override rhytmically simulatingPositions !!! *******
-        setLocationGps(1.1, 2.2, 900L);
+        setMockLocationGps(1.1, 2.2, 900L);
         // ...........
         joinWaitingThread(waitingThread_B);
         // then

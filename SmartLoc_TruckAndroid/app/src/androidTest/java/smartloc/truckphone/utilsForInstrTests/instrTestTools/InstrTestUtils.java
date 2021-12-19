@@ -82,7 +82,6 @@ public class InstrTestUtils {
     public static final int LAUNCH_TIMEOUT = 2000;
     public static final String PREFERENCES_NAME = "smartloc.truckphone.storage.test";
 
-
     public static void disableAnimationsOnEmulator() {
         //source:
         // https://developer.android.com/training/testing/espresso/setup
@@ -262,6 +261,12 @@ public class InstrTestUtils {
         return false;
     }
 
+    public static void enablePhoneGps() {
+//        runAdbCommands("pm grant " + PACKAGE_NAME + " " + Manifest.permission.READ_SMS, null);
+//        runAdbCommands("settings put secure location_providers_allowed +gps,network", null);
+        adbExec("settings put secure location_providers_allowed +gps,network");
+    }
+
     public static void permissionGrant(@NotNull String permission) {
         adbExec("pm", "grant", PACKAGE_NAME, permission);
     }
@@ -334,16 +339,43 @@ public class InstrTestUtils {
      * ADB EXEC
      */
     // =============================================================================================
-    public static void adbExec(@NotNull String... commands) {
+    public static void runAdbCommands(@NotNull String command, @Nullable String deviceId) {
+        String commandString;
+        if (deviceId != null)
+            commandString = String.format("%s", "adb -s " + deviceId + " shell " + command);
+        else
+            commandString = String.format("%s", "adb shell " + command);
+
+        ProcessBuilder pb = new ProcessBuilder(commandString);
+        Process pc = null;
         try {
-            StringBuilder sb = new StringBuilder();
+            pc = pb.start();
+        } catch (IOException e) {
+            System.out.println("******* FAILED ADB command: " + command);
+            e.printStackTrace();
+        }
+        try {
+            if (pc != null)
+                pc.waitFor();
+        } catch (InterruptedException e) {
+            System.out.println("******* TIMEOUT ON ADB command: " + command);
+            e.printStackTrace();
+        }
+        System.out.println("******* SUCCESS ADB command: " + command);
+    }
+
+    public static void adbExec(@NotNull String... commands) {
+        StringBuilder sb = new StringBuilder();
+        try {
 
             for (String command : commands)
                 sb.append(command).append(" ");
 
             Runtime.getRuntime().exec(sb.toString());
+            System.out.println("******* SUCCESS ADB command: " + sb.toString());
 
         } catch (IOException e) {
+            System.out.println("******* FAILED ADB command: " + sb.toString());
             e.printStackTrace();
         }
     }
