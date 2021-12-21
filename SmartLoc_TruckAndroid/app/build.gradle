@@ -387,12 +387,12 @@ dependencies {
     // UNIT TESTS ..................................................................................
     // Core library
     implementation 'com.google.android.material:material:1.1.0'
-    testImplementation 'androidx.test:core:1.2.0'
+    testImplementation 'androidx.test:core:1.4.0'
 
     // AndroidJUnitRunner and JUnit Rules
-    testImplementation 'androidx.test:runner:1.2.0'
-    testImplementation 'androidx.test:rules:1.2.0'
-    testImplementation 'androidx.test.ext:junit:1.1.1'
+    testImplementation 'androidx.test:runner:1.4.0'
+    testImplementation 'androidx.test:rules:1.4.0'
+    testImplementation 'androidx.test.ext:junit:1.1.3'
 
 //    testImplementation 'org.robolectric:robolectric:4.4'
     testImplementation 'org.robolectric:robolectric:4.3.1'
@@ -405,19 +405,19 @@ dependencies {
 
 
     // INSTRUMENTED TESTS ..........................................................................
-    androidTestImplementation 'androidx.test.ext:junit:1.1.1'
-    androidTestImplementation 'androidx.test.espresso:espresso-core:3.2.0'
+    androidTestImplementation 'androidx.test.ext:junit:1.1.3'
+    androidTestImplementation 'androidx.test.espresso:espresso-core:3.4.0'
 
     // ...................
 //    androidTestImplementation 'org.robolectric:robolectric:4.3'
     androidTestImplementation 'junit:junit:4.13'
     // ...................
     // Core library
-    androidTestImplementation 'androidx.test:core:1.2.0'
+    androidTestImplementation 'androidx.test:core:1.4.0'
 
     // AndroidJUnitRunner and JUnit Rules
-    androidTestImplementation 'androidx.test:runner:1.2.0'
-    androidTestImplementation 'androidx.test:rules:1.2.0'
+    androidTestImplementation 'androidx.test:runner:1.4.0'
+    androidTestImplementation 'androidx.test:rules:1.4.0'
 
     // Assertions
 //    androidTestImplementation 'androidx.test.ext:junit:1.1.1'

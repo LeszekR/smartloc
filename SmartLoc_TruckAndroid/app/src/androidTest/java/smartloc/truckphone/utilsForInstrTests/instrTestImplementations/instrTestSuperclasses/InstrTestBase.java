@@ -47,7 +47,7 @@ public class InstrTestBase {
     protected LocActivator locActivatorSpy;
     protected LocTracker locTrackerSpy;
     protected InstrTestMainLoop mainLoopSpy;
-//    protected MainLoop mainLoopSpy;
+    //    protected MainLoop mainLoopSpy;
     protected Reminders remindersSpy;
 
     protected MainStorage mainStorage;
@@ -58,6 +58,24 @@ public class InstrTestBase {
 
     @Rule
     public GrantPermissionRule runtimePermissionsRule = GrantPermissionRule.grant(Permissions.TEST_PERMISSIONS_ALL);
+//    public GrantPermissionRule runtimePermissionsRule = GrantPermissionRule.grant(
+//            Manifest.permission.READ_PHONE_STATE,
+//            Manifest.permission.WRITE_EXTERNAL_STORAGE,
+//            Manifest.permission.INTERNET,
+//            Manifest.permission.ACCESS_NETWORK_STATE,
+//            Manifest.permission.ACCESS_FINE_LOCATION,
+//            Manifest.permission.ACCESS_COARSE_LOCATION,
+//            Manifest.permission.READ_SMS,
+//            Manifest.permission.SEND_SMS,
+//            Manifest.permission.INTERNET,
+//            Manifest.permission.ACCESS_NETWORK_STATE,
+//            Manifest.permission.READ_PHONE_STATE,
+//            Manifest.permission.READ_SMS,
+//            Manifest.permission.READ_SMS,
+//            Manifest.permission.SEND_SMS,
+//            Manifest.permission.ACCESS_FINE_LOCATION,
+//            Manifest.permission.ACCESS_COARSE_LOCATION
+//    );
 
     @Rule
     public ActivityTestRule<ActvMain> activityTestRule = new ActivityTestRule<ActvMain>(ActvMain.class, false, true) {

@@ -1,11 +1,17 @@
 package smartloc.truckphone.features.tracking.controller.instrIntegrationTests_INPROGRESS;
 
+import android.content.Context;
 import android.location.Location;
+import android.location.LocationListener;
+import android.location.LocationManager;
+import android.location.LocationProvider;
+import android.os.Bundle;
 
 import org.junit.FixMethodOrder;
 import org.junit.Test;
 import org.junit.runners.MethodSorters;
 
+import androidx.test.core.app.ApplicationProvider;
 import smartloc.truckphone.exceptions.MException;
 import smartloc.truckphone.features.tracking.controller.ELocTask;
 import smartloc.truckphone.utilsForInstrTests.instrTestImplementations.instrTestSuperclasses.InstrTestBase_LocTracker;
@@ -20,6 +26,7 @@ import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils.joinWaitingThread;
+import static smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils.justBlockAndWait;
 import static smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils.justStartWaiting;
 
 
@@ -36,9 +43,97 @@ public class LocTracker_StartStopSpeed_Test extends InstrTestBase_LocTracker {
         return location;
     }
 
+    private class MLocListener implements LocationListener {
+
+        MLocListener(){
+            System.out.println("MOCK-LOCATION-LISTENER  created");
+        }
+
+        @Override
+        public void onLocationChanged(Location location) {
+            System.out.println("Location DELIVERED");
+        }
+
+        @Override
+        public void onStatusChanged(String provider, int status, Bundle extras) {
+            System.out.println("Status CHANGED");
+        }
+
+        @Override
+        public void onProviderEnabled(String provider) {
+            System.out.println("Provider ENABLED");
+        }
+
+        @Override
+        public void onProviderDisabled(String provider) {
+            System.out.println("Provider DISABLED");
+        }
+    }
+
+    @Test
+    public void a00_testLocationManager() {
+        Context context = ApplicationProvider.getApplicationContext();
+        LocationManager locManager = (LocationManager) context.getSystemService(Context.LOCATION_SERVICE);
+
+        locManager.removeTestProvider(LocationManager.GPS_PROVIDER);
+        locManager.addTestProvider(LocationManager.GPS_PROVIDER,
+                false, false, false, false,
+                true, true, true,
+                0, 5);
+//                Criteria.NO_REQUIREMENT, Criteria.ACCURACY_FINE);
+        locManager.setTestProviderStatus(
+                LocationManager.GPS_PROVIDER, LocationProvider.AVAILABLE,
+                null, System.currentTimeMillis());
+        locManager.setTestProviderEnabled(LocationManager.GPS_PROVIDER, true);
+
+        locManager.removeTestProvider(LocationManager.NETWORK_PROVIDER);
+//        locManager.addTestProvider(LocationManager.NETWORK_PROVIDER,
+//                false, false, false,
+//                false,
+//                true, true, true,
+//                Criteria.NO_REQUIREMENT, Criteria.ACCURACY_FINE);
+//        locManager.setTestProviderStatus(
+//                LocationManager.NETWORK_PROVIDER, LocationProvider.AVAILABLE,
+//                null, System.currentTimeMillis());
+//        locManager.setTestProviderEnabled(LocationManager.NETWORK_PROVIDER, true);
+
+        Location loc;
+        final long TIME_INCR = 1020L;
+        long time;
+
+        time = System.currentTimeMillis();
+        loc = makeLocationGps(1.100, 2.200, time);
+        locManager.setTestProviderLocation(LocationManager.GPS_PROVIDER, loc);
+//        locManager.setTestProviderLocation(LocationManager.NETWORK_PROVIDER, loc);
+
+        MLocListener mLocListener = new MLocListener();
+        locManager.removeUpdates(mLocListener);
+        for (String provider : locManager.getAllProviders())
+            locManager.requestLocationUpdates(provider, 0, 0, mLocListener);
+//            locManager.requestLocationUpdates(provider, 1001L, 20f, mLocListener);
+
+//        time += TIME_INCR;
+        time += System.currentTimeMillis();
+        loc = makeLocationGps(1.110, 2.210, time);
+        locManager.setTestProviderLocation(LocationManager.GPS_PROVIDER, loc);
+//        locManager.setTestProviderLocation(LocationManager.NETWORK_PROVIDER, loc);
+
+        justBlockAndWait(3000, 200);
+
+//        time += TIME_INCR;
+        time += System.currentTimeMillis();
+        loc = makeLocationGps(1.120, 2.220, time);
+        locManager.setTestProviderLocation(LocationManager.GPS_PROVIDER, loc);
+//        locManager.setTestProviderLocation(LocationManager.NETWORK_PROVIDER, loc);
+
+        justBlockAndWait(3000, 200);
+        int i = 0;
+    }
+
     @Test
     public void a01_receiveMockLocation() {
         locReceiverGpsSpy.startTracking(1000);
+
 //        verify(locReceiverGpsSpy, times(1)).onLocationChanged(any(Location.class));
         setMockLocationGps(1.0, 2.0, System.currentTimeMillis());
         timeoutMs_A = 1500;
@@ -47,11 +142,12 @@ public class LocTracker_StartStopSpeed_Test extends InstrTestBase_LocTracker {
         verify(locReceiverGpsSpy, times(1)).onLocationChanged(any());
     }
 
-    /** SAVING POSITIONS */
+    /**
+     * SAVING POSITIONS
+     */
     // =============================================================================================
     @Test
     public void d01_withTrackingPossible__savesPosition_AtRegularInterval() {
-
 
         // ...........................................................
         // engine_____    --i----\----\----\----  -----------
@@ -129,23 +225,29 @@ public class LocTracker_StartStopSpeed_Test extends InstrTestBase_LocTracker {
         nReleasePack = 0;
         verify(schedulerMailboxSpy, times(nSavePos)).savePosition(any());
         verify(waitingRoomSpy, never()).sendAllPackets(any());
-}
+    }
 
-    /** SPEEDUPTRACKING() */
+    /**
+     * SPEEDUPTRACKING()
+     */
     // =============================================================================================
     @Test
     public void d02_speedUpTracking__speedsUp_SavingPosition() {
 //        throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
     }
 
-    /** SLOWDOWNTRACKING() */
+    /**
+     * SLOWDOWNTRACKING()
+     */
     // =============================================================================================
     @Test
     public void f04_slowDownTracking__slowsDown_SavingPosition() {
         throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
     }
 
-    /** STARTTASKLOOP() - STOPTASKLOOP() */
+    /**
+     * STARTTASKLOOP() - STOPTASKLOOP()
+     */
     // =============================================================================================
     @Test
     public void h06_stopTaskLoop__stopsBoth_LocReceivers() {
