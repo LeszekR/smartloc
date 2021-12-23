@@ -3,6 +3,7 @@ package smartloc.truckphone.utilsForInstrTests.instrTestImplementations.instrTes
 import android.location.Location;
 import android.location.LocationListener;
 import android.location.LocationManager;
+import android.os.Handler;
 
 import org.jetbrains.annotations.NotNull;
 
@@ -40,6 +41,9 @@ public class InstrTestLocationManager {
 
     private Timer timer = null;
     private TimerTask timerTask;
+    private final Handler handler = new Handler();
+    private Runnable runnable;
+    private boolean keepRunning = false;
 
     protected ArrayList<LocationListener> listenerArr = new ArrayList<>();
     protected ConcurrentLinkedQueue<Location> locationQueue = new ConcurrentLinkedQueue<>();
@@ -87,47 +91,60 @@ public class InstrTestLocationManager {
         listenerArr.remove(listener);
     }
 
-    private void stopLoop() {
-        if (timer == null && timerTask == null)
-            return;
-
-        if (timer != null)
-            timer.cancel();
-
-        if (timerTask != null)
-            timerTask.cancel();
-
-        timerTask = null;
-        timer = null;
-    }
-
     private void startLoop(long interval) {
-        // https://docs.oracle.com/javase/8/docs/api/java/util/Timer.html
-        // public Timer(boolean isDaemon)
-        // isDaemon - true if the associated thread should run as a daemon.
-        //
-        // Creates a new timer whose associated thread may be specified to run as a daemon.
-        // A daemon thread is called for if the timer will be used to schedule repeating
-        // "maintenance activities", which must be performed as long as the application is running,
-        // but should not prolong the lifetime of the application.
-        timer = new Timer();
-        timerTask = makeTimerTask();
-        timer.schedule(timerTask, interval, interval);
+//        // https://docs.oracle.com/javase/8/docs/api/java/util/Timer.html
+//        // public Timer(boolean isDaemon)
+//        // isDaemon - true if the associated thread should run as a daemon.
+//        //
+//        // Creates a new timer whose associated thread may be specified to run as a daemon.
+//        // A daemon thread is called for if the timer will be used to schedule repeating
+//        // "maintenance activities", which must be performed as long as the application is running,
+//        // but should not prolong the lifetime of the application.
+//        timer = new Timer();
+//        timerTask = makeTimerTask();
+//        timer.schedule(timerTask, interval, interval);
+
+        keepRunning = true;
+        runnable = new Runnable() {
+            @Override
+            public void run() {
+                sendNewLocation();
+                if (keepRunning)
+                    handler.postDelayed(this, interval);
+            }
+        };
+        handler.postDelayed(runnable, interval);
         System.out.println("==== startLoop THREAD " + Thread.currentThread().getId() + "====");
     }
 
-    @NotNull
-    private TimerTask makeTimerTask() {
-        return new TimerTask() {
-            @Override
-            public void run() {
-                System.out.println("==== InstrTestLocationManager THREAD " + Thread.currentThread().getId() + "====");
-                sendNewLocation();
-            }
-        };
+    private void stopLoop() {
+        keepRunning = false;
+        runnable = null;
+//        if (timer == null && timerTask == null)
+//            return;
+//
+//        if (timer != null)
+//            timer.cancel();
+//
+//        if (timerTask != null)
+//            timerTask.cancel();
+//
+//        timerTask = null;
+//        timer = null;
     }
 
+//    @NotNull
+//    private TimerTask makeTimerTask() {
+//        return new TimerTask() {
+//            @Override
+//            public void run() {
+//                sendNewLocation();
+//            }
+//        };
+//    }
+
     private void sendNewLocation() {
+        System.out.println("==== InstrTestLocationManager THREAD " + Thread.currentThread().getId() + "====");
         if (listenerArr.size() == 0)
             throw MException.get(EInstrTestException.LOCATION_LISTENER_ARR_EMPTY, TAG);
 //        if (listenerArr.size() > 1)
