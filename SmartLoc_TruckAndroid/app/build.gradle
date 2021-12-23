@@ -486,23 +486,54 @@ apply plugin: 'com.google.gms.google-services'
 
 def sdkDir
 def adb
-task prepAdb {
+//tasks.register("prepAdb") {
+task prepAdb() {
+//    shouldRunAfter(build)
+    println "***|*** prepAdb ***|***"
     Properties properties = new Properties()
     properties.load(project.rootProject.file('local.properties').newDataInputStream())
     sdkDir = properties.getProperty('sdk.dir')
     adb = "$sdkDir/platform-tools/adb"
 }
+//tasks.register("enableMockLocationForTestsOnDevice", Exec) {
 task enableMockLocationForTestsOnDevice(type: Exec, dependsOn: prepAdb) {
+//    shouldRunAfter(build)
+    println "***|*** enableMockLocationForTestsOnDevice ***|***"
     description 'enable mock location on connected android device before executing any android test'
     commandLine "$adb", 'wait-for-device', 'shell', 'appops', 'set', 'smartloc.truckphone', 'android:mock_location', 'allow'
 }
-// Note: the app must be already installed on device in order to this to run!
+////tasks.register("checkInstall") {
+//task checkInstall() {
+////    shouldRunAfter(build)
+//    println "***|*** CHECK_INSTALL ***|***"
+//    enableMockLocationForTestsOnDevice
+//}
+// Note: the app must be already installed on device in order for this to run!
 afterEvaluate {
     connectedDevDebugAndroidTest.dependsOn enableMockLocationForTestsOnDevice
     connectedAndroidTest.dependsOn enableMockLocationForTestsOnDevice
 }
 tasks.whenTaskAdded { task ->
+//    if (task.name == 'installDevDebug') {
     if (task.name == 'assembleDevDebug') {
-        task.dependsOn('enableMockLocationForTestsOnDevice')
+        task.finalizedBy('enableMockLocationForTestsOnDevice')
+//        task.dependsOn('enableMockLocationForTestsOnDevice')
     }
+//    if (task.name == 'installDevDebug') {
+//        task.dependsOn ('checkInstall')
+////        task.finalizedBy ('checkInstall')
+//    }
+//    if (task.name == 'assembleDevDebugAndroidTest') {
+//        task.finalizedBy checkInstall
+//    }
+//    if (task.name == 'assembleDevDebug') {
+//        task.finalizedBy checkInstall
+//    }
+//    installDevDebug.finalizedBy checkInstall
+//    installDevDebugAndroidTest.finalizedBy checkInstall
+//    installProdDebug.finalizedBy checkInstall
+//    installProdDebugAndroidTest.finalizedBy checkInstall
+//    installUiAutomatorDebug.finalizedBy checkInstall
+//    installUiAutomatorDebugAndroidTest.finalizedBy checkInstall
 }
+

@@ -4,6 +4,7 @@ import android.location.Location;
 import android.location.LocationListener;
 import android.location.LocationManager;
 import android.os.Bundle;
+import android.os.Looper;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -89,7 +90,8 @@ abstract class LocReceiverBase implements LocationListener {
                 providerType,
                 interval,
                 config.MIN_DISTANCE_CHANGE_M,
-                this);
+                this,
+                Looper.myLooper());
 
         isRunning = true;
     }

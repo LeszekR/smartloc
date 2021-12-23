@@ -1,11 +1,13 @@
 package smartloc.truckphone.features.tracking.controller.instrIntegrationTests_INPROGRESS;
 
 import android.content.Context;
+import android.location.Criteria;
 import android.location.Location;
 import android.location.LocationListener;
 import android.location.LocationManager;
 import android.location.LocationProvider;
 import android.os.Bundle;
+import android.os.Looper;
 
 import org.junit.FixMethodOrder;
 import org.junit.Test;
@@ -26,7 +28,6 @@ import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils.joinWaitingThread;
-import static smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils.justBlockAndWait;
 import static smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils.justStartWaiting;
 
 
@@ -75,27 +76,35 @@ public class LocTracker_StartStopSpeed_Test extends InstrTestBase_LocTracker {
         Context context = ApplicationProvider.getApplicationContext();
         LocationManager locManager = (LocationManager) context.getSystemService(Context.LOCATION_SERVICE);
 
-        locManager.removeTestProvider(LocationManager.GPS_PROVIDER);
-        locManager.addTestProvider(LocationManager.GPS_PROVIDER,
-                false, false, false, false,
-                true, true, true,
-                0, 5);
-//                Criteria.NO_REQUIREMENT, Criteria.ACCURACY_FINE);
-        locManager.setTestProviderStatus(
-                LocationManager.GPS_PROVIDER, LocationProvider.AVAILABLE,
-                null, System.currentTimeMillis());
-        locManager.setTestProviderEnabled(LocationManager.GPS_PROVIDER, true);
-
-        locManager.removeTestProvider(LocationManager.NETWORK_PROVIDER);
-//        locManager.addTestProvider(LocationManager.NETWORK_PROVIDER,
-//                false, false, false,
-//                false,
+        try {
+            locManager.removeTestProvider(LocationManager.GPS_PROVIDER);
+        } catch (Exception e) {
+            // no op
+        }
+//        locManager.addTestProvider(LocationManager.GPS_PROVIDER,
+//                false, false, false, false,
 //                true, true, true,
-//                Criteria.NO_REQUIREMENT, Criteria.ACCURACY_FINE);
+//                0, 5);
+////                Criteria.NO_REQUIREMENT, Criteria.ACCURACY_FINE);
 //        locManager.setTestProviderStatus(
-//                LocationManager.NETWORK_PROVIDER, LocationProvider.AVAILABLE,
+//                LocationManager.GPS_PROVIDER, LocationProvider.AVAILABLE,
 //                null, System.currentTimeMillis());
-//        locManager.setTestProviderEnabled(LocationManager.NETWORK_PROVIDER, true);
+//        locManager.setTestProviderEnabled(LocationManager.GPS_PROVIDER, true);
+
+        try {
+            locManager.removeTestProvider(LocationManager.NETWORK_PROVIDER);
+        } catch (Exception e) {
+            // no op
+        }
+        locManager.addTestProvider(LocationManager.NETWORK_PROVIDER,
+                false, false, false,
+                false,
+                true, true, true,
+                Criteria.NO_REQUIREMENT, Criteria.ACCURACY_FINE);
+        locManager.setTestProviderStatus(
+                LocationManager.NETWORK_PROVIDER, LocationProvider.AVAILABLE,
+                null, System.currentTimeMillis());
+        locManager.setTestProviderEnabled(LocationManager.NETWORK_PROVIDER, true);
 
         Location loc;
         final long TIME_INCR = 1020L;
@@ -103,30 +112,32 @@ public class LocTracker_StartStopSpeed_Test extends InstrTestBase_LocTracker {
 
         time = System.currentTimeMillis();
         loc = makeLocationGps(1.100, 2.200, time);
-        locManager.setTestProviderLocation(LocationManager.GPS_PROVIDER, loc);
-//        locManager.setTestProviderLocation(LocationManager.NETWORK_PROVIDER, loc);
+//        locManager.setTestProviderLocation(LocationManager.GPS_PROVIDER, loc);
+        locManager.setTestProviderLocation(LocationManager.NETWORK_PROVIDER, loc);
 
         MLocListener mLocListener = new MLocListener();
         locManager.removeUpdates(mLocListener);
         for (String provider : locManager.getAllProviders())
-            locManager.requestLocationUpdates(provider, 0, 0, mLocListener);
+            locManager.requestLocationUpdates(provider, 0, 0, mLocListener, Looper.myLooper());
 //            locManager.requestLocationUpdates(provider, 1001L, 20f, mLocListener);
 
-//        time += TIME_INCR;
-        time += System.currentTimeMillis();
+        time += TIME_INCR;
         loc = makeLocationGps(1.110, 2.210, time);
-        locManager.setTestProviderLocation(LocationManager.GPS_PROVIDER, loc);
-//        locManager.setTestProviderLocation(LocationManager.NETWORK_PROVIDER, loc);
+//        locManager.setTestProviderLocation(LocationManager.GPS_PROVIDER, loc);
+        locManager.setTestProviderLocation(LocationManager.NETWORK_PROVIDER, loc);
 
-        justBlockAndWait(3000, 200);
+//        justBlockAndWait(3000, 200);
+        waitingThread_A = justStartWaiting(3000);
+        joinWaitingThread(waitingThread_A);
 
-//        time += TIME_INCR;
-        time += System.currentTimeMillis();
+        time += TIME_INCR;
         loc = makeLocationGps(1.120, 2.220, time);
-        locManager.setTestProviderLocation(LocationManager.GPS_PROVIDER, loc);
-//        locManager.setTestProviderLocation(LocationManager.NETWORK_PROVIDER, loc);
+//        locManager.setTestProviderLocation(LocationManager.GPS_PROVIDER, loc);
+        locManager.setTestProviderLocation(LocationManager.NETWORK_PROVIDER, loc);
 
-        justBlockAndWait(3000, 200);
+//        justBlockAndWait(3000, 200);
+        waitingThread_A = justStartWaiting(3000);
+        joinWaitingThread(waitingThread_A);
         int i = 0;
     }
 
