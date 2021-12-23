@@ -15,8 +15,6 @@ import smartloc.truckphone.globals.components.taskRunner.TaskRunnerEngine;
 @Singleton
 public class MainLoopEngine extends TaskRunnerEngine<Void> {
 
-    private final String TAG = getClass().getSimpleName();
-
     private Timer timer = null;
     private TimerTask timerTask;
 

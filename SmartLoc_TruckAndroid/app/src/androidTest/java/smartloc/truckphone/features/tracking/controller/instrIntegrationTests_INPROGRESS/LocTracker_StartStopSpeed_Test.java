@@ -143,14 +143,21 @@ public class LocTracker_StartStopSpeed_Test extends InstrTestBase_LocTracker {
 
     @Test
     public void a01_receiveMockLocation() {
-        locReceiverGpsSpy.startTracking(1000);
+        final long TIME_INCR = 200L;
+        long time = System.currentTimeMillis();
+        instrTestLocationManagerSpy.setLocations(
+                LocationManager.GPS_PROVIDER,
+                makeLocationGps(1.000, 2.000, time),
+                makeLocationGps(1.020, 2.020, time + TIME_INCR),
+                makeLocationGps(1.030, 2.030, time + TIME_INCR * 2));
 
-//        verify(locReceiverGpsSpy, times(1)).onLocationChanged(any(Location.class));
-        setMockLocationGps(1.0, 2.0, System.currentTimeMillis());
-        timeoutMs_A = 1500;
+        locReceiverGpsSpy.startTracking(TIME_INCR);
+
+        timeoutMs_A = (int) (TIME_INCR * 4.5);
+        System.out.println("==== test thread " + Thread.currentThread().getId() + " ==== ");
         waitingThread_A = justStartWaiting(timeoutMs_A, waitInterval);
         joinWaitingThread(waitingThread_A);
-        verify(locReceiverGpsSpy, times(1)).onLocationChanged(any());
+        verify(locReceiverGpsSpy, times(3)).onLocationChanged(any());
     }
 
     /**

@@ -28,7 +28,7 @@ abstract class LocReceiverBase implements LocationListener {
     protected Config config;
     private final UtilsTime utilsTime;
     protected Permissions permissions;
-    private final LocationManager locationManager;
+    protected final LocationManager locationManager;  // protected for tests only
     private final DebugSettings debugSettings;
 
     @Setter private LocReceiver locReceiver;
@@ -57,7 +57,7 @@ abstract class LocReceiverBase implements LocationListener {
             @NonNull Main main,
             @NonNull Config config,
             @NonNull UtilsTime utilsTime,
-            Permissions permissions,
+            @NonNull Permissions permissions,
             @NonNull LocationManager locationManager,
             @NonNull String providerType,
             @NonNull DebugSettings debugSettings) {
@@ -96,7 +96,7 @@ abstract class LocReceiverBase implements LocationListener {
         isRunning = true;
     }
 
-    void stopTracking() {
+    protected void stopTracking() {
         if (!isRunning)
             return;
 

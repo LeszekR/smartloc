@@ -117,6 +117,7 @@ public class WaitingUtils {
         // TODO 9: remove after tests
         MyLog.d(TAG, "waitAndRun() Start: " + getTimeMs() + ", (wait: " + timeoutMs + ")");
 
+        System.out.println("==== justStartWaiting THREAD " + waitingThread.getId() + "====");
         waitingThread.start();
         return waitingThread;
     }

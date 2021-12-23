@@ -56,7 +56,10 @@ import smartloc.truckphone.testTools.DebugSettings;
 import smartloc.truckphone.utilsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestAppState;
 import smartloc.truckphone.utilsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestConfig;
 import smartloc.truckphone.utilsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestDialogs;
+import smartloc.truckphone.utilsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestLocReceiverGps;
+import smartloc.truckphone.utilsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestLocReceiverNet;
 import smartloc.truckphone.utilsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestLocTracker;
+import smartloc.truckphone.utilsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestLocationManager;
 import smartloc.truckphone.utilsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestMainLoop;
 import smartloc.truckphone.utilsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestProblemFixer;
 
@@ -64,58 +67,10 @@ import static org.mockito.Mockito.spy;
 
 public class InstrTestAppModule extends AppModule {
 
-    @Override
     @Singleton
     @Provides
-    protected LocationManager provideLocationManager(@NonNull Main main) {
-        LocationManager locationManager = super.provideLocationManager(main);
-
-//        try {
-//            locationManager.addTestProvider(
-//                    LocationManager.GPS_PROVIDER,
-//                    false, false, false,
-//                    false, false, false, false,
-//                    Criteria.NO_REQUIREMENT, Criteria.ACCURACY_FINE);
-//            // TODO 0: test-cleanup REMOVE
-//            System.out.println(">>>>>>>>>>>>> SUCCESS addTestProvider");
-//        } catch (IllegalArgumentException ignored) {
-//            // TODO 0: test-cleanup REMOVE
-//            System.out.println(">>>>>>>>>>>>> ILLEGAL_ARGUMENT addTestProvider");
-//            ignored.printStackTrace();
-//        }
-//
-//        try {
-//            locationManager.setTestProviderEnabled(LocationManager.GPS_PROVIDER, true);
-//            // TODO 0: test-cleanup REMOVE
-//            System.out.println(">>>>>>>>>>>>> SUCCESS setTestProviderEnabled");
-//        } catch (IllegalArgumentException ignored) {
-//            // TODO 0: test-cleanup REMOVE
-//            System.out.println(">>>>>>>>>>>>> ILLEGAL_ARGUMENT setTestProviderEnabled");
-//            ignored.printStackTrace();
-//        }
-//
-//        locationManager.addTestProvider(
-//                LocationManager.NETWORK_PROVIDER,
-//                false, false, false,
-//                false, false, false, false,
-//                Criteria.NO_REQUIREMENT, Criteria.ACCURACY_FINE);
-//        locationManager.setTestProviderEnabled(LocationManager.NETWORK_PROVIDER, true);
-
-        //        locationManager.addTestProvider(
-//                LocationManager.GPS_PROVIDER,
-//                false, true, false,
-//                false, false, false, false,
-//                Criteria.NO_REQUIREMENT, Criteria.ACCURACY_FINE);
-//        locationManager.setTestProviderEnabled(LocationManager.GPS_PROVIDER, true);
-//
-//        locationManager.addTestProvider(
-//                LocationManager.NETWORK_PROVIDER,
-//                true, false, true,
-//                false, false, false, false,
-//                Criteria.NO_REQUIREMENT, Criteria.ACCURACY_FINE);
-//        locationManager.setTestProviderEnabled(LocationManager.NETWORK_PROVIDER, true);
-
-        return  locationManager;
+    protected InstrTestLocationManager provideInstrTestLocationManager() {
+        return spy(new InstrTestLocationManager());
     }
 
     @Override
@@ -248,8 +203,7 @@ public class InstrTestAppModule extends AppModule {
             @NonNull Permissions permissions,
             @NonNull LocationManager locationManager,
             @NonNull DebugSettings debugSettings) {
-
-        return spy(new LocReceiverGps(main, config, utilsTime, permissions, locationManager, debugSettings));
+        return spy(new InstrTestLocReceiverGps(main, config, utilsTime, permissions, locationManager, debugSettings));
     }
 
     @Override
@@ -262,7 +216,7 @@ public class InstrTestAppModule extends AppModule {
             @NonNull Permissions permissions,
             @NonNull LocationManager locationManager,
             @NonNull DebugSettings debugSettings) {
-        return spy(new LocReceiverNet(main, config, utilsTime, permissions, locationManager, debugSettings));
+        return spy(new InstrTestLocReceiverNet(main, config, utilsTime, permissions, locationManager, debugSettings));
     }
 
     @Override

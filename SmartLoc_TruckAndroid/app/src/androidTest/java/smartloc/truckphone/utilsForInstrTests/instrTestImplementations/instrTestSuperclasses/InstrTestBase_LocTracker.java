@@ -20,6 +20,7 @@ import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.schedul
 import smartloc.truckphone.test_helpers.waiting_counters.WaitingThread;
 import smartloc.truckphone.utilsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestConfig;
 import smartloc.truckphone.utilsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestLocTracker;
+import smartloc.truckphone.utilsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestLocationManager;
 import smartloc.truckphone.utilsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestMainLoop;
 
 import static smartloc.truckphone.globals.utils.UtilStatic.minVersion_JELLY_BEAN;
@@ -44,6 +45,7 @@ public class InstrTestBase_LocTracker extends InstrTestBase {
     // x - task is disabled
 
     protected LocationManager locationManager;
+    protected InstrTestLocationManager instrTestLocationManagerSpy;
 
     protected InstrTestConfig fConfig;
     protected InstrTestLocTracker locTrackerSpy;
@@ -74,6 +76,7 @@ public class InstrTestBase_LocTracker extends InstrTestBase {
         super.setUp();
 
         locationManager = appGraph.locationManager();
+        instrTestLocationManagerSpy = InstrTestLocationManager.getInstance();
 
         fConfig = (InstrTestConfig) appGraph.config();
         infoSpy = appGraph.info();
