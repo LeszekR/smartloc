@@ -27,7 +27,14 @@ public class InstrTestLocReceiverGps extends LocReceiverGps {
     @Override
     public void startTracking(long interval) {
         super.startTracking(interval);
+
+        // In tests we DO NOT use native LocationManager - reason:
+        // AndroidStudio/emulator or God - prevents mocking location on my computer - LocationManager
+        // never calls onLocationChanged(). This issue haunts many devs what is discussed on forums.
+        // We use the same workaround as suggested by the ones affected - we replace native
+        // LocationManager with our own class simulating stream of locations.
         locationManager.removeUpdates(this);
+
         mockLocationManager.tRequestLocationUpdates(interval, this);
     }
 

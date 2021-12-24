@@ -9,6 +9,7 @@ public enum EInstrTestException implements IException {
     FAILED_TO_KILL_APP("The app still runs, package name: "),
     FAILED_ADB_GETSTRING_COMMAND("Failed to return string from exec adb command: "),
     LOCATION_QUEUE_EMPTY("Locations queue is empty - set ENOUGH locations BEFORE TEST"),
+    LOCATION_TABLE_EMPTY("Locations table is empty - you must pass at least ONE location to test"),
     LOCATION_LISTENER_ARR_EMPTY("LocationListener array is empty - one LocationListener should be set"),
     LOCATION_LISTENER_ARR_TOO_MANY("LocationListener array contains MORE THAN 1 LISTENER - SmartLoc should use only one at a time"),
     LOCATION_HAS_NOT_2_COORDS("Location coords must contain EXACTLY TWO double coordinates"),

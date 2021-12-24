@@ -9,9 +9,7 @@ import android.location.LocationProvider;
 import android.os.Bundle;
 import android.os.Looper;
 
-import org.junit.FixMethodOrder;
 import org.junit.Test;
-import org.junit.runners.MethodSorters;
 
 import androidx.test.core.app.ApplicationProvider;
 import smartloc.truckphone.exceptions.MException;
@@ -31,7 +29,6 @@ import static smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils.joi
 import static smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils.justStartWaiting;
 
 
-@FixMethodOrder(MethodSorters.NAME_ASCENDING)
 public class LocTracker_StartStopSpeed_Test extends InstrTestBase_LocTracker {
 
     private final String TAG = getClass().getSimpleName();
@@ -45,26 +42,21 @@ public class LocTracker_StartStopSpeed_Test extends InstrTestBase_LocTracker {
     }
 
     private class MLocListener implements LocationListener {
-
         MLocListener(){
             System.out.println("MOCK-LOCATION-LISTENER  created");
         }
-
         @Override
         public void onLocationChanged(Location location) {
             System.out.println("Location DELIVERED");
         }
-
         @Override
         public void onStatusChanged(String provider, int status, Bundle extras) {
             System.out.println("Status CHANGED");
         }
-
         @Override
         public void onProviderEnabled(String provider) {
             System.out.println("Provider ENABLED");
         }
-
         @Override
         public void onProviderDisabled(String provider) {
             System.out.println("Provider DISABLED");
@@ -111,7 +103,7 @@ public class LocTracker_StartStopSpeed_Test extends InstrTestBase_LocTracker {
         long time;
 
         time = System.currentTimeMillis();
-        loc = makeLocationGps(1.100, 2.200, time);
+        loc = InstrTestUtils.makeLocationGps(1.100, 2.200, time);
 //        locManager.setTestProviderLocation(LocationManager.GPS_PROVIDER, loc);
         locManager.setTestProviderLocation(LocationManager.NETWORK_PROVIDER, loc);
 
@@ -122,7 +114,7 @@ public class LocTracker_StartStopSpeed_Test extends InstrTestBase_LocTracker {
 //            locManager.requestLocationUpdates(provider, 1001L, 20f, mLocListener);
 
         time += TIME_INCR;
-        loc = makeLocationGps(1.110, 2.210, time);
+        loc = InstrTestUtils.makeLocationGps(1.110, 2.210, time);
 //        locManager.setTestProviderLocation(LocationManager.GPS_PROVIDER, loc);
         locManager.setTestProviderLocation(LocationManager.NETWORK_PROVIDER, loc);
 
@@ -131,7 +123,7 @@ public class LocTracker_StartStopSpeed_Test extends InstrTestBase_LocTracker {
         joinWaitingThread(waitingThread_A);
 
         time += TIME_INCR;
-        loc = makeLocationGps(1.120, 2.220, time);
+        loc = InstrTestUtils.makeLocationGps(1.120, 2.220, time);
 //        locManager.setTestProviderLocation(LocationManager.GPS_PROVIDER, loc);
         locManager.setTestProviderLocation(LocationManager.NETWORK_PROVIDER, loc);
 
@@ -147,13 +139,13 @@ public class LocTracker_StartStopSpeed_Test extends InstrTestBase_LocTracker {
         long time = System.currentTimeMillis();
         instrTestLocationManagerSpy.setLocations(
                 LocationManager.GPS_PROVIDER,
-                makeLocationGps(1.000, 2.000, time),
-                makeLocationGps(1.020, 2.020, time + TIME_INCR),
-                makeLocationGps(1.030, 2.030, time + TIME_INCR * 2));
+                InstrTestUtils.makeLocationGps(1.000, 2.000, time),
+                InstrTestUtils.makeLocationGps(1.020, 2.020, time + TIME_INCR),
+                InstrTestUtils.makeLocationGps(1.030, 2.030, time + TIME_INCR * 2));
 
         locReceiverGpsSpy.startTracking(TIME_INCR);
 
-        timeoutMs_A = (int) (TIME_INCR * 50);
+        timeoutMs_A = (int) (TIME_INCR * 3.5);
         System.out.println("==== test thread " + Thread.currentThread().getId() + " ==== ");
         waitingThread_A = justStartWaiting(timeoutMs_A, waitInterval);
         joinWaitingThread(waitingThread_A);
@@ -174,55 +166,30 @@ public class LocTracker_StartStopSpeed_Test extends InstrTestBase_LocTracker {
         //                --1-2---------------3-  -----------
 
         // with - 1 rep
+//        instrTestLocationManagerSpy.activateDefaultLatSimulation();
         InstrTestUtils.prepTask(fConfig, false, 0, savePositions);
         InstrTestUtils.prepTask(fConfig, false, 0, 0, releasePackets);
 
         // when
         timeoutMs_A =
-                /* 1 */ timeRestartLocManager + delayInstant;
-        timeoutMs_B = timeoutMs_A
+                /* 1 */ timeRestartLocManager + delayInstant
                 /* 2 */ + intervalSavePosSlow / 2;
-        timeoutMs_C = timeoutMs_B
+        timeoutMs_B = timeoutMs_A
                 /* 3 */ + timeRunTasks + intervalSavePosSlow * 3;
 
         waitingThread_A = justStartWaiting(timeoutMs_A, waitInterval);
         waitingThread_B = justStartWaiting(timeoutMs_B, waitInterval);
-        waitingThread_C = justStartWaiting(timeoutMs_C, waitInterval);
-
-//        shadowLocationManager.setLocationEnabled(true);
-//        shadowLocationManager.setProviderEnabled(LocationManager.GPS_PROVIDER, true);
-//        Location loc = new Location(LocationManager.GPS_PROVIDER);
-//        loc.setLatitude(9.9);
-//        loc.setAltitude(8.8);
-//        shadowLocationManager.setLastKnownLocation(LocationManager.GPS_PROVIDER, loc);
-
-        // TU PRZERWAŁEM - mock locations
-        // https://docs.huihoo.com/android/4.4/training/location/location-testing.html
-        // https://docs.huihoo.com/android/4.4/tools/device.html#setting-up
-        // https://stackoverflow.com/questions/57557046/how-to-send-mock-location-coordinates-when-androidtest-is-running
-        // https://riptutorial.com/android/example/18995/requesting-location-updates-on-a-separate-thread-using-locationmanager
-        // https://medium.com/@msaudi/android-test-location-services-and-gps-with-fake-gps-data-mock-locations-in-emulators-or-real-df211de4d891
-        // ITNERVALS
-        // the GPS provider can't send a new location more often than once per second, and the Wi-Fi
-        // provider can't send a new location more often than once every five seconds.
-        // https://docs.huihoo.com/android/4.4/training/location/location-testing.html
 
         locTrackerSpy.enableTaskRepsUnlimited(ELocTask.SAVE_POSITION, true, true);
 
         // ...........
-//        // TODO 0: PROWIZORKA!! replace with shadowLocationManager override rhytmically simulatingPositions !!! *******
-        setMockLocationGps(1.0, 2.0, 500L);
         joinWaitingThread(waitingThread_A);
-//        // TODO 0: PROWIZORKA!! replace with shadowLocationManager override rhytmically simulatingPositions !!! *******
-        setMockLocationGps(1.1, 2.2, 900L);
-        // ...........
-        joinWaitingThread(waitingThread_B);
         // then
         // - interval is INTERVAL_SAVE_POSITIONS_SLOW
         // - SAVE_POSITIONS task is active
         // - SAVE_POSITIONS has run once
         // - RELEASE_PACKETS task is disabled
-//        assertEquals(intervalSavePosSlow, locTrackerSpy.getLoopInterval());  // small loopInterval
+        assertEquals(intervalSavePosSlow, locTrackerSpy.getLoopInterval());  // small loopInterval
         assertTrue(savePositions.isActive());
         assertFalse(releasePackets.isActive());
         nSavePos += 1;
@@ -230,7 +197,7 @@ public class LocTracker_StartStopSpeed_Test extends InstrTestBase_LocTracker {
         verify(schedulerMailboxSpy, times(nSavePos)).savePosition(any());
         verify(waitingRoomSpy, never()).sendAllPackets(any());
         // ...........
-        joinWaitingThread(waitingThread_C);
+        joinWaitingThread(waitingThread_B);
         locTrackerSpy.disableTask(ELocTask.SAVE_POSITION);
         // ...........
         // then

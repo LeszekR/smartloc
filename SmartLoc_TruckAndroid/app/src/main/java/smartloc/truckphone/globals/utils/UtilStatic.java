@@ -26,6 +26,7 @@ public class UtilStatic {
 
     private static final String TAG = "UtilStatic";
 
+
     public static boolean isStringNumeric(@Nullable String str) {
         final Pattern pattern = Pattern.compile("-?\\d+(\\.\\d+)?");
         if (str == null)

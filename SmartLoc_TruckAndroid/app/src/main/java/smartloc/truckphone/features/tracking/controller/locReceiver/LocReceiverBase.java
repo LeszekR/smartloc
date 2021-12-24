@@ -16,6 +16,7 @@ import smartloc.truckphone.globals.utils.UtilsTime;
 import smartloc.truckphone.main.controller.main.Main;
 import smartloc.truckphone.main.controller.requirements.Permissions;
 import smartloc.truckphone.testTools.DebugSettings;
+import smartloc.truckphone.testTools.MyLog;
 
 /**
  * Retrieves location from Android and passes it immediately to {@link LocTracker} via
@@ -23,6 +24,9 @@ import smartloc.truckphone.testTools.DebugSettings;
  * <br><br>Must be implemented with the use of Android <tt>{@link LocationManager}</tt>.
  */
 abstract class LocReceiverBase implements LocationListener {
+
+
+    private final String TAG = getClass().getSimpleName();
 
     protected Main main;
     protected Config config;
@@ -34,6 +38,7 @@ abstract class LocReceiverBase implements LocationListener {
     @Setter private LocReceiver locReceiver;
 
     private final String providerType;
+    private boolean looperPrepared;
 
     @Getter private boolean isRunning = false;
     @Getter private long lastInterval = -1;
@@ -86,6 +91,15 @@ abstract class LocReceiverBase implements LocationListener {
 
         lastInterval = interval;
 
+        //  Threads by default do not have a message loop associated with them; to create one,
+        //  call prepare() in the thread that is to run the loop, and then loop() to have it
+        //  process messages until the loop is stopped.
+        // https://developer.android.com/reference/android/os/Looper
+        if (!looperPrepared) {
+            looperPrepared = true;
+            Looper.prepare();
+        }
+
         locationManager.requestLocationUpdates(
                 providerType,
                 interval,
@@ -125,6 +139,8 @@ abstract class LocReceiverBase implements LocationListener {
      */
     @Override
     public void onLocationChanged(Location location) {
+        final String timeStr = location.getTime() / 100000 + "." + location.getTime() % 100000;
+        MyLog.d(TAG, "SIM LOCATION: time: " + timeStr + ", lat: " + location.getLatitude() + ", lng: " + location.getLongitude());
         lastLocation = location;
         assert locReceiver != null;
         locReceiver.runLocTrackerTasks(location);

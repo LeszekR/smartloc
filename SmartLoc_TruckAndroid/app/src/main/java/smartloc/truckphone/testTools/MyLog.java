@@ -55,6 +55,11 @@ public final class MyLog {
 
     @NotNull
     private static String getThreadName() {
-        return " [" + Thread.currentThread().getId() + " - " + Thread.currentThread().getName() + "]";
+        final String threadName = Thread.currentThread().getName();
+//        int stringStart = Math.max(threadName.length() - 50, 0);
+//        final String threadNameShort = threadName.substring(stringStart);
+        final String[] stringArr = threadName.split("\\.");
+        final String threadNameShort = stringArr[stringArr.length - 1];
+        return " [" + Thread.currentThread().getId() + " - " + threadNameShort + "]";
     }
 }

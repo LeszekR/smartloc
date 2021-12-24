@@ -72,14 +72,14 @@ public class WaitingUtils {
                 return false;
             }
         };
-        // TODO 9: remove after tests
+        // TODO test-cleanup: remove after tests
         long start = getTimeMs();
         MyLog.d(TAG, "justBlockAndWait() Start: " + start);
 
         waitingThread.start();
         waitingThread.threadJoin();
 
-        // TODO 9: remove after tests
+        // TODO test-cleanup: remove after tests
         long stop = getTimeMs();
         MyLog.d(TAG, "justBlockAndWait() Stop: " + stop + " (" + (stop - start) + ")");
     }
@@ -114,10 +114,9 @@ public class WaitingUtils {
         if (runAtTheEnd != null)
             waitingThread.setRunAtTheEnd(runAtTheEnd);
 
-        // TODO 9: remove after tests
+        // TODO test-cleanup: remove after tests
         MyLog.d(TAG, "waitAndRun() Start: " + getTimeMs() + ", (wait: " + timeoutMs + ")");
 
-        System.out.println("==== justStartWaiting THREAD " + waitingThread.getId() + "====");
         waitingThread.start();
         return waitingThread;
     }

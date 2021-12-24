@@ -4,7 +4,10 @@ import android.app.ActivityManager;
 import android.app.NotificationManager;
 import android.app.UiAutomation;
 import android.content.Context;
+import android.location.Location;
+import android.location.LocationManager;
 import android.os.RemoteException;
+import android.os.SystemClock;
 import android.service.notification.StatusBarNotification;
 import android.view.View;
 import android.widget.NumberPicker;
@@ -62,6 +65,7 @@ import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.instanceOf;
 import static org.hamcrest.Matchers.is;
 import static org.hamcrest.Matchers.not;
+import static smartloc.truckphone.globals.utils.UtilStatic.minVersion_JELLY_BEAN;
 import static smartloc.truckphone.globals.utils.UtilStatic.minVersion_M;
 
 
@@ -278,6 +282,23 @@ public class InstrTestUtils {
     public static void grantPermissions(@NotNull String... permissions) {
         for (String permission : permissions)
             permissionGrant(permission);
+    }
+
+    public static Location makeLocationGps(double lat, double lon, long time) {
+        Location location = new Location(LocationManager.GPS_PROVIDER);
+        location.setLatitude(lat);
+        location.setLongitude(lon);
+        location.setTime(time);
+        location.setAccuracy(5.0f);
+//        location.setAltitude(0.0);
+//        location.setSpeed(50.0f);
+//        location.setBearing(0.0f);
+
+        // https://stackoverflow.com/questions/29927799/settestproviderlocation-error-location-not-being-set-despite-all-parameters
+        if (minVersion_JELLY_BEAN())
+            location.setElapsedRealtimeNanos(SystemClock.elapsedRealtimeNanos());
+
+        return location;
     }
 
     public enum ProblemTextType {DIALOG, PROBLEM_LIST, NOTIF}
@@ -523,7 +544,7 @@ public class InstrTestUtils {
             } else
                 throw new RuntimeException("You must add case in updateFinalField() for value-type: " + value.getClass().getSimpleName());
 
-            // TODO 9: remove after tests
+            // TODO test-cleanup: remove after tests
             System.out.println(String.format(
                     "Class: %s, oldValue: %s, newValue: %s, field: %s",
                     object.getClass().getSimpleName(), oldValue.toString(), newValue.toString(), fieldName));

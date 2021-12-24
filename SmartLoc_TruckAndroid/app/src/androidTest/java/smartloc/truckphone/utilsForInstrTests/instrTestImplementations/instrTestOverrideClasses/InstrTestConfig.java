@@ -8,10 +8,6 @@ public class InstrTestConfig extends Config {
     // of new TimerTask() is not precise enough, and Timer, TimerTask creation, runAllTasks() - all take
     // too big part of shorter UNIT - tests may fail not because code is bad but because with
     // such short UNIT time margins get mixed.
-
-    // TU PRZERWAŁEM - possibly UNIT/intervals - too long for LocationManager, who only can
-    // send new location every secone
-//    private static final long UNIT = 4100;
     private static final long UNIT = 200;
 
     public static final long UNIT_1 = UNIT;
@@ -21,11 +17,6 @@ public class InstrTestConfig extends Config {
     public static final long UNIT_5 = UNIT * 5;
 
     public InstrTestConfig() {
-//        fakeConfigPrep();
-//        assert INTERVAL_BASE == UNIT;
-//        assert INTERVAL_MARGIN == UNIT / 8;
-//        assert DELAY_INSTANT_RUN_ONCE == UNIT / 4;
-
         INTERVAL_BASE = UNIT;
         INTERVAL_MARGIN = UNIT / 8;
         DELAY_INSTANT_RUN_ONCE = UNIT / 4;
@@ -40,18 +31,4 @@ public class InstrTestConfig extends Config {
 
         MIN_DISTANCE_CHANGE_M = 0;
     }
-
-//    public void fakeConfigPrep() {
-//        InstrTestUtils.updateFinalField(this, 1, "INTERVAL_BASE", UNIT);
-//        InstrTestUtils.updateFinalField(this, 1, "INTERVAL_MARGIN", UNIT / 8);
-//        InstrTestUtils.updateFinalField(this, 1, "DELAY_INSTANT_RUN_ONCE", UNIT / 4);
-//
-//        InstrTestUtils.updateFinalField(this, 1, "INTERVAL_TRACKING_IMMEDIATE", UNIT);
-//        InstrTestUtils.updateFinalField(this, 1, "INTERVAL_TRACKING_FAST", UNIT_2);
-//        InstrTestUtils.updateFinalField(this, 1, "INTERVAL_TRACKING_SLOW", UNIT_5);
-//
-////        InstrTestUtils.updateFinalField(this, 1, "TASK_INTERVAL_MAX_EXTENSION", 0.3);
-////        Whitebox.setInternalState(this, "INTERVAL_MARGIN", UNIT);
-////        Whitebox.setInternalState(this, "DELAY_INSTANT_RUN_ONCE", UNIT);
-//    }
 }

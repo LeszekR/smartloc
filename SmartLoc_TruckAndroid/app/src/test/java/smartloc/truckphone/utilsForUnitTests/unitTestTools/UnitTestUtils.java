@@ -81,7 +81,7 @@ public final class UnitTestUtils {
             } else
                 throw new RuntimeException("You must add case in updateFinalField() for value-type: " + value.getClass().getSimpleName());
 
-            // TODO 9: remove after tests
+            // TODO test-cleanup: remove after tests
             System.out.println(String.format(
                     "Class: %s, oldValue: %s, newValue: %s, field: %s",
                     object.getClass().getSimpleName(), oldValue.toString(), newValue.toString(), fieldName));

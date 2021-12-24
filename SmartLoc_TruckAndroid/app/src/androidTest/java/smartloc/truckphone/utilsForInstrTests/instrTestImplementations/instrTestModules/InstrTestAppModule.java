@@ -251,11 +251,12 @@ public class InstrTestAppModule extends AppModule {
                                            @NonNull SchedulerPositionedWaitingRoom waitingRoom,
                                            @NonNull Info info) {
 
-        LocTracker locTracker = spy(new InstrTestLocTracker(
+        InstrTestLocTracker locTracker = spy(new InstrTestLocTracker(
                 config, utilsTime, appState, locStorage, locReceiver,
                 positionFactory, schedulerMailbox, waitingRoom, info));
 
         locReceiver.setListener(locTracker);
+        locTracker.createTasks();
 
         return locTracker;
     }
