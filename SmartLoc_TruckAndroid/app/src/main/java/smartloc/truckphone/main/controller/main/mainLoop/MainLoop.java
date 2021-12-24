@@ -160,7 +160,7 @@ public class MainLoop extends TaskRunner<Void> {
 
         addSingleRunTask(
                 EMainTask.SLOW_DOWN_TRACKING,
-                config.INTERVAL_SLOW_DOWN_TRACKING,
+                config.TIMEOUT_SLOW_DOWN_TRACKING,
                 null,
                 this::slowDownTracking,
                 false);
@@ -180,7 +180,7 @@ public class MainLoop extends TaskRunner<Void> {
         // whose interval is config.INTERVAL_TRACKING_IMMEDIATE
         addSingleRunTask(
                 EMainTask.RELEASE_PACKETS_IF_TIMEOUT_EXPIRED,
-                config.INTERVAL_TIMEOUT_WAIT_FOR_LOCATION,
+                config.TIMEOUT_WAIT_FOR_LOCATION,
                 SchedulerPositionedWaitingRoom.class,
                 this::releasePacketsIfTimeout,
                 false);

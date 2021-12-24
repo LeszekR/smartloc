@@ -18,7 +18,6 @@ public class MainLoopEngine extends TaskRunnerEngine<Void> {
     private Timer timer = null;
     private TimerTask timerTask;
 
-    protected final MainLoopEngine loopTimer = this;
 
 
 //    @Inject
@@ -69,6 +68,7 @@ public class MainLoopEngine extends TaskRunnerEngine<Void> {
 
     @NotNull
     protected TimerTask makeTimerTask() {
+        final MainLoopEngine loopTimer = this;
         return new TimerTask() {
             @Override
             public void run() {

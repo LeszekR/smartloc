@@ -16,7 +16,6 @@ import smartloc.truckphone.globals.utils.UtilsTime;
 import smartloc.truckphone.main.controller.main.Main;
 import smartloc.truckphone.main.controller.requirements.Permissions;
 import smartloc.truckphone.testTools.DebugSettings;
-import smartloc.truckphone.testTools.MyLog;
 
 /**
  * Retrieves location from Android and passes it immediately to {@link LocTracker} via
@@ -38,7 +37,6 @@ abstract class LocReceiverBase implements LocationListener {
     @Setter private LocReceiver locReceiver;
 
     private final String providerType;
-    private boolean looperPrepared;
 
     @Getter private boolean isRunning = false;
     @Getter private long lastInterval = -1;
@@ -50,7 +48,9 @@ abstract class LocReceiverBase implements LocationListener {
 
     // ABSTRACT
     //==============================================================================================
-    /** This method with name "checkPermission" is required by compiler to accept call to
+
+    /**
+     * This method with name "checkPermission" is required by compiler to accept call to
      * LocationManager.requestLocationUpdates()
      */
     protected abstract boolean checkPermission();
@@ -95,10 +95,9 @@ abstract class LocReceiverBase implements LocationListener {
         //  call prepare() in the thread that is to run the loop, and then loop() to have it
         //  process messages until the loop is stopped.
         // https://developer.android.com/reference/android/os/Looper
-        if (!looperPrepared) {
-            looperPrepared = true;
+        // https://stackoverflow.com/questions/32726083/how-to-know-if-looper-is-running
+        if (Looper.myLooper() == null)
             Looper.prepare();
-        }
 
         locationManager.requestLocationUpdates(
                 providerType,
@@ -115,6 +114,8 @@ abstract class LocReceiverBase implements LocationListener {
             return;
 
         locationManager.removeUpdates(this);
+        if (Looper.myLooper() != null)
+            Looper.myLooper().quit();
         isRunning = false;
     }
 
@@ -132,6 +133,7 @@ abstract class LocReceiverBase implements LocationListener {
 
     // LOCATION LISTENER
     //==============================================================================================
+
     /**
      * Android interface intended to implement app reaction to the phone location change. <p>
      * It keeps {@link LocReceiverBase#lastLocation} constantly updated to the newest
@@ -139,19 +141,24 @@ abstract class LocReceiverBase implements LocationListener {
      */
     @Override
     public void onLocationChanged(Location location) {
-        final String timeStr = location.getTime() / 100000 + "." + location.getTime() % 100000;
-        MyLog.d(TAG, "SIM LOCATION: time: " + timeStr + ", lat: " + location.getLatitude() + ", lng: " + location.getLongitude());
+//        final String timeStr = location.getTime() / 100000 + "." + location.getTime() % 100000;
+//        MyLog.d(TAG, "SIM LOCATION: time: " + timeStr + ", lat: " + location.getLatitude() + ", lng: " + location.getLongitude());
         lastLocation = location;
         assert locReceiver != null;
         locReceiver.runLocTrackerTasks(location);
     }
 
     @Override
-    public void onStatusChanged(String s, int i, Bundle bundle) { }
+    public void onStatusChanged(String s, int i, Bundle bundle) {
+    }
+
     @Override
-    public void onProviderEnabled(String s) {}
+    public void onProviderEnabled(String s) {
+    }
+
     @Override
-    public void onProviderDisabled(String s) {}
+    public void onProviderDisabled(String s) {
+    }
 
 
     // FOR MANUAL TESTS ONLY

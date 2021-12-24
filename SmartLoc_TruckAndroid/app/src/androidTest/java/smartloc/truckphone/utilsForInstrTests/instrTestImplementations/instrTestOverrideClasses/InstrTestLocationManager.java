@@ -15,7 +15,6 @@ import java.util.TimerTask;
 import java.util.concurrent.ConcurrentLinkedQueue;
 
 import smartloc.truckphone.exceptions.MException;
-import smartloc.truckphone.testTools.MyLog;
 import smartloc.truckphone.utilsForInstrTests.instrTestTools.EInstrTestException;
 
 import static org.mockito.Mockito.spy;
@@ -217,8 +216,8 @@ public class InstrTestLocationManager {
         location.setLongitude(lonSimulated);
         location.setTime(System.currentTimeMillis());
 
-        final String timeStr = location.getTime() / 100000 + "." + location.getTime() % 100000;
-        MyLog.d(TAG, "SIM LOCATION: time: " + timeStr + ", lat: " + location.getLatitude() + ", lng: " + location.getLongitude());
+//        final String timeStr = location.getTime() / 100000 + "." + location.getTime() % 100000;
+//        MyLog.d(TAG, "SIM LOCATION: time: " + timeStr + ", lat: " + location.getLatitude() + ", lng: " + location.getLongitude());
         return location;
     }
 }

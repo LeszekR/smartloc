@@ -86,7 +86,7 @@ public class UnitTestBaseRobo_LocTracker extends UnitTestBaseRobo {
 
         intervalSavePosSlow = (int) fConfig.INTERVAL_TRACKING_SLOW;
         intervalSavePosFast = (int) fConfig.INTERVAL_TRACKING_FAST;
-        intervalReleasePack = (int) fConfig.INTERVAL_TIMEOUT_WAIT_FOR_LOCATION;
+        intervalReleasePack = (int) fConfig.TIMEOUT_WAIT_FOR_LOCATION;
         intervalTrackingImmed = (int) fConfig.INTERVAL_TRACKING_IMMEDIATE;
         waitInterval = intervalSavePosFast / 4;
 

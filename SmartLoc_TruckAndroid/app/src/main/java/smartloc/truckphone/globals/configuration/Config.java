@@ -58,8 +58,8 @@ public class Config {
     public final long INTERVAL_CHECK_TRACKING = ONE_MINUTE;
     public final long INTERVAL_TRY_START_TRACKING = ONE_MINUTE;
     public final long INTERVAL_AUTOSTART_TRACKING = ONE_MINUTE;
-    public /*final*/ long INTERVAL_SLOW_DOWN_TRACKING = ONE_MINUTE;
-    public /*final*/ long INTERVAL_TIMEOUT_WAIT_FOR_LOCATION = 30 * ONE_SECOND; // see comment in MainLoop where we create task RELEASE_PACKETS_IF_TIMEOUT_EXPIRED
+    public /*final*/ long TIMEOUT_SLOW_DOWN_TRACKING = ONE_MINUTE;
+    public /*final*/ long TIMEOUT_WAIT_FOR_LOCATION = 30 * ONE_SECOND; // see comment in MainLoop where we create task RELEASE_PACKETS_IF_TIMEOUT_EXPIRED
 
     public final long INTERVAL_TRY_SEND_NOW = ONE_MINUTE;
     public final long INTERVAL_TRY_SEND_ROUTE_VIA_NETWORK = 6 * ONE_HOUR;

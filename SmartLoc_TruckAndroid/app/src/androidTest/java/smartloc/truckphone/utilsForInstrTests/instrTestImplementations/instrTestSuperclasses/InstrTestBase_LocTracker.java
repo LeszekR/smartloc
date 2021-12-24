@@ -94,7 +94,7 @@ public class InstrTestBase_LocTracker extends InstrTestBase {
         // set all test time-intervals
         intervalSavePosSlow = (int) fConfig.INTERVAL_TRACKING_SLOW;
         intervalSavePosFast = (int) fConfig.INTERVAL_TRACKING_FAST;
-        intervalReleasePack = (int) fConfig.INTERVAL_TIMEOUT_WAIT_FOR_LOCATION;
+        intervalReleasePack = (int) fConfig.TIMEOUT_WAIT_FOR_LOCATION;
         intervalTrackingImmed = (int) fConfig.INTERVAL_TRACKING_IMMEDIATE;
 
         delayInstant = (int) fConfig.DELAY_INSTANT_RUN_ONCE;

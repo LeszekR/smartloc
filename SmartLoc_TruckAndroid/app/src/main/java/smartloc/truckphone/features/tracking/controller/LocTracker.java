@@ -116,7 +116,7 @@ public class LocTracker extends TaskRunner<Location> {
 
         addSingleRunTask(
                 ELocTask.RELEASE_PACKETS_WAITING_FOR_POSITION,
-                config.INTERVAL_TIMEOUT_WAIT_FOR_LOCATION,
+                config.TIMEOUT_WAIT_FOR_LOCATION,
                 SchedulerPositionedWaitingRoom.class,
                 this::releaseWaitingPackets,
                 false);
@@ -212,7 +212,7 @@ public class LocTracker extends TaskRunner<Location> {
      * </ul>
      * <p><br>
      * <tt>MainLoop.RELEASE_PACKETS_IF_TIMEOUT_EXPIRED</tt> will
-     * <br>1. wait for {@link Config#INTERVAL_TIMEOUT_WAIT_FOR_LOCATION}
+     * <br>1. wait for {@link Config#TIMEOUT_WAIT_FOR_LOCATION}
      * <br>2. if by the time the timeout expired it has not been disabled then it calls once
      * <tt>LocTracker.RELEASE_PACKETS_WAITING_FOR_POSITION.callback</tt>
      * <br>3. now all packets waiting for location get released - either with last location (if fresh
@@ -264,16 +264,16 @@ public class LocTracker extends TaskRunner<Location> {
      * <p>1. Enables <tt>MainLoop's</tt> task <tt>SLOW_DOWN_TRACKING</tt> which will
      * automatically slow down tracking to <tt>{@link Config#INTERVAL_TRACKING_SLOW}</tt>
      * after shorter of times:
-     * <br>  - <tt>fastTrackingSeconds</tt>
-     * <br>  - <tt>{@link Config#INTERVAL_SLOW_DOWN_TRACKING}</tt>
+     * <br>  - <tt>fastTrackingDurationSec</tt>
+     * <br>  - <tt>{@link Config#TIMEOUT_SLOW_DOWN_TRACKING}</tt>
      * <br><br> 2. Sets <tt>SAVE_POSITION</tt> task interval to <tt>{@link Config#INTERVAL_TRACKING_FAST}</tt>
      * <br><br>3. Adjusts <tt>loopInterval</tt> - via {@link TaskRunner#enableTaskRepsLimited(IELoopTask, boolean, Integer, boolean)}.     *
      *
-     * @param fastTrackingSeconds time in s for which server asked for tracking to keep fast frequency
+     * @param fastTrackingDurationSec time in s for which server asked for tracking to keep fast frequency
      */
-    public void speedUpTracking(long fastTrackingSeconds) {
-        long extensionSec = Math.min(fastTrackingSeconds, config.INTERVAL_SLOW_DOWN_TRACKING / 1000);
-        long endTimestamp = (timeSecondsNow() + extensionSec);
+    public void speedUpTracking(long fastTrackingDurationSec) {
+        long durationSec = Math.min(fastTrackingDurationSec, config.TIMEOUT_SLOW_DOWN_TRACKING / 1000);
+        long endTimestamp = (timeSecondsNow() + durationSec);
         locStorage.setTimeEndFastTracking(endTimestamp);
 
         mainLoop.enableTaskSingleRun(EMainTask.SLOW_DOWN_TRACKING, false, true);

@@ -8,6 +8,7 @@ import java.lang.reflect.ParameterizedType;
 import java.util.ArrayList;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import smartloc.truckphone.features.tracking.controller.LocTracker;
 import smartloc.truckphone.features.tracking.controller.locReceiver.LocReceiver;
 import smartloc.truckphone.features.tracking.model.LocStorage;
@@ -50,6 +51,14 @@ public class InstrTestLocTracker extends LocTracker {
     public void createTasks() {
         tasks.clear();
         super.createTasks();
+    }
+
+
+    @Override
+    public synchronized void adjustEngineSpeedIfShould(boolean engineRestart,
+                                                          @Nullable ProblemArr problems,
+                                                          @NotNull Long timeNow){
+        super.adjustEngineSpeedIfShould(engineRestart, problems, timeNow);
     }
 
     /**

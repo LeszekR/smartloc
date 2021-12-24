@@ -502,8 +502,11 @@ public class AppState {
 
             // SERVER AND CONNECTIVITY
             // =====================================================================================
-            case NETWORK_LONG_OFF:
+            case NETWORK_OFF:
                 return !isNetAvailable();
+
+            case NETWORK_LONG_OFF:
+                return !isNetAvailable() && reqsStorage.getTimeServerLost() > config.SERVER_LOST_LONG_MS;
 
             case SERVER_OUT:
                 return reqsStorage.getTimeServerLost() != null;
