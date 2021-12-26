@@ -15,6 +15,7 @@ import java.util.TimerTask;
 import java.util.concurrent.ConcurrentLinkedQueue;
 
 import smartloc.truckphone.exceptions.MException;
+import smartloc.truckphone.testTools.MyLog;
 import smartloc.truckphone.utilsForInstrTests.instrTestTools.EInstrTestException;
 
 import static org.mockito.Mockito.spy;
@@ -46,7 +47,7 @@ public class InstrTestLocationManager {
     private TimerTask timerTask;
     private final Handler handler = new Handler();
 //    private Runnable runnable;
-//    private boolean keepRunning = false;
+    private boolean keepRunning = false;
 
     protected ArrayList<LocationListener> listenerArr = new ArrayList<>();
     protected ConcurrentLinkedQueue<Location> locationQueue = null;
@@ -60,6 +61,9 @@ public class InstrTestLocationManager {
     private long timeSimulated;
     private boolean simulate = false;
     private String providerSimulated;
+
+    private long stopTime;
+    private long startRunTasksTime;
 
     private static InstrTestLocationManager instance;
 
@@ -128,6 +132,9 @@ public class InstrTestLocationManager {
     }
 
     private void startLoop(long interval) {
+        // TODO test-cleanup: if necessary - this is just test implementation
+        MyLog.d(TAG, "*** RESTART_LOCATING: " + (System.currentTimeMillis() - stopTime) + " MILLIS ***");
+
         // https://docs.oracle.com/javase/8/docs/api/java/util/Timer.html
         // public Timer(boolean isDaemon)
         // isDaemon - true if the associated thread should run as a daemon.
@@ -136,11 +143,11 @@ public class InstrTestLocationManager {
         // A daemon thread is called for if the timer will be used to schedule repeating
         // "maintenance activities", which must be performed as long as the application is running,
         // but should not prolong the lifetime of the application.
+        keepRunning = true;
         timer = new Timer();
         timerTask = makeTimerTask();
         timer.schedule(timerTask, interval, interval);
 
-//        keepRunning = true;
 //        runnable = new Runnable() {
 //            @Override
 //            public void run() {
@@ -155,7 +162,7 @@ public class InstrTestLocationManager {
     }
 
     private void stopLoop() {
-//        keepRunning = false;
+        keepRunning = false;
 //        runnable = null;
         if (timer == null && timerTask == null)
             return;
@@ -168,6 +175,10 @@ public class InstrTestLocationManager {
 
         timerTask = null;
         timer = null;
+
+        // TODO test-cleanup: if necessary - this is just test implementation
+        stopTime = System.currentTimeMillis();
+//        MyLog.d(TAG, "*** STOP_LOCATING ***");
     }
 
     @NotNull
@@ -177,6 +188,9 @@ public class InstrTestLocationManager {
 
             @Override
             public void run() {
+                if (!keepRunning)
+                    return;
+
                 if (!looperPrepared) {
                     looperPrepared = true;
                     Looper.prepare();
@@ -187,7 +201,10 @@ public class InstrTestLocationManager {
     }
 
     private void sendNewLocation() {
-        System.out.println("==== InstrTestLocationManager THREAD " + Thread.currentThread().getId() + "====");
+//        System.out.println("==== InstrTestLocationManager THREAD " + Thread.currentThread().getId() + "====");
+        // TODO test-cleanup: if necessary - this is just test implementation
+        startRunTasksTime = System.currentTimeMillis();
+//        MyLog.d(TAG, "*** LOCATING RUN_ALL_TASKS - START ***");
         if (listenerArr.size() == 0)
             throw MException.get(EInstrTestException.LOCATION_LISTENER_ARR_EMPTY, TAG);
 
@@ -205,6 +222,9 @@ public class InstrTestLocationManager {
 
         for (LocationListener listener : listenerArr)
             listener.onLocationChanged(location);
+
+        // TODO test-cleanup: if necessary - this is just test implementation
+//        MyLog.d(TAG, "*** LOCATING RUN_ALL_TASKS - TIME " + (System.currentTimeMillis() - startRunTasksTime) + " MILLIS ***");
     }
 
     private Location getNextSimulatedLocation() {

@@ -22,8 +22,14 @@ import smartloc.truckphone.info.infoForPhoneUser.controller.Info;
 import smartloc.truckphone.main.controller.main.AppState;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerMailbox;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerPositionedWaitingRoom;
+import smartloc.truckphone.testTools.MyLog;
 
 public class InstrTestLocTracker extends LocTracker {
+
+    private final String TAG = getClass().getSimpleName();
+
+    private long timeLastSavedPosition;
+    private long timeLastReleasedPackets;
 
     public InstrTestLocTracker(@NonNull Config config,
                                @NotNull UtilsTime utilsTime,
@@ -56,8 +62,8 @@ public class InstrTestLocTracker extends LocTracker {
 
     @Override
     public synchronized void adjustEngineSpeedIfShould(boolean engineRestart,
-                                                          @Nullable ProblemArr problems,
-                                                          @NotNull Long timeNow){
+                                                       @Nullable ProblemArr problems,
+                                                       @NotNull Long timeNow) {
         super.adjustEngineSpeedIfShould(engineRestart, problems, timeNow);
     }
 
@@ -85,9 +91,29 @@ public class InstrTestLocTracker extends LocTracker {
         return super.checkProblems();
     }
 
-        @Override
+    @Override
     public LoopTask getTask(@NotNull IELoopTask id) {
         return super.getTask(id);
+    }
+
+    @Override
+    protected void saveNewPosition() {
+        // TODO test-cleanup: if necessary - this is just test implementation
+        final long time = System.currentTimeMillis();
+        MyLog.d(TAG, "*** LOCATING SAVE_POSITION after: " + (time - timeLastSavedPosition) + " MILLIS ***");
+        timeLastSavedPosition = time;
+
+        super.saveNewPosition();
+    }
+
+    @Override
+    protected void releaseWaitingPackets() {
+        // TODO test-cleanup: if necessary - this is just test implementation
+        final long time = System.currentTimeMillis();
+        MyLog.d(TAG, "*** LOCATING SAVE_POSITION after: " + (time - timeLastReleasedPackets) + " MILLIS ***");
+        timeLastReleasedPackets = time;
+
+        super.releaseWaitingPackets();
     }
 
     public ArrayList<LoopTask> getTasks() {

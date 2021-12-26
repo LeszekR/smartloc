@@ -18,6 +18,7 @@ import smartloc.truckphone.utilsForInstrTests.instrTestImplementations.instrTest
 import smartloc.truckphone.utilsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestLocationManager;
 import smartloc.truckphone.utilsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestMainLoop;
 
+import static org.mockito.Mockito.reset;
 import static smartloc.truckphone.utilsForInstrTests.instrTestTools.InstrTestUtils.enablePhoneGps;
 import static smartloc.truckphone.utilsForInstrTests.instrTestTools.InstrTestUtils.prepTask;
 
@@ -98,12 +99,13 @@ public class InstrTestBase_LocTracker extends InstrTestBase {
         intervalTrackingImmed = (int) fConfig.INTERVAL_TRACKING_IMMEDIATE;
 
         delayInstant = (int) fConfig.DELAY_INSTANT_RUN_ONCE;
-        timeRestartLocManager = 10;  // IMPORTANT - log the time in test, correct the value
-        timeRunTasks = 3;
+        timeRestartLocManager = 8;
+        timeRunTasks = 20;
         waitInterval = timeRestartLocManager / 2;
 
         // reset counters
         nSavePos = nReleasePack = 0;
+        reset(schedulerMailboxSpy, waitingRoomSpy);
 
         // prepare
         enablePhoneGps();

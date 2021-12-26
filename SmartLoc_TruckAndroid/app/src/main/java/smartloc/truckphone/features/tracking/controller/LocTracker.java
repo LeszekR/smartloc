@@ -54,7 +54,7 @@ import static smartloc.truckphone.main.controller.main.mainLoop.EMainTask.RELEAS
 @Singleton
 public class LocTracker extends TaskRunner<Location> {
 
-    private final String TAG = "LocTracker";
+    private final String TAG = getClass().getSimpleName();
 
     private final AppState appState;
     private final LocStorage locStorage;
@@ -150,7 +150,7 @@ public class LocTracker extends TaskRunner<Location> {
     /**
      * SAVE POSTION
      */
-    private void saveNewPosition() {
+    protected void saveNewPosition() {
         schedulerMailbox.savePosition(positionFactory.getWithShortTimestamp(input));
 
         // TODO test-cleanup: usunąc po testach
@@ -171,7 +171,7 @@ public class LocTracker extends TaskRunner<Location> {
      * Makes <tt>{@link SchedulerPositionedWaitingRoom}</tt> release all <tt>{@link smartloc.truckphone.netGsmComm.model.packet.PacketToServer}s</tt>
      * waiting for <tt>{@link Position}</tt> with currently best obtainable <tt>Location</tt> .
      */
-    private void releaseWaitingPackets() {
+    protected void releaseWaitingPackets() {
         // The following line must NOT be moved to LocTracker since this method
         // is called asynchronously as callback to onLocationChanged from LocReceiver.
         // We can stop waiting for location only after releasing packets, what happens here and

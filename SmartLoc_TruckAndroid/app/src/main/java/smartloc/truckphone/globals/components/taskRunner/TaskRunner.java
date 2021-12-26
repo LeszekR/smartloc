@@ -143,7 +143,7 @@ import static smartloc.truckphone.test_helpers.TestUtils.getTimeNs;
 public abstract class TaskRunner<T> {
 
     public String getMyId() {
-        return "TaskRunner @" + idTime;
+        return  "(" + getClass().getSimpleName().split("\\$")[0] + ") TaskRunner @ " + idTime;
     }
 
     final long idTime = getTimeNs(6);

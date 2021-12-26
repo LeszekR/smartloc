@@ -214,21 +214,24 @@ public class LocTracker_StartStopSpeed_Test extends InstrTestBase_LocTracker {
 
         // ...........................................................
         // engine_____    --S--\--\--\-S------\------\--
-        // savePositions  --1--\--\--\-\------\------\--
+        // savePositions  --1--\--\--\--------\------\--
         // releasePackets ------------------------------
         //                --1----------2---------------3
 
         // WITH
-        timeoutMs_A = (int)
-                /* 1 */  (timeRestartLocManager + delayInstant + timeRestartLocManager
-                /* 2 */ + (intervalSavePosFast + timeRunTasks) * 3.5);
-        timeoutMs_B = (int) (timeoutMs_A
-                /* 3 */ + timeRestartLocManager + (intervalSavePosSlow + timeRunTasks) * 2.5);
+        timeoutMs_A =
+                /* 1 */  timeRestartLocManager + delayInstant + timeRunTasks + timeRestartLocManager
+                /* 2 */ + (intervalSavePosFast + timeRunTasks) * 3 + intervalSavePosFast / 2;
+        timeoutMs_B = timeoutMs_A
+                /* 3 */ + timeRestartLocManager + (intervalSavePosSlow + timeRunTasks) * 2 + (int)(intervalSavePosSlow * 0.5);
 
 
+        instrTestLocationManagerSpy.activateDefaultLatSimulation();
+        mainLoopSpy.stopTaskLoop();
+//        doNothing().when(mainLoopSpy).enableTaskSingleRun(eq(EMainTask.SLOW_DOWN_TRACKING), anyBoolean(), anyBoolean());
+//        doNothing().when(mainLoopSpy).enableTaskSingleRun(EMainTask.SLOW_DOWN_TRACKING, false, true);
         InstrTestUtils.prepTask(fConfig, false, 0, savePositions);
         InstrTestUtils.prepTask(fConfig, false, 0, 0, releasePackets);
-        instrTestLocationManagerSpy.activateDefaultLatSimulation();
 
 
         // start tracking fast
@@ -236,6 +239,8 @@ public class LocTracker_StartStopSpeed_Test extends InstrTestBase_LocTracker {
         waitingThread_A = justStartWaiting(timeoutMs_A, waitInterval);
         waitingThread_B = justStartWaiting(timeoutMs_B, waitInterval);
         locTrackerSpy.speedUpTracking(fConfig.TIMEOUT_SLOW_DOWN_TRACKING);
+
+        // TU PRZERWAŁEM - test fails
 
         // ...........
         joinWaitingThread(waitingThread_A);
@@ -266,7 +271,7 @@ public class LocTracker_StartStopSpeed_Test extends InstrTestBase_LocTracker {
         assertEquals(intervalSavePosSlow, locTrackerSpy.getLoopInterval());
         assertTrue(savePositions.isActive());
         assertFalse(releasePackets.isActive());
-        nSavePos += 3;
+        nSavePos += 2;
         verify(schedulerMailboxSpy, times(nSavePos)).savePosition(any());
     }
 

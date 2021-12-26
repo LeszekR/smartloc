@@ -6,6 +6,7 @@ import javax.inject.Singleton;
 /**
  * Klasa konfiguracyjna aplikacji Smartloc.
  * <br></be><br>All constants here are non-static to make it mockable for tests.
+ *
  * @author Dominik Kreński
  * @version 1.0
  * @since 19-10-2017
@@ -14,7 +15,8 @@ import javax.inject.Singleton;
 public class Config {
 
 
-    public Config() { }
+    public Config() {
+    }
 
 
     // SERVER ADDRESS
@@ -25,23 +27,23 @@ public class Config {
     public final String SERVER_IP_LAN_LR = "192.168.0.18";
     public final String SERVER_IP_LAN_OFFICE = "192.168.2.254";
 
-//    public final String SERVER_URL = "https://" + Config.SERVER_IP_WEB + "/php/msg_phone/phone_http.php";
+    //    public final String SERVER_URL = "https://" + Config.SERVER_IP_WEB + "/php/msg_phone/phone_http.php";
     public final String SERVER_URL = "https://***/php/msg_phone/phone_http.php";
 
     public final String SERVER_PHONE = "123456789";
 
 
     public static final long ONE_SECOND = 1000;
-    public static final long ONE_MINUTE = 60 * ONE_SECOND;
-    public static final long ONE_HOUR = 60 * ONE_MINUTE;
-    public static final long ONE_DAY = 24 * ONE_HOUR;
+    public static final long ONE_MINUTE = ONE_SECOND * 60;
+    public static final long ONE_HOUR = ONE_MINUTE * 60;
+    public static final long ONE_DAY = ONE_HOUR * 24;
 
-    
+
     // TASK RUNNER
     // ........................................................................
     // DO NOT MAKE FINAL - until TestUtils.updateFinalField() starts working properly - or it will be impossible to mock for tests
     // TODO 9: remove INTERVAL_MARGIN here and in tests - it has been excluded from app logic
-    public /*static final*/ long INTERVAL_MARGIN = 200;                       // milliseconds
+    public /*static final*/ long INTERVAL_MARGIN = ONE_SECOND / 5;                       // milliseconds
     public /*static final*/ long DELAY_INSTANT_RUN_ONCE = ONE_SECOND;     // runs once all TaskRunner's timeNextRun-expired tasks
 //    public final double TASK_INTERVAL_MAX_EXTENSION = 0.10; //1.10;
 
@@ -49,22 +51,22 @@ public class Config {
     // ........................................................................
     public /*final*/ long INTERVAL_BASE = ONE_MINUTE;
     public final long INTERVAL_CHECK_REQUIREMENTS_NORMAL = ONE_MINUTE;
-    public final long INTERVAL_CHECK_REQUIREMENTS_FAST = (long)(0.5 * ONE_SECOND);
-    public final long INTERVAL_SLOW_DOWN_CHECK_REQS = 2 * ONE_MINUTE;
+    public final long INTERVAL_CHECK_REQUIREMENTS_FAST = ONE_SECOND / 2;
+    public final long INTERVAL_SLOW_DOWN_CHECK_REQS = ONE_MINUTE * 2;
 
     public final long INTERVAL_CHECK_SERVER = ONE_MINUTE;
-    public final long INTERVAL_AUTHENTICATION = 5 * ONE_SECOND;
+    public final long INTERVAL_AUTHENTICATION = ONE_SECOND * 5;
 
     public final long INTERVAL_CHECK_TRACKING = ONE_MINUTE;
     public final long INTERVAL_TRY_START_TRACKING = ONE_MINUTE;
     public final long INTERVAL_AUTOSTART_TRACKING = ONE_MINUTE;
     public /*final*/ long TIMEOUT_SLOW_DOWN_TRACKING = ONE_MINUTE;
-    public /*final*/ long TIMEOUT_WAIT_FOR_LOCATION = 30 * ONE_SECOND; // see comment in MainLoop where we create task RELEASE_PACKETS_IF_TIMEOUT_EXPIRED
+    public /*final*/ long TIMEOUT_WAIT_FOR_LOCATION = ONE_SECOND * 30; // see comment in MainLoop where we create task RELEASE_PACKETS_IF_TIMEOUT_EXPIRED
 
     public final long INTERVAL_TRY_SEND_NOW = ONE_MINUTE;
-    public final long INTERVAL_TRY_SEND_ROUTE_VIA_NETWORK = 6 * ONE_HOUR;
+    public final long INTERVAL_TRY_SEND_ROUTE_VIA_NETWORK = ONE_HOUR * 6;
     public final long INTERVAL_CHECK_OLD_PACKETS = ONE_HOUR;
-    public final long INTERVAL_SEND_OLD_PACKETS_NOW = 10 * ONE_MINUTE;
+    public final long INTERVAL_SEND_OLD_PACKETS_NOW = ONE_MINUTE * 10;
 
     public final long INTERVAL_REMINDER = ONE_HOUR;
     public final long INTERVAL_DELETE_OLD_MSGS = ONE_HOUR;
@@ -79,10 +81,10 @@ public class Config {
     // ........................................................................
     public /*final*/ long INTERVAL_TRACKING_IMMEDIATE = ONE_SECOND / 4;         // immediate location read - e.g. event_report
     public /*final*/ long INTERVAL_TRACKING_FAST = ONE_MINUTE;                  // e.g. geofencing
-    public /*final*/ long INTERVAL_TRACKING_SLOW = 15 * ONE_MINUTE;             // default - location save
+    public /*final*/ long INTERVAL_TRACKING_SLOW = ONE_MINUTE * 15;             // default - location save
 
-    public /*final*/ long TRACK_WAIT_FOR_FRESH_LOC_TIMEOUT = 5 * ONE_MINUTE;
-    public /*final*/ long MAX_AGE_LAST_LOC = 5 * ONE_MINUTE;
+    public /*final*/ long TRACK_WAIT_FOR_FRESH_LOC_TIMEOUT = ONE_MINUTE * 5;
+    public /*final*/ long MAX_AGE_LAST_LOC = ONE_MINUTE * 5;
 
     public /*final*/ int MIN_DISTANCE_CHANGE_M = 10;
     // TODO test-cleanup: usunąc po testach
@@ -91,7 +93,6 @@ public class Config {
 
     // TODO 9: properly define 19:00 hrs time for TIME_DEL_OLD_MSGS
     //public final LocalDateTime TIME_DEL_OLD_MSGS		= 19:00 hrs;
-
 
 
     /**
