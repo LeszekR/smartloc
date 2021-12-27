@@ -59,19 +59,12 @@ import smartloc.truckphone.utilsForInstrTests.instrTestImplementations.instrTest
 import smartloc.truckphone.utilsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestLocReceiverGps;
 import smartloc.truckphone.utilsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestLocReceiverNet;
 import smartloc.truckphone.utilsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestLocTracker;
-import smartloc.truckphone.utilsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestLocationManager;
 import smartloc.truckphone.utilsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestMainLoop;
 import smartloc.truckphone.utilsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestProblemFixer;
 
 import static org.mockito.Mockito.spy;
 
 public class InstrTestAppModule extends AppModule {
-
-    @Singleton
-    @Provides
-    protected InstrTestLocationManager provideInstrTestLocationManager() {
-        return spy(new InstrTestLocationManager());
-    }
 
     @Override
     @Singleton

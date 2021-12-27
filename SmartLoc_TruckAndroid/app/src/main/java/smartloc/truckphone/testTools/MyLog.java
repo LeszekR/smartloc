@@ -54,12 +54,28 @@ public final class MyLog {
     }
 
     @NotNull
-    private static String getThreadName() {
+    public static String getThreadName() {
         final String threadName = Thread.currentThread().getName();
 //        int stringStart = Math.max(threadName.length() - 50, 0);
 //        final String threadNameShort = threadName.substring(stringStart);
-        final String[] stringArr = threadName.split("\\.");
-        final String threadNameShort = stringArr[stringArr.length - 1];
+        final String threadNameShort = cleanName(threadName);
         return " [" + Thread.currentThread().getId() + " - " + threadNameShort + "]";
+    }
+
+    public static String cleanName(String threadName) {
+        final String[] stringArr = threadName.split("\\.");
+        return stringArr[stringArr.length - 1];
+    }
+
+    public static String cleanName(Object object) {
+        String[] stringArr = object.getClass().getSimpleName().split("\\.");
+        return "[" + stringArr[stringArr.length - 1].split("\\$")[0] + "]";
+    }
+
+    public static void logTaskRunner(@NotNull String TAG, @NotNull String msg) {
+        if (TAG.equals("TaskRunner"))
+            System.out.println(msg);
+        else
+            d(TAG, msg);
     }
 }

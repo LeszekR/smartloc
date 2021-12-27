@@ -20,6 +20,7 @@ import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.truckphone.main.controller.main.AppState;
 import smartloc.truckphone.main.controller.main.mainLoop.MainLoop;
 
+import static smartloc.truckphone.testTools.MyLog.logTaskRunner;
 import static smartloc.truckphone.test_helpers.TestUtils.getTimeMs;
 import static smartloc.truckphone.test_helpers.TestUtils.getTimeMsNs;
 import static smartloc.truckphone.test_helpers.TestUtils.getTimeNs;
@@ -143,7 +144,7 @@ import static smartloc.truckphone.test_helpers.TestUtils.getTimeNs;
 public abstract class TaskRunner<T> {
 
     public String getMyId() {
-        return  "(" + getClass().getSimpleName().split("\\$")[0] + ") TaskRunner @ " + idTime;
+        return "(" + getClass().getSimpleName().split("\\$")[0] + ") TaskRunner @ " + idTime;
     }
 
     final long idTime = getTimeNs(6);
@@ -263,7 +264,8 @@ public abstract class TaskRunner<T> {
 
     public final void stopTaskLoop() {
         // TODO test-cleanup: remove log after tests
-        System.out.println("++ TaskRunner stopTaskLoop() time; " + getTimeMsNs() + " ++");
+        logTaskRunner(TAG, "++ TaskRunner stopTaskLoop() time; " + getTimeMsNs() + " ++");
+
         engine.stopLoop();
     }
 
@@ -340,7 +342,7 @@ public abstract class TaskRunner<T> {
         setInput(input);
 
         // TODO test-cleanup: remove log after tests
-        System.out.println("*** TaskRuner.runAllTasks() ==> time: " + getTimeMsNs() + " ****************");
+        logTaskRunner(TAG, "*** TaskRuner.runAllTasks() ==> time: " + getTimeMsNs() + " ****************");
 
         long timeNow = timeMillisNow();
 
@@ -351,7 +353,7 @@ public abstract class TaskRunner<T> {
         loopNextTime = timeNow + loopInterval;
 
         // TODO test-cleanup: remove log after tests
-        System.out.println("\t----- running -> time: " + getTimeMsNs() + " -----------------");
+        logTaskRunner(TAG, "\t----- running -> time: " + getTimeMsNs() + " -----------------");
         for (LoopTask loopTask : tasksToRun)
             if (loopTask.isActive())   // the task may have just been disabled by another task
                 loopTask.callback.run();
@@ -391,7 +393,7 @@ public abstract class TaskRunner<T> {
 
         synchronized (this) {
             // TODO test-cleanup: remove log after tests
-            System.out.println("  === TaskRuner.getRunList() ==> time: " + getTimeMs() + " =================");
+            logTaskRunner(TAG, "  === TaskRuner.getRunList() ==> time: " + getTimeMs() + " =================");
 
             for (LoopTask task : tasks)
                 if (task.isActive() && isTaskDue(task, timeNow))
@@ -419,7 +421,7 @@ public abstract class TaskRunner<T> {
      */
     private boolean isTaskDue(@NotNull LoopTask task, long timeNow) {
         // TODO test-cleanup: remove log after tests
-        System.out.println("isTaskDue(): timeNow: " + timeNow % 100000 + ", task.timeNextRun: " + task.getTimeNextRun() % 100000 + ", task: " + task.id);
+        logTaskRunner(TAG, "isTaskDue(): timeNow: " + timeNow % 100000 + ", task.timeNextRun: " + task.getTimeNextRun() % 100000 + ", task: " + task.id);
 
         return task.getTimeNextRun() < timeNow + loopInterval + config.INTERVAL_MARGIN;
     }
@@ -492,15 +494,15 @@ public abstract class TaskRunner<T> {
         final boolean isSuccessInterval = task.getInterval() == task.successInterval;
 
         // TODO test-cleanup: remove log after test
-//        System.out.println("\t^^ setSuccessDependantTask 0: interval: " + task.getInterval() + ", successInterval: " + task.successInterval + ", task: " + task.id);
-//        System.out.println("\t^^ setSuccessDependantTask 1: isTaskSuccess: " + isTaskSuccess + ", isSuccessInterval: " + isSuccessInterval + ", task: " + task.id);
+//        logTaskRunner(TAG, "\t^^ setSuccessDependantTask 0: interval: " + task.getInterval() + ", successInterval: " + task.successInterval + ", task: " + task.id);
+//        logTaskRunner(TAG, "\t^^ setSuccessDependantTask 1: isTaskSuccess: " + isTaskSuccess + ", isSuccessInterval: " + isSuccessInterval + ", task: " + task.id);
 
         if (task.getNReps() != null)
             if (isTaskSuccess)
                 setNRepsDependantTask(task);
 
         // TODO test-cleanup: remove log after test
-//        if (!task.isActive()) System.out.println("\t^^ setSuccessDependantTask 2: task got DISABLED, task: " + task.id);
+//        if (!task.isActive()) logTaskRunner(TAG, "\t^^ setSuccessDependantTask 2: task got DISABLED, task: " + task.id);
 
         if (!task.isActive())
             return;
@@ -508,12 +510,12 @@ public abstract class TaskRunner<T> {
         if (isTaskSuccess && !isSuccessInterval) {
             task.setInterval(task.successInterval);
             // TODO test-cleanup: remove log after test
-//            System.out.println("\t^^ setSuccessDependantTask 3: task gets its SUCCESS_INTERVAL, task: " + task.id);
+//            logTaskRunner(TAG, "\t^^ setSuccessDependantTask 3: task gets its SUCCESS_INTERVAL, task: " + task.id);
 
         } else if (!isTaskSuccess && isSuccessInterval) {
             task.setInterval(config.INTERVAL_BASE);
             // TODO test-cleanup: remove log after test
-//            System.out.println("\t^^ setSuccessDependantTask 4: task gets INTERVAL_BASE interval: " + config.INTERVAL_BASE + " , task: " + task.id);
+//            logTaskRunner(TAG, "\t^^ setSuccessDependantTask 4: task gets INTERVAL_BASE interval: " + config.INTERVAL_BASE + " , task: " + task.id);
         }
     }
 
@@ -523,7 +525,7 @@ public abstract class TaskRunner<T> {
         task.setActive(task.getNReps() > 0);
 
         // TODO test-cleanup: remove log after test
-        System.out.println("\t @@ " + task.id + " nReps: " + task.getNReps());
+        logTaskRunner(TAG, "\t @@ " + task.id + " nReps: " + task.getNReps());
     }
 
 
@@ -561,13 +563,13 @@ public abstract class TaskRunner<T> {
         loopNextTime = timeNow + loopInterval;
 
         // TODO test-cleanup: remove log after test
-        System.out.println(getMyId() + " => adjustEngineSpeedIfShould().minInterval: " + minInterval + ", loopInterval before/after: " + intervalBefore + "/" + loopInterval);
+        logTaskRunner(TAG, getMyId() + " => adjustEngineSpeedIfShould().minInterval: " + minInterval + ", loopInterval before/after: " + intervalBefore + "/" + loopInterval);
 
         if (problems == null)
             problems = checkProblems();
 
         // TODO test-cleanup: remove log after test
-        System.out.println(getMyId() + " => adjustEngineSpeedIfShould().restartLoop() time: " + getTimeMs() + ", interval: " + minInterval + ", engineRestart: " + engineRestart);
+        logTaskRunner(TAG, getMyId() + " => adjustEngineSpeedIfShould().restartLoop() time: " + getTimeMs() + ", interval: " + minInterval + ", engineRestart: " + engineRestart);
 
         // if problems prevent engine from running it should stop here - check the TaskRunnerEngine implementation
         engine.restartLoop(problems, minInterval);
@@ -600,7 +602,7 @@ public abstract class TaskRunner<T> {
         long timeLeft;
 
         // TODO test-cleanup: remove log after tests
-//        System.out.println(getMyId() + " => getMinIntervalOfActiveTasks: timeNow: " + timeNow % 10000);
+//        logTaskRunner(TAG, getMyId() + " => getMinIntervalOfActiveTasks: timeNow: " + timeNow % 10000);
 
         for (LoopTask task : tasks) {
 
@@ -608,13 +610,13 @@ public abstract class TaskRunner<T> {
                 continue;
 
             // TODO test-cleanup: remove log after tests
-//            System.out.println("\t(task.getInterval(): " + task.getInterval() + ", minInterval: " + minInterval + ", task.id: " + task.id + ")");
+//            logTaskRunner(TAG, "\t(task.getInterval(): " + task.getInterval() + ", minInterval: " + minInterval + ", task.id: " + task.id + ")");
             if (task.getInterval() < minInterval)
                 minInterval = task.getInterval();
 
             timeLeft = timeToNextRun(task, timeNow);
             // TODO test-cleanup: remove log after tests
-//            System.out.println("\t\t(timeLeft: " + timeLeft + ", minInterval: " + minInterval + ", task.id: " + task.id + ")");
+//            logTaskRunner(TAG, "\t\t(timeLeft: " + timeLeft + ", minInterval: " + minInterval + ", task.id: " + task.id + ")");
             if (timeLeft < minInterval)
                 minInterval = timeLeft;
         }
@@ -637,7 +639,7 @@ public abstract class TaskRunner<T> {
      */
     private long timeToNextRun(@NotNull LoopTask task, long timeNow) {
         // TODO test-cleanup: remove log after tests
-        System.out.println("\t=> timeToNextRun: timeNow: " + timeNow % 10000 + ", task.timeNextRun: " + task.getTimeNextRun() % 10000 + ", task: " + task.id);
+        logTaskRunner(TAG, "\t=> timeToNextRun: timeNow: " + timeNow % 10000 + ", task.timeNextRun: " + task.getTimeNextRun() % 10000 + ", task: " + task.id);
 
         return Math.max(
                 task.getTimeNextRun() - timeNow,
@@ -669,7 +671,7 @@ public abstract class TaskRunner<T> {
      */
     private synchronized void enableTask(@NotNull IELoopTask id, @Nullable TaskEnableParams params) {
         // TODO test-cleanup: remove log after tests
-        System.out.println(getMyId() + " => TaskRunner enableTask()  time " + getTimeMsNs() + " , task: " + id);
+        logTaskRunner(TAG, getMyId() + " => TaskRunner enableTask()  time " + getTimeMsNs() + " , task: " + id);
 
         // default params in the absence of specified ones
         if (params == null)
@@ -733,7 +735,7 @@ public abstract class TaskRunner<T> {
      */
     public final synchronized void disableTask(@NotNull IELoopTask id) {
         // TODO test-cleanup: remove log after tests
-        System.out.println(getMyId() + " => TaskRunner disableTask()  time " + getTimeMsNs() + " , task: " + id);
+        logTaskRunner(TAG, getMyId() + " => TaskRunner disableTask()  time " + getTimeMsNs() + " , task: " + id);
 
         if (!getTask(id).isActive())
             return;
