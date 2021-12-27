@@ -72,6 +72,7 @@ public final class MyLog {
         return "[" + stringArr[stringArr.length - 1].split("\\$")[0] + "]";
     }
 
+
     public static void logTaskRunner(@NotNull String TAG, @NotNull String msg) {
         if (TAG.equals("TaskRunner"))
             System.out.println(msg);
