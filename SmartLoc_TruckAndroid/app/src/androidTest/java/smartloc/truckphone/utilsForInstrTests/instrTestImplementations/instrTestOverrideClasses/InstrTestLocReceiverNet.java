@@ -1,5 +1,6 @@
 package smartloc.truckphone.utilsForInstrTests.instrTestImplementations.instrTestOverrideClasses;
 
+import android.location.Location;
 import android.location.LocationManager;
 
 import androidx.annotation.NonNull;
@@ -11,9 +12,11 @@ import smartloc.truckphone.main.controller.requirements.Permissions;
 import smartloc.truckphone.testTools.DebugSettings;
 import smartloc.truckphone.testTools.MyLog;
 
+import static smartloc.truckphone.testTools.MyLog.shortHash;
+
 public class InstrTestLocReceiverNet extends LocReceiverNet {
 
-    private final String TAG = getClass().getSimpleName();
+    private final String TAG = getClass().getSimpleName() + "@" + shortHash(this);
 
     private final InstrTestLocationManager mockLocationManager;
 
@@ -29,7 +32,7 @@ public class InstrTestLocReceiverNet extends LocReceiverNet {
 
     @Override
     public void startTracking(long interval) {
-        MyLog.d(TAG, "*** LOCATING_NET startTracking() ***");
+//        MyLog.d(TAG, "*** LOCATING_NET startTracking() ***");
         super.startTracking(interval);
         locationManager.removeUpdates(this);
         mockLocationManager.tRequestLocationUpdates(interval, this);
@@ -37,8 +40,17 @@ public class InstrTestLocReceiverNet extends LocReceiverNet {
 
     @Override
     public void stopTracking() {
-        MyLog.d(TAG, "*** LOCATING_NET stopTracking() ***");
+//        MyLog.d(TAG, "*** LOCATING_NET stopTracking() ***");
         super.stopTracking();
+
+        if (!this.isRunning())
+            return;
         mockLocationManager.tRemoveUpdates(this);
+    }
+
+    @Override
+    public void onLocationChanged(Location location) {
+        super.onLocationChanged(location);
+        MyLog.d(TAG, "*** LOCATING_NET onLocationChanged() ***");
     }
 }

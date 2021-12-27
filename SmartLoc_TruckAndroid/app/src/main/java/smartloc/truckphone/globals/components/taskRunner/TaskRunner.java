@@ -149,7 +149,7 @@ public abstract class TaskRunner<T> {
 
     final long idTime = getTimeNs(6);
 
-    private final String TAG = getClass().getSimpleName();
+    private final String TAG = getClass().getSimpleName() + "@" + this.hashCode();
 
     protected final Config config;
     private final UtilsTime utilsTime;
@@ -716,7 +716,10 @@ public abstract class TaskRunner<T> {
     }
 
     // TODO 9: test it
-    public final void enableTaskSingleRun(@NotNull IELoopTask id, boolean runOnStart, boolean taskRestart) {
+    // "final" prevents it from Mockito.doNothing()
+    // Yet PowerMock cannot be used in Android tests because of missing dependencies in JavaBeans
+    // used by Google in Android
+    public /*final*/ void enableTaskSingleRun(@NotNull IELoopTask id, boolean runOnStart, boolean taskRestart) {
         if (!(getTask(id) instanceof LoopTaskSingleRun))
             throw MException.get(EProdException.FORBIDDEN_TASK_TYPE_FOR_ENABLE_SINGLERUN, TAG);
         enableTask(id, new TaskEnableParams(runOnStart, 1, taskRestart));

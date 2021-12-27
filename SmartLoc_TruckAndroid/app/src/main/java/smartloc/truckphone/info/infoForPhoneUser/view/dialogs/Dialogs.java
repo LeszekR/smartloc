@@ -90,7 +90,7 @@ import static smartloc.truckphone.info.infoForPhoneUser.view.dialogs.DialogFrag_
 @Singleton
 public class Dialogs {
 
-    private final String TAG = getClass().getSimpleName();
+    private final String TAG = getClass().getSimpleName() + "@" + this.hashCode();
 
     private final AppState appState;
     private final ReqsStorage reqsStorage;

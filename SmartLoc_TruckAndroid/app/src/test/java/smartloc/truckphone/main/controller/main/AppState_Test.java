@@ -98,7 +98,7 @@ import static smartloc.truckphone.utilsForUnitTests.unitTestTools.UnitTestUtils.
 @FixMethodOrder(MethodSorters.NAME_ASCENDING)
 public class AppState_Test {
 
-    private final String TAG = getClass().getSimpleName();
+    private final String TAG = getClass().getSimpleName() + "@" + this.hashCode();
 
     // source
     // https://github.com/robolectric/robolectric/blob/master/robolectric/src/test/java/org/robolectric/shadows/ShadowConnectivityManagerTest.java

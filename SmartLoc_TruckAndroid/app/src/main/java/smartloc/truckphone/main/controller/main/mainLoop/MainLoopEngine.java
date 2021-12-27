@@ -18,6 +18,7 @@ public class MainLoopEngine extends TaskRunnerEngine<Void> {
     private Timer timer = null;
     private TimerTask timerTask;
 
+    // TODO 0: if makes sense - replace Timer with Handler as in InstrTestLocationManager
 
 
 //    @Inject

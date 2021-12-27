@@ -27,7 +27,7 @@ import static smartloc.truckphone.BuildConfig.APPLICATION_ID;
 public class ProblemFixer {
 
 
-    private final String TAG = getClass().getSimpleName();
+    private final String TAG = getClass().getSimpleName() + "@" + this.hashCode();
 
     private final Main main;
     protected final AppState appState;

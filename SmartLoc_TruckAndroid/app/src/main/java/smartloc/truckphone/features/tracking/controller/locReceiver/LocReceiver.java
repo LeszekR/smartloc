@@ -16,7 +16,7 @@ import smartloc.truckphone.main.controller.main.AppState;
 @Singleton
 public class LocReceiver extends TaskRunnerEngine<Location> {
 
-    private final String TAG = getClass().getSimpleName();
+    private final String TAG = getClass().getSimpleName() + "@" + this.hashCode();
 
     private final Config config;
     private final AppState appState;

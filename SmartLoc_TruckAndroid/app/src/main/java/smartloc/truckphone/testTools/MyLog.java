@@ -14,6 +14,7 @@ import static smartloc.truckphone.testTools.DebugSettings.debugConf;
  */
 public final class MyLog {
 
+    private static volatile long timeOld = 0;
 
     // PUBLIC
     //==============================================================================================
@@ -59,7 +60,11 @@ public final class MyLog {
 //        int stringStart = Math.max(threadName.length() - 50, 0);
 //        final String threadNameShort = threadName.substring(stringStart);
         final String threadNameShort = cleanName(threadName);
-        return " [" + Thread.currentThread().getId() + " - " + threadNameShort + "]";
+        final long timeNew = System.currentTimeMillis();
+        final long interval = timeOld == 0 ? 0 : timeNew - timeOld;
+        timeOld = timeNew;
+//        return " [" + Thread.currentThread().getId() + "-" + threadNameShort + " " + interval + " ms]";
+        return " [" + Thread.currentThread().getId() + " - " + threadNameShort + " -> " + interval + " ms ]";
     }
 
     public static String cleanName(String threadName) {
@@ -69,7 +74,11 @@ public final class MyLog {
 
     public static String cleanName(Object object) {
         String[] stringArr = object.getClass().getSimpleName().split("\\.");
-        return "[" + stringArr[stringArr.length - 1].split("\\$")[0] + "]";
+        return "[" + stringArr[stringArr.length - 1].split("\\$")[0] + "@" + shortHash(object) + "]";
+    }
+
+    public static int shortHash(Object object) {
+        return object.hashCode() % 10000;
     }
 
     public static void logTaskRunner(@NotNull String TAG, @NotNull String msg) {

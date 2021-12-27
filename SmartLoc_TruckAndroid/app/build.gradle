@@ -438,7 +438,12 @@ dependencies {
     androidTestImplementation 'org.mockito:mockito-core:3.2.4'
     androidTestImplementation 'org.powermock:powermock-module-junit4:2.0.7'
     androidTestImplementation group: 'org.powermock', name: 'powermock-mockito-release-full', version: '1.6.4', ext: 'pom'
-
+    // The only correct answer is PowerMockito does not support the Davik VM Android uses, it is
+    // meant for a standard JVM. So you can't use it with instrumented tests, only unit tests.
+    // I have heard there's a library called OpenDex that allows you to use PowerMockito even
+    // with Android but it seems a bit involved to setup and I haven't personally tried it.
+    // https://stackoverflow.com/questions/53667531/more-than-one-file-was-found-with-os-independent-path-mockito-extensions-org-mo
+//    androidTestImplementation group: 'org.powermock', name: 'powermock-api-mockito2', version: '2.0.7'
 
     androidTestImplementation 'androidx.test.uiautomator:uiautomator:2.2.0'
 

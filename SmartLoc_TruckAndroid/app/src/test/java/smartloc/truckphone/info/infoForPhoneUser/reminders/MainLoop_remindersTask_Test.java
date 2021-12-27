@@ -47,7 +47,7 @@ import static smartloc.truckphone.utilsForUnitTests.unitTestTools.UnitTestUtils.
 @FixMethodOrder(MethodSorters.NAME_ASCENDING)
 public class MainLoop_remindersTask_Test {
 
-    private final String TAG = getClass().getSimpleName();
+    private final String TAG = getClass().getSimpleName() + "@" + this.hashCode();
 
     private Main main;
     private Config config;

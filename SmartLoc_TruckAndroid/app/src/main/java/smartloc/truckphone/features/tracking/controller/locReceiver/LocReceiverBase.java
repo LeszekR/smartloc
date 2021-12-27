@@ -25,7 +25,7 @@ import smartloc.truckphone.testTools.DebugSettings;
 abstract class LocReceiverBase implements LocationListener {
 
 
-    private final String TAG = getClass().getSimpleName();
+    private final String TAG = getClass().getSimpleName() + "@" + this.hashCode();
 
     protected Main main;
     protected Config config;
@@ -103,8 +103,8 @@ abstract class LocReceiverBase implements LocationListener {
                 providerType,
                 interval,
                 config.MIN_DISTANCE_CHANGE_M,
-                this,
-                Looper.myLooper());
+                this/*,
+                Looper.myLooper()*/);
 
         isRunning = true;
     }
@@ -112,11 +112,11 @@ abstract class LocReceiverBase implements LocationListener {
     protected void stopTracking() {
         if (!isRunning)
             return;
+        isRunning = false;
 
         locationManager.removeUpdates(this);
-        if (Looper.myLooper() != null)
-            Looper.myLooper().quit();
-        isRunning = false;
+//        if (Looper.myLooper() != null)
+//            Looper.myLooper().quit();
     }
 
     void restartTracking(long interval) {

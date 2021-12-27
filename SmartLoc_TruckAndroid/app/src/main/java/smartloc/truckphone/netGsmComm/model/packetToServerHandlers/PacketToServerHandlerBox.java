@@ -13,7 +13,7 @@ import smartloc.truckphone.netGsmComm.model.packet.PacketToServer;
 @Singleton
 public class PacketToServerHandlerBox {
 
-    private final String TAG = getClass().getSimpleName();
+    private final String TAG = getClass().getSimpleName() + "@" + this.hashCode();
 
     private final PacketToServerHandler_Activate packetToServerHandler_Activate;
     private final PacketToServerHandler_ConfirmMessageReception packetToServerHandler_ConfirmMessageReception;

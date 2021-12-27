@@ -26,7 +26,7 @@ import smartloc.truckphone.testTools.MyLog;
 
 public class InstrTestLocTracker extends LocTracker {
 
-    private final String TAG = getClass().getSimpleName();
+    private final String TAG = getClass().getSimpleName() + "@" + this.hashCode();
 
     private long timeLastSavedPosition;
     private long timeLastReleasedPackets;
@@ -100,7 +100,7 @@ public class InstrTestLocTracker extends LocTracker {
     protected void saveNewPosition() {
         // TODO test-cleanup: if necessary - this is just test implementation
         final long time = System.currentTimeMillis();
-        MyLog.d(TAG, "*** LOCATING SAVE_POSITION after: " + (time - timeLastSavedPosition) + " MILLIS ***");
+        MyLog.d(TAG, "*** LOCATING SAVE_POSITION after: " + timeDiff(time, timeLastSavedPosition) + " MILLIS ***");
         timeLastSavedPosition = time;
 
         super.saveNewPosition();
@@ -110,10 +110,14 @@ public class InstrTestLocTracker extends LocTracker {
     protected void releaseWaitingPackets() {
         // TODO test-cleanup: if necessary - this is just test implementation
         final long time = System.currentTimeMillis();
-        MyLog.d(TAG, "*** LOCATING SAVE_POSITION after: " + (time - timeLastReleasedPackets) + " MILLIS ***");
+        MyLog.d(TAG, "*** LOCATING RELEASE_PACKETS after: " + timeDiff(time, timeLastReleasedPackets) + " MILLIS ***");
         timeLastReleasedPackets = time;
 
         super.releaseWaitingPackets();
+    }
+
+    private long timeDiff(long time, long timeOld) {
+        return timeOld == 0 ? 0 : time - timeOld;
     }
 
     public ArrayList<LoopTask> getTasks() {

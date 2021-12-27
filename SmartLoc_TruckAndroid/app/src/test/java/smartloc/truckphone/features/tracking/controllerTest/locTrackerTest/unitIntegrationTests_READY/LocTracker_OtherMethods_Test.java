@@ -32,7 +32,7 @@ import static smartloc.truckphone.utilsForUnitTests.unitTestTools.UnitTestUtils.
 
 public class LocTracker_OtherMethods_Test extends UnitTestBase_LocTracker {
 
-    private final String TAG = getClass().getSimpleName();
+    private final String TAG = getClass().getSimpleName() + "@" + this.hashCode();
 
     // =============================================================================================
     @Test

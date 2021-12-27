@@ -20,7 +20,7 @@ import smartloc.truckphone.main.view.ActvMain;
 @Singleton
 public class Info {
 
-    private final String TAG = getClass().getSimpleName();
+    private final String TAG = getClass().getSimpleName() + "@" + this.hashCode();
 
     private final AppState appState;
     private final Dialogs dialogs;

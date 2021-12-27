@@ -8,7 +8,7 @@ public class InstrTestConfig extends Config {
     // of new TimerTask() is not precise enough, and Timer, TimerTask creation, runAllTasks() - all take
     // too big part of shorter UNIT - tests may fail not because code is bad but because with
     // such short UNIT time margins get mixed.
-    private static final long UNIT = 300;
+    private static final long UNIT = 200;
 
     public static final long UNIT_1 = UNIT;
     public static final long UNIT_2 = UNIT * 2;
@@ -18,7 +18,7 @@ public class InstrTestConfig extends Config {
 
     public InstrTestConfig() {
         INTERVAL_BASE = UNIT;
-        INTERVAL_MARGIN = UNIT / 8;
+        INTERVAL_MARGIN = UNIT / 2;
         DELAY_INSTANT_RUN_ONCE = UNIT / 4;
 
         INTERVAL_TRACKING_IMMEDIATE = UNIT;

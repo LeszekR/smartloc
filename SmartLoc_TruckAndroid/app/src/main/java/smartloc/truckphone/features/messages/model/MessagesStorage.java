@@ -21,7 +21,7 @@ import smartloc.truckphone.main.controller.main.Main;
 @Singleton
 public class MessagesStorage extends StorageBase {
 
-    private final String TAG = getClass().getSimpleName();
+    private final String TAG = getClass().getSimpleName() + "@" + this.hashCode();
 
     private static final String TEXT_MESSAGES = "messages";
     private static final String TEXT_MESSAGES_PHOTOS = "messagePhotoMap";

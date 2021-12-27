@@ -15,6 +15,8 @@ import org.junit.Test;
 import androidx.test.core.app.ApplicationProvider;
 import smartloc.truckphone.exceptions.MException;
 import smartloc.truckphone.features.tracking.controller.ELocTask;
+import smartloc.truckphone.main.controller.main.mainLoop.EMainTask;
+import smartloc.truckphone.utilsForInstrTests.instrTestImplementations.instrTestOverrideClasses.MyParentClass;
 import smartloc.truckphone.utilsForInstrTests.instrTestImplementations.instrTestSuperclasses.InstrTestBase_LocTracker;
 import smartloc.truckphone.utilsForInstrTests.instrTestTools.EInstrTestException;
 import smartloc.truckphone.utilsForInstrTests.instrTestTools.InstrTestUtils;
@@ -25,6 +27,7 @@ import static org.junit.Assert.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyBoolean;
 import static org.mockito.ArgumentMatchers.anyLong;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.ArgumentMatchers.isNull;
 import static org.mockito.Mockito.doNothing;
 import static org.mockito.Mockito.never;
@@ -37,7 +40,7 @@ import static smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils.jus
 
 public class LocTracker_StartStopSpeed_Test extends InstrTestBase_LocTracker {
 
-    private final String TAG = getClass().getSimpleName();
+    private final String TAG = getClass().getSimpleName() + "@" + this.hashCode();
 
     private static class MLocListener implements LocationListener {
         MLocListener() {
@@ -63,6 +66,19 @@ public class LocTracker_StartStopSpeed_Test extends InstrTestBase_LocTracker {
         public void onProviderDisabled(String provider) {
             System.out.println("Provider DISABLED");
         }
+    }
+
+    @Test
+    public void myParentClass_Test() {
+        final int interval = 100;
+        waitingThread_A = justStartWaiting((int) (interval * 3.5), 50);
+
+//        MyParentClass myParentClass = new MyParentClass();
+        MyParentClass myParentClass = MyParentClass.getInstance();
+
+        myParentClass.startLoop(interval);
+        joinWaitingThread(waitingThread_A);
+        myParentClass.stopLoop();
     }
 
     @Ignore("Test fails because attempts to setTestProviderLocation(), as suggested in docs, but it never works on my computer")
@@ -223,13 +239,12 @@ public class LocTracker_StartStopSpeed_Test extends InstrTestBase_LocTracker {
                 /* 1 */  timeRestartLocManager + delayInstant + timeRunTasks + timeRestartLocManager
                 /* 2 */ + (intervalSavePosFast + timeRunTasks) * 3 + intervalSavePosFast / 2;
         timeoutMs_B = timeoutMs_A
-                /* 3 */ + timeRestartLocManager + (intervalSavePosSlow + timeRunTasks) * 2 + (int)(intervalSavePosSlow * 0.5);
+                /* 3 */ + timeRestartLocManager + (intervalSavePosSlow + timeRunTasks) * 2 + (int) (intervalSavePosSlow * 0.5);
 
 
         instrTestLocationManagerSpy.activateDefaultLatSimulation();
-//        mainLoopSpy.stopTaskLoop();
-//        doNothing().when(mainLoopSpy).enableTaskSingleRun(eq(EMainTask.SLOW_DOWN_TRACKING), anyBoolean(), anyBoolean());
-//        doNothing().when(mainLoopSpy).enableTaskSingleRun(EMainTask.SLOW_DOWN_TRACKING, false, true);
+//        doNothing().when(mainLoopSpy).enableTaskSingleRun(SLOW_DOWN_TRACKING, false, true);
+        doNothing().when(mainLoopSpy).enableTaskSingleRun(eq(EMainTask.SLOW_DOWN_TRACKING), anyBoolean(), anyBoolean());
         InstrTestUtils.prepTask(fConfig, false, 0, savePositions);
         InstrTestUtils.prepTask(fConfig, false, 0, 0, releasePackets);
 
@@ -244,16 +259,16 @@ public class LocTracker_StartStopSpeed_Test extends InstrTestBase_LocTracker {
 
 //        // ...........
         joinWaitingThread(waitingThread_A);
-//        // check
-//        // - LocTracker interval is fast
-//        // - task SAVE_POSITIONS is active
-//        // - task SAVE_POSITIONS has run 4 times
-//        assertEquals(intervalSavePosFast, locTrackerSpy.getLoopInterval());
-//        assertTrue(savePositions.isActive());
-//        assertFalse(releasePackets.isActive());
-//        nSavePos += 4;
-//        verify(schedulerMailboxSpy, times(nSavePos)).savePosition(any());
-//
+        // check
+        // - LocTracker interval is fast
+        // - task SAVE_POSITIONS is active
+        // - task SAVE_POSITIONS has run 4 times
+        assertEquals(intervalSavePosFast, locTrackerSpy.getLoopInterval());
+        assertTrue(savePositions.isActive());
+        assertFalse(releasePackets.isActive());
+        nSavePos += 4;
+        verify(schedulerMailboxSpy, times(nSavePos)).savePosition(any());
+
 //        // WHEN
 //        // slow down tracking
 //        // ...........

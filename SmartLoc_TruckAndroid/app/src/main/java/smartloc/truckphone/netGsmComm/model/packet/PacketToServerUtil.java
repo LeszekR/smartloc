@@ -24,7 +24,7 @@ import smartloc.truckphone.netGsmComm.controller.compression.PositionsCompressor
 public class PacketToServerUtil {
 
 
-    private final String TAG = getClass().getSimpleName();
+    private final String TAG = getClass().getSimpleName() + "@" + this.hashCode();
 
     private final SendStorage sendStorage;
     private final PositionFactory positionFactory;

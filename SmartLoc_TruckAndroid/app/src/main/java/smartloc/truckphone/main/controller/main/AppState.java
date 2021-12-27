@@ -94,7 +94,7 @@ import static smartloc.truckphone.netGsmComm.model.packet.EPacketToServer.POSITI
 @Singleton
 public class AppState {
 
-    private final String TAG = getClass().getSimpleName();
+    private final String TAG = getClass().getSimpleName() + "@" + this.hashCode();
 
     private final LocationManager locationManager;
     private final TelephonyManager telephonyManager;

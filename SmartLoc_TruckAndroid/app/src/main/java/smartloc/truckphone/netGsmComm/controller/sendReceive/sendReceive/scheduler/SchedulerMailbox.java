@@ -12,7 +12,7 @@ import smartloc.truckphone.netGsmComm.model.packetToServerHandlers.PacketToServe
 @Singleton
 public class SchedulerMailbox {
 
-    private final String TAG = getClass().getSimpleName();
+    private final String TAG = getClass().getSimpleName() + "@" + this.hashCode();
 
     private final SchedulerOutbox schedulerOutbox;
     private final PacketToServerHandler_Activate packetToServerHandler_Activate;

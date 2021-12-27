@@ -11,7 +11,7 @@ import smartloc.truckphone.main.controller.main.Main;
 
 public class GeofStorage extends StorageBase {
 
-    private final String TAG = getClass().getSimpleName();
+    private final String TAG = getClass().getSimpleName() + "@" + this.hashCode();
 
     @Inject
     public GeofStorage(Main main) {

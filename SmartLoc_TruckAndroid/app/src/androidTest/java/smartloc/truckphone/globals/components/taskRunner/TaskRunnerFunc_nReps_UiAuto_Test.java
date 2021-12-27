@@ -15,7 +15,7 @@ public class TaskRunnerFunc_nReps_UiAuto_Test {
     // TODO 2: UiAutomator TaskRunner tests - up till noww this seemed impossible to test since this
     //  action kills the app - UIAutomator cannot cope with this situation.
 
-    private final String TAG = getClass().getSimpleName();
+    private final String TAG = getClass().getSimpleName() + "@" + this.hashCode();
 
     // LEGEND
     // T - engine restarts twice with interval = DELAY_INSTANT_RUN_ONCE => time to closest task

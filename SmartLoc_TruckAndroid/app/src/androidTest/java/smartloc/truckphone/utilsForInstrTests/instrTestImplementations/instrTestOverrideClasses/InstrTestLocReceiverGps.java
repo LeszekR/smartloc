@@ -1,5 +1,6 @@
 package smartloc.truckphone.utilsForInstrTests.instrTestImplementations.instrTestOverrideClasses;
 
+import android.location.Location;
 import android.location.LocationManager;
 
 import androidx.annotation.NonNull;
@@ -11,9 +12,11 @@ import smartloc.truckphone.main.controller.requirements.Permissions;
 import smartloc.truckphone.testTools.DebugSettings;
 import smartloc.truckphone.testTools.MyLog;
 
+import static smartloc.truckphone.testTools.MyLog.shortHash;
+
 public class InstrTestLocReceiverGps extends LocReceiverGps {
 
-    private final String TAG = getClass().getSimpleName();
+    private final String TAG = getClass().getSimpleName() + "@" + shortHash(this);
 
     private final InstrTestLocationManager mockLocationManager;
 
@@ -29,7 +32,7 @@ public class InstrTestLocReceiverGps extends LocReceiverGps {
 
     @Override
     public void startTracking(long interval) {
-        MyLog.d(TAG, "*** LOCATING_GPS startTracking() ***");
+        MyLog.d(TAG, "*** LOCATING_GPS_START startTracking() - interval = " + interval + " ***");
         super.startTracking(interval);
 
         // In tests we DO NOT use native LocationManager - reason:
@@ -44,11 +47,14 @@ public class InstrTestLocReceiverGps extends LocReceiverGps {
 
     @Override
     public void stopTracking() {
-        MyLog.d(TAG, "*** LOCATING_GPS stopTracking() ***");
+        MyLog.d(TAG, "*** LOCATING_GPS_STOP stopTracking() ***");
         super.stopTracking();
-
-        if (!this.isRunning())
-            return;
         mockLocationManager.tRemoveUpdates(this);
+    }
+
+    @Override
+    public void onLocationChanged(Location location) {
+//        MyLog.d(TAG, "*** LOCATING_GPS onLocationChanged() ***");
+        super.onLocationChanged(location);
     }
 }

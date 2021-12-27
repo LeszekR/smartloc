@@ -22,7 +22,7 @@ import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceiveRaw.rawN
 @Singleton
 public class ReqsStorage extends StorageBase {
 
-    private final String TAG = getClass().getSimpleName();
+    private final String TAG = getClass().getSimpleName() + "@" + this.hashCode();
 
     private static final String LAST_NETWORK_REQUEST_STATUS = "lastNetworkRequestStatus";
 

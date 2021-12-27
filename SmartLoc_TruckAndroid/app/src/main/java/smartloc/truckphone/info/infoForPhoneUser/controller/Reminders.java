@@ -41,7 +41,7 @@ import static smartloc.truckphone.info.infoForPhoneUser.view.dialogs.DialogFrag_
 public class Reminders implements ILoopTaskSuccessChecker {
 
 
-    private final String TAG = getClass().getSimpleName();
+    private final String TAG = getClass().getSimpleName() + "@" + this.hashCode();
 
     private final AppState appState;
     private final Dialogs dialogs;

@@ -18,6 +18,7 @@ import smartloc.truckphone.utilsForInstrTests.instrTestTools.EInstrTestException
 import static org.mockito.Mockito.spy;
 import static smartloc.truckphone.globals.utils.UtilStatic.round;
 import static smartloc.truckphone.testTools.MyLog.cleanName;
+import static smartloc.truckphone.testTools.MyLog.shortHash;
 import static smartloc.truckphone.utilsForInstrTests.instrTestTools.InstrTestUtils.makeLocationGps;
 
 /**
@@ -39,7 +40,7 @@ import static smartloc.truckphone.utilsForInstrTests.instrTestTools.InstrTestUti
  */
 public class InstrTestLocationManager {
 
-    private final String TAG = getClass().getSimpleName();
+    private final String TAG = getClass().getSimpleName() + "@" + shortHash(this);
 
     // TIMER version .............................
 //    private Timer timer = null;
@@ -47,12 +48,12 @@ public class InstrTestLocationManager {
 
     // HANDLER version ...........................
     private final Handler handler;
-    private final Runnable runnable;
+    private Runnable runnable;
     private volatile boolean keepRunning = false;
-    private volatile long interval;
+    private volatile long interval = 66;
 
-    protected ArrayList<LocationListener> listenerArr = new ArrayList<>();
-    protected ConcurrentLinkedQueue<Location> locationQueue = null;
+    private volatile ArrayList<LocationListener> listenerArr = new ArrayList<>();
+    private volatile ConcurrentLinkedQueue<Location> locationQueue = null;
 
     public final double mockLat = 52.0;
     public final double mockLon = 18.0;
@@ -64,19 +65,27 @@ public class InstrTestLocationManager {
     private boolean simulate = false;
     private String providerSimulated;
 
-    private long stopTime;
+    private long stopTime = 0;
     private long startRunTasksTime;
 
-    private static InstrTestLocationManager instance;
+    private static InstrTestLocationManager instance = null;
 
     public static InstrTestLocationManager getInstance() {
-        if (instance == null)
+        if (instance == null) {
             instance = spy(new InstrTestLocationManager());
+            instance.makeRunnable();
+        }
         return instance;
     }
 
     private InstrTestLocationManager() {
+//        HandlerThread thread = new HandlerThread("mock_loc_manager");
+//        thread.start();
+//        handler = new Handler(thread.getLooper());
         handler = new Handler();
+    }
+
+    void makeRunnable() {
         runnable = this::sendNewLocation;
     }
 
@@ -128,27 +137,28 @@ public class InstrTestLocationManager {
         setLocations(provider, locations);
     }
 
-    public void tRequestLocationUpdates(long minTime, @NotNull LocationListener listener) {
-        MyLog.d(TAG, "*** LOCATING_REQUEST_LOC_UPDATES: " + cleanName(listener)  + (System.currentTimeMillis() - stopTime) + " MILLIS ***");
+    public void tRequestLocationUpdates(long interval, @NotNull LocationListener listener) {
+//        MyLog.d(TAG, "*** LOCATING_REQUEST_LOC_UPDATES: " + cleanName(listener) + " " + " " + (stopTime == 0 ? 0 : (System.currentTimeMillis() - stopTime)) + " MILLIS ***");
         listenerArr.add(listener);
-//        startLoop(minTime, listener);
+        startLoop(interval, listener);
     }
 
     public void tRemoveUpdates(LocationListener listener) {
-        MyLog.d(TAG, "*** LOCATING_REMOVE_UPDATES: " + cleanName(listener) + (System.currentTimeMillis() - stopTime) + " MILLIS ***");
-//        stopLoop(listener);
+        stopTime = System.currentTimeMillis();
+//        MyLog.d(TAG, "*** LOCATING_REMOVE_UPDATES: " + cleanName(listener) + " ***");
+        stopLoop(listener);
         listenerArr.remove(listener);
     }
 
     private void startLoop(long interval, @NotNull LocationListener listener) {
-        MyLog.d(TAG, "*** LOCATING_START: " + cleanName(listener)  + (System.currentTimeMillis() - stopTime) + " MILLIS ***");
-
         this.interval = interval;
         keepRunning = true;
 
+        MyLog.d(TAG, "*** LOCATING_START: " + cleanName(listener) + " - interval = " + interval + ", keepRunning = " + keepRunning + " ***");
+
         // HANDLER version ...........................
         handler.postDelayed(runnable, interval);
-        
+
         // TIMER version .............................
         // https://docs.oracle.com/javase/8/docs/api/java/util/Timer.html
         // public Timer(boolean isDaemon)
@@ -166,7 +176,7 @@ public class InstrTestLocationManager {
 
     private void stopLoop(@NotNull LocationListener listener) {
         stopTime = System.currentTimeMillis();
-        MyLog.d(TAG, "*** LOCATING_STOP: " + cleanName(listener) + " ***");
+        MyLog.d(TAG, "*** LOCATING_STOP: " + cleanName(listener) + " " + " ***");
 
         // HANDLER version ...........................
         keepRunning = false;
@@ -204,12 +214,12 @@ public class InstrTestLocationManager {
 //        };
 //    }
 
-    private void sendNewLocation() {
+    void sendNewLocation() {
+//        MyLog.d(TAG, "*** LOCATING_SEND_LOCATION - interval = " + interval + ", keepRunning = " + keepRunning + " ***");
         if (!keepRunning)
             return;
 
         // TODO test-cleanup: if necessary - this is just test implementation
-//        MyLog.d(TAG, "*** LOCATING RUN_ALL_TASKS - START ***");
         startRunTasksTime = System.currentTimeMillis();
 
         if (listenerArr.size() == 0)
@@ -233,9 +243,6 @@ public class InstrTestLocationManager {
 
         // HANDLER version ...........................
         handler.postDelayed(runnable, interval);
-
-        // TODO test-cleanup: if necessary - this is just test implementation
-//        MyLog.d(TAG, "*** LOCATING RUN_ALL_TASKS - TIME " + (System.currentTimeMillis() - startRunTasksTime) + " MILLIS ***");
     }
 
     private Location getNextSimulatedLocation() {
@@ -247,8 +254,6 @@ public class InstrTestLocationManager {
         location.setLongitude(lonSimulated);
         location.setTime(System.currentTimeMillis());
 
-//        final String timeStr = location.getTime() / 100000 + "." + location.getTime() % 100000;
-//        MyLog.d(TAG, "SIM LOCATION: time: " + timeStr + ", lat: " + location.getLatitude() + ", lng: " + location.getLongitude());
         return location;
     }
 }

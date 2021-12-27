@@ -54,7 +54,7 @@ import static smartloc.truckphone.main.controller.main.mainLoop.EMainTask.RELEAS
 @Singleton
 public class LocTracker extends TaskRunner<Location> {
 
-    private final String TAG = getClass().getSimpleName();
+    private final String TAG = getClass().getSimpleName() + "@" + this.hashCode();
 
     private final AppState appState;
     private final LocStorage locStorage;

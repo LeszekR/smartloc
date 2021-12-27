@@ -27,7 +27,7 @@
 //@FixMethodOrder(MethodSorters.NAME_ASCENDING)
 //public class LocTrackerIntegr_StartStopSpeed_Test extends UnitTestBaseRobo_LocTracker {
 //
-//    private final String TAG = getClass().getSimpleName();
+//    private final String TAG = getClass().getSimpleName() + "@" + this.hashCode();
 //
 //    private Location location(String provider, double latitude, double longitude) {
 //        Location location = new Location(provider);

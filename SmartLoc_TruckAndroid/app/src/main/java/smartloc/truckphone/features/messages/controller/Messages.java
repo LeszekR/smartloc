@@ -27,7 +27,7 @@ import smartloc.truckphone.testTools.MyLog;
 @Singleton
 public class Messages {
 
-    private final String TAG = getClass().getSimpleName();
+    private final String TAG = getClass().getSimpleName() + "@" + this.hashCode();
 
     private final MessagesStorage messagesStorage;
     private final ReqsStorage reqsStorage;
