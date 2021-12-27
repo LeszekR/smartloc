@@ -4,14 +4,11 @@ import android.location.Location;
 import android.location.LocationListener;
 import android.location.LocationManager;
 import android.os.Handler;
-import android.os.Looper;
 
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Timer;
-import java.util.TimerTask;
 import java.util.concurrent.ConcurrentLinkedQueue;
 
 import smartloc.truckphone.exceptions.MException;
@@ -20,6 +17,7 @@ import smartloc.truckphone.utilsForInstrTests.instrTestTools.EInstrTestException
 
 import static org.mockito.Mockito.spy;
 import static smartloc.truckphone.globals.utils.UtilStatic.round;
+import static smartloc.truckphone.testTools.MyLog.cleanName;
 import static smartloc.truckphone.utilsForInstrTests.instrTestTools.InstrTestUtils.makeLocationGps;
 
 /**
@@ -43,11 +41,15 @@ public class InstrTestLocationManager {
 
     private final String TAG = getClass().getSimpleName();
 
-    private Timer timer = null;
-    private TimerTask timerTask;
-    private final Handler handler = new Handler();
-//    private Runnable runnable;
-    private boolean keepRunning = false;
+    // TIMER version .............................
+//    private Timer timer = null;
+//    private TimerTask timerTask;
+
+    // HANDLER version ...........................
+    private final Handler handler;
+    private final Runnable runnable;
+    private volatile boolean keepRunning = false;
+    private volatile long interval;
 
     protected ArrayList<LocationListener> listenerArr = new ArrayList<>();
     protected ConcurrentLinkedQueue<Location> locationQueue = null;
@@ -71,6 +73,11 @@ public class InstrTestLocationManager {
         if (instance == null)
             instance = spy(new InstrTestLocationManager());
         return instance;
+    }
+
+    private InstrTestLocationManager() {
+        handler = new Handler();
+        runnable = this::sendNewLocation;
     }
 
     public void activateDefaultLatSimulation() {
@@ -122,19 +129,27 @@ public class InstrTestLocationManager {
     }
 
     public void tRequestLocationUpdates(long minTime, @NotNull LocationListener listener) {
+        MyLog.d(TAG, "*** LOCATING_REQUEST_LOC_UPDATES: " + cleanName(listener)  + (System.currentTimeMillis() - stopTime) + " MILLIS ***");
         listenerArr.add(listener);
-        startLoop(minTime);
+//        startLoop(minTime, listener);
     }
 
     public void tRemoveUpdates(LocationListener listener) {
-        stopLoop();
+        MyLog.d(TAG, "*** LOCATING_REMOVE_UPDATES: " + cleanName(listener) + (System.currentTimeMillis() - stopTime) + " MILLIS ***");
+//        stopLoop(listener);
         listenerArr.remove(listener);
     }
 
-    private void startLoop(long interval) {
-        // TODO test-cleanup: if necessary - this is just test implementation
-        MyLog.d(TAG, "*** RESTART_LOCATING: " + (System.currentTimeMillis() - stopTime) + " MILLIS ***");
+    private void startLoop(long interval, @NotNull LocationListener listener) {
+        MyLog.d(TAG, "*** LOCATING_START: " + cleanName(listener)  + (System.currentTimeMillis() - stopTime) + " MILLIS ***");
 
+        this.interval = interval;
+        keepRunning = true;
+
+        // HANDLER version ...........................
+        handler.postDelayed(runnable, interval);
+        
+        // TIMER version .............................
         // https://docs.oracle.com/javase/8/docs/api/java/util/Timer.html
         // public Timer(boolean isDaemon)
         // isDaemon - true if the associated thread should run as a daemon.
@@ -143,73 +158,65 @@ public class InstrTestLocationManager {
         // A daemon thread is called for if the timer will be used to schedule repeating
         // "maintenance activities", which must be performed as long as the application is running,
         // but should not prolong the lifetime of the application.
-        keepRunning = true;
-        timer = new Timer();
-        timerTask = makeTimerTask();
-        timer.schedule(timerTask, interval, interval);
+//        timer = new Timer();
+//        timerTask = makeTimerTask();
+//        timer.schedule(timerTask, interval, interval);
 
-//        runnable = new Runnable() {
+    }
+
+    private void stopLoop(@NotNull LocationListener listener) {
+        stopTime = System.currentTimeMillis();
+        MyLog.d(TAG, "*** LOCATING_STOP: " + cleanName(listener) + " ***");
+
+        // HANDLER version ...........................
+        keepRunning = false;
+
+        // TIMER version .............................
+//        if (timer == null && timerTask == null)
+//            return;
+//
+//        if (timer != null)
+//            timer.cancel();
+//
+//        if (timerTask != null)
+//            timerTask.cancel();
+//
+//        timerTask = null;
+//        timer = null;
+    }
+
+//    @NotNull
+//    private TimerTask makeTimerTask() {
+//        return new TimerTask() {
+//            boolean looperPrepared;
+//
 //            @Override
 //            public void run() {
+//                if (!keepRunning)
+//                    return;
+//
+//                if (!looperPrepared) {
+//                    looperPrepared = true;
+//                    Looper.prepare();
+//                }
 //                sendNewLocation();
-//                if (keepRunning)
-//                    handler.postDelayed(this, interval);
 //            }
 //        };
-//        handler.postDelayed(runnable, interval);
-
-        System.out.println("==== startLoop THREAD " + Thread.currentThread().getId() + "====");
-    }
-
-    private void stopLoop() {
-        keepRunning = false;
-//        runnable = null;
-        if (timer == null && timerTask == null)
-            return;
-
-        if (timer != null)
-            timer.cancel();
-
-        if (timerTask != null)
-            timerTask.cancel();
-
-        timerTask = null;
-        timer = null;
-
-        // TODO test-cleanup: if necessary - this is just test implementation
-        stopTime = System.currentTimeMillis();
-//        MyLog.d(TAG, "*** STOP_LOCATING ***");
-    }
-
-    @NotNull
-    private TimerTask makeTimerTask() {
-        return new TimerTask() {
-            boolean looperPrepared;
-
-            @Override
-            public void run() {
-                if (!keepRunning)
-                    return;
-
-                if (!looperPrepared) {
-                    looperPrepared = true;
-                    Looper.prepare();
-                }
-                sendNewLocation();
-            }
-        };
-    }
+//    }
 
     private void sendNewLocation() {
-//        System.out.println("==== InstrTestLocationManager THREAD " + Thread.currentThread().getId() + "====");
+        if (!keepRunning)
+            return;
+
         // TODO test-cleanup: if necessary - this is just test implementation
-        startRunTasksTime = System.currentTimeMillis();
 //        MyLog.d(TAG, "*** LOCATING RUN_ALL_TASKS - START ***");
+        startRunTasksTime = System.currentTimeMillis();
+
         if (listenerArr.size() == 0)
             throw MException.get(EInstrTestException.LOCATION_LISTENER_ARR_EMPTY, TAG);
 
+        // simulate location
         Location location;
-
         if (locationQueue != null) {
             if (locationQueue.isEmpty())
                 throw MException.get(EInstrTestException.LOCATION_QUEUE_EMPTY, TAG);
@@ -220,8 +227,12 @@ public class InstrTestLocationManager {
         } else
             location = mockLocation;
 
+        // run tasks with the location
         for (LocationListener listener : listenerArr)
             listener.onLocationChanged(location);
+
+        // HANDLER version ...........................
+        handler.postDelayed(runnable, interval);
 
         // TODO test-cleanup: if necessary - this is just test implementation
 //        MyLog.d(TAG, "*** LOCATING RUN_ALL_TASKS - TIME " + (System.currentTimeMillis() - startRunTasksTime) + " MILLIS ***");

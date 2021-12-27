@@ -9,8 +9,11 @@ import smartloc.truckphone.globals.utils.UtilsTime;
 import smartloc.truckphone.main.controller.main.Main;
 import smartloc.truckphone.main.controller.requirements.Permissions;
 import smartloc.truckphone.testTools.DebugSettings;
+import smartloc.truckphone.testTools.MyLog;
 
 public class InstrTestLocReceiverNet extends LocReceiverNet {
+
+    private final String TAG = getClass().getSimpleName();
 
     private final InstrTestLocationManager mockLocationManager;
 
@@ -26,6 +29,7 @@ public class InstrTestLocReceiverNet extends LocReceiverNet {
 
     @Override
     public void startTracking(long interval) {
+        MyLog.d(TAG, "*** LOCATING_NET startTracking() ***");
         super.startTracking(interval);
         locationManager.removeUpdates(this);
         mockLocationManager.tRequestLocationUpdates(interval, this);
@@ -33,6 +37,7 @@ public class InstrTestLocReceiverNet extends LocReceiverNet {
 
     @Override
     public void stopTracking() {
+        MyLog.d(TAG, "*** LOCATING_NET stopTracking() ***");
         super.stopTracking();
         mockLocationManager.tRemoveUpdates(this);
     }
