@@ -4,6 +4,7 @@ import android.util.Log;
 
 import org.jetbrains.annotations.NotNull;
 
+import static java.lang.Thread.currentThread;
 import static smartloc.truckphone.testTools.DebugSettings.debugConf;
 
 
@@ -55,16 +56,15 @@ public final class MyLog {
     }
 
     @NotNull
-    public static String getThreadName() {
-        final String threadName = Thread.currentThread().getName();
+    public static synchronized String getThreadName() {
+        final String threadName = currentThread().getName();
 //        int stringStart = Math.max(threadName.length() - 50, 0);
 //        final String threadNameShort = threadName.substring(stringStart);
         final String threadNameShort = cleanName(threadName);
         final long timeNew = System.currentTimeMillis();
         final long interval = timeOld == 0 ? 0 : timeNew - timeOld;
         timeOld = timeNew;
-//        return " [" + Thread.currentThread().getId() + "-" + threadNameShort + " " + interval + " ms]";
-        return " [" + Thread.currentThread().getId() + " - " + threadNameShort + " -> " + interval + " ms ]";
+        return " [" + currentThread().getId() + " - " + threadNameShort + " -> " + interval + " ms ]";
     }
 
     public static String cleanName(String threadName) {

@@ -50,6 +50,7 @@ public class InstrTestLocationManager {
     private final Handler handler;
     private Runnable runnable;
     private volatile boolean keepRunning = false;
+    private volatile boolean hasRunnable = false;
     private volatile long interval = 66;
 
     private volatile ArrayList<LocationListener> listenerArr = new ArrayList<>();
@@ -157,7 +158,7 @@ public class InstrTestLocationManager {
         MyLog.d(TAG, "*** LOCATING_START: " + cleanName(listener) + " - interval = " + interval + ", keepRunning = " + keepRunning + " ***");
 
         // HANDLER version ...........................
-        handler.postDelayed(runnable, interval);
+        postRunnable(interval);
 
         // TIMER version .............................
         // https://docs.oracle.com/javase/8/docs/api/java/util/Timer.html
@@ -180,6 +181,7 @@ public class InstrTestLocationManager {
 
         // HANDLER version ...........................
         keepRunning = false;
+        stopRunnable();
 
         // TIMER version .............................
 //        if (timer == null && timerTask == null)
@@ -214,8 +216,9 @@ public class InstrTestLocationManager {
 //        };
 //    }
 
-    void sendNewLocation() {
+    synchronized void sendNewLocation() {
 //        MyLog.d(TAG, "*** LOCATING_SEND_LOCATION - interval = " + interval + ", keepRunning = " + keepRunning + " ***");
+        hasRunnable = false;
         if (!keepRunning)
             return;
 
@@ -242,7 +245,22 @@ public class InstrTestLocationManager {
             listener.onLocationChanged(location);
 
         // HANDLER version ...........................
+        // if listener.onLocationChanged() fired restart of the timer then here
+        // hasRunnable = true, meaning next run has already been posted (possibly with new interval)
+        // so we do not schedule it again.
+        postRunnable(interval);
+    }
+
+    private void postRunnable(long interval) {
+        if (hasRunnable)
+            return;
         handler.postDelayed(runnable, interval);
+        hasRunnable = true;
+    }
+
+    private void stopRunnable() {
+        handler.removeCallbacks(runnable);
+        hasRunnable = false;
     }
 
     private Location getNextSimulatedLocation() {

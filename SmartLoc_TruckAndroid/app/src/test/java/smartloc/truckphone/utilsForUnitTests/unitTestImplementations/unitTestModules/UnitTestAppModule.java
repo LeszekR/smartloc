@@ -51,14 +51,15 @@ import smartloc.truckphone.netGsmComm.model.SendStorage;
 import smartloc.truckphone.netGsmComm.model.packet.PacketToServerUtil;
 import smartloc.truckphone.netGsmComm.model.packetToServerHandlers.PacketToServerHandler_Activate;
 import smartloc.truckphone.netGsmComm.model.packetToServerHandlers.PacketToServerHandler_PositionReport;
+import smartloc.truckphone.testTools.DebugSettings;
 import smartloc.truckphone.utilsForUnitTests.unitTestImplementations.unitTestOverrideClasses.UnitTestAppState;
 import smartloc.truckphone.utilsForUnitTests.unitTestImplementations.unitTestOverrideClasses.UnitTestConfig;
 import smartloc.truckphone.utilsForUnitTests.unitTestImplementations.unitTestOverrideClasses.UnitTestDialogs;
-import smartloc.truckphone.utilsForUnitTests.unitTestImplementations.unitTestOverrideClasses.UnitTestLocReceiver;
+import smartloc.truckphone.utilsForUnitTests.unitTestImplementations.unitTestOverrideClasses.UnitTestLocReceiverGps;
+import smartloc.truckphone.utilsForUnitTests.unitTestImplementations.unitTestOverrideClasses.UnitTestLocReceiverNet;
 import smartloc.truckphone.utilsForUnitTests.unitTestImplementations.unitTestOverrideClasses.UnitTestLocTracker;
 import smartloc.truckphone.utilsForUnitTests.unitTestImplementations.unitTestOverrideClasses.UnitTestMainLoop;
 import smartloc.truckphone.utilsForUnitTests.unitTestImplementations.unitTestOverrideClasses.UnitTestProblemFixer;
-import smartloc.truckphone.testTools.DebugSettings;
 
 import static org.mockito.Mockito.spy;
 
@@ -206,7 +207,7 @@ public class UnitTestAppModule extends AppModule {
             @NonNull LocationManager locationManager,
             @NonNull DebugSettings debugSettings) {
 
-        return spy(new LocReceiverGps(main, config, utilsTime, permissions, locationManager, debugSettings));
+        return spy(new UnitTestLocReceiverGps(main, config, utilsTime, permissions, locationManager, debugSettings));
     }
 
     @Override
@@ -219,7 +220,7 @@ public class UnitTestAppModule extends AppModule {
             @NonNull Permissions permissions,
             @NonNull LocationManager locationManager,
             @NonNull DebugSettings debugSettings) {
-        return spy(new LocReceiverNet(main, config, utilsTime, permissions, locationManager, debugSettings));
+        return spy(new UnitTestLocReceiverNet(main, config, utilsTime, permissions, locationManager, debugSettings));
     }
 
     @Override
@@ -232,7 +233,8 @@ public class UnitTestAppModule extends AppModule {
             @NonNull LocReceiverNet locReceiverNet,
             @NonNull UtilsTime utilsTime) {
 
-        LocReceiver locReceiver = spy(new UnitTestLocReceiver(config, appState, locReceiverGps, locReceiverNet, utilsTime));
+        LocReceiver locReceiver = spy(new LocReceiver(config, appState, locReceiverGps, locReceiverNet, utilsTime));
+//        LocReceiver locReceiver = spy(new UnitTestLocReceiver(config, appState, locReceiverGps, locReceiverNet, utilsTime));
 
         locReceiverGps.setLocReceiver(locReceiver);
         locReceiverNet.setLocReceiver(locReceiver);

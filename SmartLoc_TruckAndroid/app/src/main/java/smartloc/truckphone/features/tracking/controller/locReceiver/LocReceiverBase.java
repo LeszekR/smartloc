@@ -11,6 +11,7 @@ import androidx.annotation.Nullable;
 import lombok.Getter;
 import lombok.Setter;
 import smartloc.truckphone.features.tracking.controller.LocTracker;
+import smartloc.truckphone.globals.components.taskRunner.TaskRunnerEngine;
 import smartloc.truckphone.globals.configuration.Config;
 import smartloc.truckphone.globals.utils.UtilsTime;
 import smartloc.truckphone.main.controller.main.Main;
@@ -19,8 +20,9 @@ import smartloc.truckphone.testTools.DebugSettings;
 
 /**
  * Retrieves location from Android and passes it immediately to {@link LocTracker} via
- * <tt>{@link LocReceiver}</tt> in its <tt>{@link smartloc.truckphone.globals.components.taskRunner.TaskRunnerEngine#runListenerTasks(Object)}}</tt>.
- * <br><br>Must be implemented with the use of Android <tt>{@link LocationManager}</tt>.
+ * <tt>{@link LocReceiver}</tt> in its <tt>{@link TaskRunnerEngine#runListenerTasks(Object)}}</tt>.
+ * <br><br>Must be implemented with the use
+ * of Android <tt>{@link LocationManager}</tt>.
  */
 abstract class LocReceiverBase implements LocationListener {
 
@@ -36,7 +38,33 @@ abstract class LocReceiverBase implements LocationListener {
 
     @Setter private LocReceiver locReceiver;
 
-    private final String providerType;
+    protected final String providerType;
+
+//    /**
+//     * ONLY CREATED FOR TESTS (replacing simple read of <tt>providerType</tt>)
+//     * <br><br>
+//     * Override this in Robolectric test implementation. Create <tt>roboTestProviderIndex</tt> there,
+//     * increment it in each call to <tt>stopTracking</tt> and add <tt>roboTestProviderIndex</tt> to
+//     * <tt>providerType</tt> in this method override to make the implementation get new
+//     * <tt>providerType</tt> after each call to Robolectric's <tt>ShadowLocationManager.removeUpdates()</tt>.
+//     * <br><br>
+//     * This provides workaround enabling repeated sequence of removeUpdates -> requestUpdates in Robolectric
+//     * ShadowLocationManager. Necessary since Robolectric after first removeUpdates(listener) never
+//     * allows to register the same listener again, because ShadowLocationManager.removedLocationListeners
+//     * is never cleared - any listener once put there is always removed again before simulateLocation.
+//     * <br><br>
+//     * HOW TO USE: increment <tt>testProviderIndex</tt> in {@link LocReceiverBase} test implementation
+//     * before each call to LocationManager.removeUpdates(). Then at next call to
+//     * LocationManager.requestLocationUpdates() this implementation will be recognized as new for
+//     * ShadowLocationManager and will be registered.
+//     * <br><br>
+//     * See implementation of {@link LocReceiverBase#startTracking(long)} here.
+//     * <br><br>
+//     */
+//    @NotNull
+//    public String getProvider() {
+//        return providerType;
+//    }
 
     @Getter private boolean isRunning = false;
     @Getter private long lastInterval = -1;

@@ -1,6 +1,9 @@
 package smartloc.truckphone.utilsForUnitTests.unitTestTools;
 
 import android.app.Application;
+import android.location.Location;
+import android.location.LocationManager;
+import android.os.SystemClock;
 
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -23,10 +26,28 @@ import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.truckphone.utilsForUnitTests.unitTestImplementations.unitTestOverrideClasses.UnitTestConfig;
 
 import static org.mockito.Mockito.when;
+import static smartloc.truckphone.globals.utils.UtilStatic.minVersion_JELLY_BEAN;
 import static smartloc.truckphone.main.controller.requirements.Permissions.TEST_PERMISSIONS_ALL;
 import static smartloc.truckphone.globals.utils.UtilStatic.isRobolectricTest;
 
 public final class UnitTestUtils {
+
+    public static Location makeLocationGps(double lat, double lon, long time) {
+        Location location = new Location(LocationManager.GPS_PROVIDER);
+        location.setLatitude(lat);
+        location.setLongitude(lon);
+        location.setTime(time);
+        location.setAccuracy(5.0f);
+//        location.setAltitude(0.0);
+//        location.setSpeed(50.0f);
+//        location.setBearing(0.0f);
+
+        // https://stackoverflow.com/questions/29927799/settestproviderlocation-error-location-not-being-set-despite-all-parameters
+        if (minVersion_JELLY_BEAN())
+            location.setElapsedRealtimeNanos(SystemClock.elapsedRealtimeNanos());
+
+        return location;
+    }
 
     public static ProblemArr makeProblemArr(@androidx.annotation.Nullable EProblem... problems) {
         ProblemArr problemArr = new ProblemArr();

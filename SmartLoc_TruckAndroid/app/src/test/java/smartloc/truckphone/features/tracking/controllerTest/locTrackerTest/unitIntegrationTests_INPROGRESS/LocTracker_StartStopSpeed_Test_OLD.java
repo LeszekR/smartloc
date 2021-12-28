@@ -1,4 +1,4 @@
-//package smartloc.truckphone.features.tracking.controllerTest.locTrackerTest.integrationTests_INPROGRESS;
+//package smartloc.truckphone.features.tracking.controllerTest.locTrackerTest.unitIntegrationTests_INPROGRESS;
 //
 //import android.location.Location;
 //import android.location.LocationManager;
@@ -25,7 +25,7 @@
 //
 //
 //@FixMethodOrder(MethodSorters.NAME_ASCENDING)
-//public class LocTrackerIntegr_StartStopSpeed_Test extends UnitTestBaseRobo_LocTracker {
+//public class LocTracker_StartStopSpeed_Test_OLD extends UnitTestBaseRobo_LocTracker {
 //
 //    private final String TAG = getClass().getSimpleName() + "@" + this.hashCode();
 //

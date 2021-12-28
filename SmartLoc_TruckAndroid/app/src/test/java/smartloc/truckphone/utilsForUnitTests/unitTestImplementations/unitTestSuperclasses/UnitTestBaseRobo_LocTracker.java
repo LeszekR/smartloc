@@ -13,7 +13,6 @@ import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.schedul
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerPositionedWaitingRoom;
 import smartloc.truckphone.test_helpers.waiting_counters.WaitingThread;
 import smartloc.truckphone.utilsForUnitTests.unitTestImplementations.unitTestOverrideClasses.UnitTestConfig;
-import smartloc.truckphone.utilsForUnitTests.unitTestImplementations.unitTestOverrideClasses.UnitTestLocReceiver;
 import smartloc.truckphone.utilsForUnitTests.unitTestImplementations.unitTestOverrideClasses.UnitTestLocTracker;
 import smartloc.truckphone.utilsForUnitTests.unitTestImplementations.unitTestOverrideClasses.UnitTestMainLoop;
 
@@ -40,9 +39,9 @@ public class UnitTestBaseRobo_LocTracker extends UnitTestBaseRobo {
     protected UnitTestLocTracker locTrackerSpy;
     protected Info infoSpy;
     protected UnitTestMainLoop mainLoopSpy;
-    protected UnitTestLocReceiver locReceiverSpy;
-    protected LocReceiverNet locReceiverNetSpy;
+//    protected UnitTestLocReceiver locReceiverSpy;
     protected LocReceiverGps locReceiverGpsSpy;
+    protected LocReceiverNet locReceiverNetSpy;
     protected SchedulerMailbox schedulerMailboxSpy;
     protected SchedulerPositionedWaitingRoom waitingRoomSpy;
 
@@ -72,7 +71,7 @@ public class UnitTestBaseRobo_LocTracker extends UnitTestBaseRobo {
         infoSpy = appGraph.info();
         mainLoopSpy = (UnitTestMainLoop) appGraph.mainLoop();
         locTrackerSpy = (UnitTestLocTracker) appGraph.locTracker();
-        locReceiverSpy = (UnitTestLocReceiver) appGraph.locReceiver();
+//        locReceiverSpy = (UnitTestLocReceiver) appGraph.locReceiver();
         locReceiverGpsSpy = appGraph.locReceiverGps();
         locReceiverNetSpy = appGraph.locReceiverNet();
         schedulerMailboxSpy = appGraph.schedulerMailbox();
