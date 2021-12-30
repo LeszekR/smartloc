@@ -28,6 +28,7 @@ import static smartloc.truckphone.utilsForInstrTests.instrTestTools.InstrTestUti
  * <p><p>
  * <p>T - engine restarts twice with interval = DELAY_INSTANT_RUN_ONCE => time to closest task
  * <p>S - engine restarts twice with interval = DELAY_INSTANT_RUN_ONCE => shortest task interval
+ * <p>Y - engine stops and does not restart
  * <p>c - engine restarts once with interval = time to closest task
  * <p>i - engine restarts once with interval = shortest task interval
  * <p><p>

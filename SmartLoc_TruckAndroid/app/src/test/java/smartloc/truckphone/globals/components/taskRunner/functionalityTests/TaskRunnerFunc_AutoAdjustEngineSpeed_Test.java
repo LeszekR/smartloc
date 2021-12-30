@@ -66,7 +66,7 @@ public class TaskRunnerFunc_AutoAdjustEngineSpeed_Test extends UnitTestBase_Task
         assertEquals(interval1, runnerVoid.getLoopInterval());  // small loopInterval
         // ...........
         joinWaitingThread(waitingThread_D);
-        runnerVoid.stopTaskLoop();
+        runnerVoid.stop();
         // ...........
         assertFalse(engineVoid.isRunning());
 
@@ -140,7 +140,7 @@ public class TaskRunnerFunc_AutoAdjustEngineSpeed_Test extends UnitTestBase_Task
         System.out.println("taskOwnerWithSuccess ==> void_4_nReps_3_storeTime_runSetter SUCCESS = true");
         // ...........
         joinWaitingThread(waitingThread_D);
-        runnerVoid.stopTaskLoop();
+        runnerVoid.stop();
         // ...........
         assertFalse(engineVoid.isRunning());
 

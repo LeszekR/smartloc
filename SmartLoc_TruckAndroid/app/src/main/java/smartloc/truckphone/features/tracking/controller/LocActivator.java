@@ -83,6 +83,7 @@ public class LocActivator {
         locTracker.startTaskLoop(problems);
         eventReport.sendEventPosition(EEventReport.TRACKING_ON);
 
+        // Info will not show dialog if problems == null
         info.askTrackingUpdateStatus(
                 R.string.dialog_enable_tracking_locactivator_enable,
                 R.string.dialog_enable_tracking_all_fixed,
@@ -91,7 +92,7 @@ public class LocActivator {
     }
 
     public void disableTracking() {
-        locTracker.stopTaskLoop();
+        locTracker.stop();
         locStorage.setTrackingEnabled(false);
         mainLoop.enableTaskSingleRun(EMainTask.AUTOSTART_TRACKING, false, false);
         eventReport.sendEventPosition(EEventReport.TRACKING_OFF);

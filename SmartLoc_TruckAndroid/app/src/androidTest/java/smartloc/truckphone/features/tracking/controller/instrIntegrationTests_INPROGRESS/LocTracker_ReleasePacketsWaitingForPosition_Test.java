@@ -9,6 +9,9 @@ import smartloc.truckphone.utilsForInstrTests.instrTestTools.EInstrTestException
 
 public class LocTracker_ReleasePacketsWaitingForPosition_Test extends InstrTestBase_LocTracker {
 
+    // TODO 0: implement tests
+
+
     // TU PRZERWAŁEM
     // use:
     // http://robolectric.org/extending/

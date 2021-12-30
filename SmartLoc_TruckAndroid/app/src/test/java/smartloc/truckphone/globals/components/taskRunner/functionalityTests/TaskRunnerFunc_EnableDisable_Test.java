@@ -82,7 +82,7 @@ public class TaskRunnerFunc_EnableDisable_Test extends UnitTestBase_TaskRunner {
         verify(taskOwner, never()).VOID_1_UNLIMIT_action();
         // ............
         joinWaitingThread(waitingThread_D);
-        runnerVoid.stopTaskLoop();
+        runnerVoid.stop();
 
         // then
         // - loopInterval is unchanged
@@ -131,7 +131,7 @@ public class TaskRunnerFunc_EnableDisable_Test extends UnitTestBase_TaskRunner {
         // ...........
         runnerVoid.disableTask(void_1_unlimit.id);
         joinWaitingThread(waitingThread_D);
-        runnerVoid.stopTaskLoop();
+        runnerVoid.stop();
         // ...........
         assertFalse(engineVoid.isRunning());
 
@@ -192,7 +192,7 @@ public class TaskRunnerFunc_EnableDisable_Test extends UnitTestBase_TaskRunner {
         verify(engineVoid, times(nStartLoop)).startLoop(any(), anyLong());
         // ............
         joinWaitingThread(waitingThread_D);
-        runnerVoid.stopTaskLoop();
+        runnerVoid.stop();
 
         // then
         // - loopInterval is unchanged
@@ -238,7 +238,7 @@ public class TaskRunnerFunc_EnableDisable_Test extends UnitTestBase_TaskRunner {
         joinWaitingThread(waitingThread_A);
         runnerVoid.enableTaskRepsUnlimited(void_1_unlimit.id, false, false);
         joinWaitingThread(waitingThread_D);
-        runnerVoid.stopTaskLoop();
+        runnerVoid.stop();
 
         // then
         assertFalse(engineVoid.isRunning());
@@ -292,7 +292,7 @@ public class TaskRunnerFunc_EnableDisable_Test extends UnitTestBase_TaskRunner {
         verify(taskOwner, times(nVoid1)).VOID_1_UNLIMIT_action();
         // ............
         joinWaitingThread(waitingThread_D);
-        runnerVoid.stopTaskLoop();
+        runnerVoid.stop();
 
         // then
         assertFalse(engineVoid.isRunning());
@@ -338,7 +338,7 @@ public class TaskRunnerFunc_EnableDisable_Test extends UnitTestBase_TaskRunner {
         // ............
         runnerVoid.enableTaskRepsUnlimited(void_1_unlimit.id, false, false);
         joinWaitingThread(waitingThread_D);
-        runnerVoid.stopTaskLoop();
+        runnerVoid.stop();
         // ............
         assertFalse(engineVoid.isRunning());
 
@@ -384,7 +384,7 @@ public class TaskRunnerFunc_EnableDisable_Test extends UnitTestBase_TaskRunner {
         // ............
         runnerVoid.enableTaskRepsUnlimited(void_1_unlimit.id, false, false);
         joinWaitingThread(waitingThread_D);
-        runnerVoid.stopTaskLoop();
+        runnerVoid.stop();
         // ............
         assertFalse(engineVoid.isRunning());
 
@@ -427,7 +427,7 @@ public class TaskRunnerFunc_EnableDisable_Test extends UnitTestBase_TaskRunner {
         joinWaitingThread(waitingThread_A);
         runnerVoid.enableTaskRepsLimited(void_3_nReps_1.id, false, 100, false);
         joinWaitingThread(waitingThread_D);
-        runnerVoid.stopTaskLoop();
+        runnerVoid.stop();
 
         // then
         assertFalse(engineVoid.isRunning());
@@ -469,7 +469,7 @@ public class TaskRunnerFunc_EnableDisable_Test extends UnitTestBase_TaskRunner {
         // ............
         runnerVoid.enableTaskRepsUnlimited(void_1_unlimit.id, true, true);
         joinWaitingThread(waitingThread_D);
-        runnerVoid.stopTaskLoop();
+        runnerVoid.stop();
         // ............
         assertFalse(engineVoid.isRunning());
 
@@ -517,7 +517,7 @@ public class TaskRunnerFunc_EnableDisable_Test extends UnitTestBase_TaskRunner {
         // ............
         runnerVoid.enableTaskRepsUnlimited(void_1_unlimit.id, true, true);
         joinWaitingThread(waitingThread_D);
-        runnerVoid.stopTaskLoop();
+        runnerVoid.stop();
         // ............
         assertFalse(engineVoid.isRunning());
 
@@ -562,7 +562,7 @@ public class TaskRunnerFunc_EnableDisable_Test extends UnitTestBase_TaskRunner {
         joinWaitingThread(waitingThread_A);
         runnerVoid.enableTaskRepsLimited(void_3_nReps_1.id, true, 100, true);
         joinWaitingThread(waitingThread_D);
-        runnerVoid.stopTaskLoop();
+        runnerVoid.stop();
 
         // then
         // - with TaskEnableParams.runOnStart and TaskRunner <Void> task runs immediately on enableTask

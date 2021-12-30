@@ -115,7 +115,7 @@ public class InstrTestBase {
                 dialogsSpy, notificationsSpy, locTrackerSpy, mainLoopSpy, remindersSpy);
 
         // Initialize clean app
-        mainLoopSpy.stopTaskLoop();
+        mainLoopSpy.stop();
         mainSpy.getSharedPreferences(locStorage.sharedPrefsId, MODE_PRIVATE).edit().clear().commit();
         mainSpy.getSharedPreferences(reqsStorage.sharedPrefsId, MODE_PRIVATE).edit().clear().commit();
 

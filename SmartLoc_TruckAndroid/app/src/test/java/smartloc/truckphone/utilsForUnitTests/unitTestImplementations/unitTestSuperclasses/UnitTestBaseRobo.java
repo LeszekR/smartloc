@@ -60,7 +60,7 @@ public class UnitTestBaseRobo {
         locStorage = appGraph.locStorage();
 
         // Initialize clean app
-        mainLoopSpy.stopTaskLoop();
+        mainLoopSpy.stop();
 
         mainSpy.getSharedPreferences(mainStorage.sharedPrefsId, MODE_PRIVATE).edit().clear().commit();
         mainSpy.getSharedPreferences(locStorage.sharedPrefsId, MODE_PRIVATE).edit().clear().commit();

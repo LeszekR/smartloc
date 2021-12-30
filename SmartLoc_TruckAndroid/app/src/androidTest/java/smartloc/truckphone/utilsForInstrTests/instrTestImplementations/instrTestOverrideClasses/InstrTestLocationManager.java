@@ -11,6 +11,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.concurrent.ConcurrentLinkedQueue;
 
+import lombok.Getter;
 import smartloc.truckphone.exceptions.MException;
 import smartloc.truckphone.testTools.MyLog;
 import smartloc.truckphone.utilsForInstrTests.instrTestTools.EInstrTestException;
@@ -49,7 +50,7 @@ public class InstrTestLocationManager {
     // HANDLER version ...........................
     private final Handler handler;
     private Runnable runnable;
-    private volatile boolean keepRunning = false;
+    @Getter private volatile boolean keepRunning = false;
     private volatile boolean hasRunnable = false;
     private volatile long interval = 66;
 
@@ -88,6 +89,10 @@ public class InstrTestLocationManager {
 
     void makeRunnable() {
         runnable = this::sendNewLocation;
+    }
+
+    public boolean isRunning() {
+        return !keepRunning && !hasRunnable;
     }
 
     public void activateDefaultLatSimulation() {

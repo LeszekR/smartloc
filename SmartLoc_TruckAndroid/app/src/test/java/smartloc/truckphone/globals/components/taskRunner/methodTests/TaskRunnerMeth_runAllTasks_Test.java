@@ -194,7 +194,7 @@ public class TaskRunnerMeth_runAllTasks_Test extends UnitTestBase_TaskRunner {
         waitingThread_D = WaitingUtils.justStartWaiting(timeoutMs, interval1 / 10);
         runnerVoid.runAllTasks();
         WaitingUtils.joinWaitingThread(waitingThread_D);
-        runnerVoid.stopTaskLoop();
+        runnerVoid.stop();
 
         verify(taskOwner, times(6)).VOID_1_UNLIMIT_action();
         verify(taskOwner, times(3)).VOID_3_NREPS_1_action();
@@ -212,7 +212,7 @@ public class TaskRunnerMeth_runAllTasks_Test extends UnitTestBase_TaskRunner {
         // FakeTaskRunnerVoid starts with tasks that should set the interval to void_1.getInterval()
         prepTask(fConfig, true, 0, void_1_unlimit);
         runnerVoid.startTaskLoop(null);
-        runnerVoid.stopTaskLoop();
+        runnerVoid.stop();
         void_1_unlimit.setActive(false);
         nStartLoop += 1;
         verify(engineVoid, times(nStartLoop)).startLoop(any(), anyLong());
@@ -247,7 +247,7 @@ public class TaskRunnerMeth_runAllTasks_Test extends UnitTestBase_TaskRunner {
         waitingThread_D = WaitingUtils.justStartWaiting(timeoutMs_D, waitInterval);
         runnerVoid.startTaskLoop(null);
         WaitingUtils.joinWaitingThread(waitingThread_D);
-        runnerVoid.stopTaskLoop();
+        runnerVoid.stop();
 
         // verify
         // - few-reps task should have only run so many times
@@ -295,7 +295,7 @@ public class TaskRunnerMeth_runAllTasks_Test extends UnitTestBase_TaskRunner {
         waitingThread_D = WaitingUtils.justStartWaiting(timeoutMs_D, waitInterval);
         runnerVoid.startTaskLoop(null);
         WaitingUtils.joinWaitingThread(waitingThread_D);
-        runnerVoid.stopTaskLoop();
+        runnerVoid.stop();
 
         // verify
         // - few-reps task should have only run so many times

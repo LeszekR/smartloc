@@ -12,6 +12,8 @@ import smartloc.truckphone.utilsForUnitTests.unitTestTools.EUnitTestException;
 @FixMethodOrder(MethodSorters.NAME_ASCENDING)
 public class MainLoop_checkProblems_Test {
 
+    // TODO 0: implement tests
+
     private final String TAG = getClass().getSimpleName() + "@" + this.hashCode();
 
     @Before

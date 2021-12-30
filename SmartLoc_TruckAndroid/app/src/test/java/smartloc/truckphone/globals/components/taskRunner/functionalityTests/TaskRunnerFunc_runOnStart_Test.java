@@ -81,7 +81,7 @@ public class TaskRunnerFunc_runOnStart_Test extends UnitTestBase_TaskRunner {
         System.out.println("\t|||||| input_1 SHOULD HAVE RUN HERE ||||||");
         // ............
         joinWaitingThread(waitingThread_D);
-        runnerInput.stopTaskLoop();
+        runnerInput.stop();
         assertFalse(engineInput.isRunning());
 
         // then-2

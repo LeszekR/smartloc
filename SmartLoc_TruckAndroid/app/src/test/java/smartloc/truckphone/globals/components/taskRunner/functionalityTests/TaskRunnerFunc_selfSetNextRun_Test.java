@@ -106,7 +106,7 @@ public class TaskRunnerFunc_selfSetNextRun_Test extends UnitTestBase_TaskRunner 
         verify(engineVoid, times(nStartLoop)).startLoop(any(), anyLong());
         // ...........
         joinWaitingThread(waitingThread_D);
-        runnerVoid.stopTaskLoop();
+        runnerVoid.stop();
         // ...........
         assertFalse(engineVoid.isRunning());
 

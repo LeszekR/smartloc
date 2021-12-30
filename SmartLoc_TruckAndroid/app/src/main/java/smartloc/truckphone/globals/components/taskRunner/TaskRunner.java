@@ -262,9 +262,9 @@ public abstract class TaskRunner<T> {
         adjustEngineSpeedIfShould(true, problems, timeMillisNow());
     }
 
-    public final void stopTaskLoop() {
+    public final void stop() {
         // TODO test-cleanup: remove log after tests
-        logTaskRunner(TAG, "++ TaskRunner stopTaskLoop() time; " + getTimeMsNs() + " ++");
+        logTaskRunner(TAG, "++ TaskRunner stop() time; " + getTimeMsNs() + " ++");
 
         engine.stopLoop();
     }

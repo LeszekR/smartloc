@@ -99,7 +99,7 @@ public class InstrTestBaseUiAuto {
         reminders = appGraph.reminders();
 
         // Initialize UiDevice instance
-        mainLoopSpy.stopTaskLoop();
+        mainLoopSpy.stop();
         appGraph.debugSettings().doDebugInit();
         cancelAllNotifications();
         device = UiDevice.getInstance(getInstrumentation());

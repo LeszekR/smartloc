@@ -12,6 +12,7 @@ import smartloc.truckphone.utilsForInstrTests.instrTestTools.EInstrTestException
 @FixMethodOrder(MethodSorters.NAME_ASCENDING)
 public class LocTracker_SavePositions_Test extends InstrTestBase_LocTracker {
 
+    // TODO 0: implement tests
 
     // SAVING POSITIONS
     // =============================================================================================
@@ -27,10 +28,13 @@ public class LocTracker_SavePositions_Test extends InstrTestBase_LocTracker {
         throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
     }
 
-
     @Test
-    public void f06_speedUpTracking__slowsDown_afterTimeout() {
+    public void f06_speedUpTracking__slowsDown_afterPrestetTime() {
         throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
     }
 
+    @Test
+    public void f08_speedUpTracking__slowsDown_afterTimeout() {
+        throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
+    }
 }

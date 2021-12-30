@@ -116,7 +116,7 @@ public class TaskRunnerMeth_adjustEngineSpeed_Test extends UnitTestBase_TaskRunn
         WaitingUtils.joinWaitingThread(waitingThread_SMALL);
         runnerVoid.enableTaskRepsLimited(void_3_nReps_1.id, false, 100, false);
         WaitingUtils.joinWaitingThread(waitingThread_BIG);
-        runnerVoid.stopTaskLoop();
+        runnerVoid.stop();
 
         // then
         assertFalse(engineVoid.isRunning());
@@ -154,7 +154,7 @@ public class TaskRunnerMeth_adjustEngineSpeed_Test extends UnitTestBase_TaskRunn
         WaitingUtils.joinWaitingThread(waitingThread_SMALL);
         runnerVoid.enableTaskRepsLimited(void_3_nReps_1.id, false, 100, false);
         WaitingUtils.joinWaitingThread(waitingThread_BIG);
-        runnerVoid.stopTaskLoop();
+        runnerVoid.stop();
 
         // then
         assertFalse(engineVoid.isRunning());
@@ -258,7 +258,7 @@ public class TaskRunnerMeth_adjustEngineSpeed_Test extends UnitTestBase_TaskRunn
         // - check interval is now equal to shortest of active tasks
         // FakeTaskRunnerVoid starts with tasks that should set the interval to DELAY_INSTANT_RUN_ONCE
         runnerVoid.startTaskLoop(null);
-        runnerVoid.stopTaskLoop();
+        runnerVoid.stop();
         assertEquals(fConfig.DELAY_INSTANT_RUN_ONCE, runnerVoid.getLoopInterval());
 
 
@@ -284,7 +284,7 @@ public class TaskRunnerMeth_adjustEngineSpeed_Test extends UnitTestBase_TaskRunn
         waitingThread_D = WaitingUtils.justStartWaiting(timeoutMs_D, waitInterval);
         runnerVoid.startTaskLoop(null);
         WaitingUtils.joinWaitingThread(waitingThread_D);
-        runnerVoid.stopTaskLoop();
+        runnerVoid.stop();
 
         // - TaskRunner.getInterval() = longActiveTask.getInterval() - shortFinishedTask.getInterval()
         assertTrue(runnerVoid.getLoopInterval() > void_1_unlimit.getInterval());
@@ -329,7 +329,7 @@ public class TaskRunnerMeth_adjustEngineSpeed_Test extends UnitTestBase_TaskRunn
         verify(engineVoid, times(nStartLoop)).startLoop(any(), anyLong());
         // ...........
         WaitingUtils.joinWaitingThread(waitingThread_D);
-        runnerVoid.stopTaskLoop();
+        runnerVoid.stop();
 
         // verify
         // - adjustInterval() should have been called 2 times

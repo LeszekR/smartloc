@@ -278,15 +278,12 @@ public class AppState {
         ProblemArr problemsTrackingGps = checkForFeature(REQUIREMENTS_TRACKING_GPS);
         ProblemArr problemsTrackingNet = checkForFeature(REQUIREMENTS_TRACKING_NET);
 
-        if (problemsTrackingAny == null && (problemsTrackingGps == null || problemsTrackingNet == null))
-            return null;
-        else {
-            ProblemArr problems = new ProblemArr().prepForProblemList();
-            problems.addAllElementsUnique(problemsTrackingAny);
-            problems.addAllElementsUnique(problemsTrackingGps);
-            problems.addAllElementsUnique(problemsTrackingNet);
-            return problems;
-        }
+        ProblemArr problems = new ProblemArr().prepForProblemList();
+        problems.addAllElementsUnique(problemsTrackingAny);
+        problems.addAllElementsUnique(problemsTrackingGps);
+        problems.addAllElementsUnique(problemsTrackingNet);
+
+        return problems.isEmpty() ? null : problems;
     }
 
     // Theese are created in constructor by combining all three following server-connect-problem arrays

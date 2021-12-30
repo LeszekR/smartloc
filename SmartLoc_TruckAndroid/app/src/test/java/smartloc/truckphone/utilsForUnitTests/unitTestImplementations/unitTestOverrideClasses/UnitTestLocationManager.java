@@ -154,7 +154,7 @@ public class UnitTestLocationManager {
         this.interval = interval;
         keepRunning = true;
 
-        MyLog.d(TAG, "*** LOCATING_START: " + cleanName(listener) + " - interval = " + interval + ", keepRunning = " + keepRunning + " ***");
+        MyLog.d(TAG, "*** LOCATING_START: " + cleanName(listener) + /*" - interval = " + interval + *//*", keepRunning = " + keepRunning +*/ " ***");
 
         // HANDLER version ...........................
         handler.postDelayed(runnable, interval);

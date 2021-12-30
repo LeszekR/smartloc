@@ -79,7 +79,7 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
         verify(engineVoid, times(nStartLoop)).startLoop(any(), anyLong());
         // ............
         joinWaitingThread(waitingThread_D);
-        runnerVoid.stopTaskLoop();
+        runnerVoid.stop();
 
         // then
         // - task re-enabled with nReps!= null but taskRestart=false only runs remaining reps
@@ -142,7 +142,7 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
         verify(engineVoid, times(nStartLoop)).startLoop(any(), anyLong());
         // ............
         joinWaitingThread(waitingThread_D);
-        runnerVoid.stopTaskLoop();
+        runnerVoid.stop();
 
         // then
         // - task re-enabled with nReps!= null but taskRestart=false only runs remaining reps
@@ -202,7 +202,7 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
         verify(engineVoid, times(nStartLoop)).startLoop(any(), anyLong());
         // ............
         joinWaitingThread(waitingThread_D);
-        runnerVoid.stopTaskLoop();
+        runnerVoid.stop();
 
         // then
         // - task re-enabled with nReps!= null but taskRestart=false only runs remaining reps
@@ -265,7 +265,7 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
         verify(engineInput, times(nStartLoop)).startLoop(any(), anyLong());
         // ............
         joinWaitingThread(waitingThread_D);
-        runnerInput.stopTaskLoop();
+        runnerInput.stop();
 
         // then
         // - task re-enabled with nReps!= null but taskRestart=false only runs remaining reps
@@ -326,7 +326,7 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
         verify(engineInput, times(nStartLoop)).startLoop(any(), anyLong());
         // ............
         joinWaitingThread(waitingThread_D);
-        runnerInput.stopTaskLoop();
+        runnerInput.stop();
 
         // then
         // - task re-enabled with nReps!= null but taskRestart=false only runs remaining reps
@@ -403,7 +403,7 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
         verify(engineVoid, times(nStartLoop)).startLoop(any(), anyLong());
         // ............
         joinWaitingThread(waitingThread_D);
-        runnerVoid.stopTaskLoop();
+        runnerVoid.stop();
 
         // then
         // - task re-enabled with nReps!= null but taskRestart=false only runs remaining reps
@@ -464,7 +464,7 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
         verify(engineVoid, times(nStartLoop)).startLoop(any(), anyLong());
         // ............
         joinWaitingThread(waitingThread_D);
-        runnerVoid.stopTaskLoop();
+        runnerVoid.stop();
 
         // then
         // - task re-enabled with nReps!= null but taskRestart=false only runs remaining reps
@@ -529,7 +529,7 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
         verify(engineInput, times(nStartLoop)).startLoop(any(), anyLong());
         // ............
         joinWaitingThread(waitingThread_D);
-        runnerInput.stopTaskLoop();
+        runnerInput.stop();
 
         // then
         // - task re-enabled with nReps!= null but taskRestart=false only runs remaining reps
@@ -592,7 +592,7 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
         verify(engineInput, times(nStartLoop)).startLoop(any(), anyLong());
         // ............
         joinWaitingThread(waitingThread_D);
-        runnerInput.stopTaskLoop();
+        runnerInput.stop();
         // ............
         // then
         // - task re-enabled with nReps!= null but taskRestart=false only runs remaining reps

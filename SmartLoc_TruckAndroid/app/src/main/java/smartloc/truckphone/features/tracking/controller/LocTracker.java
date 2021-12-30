@@ -125,7 +125,7 @@ public class LocTracker extends TaskRunner<Location> {
     @Override
     protected ProblemArr checkProblems() {
         ProblemArr problems = appState.checkForTracking();
-        if (problems != null)
+        if (!locReceiver.isLocatingAvailable(problems))
             info.askTrackingUpdateStatus(
                     R.string.dialog_enable_tracking_loctracker,
                     R.string.dialog_enable_tracking_all_fixed,

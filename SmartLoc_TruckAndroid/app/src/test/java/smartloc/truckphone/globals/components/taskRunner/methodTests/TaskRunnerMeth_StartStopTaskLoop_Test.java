@@ -51,7 +51,7 @@ public class TaskRunnerMeth_StartStopTaskLoop_Test extends UnitTestBase_TaskRunn
         runnerVoid.startTaskLoop(null);
         // ...........
         joinWaitingThread(waitingThread_D);
-        runnerVoid.stopTaskLoop();
+        runnerVoid.stop();
         // ...........
         assertFalse(engineVoid.isRunning());
 
@@ -98,7 +98,7 @@ public class TaskRunnerMeth_StartStopTaskLoop_Test extends UnitTestBase_TaskRunn
         verify(engineVoid, times(nStartLoop)).startLoop(any(), anyLong());
         // ...........
         joinWaitingThread(waitingThread_D);
-        runnerVoid.stopTaskLoop();
+        runnerVoid.stop();
 
         // then
         nVoid1 += 1;
@@ -139,7 +139,7 @@ public class TaskRunnerMeth_StartStopTaskLoop_Test extends UnitTestBase_TaskRunn
         runnerVoid.startTaskLoop(null);
         // ...........
         joinWaitingThread(waitingThread_A);
-        runnerVoid.stopTaskLoop();
+        runnerVoid.stop();
         assertFalse(engineVoid.isRunning());
         // up till now tasks have run some nReps
         nVoid1 += 4;

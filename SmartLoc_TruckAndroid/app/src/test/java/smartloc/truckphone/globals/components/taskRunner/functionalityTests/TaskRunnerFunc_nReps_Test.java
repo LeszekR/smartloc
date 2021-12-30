@@ -83,7 +83,7 @@ public class TaskRunnerFunc_nReps_Test extends UnitTestBase_TaskRunner {
         runnerVoid.startTaskLoop(null);
         // ...........
         joinWaitingThread(waitingThread_A);
-        runnerVoid.stopTaskLoop();
+        runnerVoid.stop();
         System.out.println("_____ TaskRunnerEngine STOPPED ______");
         assertFalse(engineVoid.isRunning());
         nVoid1 += 2;
@@ -148,7 +148,7 @@ public class TaskRunnerFunc_nReps_Test extends UnitTestBase_TaskRunner {
         runnerVoid.startTaskLoop(null);
         // ...........
         joinWaitingThread(waitingThread_A);
-        runnerVoid.stopTaskLoop();
+        runnerVoid.stop();
         System.out.println("_____ TaskRunnerEngine STOPPED ______");
         assertFalse(engineVoid.isRunning());
         nVoid1 += 2;
@@ -214,7 +214,7 @@ public class TaskRunnerFunc_nReps_Test extends UnitTestBase_TaskRunner {
         runnerVoid.startTaskLoop(null);
         // ...........
         joinWaitingThread(waitingThread_A);
-        runnerVoid.stopTaskLoop();
+        runnerVoid.stop();
         System.out.println("_____ TaskRunnerEngine STOPPED ______");
         assertFalse(engineVoid.isRunning());
         nVoid1 += 1;
@@ -300,7 +300,7 @@ public class TaskRunnerFunc_nReps_Test extends UnitTestBase_TaskRunner {
         verify(engineVoid, times(nStartLoop)).startLoop(any(), anyLong());
         // ...........
         joinWaitingThread(waitingThread_D);
-        runnerVoid.stopTaskLoop();
+        runnerVoid.stop();
         assertFalse(engineVoid.isRunning());
 
         // then
@@ -379,7 +379,7 @@ public class TaskRunnerFunc_nReps_Test extends UnitTestBase_TaskRunner {
         verify(engineVoid, times(nStartLoop)).startLoop(any(), anyLong());
         // ...........
         joinWaitingThread(waitingThread_D);
-        runnerVoid.stopTaskLoop();
+        runnerVoid.stop();
         assertFalse(engineVoid.isRunning());
 
         // then
@@ -445,7 +445,7 @@ public class TaskRunnerFunc_nReps_Test extends UnitTestBase_TaskRunner {
         verify(engineVoid, times(nStartLoop)).startLoop(any(), anyLong());
         // ...........
         joinWaitingThread(waitingThread_D);
-        runnerVoid.stopTaskLoop();
+        runnerVoid.stop();
         assertFalse(engineVoid.isRunning());
 
         // then
@@ -508,7 +508,7 @@ public class TaskRunnerFunc_nReps_Test extends UnitTestBase_TaskRunner {
         verify(engineInput, times(nStartLoop)).startLoop(any(), anyLong());
         // ...........
         joinWaitingThread(waitingThread_D);
-        runnerInput.stopTaskLoop();
+        runnerInput.stop();
         assertFalse(engineInput.isRunning());
 
         // then

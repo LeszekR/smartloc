@@ -140,8 +140,8 @@ public class UnitTestBase_TaskRunner {
 
     @After
     public void tearDown() {
-        runnerVoid.stopTaskLoop();
-        runnerInput.stopTaskLoop();
+        runnerVoid.stop();
+        runnerInput.stop();
         fStorage = null;
         runnerVoid = null;
         runnerInput = null;
