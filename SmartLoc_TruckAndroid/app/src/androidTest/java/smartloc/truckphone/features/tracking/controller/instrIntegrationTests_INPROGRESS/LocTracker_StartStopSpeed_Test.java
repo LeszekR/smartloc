@@ -2,12 +2,10 @@ package smartloc.truckphone.features.tracking.controller.instrIntegrationTests_I
 
 import org.junit.Test;
 
-import smartloc.truckphone.exceptions.MException;
 import smartloc.truckphone.features.tracking.controller.ELocTask;
 import smartloc.truckphone.main.controller.main.mainLoop.EMainTask;
 import smartloc.truckphone.testTools.MyLog;
 import smartloc.truckphone.utilsForInstrTests.instrTestImplementations.instrTestSuperclasses.InstrTestBase_LocTracker;
-import smartloc.truckphone.utilsForInstrTests.instrTestTools.EInstrTestException;
 import smartloc.truckphone.utilsForInstrTests.instrTestTools.InstrTestUtils;
 
 import static org.junit.Assert.assertEquals;
@@ -26,6 +24,7 @@ import static org.mockito.Mockito.reset;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.GPS_OFF;
+import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.SIGNAL_LOST;
 import static smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils.joinWaitingThread;
 import static smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils.justBlockAndWait;
 import static smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils.justStartWaiting;
@@ -268,8 +267,8 @@ public class LocTracker_StartStopSpeed_Test extends InstrTestBase_LocTracker {
                 /* 1 */  timeRestartLocManager + delayInstant + timeRunTasks + timeRestartLocManager
                 /* 2 */ + intervalSavePosSlow + timeRunTasks + intervalSavePosSlow / 2;
         timeoutMs_B = timeoutMs_A
-                /* 1 */ + intervalSavePosSlow; 
-        
+                /* 1 */ + intervalSavePosSlow;
+
         InstrTestUtils.prepTask(fConfig, false, 0, 0, releasePackets);
 
 
@@ -283,7 +282,7 @@ public class LocTracker_StartStopSpeed_Test extends InstrTestBase_LocTracker {
         waitingThread_A = justStartWaiting(timeoutMs_A, waitInterval);
         waitingThread_B = justStartWaiting(timeoutMs_B, waitInterval);
 
-        MyLog.d(TAG,"........... LOCATING ENABLE GPS");
+        MyLog.d(TAG, "........... LOCATING ENABLE GPS");
         locTrackerSpy.enableTaskRepsUnlimited(ELocTask.SAVE_POSITION, true, true);
 
         // ...........
@@ -300,7 +299,7 @@ public class LocTracker_StartStopSpeed_Test extends InstrTestBase_LocTracker {
         // WHEN LocTracker stopped
         joinWaitingThread(waitingThread_A);
         assertEquals(intervalSavePosSlow, locTrackerSpy.getLoopInterval());
-        MyLog.d(TAG,"........... LOCATING STOP GPS");
+        MyLog.d(TAG, "........... LOCATING STOP GPS");
         locTrackerSpy.stop();
         // ...........
         // check
@@ -327,7 +326,6 @@ public class LocTracker_StartStopSpeed_Test extends InstrTestBase_LocTracker {
         verify(schedulerMailboxSpy, never()).savePosition(any());
 
 
-
         // LOC-RECEIVER-NET
         // ...........................................................
         // engine_____    --S------\-Y----------
@@ -350,7 +348,7 @@ public class LocTracker_StartStopSpeed_Test extends InstrTestBase_LocTracker {
         waitingThread_A = justStartWaiting(timeoutMs_A, waitInterval);
         waitingThread_B = justStartWaiting(timeoutMs_B, waitInterval);
 
-        MyLog.d(TAG,"........... LOCATING ENABLE NET");
+        MyLog.d(TAG, "........... LOCATING ENABLE NET");
         locTrackerSpy.enableTaskRepsUnlimited(ELocTask.SAVE_POSITION, true, true);
 
         // ...........
@@ -367,7 +365,7 @@ public class LocTracker_StartStopSpeed_Test extends InstrTestBase_LocTracker {
         // WHEN LocTracker stopped
         joinWaitingThread(waitingThread_A);
         assertEquals(intervalSavePosSlow, locTrackerSpy.getLoopInterval());
-        MyLog.d(TAG,"........... LOCATING STOP NET");
+        MyLog.d(TAG, "........... LOCATING STOP NET");
         locTrackerSpy.stop();
         // ...........
         // check
@@ -397,109 +395,119 @@ public class LocTracker_StartStopSpeed_Test extends InstrTestBase_LocTracker {
 
     @Test
     public void h08_startTaskLoop__whenGPSAvailable__startsLocReceiverGPS() {
-        throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
+
+        InstrTestUtils.prepTask(fConfig, false, 0, savePositions);
+        InstrTestUtils.prepTask(fConfig, false, 0, 0, releasePackets);
+
+        // WITH NO PROBLEMS
+        // ...........................................................
+        appStateSpy.killProblemsAll();
+        assertNull(appStateSpy.checkForTracking());
+
+        // WHEN start locating
+        // ...........
+        waitingThread_A = justStartWaiting(delayInstant * 4, waitInterval);
+        locTrackerSpy.enableTaskRepsUnlimited(ELocTask.SAVE_POSITION, true, true);
+
+        // THEN
+        // ...........
+        // check
+        // - LocationManger is running
+        // - LocReceiverGps is active
+        // - LocReceiverNet is NOT active
+        assertTrue(savePositions.isActive());
+        assertFalse(releasePackets.isActive());
+        assertTrue(instrTestLocationManagerSpy.isKeepRunning());
+        assertTrue(locReceiverGpsSpy.isRunning());
+        assertFalse(locReceiverNetSpy.isRunning());
+
+        locTrackerSpy.stop();
+        joinWaitingThread(waitingThread_A);
+        assertFalse(instrTestLocationManagerSpy.isKeepRunning());
+
+
+        // WITH NO GPS PROBLEMS BUT NET-LOCATION HAS PROBLEMS
+        // ...........................................................
+        appStateSpy.prepProblems(InstrTestUtils.makeProblemArr(SIGNAL_LOST));
+        assertFalse(appStateSpy.checkForTracking().containsAny(appStateSpy.REQUIREMENTS_TRACKING_GPS_ALL));
+        assertTrue(appStateSpy.checkForTracking().containsAny(appStateSpy.REQUIREMENTS_TRACKING_NET_ALL));
+
+        // WHEN start locating
+        // ...........
+        locTrackerSpy.enableTaskRepsUnlimited(ELocTask.SAVE_POSITION, true, true);
+
+        // THEN
+        // ...........
+        // check
+        // - LocationManger is running
+        // - LocReceiverGps is active
+        // - LocReceiverNet is NOT active
+        assertTrue(savePositions.isActive());
+        assertFalse(releasePackets.isActive());
+        assertTrue(instrTestLocationManagerSpy.isKeepRunning());
+        assertTrue(locReceiverGpsSpy.isRunning());
+        assertFalse(locReceiverNetSpy.isRunning());
     }
 
 
     @Test
     public void h10_startLoop__whenGPSUnavailable__startsLocReceiverNET() {
-        throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
+
+        InstrTestUtils.prepTask(fConfig, false, 0, savePositions);
+        InstrTestUtils.prepTask(fConfig, false, 0, 0, releasePackets);
+
+        // WITH GPS HAS PROBLEMS - BUT NETWORK LOCATION HAS NO PROBLEMS
+        // ...........................................................
+        appStateSpy.prepProblems(InstrTestUtils.makeProblemArr(GPS_OFF));
+        assertTrue(appStateSpy.checkForTracking().containsAny(appStateSpy.REQUIREMENTS_TRACKING_GPS_ALL));
+        assertFalse(appStateSpy.checkForTracking().containsAny(appStateSpy.REQUIREMENTS_TRACKING_NET_ALL));
+
+        // WHEN start locating
+        // ...........
+        waitingThread_A = justStartWaiting(delayInstant * 4, waitInterval);
+        locTrackerSpy.enableTaskRepsUnlimited(ELocTask.SAVE_POSITION, true, true);
+
+        // THEN
+        // ...........
+        // check
+        // - LocationManger is running
+        // - LocReceiverGps is NOT active
+        // - LocReceiverNet is active
+        assertTrue(savePositions.isActive());
+        assertFalse(releasePackets.isActive());
+        assertTrue(instrTestLocationManagerSpy.isKeepRunning());
+        assertFalse(locReceiverGpsSpy.isRunning());
+        assertTrue(locReceiverNetSpy.isRunning());
     }
-//    private static class MLocListener implements LocationListener {
-//        MLocListener() {
-//            System.out.println("MOCK-LOCATION-LISTENER  created");
-//        }
-//
-//        @Override
-//        public void onLocationChanged(Location location) {
-//            System.out.println("Location DELIVERED");
-//        }
-//
-//        @Override
-//        public void onStatusChanged(String provider, int status, Bundle extras) {
-//            System.out.println("Status CHANGED");
-//        }
-//
-//        @Override
-//        public void onProviderEnabled(String provider) {
-//            System.out.println("Provider ENABLED");
-//        }
-//
-//        @Override
-//        public void onProviderDisabled(String provider) {
-//            System.out.println("Provider DISABLED");
-//        }
-//    }
-//
-//
-//    @Ignore("Test fails because attempts to setTestProviderLocation(), as suggested in docs, but it never works on my computer")
-//    @Test
-//    public void a00_testLocationManager() {
-//        Context context = ApplicationProvider.getApplicationContext();
-//        LocationManager locManager = (LocationManager) context.getSystemService(Context.LOCATION_SERVICE);
-//
-//        try {
-//            locManager.removeTestProvider(LocationManager.GPS_PROVIDER);
-//        } catch (Exception e) {
-//            // no op
-//        }
-////        locManager.addTestProvider(LocationManager.GPS_PROVIDER,
-////                false, false, false, false,
-////                true, true, true,
-////                0, 5);
-//////                Criteria.NO_REQUIREMENT, Criteria.ACCURACY_FINE);
-////        locManager.setTestProviderStatus(
-////                LocationManager.GPS_PROVIDER, LocationProvider.AVAILABLE,
-////                null, System.currentTimeMillis());
-////        locManager.setTestProviderEnabled(LocationManager.GPS_PROVIDER, true);
-//
-//        try {
-//            locManager.removeTestProvider(LocationManager.NETWORK_PROVIDER);
-//        } catch (Exception e) {
-//            // no op
-//        }
-//        locManager.addTestProvider(LocationManager.NETWORK_PROVIDER,
-//                false, false, false,
-//                false,
-//                true, true, true,
-//                Criteria.NO_REQUIREMENT, Criteria.ACCURACY_FINE);
-//        locManager.setTestProviderStatus(
-//                LocationManager.NETWORK_PROVIDER, LocationProvider.AVAILABLE,
-//                null, System.currentTimeMillis());
-//        locManager.setTestProviderEnabled(LocationManager.NETWORK_PROVIDER, true);
-//
-//        Location loc;
-//        final long TIME_INCR = 1020L;
-//        long time;
-//
-//        time = System.currentTimeMillis();
-//        loc = InstrTestUtils.makeLocationGps(1.100, 2.200, time);
-////        locManager.setTestProviderLocation(LocationManager.GPS_PROVIDER, loc);
-//        locManager.setTestProviderLocation(LocationManager.NETWORK_PROVIDER, loc);
-//
-//        MLocListener mLocListener = new MLocListener();
-//        locManager.removeUpdates(mLocListener);
-//        for (String provider : locManager.getAllProviders())
-//            locManager.requestLocationUpdates(provider, 0, 0, mLocListener, Looper.myLooper());
-////            locManager.requestLocationUpdates(provider, 1001L, 20f, mLocListener);
-//
-//        time += TIME_INCR;
-//        loc = InstrTestUtils.makeLocationGps(1.110, 2.210, time);
-////        locManager.setTestProviderLocation(LocationManager.GPS_PROVIDER, loc);
-//        locManager.setTestProviderLocation(LocationManager.NETWORK_PROVIDER, loc);
-//
-////        justBlockAndWait(3000, 200);
-//        waitingThread_A = justStartWaiting(3000);
-//        joinWaitingThread(waitingThread_A);
-//
-//        time += TIME_INCR;
-//        loc = InstrTestUtils.makeLocationGps(1.120, 2.220, time);
-////        locManager.setTestProviderLocation(LocationManager.GPS_PROVIDER, loc);
-//        locManager.setTestProviderLocation(LocationManager.NETWORK_PROVIDER, loc);
-//
-////        justBlockAndWait(3000, 200);
-//        waitingThread_A = justStartWaiting(3000);
-//        joinWaitingThread(waitingThread_A);
-//        int i = 0;
-//    }
+
+
+    @Test
+    public void h12_startLoop__whenLocationUnavailable__neverStartsLocating() {
+
+        InstrTestUtils.prepTask(fConfig, false, 0, savePositions);
+        InstrTestUtils.prepTask(fConfig, false, 0, 0, releasePackets);
+
+        // WITH GPS HAS PROBLEMS - BUT NETWORK LOCATION HAS NO PROBLEMS
+        // ...........................................................
+        appStateSpy.prepProblems(InstrTestUtils.makeProblemArr(GPS_OFF, SIGNAL_LOST));
+        assertTrue(appStateSpy.checkForTracking().containsAny(appStateSpy.REQUIREMENTS_TRACKING_GPS_ALL));
+        assertTrue(appStateSpy.checkForTracking().containsAny(appStateSpy.REQUIREMENTS_TRACKING_NET_ALL));
+
+        // WHEN start locating
+        // ...........
+        waitingThread_A = justStartWaiting(delayInstant * 4, waitInterval);
+        locTrackerSpy.enableTaskRepsUnlimited(ELocTask.SAVE_POSITION, true, true);
+
+        // THEN
+        // ...........
+        // check
+        // - LocationManger is NOT running
+        // - LocReceiverGps is NOT active
+        // - LocReceiverNet is NOT active
+        assertTrue(savePositions.isActive());
+        assertFalse(releasePackets.isActive());
+        assertFalse(instrTestLocationManagerSpy.isKeepRunning());
+        assertFalse(locReceiverGpsSpy.isRunning());
+        assertFalse(locReceiverNetSpy.isRunning());
+    }
 }

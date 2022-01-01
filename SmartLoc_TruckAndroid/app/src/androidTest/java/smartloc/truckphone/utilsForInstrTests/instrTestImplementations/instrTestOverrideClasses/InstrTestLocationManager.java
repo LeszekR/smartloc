@@ -51,7 +51,6 @@ public class InstrTestLocationManager implements ILocationManagerWrapper {
     // TODO 0: replace Timer with Handler in MainLoopEngine - like here
 
     private String TAG;
-//    private final String TAG = getClass().getSimpleName() + "@" + shortHash(this);
 
     private volatile Handler handler;
     private Runnable runnable;
@@ -92,19 +91,15 @@ public class InstrTestLocationManager implements ILocationManagerWrapper {
 //            HandlerThread thread = new HandlerThread("mock_loc_manager");
 //            thread.start();
 //            handler = new Handler(thread.getLooper());
-            
+
             if (Looper.myLooper() == null)
                 Looper.prepare();
             spyInstance.handler = new Handler();
 
             spyInstance.runnable = spyInstance::sendNewLocation;
-            spyInstance.TAG =  cleanName(spyInstance);
+            spyInstance.TAG = cleanName(spyInstance);
         }
         return spyInstance;
-    }
-
-    public boolean isRunning() {
-        return !keepRunning && !hasRunnable;
     }
 
     public void activateDefaultLatSimulation() {
@@ -170,14 +165,6 @@ public class InstrTestLocationManager implements ILocationManagerWrapper {
         throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
     }
 
-    @Override
-    public void removeUpdates(LocationListener listener) {
-        stopTime = System.currentTimeMillis();
-        stopLoop(listener);
-        listenerArr.remove(listener);
-        MyLog.d(TAG, "*** LOCATING_REMOVE_UPDATES: " + bracedName(listener) + " nListeners = " + listenerArr.size() + " ***");
-    }
-
     private void startLoop(long interval, @NotNull LocationListener listener) {
 //        MyLog.d(TAG, "*** LOCATING_START INSTANCE: " + bracedName(spyInstance) + " ***");
         spyInstance.interval = interval;
@@ -185,6 +172,14 @@ public class InstrTestLocationManager implements ILocationManagerWrapper {
 
         MyLog.d(TAG, "*** LOCATING_START: " + bracedName(listener) + " - interval = " + interval + /*", keepRunning = " + keepRunning +*/ " ***");
         postRunnable(interval);
+    }
+
+    @Override
+    public void removeUpdates(LocationListener listener) {
+        stopTime = System.currentTimeMillis();
+        stopLoop(listener);
+        listenerArr.remove(listener);
+        MyLog.d(TAG, "*** LOCATING_REMOVE_UPDATES: " + bracedName(listener) + " nListeners = " + listenerArr.size() + " ***");
     }
 
     private void stopLoop(@NotNull LocationListener listener) {
@@ -226,7 +221,7 @@ public class InstrTestLocationManager implements ILocationManagerWrapper {
             listener.onLocationChanged(location);
 
         // HANDLER version ...........................
-        // if listener.onLocationChanged() fired restart of the timer then here
+        // if - just called - listener.onLocationChanged() fired restart of the timer then here
         // hasRunnable = true, meaning next run has already been posted (possibly with new interval)
         // so we do not schedule it again.
         if (!hasRunnable) MyLog.d(TAG, "*** LOCATING_POST_RUNNABLE ***");

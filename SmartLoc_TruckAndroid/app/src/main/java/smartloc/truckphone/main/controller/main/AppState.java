@@ -308,6 +308,7 @@ public class AppState {
             GPS_OFF
     };
     private final EProblem[] REQUIREMENTS_TRACKING_NET = {
+            PERMISSION_NET_OFF,
             SIGNAL_LOST
     };
 
