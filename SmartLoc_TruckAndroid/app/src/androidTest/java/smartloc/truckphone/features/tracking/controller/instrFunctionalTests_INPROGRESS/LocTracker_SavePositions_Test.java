@@ -1,4 +1,4 @@
-package smartloc.truckphone.features.tracking.controller.instrFunctionalTests;
+package smartloc.truckphone.features.tracking.controller.instrFunctionalTests_INPROGRESS;
 
 import org.junit.FixMethodOrder;
 import org.junit.Test;

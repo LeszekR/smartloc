@@ -1,8 +1,6 @@
 package smartloc.truckphone.utilsForUnitTests.unitTestImplementations.unitTestSuperclasses;
 
 import org.junit.Before;
-import org.robolectric.Shadows;
-import org.robolectric.shadows.ShadowLocationManager;
 
 import smartloc.truckphone.features.tracking.controller.ELocTask;
 import smartloc.truckphone.features.tracking.controller.locReceiver.LocReceiverGps;
@@ -33,7 +31,7 @@ public class UnitTestBaseRobo_LocTracker extends UnitTestBaseRobo {
     // 3 - task runs its last rep and gets disabled
     // x - task is disabled
 
-    protected ShadowLocationManager shadowLocationManager;
+//    protected ShadowLocationManager shadowLocationManager;
 
     protected UnitTestConfig fConfig;
     protected UnitTestLocTracker locTrackerSpy;
@@ -65,7 +63,7 @@ public class UnitTestBaseRobo_LocTracker extends UnitTestBaseRobo {
 
         roboGrantPermissionsAll();
 
-        shadowLocationManager = Shadows.shadowOf(appGraph.locationManager());
+//        shadowLocationManager = Shadows.shadowOf((UnitTestLocationManager)(appGraph.locationManager()));
 
         fConfig = (UnitTestConfig) appGraph.config();
         infoSpy = appGraph.info();

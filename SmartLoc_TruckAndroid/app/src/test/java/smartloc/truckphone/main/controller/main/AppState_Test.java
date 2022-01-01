@@ -2,7 +2,6 @@ package smartloc.truckphone.main.controller.main;
 
 import android.Manifest;
 import android.content.Context;
-import android.location.LocationManager;
 import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
 import android.net.wifi.WifiManager;
@@ -41,6 +40,7 @@ import smartloc.truckphone.features.messages.view.ActvMessagesQuick;
 import smartloc.truckphone.features.orders.model.Order;
 import smartloc.truckphone.features.orders.model.OrdersStorage;
 import smartloc.truckphone.features.orders.view.ActvOrdersAll;
+import smartloc.truckphone.features.tracking.controller.ILocationManagerWrapper;
 import smartloc.truckphone.features.tracking.model.LocStorage;
 import smartloc.truckphone.globals.components.model.ProblemArr;
 import smartloc.truckphone.globals.configuration.Config;
@@ -58,8 +58,8 @@ import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.ESendNo
 import smartloc.truckphone.netGsmComm.model.SendStorage;
 import smartloc.truckphone.netGsmComm.model.packet.EPacketToServer;
 import smartloc.truckphone.netGsmComm.model.packet.PacketToServer;
-import smartloc.truckphone.utilsForUnitTests.unitTestTools.EUnitTestException;
 import smartloc.truckphone.testTools.DebugSettings;
+import smartloc.truckphone.utilsForUnitTests.unitTestTools.EUnitTestException;
 
 import static android.Manifest.permission.INTERNET;
 import static androidx.test.core.app.ApplicationProvider.getApplicationContext;
@@ -103,7 +103,7 @@ public class AppState_Test {
     // source
     // https://github.com/robolectric/robolectric/blob/master/robolectric/src/test/java/org/robolectric/shadows/ShadowConnectivityManagerTest.java
 
-    private final LocationManager locationManagerSpy = spy((LocationManager) getApplicationContext().getSystemService(Context.LOCATION_SERVICE));
+    private final ILocationManagerWrapper locationManagerSpy = spy((ILocationManagerWrapper) getApplicationContext().getSystemService(Context.LOCATION_SERVICE));
     private final TelephonyManager telephonyManager = spy((TelephonyManager) getApplicationContext().getSystemService(Context.TELEPHONY_SERVICE));
     private final WifiManager wifiManager = (WifiManager) getApplicationContext().getSystemService(Context.WIFI_SERVICE);
     private final WifiManager wifiManagerSpy = spy(wifiManager);

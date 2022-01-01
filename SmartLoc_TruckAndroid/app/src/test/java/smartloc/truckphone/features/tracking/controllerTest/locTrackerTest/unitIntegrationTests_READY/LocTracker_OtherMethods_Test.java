@@ -62,6 +62,8 @@ public class LocTracker_OtherMethods_Test extends UnitTestBase_LocTracker {
         verify(schedulerMailboxMock, times(1)).savePosition(any());
         verify(waitingRoomMock, never()).sendAllPackets(location);
 
+        // TODO 0: test fails because mock MainLoop.TAG = null - correct it for the test
+
         // all tasks
         prepTask(fConfig, true, 0, savePositions);
         prepTask(fConfig, true, 0, releasePacketsWaiting);

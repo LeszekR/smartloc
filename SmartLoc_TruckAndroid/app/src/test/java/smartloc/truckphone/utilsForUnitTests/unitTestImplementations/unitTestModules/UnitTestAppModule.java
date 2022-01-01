@@ -55,9 +55,8 @@ import smartloc.truckphone.testTools.DebugSettings;
 import smartloc.truckphone.utilsForUnitTests.unitTestImplementations.unitTestOverrideClasses.UnitTestAppState;
 import smartloc.truckphone.utilsForUnitTests.unitTestImplementations.unitTestOverrideClasses.UnitTestConfig;
 import smartloc.truckphone.utilsForUnitTests.unitTestImplementations.unitTestOverrideClasses.UnitTestDialogs;
-import smartloc.truckphone.utilsForUnitTests.unitTestImplementations.unitTestOverrideClasses.UnitTestLocReceiverGps;
-import smartloc.truckphone.utilsForUnitTests.unitTestImplementations.unitTestOverrideClasses.UnitTestLocReceiverNet;
 import smartloc.truckphone.utilsForUnitTests.unitTestImplementations.unitTestOverrideClasses.UnitTestLocTracker;
+import smartloc.truckphone.utilsForUnitTests.unitTestImplementations.unitTestOverrideClasses.UnitTestLocationManager;
 import smartloc.truckphone.utilsForUnitTests.unitTestImplementations.unitTestOverrideClasses.UnitTestMainLoop;
 import smartloc.truckphone.utilsForUnitTests.unitTestImplementations.unitTestOverrideClasses.UnitTestProblemFixer;
 
@@ -68,19 +67,19 @@ public class UnitTestAppModule extends AppModule {
     @Override
     @Singleton
     @Provides
+    protected ILocationManagerWrapper provideLocationManager(@NonNull Main main) {
+        // do NOT create spy here - it is created in getInstance() and only returned here.
+        // There its runnable gets reference to the spy. Otherwise you would have to create the
+        // reference in the runnable here.
+        return UnitTestLocationManager.getSpyInstance();
+    }
+
+    @Override
+    @Singleton
+    @Provides
     protected Config provideConfig() {
         return new UnitTestConfig();
     }
-
-//    @Override
-//    @Singleton
-//    @Provides
-//    protected LocationManager provideLocationManager(@NonNull Main main) {
-//        final LocationManager locationManager = (LocationManager) main.getSystemService(Context.LOCATION_SERVICE);
-//        if (isRobolectricTest())
-//            return Shadows.shadowOf(locationManager);
-//        return
-//    }
 
     @Override
     @Singleton
@@ -194,33 +193,6 @@ public class UnitTestAppModule extends AppModule {
     @Provides
     protected Notifications provideNotifications(@NonNull Main main) {
         return spy(new Notifications(main));
-    }
-
-    @Override
-    @Singleton
-    @Provides
-    protected LocReceiverGps provideLocReceiverGps(
-            @NonNull Main main,
-            @NonNull Config config,
-            @NonNull UtilsTime utilsTime,
-            @NonNull Permissions permissions,
-            @NotNull ILocationManagerWrapper locationManager,
-            @NonNull DebugSettings debugSettings) {
-
-        return spy(new UnitTestLocReceiverGps(main, config, utilsTime, permissions, locationManager, debugSettings));
-    }
-
-    @Override
-    @Singleton
-    @Provides
-    protected LocReceiverNet provideLocReceiverNet(
-            @NonNull Main main,
-            @NonNull Config config,
-            @NonNull UtilsTime utilsTime,
-            @NonNull Permissions permissions,
-            @NotNull ILocationManagerWrapper locationManager,
-            @NonNull DebugSettings debugSettings) {
-        return spy(new UnitTestLocReceiverNet(main, config, utilsTime, permissions, locationManager, debugSettings));
     }
 
     @Override
