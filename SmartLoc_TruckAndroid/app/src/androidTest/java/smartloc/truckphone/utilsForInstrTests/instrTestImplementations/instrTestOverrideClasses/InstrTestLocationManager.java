@@ -48,7 +48,7 @@ public class InstrTestLocationManager {
 //    private TimerTask timerTask;
 
     // HANDLER version ...........................
-    private final Handler handler;
+    private volatile Handler handler;
     private Runnable runnable;
     @Getter private volatile boolean keepRunning = false;
     private volatile boolean hasRunnable = false;
@@ -144,23 +144,24 @@ public class InstrTestLocationManager {
     }
 
     public void tRequestLocationUpdates(long interval, @NotNull LocationListener listener) {
-//        MyLog.d(TAG, "*** LOCATING_REQUEST_LOC_UPDATES: " + cleanName(listener) + " " + " " + (stopTime == 0 ? 0 : (System.currentTimeMillis() - stopTime)) + " MILLIS ***");
-        listenerArr.add(listener);
+        if (!listenerArr.contains(listener))
+            listenerArr.add(listener);
+        MyLog.d(TAG, "*** LOCATING_REQUEST_LOC_UPDATES: " + cleanName(listener) + " " + " " + (stopTime == 0 ? 0 : (System.currentTimeMillis() - stopTime)) + " ms, nListeners = " + listenerArr.size() + " ***");
         startLoop(interval, listener);
     }
 
-    public void tRemoveUpdates(LocationListener listener) {
+    public void tRemoveUpdates(@NotNull LocationListener listener) {
         stopTime = System.currentTimeMillis();
-//        MyLog.d(TAG, "*** LOCATING_REMOVE_UPDATES: " + cleanName(listener) + " ***");
         stopLoop(listener);
         listenerArr.remove(listener);
+        MyLog.d(TAG, "*** LOCATING_REMOVE_UPDATES: " + cleanName(listener) + " nListeners = " + listenerArr.size() + " ***");
     }
 
     private void startLoop(long interval, @NotNull LocationListener listener) {
         this.interval = interval;
         keepRunning = true;
 
-        MyLog.d(TAG, "*** LOCATING_START: " + cleanName(listener) + " - interval = " + interval + ", keepRunning = " + keepRunning + " ***");
+        MyLog.d(TAG, "*** LOCATING_START: " + cleanName(listener) + " - interval = " + interval + /*", keepRunning = " + keepRunning +*/ " ***");
 
         // HANDLER version ...........................
         postRunnable(interval);
@@ -186,6 +187,7 @@ public class InstrTestLocationManager {
 
         // HANDLER version ...........................
         keepRunning = false;
+        MyLog.d(TAG, "*** LOCATING_REMOVE_RUNNABLE ***");
         stopRunnable();
 
         // TIMER version .............................
@@ -253,14 +255,15 @@ public class InstrTestLocationManager {
         // if listener.onLocationChanged() fired restart of the timer then here
         // hasRunnable = true, meaning next run has already been posted (possibly with new interval)
         // so we do not schedule it again.
+        if (!hasRunnable) MyLog.d(TAG, "*** LOCATING_POST_RUNNABLE ***");
         postRunnable(interval);
     }
 
     private void postRunnable(long interval) {
         if (hasRunnable)
             return;
-        handler.postDelayed(runnable, interval);
         hasRunnable = true;
+        handler.postDelayed(runnable, interval);
     }
 
     private void stopRunnable() {

@@ -140,9 +140,9 @@ abstract class LocReceiverBase implements LocationListener {
     protected void stopTracking() {
         if (!isRunning)
             return;
-        isRunning = false;
 
         locationManager.removeUpdates(this);
+        isRunning = false;
 //        if (Looper.myLooper() != null)
 //            Looper.myLooper().quit();
     }

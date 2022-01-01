@@ -34,7 +34,14 @@ public class InstrTestLocReceiverNet extends LocReceiverNet {
     public void startTracking(long interval) {
 //        MyLog.d(TAG, "*** LOCATING_NET startTracking() ***");
         super.startTracking(interval);
+
+        // In tests we DO NOT use native LocationManager - reason:
+        // AndroidStudio/emulator or God - prevents mocking location on my computer - LocationManager
+        // never calls onLocationChanged(). This issue haunts many devs what is discussed on forums.
+        // We use the same workaround as suggested by the ones affected - we replace native
+        // LocationManager with our own class simulating stream of locations.
         locationManager.removeUpdates(this);
+
         mockLocationManager.tRequestLocationUpdates(interval, this);
     }
 
@@ -42,15 +49,12 @@ public class InstrTestLocReceiverNet extends LocReceiverNet {
     public void stopTracking() {
 //        MyLog.d(TAG, "*** LOCATING_NET stopTracking() ***");
         super.stopTracking();
-
-        if (!this.isRunning())
-            return;
         mockLocationManager.tRemoveUpdates(this);
     }
 
     @Override
     public void onLocationChanged(Location location) {
-        super.onLocationChanged(location);
         MyLog.d(TAG, "*** LOCATING_NET onLocationChanged() ***");
+        super.onLocationChanged(location);
     }
 }

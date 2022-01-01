@@ -11,6 +11,7 @@ import smartloc.truckphone.globals.components.taskRunner.TaskRunnerEngine;
 import smartloc.truckphone.globals.configuration.Config;
 import smartloc.truckphone.globals.utils.UtilsTime;
 import smartloc.truckphone.main.controller.main.AppState;
+import smartloc.truckphone.testTools.MyLog;
 
 
 @Singleton
@@ -58,12 +59,17 @@ public class LocReceiver extends TaskRunnerEngine<Location> {
                 locReceiverGps.restartTracking(interval);
 
         } else if (isNetLocatingAvailable(problems)) {
+            MyLog.d(TAG, "........... LOCATING NET START (STOP GPS)");
             locReceiverGps.stopTracking();
 
-            if (!locReceiverNet.isRunning())
+            if (!locReceiverNet.isRunning()) {
+                MyLog.d(TAG, "........... LOCATING NET JUST START");
                 locReceiverNet.startTracking(interval);
-            else if (locReceiverNet.getLastInterval() != interval)
+            }
+            else if (locReceiverNet.getLastInterval() != interval) {
+                MyLog.d(TAG, "........... LOCATING NET START NEW INTERVAL");
                 locReceiverNet.restartTracking(interval);
+            }
         }
         else {
             if (locReceiverGps.isRunning()) locReceiverGps.stopTracking();

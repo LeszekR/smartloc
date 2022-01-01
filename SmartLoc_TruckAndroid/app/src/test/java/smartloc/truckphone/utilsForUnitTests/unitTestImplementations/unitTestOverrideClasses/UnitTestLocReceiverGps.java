@@ -54,7 +54,7 @@ public class UnitTestLocReceiverGps extends LocReceiverGps {
 
     @Override
     public void onLocationChanged(Location location) {
-//        MyLog.d(TAG, "*** LOCATING_GPS onLocationChanged() ***");
+        MyLog.d(TAG, "*** LOCATING_GPS onLocationChanged() ***");
         super.onLocationChanged(location);
     }
 }

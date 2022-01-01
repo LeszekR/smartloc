@@ -10,6 +10,7 @@ import smartloc.truckphone.globals.utils.UtilsTime;
 import smartloc.truckphone.main.controller.main.Main;
 import smartloc.truckphone.main.controller.requirements.Permissions;
 import smartloc.truckphone.testTools.DebugSettings;
+import smartloc.truckphone.testTools.MyLog;
 
 import static smartloc.truckphone.testTools.MyLog.shortHash;
 
@@ -53,7 +54,7 @@ public class InstrTestLocReceiverGps extends LocReceiverGps {
 
     @Override
     public void onLocationChanged(Location location) {
-//        MyLog.d(TAG, "*** LOCATING_GPS onLocationChanged() ***");
+        MyLog.d(TAG, "*** LOCATING_GPS onLocationChanged() ***");
         super.onLocationChanged(location);
     }
 }

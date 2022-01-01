@@ -15,31 +15,31 @@ import static smartloc.truckphone.testTools.DebugSettings.debugConf;
  */
 public final class MyLog {
 
-    private static volatile long timeOld = 0;
+    private volatile static long timeOld = 0;
 
     // PUBLIC
     //==============================================================================================
-    public static void d(String logTag, String text) {
+    public static synchronized void d(String logTag, String text) {
         if (check(logTag))
             Log.d(logTag + getThreadName(), text);
     }
 
-    public static void i(String logTag, String text) {
+    public static synchronized void i(String logTag, String text) {
         if (check(logTag))
             Log.i(logTag + getThreadName(), text);
     }
 
-    public static void v(String logTag, String text) {
+    public static synchronized void v(String logTag, String text) {
         if (check(logTag))
             Log.v(logTag + getThreadName(), text);
     }
 
-    public static void e(String logTag, String text) {
+    public static synchronized void e(String logTag, String text) {
         if (check(logTag) || debugConf.get("AllErrors"))
             Log.e(logTag + getThreadName(), text);
     }
 
-    public static void e(String logTag, String text, Exception e) {
+    public static synchronized void e(String logTag, String text, Exception e) {
         if (check(logTag) || debugConf.get("AllErrors"))
             Log.e(logTag + getThreadName(), text, e);
     }
@@ -56,15 +56,18 @@ public final class MyLog {
     }
 
     @NotNull
-    public static synchronized String getThreadName() {
+    public static String getThreadName() {
         final String threadName = currentThread().getName();
-//        int stringStart = Math.max(threadName.length() - 50, 0);
-//        final String threadNameShort = threadName.substring(stringStart);
         final String threadNameShort = cleanName(threadName);
+        final long interval = getInterval();
+        return " [" + currentThread().getId() + " - " + threadNameShort + " -> " + interval + " ms]";
+    }
+
+    private static synchronized long getInterval() {
         final long timeNew = System.currentTimeMillis();
         final long interval = timeOld == 0 ? 0 : timeNew - timeOld;
         timeOld = timeNew;
-        return " [" + currentThread().getId() + " - " + threadNameShort + " -> " + interval + " ms ]";
+        return interval;
     }
 
     public static String cleanName(String threadName) {
@@ -77,8 +80,9 @@ public final class MyLog {
         return "[" + stringArr[stringArr.length - 1].split("\\$")[0] + "@" + shortHash(object) + "]";
     }
 
-    public static int shortHash(Object object) {
-        return object.hashCode() % 10000;
+    public static String shortHash(Object object) {
+        final int hash =  object.hashCode() % 10000;
+        return (hash < 1000 ? "0" : "") + hash;
     }
 
     public static void logTaskRunner(@NotNull String TAG, @NotNull String msg) {
