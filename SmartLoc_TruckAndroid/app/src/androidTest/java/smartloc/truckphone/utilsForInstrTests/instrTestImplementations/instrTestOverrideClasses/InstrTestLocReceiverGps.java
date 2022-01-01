@@ -1,9 +1,9 @@
 package smartloc.truckphone.utilsForInstrTests.instrTestImplementations.instrTestOverrideClasses;
 
 import android.location.Location;
-import android.location.LocationManager;
 
 import androidx.annotation.NonNull;
+import smartloc.truckphone.features.tracking.controller.ILocationManagerWrapper;
 import smartloc.truckphone.features.tracking.controller.locReceiver.LocReceiverGps;
 import smartloc.truckphone.globals.configuration.Config;
 import smartloc.truckphone.globals.utils.UtilsTime;
@@ -24,7 +24,7 @@ public class InstrTestLocReceiverGps extends LocReceiverGps {
                                    @NonNull Config config,
                                    @NonNull UtilsTime utilsTime,
                                    @NonNull Permissions permissions,
-                                   @NonNull LocationManager locationManager,
+                                   @NonNull ILocationManagerWrapper locationManager,
                                    @NonNull DebugSettings debugSettings) {
         super(main, config, utilsTime, permissions, locationManager, debugSettings);
         this.mockLocationManager = InstrTestLocationManager.getInstance();

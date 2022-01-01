@@ -6,10 +6,13 @@ import android.location.LocationManager;
 import android.os.Bundle;
 import android.os.Looper;
 
+import org.jetbrains.annotations.NotNull;
+
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import lombok.Getter;
 import lombok.Setter;
+import smartloc.truckphone.features.tracking.controller.ILocationManagerWrapper;
 import smartloc.truckphone.features.tracking.controller.LocTracker;
 import smartloc.truckphone.globals.components.taskRunner.TaskRunnerEngine;
 import smartloc.truckphone.globals.configuration.Config;
@@ -33,7 +36,7 @@ abstract class LocReceiverBase implements LocationListener {
     protected Config config;
     private final UtilsTime utilsTime;
     protected Permissions permissions;
-    protected final LocationManager locationManager;  // protected for tests only
+    protected final ILocationManagerWrapper locationManager;  // protected for tests only
     private final DebugSettings debugSettings;
 
     @Setter private LocReceiver locReceiver;
@@ -91,7 +94,7 @@ abstract class LocReceiverBase implements LocationListener {
             @NonNull Config config,
             @NonNull UtilsTime utilsTime,
             @NonNull Permissions permissions,
-            @NonNull LocationManager locationManager,
+            @NotNull ILocationManagerWrapper locationManager,
             @NonNull String providerType,
             @NonNull DebugSettings debugSettings) {
 

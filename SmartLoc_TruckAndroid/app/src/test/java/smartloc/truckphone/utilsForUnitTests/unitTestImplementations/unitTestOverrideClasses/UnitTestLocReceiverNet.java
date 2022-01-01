@@ -24,7 +24,7 @@ public class UnitTestLocReceiverNet extends LocReceiverNet {
                                   @NonNull Config config,
                                   @NonNull UtilsTime utilsTime,
                                   @NonNull Permissions permissions,
-                                  @NonNull LocationManager locationManager,
+                                  @NotNull ILocationManagerWrapp locationManager,
                                   @NonNull DebugSettings debugSettings) {
         super(main, config, utilsTime, permissions, locationManager, debugSettings);
         this.mockLocationManager = UnitTestLocationManager.getInstance();

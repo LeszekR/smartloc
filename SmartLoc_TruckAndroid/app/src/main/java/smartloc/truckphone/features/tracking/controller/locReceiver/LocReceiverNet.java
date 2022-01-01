@@ -5,6 +5,7 @@ import android.location.LocationManager;
 import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
+import smartloc.truckphone.features.tracking.controller.ILocationManagerWrapper;
 import smartloc.truckphone.globals.configuration.Config;
 import smartloc.truckphone.globals.utils.UtilsTime;
 import smartloc.truckphone.main.controller.main.Main;
@@ -19,7 +20,7 @@ public class LocReceiverNet extends LocReceiverBase {
             @NonNull Config config,
             @NonNull UtilsTime utilsTime,
             @NonNull Permissions permissions,
-            @NonNull LocationManager locationManager,
+            @NonNull ILocationManagerWrapper locationManager,
             @NonNull DebugSettings debugSettings) {
 
         super(

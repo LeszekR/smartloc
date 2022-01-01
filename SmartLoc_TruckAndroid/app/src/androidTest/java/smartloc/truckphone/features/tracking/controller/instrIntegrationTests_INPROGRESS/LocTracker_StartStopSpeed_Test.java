@@ -287,6 +287,8 @@ public class LocTracker_StartStopSpeed_Test extends InstrTestBase_LocTracker {
         MyLog.d(TAG,"........... LOCATING ENABLE GPS");
         locTrackerSpy.enableTaskRepsUnlimited(ELocTask.SAVE_POSITION, true, true);
 
+        // TU PRZERWAŁEM - test fails - look at the logs
+
         // ...........
         // check
         // - LocationManger is running
@@ -355,17 +357,6 @@ public class LocTracker_StartStopSpeed_Test extends InstrTestBase_LocTracker {
 
         MyLog.d(TAG,"........... LOCATING ENABLE NET");
         locTrackerSpy.enableTaskRepsUnlimited(ELocTask.SAVE_POSITION, true, true);
-
-        // TU PRZERWAŁEM - test fails - look at the logs
-        // net should be stopped yet gps stop is called
-        // interval does not hold - as if InstrTestLocationManger again kept posted runnable that should've been discarded
-        // 2021-12-30 19:50:08.108 1162-1162/smartloc.truckphone D/InstrTestLocTracker@252762617 [2 - main -> 1 ms ]: *** LOCATING SAVE_POSITION after: 831 MILLIS ***
-        //2021-12-30 19:50:08.117 1162-1162/smartloc.truckphone D/InstrTestLocReceiverNet@903 [2 - main -> 2 ms ]: *** LOCATING_NET onLocationChanged() ***
-        //2021-12-30 19:50:08.118 1162-1162/smartloc.truckphone D/InstrTestLocTracker@252762617 [2 - main -> 0 ms ]: *** LOCATING SAVE_POSITION after: 10 MILLIS ***
-        //2021-12-30 19:50:08.126 1162-1162/smartloc.truckphone D/InstrTestLocReceiverNet@903 [2 - main -> 0 ms ]: *** LOCATING_NET onLocationChanged() ***
-        //2021-12-30 19:50:08.529 1162-1355/smartloc.truckphone D/LocTracker_StartStopSpeed_Test@126878499 [2259 - InstrTestMockRunner -> 403 ms ]: ........... LOCATING STOP NET
-        //2021-12-30 19:50:08.530 1162-1355/smartloc.truckphone D/InstrTestLocationManager@1356 [2259 - InstrTestMockRunner -> 1 ms ]: *** LOCATING_STOP: [InstrTestLocReceiverGps@6850]  ***
-
 
         // ...........
         // check

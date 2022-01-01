@@ -1,6 +1,5 @@
 package smartloc.truckphone.utilsForUnitTests.unitTestImplementations.unitTestModules;
 
-import android.location.LocationManager;
 import android.net.ConnectivityManager;
 import android.net.wifi.WifiManager;
 import android.telephony.TelephonyManager;
@@ -16,6 +15,7 @@ import dagger.Provides;
 import smartloc.truckphone.features.geofencing.model.GeofStorage;
 import smartloc.truckphone.features.messages.model.MessagesStorage;
 import smartloc.truckphone.features.orders.model.OrdersStorage;
+import smartloc.truckphone.features.tracking.controller.ILocationManagerWrapper;
 import smartloc.truckphone.features.tracking.controller.LocActivator;
 import smartloc.truckphone.features.tracking.controller.LocTracker;
 import smartloc.truckphone.features.tracking.controller.locReceiver.LocReceiver;
@@ -122,7 +122,7 @@ public class UnitTestAppModule extends AppModule {
     @Singleton
     @Provides
     protected AppState provideAppState(@NotNull TelephonyManager telephonyManager,
-                                       @NotNull LocationManager locationManager,
+                                       @NotNull ILocationManagerWrapper locationManager,
                                        @NotNull WifiManager wifiManager,
                                        @NotNull ConnectivityManager connectivityManager,
                                        @NotNull GoogleApiAvailability googleApiAvailability,
@@ -204,7 +204,7 @@ public class UnitTestAppModule extends AppModule {
             @NonNull Config config,
             @NonNull UtilsTime utilsTime,
             @NonNull Permissions permissions,
-            @NonNull LocationManager locationManager,
+            @NotNull ILocationManagerWrapper locationManager,
             @NonNull DebugSettings debugSettings) {
 
         return spy(new UnitTestLocReceiverGps(main, config, utilsTime, permissions, locationManager, debugSettings));
@@ -218,7 +218,7 @@ public class UnitTestAppModule extends AppModule {
             @NonNull Config config,
             @NonNull UtilsTime utilsTime,
             @NonNull Permissions permissions,
-            @NonNull LocationManager locationManager,
+            @NotNull ILocationManagerWrapper locationManager,
             @NonNull DebugSettings debugSettings) {
         return spy(new UnitTestLocReceiverNet(main, config, utilsTime, permissions, locationManager, debugSettings));
     }

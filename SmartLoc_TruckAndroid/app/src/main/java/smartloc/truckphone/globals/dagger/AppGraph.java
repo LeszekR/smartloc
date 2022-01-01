@@ -1,7 +1,5 @@
 package smartloc.truckphone.globals.dagger;
 
-import android.location.LocationManager;
-
 import javax.inject.Singleton;
 
 import dagger.Component;
@@ -17,6 +15,7 @@ import smartloc.truckphone.features.orders.controller.Orders;
 import smartloc.truckphone.features.orders.model.OrdersStorage;
 import smartloc.truckphone.features.orders.view.ActvOrderCurrent;
 import smartloc.truckphone.features.orders.view.ActvOrdersAll;
+import smartloc.truckphone.features.tracking.controller.ILocationManagerWrapper;
 import smartloc.truckphone.features.tracking.controller.LocActivator;
 import smartloc.truckphone.features.tracking.controller.LocTracker;
 import smartloc.truckphone.features.tracking.controller.locReceiver.LocReceiver;
@@ -77,16 +76,16 @@ import smartloc.truckphone.netGsmComm.model.packetToServerHandlers.PacketToServe
 import smartloc.truckphone.netGsmComm.model.packetToServerHandlers.PacketToServerHandler_Message;
 import smartloc.truckphone.netGsmComm.model.packetToServerHandlers.PacketToServerHandler_MessageWithImage;
 import smartloc.truckphone.netGsmComm.model.packetToServerHandlers.PacketToServerHandler_PositionReport;
-import smartloc.truckphone.trySome.HttpsTester;
 import smartloc.truckphone.testTools.ActvDebug;
 import smartloc.truckphone.testTools.DebugSettings;
+import smartloc.truckphone.trySome.HttpsTester;
 
 
 @Singleton
 @Component (modules = {AppModule.class, MainModule.class})
 public interface AppGraph {
 
-    LocationManager locationManager();
+    ILocationManagerWrapper locationManager();
 
     Main main();
     Config config();

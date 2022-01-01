@@ -1,10 +1,9 @@
 package smartloc.truckphone.utilsForInstrTests.instrTestImplementations.instrTestSuperclasses;
 
-import android.location.LocationManager;
-
 import org.junit.Before;
 
 import smartloc.truckphone.features.tracking.controller.ELocTask;
+import smartloc.truckphone.features.tracking.controller.ILocationManagerWrapper;
 import smartloc.truckphone.features.tracking.controller.locReceiver.LocReceiver;
 import smartloc.truckphone.features.tracking.controller.locReceiver.LocReceiverGps;
 import smartloc.truckphone.features.tracking.controller.locReceiver.LocReceiverNet;
@@ -41,7 +40,7 @@ import static smartloc.truckphone.utilsForInstrTests.instrTestTools.InstrTestUti
  */
 public class InstrTestBase_LocTracker extends InstrTestBase {
 
-    protected LocationManager locationManager;
+    protected ILocationManagerWrapper locationManager;
     protected InstrTestLocationManager instrTestLocationManagerSpy;
 
     protected InstrTestConfig fConfig;

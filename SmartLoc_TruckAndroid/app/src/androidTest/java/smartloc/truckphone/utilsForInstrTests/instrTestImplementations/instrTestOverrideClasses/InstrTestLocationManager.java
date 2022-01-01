@@ -4,6 +4,7 @@ import android.location.Location;
 import android.location.LocationListener;
 import android.location.LocationManager;
 import android.os.Handler;
+import android.os.Looper;
 
 import org.jetbrains.annotations.NotNull;
 
@@ -11,11 +12,16 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.concurrent.ConcurrentLinkedQueue;
 
+import androidx.annotation.RequiresPermission;
 import lombok.Getter;
 import smartloc.truckphone.exceptions.MException;
+import smartloc.truckphone.features.tracking.controller.ILocationManagerWrapper;
+import smartloc.truckphone.features.tracking.controller.locReceiver.LocReceiverGps;
 import smartloc.truckphone.testTools.MyLog;
 import smartloc.truckphone.utilsForInstrTests.instrTestTools.EInstrTestException;
 
+import static android.Manifest.permission.ACCESS_COARSE_LOCATION;
+import static android.Manifest.permission.ACCESS_FINE_LOCATION;
 import static org.mockito.Mockito.spy;
 import static smartloc.truckphone.globals.utils.UtilStatic.round;
 import static smartloc.truckphone.testTools.MyLog.cleanName;
@@ -39,7 +45,7 @@ import static smartloc.truckphone.utilsForInstrTests.instrTestTools.InstrTestUti
  * <br>{@link InstrTestLocationManager#tRemoveUpdates(LocationListener)}.
  * <br><br>
  */
-public class InstrTestLocationManager {
+public class InstrTestLocationManager implements ILocationManagerWrapper {
 
     private final String TAG = getClass().getSimpleName() + "@" + shortHash(this);
 
@@ -80,10 +86,12 @@ public class InstrTestLocationManager {
         return instance;
     }
 
-    private InstrTestLocationManager() {
+    public InstrTestLocationManager() {
 //        HandlerThread thread = new HandlerThread("mock_loc_manager");
 //        thread.start();
 //        handler = new Handler(thread.getLooper());
+        if (Looper.myLooper() == null)
+            Looper.prepare();
         handler = new Handler();
     }
 
@@ -281,5 +289,32 @@ public class InstrTestLocationManager {
         location.setTime(System.currentTimeMillis());
 
         return location;
+    }
+
+    @Override
+    @RequiresPermission(anyOf = {ACCESS_COARSE_LOCATION, ACCESS_FINE_LOCATION})
+    public void requestLocationUpdates(String provider, long minTime, float minDistance, LocationListener listener) {
+        tRequestLocationUpdates(minTime, listener);
+    }
+
+    @Override
+    @RequiresPermission(anyOf = {ACCESS_COARSE_LOCATION, ACCESS_FINE_LOCATION})
+    public void requestLocationUpdates(String provider, long minTime, float minDistance, LocationListener listener, Looper looper) {
+        tRequestLocationUpdates(minTime, listener);
+    }
+
+    @Override
+    public void removeUpdates(LocationListener listener) {
+        tRemoveUpdates(listener);
+    }
+
+    @Override
+    public boolean isProviderEnabled(String provider) {
+        for (LocationListener listener : listenerArr)
+            if (provider.equals(LocationManager.GPS_PROVIDER) && listener instanceof LocReceiverGps)
+                return true;
+            else if (provider.equals(LocationManager.NETWORK_PROVIDER) && listener instanceof LocReceiverGps)
+                return true;
+        return false;
     }
 }

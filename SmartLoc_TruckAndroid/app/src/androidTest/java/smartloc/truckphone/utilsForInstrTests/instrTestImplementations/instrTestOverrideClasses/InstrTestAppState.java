@@ -1,6 +1,5 @@
 package smartloc.truckphone.utilsForInstrTests.instrTestImplementations.instrTestOverrideClasses;
 
-import android.location.LocationManager;
 import android.net.ConnectivityManager;
 import android.net.wifi.WifiManager;
 import android.telephony.TelephonyManager;
@@ -12,6 +11,7 @@ import org.jetbrains.annotations.NotNull;
 import smartloc.truckphone.features.geofencing.model.GeofStorage;
 import smartloc.truckphone.features.messages.model.MessagesStorage;
 import smartloc.truckphone.features.orders.model.OrdersStorage;
+import smartloc.truckphone.features.tracking.controller.ILocationManagerWrapper;
 import smartloc.truckphone.features.tracking.model.LocStorage;
 import smartloc.truckphone.globals.components.model.ProblemArr;
 import smartloc.truckphone.globals.configuration.Config;
@@ -35,7 +35,7 @@ import static org.mockito.Mockito.when;
 public class InstrTestAppState extends AppState {
 
     public InstrTestAppState(@NotNull TelephonyManager telephonyManager,
-                             @NotNull LocationManager locationManager,
+                             @NotNull ILocationManagerWrapper locationManager,
                              @NotNull WifiManager wifiManager,
                              @NotNull ConnectivityManager connectivityManager,
                              @NotNull GoogleApiAvailability googleApiAvailability,

@@ -1,6 +1,5 @@
 package smartloc.truckphone.utilsForInstrTests.instrTestImplementations.instrTestModules;
 
-import android.location.LocationManager;
 import android.net.ConnectivityManager;
 import android.net.wifi.WifiManager;
 import android.telephony.TelephonyManager;
@@ -17,6 +16,7 @@ import dagger.Provides;
 import smartloc.truckphone.features.geofencing.model.GeofStorage;
 import smartloc.truckphone.features.messages.model.MessagesStorage;
 import smartloc.truckphone.features.orders.model.OrdersStorage;
+import smartloc.truckphone.features.tracking.controller.ILocationManagerWrapper;
 import smartloc.truckphone.features.tracking.controller.LocActivator;
 import smartloc.truckphone.features.tracking.controller.LocTracker;
 import smartloc.truckphone.features.tracking.controller.locReceiver.LocReceiver;
@@ -56,15 +56,21 @@ import smartloc.truckphone.testTools.DebugSettings;
 import smartloc.truckphone.utilsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestAppState;
 import smartloc.truckphone.utilsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestConfig;
 import smartloc.truckphone.utilsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestDialogs;
-import smartloc.truckphone.utilsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestLocReceiverGps;
-import smartloc.truckphone.utilsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestLocReceiverNet;
 import smartloc.truckphone.utilsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestLocTracker;
+import smartloc.truckphone.utilsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestLocationManager;
 import smartloc.truckphone.utilsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestMainLoop;
 import smartloc.truckphone.utilsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestProblemFixer;
 
 import static org.mockito.Mockito.spy;
 
 public class InstrTestAppModule extends AppModule {
+
+    @Override
+    @Singleton
+    @Provides
+    protected ILocationManagerWrapper provideLocationManager(@NonNull Main main) {
+        return new InstrTestLocationManager();
+    }
 
     @Override
     @Singleton
@@ -113,7 +119,7 @@ public class InstrTestAppModule extends AppModule {
     @Singleton
     @Provides
     protected AppState provideAppState(@NotNull TelephonyManager telephonyManager,
-                                       @NotNull LocationManager locationManager,
+                                       @NotNull ILocationManagerWrapper locationManager,
                                        @NotNull WifiManager wifiManager,
                                        @NotNull ConnectivityManager connectivityManager,
                                        @NotNull GoogleApiAvailability googleApiAvailability,
@@ -195,9 +201,10 @@ public class InstrTestAppModule extends AppModule {
             @NonNull Config config,
             @NonNull UtilsTime utilsTime,
             @NonNull Permissions permissions,
-            @NonNull LocationManager locationManager,
+            @NotNull ILocationManagerWrapper locationManager,
             @NonNull DebugSettings debugSettings) {
-        return spy(new InstrTestLocReceiverGps(main, config, utilsTime, permissions, locationManager, debugSettings));
+//        return spy(new InstrTestLocReceiverGps(main, config, utilsTime, permissions, locationManager, debugSettings));
+        return spy(new LocReceiverGps(main, config, utilsTime, permissions, locationManager, debugSettings));
     }
 
     @Override
@@ -208,9 +215,10 @@ public class InstrTestAppModule extends AppModule {
             @NonNull Config config,
             @NonNull UtilsTime utilsTime,
             @NonNull Permissions permissions,
-            @NonNull LocationManager locationManager,
+            @NotNull ILocationManagerWrapper locationManager,
             @NonNull DebugSettings debugSettings) {
-        return spy(new InstrTestLocReceiverNet(main, config, utilsTime, permissions, locationManager, debugSettings));
+//        return spy(new InstrTestLocReceiverNet(main, config, utilsTime, permissions, locationManager, debugSettings));
+        return spy(new LocReceiverNet(main, config, utilsTime, permissions, locationManager, debugSettings));
     }
 
     @Override

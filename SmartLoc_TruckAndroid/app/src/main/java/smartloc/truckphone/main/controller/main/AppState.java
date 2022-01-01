@@ -37,6 +37,7 @@ import smartloc.truckphone.features.orders.model.Order;
 import smartloc.truckphone.features.orders.model.OrdersStorage;
 import smartloc.truckphone.features.orders.view.ActvOrderCurrent;
 import smartloc.truckphone.features.orders.view.ActvOrdersAll;
+import smartloc.truckphone.features.tracking.controller.ILocationManagerWrapper;
 import smartloc.truckphone.features.tracking.model.LocStorage;
 import smartloc.truckphone.globals.components.model.ProblemArr;
 import smartloc.truckphone.globals.configuration.Config;
@@ -96,7 +97,7 @@ public class AppState {
 
     private final String TAG = getClass().getSimpleName() + "@" + this.hashCode();
 
-    private final LocationManager locationManager;
+    private final ILocationManagerWrapper locationManager;
     private final TelephonyManager telephonyManager;
     private final WifiManager wifiManager;
     private final ConnectivityManager connectivityManager;
@@ -126,7 +127,7 @@ public class AppState {
 //    @Inject
     public AppState(
             @NotNull TelephonyManager telephonyManager,
-            @NotNull LocationManager locationManager,
+            @NotNull ILocationManagerWrapper locationManager,
             @NotNull WifiManager wifiManager,
             @NotNull ConnectivityManager connectivityManager,
             @NotNull GoogleApiAvailability googleApiAvailability,
