@@ -17,7 +17,6 @@ import smartloc.truckphone.utilsForUnitTests.unitTestTools.EUnitTestException;
 
 import static org.mockito.Mockito.spy;
 import static smartloc.truckphone.globals.utils.UtilStatic.round;
-import static smartloc.truckphone.testTools.MyLog.cleanName;
 import static smartloc.truckphone.testTools.MyLog.shortHash;
 import static smartloc.truckphone.utilsForUnitTests.unitTestTools.UnitTestUtils.makeLocationGps;
 
@@ -138,14 +137,14 @@ public class UnitTestLocationManager {
     }
 
     public void tRequestLocationUpdates(long interval, @NotNull LocationListener listener) {
-//        MyLog.d(TAG, "*** LOCATING_REQUEST_LOC_UPDATES: " + cleanName(listener) + " " + " " + (stopTime == 0 ? 0 : (System.currentTimeMillis() - stopTime)) + " MILLIS ***");
+//        MyLog.d(TAG, "*** LOCATING_REQUEST_LOC_UPDATES: " + bracedName(listener) + " " + " " + (stopTime == 0 ? 0 : (System.currentTimeMillis() - stopTime)) + " MILLIS ***");
         listenerArr.add(listener);
         startLoop(interval, listener);
     }
 
     public void tRemoveUpdates(LocationListener listener) {
         stopTime = System.currentTimeMillis();
-//        MyLog.d(TAG, "*** LOCATING_REMOVE_UPDATES: " + cleanName(listener) + " ***");
+//        MyLog.d(TAG, "*** LOCATING_REMOVE_UPDATES: " + bracedName(listener) + " ***");
         stopLoop(listener);
         listenerArr.remove(listener);
     }
@@ -154,7 +153,7 @@ public class UnitTestLocationManager {
         this.interval = interval;
         keepRunning = true;
 
-        MyLog.d(TAG, "*** LOCATING_START: " + cleanName(listener) + /*" - interval = " + interval + *//*", keepRunning = " + keepRunning +*/ " ***");
+        MyLog.d(TAG, "*** LOCATING_START: " + MyLog.bracedName(listener) + /*" - interval = " + interval + *//*", keepRunning = " + keepRunning +*/ " ***");
 
         // HANDLER version ...........................
         handler.postDelayed(runnable, interval);
@@ -176,7 +175,7 @@ public class UnitTestLocationManager {
 
     private void stopLoop(@NotNull LocationListener listener) {
         stopTime = System.currentTimeMillis();
-        MyLog.d(TAG, "*** LOCATING_STOP: " + cleanName(listener) + " " + " ***");
+        MyLog.d(TAG, "*** LOCATING_STOP: " + MyLog.bracedName(listener) + " " + " ***");
 
         // HANDLER version ...........................
         keepRunning = false;

@@ -14,6 +14,7 @@ import java.util.concurrent.ConcurrentLinkedQueue;
 
 import androidx.annotation.RequiresPermission;
 import lombok.Getter;
+import smartloc.truckphone.exceptions.EProdException;
 import smartloc.truckphone.exceptions.MException;
 import smartloc.truckphone.features.tracking.controller.ILocationManagerWrapper;
 import smartloc.truckphone.features.tracking.controller.locReceiver.LocReceiverGps;
@@ -24,8 +25,8 @@ import static android.Manifest.permission.ACCESS_COARSE_LOCATION;
 import static android.Manifest.permission.ACCESS_FINE_LOCATION;
 import static org.mockito.Mockito.spy;
 import static smartloc.truckphone.globals.utils.UtilStatic.round;
+import static smartloc.truckphone.testTools.MyLog.bracedName;
 import static smartloc.truckphone.testTools.MyLog.cleanName;
-import static smartloc.truckphone.testTools.MyLog.shortHash;
 import static smartloc.truckphone.utilsForInstrTests.instrTestTools.InstrTestUtils.makeLocationGps;
 
 /**
@@ -41,19 +42,17 @@ import static smartloc.truckphone.utilsForInstrTests.instrTestTools.InstrTestUti
  * <br><br>
  * In an attempt to make tests more readable two core methods of <tt>LocationManager</tt>  here
  * have been named similarly, although trimmed from redundant args:
- * <br>{@link InstrTestLocationManager#tRequestLocationUpdates(long, LocationListener)},
- * <br>{@link InstrTestLocationManager#tRemoveUpdates(LocationListener)}.
+ * <br>{@link InstrTestLocationManager#requestLocationUpdates(String, long, float, LocationListener)},
+ * <br>{@link InstrTestLocationManager#removeUpdates(LocationListener)}.
  * <br><br>
  */
 public class InstrTestLocationManager implements ILocationManagerWrapper {
 
-    private final String TAG = getClass().getSimpleName() + "@" + shortHash(this);
+    // TODO 0: replace Timer with Handler in MainLoopEngine - like here
 
-    // TIMER version .............................
-//    private Timer timer = null;
-//    private TimerTask timerTask;
+    private String TAG;
+//    private final String TAG = getClass().getSimpleName() + "@" + shortHash(this);
 
-    // HANDLER version ...........................
     private volatile Handler handler;
     private Runnable runnable;
     @Getter private volatile boolean keepRunning = false;
@@ -76,27 +75,32 @@ public class InstrTestLocationManager implements ILocationManagerWrapper {
     private long stopTime = 0;
     private long startRunTasksTime;
 
-    private static InstrTestLocationManager instance = null;
+    private static InstrTestLocationManager spyInstance = null;
 
-    public static InstrTestLocationManager getInstance() {
-        if (instance == null) {
-            instance = spy(new InstrTestLocationManager());
-            instance.makeRunnable();
+    /**
+     * Creating runnable must not be done in constructor, because <tt>getInstance()</tt> returns
+     * <tt>spy(InstrTestLocationManager)</tt>. If runnable were created in constructor then
+     * after creating the spy, the runnable would still hold reference to original object:
+     * <tt>InstrTestLocationManager</tt>, instead of the spy. Calling <tt>makeRunnable()</tt>
+     * out of constructor replaces the runnable's reference to <tt>{@link InstrTestLocationManager}</tt>
+     * to the <tt>spy</tt> while original object is destroyed and never accessed.
+     */
+    public static InstrTestLocationManager getSpyInstance() {
+        if (spyInstance == null) {
+            spyInstance = spy(new InstrTestLocationManager());
+
+//            HandlerThread thread = new HandlerThread("mock_loc_manager");
+//            thread.start();
+//            handler = new Handler(thread.getLooper());
+            
+            if (Looper.myLooper() == null)
+                Looper.prepare();
+            spyInstance.handler = new Handler();
+
+            spyInstance.runnable = spyInstance::sendNewLocation;
+            spyInstance.TAG =  cleanName(spyInstance);
         }
-        return instance;
-    }
-
-    public InstrTestLocationManager() {
-//        HandlerThread thread = new HandlerThread("mock_loc_manager");
-//        thread.start();
-//        handler = new Handler(thread.getLooper());
-        if (Looper.myLooper() == null)
-            Looper.prepare();
-        handler = new Handler();
-    }
-
-    void makeRunnable() {
-        runnable = this::sendNewLocation;
+        return spyInstance;
     }
 
     public boolean isRunning() {
@@ -113,14 +117,14 @@ public class InstrTestLocationManager implements ILocationManagerWrapper {
                               double latStart, double lonStart, long timeStart,
                               double latIncrement, double lonIncrement) {
 
-        this.providerSimulated = providerSimulated;
+        spyInstance.providerSimulated = providerSimulated;
 
         latSimulated = latStart;
         lonSimulated = lonStart;
         timeSimulated = timeStart;
 
-        this.latIncrement = latIncrement;
-        this.lonIncrement = lonIncrement;
+        spyInstance.latIncrement = latIncrement;
+        spyInstance.lonIncrement = lonIncrement;
 
         simulate = true;
     }
@@ -151,85 +155,47 @@ public class InstrTestLocationManager implements ILocationManagerWrapper {
         setLocations(provider, locations);
     }
 
-    public void tRequestLocationUpdates(long interval, @NotNull LocationListener listener) {
+    @Override
+    @RequiresPermission(anyOf = {ACCESS_COARSE_LOCATION, ACCESS_FINE_LOCATION})
+    public void requestLocationUpdates(String provider, long minTime, float minDistance, LocationListener listener) {
         if (!listenerArr.contains(listener))
             listenerArr.add(listener);
-        MyLog.d(TAG, "*** LOCATING_REQUEST_LOC_UPDATES: " + cleanName(listener) + " " + " " + (stopTime == 0 ? 0 : (System.currentTimeMillis() - stopTime)) + " ms, nListeners = " + listenerArr.size() + " ***");
-        startLoop(interval, listener);
+        MyLog.d(TAG, "*** LOCATING_REQUEST_LOC_UPDATES: " + bracedName(listener) + " " + " " + (stopTime == 0 ? 0 : (System.currentTimeMillis() - stopTime)) + " ms, nListeners = " + listenerArr.size() + " ***");
+        startLoop(minTime, listener);
     }
 
-    public void tRemoveUpdates(@NotNull LocationListener listener) {
+    @Override
+    @RequiresPermission(anyOf = {ACCESS_COARSE_LOCATION, ACCESS_FINE_LOCATION})
+    public void requestLocationUpdates(String provider, long minTime, float minDistance, LocationListener listener, Looper looper) {
+        throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
+    }
+
+    @Override
+    public void removeUpdates(LocationListener listener) {
         stopTime = System.currentTimeMillis();
         stopLoop(listener);
         listenerArr.remove(listener);
-        MyLog.d(TAG, "*** LOCATING_REMOVE_UPDATES: " + cleanName(listener) + " nListeners = " + listenerArr.size() + " ***");
+        MyLog.d(TAG, "*** LOCATING_REMOVE_UPDATES: " + bracedName(listener) + " nListeners = " + listenerArr.size() + " ***");
     }
 
     private void startLoop(long interval, @NotNull LocationListener listener) {
-        this.interval = interval;
+//        MyLog.d(TAG, "*** LOCATING_START INSTANCE: " + bracedName(spyInstance) + " ***");
+        spyInstance.interval = interval;
         keepRunning = true;
 
-        MyLog.d(TAG, "*** LOCATING_START: " + cleanName(listener) + " - interval = " + interval + /*", keepRunning = " + keepRunning +*/ " ***");
-
-        // HANDLER version ...........................
+        MyLog.d(TAG, "*** LOCATING_START: " + bracedName(listener) + " - interval = " + interval + /*", keepRunning = " + keepRunning +*/ " ***");
         postRunnable(interval);
-
-        // TIMER version .............................
-        // https://docs.oracle.com/javase/8/docs/api/java/util/Timer.html
-        // public Timer(boolean isDaemon)
-        // isDaemon - true if the associated thread should run as a daemon.
-        //
-        // Creates a new timer whose associated thread may be specified to run as a daemon.
-        // A daemon thread is called for if the timer will be used to schedule repeating
-        // "maintenance activities", which must be performed as long as the application is running,
-        // but should not prolong the lifetime of the application.
-//        timer = new Timer();
-//        timerTask = makeTimerTask();
-//        timer.schedule(timerTask, interval, interval);
-
     }
 
     private void stopLoop(@NotNull LocationListener listener) {
         stopTime = System.currentTimeMillis();
-        MyLog.d(TAG, "*** LOCATING_STOP: " + cleanName(listener) + " " + " ***");
+        MyLog.d(TAG, "*** LOCATING_STOP: " + bracedName(listener) + " " + " ***");
 
         // HANDLER version ...........................
         keepRunning = false;
         MyLog.d(TAG, "*** LOCATING_REMOVE_RUNNABLE ***");
         stopRunnable();
-
-        // TIMER version .............................
-//        if (timer == null && timerTask == null)
-//            return;
-//
-//        if (timer != null)
-//            timer.cancel();
-//
-//        if (timerTask != null)
-//            timerTask.cancel();
-//
-//        timerTask = null;
-//        timer = null;
     }
-
-//    @NotNull
-//    private TimerTask makeTimerTask() {
-//        return new TimerTask() {
-//            boolean looperPrepared;
-//
-//            @Override
-//            public void run() {
-//                if (!keepRunning)
-//                    return;
-//
-//                if (!looperPrepared) {
-//                    looperPrepared = true;
-//                    Looper.prepare();
-//                }
-//                sendNewLocation();
-//            }
-//        };
-//    }
 
     synchronized void sendNewLocation() {
 //        MyLog.d(TAG, "*** LOCATING_SEND_LOCATION - interval = " + interval + ", keepRunning = " + keepRunning + " ***");
@@ -237,7 +203,7 @@ public class InstrTestLocationManager implements ILocationManagerWrapper {
         if (!keepRunning)
             return;
 
-        // TODO test-cleanup: if necessary - this is just test implementation
+        // TODO test-cleanup: if necessary - spyInstance is just test implementation
         startRunTasksTime = System.currentTimeMillis();
 
         if (listenerArr.size() == 0)
@@ -289,23 +255,6 @@ public class InstrTestLocationManager implements ILocationManagerWrapper {
         location.setTime(System.currentTimeMillis());
 
         return location;
-    }
-
-    @Override
-    @RequiresPermission(anyOf = {ACCESS_COARSE_LOCATION, ACCESS_FINE_LOCATION})
-    public void requestLocationUpdates(String provider, long minTime, float minDistance, LocationListener listener) {
-        tRequestLocationUpdates(minTime, listener);
-    }
-
-    @Override
-    @RequiresPermission(anyOf = {ACCESS_COARSE_LOCATION, ACCESS_FINE_LOCATION})
-    public void requestLocationUpdates(String provider, long minTime, float minDistance, LocationListener listener, Looper looper) {
-        tRequestLocationUpdates(minTime, listener);
-    }
-
-    @Override
-    public void removeUpdates(LocationListener listener) {
-        tRemoveUpdates(listener);
     }
 
     @Override

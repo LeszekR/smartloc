@@ -69,7 +69,10 @@ public class InstrTestAppModule extends AppModule {
     @Singleton
     @Provides
     protected ILocationManagerWrapper provideLocationManager(@NonNull Main main) {
-        return new InstrTestLocationManager();
+        // do NOT create spy here - it is created in getInstance() and only returned here.
+        // There its runnable gets reference to the spy. Otherwise you would have to create the
+        // reference in the runnable here.
+        return InstrTestLocationManager.getSpyInstance();
     }
 
     @Override
@@ -231,13 +234,13 @@ public class InstrTestAppModule extends AppModule {
             @NonNull LocReceiverNet locReceiverNet,
             @NonNull UtilsTime utilsTime) {
 
-        LocReceiver locReceiver = spy(new LocReceiver(config, appState, locReceiverGps, locReceiverNet, utilsTime));
+        LocReceiver locReceiverSpy = spy(new LocReceiver(config, appState, locReceiverGps, locReceiverNet, utilsTime));
 
         // we must set locReceiver to replace true object with just created spy
-        locReceiverGps.setLocReceiver(locReceiver);
-        locReceiverNet.setLocReceiver(locReceiver);
+        locReceiverGps.setLocReceiver(locReceiverSpy);
+        locReceiverNet.setLocReceiver(locReceiverSpy);
 
-        return locReceiver;
+        return locReceiverSpy;
     }
 
     @Override

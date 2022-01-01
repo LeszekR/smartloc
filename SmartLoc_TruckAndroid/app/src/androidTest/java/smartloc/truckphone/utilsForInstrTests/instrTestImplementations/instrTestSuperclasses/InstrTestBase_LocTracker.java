@@ -73,7 +73,7 @@ public class InstrTestBase_LocTracker extends InstrTestBase {
         super.setUp();
 
         locationManager = appGraph.locationManager();
-        instrTestLocationManagerSpy = InstrTestLocationManager.getInstance();
+        instrTestLocationManagerSpy = InstrTestLocationManager.getSpyInstance();
 
         fConfig = (InstrTestConfig) appGraph.config();
         infoSpy = appGraph.info();

@@ -58,7 +58,7 @@ public final class MyLog {
     @NotNull
     public static String getThreadName() {
         final String threadName = currentThread().getName();
-        final String threadNameShort = cleanName(threadName);
+        final String threadNameShort = cleanThreadName(threadName);
         final long interval = getInterval();
         return " [" + currentThread().getId() + " - " + threadNameShort + " -> " + interval + " ms]";
     }
@@ -70,14 +70,18 @@ public final class MyLog {
         return interval;
     }
 
-    public static String cleanName(String threadName) {
+    public static String cleanThreadName(String threadName) {
         final String[] stringArr = threadName.split("\\.");
         return stringArr[stringArr.length - 1];
     }
 
+    public static String bracedName(Object object) {
+        return "[" + cleanName(object) + "]";
+    }
+
     public static String cleanName(Object object) {
-        String[] stringArr = object.getClass().getSimpleName().split("\\.");
-        return "[" + stringArr[stringArr.length - 1].split("\\$")[0] + "@" + shortHash(object) + "]";
+        final String[] stringArr = object.getClass().getSimpleName().split("\\.");
+        return stringArr[stringArr.length - 1].split("\\$")[0] + "@" + shortHash(object);
     }
 
     public static String shortHash(Object object) {

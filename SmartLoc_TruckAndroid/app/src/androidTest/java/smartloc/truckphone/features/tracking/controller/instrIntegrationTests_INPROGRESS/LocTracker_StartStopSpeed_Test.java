@@ -274,7 +274,6 @@ public class LocTracker_StartStopSpeed_Test extends InstrTestBase_LocTracker {
 
 
         // LOC-RECEIVER-GPS
-//        MyLog.d(TAG,"........... LOCATING LOC_RECEIVER_GPS");
         // ...........................................................
         assertNull(appStateSpy.checkForTracking());
         // WITH
@@ -286,8 +285,6 @@ public class LocTracker_StartStopSpeed_Test extends InstrTestBase_LocTracker {
 
         MyLog.d(TAG,"........... LOCATING ENABLE GPS");
         locTrackerSpy.enableTaskRepsUnlimited(ELocTask.SAVE_POSITION, true, true);
-
-        // TU PRZERWAŁEM - test fails - look at the logs
 
         // ...........
         // check
@@ -337,8 +334,6 @@ public class LocTracker_StartStopSpeed_Test extends InstrTestBase_LocTracker {
         // savePositions  --1------\------------
         // releasePackets ----------------------
         //                --1--------2---------3
-
-//        MyLog.d(TAG,"........... LOCATING LOC_RECEIVER_NET");
         reset(schedulerMailboxSpy);
         nSavePos = 0;
 
