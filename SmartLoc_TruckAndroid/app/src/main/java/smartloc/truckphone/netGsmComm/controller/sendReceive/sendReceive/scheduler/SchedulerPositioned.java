@@ -17,8 +17,12 @@ import smartloc.truckphone.info.infoForServer.EEventReport;
 import smartloc.truckphone.info.infoForServer.EventReport;
 import smartloc.truckphone.main.controller.main.mainLoop.MainLoop;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.Receiver;
+import smartloc.truckphone.netGsmComm.model.packet.EPacketFromServer;
+import smartloc.truckphone.netGsmComm.model.packet.EPacketToServer;
 import smartloc.truckphone.netGsmComm.model.packet.PacketToServer;
+import smartloc.truckphone.netGsmComm.model.packetFromServerHandlers.PacketFromServerHandlerBox;
 import smartloc.truckphone.netGsmComm.model.packetFromServerHandlers.PacketFromServerHandler_Message;
+import smartloc.truckphone.netGsmComm.model.packetToServerHandlers.PacketToServerHandlerBox;
 import smartloc.truckphone.netGsmComm.model.packetToServerHandlers.PacketToServerHandler_ConfirmMessageReception;
 import smartloc.truckphone.netGsmComm.model.packetToServerHandlers.PacketToServerHandler_ConfirmMessageView;
 import smartloc.truckphone.netGsmComm.model.packetToServerHandlers.PacketToServerHandler_EventReport;
@@ -46,7 +50,7 @@ import smartloc.truckphone.netGsmComm.model.packetToServerHandlers.PacketToServe
  * => which will set <tt>Location</tt> in every task waiting in <tt>SchedulerPositionedWaitingRoom</tt>
  * for fresh location and then call <tt>Sender</tt> to try and them all immediately.
  * <p><br>
- *     If this is not the first call and timeout of waiting for fresh location expired
+ * If this is not the first call and timeout of waiting for fresh location expired
  * (the timeout is set in <tt>{@link Config#TRACK_WAIT_FOR_FRESH_LOC_TIMEOUT}</tt>)
  * and getting fresh location is still impossible - calls the <tt>LoopTask.callback</tt>
  * with <tt>Location = null</tt>.
@@ -68,13 +72,13 @@ public class SchedulerPositioned {
 
     private final LocTracker locTracker;
     private final SchedulerPositionedWaitingRoom waitingRoom;
-//    private final PacketToServerHandler_Activate packetToServerHandler_Activate;
     private final PacketToServerHandler_ConfirmMessageReception packetToServerHandler_ConfirmMessageReception;
     private final PacketToServerHandler_ConfirmMessageView packetToServerHandler_ConfirmMessageView;
     private final PacketToServerHandler_EventReport packetToServerHandler_EventReport;
-//    private final PacketToServerHandler_Message packetToServerHandler_Message;
     private final PacketToServerHandler_MessageWithImage packetToServerHandler_MessageWithImage;
     private final PacketToServerHandler_PositionReport packetToServerHandler_PositionReport;
+    //    private final PacketToServerHandler_Activate packetToServerHandler_Activate;
+    //    private final PacketToServerHandler_Message packetToServerHandler_Message;
 
 
     // CONSTRUCTOR
@@ -83,29 +87,44 @@ public class SchedulerPositioned {
     public SchedulerPositioned(
             @NonNull LocTracker locTracker,
             @NonNull SchedulerPositionedWaitingRoom waitingRoom,
-//            @NonNull PacketToServerHandler_Activate packetToServerHandler_Activate,
-            @NonNull PacketToServerHandler_ConfirmMessageReception packetToServerHandler_ConfirmMessageReception,
-            @NonNull PacketToServerHandler_ConfirmMessageView packetToServerHandler_ConfirmMessageView,
-            @NonNull PacketToServerHandler_EventReport packetToServerHandler_EventReport,
-//            @NonNull PacketToServerHandler_Message packetToServerHandler_Message,
-            @NonNull PacketToServerHandler_MessageWithImage packetToServerHandler_MessageWithImage,
-            @NonNull PacketToServerHandler_PositionReport packetToServerHandler_PositionReport,
-            @NonNull PacketFromServerHandler_Message packetFromServerHandler_Message,
+            @NonNull PacketToServerHandlerBox packetToServerHandlerBox,
+            @NonNull PacketFromServerHandlerBox packetFromServerHandlerBox,
             @NonNull ServerCommandExecutor serverCommandExecutor) {
 
         this.locTracker = locTracker;
         this.waitingRoom = waitingRoom;
-//        this.packetToServerHandler_Activate = packetToServerHandler_Activate;
-        this.packetToServerHandler_ConfirmMessageReception = packetToServerHandler_ConfirmMessageReception;
-        this.packetToServerHandler_ConfirmMessageView = packetToServerHandler_ConfirmMessageView;
-        this.packetToServerHandler_EventReport = packetToServerHandler_EventReport;
-//        this.packetToServerHandler_Message = packetToServerHandler_Message;
-        this.packetToServerHandler_MessageWithImage = packetToServerHandler_MessageWithImage;
-        this.packetToServerHandler_PositionReport = packetToServerHandler_PositionReport;
+        this.packetToServerHandler_ConfirmMessageReception =
+                (PacketToServerHandler_ConfirmMessageReception) packetToServerHandlerBox
+                        .get(EPacketToServer.CONFIRMED_MESSAGE_RECEPTION);
+        this.packetToServerHandler_ConfirmMessageView =
+                (PacketToServerHandler_ConfirmMessageView) packetToServerHandlerBox
+                        .get(EPacketToServer.CONFIRMED_MESSAGE_VIEW);
+        this.packetToServerHandler_EventReport =
+                (PacketToServerHandler_EventReport) packetToServerHandlerBox
+                        .get(EPacketToServer.EVENT_REPORT);
+        this.packetToServerHandler_MessageWithImage =
+                (PacketToServerHandler_MessageWithImage) packetToServerHandlerBox
+                        .get(EPacketToServer.MESSAGE_WITH_IMAGE);
+        this.packetToServerHandler_PositionReport =
+                (PacketToServerHandler_PositionReport) packetToServerHandlerBox
+                        .get(EPacketToServer.POSITION_REPORT);
 
-        setCircularDependencies(
-                packetFromServerHandler_Message,
-                serverCommandExecutor);
+//        this.packetToServerHandler_Activate = packetToServerHandler_Activate;
+//        this.packetToServerHandler_Message = packetToServerHandler_Message;
+
+//        this.packetToServerHandler_ConfirmMessageReception = packetToServerHandler_ConfirmMessageReception;
+//        this.packetToServerHandler_ConfirmMessageView = packetToServerHandler_ConfirmMessageView;
+//        this.packetToServerHandler_EventReport = packetToServerHandler_EventReport;
+//        this.packetToServerHandler_MessageWithImage = packetToServerHandler_MessageWithImage;
+//        this.packetToServerHandler_PositionReport = packetToServerHandler_PositionReport;
+
+        // Circular dependencies - necessary for:
+        // - PacketFromServerHandler_Message to send confirmation of Message reception the
+        //   moment the message arrived
+        // - ServerCommandExecutor to reply to singlePositionRequest from server
+        ((PacketFromServerHandler_Message) packetFromServerHandlerBox
+                .getHandlerFromServer(EPacketFromServer.MESSAGE)).setSchedulerPositioned(this);
+        serverCommandExecutor.setSchedulerPositioned(this);
     }
 
 
@@ -157,28 +176,6 @@ public class SchedulerPositioned {
 
     // PRIVATE
     // ==============================================================================================
-    /**
-     * Circular dependencies - necessary for:
-     * <ul>
-     * <li><tt>PacketFromServerHandler_Message</tt> to send confirmation
-     * of <tt>Message</tt> reception the moment the message arrived</li>
-     * <li><tt>ServerCommandExecutor</tt> to reply to <tt>singlePositionRequest</tt> from server</li>
-     * </ul>
-     * (and possibly others)
-     *
-     * @param packetFromServerHandler_Message
-     * @param serverCommandExecutor
-     */
-    private void setCircularDependencies(
-            @NonNull PacketFromServerHandler_Message packetFromServerHandler_Message,
-            @NonNull ServerCommandExecutor serverCommandExecutor) {
-
-        packetFromServerHandler_Message.setSchedulerPositioned(this);
-        serverCommandExecutor.setSchedulerPositioned(this);
-    }
-
-
-
     private void scheduleWithPosition(PacketToServer packet) {
         waitingRoom.addPacket(packet);
         locTracker.releasePacketsWaitingForPosition();

@@ -239,10 +239,11 @@ public class LocTracker extends TaskRunner<Location> {
         }
 
         // We have fresh location. We:
-        // - use it and do not speed-up LocTracker (saving resources).
+        // - use it and do not speed-up LocTracker (to save resources).
         // - turn off MainLoop.RELEASE_PACKETS_IF_TIMEOUT_EXPIRED()
         else if (locReceiver.getLastGoodLocation() != null) {
             runTask(ELocTask.RELEASE_PACKETS_WAITING_FOR_POSITION, locReceiver.getLastGoodLocation());
+            mainLoop.disableTask(RELEASE_PACKETS_IF_TIMEOUT_EXPIRED);
         }
 
         // No fresh location and we can't get one at the moment, we have waited full timeout
@@ -252,6 +253,7 @@ public class LocTracker extends TaskRunner<Location> {
         // - show the user dialog demanding they fix location problems. (The dialog will only show
         else {
             runTask(ELocTask.RELEASE_PACKETS_WAITING_FOR_POSITION, null);
+            mainLoop.disableTask(RELEASE_PACKETS_IF_TIMEOUT_EXPIRED);
             checkShowProblemsDialog();
         }
     }

@@ -1,5 +1,7 @@
 package smartloc.truckphone.netGsmComm.model.packetToServerHandlers;
 
+import org.jetbrains.annotations.NotNull;
+
 import javax.inject.Inject;
 import javax.inject.Singleton;
 
@@ -25,7 +27,7 @@ public class PacketToServerHandler_EventReport extends PacketToServerHandler {
         this.packetToServerUtil = packetToServerUtil;
     }
 
-    public PacketToServer build(String eventSymbol) {
+    public PacketToServer build(@NotNull String eventSymbol) {
         return packetToServerFactory.getWithEmptyCoords(
                 EPacketToServer.EVENT_REPORT,
                 eventSymbol);

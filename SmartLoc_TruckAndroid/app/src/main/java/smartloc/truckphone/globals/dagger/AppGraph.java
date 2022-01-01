@@ -63,19 +63,7 @@ import smartloc.truckphone.netGsmComm.model.packet.CompositePacketFactory;
 import smartloc.truckphone.netGsmComm.model.packet.PacketFromServerFactory;
 import smartloc.truckphone.netGsmComm.model.packet.PacketToServerUtil;
 import smartloc.truckphone.netGsmComm.model.packetFromServerHandlers.PacketFromServerHandlerBox;
-import smartloc.truckphone.netGsmComm.model.packetFromServerHandlers.PacketFromServerHandler_Activation;
-import smartloc.truckphone.netGsmComm.model.packetFromServerHandlers.PacketFromServerHandler_ConfirmedMessageReception;
-import smartloc.truckphone.netGsmComm.model.packetFromServerHandlers.PacketFromServerHandler_ConfirmedMessageView;
-import smartloc.truckphone.netGsmComm.model.packetFromServerHandlers.PacketFromServerHandler_Message;
-import smartloc.truckphone.netGsmComm.model.packetFromServerHandlers.PacketFromServerHandler_Order;
-import smartloc.truckphone.netGsmComm.model.packetFromServerHandlers.PacketFromServerHandler_SpecificRequest;
 import smartloc.truckphone.netGsmComm.model.packetToServerHandlers.PacketToServerHandlerBox;
-import smartloc.truckphone.netGsmComm.model.packetToServerHandlers.PacketToServerHandler_Activate;
-import smartloc.truckphone.netGsmComm.model.packetToServerHandlers.PacketToServerHandler_ConfirmMessageReception;
-import smartloc.truckphone.netGsmComm.model.packetToServerHandlers.PacketToServerHandler_ConfirmMessageView;
-import smartloc.truckphone.netGsmComm.model.packetToServerHandlers.PacketToServerHandler_Message;
-import smartloc.truckphone.netGsmComm.model.packetToServerHandlers.PacketToServerHandler_MessageWithImage;
-import smartloc.truckphone.netGsmComm.model.packetToServerHandlers.PacketToServerHandler_PositionReport;
 import smartloc.truckphone.testTools.ActvDebug;
 import smartloc.truckphone.testTools.DebugSettings;
 import smartloc.truckphone.trySome.HttpsTester;
@@ -126,27 +114,13 @@ public interface AppGraph {
     RawSenderSms rawSenderSms();
 
     PacketToServerUtil packetUtil();
-    PacketFromServerFactory packetFactory();
+    PacketFromServerFactory packetFromServerFactory();
     CompositePacketFactory compositePacketFactory();
 
-    PacketToServerHandlerBox packetToServerHandlers();
-    PacketToServerHandler_PositionReport packetToServerHandler_PositionReport();
-    PacketToServerHandler_Activate packetToServerHandler_Activate();
-    PacketToServerHandler_Message packetToServerHandler_Message();
-    PacketToServerHandler_MessageWithImage packetToServerHandler_MessageWithImage();
-    PacketToServerHandler_ConfirmMessageReception packetToServerHandler_ConfirmMessageReception();
-    PacketToServerHandler_ConfirmMessageView packetToServerHandler_ConfirmMessageView();
-
-    PacketFromServerHandlerBox packetFromServerHandlers();
-    PacketFromServerHandler_SpecificRequest packetFromServerHandler_SpecificRequest();
-    PacketFromServerHandler_Activation packetFromServerHandler_Activation();
-    PacketFromServerHandler_Message packetFromServerHandler_Message();
-    PacketFromServerHandler_ConfirmedMessageReception packetFromServerHandler_ConfirmedMessageReception();
-    PacketFromServerHandler_ConfirmedMessageView packetFromServerHandler_ConfirmedMessageView();
-    PacketFromServerHandler_Order packetFromServerHandler_Order();
+    PacketToServerHandlerBox packetToServerHandlerBox();
+    PacketFromServerHandlerBox packetFromServerHandlerBox();
 
     EventReport eventReport();
-//    EventTaskRunner eventTaskRunner();
 
     LocTracker locTracker();
     LocStorage locStorage();

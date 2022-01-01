@@ -11,6 +11,8 @@ import smartloc.truckphone.globals.components.taskRunner.LoopTask;
 import smartloc.truckphone.info.infoForPhoneUser.controller.Info;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerMailbox;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerPositionedWaitingRoom;
+import smartloc.truckphone.netGsmComm.model.packet.PacketToServerFactory;
+import smartloc.truckphone.netGsmComm.model.packetToServerHandlers.PacketToServerHandlerBox;
 import smartloc.truckphone.test_helpers.waiting_counters.WaitingThread;
 import smartloc.truckphone.utilsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestConfig;
 import smartloc.truckphone.utilsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestLocTracker;
@@ -40,7 +42,10 @@ import static smartloc.truckphone.utilsForInstrTests.instrTestTools.InstrTestUti
  */
 public class InstrTestBase_LocTracker extends InstrTestBase {
 
-    protected ILocationManagerWrapper locationManager;
+    protected PacketToServerFactory packetToServerFactory;
+    protected PacketToServerHandlerBox packetToServerHandlerBox;
+
+    protected ILocationManagerWrapper locationManagerSpy;
     protected InstrTestLocationManager instrTestLocationManagerSpy;
 
     protected InstrTestConfig fConfig;
@@ -72,7 +77,10 @@ public class InstrTestBase_LocTracker extends InstrTestBase {
     public void setUp() {
         super.setUp();
 
-        locationManager = appGraph.locationManager();
+//        packetToServerFactory = appGraph.packetToServerHandler_Activate();
+        packetToServerHandlerBox = appGraph.packetToServerHandlerBox();
+
+        locationManagerSpy = appGraph.locationManager();
         instrTestLocationManagerSpy = InstrTestLocationManager.getSpyInstance();
 
         fConfig = (InstrTestConfig) appGraph.config();

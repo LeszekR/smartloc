@@ -19,21 +19,21 @@ import smartloc.truckphone.testTools.MyLog;
 public class PacketToServerHandler_PositionReport extends PacketToServerHandler {
 
     private final SendStorage sendStorage;
-    private final PacketToServerFactory packetFactory;
+    private final PacketToServerFactory packetToServerFactory;
 
 
     @Inject
     public PacketToServerHandler_PositionReport(
             @NonNull SendStorage sendStorage,
-            @NonNull PacketToServerFactory packetFactory) {
+            @NonNull PacketToServerFactory packetToServerFactory) {
 
         this.sendStorage = sendStorage;
-        this.packetFactory = packetFactory;
+        this.packetToServerFactory = packetToServerFactory;
     }
 
     @NonNull
     public PacketToServer build(@NonNull Position position) {
-        return packetFactory.get(
+        return packetToServerFactory.get(
                 EPacketToServer.POSITION_REPORT,
                 position.getTime(),
                 position.getLongitude(),
@@ -41,7 +41,7 @@ public class PacketToServerHandler_PositionReport extends PacketToServerHandler 
     }
 
     public PacketToServer buildEmpty() {
-        return packetFactory.get(EPacketToServer.POSITION_REPORT);
+        return packetToServerFactory.get(EPacketToServer.POSITION_REPORT);
     }
 
     @NonNull
@@ -57,7 +57,7 @@ public class PacketToServerHandler_PositionReport extends PacketToServerHandler 
             timeAndCoords.addAll(packet.getVars());
         }
 
-        return packetFactory.get(EPacketToServer.POSITION_REPORT, timeAndCoords);
+        return packetToServerFactory.get(EPacketToServer.POSITION_REPORT, timeAndCoords);
     }
 
     // PACKET TO SERVER HANDLER

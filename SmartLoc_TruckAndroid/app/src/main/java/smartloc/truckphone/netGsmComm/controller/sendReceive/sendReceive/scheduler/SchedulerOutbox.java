@@ -91,7 +91,7 @@ public class SchedulerOutbox {
             }
 
             // successfully merged!
-            if (packetToServerHandlerBox.getHandlerToServer(packetToSend).tryAbsorb(packetToSend, packet)) {
+            if (packetToServerHandlerBox.get(packetToSend).tryAbsorb(packetToSend, packet)) {
 //                if (packet != null)
 //                    packet.setAbsorbedByOtherPacket(true);
                 packet.setAbsorbedByOtherPacket(true);
