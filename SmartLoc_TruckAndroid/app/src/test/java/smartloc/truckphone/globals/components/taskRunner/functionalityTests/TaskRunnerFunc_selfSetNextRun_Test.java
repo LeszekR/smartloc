@@ -50,7 +50,7 @@ public class TaskRunnerFunc_selfSetNextRun_Test extends UnitTestBase_TaskRunner 
         // "false" in the task's test-double owner. That results in correct behaviour of TaskRunner -
         // the task is run one last time and disabled.
         // ...........................................................
-        // engine_____  --S--\--\--\--c--------i-----------\-
+        // engine       --S--\--\--\--c--------i-----------\-
         // interval: 4  --\--------2-----------2-----------\-
         // success?: 4  --\--\--\--\-x\--------3-------------
         //              --1--2--3--4-5--6------7-8-----------

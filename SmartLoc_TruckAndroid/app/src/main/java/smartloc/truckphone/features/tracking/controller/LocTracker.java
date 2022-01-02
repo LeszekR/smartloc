@@ -98,9 +98,6 @@ public class LocTracker extends TaskRunner<Location> {
 
         // Circular dependency for LocReceiver to call runAllTasks(location) callback here
         locReceiver.setListener(this);
-
-        if(appState.isTrackingOn())
-            startTaskLoop(null);
     }
 
 

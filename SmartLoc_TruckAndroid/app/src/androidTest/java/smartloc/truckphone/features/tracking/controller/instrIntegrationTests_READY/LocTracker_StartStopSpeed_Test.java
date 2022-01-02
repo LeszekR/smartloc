@@ -53,7 +53,7 @@ public class LocTracker_StartStopSpeed_Test extends InstrTestBase_LocTracker {
     public void d01_withTrackingPossible__savesPosition_AtRegularInterval() {
 
         // ...........................................................
-        // engine_____    --i----\----\----\----  -----------
+        // engine         --i----\----\----\----  -----------
         // savePositions  --1----\----\----\----  -----------
         // releasePackets ----------------------  -----------
         //                --1-2---------------3-  -----------
@@ -112,7 +112,7 @@ public class LocTracker_StartStopSpeed_Test extends InstrTestBase_LocTracker {
     public void f04_slowDownTracking__slowsDown_SavingPosition() {
 
         // ...........................................................
-        // engine_____    --S--\--\--\-S------\------\--
+        // engine         --S--\--\--\-S------\------\--
         // savePositions  --1--\--\--\--------\------\--
         // releasePackets ------------------------------
         //                --1-------2--3---------------4
@@ -190,7 +190,7 @@ public class LocTracker_StartStopSpeed_Test extends InstrTestBase_LocTracker {
     public void d02_speedUpTracking__speedsUp_SavingPosition() {
 
         // ...........................................................
-        // engine_____    --S------\------\---S--\--\--\--
+        // engine         --S------\------\---S--\--\--\--
         // savePositions  --1------\------\---\--\--\--\--
         // releasePackets --------------------------------
         //                --1---------------2-3----------4
@@ -257,7 +257,7 @@ public class LocTracker_StartStopSpeed_Test extends InstrTestBase_LocTracker {
     public void h06_stopTaskLoop__stopsBoth_LocReceivers() {
 
         // ...........................................................
-        // engine_____    --S------\-Y----------
+        // engine         --S------\-Y----------
         // savePositions  --1------\------------
         // releasePackets ----------------------
         //                --1--------2---------3
@@ -328,7 +328,7 @@ public class LocTracker_StartStopSpeed_Test extends InstrTestBase_LocTracker {
 
         // LOC-RECEIVER-NET
         // ...........................................................
-        // engine_____    --S------\-Y----------
+        // engine         --S------\-Y----------
         // savePositions  --1------\------------
         // releasePackets ----------------------
         //                --1--------2---------3

@@ -700,7 +700,7 @@ public class AppState {
     public boolean isFastTracking() {
         return locStorage.getTimeEndFastTracking() > utilsTime.currentTimestamp()
                 || geofStorage.isGeofencClose()
-                || locStorage.isWaitingForFreshLoc();
+                || locStorage.isLocatingFreqFast();
     }
 
     public boolean hasFreshLocationRequest() {

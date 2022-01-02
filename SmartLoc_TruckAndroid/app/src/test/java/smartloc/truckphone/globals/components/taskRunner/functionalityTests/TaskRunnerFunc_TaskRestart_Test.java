@@ -40,7 +40,7 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
 
         // WITH RUN-ON-START & TASK-RESTART
         // ...........................................................
-        // engine_____  --S--\--\--\--i--------\-  -------
+        // engine       --S--\--\--\--i--------\-  -------
         // interval: 1  --\--\--\0-\--3----------  -------
         // interval: 3  --\-----2-----2--------\-  -------
         //              --1--2--3456--7--------8-  -------
@@ -100,7 +100,7 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
         // ...........................................................
         printCaseSeparator(1);
 
-        // engine_____  --S--\--\i--\--\--c------i--
+        // engine       --S--\--\i--\--\--c------i--
         // interval: 1  --\--\--\1--\--\--3---------  // void_1 does NOT run its original 10 nReps
         // interval: 3  --\-----2------2---------\--
         //              --1--2--34-56--7--8------9--
@@ -160,7 +160,7 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
         // ...........................................................
         printCaseSeparator(2);
 
-        // engine_____  --S-------ci--------\--------\--
+        // engine       --S-------ci--------\--------\--
         // interval: 1  --\-------1---------3-----------  // void_4 does NOT run its original 10 nReps
         // interval: 3  --\--------\--------\--------\--
         //              --1-------23--4-----5--------6--
@@ -223,7 +223,7 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
         // ...........................................................
         printCaseSeparator(1);
 
-        // engine_____  --S--\--\S--\--\--\--\-
+        // engine       --S--\--\S--\--\--\--\-
         // interval: 2  --\--2--21--2--3-------  // void_1 does NOT run its original 10 nReps
         // interval: 1  --\--\--\2--1--1--1--1-
         //              --1--2--34-56--7--8--9-
@@ -283,7 +283,7 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
         // ...........................................................
         printCaseSeparator(2);
 
-        // engine_____  --S--\--\S--\--\--\--\-
+        // engine       --S--\--\S--\--\--\--\-
         // interval: 2  --\--\--\1--\--3-------  // void_1 does NOT run its original 10 nReps
         // interval: 1  --\--\--\2--1--1--1--1-
         //              --1--2--34-56--7--8--9-
@@ -368,7 +368,7 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
                 /* 7 */ + interval3 + timeRunTasks
                 /* test */ + interval1 / 2;
 
-        // engine_____  --S--\--\i--\--\--\--i--------\-
+        // engine       --S--\--\i--\--\--\--i--------\-
         // interval: 1  --\--\--\0--1--\--\--3----------  // void_1 does NOT run its original 10 nReps
         // interval: 3  --\-----2------2-----2--------\-
         //              --1--2--3AB---C4--5--6--------7-
@@ -441,7 +441,7 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
                 /* 7 */ + interval3 + timeRunTasks
                 /* test */ + interval2;
 
-        // engine_____  --S-------ci--------\--------\--------\-----
+        // engine       --S-------ci--------\--------\--------\-----
         // interval: 1  --\-------0---------2--------3--------------  // void_4 does NOT run its original 10 nReps
         // interval: 3  --\--------\--------\--------\--------\-----
         //              --1-------A2--B-----3--------4--------5-----
@@ -505,7 +505,7 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
                 /* 8 */ + interval1 + timeRunTasks
                 /* test */ + interval1 / 2;
 
-        // engine_____  --S--\--\--\--\--\--\--\-
+        // engine       --S--\--\--\--\--\--\--\-
         // interval: 2  --\--2--20----2--2--3----  // void_1 does NOT run its original 10 nReps
         // interval: 1  --\--\--\--\--\--\--\--\-
         //              --1--2--3A-4B-5--6--7--8-
@@ -568,7 +568,7 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
                 /* 8 */ + interval1 + timeRunTasks
                 /* test */ + interval1 / 2;
 
-        // engine_____  --S--\--\--\--\--\--\--\-
+        // engine       --S--\--\--\--\--\--\--\-
         // interval: 1  --\--\--\0-\--\--3-------  // input_1 does NOT run its original 10 nReps
         // interval: 1  --\--\--\--\--\--\--\--\-
         //              --1--2--3AB4--5--6--7--8-

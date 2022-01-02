@@ -57,10 +57,11 @@ public class InstrTestLocTracker extends LocTracker {
     public void createTasks() {
         tasks.clear();
         super.createTasks();
+        super.restoreTaskParamsFromStorage();
     }
 
 
-    @Override
+        @Override
     public synchronized void adjustEngineSpeedIfShould(boolean engineRestart,
                                                        @Nullable ProblemArr problems,
                                                        @NotNull Long timeNow) {

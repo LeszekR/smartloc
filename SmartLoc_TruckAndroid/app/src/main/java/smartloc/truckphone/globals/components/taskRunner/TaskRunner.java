@@ -111,29 +111,29 @@ import static smartloc.truckphone.test_helpers.TestUtils.getTimeNs;
  * <br> 2 - task runs sooner than its interval
  * <br><br><code>
  * <br> NO RUN-ON-START
- * <br> engine_____  ---\-----------\--\--\--\--\--\--\-
+ * <br> engine       ---\-----------\--\--\--\--\--\--\-
  * <br> interval__4  ---\-----------\--------2--------2-
  * <br> interval__2  -------------0-2--\--\--\--\--\--\-
  * <br>
- * <br> engine_____  ---\-----------\-S--\--\--\--\--\--
+ * <br> engine       ---\-----------\-S--\--\--\--\--\--
  * <br> interval: 4  ---\-----------\----------2--------
  * <br> interval: 1  -----------------1--\--\--\--\--\--
  * <br>
- * <br> engine_____  --\--\--\--\--\--\--\--\--\--\--\--
+ * <br> engine       --\--\--\--\--\--\--\--\--\--\--\--
  * <br> interval: 4  -------0---------2--------2--------
  * <br> interval: 1  --\--\--\--\--\--\--\--\--\--\--\--
  * <br>
  * <br>
  * <br> WITH RUN-ON-START
- * <br> engine_____  ---\---------T-i--\--\--\--\--\--\-
+ * <br> engine       ---\---------T-i--\--\--\--\--\--\-
  * <br> interval: 4  ---\-----------\--------2--------2-
  * <br> interval: 1  -------------1-2--\--\--\--\--\--\-
  * <br>
- * <br> engine_____  ---\-----------\-S--\--\--\--\--\--
+ * <br> engine       ---\-----------\-S--\--\--\--\--\--
  * <br> interval: 4  ---\-----------\----------2--------
  * <br> interval: 1  -----------------1--\--\--\--\--\--
  * <br>
- * <br> engine_____  --\--\-S--\--\--\--\--\--\--\--\--\
+ * <br> engine       --\--\-S--\--\--\--\--\--\--\--\--\
  * <br> interval: 4  -------1--------2--------2--------2
  * <br> interval: 1  --\--\-2--\--\--\--\--\--\--\--\--\
  * </code>
@@ -736,7 +736,7 @@ public abstract class TaskRunner<T> {
      *
      * @param id
      */
-    public final synchronized void disableTask(@NotNull IELoopTask id) {
+    public /*final*/ synchronized void disableTask(@NotNull IELoopTask id) {
         // TODO test-cleanup: remove log after tests
         logTaskRunner(TAG, getMyId() + " => TaskRunner disableTask()  time " + getTimeMsNs() + " , task: " + id);
 

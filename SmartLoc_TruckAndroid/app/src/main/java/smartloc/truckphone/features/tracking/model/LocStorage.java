@@ -71,7 +71,7 @@ public class LocStorage extends TaskRunnerStorage {
         commitBool(ELocStorage.FAST_LOCATING_FREQUENCY, wait);
     }
 
-    public boolean isWaitingForFreshLoc() {
+    public boolean isLocatingFreqFast() {
         return readBool(ELocStorage.FAST_LOCATING_FREQUENCY, false);
     }
 

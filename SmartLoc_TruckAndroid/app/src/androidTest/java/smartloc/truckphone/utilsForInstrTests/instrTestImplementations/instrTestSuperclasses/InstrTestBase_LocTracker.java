@@ -82,7 +82,6 @@ public class InstrTestBase_LocTracker extends InstrTestBase {
     public void setUp() {
         super.setUp();
 
-//        packetToServerFactory = appGraph.packetToServerHandler_Activate();
         packetToServerHandlerBox = appGraph.packetToServerHandlerBox();
 
         locationManagerSpy = appGraph.locationManager();

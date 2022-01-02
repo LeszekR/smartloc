@@ -164,7 +164,7 @@ public class TaskRunnerMeth_runAllTasks_Test extends UnitTestBase_TaskRunner {
 
         // TIME CALCULATION
         // ...........................................................
-        // engine_____  ---s--\--\--\--\--\-  -\--\--\--\-
+        // engine       ---s--\--\--\--\--\-  -\--\--\--\-
         // interval__1  ---\--\--\--\--\--\-  -\--\--\--\-
         // interval__3  ---\-----2--------\-  -------\----
         // interval_BIG ---\--------2-------  ------------
@@ -238,7 +238,7 @@ public class TaskRunnerMeth_runAllTasks_Test extends UnitTestBase_TaskRunner {
                 /* 3 */ + (interval3 - (interval1 + timeRunTasks + timeNewTimerTask)) - interval1 / 2;
 
         // ...........................................................
-        // engine_____  --S--c-----
+        // engine       --S--c-----
         // interval: 1  --\--3-----
         // interval: 3  --\--------
         //              --1--2----3
@@ -286,7 +286,7 @@ public class TaskRunnerMeth_runAllTasks_Test extends UnitTestBase_TaskRunner {
                 /* test */ + interval1 / 2;
 
         // ...........................................................
-        // engine_____  --S--c-----i--
+        // engine       --S--c-----i--
         // interval: 1  --\--3--------
         // interval: 3  --\--------\--
         //              --1--2-----3--

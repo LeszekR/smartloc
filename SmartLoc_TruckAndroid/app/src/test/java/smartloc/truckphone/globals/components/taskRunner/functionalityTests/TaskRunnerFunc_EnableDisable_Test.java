@@ -50,7 +50,7 @@ public class TaskRunnerFunc_EnableDisable_Test extends UnitTestBase_TaskRunner {
 
         // when
         // ...........................................................
-        // engine_____  --S-----------------\--------\----
+        // engine       --S-----------------\--------\----
         // interval: 1  ----------------0---2-------------
         // interval: 3  --\--------\--------\--------\----
         //              --1--------2----3-4-5--------6----
@@ -99,7 +99,7 @@ public class TaskRunnerFunc_EnableDisable_Test extends UnitTestBase_TaskRunner {
     public void c03_activeTask__whenDisabled__taskStopsRunning() {
 
         // ...........................................................
-        // engine_____  --S--\--\-ci--------\--------\-  ---
+        // engine       --S--\--\-ci--------\--------\-  ---
         // interval: 1  --\--\--\-x--------------------  ---
         // interval: 3  --\--------\--------\--------\-  ---
         //              --1--2--3-45--------6--------7-  ---
@@ -155,7 +155,7 @@ public class TaskRunnerFunc_EnableDisable_Test extends UnitTestBase_TaskRunner {
 
         // when
         // ...........................................................
-        // engine_____  --S-----------------\--------\----
+        // engine       --S-----------------\--------\----
         // interval: 1  ----------------------------------
         // interval: 3  --\--------\--------\--------\----
         //              --1--------2----3-4-5--------6----
@@ -211,7 +211,7 @@ public class TaskRunnerFunc_EnableDisable_Test extends UnitTestBase_TaskRunner {
 
         // NO FORCE-RESTART
         // ...........................................................
-        // engine_____  --S--\--\--\--\--\-  -\--\--\--  ---
+        // engine       --S--\--\--\--\--\-  -\--\--\--  ---
         // interval: 1  --\--\--\-0\--\--\-  -\--\--\--  ---
         // interval: 3  --\-----2-----2----  -2-----2--  ---
         //              --1--2--3-45--6--7-  --------6-  ---
@@ -255,7 +255,7 @@ public class TaskRunnerFunc_EnableDisable_Test extends UnitTestBase_TaskRunner {
 
         // WITH RUN-ON-START & TASK-RESTART
         // ...........................................................
-        // engine_____  --S--\--\-i--\--\--\-  -\--\--\--
+        // engine       --S--\--\-i--\--\--\-  -\--\--\--
         // interval: 1  --\--\--\-1--\--\--\-  -\--\--\--
         // interval: 3  --\-----2-------\----  -2-----2--
         //              --1--2--3-45-6--7--8-  ----------
@@ -313,7 +313,7 @@ public class TaskRunnerFunc_EnableDisable_Test extends UnitTestBase_TaskRunner {
         printCaseSeparator(1);
 
         // ...........................................................
-        // engine_____  ---S--------\--\--\--\-  -\--\--\-
+        // engine       ---S--------\--\--\--\-  -\--\--\-
         // interval__8  ---\--------\--------\-  -------\-
         // interval__2  ----------0-2--\--\--\-  -\--\--\-
 
@@ -358,7 +358,7 @@ public class TaskRunnerFunc_EnableDisable_Test extends UnitTestBase_TaskRunner {
         printCaseSeparator(2);
 
         // ...........................................................
-        // engine_____  -S--------\-i--\--\--\--\--\-
+        // engine       -S--------\-i--\--\--\--\--\-
         // interval: 3  -\--------\-------2--------\-
         // interval: 1  ------------0--1--\--\--\--\-
 
@@ -404,7 +404,7 @@ public class TaskRunnerFunc_EnableDisable_Test extends UnitTestBase_TaskRunner {
         printCaseSeparator(3);
 
         // ...........................................................
-        // engine_____  --S--\--\--\--\--\--\--\--\--\--
+        // engine       --S--\--\--\--\--\--\--\--\--\--
         // interval: 3  -------0------2--------\--------
         // interval: 1  --\--\--\--\--\--\--\--\--\--\--
 
@@ -443,7 +443,7 @@ public class TaskRunnerFunc_EnableDisable_Test extends UnitTestBase_TaskRunner {
         // WITH RUN-ON-START & FORCE-RESTART
         // ...........................................................
         // ...........................................................
-        // engine_____  ---S--------i-  -\--\--\--\--\--\-
+        // engine       ---S--------i-  -\--\--\--\--\--\-
         // interval: 3  ---\--------\-  -------\--------\-
         // interval: 1  ----------1-2-  -\--\--\--\--\--\-
 
@@ -490,7 +490,7 @@ public class TaskRunnerFunc_EnableDisable_Test extends UnitTestBase_TaskRunner {
         printCaseSeparator(5);
 
         // ...........................................................
-        // engine_____  ---S--------\-i--\--\-  -\--\--\--
+        // engine       ---S--------\-i--\--\-  -\--\--\--
         // interval: 3  ---\--------\-------2-  -------\--
         // interval: 1  --------------1--\--\-  -\--\--\--
 
@@ -538,7 +538,7 @@ public class TaskRunnerFunc_EnableDisable_Test extends UnitTestBase_TaskRunner {
         printCaseSeparator(6);
 
         // ...........................................................
-        // engine_____  --S--\--\--\--\-  -\--\--\--\--\--\
+        // engine       --S--\--\--\--\-  -\--\--\--\--\--\
         // interval: 3  -------1------2-  -------\--------\
         // interval: 1  --\--\--\--\--\-  -\--\--\--\--\--\
 

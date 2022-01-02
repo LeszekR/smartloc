@@ -33,7 +33,7 @@ public class TaskRunnerMeth_StartStopTaskLoop_Test extends UnitTestBase_TaskRunn
     public void c16_withEngineHalted_andSomeTasksTimeExpired__whenStartTaskLoop__runsAllExpiredTasksImmediately() {
 
         // ...........................................................
-        // engine_____  --S--
+        // engine       --S--
         // interval: 1  --\--
         // interval: 3  --\--
         //              --1--
@@ -68,7 +68,7 @@ public class TaskRunnerMeth_StartStopTaskLoop_Test extends UnitTestBase_TaskRunn
     public void c18_withEngineHalted_andTasksSoonDue__whenStartTaskLoop__runsTasksAtTheirNextRunTime() {
 
         // ...........................................................
-        // engine_____  --c-----c--  ---\-----\--
+        // engine       --c-----c--  ---\-----\--
         // interval: 2  --------1--  ---\-----\--
         // interval: 3  --------2--  ---2-----2--
         //              --1----23--  ---4--------
@@ -115,7 +115,7 @@ public class TaskRunnerMeth_StartStopTaskLoop_Test extends UnitTestBase_TaskRunn
     public void c40_stopTaskLoop__stopsTaskRunnerEngine() {
 
         // ...........................................................
-        // engine_____  --S--\--\--\-x---------
+        // engine       --S--\--\--\-x---------
         // interval: 1  --1--\--\--\-----------
         // interval: 3  --1-----2--------------
         //              --1--2--3--4-5---------

@@ -39,7 +39,7 @@ public class TaskRunnerFunc_AutoAdjustEngineSpeed_Test extends UnitTestBase_Task
     public void c26_whenNRepsTask_getsDownToZero__adjustEngineSpeed_isCalled() {
 
         // ...........................................................
-        // engine_____  --S--c-----i--------\--  ------\----
+        // engine       --S--c-----i--------\--  ------\----
         // interval: 1  --\--3-----------------  -----------
         // interval: 3  --\--------\--------\--  ------\----
         //              --1-23-----4--------5--  -----------
@@ -105,7 +105,7 @@ public class TaskRunnerFunc_AutoAdjustEngineSpeed_Test extends UnitTestBase_Task
         // "false" in the task's test-double owner. That results in correct behaviour of TaskRunner -
         // the task is run one last time and disabled.
         // ...........................................................
-        // engine_____  --S--\--\--\--c--------i-  ------------
+        // engine       --S--\--\--\--c--------i-  ------------
         // interval: 4  --\--------2-----------\-  ----------\--
         // success?: 4  --\--\--\--\-x\----------  -------------
         //              --1--2--3--4-56--------7-  -------------

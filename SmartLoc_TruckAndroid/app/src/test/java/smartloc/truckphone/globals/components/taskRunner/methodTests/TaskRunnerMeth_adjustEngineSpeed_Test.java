@@ -93,7 +93,7 @@ public class TaskRunnerMeth_adjustEngineSpeed_Test extends UnitTestBase_TaskRunn
         printCaseSeparator(1);
 
         // ...........................................................
-        // engine_____  ---s--\--\--\-  -\--\--\--\--\--\-
+        // engine       ---s--\--\--\-  -\--\--\--\--\--\-
         // interval__1  ---\--\--\--\-  -\--\--\--\--\--\-
         // interval__1  --------01--\-  -\--\--\--\--\--\-
 
@@ -131,7 +131,7 @@ public class TaskRunnerMeth_adjustEngineSpeed_Test extends UnitTestBase_TaskRunn
         printCaseSeparator(2);
 
         // ...........................................................
-        // engine_____  ---s--\--\--\--\--\-  -\--\--\--\-
+        // engine       ---s--\--\--\--\--\-  -\--\--\--\-
         // interval__1  ---\--\--\--\--\--\-  -\--\--\--\-
         // interval__3  --------0------2----  -\--\--\--\-
 
@@ -271,7 +271,7 @@ public class TaskRunnerMeth_adjustEngineSpeed_Test extends UnitTestBase_TaskRunn
         void_3_nReps_1.setNReps(100);
 
         // ...........................................................
-        // engine_____  --S--c--  ---i--------\--  ------\-
+        // engine       --S--c--  ---i--------\--  ------\-
         // interval: 1  --\--3--  ---------------  --------
         // interval: 3  --\-----  ---\--------\--  ------\-
         //              --1--2--  ---3--------4--  --------
@@ -307,7 +307,7 @@ public class TaskRunnerMeth_adjustEngineSpeed_Test extends UnitTestBase_TaskRunn
                 /* test */ + interval1;
 
         // ...........................................................
-        // engine_____  --S--c-----i--------\--  ------\-
+        // engine       --S--c-----i--------\--  ------\-
         // interval: 1  --\--3-----------------  --------
         // interval: 3  --\--------\--------\--  ------\-
         //              --1--2----34--------5--  --------
@@ -379,7 +379,7 @@ public class TaskRunnerMeth_adjustEngineSpeed_Test extends UnitTestBase_TaskRunn
                 /* test */ + interval2 * 3;
 
         // ...........................................................
-        // engine_____  --S-----x--------  -----------------
+        // engine       --S-----x--------  -----------------
         // interval: 2  --\-----3--------  -----------------
         // interval: 2  --3--------------  -----------------
         //              --1-----2--------  -----------------

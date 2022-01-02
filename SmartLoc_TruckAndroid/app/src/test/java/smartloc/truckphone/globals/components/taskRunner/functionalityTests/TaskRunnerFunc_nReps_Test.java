@@ -53,7 +53,7 @@ public class TaskRunnerFunc_nReps_Test extends UnitTestBase_TaskRunner {
 
         // SOME TASKS DUE AT START AFTER ENGINE PAUSE - LONG PAUSE (TASKS GET OVERDUE)
         // ...........................................................
-        // engine_____  --S--\-x_____________S--\--\--y____________
+        // engine       --S--\-x_____________S--\--\--y____________
         // interval: 1  --\--\---------------\--\--\--3------------
         // interval: 3  --\------------------\-----3---------------
         //              --1--2-3-------------4--5--6--7------------
@@ -118,7 +118,7 @@ public class TaskRunnerFunc_nReps_Test extends UnitTestBase_TaskRunner {
 
         // SOME TASKS DUE AT START AFTER ENGINE PAUSE - SHORT PAUSE (TASKS GET CALLED EARLY)
         // ...........................................................
-        // engine_____  --S--\xT--i--\--y____________
+        // engine       --S--\xT--i--\--y____________
         // interval: 1  --\--\-2--\--\--3------------
         // interval: 3  --\-------2-----3------------
         //              --1--234--5--6--7------------
@@ -183,7 +183,7 @@ public class TaskRunnerFunc_nReps_Test extends UnitTestBase_TaskRunner {
 
         // NO TASK IS DUE IMMEDIATELY AT START AFTER ENGINE PAUSE - ENGINE DOES NOT RUN TASKS AT START
         // ...........................................................
-        // engine_____  --S-x__c---i--------y___________
+        // engine       --S-x__c---i--------y___________
         // interval: 1  --\--------\--------3-----------
         // interval: 3  --\--------2--------3-----------
         //              --1-2--34--5--------6-----------
@@ -278,7 +278,7 @@ public class TaskRunnerFunc_nReps_Test extends UnitTestBase_TaskRunner {
 
         // Used symbols are explained at the beginning of this class
         // ...........................................................
-        // engine_____  --S--------\c--c---i--------\--
+        // engine       --S--------\c--c---i--------\--
         // interval: 1  ------------0--3---------------
         // interval: 3  --\--------\-------\--------\--
         //              --1--------234-5---6--------7--
@@ -344,7 +344,7 @@ public class TaskRunnerFunc_nReps_Test extends UnitTestBase_TaskRunner {
 
         // Used symbols are explained at the beginning of this class
         // ...........................................................
-        // engine_____  --S--------\i-----i--c-----i--
+        // engine       --S--------\i-----i--c-----i--
         // interval: 1  ------------0-----\--3--------
         // interval: 3  --\--------\------2--------\--
         //              --1--------23--4--56-7-----8--
@@ -419,7 +419,7 @@ public class TaskRunnerFunc_nReps_Test extends UnitTestBase_TaskRunner {
 
         // Used symbols are explained at the beginning of this class
         // ...........................................................
-        // engine_____  --S--------\--------\--
+        // engine       --S--------\--------\--
         // interval: 1  ------------3----------
         // interval: 3  --\--------\--------\--
         //              --1--------234------5--
@@ -484,7 +484,7 @@ public class TaskRunnerFunc_nReps_Test extends UnitTestBase_TaskRunner {
 
         // Used symbols are explained at the beginning of this class
         // ...........................................................
-        // engine_____  --S--------\T-------i--
+        // engine       --S--------\T-------i--
         // interval: 1  ------------3----------
         // interval: 3  --\--------\--------\--
         //              --1--------2AB------3--
