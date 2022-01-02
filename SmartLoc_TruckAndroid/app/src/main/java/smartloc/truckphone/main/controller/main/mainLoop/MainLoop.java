@@ -168,19 +168,19 @@ public class MainLoop extends TaskRunner<Void> {
 
         // RELEASE PACKETS WAITING FOR POSITION IN SCHEDULER-POSITIONED-WAITING-ROOM
         // ...........................................................................
-        // This task's sole purpose is to repeat once LocTracker.releasePacketsWaitingForPosition
-        // in case for any reason LocReceiver failed to call LocTracker.releasePacketsWaitingForPosition
+        // This task's sole purpose is to call once LocTracker.releasePacketsWaitingForPosition
+        // in the case when for any reason LocReceiver failed to call LocTracker.releasePacketsWaitingForPosition
         // (via TaskRunner.runAllTasks) after ELocTask.RELEASE_PACKETS_WAITING_FOR_POSITION was activated.
-        // This task speeds-up LocReceiver and asynchronously waits for it to call
-        // LocTracker.releasePacketsWaitingForPosition. This being asynchronous is the reason
-        // for us to make sure we never wait indefinitely for the call. To avoid it here we
+        // RELEASE_PACKETS_WAITING_FOR_POSITION speeds-up LocReceiver and asynchronously waits for
+        // it to call LocTracker.releasePacketsWaitingForPosition. This being asynchronous is the
+        // reason for us to make sure we never wait indefinitely for the call. To avoid it here we
         // create single-run task which will fire in case timeout expired and this way by force
         // will release packets waiting (in vain) for new location (they will go with null location).
         // Therefore its interval must be longer than LocTracker ELocTask.RELEASE_PACKETS_WAITING_FOR_POSITION
         // whose interval is config.INTERVAL_TRACKING_IMMEDIATE
         addSingleRunTask(
                 EMainTask.RELEASE_PACKETS_IF_TIMEOUT_EXPIRED,
-                config.TIMEOUT_WAIT_FOR_LOCATION,
+                config.TIMEOUT_RELEASE_PACKETS_WITH_LOCATION,
                 SchedulerPositionedWaitingRoom.class,
                 this::releasePacketsIfTimeout,
                 false);

@@ -55,21 +55,21 @@ public class Config {
     public final long INTERVAL_SLOW_DOWN_CHECK_REQS = ONE_MINUTE * 2;
 
     public final long INTERVAL_CHECK_SERVER = ONE_MINUTE;
+    public final long INTERVAL_CHECK_TRACKING = ONE_MINUTE;
     public final long INTERVAL_AUTHENTICATION = ONE_SECOND * 5;
 
-    public final long INTERVAL_CHECK_TRACKING = ONE_MINUTE;
+    public final long INTERVAL_TRY_SEND_NOW = ONE_MINUTE;
     public final long INTERVAL_TRY_START_TRACKING = ONE_MINUTE;
     public final long INTERVAL_AUTOSTART_TRACKING = ONE_MINUTE;
-    public /*final*/ long TIMEOUT_SLOW_DOWN_TRACKING = ONE_MINUTE;
-    public /*final*/ long TIMEOUT_WAIT_FOR_LOCATION = ONE_SECOND * 30; // see comment in MainLoop where we create task RELEASE_PACKETS_IF_TIMEOUT_EXPIRED
-
-    public final long INTERVAL_TRY_SEND_NOW = ONE_MINUTE;
     public final long INTERVAL_TRY_SEND_ROUTE_VIA_NETWORK = ONE_HOUR * 6;
     public final long INTERVAL_CHECK_OLD_PACKETS = ONE_HOUR;
     public final long INTERVAL_SEND_OLD_PACKETS_NOW = ONE_MINUTE * 10;
 
     public final long INTERVAL_REMINDER = ONE_HOUR;
     public final long INTERVAL_DELETE_OLD_MSGS = ONE_HOUR;
+
+    // TODO 9: properly define 19:00 hrs time for TIME_DEL_OLD_MSGS
+    //public final LocalDateTime TIME_DEL_OLD_MSGS		= 19:00 hrs;
 
 
     // ORDERS
@@ -79,20 +79,15 @@ public class Config {
 
     // TRACKING
     // ........................................................................
-    public /*final*/ long INTERVAL_TRACKING_IMMEDIATE = ONE_SECOND / 4;         // immediate location read - e.g. event_report
     public /*final*/ long INTERVAL_TRACKING_FAST = ONE_MINUTE;                  // e.g. geofencing
     public /*final*/ long INTERVAL_TRACKING_SLOW = ONE_MINUTE * 15;             // default - location save
+    public /*final*/ long INTERVAL_RELEASE_PACKETS_WITH_LOCATION = ONE_SECOND;
 
-    public /*final*/ long TRACK_WAIT_FOR_FRESH_LOC_TIMEOUT = ONE_MINUTE * 5;
+    public /*final*/ long TIMEOUT_SLOW_DOWN_TRACKING = ONE_MINUTE;
+    public /*final*/ long TIMEOUT_RELEASE_PACKETS_WITH_LOCATION = ONE_SECOND * 30; // see comment in MainLoop where we create task RELEASE_PACKETS_IF_TIMEOUT_EXPIRED
+
     public /*final*/ long MAX_AGE_LAST_LOC = ONE_MINUTE * 5;
-
     public /*final*/ int MIN_DISTANCE_CHANGE_M = 10;
-    // TODO test-cleanup: usunąc po testach
-//    public final int MIN_DISTANCE_CHANGE_M = 0;
-
-
-    // TODO 9: properly define 19:00 hrs time for TIME_DEL_OLD_MSGS
-    //public final LocalDateTime TIME_DEL_OLD_MSGS		= 19:00 hrs;
 
 
     /**

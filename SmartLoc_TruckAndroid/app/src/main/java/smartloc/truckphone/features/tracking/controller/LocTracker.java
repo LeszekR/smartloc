@@ -116,7 +116,7 @@ public class LocTracker extends TaskRunner<Location> {
 
         addSingleRunTask(
                 ELocTask.RELEASE_PACKETS_WAITING_FOR_POSITION,
-                config.TIMEOUT_WAIT_FOR_LOCATION,
+                config.INTERVAL_RELEASE_PACKETS_WITH_LOCATION,
                 SchedulerPositionedWaitingRoom.class,
                 this::releaseWaitingPackets,
                 false);
@@ -212,7 +212,7 @@ public class LocTracker extends TaskRunner<Location> {
      * </ul>
      * <p><br>
      * <tt>MainLoop.RELEASE_PACKETS_IF_TIMEOUT_EXPIRED</tt> will
-     * <br>1. wait for {@link Config#TIMEOUT_WAIT_FOR_LOCATION}
+     * <br>1. wait for {@link Config#TIMEOUT_RELEASE_PACKETS_WITH_LOCATION}
      * <br>2. if by the time the timeout expired it has not been disabled then it calls once
      * <tt>LocTracker.RELEASE_PACKETS_WAITING_FOR_POSITION.callback</tt>
      * <br>3. now all packets waiting for location get released - either with last location (if fresh
@@ -221,6 +221,14 @@ public class LocTracker extends TaskRunner<Location> {
      * {@link LocTracker#releaseWaitingPackets()} fails to do so for any reason.
      */
     public void releasePacketsWaitingForPosition() {
+
+        // We have fresh location. We:
+        // - use it and do not speed-up LocTracker (to save resources).
+        // - turn off MainLoop.RELEASE_PACKETS_IF_TIMEOUT_EXPIRED()
+        if (locReceiver.getLastGoodLocation() != null) {
+            runTask(ELocTask.RELEASE_PACKETS_WAITING_FOR_POSITION, locReceiver.getLastGoodLocation());
+            mainLoop.disableTask(RELEASE_PACKETS_IF_TIMEOUT_EXPIRED);
+        }
 
         // No fresh location but we can get one.
         // 1. We activate task RELEASE_PACKETS_WAITING_FOR_POSITION
@@ -233,17 +241,9 @@ public class LocTracker extends TaskRunner<Location> {
         //    we guarantee MainLoop will repeat call to releasePacketsWaitingForPosition after timeout.
         //    If location comes before timeout then MainLoop.RELEASE_PACKETS_IF_TIMEOUT_EXPIRED
         //    will be turned off in repeatReleaseIfTimeout(false) - see the following code.
-        if (locReceiver.isLocatingAvailable(checkProblems())) {
+        else if (locReceiver.isLocatingAvailable(checkProblems())) {
             enableTaskSingleRun(ELocTask.RELEASE_PACKETS_WAITING_FOR_POSITION, false, false);
             mainLoop.enableTaskSingleRun(RELEASE_PACKETS_IF_TIMEOUT_EXPIRED, false, false);
-        }
-
-        // We have fresh location. We:
-        // - use it and do not speed-up LocTracker (to save resources).
-        // - turn off MainLoop.RELEASE_PACKETS_IF_TIMEOUT_EXPIRED()
-        else if (locReceiver.getLastGoodLocation() != null) {
-            runTask(ELocTask.RELEASE_PACKETS_WAITING_FOR_POSITION, locReceiver.getLastGoodLocation());
-            mainLoop.disableTask(RELEASE_PACKETS_IF_TIMEOUT_EXPIRED);
         }
 
         // No fresh location and we can't get one at the moment, we have waited full timeout

@@ -24,6 +24,11 @@ import static smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils.jus
 public class LocTracker_ReleasePacketsWaitingForPosition_Test extends InstrTestBase_LocTracker {
 
     // TU PRZERWAŁEM
+    // TODO 0 PRIORITY: learn about threading, locationRequest with PendingIntent (for release packets)
+    //  https://developer.android.com/reference/java/util/concurrent/Executor
+    //  https://developer.android.com/reference/android/location/LocationRequest
+
+    // TU PRZERWAŁEM
     // use:
     // http://robolectric.org/extending/
     // https://www.vogella.com/tutorials/Robolectric/article.html
@@ -38,14 +43,14 @@ public class LocTracker_ReleasePacketsWaitingForPosition_Test extends InstrTestB
     public void d02_with_hasPacketsWaitingPosition_andRELEASEPACKETSWAITING_isActive__doesntDeactivateIt() {
 
         // ...........................................................
-        // engine_____    --S----\----\---------
+        // engine_____    --S----\----\----\----
         // savePositions  ----------------------
-        // releasePackets --1----\----\---------
-        //                --1------------2------
+        // releasePackets --0----\----\----\----
+        //                --1----------------2--
 
         timeoutMs_A =
                 /* 1 */ timeRestartLocManager + delayInstant + timeRunTasks + timeRestartLocManager
-                /* 2 */ + intervalReleasePack * 2 + intervalReleasePack / 2;
+                /* 2 */ + intervalReleasePack * 3 + intervalReleasePack / 2;
 
         InstrTestUtils.prepTask(fConfig, false, 0, savePositions);
         InstrTestUtils.prepTask(fConfig, false, 0, 0, releasePackets);
@@ -53,8 +58,12 @@ public class LocTracker_ReleasePacketsWaitingForPosition_Test extends InstrTestB
 
 
         // WITH
+        // - no fresh location
+        // - no problems for tracking - LocationManager should deliver good location
         // - SchedulerPositionedWaitingRoom receiving new packet waiting for position before
         //   LocTracker task RELEASE_PACKETS_WAITING_FOR_POSITION finished running
+        doReturn(null).when(locReceiverSpy).getLastGoodLocation();
+        doReturn(null).when(appStateSpy).checkForTracking();
         doReturn(false).when(waitingRoomSpy).hasSuccess(ELocTask.RELEASE_PACKETS_WAITING_FOR_POSITION);
 
         // WHEN
@@ -62,13 +71,12 @@ public class LocTracker_ReleasePacketsWaitingForPosition_Test extends InstrTestB
         waitingThread_A = justStartWaiting(timeoutMs_A, waitInterval);
         locTrackerSpy.releasePacketsWaitingForPosition();
 
-        // TU PRZERWAŁEM: test fails
-
         // THEN
         // - LocTracker task RELEASE_PACKETS_WAITING_FOR_POSITION remains enabled
         joinWaitingThread(waitingThread_A);
         assertTrue(releasePackets.isActive());
-        verify(waitingRoomSpy, times(3)).sendAllPackets(any());
+        nReleasePack = 3;
+        verify(waitingRoomSpy, times(nReleasePack)).sendAllPackets(any());
     }
 
     @Test

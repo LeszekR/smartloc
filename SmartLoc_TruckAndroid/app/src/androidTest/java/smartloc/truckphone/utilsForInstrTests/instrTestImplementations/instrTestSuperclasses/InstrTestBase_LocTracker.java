@@ -62,9 +62,8 @@ public class InstrTestBase_LocTracker extends InstrTestBase {
     protected LoopTask releasePackets;
 
     protected int delayInstant;
-    protected int intervalSavePosFast, intervalSavePosSlow, intervalReleasePack, intervalTrackingImmed;
-    protected int timeRestartLocManager, /*timeRestartEngine,*/
-            timeRunTasks;
+    protected int intervalSavePosFast, intervalSavePosSlow, intervalReleasePack;
+    protected int timeRestartLocManager, timeRunTasks;
 
     protected WaitingThread waitingThread_A, waitingThread_B, waitingThread_C, waitingThread_D;
     protected int timeoutMs_A, timeoutMs_B, timeoutMs_C, timeoutMs_D, waitInterval;
@@ -103,8 +102,7 @@ public class InstrTestBase_LocTracker extends InstrTestBase {
         // set all test time-intervals
         intervalSavePosSlow = (int) fConfig.INTERVAL_TRACKING_SLOW;
         intervalSavePosFast = (int) fConfig.INTERVAL_TRACKING_FAST;
-        intervalReleasePack = (int) fConfig.TIMEOUT_WAIT_FOR_LOCATION;
-        intervalTrackingImmed = (int) fConfig.INTERVAL_TRACKING_IMMEDIATE;
+        intervalReleasePack = (int) fConfig.INTERVAL_RELEASE_PACKETS_WITH_LOCATION;
 
         delayInstant = (int) fConfig.DELAY_INSTANT_RUN_ONCE;
         timeRestartLocManager = 8;
