@@ -17,6 +17,7 @@ import dagger.Module;
 import dagger.Provides;
 import smartloc.truckphone.features.geofencing.model.GeofStorage;
 import smartloc.truckphone.features.messages.model.MessagesStorage;
+import smartloc.truckphone.features.miscServerRequests.controller.ServerCommandExecutor;
 import smartloc.truckphone.features.orders.model.OrdersStorage;
 import smartloc.truckphone.features.tracking.controller.ILocationManagerWrapper;
 import smartloc.truckphone.features.tracking.controller.LocActivator;
@@ -52,6 +53,8 @@ import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.schedul
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerPositionedWaitingRoom;
 import smartloc.truckphone.netGsmComm.model.SendStorage;
 import smartloc.truckphone.netGsmComm.model.packet.PacketToServerUtil;
+import smartloc.truckphone.netGsmComm.model.packetFromServerHandlers.PacketFromServerHandlerBox;
+import smartloc.truckphone.netGsmComm.model.packetToServerHandlers.PacketToServerHandlerBox;
 import smartloc.truckphone.netGsmComm.model.packetToServerHandlers.PacketToServerHandler_Activate;
 import smartloc.truckphone.netGsmComm.model.packetToServerHandlers.PacketToServerHandler_PositionReport;
 import smartloc.truckphone.testTools.DebugSettings;
@@ -289,6 +292,17 @@ public class AppModule {
             @NonNull PacketToServerHandler_Activate packetToServerHandler_Activate,
             @NonNull PacketToServerHandler_PositionReport packetToServerHandler_PositionReport) {
         return new SchedulerMailbox(schedulerOutbox, packetToServerHandler_Activate, packetToServerHandler_PositionReport);
+    }
+
+    @Singleton
+    @Provides
+    public SchedulerPositioned provideSchedulerPositioned(
+            @NonNull LocTracker locTracker,
+            @NonNull SchedulerPositionedWaitingRoom waitingRoom,
+            @NonNull PacketToServerHandlerBox packetToServerHandlerBox,
+            @NonNull PacketFromServerHandlerBox packetFromServerHandlerBox,
+            @NonNull ServerCommandExecutor serverCommandExecutor) {
+        return new SchedulerPositioned(locTracker, waitingRoom, packetToServerHandlerBox, packetFromServerHandlerBox, serverCommandExecutor);
     }
 
     @Singleton

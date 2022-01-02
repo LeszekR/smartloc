@@ -2,7 +2,6 @@ package smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.schedu
 
 import android.graphics.Bitmap;
 
-import javax.inject.Inject;
 import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
@@ -83,7 +82,6 @@ public class SchedulerPositioned {
 
     // CONSTRUCTOR
     // ==============================================================================================
-    @Inject
     public SchedulerPositioned(
             @NonNull LocTracker locTracker,
             @NonNull SchedulerPositionedWaitingRoom waitingRoom,

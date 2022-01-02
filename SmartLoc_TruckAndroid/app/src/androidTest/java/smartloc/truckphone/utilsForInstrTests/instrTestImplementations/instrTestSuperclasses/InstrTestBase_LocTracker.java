@@ -7,9 +7,11 @@ import smartloc.truckphone.features.tracking.controller.ILocationManagerWrapper;
 import smartloc.truckphone.features.tracking.controller.locReceiver.LocReceiver;
 import smartloc.truckphone.features.tracking.controller.locReceiver.LocReceiverGps;
 import smartloc.truckphone.features.tracking.controller.locReceiver.LocReceiverNet;
+import smartloc.truckphone.features.tracking.model.PositionFactory;
 import smartloc.truckphone.globals.components.taskRunner.LoopTask;
 import smartloc.truckphone.info.infoForPhoneUser.controller.Info;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerMailbox;
+import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerPositioned;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerPositionedWaitingRoom;
 import smartloc.truckphone.netGsmComm.model.packet.PacketToServerFactory;
 import smartloc.truckphone.netGsmComm.model.packetToServerHandlers.PacketToServerHandlerBox;
@@ -42,9 +44,12 @@ import static smartloc.truckphone.utilsForInstrTests.instrTestTools.InstrTestUti
  */
 public class InstrTestBase_LocTracker extends InstrTestBase {
 
+    // REAL
+    protected PositionFactory positionFactory;
     protected PacketToServerFactory packetToServerFactory;
     protected PacketToServerHandlerBox packetToServerHandlerBox;
 
+    // MOCKS
     protected ILocationManagerWrapper locationManagerSpy;
     protected InstrTestLocationManager instrTestLocationManagerSpy;
 
@@ -56,6 +61,7 @@ public class InstrTestBase_LocTracker extends InstrTestBase {
     protected LocReceiverNet locReceiverNetSpy;
     protected LocReceiverGps locReceiverGpsSpy;
     protected SchedulerMailbox schedulerMailboxSpy;
+    protected SchedulerPositioned schedulerPositionedSpy;
     protected SchedulerPositionedWaitingRoom waitingRoomSpy;
 
     protected LoopTask savePositions;
@@ -90,7 +96,9 @@ public class InstrTestBase_LocTracker extends InstrTestBase {
         locReceiverGpsSpy = appGraph.locReceiverGps();
         locReceiverNetSpy = appGraph.locReceiverNet();
         schedulerMailboxSpy = appGraph.schedulerMailbox();
+        schedulerPositionedSpy = appGraph.schedulerPositioned();
         waitingRoomSpy = appGraph.schedulerPositionWaitingRoom();
+        positionFactory = appGraph.positionFactory();
 
         savePositions = locTrackerSpy.getTask(ELocTask.SAVE_POSITION);
         releasePackets = locTrackerSpy.getTask(ELocTask.RELEASE_PACKETS_WAITING_FOR_POSITION);

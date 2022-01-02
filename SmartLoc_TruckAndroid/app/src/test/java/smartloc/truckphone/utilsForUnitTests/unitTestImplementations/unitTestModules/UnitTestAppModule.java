@@ -14,6 +14,7 @@ import androidx.annotation.NonNull;
 import dagger.Provides;
 import smartloc.truckphone.features.geofencing.model.GeofStorage;
 import smartloc.truckphone.features.messages.model.MessagesStorage;
+import smartloc.truckphone.features.miscServerRequests.controller.ServerCommandExecutor;
 import smartloc.truckphone.features.orders.model.OrdersStorage;
 import smartloc.truckphone.features.tracking.controller.ILocationManagerWrapper;
 import smartloc.truckphone.features.tracking.controller.LocActivator;
@@ -48,7 +49,11 @@ import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.schedul
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerPositioned;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerPositionedWaitingRoom;
 import smartloc.truckphone.netGsmComm.model.SendStorage;
+import smartloc.truckphone.netGsmComm.model.packet.EPacketFromServer;
 import smartloc.truckphone.netGsmComm.model.packet.PacketToServerUtil;
+import smartloc.truckphone.netGsmComm.model.packetFromServerHandlers.PacketFromServerHandlerBox;
+import smartloc.truckphone.netGsmComm.model.packetFromServerHandlers.PacketFromServerHandler_Message;
+import smartloc.truckphone.netGsmComm.model.packetToServerHandlers.PacketToServerHandlerBox;
 import smartloc.truckphone.netGsmComm.model.packetToServerHandlers.PacketToServerHandler_Activate;
 import smartloc.truckphone.netGsmComm.model.packetToServerHandlers.PacketToServerHandler_PositionReport;
 import smartloc.truckphone.testTools.DebugSettings;
@@ -280,6 +285,26 @@ public class UnitTestAppModule extends AppModule {
             @NonNull PacketToServerHandler_PositionReport packetToServerHandler_PositionReport) {
 
         return spy(new SchedulerMailbox(schedulerOutbox, packetToServerHandler_Activate, packetToServerHandler_PositionReport));
+    }
+
+    @Override
+    @Singleton
+    @Provides
+    public SchedulerPositioned provideSchedulerPositioned(
+            @NonNull LocTracker locTracker,
+            @NonNull SchedulerPositionedWaitingRoom waitingRoom,
+            @NonNull PacketToServerHandlerBox packetToServerHandlerBox,
+            @NonNull PacketFromServerHandlerBox packetFromServerHandlerBox,
+            @NonNull ServerCommandExecutor serverCommandExecutor) {
+
+        final SchedulerPositioned schedulerPositionedSpy = spy(new SchedulerPositioned(locTracker, waitingRoom, packetToServerHandlerBox, packetFromServerHandlerBox, serverCommandExecutor));
+
+        // circular dependencies
+        ((PacketFromServerHandler_Message) packetFromServerHandlerBox
+                .getHandlerFromServer(EPacketFromServer.MESSAGE)).setSchedulerPositioned(schedulerPositionedSpy);
+        serverCommandExecutor.setSchedulerPositioned(schedulerPositionedSpy);
+
+        return schedulerPositionedSpy;
     }
 
     @Override
