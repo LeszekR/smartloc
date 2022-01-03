@@ -2,6 +2,9 @@ package smartloc.truckphone.globals.configuration;
 
 import javax.inject.Singleton;
 
+import smartloc.truckphone.exceptions.EProdException;
+import smartloc.truckphone.exceptions.MException;
+
 
 /**
  * Klasa konfiguracyjna aplikacji Smartloc.
@@ -14,8 +17,11 @@ import javax.inject.Singleton;
 @Singleton
 public class Config {
 
+    private final String TAG = getClass().getSimpleName() + "@" + this.hashCode();
 
     public Config() {
+        if (INTERVAL_TRACKING_FAST < 1000)
+            throw MException.get(EProdException.TRACKING_TOO_FAST, TAG);
     }
 
 
@@ -88,7 +94,7 @@ public class Config {
 
     public /*final*/ long MAX_AGE_LAST_LOC = ONE_MINUTE * 5;
     public /*final*/ int MIN_DISTANCE_CHANGE_M = 10;
-    public /*final*/ int MIN_LOCATION_ACCURACY = 40;
+    public /*final*/ float MIN_LOCATION_ACCURACY = 40f;
 
 
     /**
