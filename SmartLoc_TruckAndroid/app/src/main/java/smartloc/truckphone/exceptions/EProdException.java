@@ -8,6 +8,7 @@ public enum EProdException implements IException {
     DIALOG_BUTTON_YES_NOT_DEFINED("DialogParams must receive at least caption for button YES (listener is optional)"),
 
     FAILED_TO_READ_ASK_TRACKING_MESSAGE_IDS("Failed to read message ids in Dialogs.repeatAskEnableTracking()"),
+    TRACKING_TOO_FAST("To short tracking interval - LocationManager fastest interval is 1 second"),
 
     UNIMPLEMENTED_METHOD("This method has not been implemented"),
     SWITCH_MISSING_CASE("Switch case missing"),

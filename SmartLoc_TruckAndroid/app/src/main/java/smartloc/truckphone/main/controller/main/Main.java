@@ -452,7 +452,6 @@ public class Main extends Application implements Application.ActivityLifecycleCa
 
     public void exitWithLocationSave() {
         eventReport.sendEventPosition(EEventReport.APP_STOP);
-        locActivator.disableTracking();
 
         // Give EventReport a chance to get location and report app-kill.
         WaitingThread waitingThread = WaitingUtils.justStartWaiting((int) (config.INTERVAL_CHECK_REQUIREMENTS_FAST * 2));
@@ -462,6 +461,10 @@ public class Main extends Application implements Application.ActivityLifecycleCa
     }
 
     public void exitNoLocationSave() {
+        // TODO 2: wait for Sender to try send and receive response from server - otherwise if
+        //  packets are not delivered then they will NOT return to packets-to-send in storage and
+        //  will be lost
+
         locActivator.disableTracking();
 
         // Clean up dialog queue and last seen dialog - they are kept in storage for the app to

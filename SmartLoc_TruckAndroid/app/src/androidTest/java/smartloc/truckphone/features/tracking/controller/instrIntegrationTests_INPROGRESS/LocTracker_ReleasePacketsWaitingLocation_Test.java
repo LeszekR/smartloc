@@ -21,10 +21,6 @@ public class LocTracker_ReleasePacketsWaitingLocation_Test extends InstrTestBase
         throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
     }
 
-    @Test
-    public void d04_with_locatingAvailable__sendsPacketsWithNewLocation_afterMax2sec() {
-        throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
-    }
 
     @Test
     public void d06_with_locatingAvailable_andLocReceiverNeverCallsOnLocationChanged___sendsPacketsWithTimestampOnly_afterMax2sec_triggeredByMainLoopRELEASEPACKETSIFTIMEOUTEXPIRED() {
@@ -39,10 +35,6 @@ public class LocTracker_ReleasePacketsWaitingLocation_Test extends InstrTestBase
         throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
     }
 
-    @Test
-    public void f10_with_locatingUnavailable_andHasFreshLocation__sendsPacketsWithTheLocation_immediately() {
-        throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
-    }
 
     @Test
     public void f12_with_locatingUnavailable_andNoFreshLocation__sendsPacketsWithTimestampOnly_immediately_andShowsDialogRestoreTracking() {

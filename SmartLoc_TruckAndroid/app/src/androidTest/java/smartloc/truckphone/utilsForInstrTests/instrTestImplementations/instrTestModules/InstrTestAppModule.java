@@ -110,17 +110,17 @@ public class InstrTestAppModule extends AppModule {
                                        @NonNull Sender sender,
                                        @NonNull Util util) {
 
-        InstrTestMainLoop mainLoop = Mockito.spy(new InstrTestMainLoop(
+        InstrTestMainLoop mainLoopSpy = Mockito.spy(new InstrTestMainLoop(
                 config, utilsTime, appState, mainStorage, mainLoopEngine, locTracker, locActivator,
                 info, reminders, waitingRoom, sender, util));
 
-        mainLoopEngine.setListener(mainLoop);
-        locTracker.setMainLoop(mainLoop);
-        locActivator.setMainLoop(mainLoop);
-        reminders.setMainLoop(mainLoop);
-        mainLoop.createTasks();
+        mainLoopEngine.setListener(mainLoopSpy);
+        locTracker.setMainLoop(mainLoopSpy);
+        locActivator.setMainLoop(mainLoopSpy);
+        reminders.setMainLoop(mainLoopSpy);
+        mainLoopSpy.createTasks();
 
-        return mainLoop;
+        return mainLoopSpy;
     }
 
     @Override

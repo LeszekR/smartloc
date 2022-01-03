@@ -105,7 +105,7 @@ public class InstrTestBase_LocTracker extends InstrTestBase {
         positionFactory = appGraph.positionFactory();
 
         savePositions = locTrackerSpy.getTask(ELocTask.SAVE_POSITION);
-        releasePackets = locTrackerSpy.getTask(ELocTask.RELEASE_PACKETS_WAITING_FOR_POSITION);
+        releasePackets = locTrackerSpy.getTask(ELocTask.RELEASE_PACKETS_WITH_POSITION);
 
         // prepare app state
         prepTask(fConfig, false, 0, savePositions);
