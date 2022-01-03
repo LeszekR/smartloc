@@ -88,6 +88,7 @@ public class Config {
 
     public /*final*/ long MAX_AGE_LAST_LOC = ONE_MINUTE * 5;
     public /*final*/ int MIN_DISTANCE_CHANGE_M = 10;
+    public /*final*/ int MIN_LOCATION_ACCURACY = 40;
 
 
     /**

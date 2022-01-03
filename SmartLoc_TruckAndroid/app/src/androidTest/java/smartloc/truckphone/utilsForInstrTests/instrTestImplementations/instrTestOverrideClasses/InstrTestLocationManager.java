@@ -64,7 +64,8 @@ public class InstrTestLocationManager implements ILocationManagerWrapper {
     public final double mockLat = 52.0;
     public final double mockLon = 18.0;
     public final long mockTime = 500L;
-    public final Location mockLocation = makeLocationGps(mockLat, mockLon, mockTime);
+    public final float mockAccuracy = 1f;  // keep it lower than Config.MIN_LOCATION_ACCURACY for tests
+    public final Location mockLocation = makeLocationGps(mockLat, mockLon, mockTime, mockAccuracy);
 
     private double latSimulated, lonSimulated, latIncrement, lonIncrement;
     private long timeSimulated;
@@ -248,6 +249,7 @@ public class InstrTestLocationManager implements ILocationManagerWrapper {
         location.setLatitude(latSimulated);
         location.setLongitude(lonSimulated);
         location.setTime(System.currentTimeMillis());
+        location.setAccuracy(mockAccuracy);
 
         return location;
     }

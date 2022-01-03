@@ -285,12 +285,14 @@ public class InstrTestUtils {
     }
 
     @NotNull
-    public static Location makeLocationGps(double lat, double lon, long time) {
+    public static Location makeLocationGps(double lat, double lon, long time, @Nullable Float accuracy) {
         Location location = new Location(LocationManager.GPS_PROVIDER);
         location.setLatitude(lat);
         location.setLongitude(lon);
         location.setTime(time);
-        location.setAccuracy(5.0f);
+        if (accuracy != null)
+        location.setAccuracy(accuracy);
+
 //        location.setAltitude(0.0);
 //        location.setSpeed(50.0f);
 //        location.setBearing(0.0f);
@@ -299,13 +301,6 @@ public class InstrTestUtils {
         if (minVersion_JELLY_BEAN())
             location.setElapsedRealtimeNanos(SystemClock.elapsedRealtimeNanos());
 
-        return location;
-    }
-
-    @NotNull
-    public static Location makeLocationGps(double lat, double lon, long time, float accuracy) {
-        Location location = makeLocationGps(lat, lon, time);
-        location.setAccuracy(accuracy);
         return location;
     }
 

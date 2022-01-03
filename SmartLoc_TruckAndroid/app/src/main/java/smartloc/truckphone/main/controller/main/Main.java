@@ -462,6 +462,7 @@ public class Main extends Application implements Application.ActivityLifecycleCa
     }
 
     public void exitNoLocationSave() {
+        locActivator.disableTracking();
 
         // Clean up dialog queue and last seen dialog - they are kept in storage for the app to
         // restore them whey OS kills the app (or the user closes it from recent - what does not

@@ -92,6 +92,7 @@ public class LocActivator {
     }
 
     public void disableTracking() {
+        locTracker.releaseWaitingPacketsOnTrackingStop();
         locTracker.stop();
         locStorage.setTrackingEnabled(false);
         mainLoop.enableTaskSingleRun(EMainTask.AUTOSTART_TRACKING, false, false);

@@ -29,6 +29,7 @@ import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.schedul
 import smartloc.truckphone.netGsmComm.model.packet.PacketToServer;
 import smartloc.truckphone.testTools.MyLog;
 
+import static smartloc.truckphone.features.tracking.controller.ELocTask.RELEASE_PACKETS_WAITING_FOR_POSITION;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.Info.EShowAskEnableTracking.DIALOG_ALWAYS;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.Info.EShowAskEnableTracking.DIALOG_NEVER;
 import static smartloc.truckphone.main.controller.main.mainLoop.EMainTask.RELEASE_PACKETS_IF_TIMEOUT_EXPIRED;
@@ -67,6 +68,8 @@ public class LocTracker extends TaskRunner<Location> {
 
     @Setter
     private MainLoop mainLoop;
+
+    final int N_REPS_RELEASE_PACKETS = 5;
 
     // protected for tests only - must be accessible in TestLocTracker
     protected Info.EShowAskEnableTracking showProblemsDialog = DIALOG_NEVER;
@@ -115,11 +118,12 @@ public class LocTracker extends TaskRunner<Location> {
                 this::saveNewPosition,
                 false);
 
-        addSingleRunTask(
-                ELocTask.RELEASE_PACKETS_WAITING_FOR_POSITION,
+        addRepsLimitedTask(
+                RELEASE_PACKETS_WAITING_FOR_POSITION,
                 config.INTERVAL_RELEASE_PACKETS_WITH_LOCATION,
                 SchedulerPositionedWaitingRoom.class,
-                this::releaseWaitingPackets,
+                this::releaseWaitingPacketsTaskCallback,
+                N_REPS_RELEASE_PACKETS,
                 false);
     }
 
@@ -173,13 +177,32 @@ public class LocTracker extends TaskRunner<Location> {
      * Makes <tt>{@link SchedulerPositionedWaitingRoom}</tt> release all <tt>{@link smartloc.truckphone.netGsmComm.model.packet.PacketToServer}s</tt>
      * waiting for <tt>{@link Position}</tt> with currently best obtainable <tt>Location</tt> .
      */
-    protected void releaseWaitingPackets() {
-        // The following line must NOT be moved to LocTracker since this method
-        // is called asynchronously as callback to onLocationChanged from LocReceiver.
-        // We can stop waiting for location only after releasing packets, what happens here and
-        // is not controlled by LocTracker.
+    protected void releaseWaitingPacketsTaskCallback() {
+        boolean doRelease = input == null
+                || getTask(RELEASE_PACKETS_IF_TIMEOUT_EXPIRED).getNReps() == 1
+                || !input.hasAccuracy()
+                || input.getAccuracy() <= config.MIN_LOCATION_ACCURACY;
+
+        if (doRelease)
+            sendWaitingPackets(input);
+    }
+
+    /**
+     * Only to be called on LocTracker stop - to release any packets waiting for location.
+     * Must be done at this moment, because otherwise when LocTracker is started after some time
+     * the task {@link ELocTask#RELEASE_PACKETS_WAITING_FOR_POSITION} would be active and would
+     * run on {@link LocTracker#startTaskLoop(ProblemArr)} what would result in sending
+     * location-sensitive packets with possibly huge delay and with completely wrong location.
+     */
+    protected void releaseWaitingPacketsOnTrackingStop() {
+        // if the last location is not good - null-location will be provided by LocReceiver
+        sendWaitingPackets(locReceiver.getLastGoodLocation());
+        disableTask(RELEASE_PACKETS_IF_TIMEOUT_EXPIRED);
+    }
+
+    private void sendWaitingPackets(@Nullable Location location) {
         mainLoop.disableTask(RELEASE_PACKETS_IF_TIMEOUT_EXPIRED);
-        waitingRoom.sendAllPackets(input);
+        waitingRoom.sendAllPackets(location);
     }
 
 
@@ -220,7 +243,7 @@ public class LocTracker extends TaskRunner<Location> {
      * <br>3. now all packets waiting for location get released - either with last location (if fresh
      * enough can be provided by {@link LocReceiver}) or with null location.
      * <br>This is a safety-valve for cases when <tt>LocReceiver</tt>, who should call
-     * {@link LocTracker#releaseWaitingPackets()} fails to do so for any reason.
+     * {@link LocTracker#releaseWaitingPacketsTaskCallback()} fails to do so for any reason.
      */
     public void releasePacketsWaitingForPosition() {
 
@@ -236,7 +259,7 @@ public class LocTracker extends TaskRunner<Location> {
         //    If location comes before timeout then MainLoop.RELEASE_PACKETS_IF_TIMEOUT_EXPIRED
         //    will be turned off in repeatReleaseIfTimeout(false) - see the following code.
         if (locReceiver.isLocatingAvailable(checkProblems())) {
-            enableTaskSingleRun(ELocTask.RELEASE_PACKETS_WAITING_FOR_POSITION, false, false);
+            enableTaskRepsLimited(RELEASE_PACKETS_WAITING_FOR_POSITION, false, N_REPS_RELEASE_PACKETS, false);
             mainLoop.enableTaskSingleRun(RELEASE_PACKETS_IF_TIMEOUT_EXPIRED, false, false);
         }
 
@@ -244,7 +267,7 @@ public class LocTracker extends TaskRunner<Location> {
         // - use it and do not speed-up LocTracker (to save resources).
         // - turn off MainLoop.RELEASE_PACKETS_IF_TIMEOUT_EXPIRED()
         else if (locReceiver.getLastGoodLocation() != null) {
-            runTask(ELocTask.RELEASE_PACKETS_WAITING_FOR_POSITION, locReceiver.getLastGoodLocation());
+            runTask(RELEASE_PACKETS_WAITING_FOR_POSITION, locReceiver.getLastGoodLocation());
             mainLoop.disableTask(RELEASE_PACKETS_IF_TIMEOUT_EXPIRED);
         }
 
@@ -254,7 +277,7 @@ public class LocTracker extends TaskRunner<Location> {
         // - turn off MainLoop.RELEASE_PACKETS_IF_TIMEOUT_EXPIRED()
         // - show the user dialog demanding they fix location problems. (The dialog will only show
         else {
-            runTask(ELocTask.RELEASE_PACKETS_WAITING_FOR_POSITION, null);
+            runTask(RELEASE_PACKETS_WAITING_FOR_POSITION, null);
             mainLoop.disableTask(RELEASE_PACKETS_IF_TIMEOUT_EXPIRED);
             checkShowProblemsDialog();
         }
