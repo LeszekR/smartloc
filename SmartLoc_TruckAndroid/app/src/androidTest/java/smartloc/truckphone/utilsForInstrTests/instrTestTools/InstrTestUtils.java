@@ -284,6 +284,7 @@ public class InstrTestUtils {
             permissionGrant(permission);
     }
 
+    @NotNull
     public static Location makeLocationGps(double lat, double lon, long time) {
         Location location = new Location(LocationManager.GPS_PROVIDER);
         location.setLatitude(lat);
@@ -300,6 +301,22 @@ public class InstrTestUtils {
 
         return location;
     }
+
+    @NotNull
+    public static Location makeLocationGps(double lat, double lon, long time, float accuracy) {
+        Location location = makeLocationGps(lat, lon, time);
+        location.setAccuracy(accuracy);
+        return location;
+    }
+
+    @NotNull
+    public static String locationToString(Location location) {
+        String locString =  location.getLatitude() + "-" + location.getLongitude() + " " + location.getTime();
+        if (location.hasAccuracy())
+            locString += " " + location.getAccuracy();
+        return locString;
+    }
+
 
     public enum ProblemTextType {DIALOG, PROBLEM_LIST, NOTIF}
 

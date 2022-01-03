@@ -31,8 +31,13 @@ public class TaskRunnerStorage extends StorageBase {
         return makeStorageId(id, "_nReps");
     }
 
+    /**
+     * This class must be <tt>abstract</tt> even though it has no <tt>abstract</tt> methods to prevent
+     * its direct instantiation for any {@link TaskRunner}. If any two <tt>TaskRunners</tt> used its
+     * direct i
+     */
     private static String makeStorageId(@NotNull IELoopTask id, @NotNull String paramName){
-        return "task_" + id.name() + "_" + paramName;
+        return "task_" + id.getClass().getSimpleName() + "_" + id.name() + "_" + paramName;
     }
 
 

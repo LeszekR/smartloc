@@ -309,6 +309,7 @@ public class AppState {
     };
     private final EProblem[] REQUIREMENTS_TRACKING_NET = {
             PERMISSION_NET_OFF,
+            NETWORK_OFF,
             SIGNAL_LOST
     };
 

@@ -58,9 +58,9 @@ public class UnitTestAppState extends AppState {
 
         super(
                 telephonyManager, locationManager, wifiManager, connectivityManager, googleApiAvailability,
-                main, config, utilsTime,
-                mainStorage, reqsStorage, locStorage, sendStorage, messagesStorage, ordersStorage, geofStorage,
-                permissions, visibilityChecker, debugSettings);
+                main, config,
+                utilsTime, mainStorage, reqsStorage, locStorage, sendStorage, messagesStorage, ordersStorage,
+                geofStorage, permissions, visibilityChecker, debugSettings);
     }
 
     public void killProblemsAll() {

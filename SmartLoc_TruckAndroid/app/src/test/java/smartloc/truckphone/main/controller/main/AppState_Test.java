@@ -49,6 +49,7 @@ import smartloc.truckphone.globals.utils.UtilsTime;
 import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.truckphone.info.infoForPhoneUser.model.EServerStatus;
 import smartloc.truckphone.main.controller.main.mainLoop.EMainTask;
+import smartloc.truckphone.main.controller.main.mainLoop.MainLoop;
 import smartloc.truckphone.main.controller.requirements.EServerErr;
 import smartloc.truckphone.main.controller.requirements.Permissions;
 import smartloc.truckphone.main.model.MainStorage;
@@ -111,6 +112,7 @@ public class AppState_Test {
     private final GoogleApiAvailability googleApiAvailability = spy(GoogleApiAvailability.getInstance());
 
     private final Main main = getApplicationContext();
+    private final MainLoop mainLoop = main.appGraph.mainLoop();
     private final Config config = new Config();
     private final UtilsTime utilsTime = new UtilsTime();
 
@@ -145,9 +147,9 @@ public class AppState_Test {
 
         appState = new AppState(
                 telephonyManager, locationManagerSpy, wifiManagerSpy, connectivityManager, googleApiAvailability,
-                main, config, utilsTime,
-                mainStorage, reqsStorage, locStorage, sendStorage, messagesStorage, ordersStorage, geofStorage,
-                permissions, visibilityCheckerSpy, debugSettings);
+                main, config,
+                utilsTime, mainStorage, reqsStorage, locStorage, sendStorage, messagesStorage, ordersStorage,
+                geofStorage, permissions, visibilityCheckerSpy, debugSettings);
     }
 
 

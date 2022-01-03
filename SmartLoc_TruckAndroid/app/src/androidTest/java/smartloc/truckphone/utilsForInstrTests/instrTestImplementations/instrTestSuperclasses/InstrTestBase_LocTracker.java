@@ -1,6 +1,9 @@
 package smartloc.truckphone.utilsForInstrTests.instrTestImplementations.instrTestSuperclasses;
 
+import android.location.Location;
+
 import org.junit.Before;
+import org.mockito.ArgumentCaptor;
 
 import smartloc.truckphone.features.tracking.controller.ELocTask;
 import smartloc.truckphone.features.tracking.controller.ILocationManagerWrapper;
@@ -76,6 +79,8 @@ public class InstrTestBase_LocTracker extends InstrTestBase {
 
     protected int nSavePos, nReleasePack;
 
+    protected ArgumentCaptor<Location> acLocation = ArgumentCaptor.forClass(Location.class);
+
 
     @Override
     @Before
@@ -118,7 +123,7 @@ public class InstrTestBase_LocTracker extends InstrTestBase {
 
         // reset counters
         nSavePos = nReleasePack = 0;
-        reset(schedulerMailboxSpy, waitingRoomSpy);
+        reset(schedulerMailboxSpy, waitingRoomSpy, acLocation);
 
         // prepare
         enablePhoneGps();

@@ -39,7 +39,7 @@ import static smartloc.truckphone.globals.components.taskRunner.TaskRunnerStorag
 @NonNull
 public abstract class LoopTask {
 
-    public LoopTask(
+    LoopTask(
             @NotNull TaskRunnerStorage storage,
             @NotNull Config config,
             @NotNull IELoopTask id,
