@@ -283,6 +283,10 @@ public class LocTracker_ReleasePacketsWaitingForPosition_Test extends InstrTestB
     @Test
     public void j21_with_packetsWaiting_locatingNotAvailable_hasLastLoc__whenLocTrackerCreated__packetsReleaseImmediately_withLastLoc() {
 
+        // TU PRZERWAŁEM - PATRZ TO-DO PONIŻEJ
+        // TODO 0: refactor! packets waiting for location must be released immediately with null
+        //  location or last good location on LocTracker.stop() or app-kill.
+
 //        doNothing().when(mainLoopSpy).enableTaskSingleRun(eq(RELEASE_PACKETS_IF_TIMEOUT_EXPIRED), anyBoolean(), anyBoolean());
 //        doNothing().when(mainLoopSpy).disableTask(eq(RELEASE_PACKETS_IF_TIMEOUT_EXPIRED));
         doNothing().when(infoSpy).askTrackingUpdateStatus(anyInt(), anyInt(), any(ProblemArr.class), any(Info.EShowAskEnableTracking.class));

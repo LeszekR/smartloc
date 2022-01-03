@@ -20,7 +20,6 @@ import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.truckphone.main.controller.main.AppState;
 import smartloc.truckphone.main.controller.main.Main;
 import smartloc.truckphone.main.controller.main.VisibilityChecker;
-import smartloc.truckphone.main.controller.main.mainLoop.MainLoop;
 import smartloc.truckphone.main.controller.requirements.Permissions;
 import smartloc.truckphone.main.model.MainStorage;
 import smartloc.truckphone.main.model.ReqsStorage;
@@ -42,7 +41,6 @@ public class InstrTestAppState extends AppState {
                              @NotNull GoogleApiAvailability googleApiAvailability,
 
                              @NotNull Main main,
-                             @NotNull MainLoop mainLoop,
                              @NotNull Config config,
                              @NotNull UtilsTime utilsTime,
 

@@ -123,7 +123,8 @@ public class InstrTestBase_LocTracker extends InstrTestBase {
 
         // reset counters
         nSavePos = nReleasePack = 0;
-        reset(schedulerMailboxSpy, waitingRoomSpy, acLocation);
+        reset(schedulerMailboxSpy, waitingRoomSpy);
+        acLocation.getAllValues();
 
         // prepare
         enablePhoneGps();
