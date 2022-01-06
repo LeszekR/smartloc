@@ -386,7 +386,7 @@ public class MainLoop extends TaskRunner<Void> {
      */
     // ...........................................................................
     protected void releasePacketsIfTimeout() {
-        locTracker.releasePacketsWaitingForPosition();
+        locTracker.releaseWaitingPacketsNow();
     }
 
 

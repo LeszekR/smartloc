@@ -122,9 +122,9 @@ public class SchedulerPositionedWaitingRoom implements ILoopTaskSuccessChecker {
 
     private void schedulePacket(@NonNull PacketToServer packet, @Nullable Location location) {
 
-        if (location != null)
+        if (location != null) {
             packetToServerUtil.setPositionInPacket(packet, location);
-
+        }
             // location is null => Packets that are created to carry position to server are thrown away
         else if (isPositionRequest(packet))
             // TODO 9: if the office users state the need for info that currently location is unavailable

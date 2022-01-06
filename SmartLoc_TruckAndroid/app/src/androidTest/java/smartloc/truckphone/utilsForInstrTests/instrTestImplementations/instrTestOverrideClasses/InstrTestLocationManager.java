@@ -184,7 +184,7 @@ public class InstrTestLocationManager implements ILocationManagerWrapper {
         MyLog.d(TAG, "*** LOCATING_REMOVE_UPDATES: " + bracedName(listener) + " nListeners = " + listenerArr.size() + " ***");
     }
 
-    private void stopLoop(@NotNull LocationListener listener) {
+    public void stopLoop(@NotNull LocationListener listener) {
         stopTime = System.currentTimeMillis();
         MyLog.d(TAG, "*** LOCATING_STOP: " + bracedName(listener) + " " + " ***");
 
@@ -192,6 +192,12 @@ public class InstrTestLocationManager implements ILocationManagerWrapper {
         keepRunning = false;
         MyLog.d(TAG, "*** LOCATING_REMOVE_RUNNABLE ***");
         stopRunnable();
+    }
+
+    public void testCrash() {
+        MyLog.d(TAG, "*** LOCATING_SIMULATE_LOC_MANAGER_CRASH ***");
+        for (LocationListener listener : listenerArr)
+            stopLoop(listener);
     }
 
     synchronized void sendNewLocation() {

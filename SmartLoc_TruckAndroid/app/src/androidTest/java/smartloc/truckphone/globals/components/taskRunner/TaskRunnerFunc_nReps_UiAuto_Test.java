@@ -9,7 +9,7 @@ import smartloc.truckphone.utilsForInstrTests.instrTestTools.EInstrTestException
 
 @Ignore("UiAutomator crashes on app kill - cannot test it this way. " +
         "Underlying logic is tested in TaskRunnerMeth_constructor_Test." +
-        "Once you find a way of testing quit/kill the app without crash - finish the tests.")
+        "Once you find a way of testing quit/kill the app without testCrash - finish the tests.")
 public class TaskRunnerFunc_nReps_UiAuto_Test {
 
     // TODO 2: UiAutomator TaskRunner tests - up till noww this seemed impossible to test since this

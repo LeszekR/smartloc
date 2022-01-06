@@ -41,7 +41,13 @@ public class PacketToServerHandler_PositionReport extends PacketToServerHandler 
     }
 
     public PacketToServer buildEmpty() {
-        return packetToServerFactory.get(EPacketToServer.POSITION_REPORT);
+        final PacketToServer packet = packetToServerFactory.get(EPacketToServer.POSITION_REPORT);
+        final ArrayList<String> vars = new ArrayList<>();
+        vars.add("");  // empty time
+        vars.add("");  // empty longitude
+        vars.add("");  // empty latitude
+        packet.setVars(vars);
+        return packet;
     }
 
     @NonNull

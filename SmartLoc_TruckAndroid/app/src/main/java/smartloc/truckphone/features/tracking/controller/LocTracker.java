@@ -186,10 +186,6 @@ public class LocTracker extends TaskRunner<Location> {
                 || nRepsAdjustAccuracy == 0
                 || (input.hasAccuracy() && input.getAccuracy() <= config.MIN_LOCATION_ACCURACY);
 
-        // TODO test-cleanup
-        final Object accuracySTr = input == null ? "null-input" : !input.hasAccuracy() ? "no-accuracy" : input.getAccuracy();
-        MyLog.d(TAG, "LOCATING doRelease=" + doRelease + ", nReps=" + nRepsAdjustAccuracy + ", accuracy=" + accuracySTr);
-
         if (doRelease)
             sendWaitingPackets(input);
     }
@@ -201,16 +197,30 @@ public class LocTracker extends TaskRunner<Location> {
      * run on {@link LocTracker#startTaskLoop(ProblemArr)} what would result in sending
      * location-sensitive packets with possibly huge delay and with completely wrong location.
      */
-    protected void releaseWaitingPacketsOnTrackingStop() {
+    public void releaseWaitingPacketsNow() {
         // if the last location is not good - null-location will be provided by LocReceiver
         sendWaitingPackets(locReceiver.getLastGoodLocation());
-        disableTask(RELEASE_PACKETS_IF_TIMEOUT_EXPIRED);
+
+        // Here release is called not by LocationManager but by other class. If this is because
+        // LocationManager may not have started, then MainLoop is just forcing the release.
+        // In such a case we disable the task to avoid it staying active with no packets waiting
+        // for position. This will also call readjustment of LocationManager interval.
+        disableTask(RELEASE_PACKETS_WITH_POSITION);
     }
 
     private void sendWaitingPackets(@Nullable Location location) {
-        nRepsAdjustAccuracy = 0;
-        mainLoop.disableTask(RELEASE_PACKETS_IF_TIMEOUT_EXPIRED);
         waitingRoom.sendAllPackets(location);
+
+        // After release no packets are waiting - we disable the task
+        if (locStorage.getPacketsWaitingForPosition().isEmpty())
+            nRepsAdjustAccuracy = 0;
+
+        // In case new packet waiting for location was scheduled right after waitingRoom released
+        // previous ones but before this method returned. In this case we must continue trying to
+        // release to send the new packet. Otherwise it will have to wait indefinitely for next call
+        // to release packets waiting for position.
+        else
+            nRepsAdjustAccuracy = config.N_REPS_ADJUST_LOC_ACCURACY;
     }
 
 

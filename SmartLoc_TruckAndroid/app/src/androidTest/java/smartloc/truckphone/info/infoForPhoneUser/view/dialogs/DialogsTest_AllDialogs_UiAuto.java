@@ -66,7 +66,7 @@ public class DialogsTest_AllDialogs_UiAuto extends InstrTestBaseUiAuto {
         // ...........................................................
         device.findObject(byTextId(R.string.dialog_button_dont_quit)).click();
         waitForTextId(GOOGLE_MISSING.dialogTxt);
-        // for unknown reason Mockito calls inject() on verify - causing it crash on null argument
+        // for unknown reason Mockito calls inject() on verify - causing it testCrash on null argument
 //        verify(dialogsSpy, times(1)).inject(any(DialogFragBase.class));
 
         // WITH-PARAMS DIALOG - PROBLEM SINGLE-FIX - DOES need field injection in Dialogs.inject()
@@ -78,7 +78,7 @@ public class DialogsTest_AllDialogs_UiAuto extends InstrTestBaseUiAuto {
         // close the dialog and check if next dialog shows
         device.findObject(byTextId(R.string.dialog_button_fix_problem)).click();
         waitForTextId(R.string.dialog_enable_tracking_loctracker);
-        // for unknown reason Mockito calls inject() on verify - causing it crash on null argument
+        // for unknown reason Mockito calls inject() on verify - causing it testCrash on null argument
 //        verify(dialogsSpy, times(2)).inject(any(DialogFragBase.class));
 
         // WITH-PARAMS DIALOG - PROBLEM-MULTI-FIX - DOES need field injection in Dialogs.inject()
@@ -86,7 +86,7 @@ public class DialogsTest_AllDialogs_UiAuto extends InstrTestBaseUiAuto {
         // ...........................................................
         goToBackground_AndBackToTop();
         waitForTextId(R.string.dialog_enable_tracking_loctracker);
-        // for unknown reason Mockito calls inject() on verify - causing it crash on null argument
+        // for unknown reason Mockito calls inject() on verify - causing it testCrash on null argument
 //        verify(dialogsSpy, times(2)).inject(any(DialogFragBase.class));
     }
 

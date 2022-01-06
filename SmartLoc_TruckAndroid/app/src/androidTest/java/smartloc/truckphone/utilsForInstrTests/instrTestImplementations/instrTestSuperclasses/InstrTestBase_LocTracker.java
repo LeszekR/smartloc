@@ -13,6 +13,7 @@ import smartloc.truckphone.features.tracking.controller.locReceiver.LocReceiverN
 import smartloc.truckphone.features.tracking.model.PositionFactory;
 import smartloc.truckphone.globals.components.taskRunner.LoopTask;
 import smartloc.truckphone.info.infoForPhoneUser.controller.Info;
+import smartloc.truckphone.main.controller.main.mainLoop.EMainTask;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerMailbox;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerPositioned;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerPositionedWaitingRoom;
@@ -69,6 +70,7 @@ public class InstrTestBase_LocTracker extends InstrTestBase {
 
     protected LoopTask savePositions;
     protected LoopTask releasePackets;
+    protected LoopTask mainReleaseOnTimeout;
 
     protected int delayInstant;
     protected int intervalSavePosFast, intervalSavePosSlow, intervalReleasePack;
@@ -107,6 +109,7 @@ public class InstrTestBase_LocTracker extends InstrTestBase {
 
         savePositions = locTrackerSpy.getTask(ELocTask.SAVE_POSITION);
         releasePackets = locTrackerSpy.getTask(ELocTask.RELEASE_PACKETS_WITH_POSITION);
+        mainReleaseOnTimeout = mainLoopSpy.getTask(EMainTask.RELEASE_PACKETS_IF_TIMEOUT_EXPIRED);
 
         // prepare app state
         prepTask(fConfig, false, 0, savePositions);

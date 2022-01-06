@@ -68,11 +68,16 @@ public class PacketToServerUtil {
         Position position = positionFactory.makePosition(location, fullTimestamp);
 
         List<String> vars = packet.getVars();
-        // TODO 9: remove the following line if it's better to replace time of scheduling with time of
-        //  finally received position. Time of position allows for slightly more frequent absorption
-        //  of packets (they must have identical position for that and all Packets waiting in
-        //  SchedulerPositionedWaitingRoom receive the same location). Time of scheduling preserves
-        //  true sequence of scheduled events and messages.
+        // TODO 9: now positions reported to the server will carry the exact time of their reception
+        //  from LocationManager.
+        //  .
+        //  Remove the following line if it's better to keep time of scheduling instead of
+        //  time of finally received position. Then set the time in the packet where it is created.
+        //  .
+        //  Time of position allows for slightly more frequent absorption of packets (they must have
+        //  identical position for that and all Packets waiting in SchedulerPositionedWaitingRoom
+        //  receive the same location). Time of scheduling preserves true sequence of scheduled
+        //  events and messages.
         vars.set(0, position.getTime());
         vars.set(1, position.getLongitude());
         vars.set(2, position.getLatitude());
