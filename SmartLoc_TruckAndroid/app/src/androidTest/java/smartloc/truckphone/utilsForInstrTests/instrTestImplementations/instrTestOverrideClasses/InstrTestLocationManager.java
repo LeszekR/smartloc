@@ -14,6 +14,7 @@ import java.util.concurrent.ConcurrentLinkedQueue;
 
 import androidx.annotation.RequiresPermission;
 import lombok.Getter;
+import lombok.Setter;
 import smartloc.truckphone.exceptions.EProdException;
 import smartloc.truckphone.exceptions.MException;
 import smartloc.truckphone.features.tracking.controller.ILocationManagerWrapper;
@@ -65,7 +66,7 @@ public class InstrTestLocationManager implements ILocationManagerWrapper {
     public final double mockLon = 18.0;
     public final long mockTime = 500L;
     public final float mockAccuracy = 1f;  // keep it lower than Config.MIN_LOCATION_ACCURACY for tests
-    public final Location mockLocation = makeLocationGps(mockLat, mockLon, mockTime, mockAccuracy);
+    @Setter public Location mockLocation = makeLocationGps(mockLat, mockLon, mockTime, mockAccuracy);
 
     private double latSimulated, lonSimulated, latIncrement, lonIncrement;
     private long timeSimulated;

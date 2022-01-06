@@ -85,7 +85,7 @@ public class LocTracker_StartStopSpeed_Test extends InstrTestBase_LocTracker {
         assertTrue(savePositions.isActive());
         assertFalse(releasePackets.isActive());
         nSavePos += 1;
-        nReleasePack = 0;
+        nRelease = 0;
         verify(schedulerMailboxSpy, times(nSavePos)).savePosition(any());
         verify(waitingRoomSpy, never()).sendAllPackets(any());
         // ...........
@@ -99,7 +99,7 @@ public class LocTracker_StartStopSpeed_Test extends InstrTestBase_LocTracker {
         assertEquals(intervalSavePosSlow, locTrackerSpy.getLoopInterval());  // small loopInterval
         assertFalse(savePositions.isActive());
         nSavePos += 3;
-        nReleasePack = 0;
+        nRelease = 0;
         verify(schedulerMailboxSpy, times(nSavePos)).savePosition(any());
         verify(waitingRoomSpy, never()).sendAllPackets(any());
     }

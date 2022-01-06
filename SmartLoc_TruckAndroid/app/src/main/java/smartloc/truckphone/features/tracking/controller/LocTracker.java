@@ -69,10 +69,14 @@ public class LocTracker extends TaskRunner<Location> {
     @Setter
     private MainLoop mainLoop;
 
-    final int N_REPS_RELEASE_PACKETS = 5;
-
     // protected for tests only - must be accessible in TestLocTracker
     protected Info.EShowAskEnableTracking showProblemsDialog = DIALOG_NEVER;
+
+    /**
+     * To try several times for the location to reach desired accuracy - it is adjusted
+     * with each consecutive read by the phone
+     */
+    private int nRepsAdjustAccuracy;
 
 
     // CONSTRUCTOR
@@ -118,12 +122,11 @@ public class LocTracker extends TaskRunner<Location> {
                 this::saveNewPosition,
                 false);
 
-        addRepsLimitedTask(
+        addSingleRunTask(
                 RELEASE_PACKETS_WITH_POSITION,
                 config.INTERVAL_RELEASE_PACKETS_WITH_LOCATION,
                 SchedulerPositionedWaitingRoom.class,
                 this::releaseWaitingPacketsTaskCallback,
-                N_REPS_RELEASE_PACKETS,
                 false);
     }
 
@@ -178,10 +181,14 @@ public class LocTracker extends TaskRunner<Location> {
      * waiting for <tt>{@link Position}</tt> with currently best obtainable <tt>Location</tt> .
      */
     protected void releaseWaitingPacketsTaskCallback() {
+        nRepsAdjustAccuracy -= 1;
         boolean doRelease = input == null
-                || getTask(RELEASE_PACKETS_WITH_POSITION).getNReps() == 1
-                || !input.hasAccuracy()
-                || input.getAccuracy() <= config.MIN_LOCATION_ACCURACY;
+                || nRepsAdjustAccuracy == 0
+                || (input.hasAccuracy() && input.getAccuracy() <= config.MIN_LOCATION_ACCURACY);
+
+        // TODO test-cleanup
+        final Object accuracySTr = input == null ? "null-input" : !input.hasAccuracy() ? "no-accuracy" : input.getAccuracy();
+        MyLog.d(TAG, "LOCATING doRelease=" + doRelease + ", nReps=" + nRepsAdjustAccuracy + ", accuracy=" + accuracySTr);
 
         if (doRelease)
             sendWaitingPackets(input);
@@ -201,6 +208,7 @@ public class LocTracker extends TaskRunner<Location> {
     }
 
     private void sendWaitingPackets(@Nullable Location location) {
+        nRepsAdjustAccuracy = 0;
         mainLoop.disableTask(RELEASE_PACKETS_IF_TIMEOUT_EXPIRED);
         waitingRoom.sendAllPackets(location);
     }
@@ -247,23 +255,26 @@ public class LocTracker extends TaskRunner<Location> {
      */
     public void releasePacketsWaitingForPosition() {
 
-        // No fresh location but we can get one.
+        // We can get fresh location.
         // 1. We activate task RELEASE_PACKETS_WAITING_FOR_POSITION
         // 2. We activate MainLoop.RELEASE_PACKETS_IF_TIMEOUT_EXPIRED (in repeatReleaseIfTimeout)
         //    It starts waiting 30s (or whatever is set in Config.INTERVAL_TIMEOUT_WAIT_FOR_LOCATION).
-        //    When this timeout expires and we did not get new location- we will run the task
-        //    with null location (look above).
+        //    When this timeout expires and we did not get new location- we will run the task's
+        //    callback with null location (look above).
         //    This is for cases when before location is provided (asynchronously, by LocReceiver)
         //    it became blocked by some problem (like GPS switch-off or whatever). This way
         //    we guarantee MainLoop will repeat call to releasePacketsWaitingForPosition after timeout.
         //    If location comes before timeout then MainLoop.RELEASE_PACKETS_IF_TIMEOUT_EXPIRED
         //    will be turned off in repeatReleaseIfTimeout(false) - see the following code.
         if (locReceiver.isLocatingAvailable(checkProblems())) {
-            enableTaskRepsLimited(RELEASE_PACKETS_WITH_POSITION, false, N_REPS_RELEASE_PACKETS, false);
+            // check the 0 - not to restart on another call if it is already running
+            if (nRepsAdjustAccuracy == 0) nRepsAdjustAccuracy = config.N_REPS_ADJUST_LOC_ACCURACY;
+
+            enableTaskSingleRun(RELEASE_PACKETS_WITH_POSITION, false, false);
             mainLoop.enableTaskSingleRun(RELEASE_PACKETS_IF_TIMEOUT_EXPIRED, false, false);
         }
 
-        // We have fresh location. We:
+        // Locating is unavailable but we have fresh location. We:
         // - use it and do not speed-up LocTracker (to save resources).
         // - turn off MainLoop.RELEASE_PACKETS_IF_TIMEOUT_EXPIRED()
         else if (locReceiver.getLastGoodLocation() != null) {

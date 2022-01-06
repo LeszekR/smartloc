@@ -108,7 +108,7 @@ public class InstrTestLocTracker extends LocTracker {
     }
 
     @Override
-    protected void releaseWaitingPacketsTaskCallback() {
+    public void releaseWaitingPacketsTaskCallback() {
         // TODO test-cleanup: if necessary - this is just test implementation
         final long time = System.currentTimeMillis();
         MyLog.d(TAG, "*** LOCATING RELEASE_PACKETS after: " + timeDiff(time, timeLastReleasedPackets) + " MILLIS ***");
@@ -127,5 +127,10 @@ public class InstrTestLocTracker extends LocTracker {
 
     public long getLoopInterval() {
         return loopInterval;
+    }
+
+    @Nullable
+    public Location getInput(){
+        return input;
     }
 }

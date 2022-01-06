@@ -73,11 +73,12 @@ public class InstrTestBase_LocTracker extends InstrTestBase {
     protected int delayInstant;
     protected int intervalSavePosFast, intervalSavePosSlow, intervalReleasePack;
     protected int timeRestartLocManager, timeRunTasks;
+    protected int nRepsRelease;
 
     protected WaitingThread waitingThread_A, waitingThread_B, waitingThread_C, waitingThread_D;
     protected int timeoutMs_A, timeoutMs_B, timeoutMs_C, timeoutMs_D, waitInterval;
 
-    protected int nSavePos, nReleasePack;
+    protected int nSavePos, nRelease;
 
     protected ArgumentCaptor<Location> acLocation = ArgumentCaptor.forClass(Location.class);
 
@@ -120,9 +121,10 @@ public class InstrTestBase_LocTracker extends InstrTestBase {
         timeRestartLocManager = 8;
         timeRunTasks = 20;
         waitInterval = timeRestartLocManager / 2;
+        nRepsRelease = fConfig.N_REPS_ADJUST_LOC_ACCURACY;
 
         // reset counters
-        nSavePos = nReleasePack = 0;
+        nSavePos = nRelease = 0;
         reset(schedulerMailboxSpy, waitingRoomSpy);
         acLocation.getAllValues();
 

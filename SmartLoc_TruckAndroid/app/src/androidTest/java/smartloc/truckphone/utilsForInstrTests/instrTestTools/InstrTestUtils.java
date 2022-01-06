@@ -305,7 +305,10 @@ public class InstrTestUtils {
     }
 
     @NotNull
-    public static String locationToString(Location location) {
+    public static String locationToString(@Nullable Location location) {
+        if (location == null)
+            return "NULL LOCATION";
+
         String locString =  location.getLatitude() + "-" + location.getLongitude() + " " + location.getTime();
         if (location.hasAccuracy())
             locString += " " + location.getAccuracy();
