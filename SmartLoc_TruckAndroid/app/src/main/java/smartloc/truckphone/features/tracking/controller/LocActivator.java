@@ -92,47 +92,22 @@ public class LocActivator {
     }
 
     public void disableTracking() {
-        locTracker.releaseWaitingPacketsNow();
+        // Stop first.
+        // Here any packets waiting for position will be released with best obtainable location.
         locTracker.stop();
+        // Set tracking disabled ONLY after stop() - otherwise LocTracker will always release waiting
+        // packets with NULL position, because it only provides real one when tracking is enabled.
         locStorage.setTrackingEnabled(false);
+
         mainLoop.enableTaskSingleRun(EMainTask.AUTOSTART_TRACKING, false, false);
         eventReport.sendEventPosition(EEventReport.TRACKING_OFF);
 
-//        ProblemArr problems = appState.checkForTracking();
-//        if (problems != null)
-//            problems.remove(EProblem.TRACKING_OFF);
-
-//        if (problems != null && !problems.isEmpty())
         info.askTrackingUpdateStatus(
                 R.string.dialog_enable_tracking_locactivator_disable,
                 R.string.dialog_enable_tracking_all_fixed,
                 appState.checkForTracking(),
                 DIALOG_IF_HAS_PROBLEMS_EXCEPT_TRACKINGOFF);
     }
-
-//    /** Starts tracking if the period of waiting expired. */
-//    public void update() {
-//
-//        // TODO 9: rebuild / remove class with new implementation
-//        if  (true) return;
-//
-//        Date activateDate = locStorage.getTrackingAutoActivateDate();
-//
-//        if( activateDate != null ) {
-//
-//            Date now = new Date();
-//
-//            if( activateDate.before(now) ) {
-//                enableTracking(null);
-//                disableAutoActivation();
-////
-////                // update tracking state_list_button_main
-////                BaseActivity currentActivity = BaseActivity.getCurrentActivity();
-////                if (currentActivity instanceof ActvMain)
-////                    ((ActvMain)currentActivity).updateButtonTracking();
-//            }
-//        }
-//    }
 
     /**
      * Records the period of time after which the tracking will automatically startTracking again.
@@ -258,5 +233,4 @@ public class LocActivator {
                 showToast(actvMain, actvMain.getString(R.string.toast_gps_refused));
         }
     }
-
 }

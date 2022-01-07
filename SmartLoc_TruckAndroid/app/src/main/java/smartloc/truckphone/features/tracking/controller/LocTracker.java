@@ -143,6 +143,13 @@ public class LocTracker extends TaskRunner<Location> {
         return problems;
     }
 
+    @Override
+    public final void stop() {
+        super.stop();
+        releaseWaitingPacketsNow();
+    }
+
+
     private void checkShowProblemsDialog() {
         // checkProblems is implementation of abstract TaskRunner.checkProblems() - therefore we
         // cannot pass showProblemsDialog as argument there, so we set the flag instead and then
@@ -186,8 +193,24 @@ public class LocTracker extends TaskRunner<Location> {
                 || nRepsAdjustAccuracy == 0
                 || (input.hasAccuracy() && input.getAccuracy() <= config.MIN_LOCATION_ACCURACY);
 
-        if (doRelease)
-            sendWaitingPackets(input);
+        if (doRelease) {
+            waitingRoom.sendAllPackets(input);
+
+            // After release no packets are waiting - we disable the task
+            if (locStorage.getPacketsWaitingForPosition().isEmpty()) {
+                nRepsAdjustAccuracy = 0;
+                mainLoop.disableTask(RELEASE_PACKETS_IF_TIMEOUT_EXPIRED);
+            }
+
+            // In case new packet waiting for location was scheduled right after waitingRoom released
+            // previous ones but before this method returned. In this case we must continue trying to
+            // release to send the new packet. Otherwise it will have to wait indefinitely for next call
+            // to release packets waiting for position.
+            else {
+                nRepsAdjustAccuracy = config.N_REPS_ADJUST_LOC_ACCURACY;
+                mainLoop.enableTaskSingleRun(RELEASE_PACKETS_IF_TIMEOUT_EXPIRED, false, true);
+            }
+        }
     }
 
     /**
@@ -198,29 +221,20 @@ public class LocTracker extends TaskRunner<Location> {
      * location-sensitive packets with possibly huge delay and with completely wrong location.
      */
     public void releaseWaitingPacketsNow() {
-        // if the last location is not good - null-location will be provided by LocReceiver
-        sendWaitingPackets(locReceiver.getLastGoodLocation());
 
-        // Here release is called not by LocationManager but by other class. If this is because
-        // LocationManager may not have started, then MainLoop is just forcing the release.
+        // We only use the last location if the user consents to it
+        if (appState.isTrackingOn())
+            // if the last location is not good - null-location will be provided by LocReceiver
+            waitingRoom.sendAllPackets(locReceiver.getLastGoodLocation());
+        else
+            waitingRoom.sendAllPackets(null);
+
+        // Here release may be called not by LocationManager but by other class. If this is because
+        // LocationManager may not have started, then it is MainLoop is forcing the release.
         // In such a case we disable the task to avoid it staying active with no packets waiting
         // for position. This will also call readjustment of LocationManager interval.
         disableTask(RELEASE_PACKETS_WITH_POSITION);
-    }
-
-    private void sendWaitingPackets(@Nullable Location location) {
-        waitingRoom.sendAllPackets(location);
-
-        // After release no packets are waiting - we disable the task
-        if (locStorage.getPacketsWaitingForPosition().isEmpty())
-            nRepsAdjustAccuracy = 0;
-
-        // In case new packet waiting for location was scheduled right after waitingRoom released
-        // previous ones but before this method returned. In this case we must continue trying to
-        // release to send the new packet. Otherwise it will have to wait indefinitely for next call
-        // to release packets waiting for position.
-        else
-            nRepsAdjustAccuracy = config.N_REPS_ADJUST_LOC_ACCURACY;
+        mainLoop.disableTask(RELEASE_PACKETS_IF_TIMEOUT_EXPIRED);
     }
 
 
@@ -277,30 +291,26 @@ public class LocTracker extends TaskRunner<Location> {
         //    If location comes before timeout then MainLoop.RELEASE_PACKETS_IF_TIMEOUT_EXPIRED
         //    will be turned off in repeatReleaseIfTimeout(false) - see the following code.
         if (locReceiver.isLocatingAvailable(checkProblems())) {
+
             // check the 0 - not to restart on another call if it is already running
-            if (nRepsAdjustAccuracy == 0) nRepsAdjustAccuracy = config.N_REPS_ADJUST_LOC_ACCURACY;
+            if (nRepsAdjustAccuracy == 0)
+                nRepsAdjustAccuracy = config.N_REPS_ADJUST_LOC_ACCURACY;
 
             enableTaskSingleRun(RELEASE_PACKETS_WITH_POSITION, false, false);
             mainLoop.enableTaskSingleRun(RELEASE_PACKETS_IF_TIMEOUT_EXPIRED, false, false);
         }
 
-        // Locating is unavailable but we have fresh location. We:
-        // - use it and do not speed-up LocTracker (to save resources).
+        // Locating is unavailable - we try to use last good location. We:
+        // - use the last good location right away and do not speed-up LocTracker (to save resources).
+        // - if we have no last good location - null will be provided
+        // - if we have no last good location - show the user dialog demanding they fix location
+        // problems
         // - turn off MainLoop.RELEASE_PACKETS_IF_TIMEOUT_EXPIRED()
-        else if (locReceiver.getLastGoodLocation() != null) {
-            runTask(RELEASE_PACKETS_WITH_POSITION, locReceiver.getLastGoodLocation());
-            mainLoop.disableTask(RELEASE_PACKETS_IF_TIMEOUT_EXPIRED);
-        }
-
-        // No fresh location and we can't get one at the moment, we have waited full timeout
-        // (approx. 30s), and problems are still not fixed. We:
-        // - run tasks with null location.
-        // - turn off MainLoop.RELEASE_PACKETS_IF_TIMEOUT_EXPIRED()
-        // - show the user dialog demanding they fix location problems. (The dialog will only show
         else {
-            runTask(RELEASE_PACKETS_WITH_POSITION, null);
-            mainLoop.disableTask(RELEASE_PACKETS_IF_TIMEOUT_EXPIRED);
-            checkShowProblemsDialog();
+            releaseWaitingPacketsNow();
+
+            if (locReceiver.getLastGoodLocation() == null)
+                checkShowProblemsDialog();
         }
     }
 

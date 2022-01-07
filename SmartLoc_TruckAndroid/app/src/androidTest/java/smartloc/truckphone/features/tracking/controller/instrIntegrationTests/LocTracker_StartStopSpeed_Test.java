@@ -1,4 +1,4 @@
-package smartloc.truckphone.features.tracking.controller.instrIntegrationTests_READY;
+package smartloc.truckphone.features.tracking.controller.instrIntegrationTests;
 
 import org.junit.Test;
 

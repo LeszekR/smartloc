@@ -14,7 +14,7 @@ public class LocTracker_SavePositions_Test extends InstrTestBase_LocTracker {
 
     // TODO 0: implement tests
 
-    // SAVING POSITIONS
+    /** SAVING POSITIONS */
     // =============================================================================================
     @Test
     public void d02_withTrackingPossible__savesPositionAtRegularInterval() {
@@ -23,7 +23,7 @@ public class LocTracker_SavePositions_Test extends InstrTestBase_LocTracker {
         throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
     }
 
-    // SPEED UP TRACKING
+    /** SPEED UP TRACKING */
     // =============================================================================================
     @Test
     public void f04_speedUpTracking__makesPositionSaveFast() {
@@ -33,7 +33,7 @@ public class LocTracker_SavePositions_Test extends InstrTestBase_LocTracker {
     }
 
     @Test
-    public void f06_speedUpTracking__slowsDown_afterPrestetTime() {
+    public void f06_speedUpTracking__slowsDown_afterPresetTime() {
         // TODO 3: only implement this test WHEN THE WHOLE APP IS IMPLEMENTED - integration tests
         //  of LocTracker should be all ready, this is to test full app functionality of saving positions
         throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);

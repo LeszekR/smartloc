@@ -63,6 +63,7 @@ public class LocTracker_OtherMethods_Test extends UnitTestBase_LocTracker {
         verify(waitingRoomMock, never()).sendAllPackets(location);
 
         // TODO 0: test fails because mock MainLoop.TAG = null - correct it for the test
+        // TU PRZERWAŁEM - fix the test
 
         // all tasks
         prepTask(fConfig, true, 0, savePositions);
@@ -106,6 +107,8 @@ public class LocTracker_OtherMethods_Test extends UnitTestBase_LocTracker {
         when(appStateMock.checkForTracking()).thenReturn(expectedProblems);
 
         actualProblems = locTrackerSpy.checkProblems();
+
+        // TU PRZERWAŁEM - fix the test
 
         assertEquals(expectedProblems, actualProblems);
         verify(infoMock, never()).askTrackingUpdateStatus(anyInt(), anyInt(), any(), any());

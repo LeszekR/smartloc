@@ -262,7 +262,11 @@ public abstract class TaskRunner<T> {
         adjustEngineSpeedIfShould(true, problems, timeMillisNow());
     }
 
-    public final void stop() {
+    /**
+     * Implementations MUST call <tt>super.stop()</tt>.
+     * <br>Otherwise the {@link TaskRunnerEngine} may keep running with unpredictable consequences
+     */
+    public void stop() {
         // TODO test-cleanup: remove log after tests
         logTaskRunner(TAG, "++ TaskRunner stop() time; " + getTimeMsNs() + " ++");
 

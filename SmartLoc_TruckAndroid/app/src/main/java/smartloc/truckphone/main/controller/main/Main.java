@@ -5,6 +5,7 @@ import android.app.Application;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
+import android.os.Looper;
 
 import com.google.android.gms.common.GoogleApiAvailability;
 import com.google.android.gms.tasks.OnCompleteListener;
@@ -43,8 +44,6 @@ import smartloc.truckphone.main.view.ExitActivity;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.Receiver;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.Sender;
 import smartloc.truckphone.netGsmComm.model.SendStorage;
-import smartloc.truckphone.test_helpers.waiting_counters.WaitingThread;
-import smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils;
 import smartloc.truckphone.testTools.DebugSettings;
 import smartloc.truckphone.testTools.MyLog;
 
@@ -454,10 +453,27 @@ public class Main extends Application implements Application.ActivityLifecycleCa
         eventReport.sendEventPosition(EEventReport.APP_STOP);
 
         // Give EventReport a chance to get location and report app-kill.
-        WaitingThread waitingThread = WaitingUtils.justStartWaiting((int) (config.INTERVAL_CHECK_REQUIREMENTS_FAST * 2));
-        waitingThread.threadJoin();
-
-        exitNoLocationSave();
+        // TODO 1: this is TEMP only! replace the handler with
+        //  - MainLoop limitedRepsTask for releasing packets,
+        //  - task with with 5 reps, 1s interval, successChecker waitingRoom - stops when packets
+        //    are released
+        //  - add dialog for the user that the app is closing - counting seconds possibly? to
+        //    show it has not hanged
+        // TODO 1: test the task!
+        final int interval = (int) (config.INTERVAL_TRACKING_FAST);
+        Handler handler = new Handler(Looper.myLooper());
+        Runnable runnable = new Runnable() {
+            int n = config.N_REPS_ADJUST_LOC_ACCURACY;
+            @Override
+            public void run() {
+                if (n > 0 && locStorage.getPacketsWaitingForPosition().size() > 0) {
+                    handler.postDelayed(this, interval);
+                    n--;
+                } else
+                    exitNoLocationSave();
+            }
+        };
+        handler.postDelayed(runnable, interval);
     }
 
     public void exitNoLocationSave() {

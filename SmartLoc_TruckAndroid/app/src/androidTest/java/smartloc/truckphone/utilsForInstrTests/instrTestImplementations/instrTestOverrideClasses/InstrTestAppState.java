@@ -66,6 +66,13 @@ public class InstrTestAppState extends AppState {
     public void killProblemsAll() {
         for (EProblem problem : PROBLEM_FIXER_PROBLEMS)
             killProblem(problem);
+
+//        doReturn(true).when(this).isGpsOn();
+//        doReturn(true).when(this).isTrackingOn();
+//        doReturn(true).when(this).isNetAvailable();
+//        doReturn(true).when(this).isRodoAccepted();
+//        doReturn(true).when(this).isGoogleInstalled();
+//        doReturn(true).when(this).isGoogleOn();
     }
 
     public void prepProblems(@NotNull ProblemArr problemArr) {
