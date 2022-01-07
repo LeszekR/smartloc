@@ -78,7 +78,7 @@ public class UnitTestMainLoop extends MainLoop {
     }
 
     @Override
-    protected void releasePacketsIfTimeout() {
+    protected void releasePacketsOnTimeout() {
     }
 
     @Override

@@ -16,6 +16,7 @@ import smartloc.truckphone.info.infoForPhoneUser.view.sounds.Sound;
 import smartloc.truckphone.main.controller.main.AppState;
 import smartloc.truckphone.main.controller.main.mainLoop.MainLoop;
 import smartloc.truckphone.main.view.ActvMain;
+import smartloc.truckphone.testTools.MyLog;
 
 @Singleton
 public class Info {
@@ -290,19 +291,12 @@ public class Info {
     //  - tracking is on but problems stop it - ask user to solve the problems
     //  (follow "track_status" sheet in SmartLoc_project_01.xls)
 
-    /**
-     * @param eShowProblems <ul>
-     *                      <li> <tt>false</tt> for {@link MainLoop} which should not ask for
-     *                      tracking but should only update tracking-button and notification
-     *                      <br>(<tt>MainLoop</tt> will ask for solving tracking problems anyway
-     *                      with its call to {@link Reminders} who also check tracking problems), </li>
-     *                      <li> <tt>true</tt> always when triggered by the user trying to do
-     *                      sth that requires tracking which is unavailable now due to the problems.
-     *                      </li>
-     *                      </ul>
-     */
-    public void askTrackingUpdateStatus(int messageFixProblemsId, int messageAllFixedId,
-                                        ProblemArr problems, EShowAskEnableTracking eShowProblems) {
+    public void askTrackingUpdateStatus(int messageFixProblemsId,
+                                        int messageAllFixedId,
+                                        @Nullable ProblemArr problems,
+                                        @NotNull EShowAskTracking eShowProblems) {
+
+        MyLog.d(TAG, "LOC_TRACKER askTrackingUpdateStatus INSIDE");
 
         if (util.isArrayEmpty(problems)) {
             notifications.cancelAskTracking();
@@ -319,22 +313,15 @@ public class Info {
         }
     }
 
-    public enum EShowAskEnableTracking {
-        DIALOG_NEVER,
-        DIALOG_ALWAYS,
-        DIALOG_IF_HAS_PROBLEMS,
-        DIALOG_IF_HAS_PROBLEMS_EXCEPT_TRACKINGOFF;
-    }
-
-    private boolean shouldShowAskEnableTracking(@Nullable ProblemArr problems, @NotNull EShowAskEnableTracking eShowAskEnableTracking) {
-        switch (eShowAskEnableTracking) {
+    private boolean shouldShowAskEnableTracking(@Nullable ProblemArr problems, @NotNull EShowAskTracking eShowAskTracking) {
+        switch (eShowAskTracking) {
             case DIALOG_NEVER:
                 return false;
             case DIALOG_ALWAYS:
                 return true;
             case DIALOG_IF_HAS_PROBLEMS:
                 return !util.isArrayEmpty(problems);
-            case DIALOG_IF_HAS_PROBLEMS_EXCEPT_TRACKINGOFF: {
+            case DIALOG_IF_HAS_PROBLEMS_EXCEPT_TRACKING_OFF: {
                 if (util.isArrayEmpty(problems))
                     return false;
                 if (problems.size() == 1 && problems.contains(EProblem.TRACKING_OFF))

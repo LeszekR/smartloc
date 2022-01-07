@@ -18,6 +18,7 @@ import smartloc.truckphone.globals.components.taskRunner.IELoopTask;
 import smartloc.truckphone.globals.components.taskRunner.LoopTask;
 import smartloc.truckphone.globals.configuration.Config;
 import smartloc.truckphone.globals.utils.UtilsTime;
+import smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTracking;
 import smartloc.truckphone.info.infoForPhoneUser.controller.Info;
 import smartloc.truckphone.main.controller.main.AppState;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerMailbox;
@@ -83,7 +84,7 @@ public class InstrTestLocTracker extends LocTracker {
                         .getActualTypeArguments()[0];
     }
 
-    public void setShowProblemDialog(Info.EShowAskEnableTracking show) {
+    public void setShowProblemDialog(EShowAskTracking show) {
         this.showProblemsDialog = show;
     }
 

@@ -8,6 +8,7 @@ import javax.inject.Singleton;
 import androidx.annotation.NonNull;
 import smartloc.truckphone.features.tracking.controller.LocActivator;
 import smartloc.truckphone.features.tracking.controller.LocTracker;
+import smartloc.truckphone.features.tracking.controller.locReceiver.LocReceiver;
 import smartloc.truckphone.globals.components.model.ProblemArr;
 import smartloc.truckphone.globals.components.taskRunner.TaskRunner;
 import smartloc.truckphone.globals.configuration.Config;
@@ -20,6 +21,7 @@ import smartloc.truckphone.main.model.MainStorage;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.Sender;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerPositionedWaitingRoom;
 
+import static smartloc.truckphone.main.controller.main.mainLoop.EMainTask.RELEASE_PACKETS_ON_RESTORED_LOCATION;
 import static smartloc.truckphone.main.controller.main.mainLoop.EMainTask.REMINDERS;
 import static smartloc.truckphone.main.controller.main.mainLoop.EMainTask.REMINDERS_NOTIFICATION;
 
@@ -179,10 +181,18 @@ public class MainLoop extends TaskRunner<Void> {
         // Therefore its interval must be longer than LocTracker ELocTask.RELEASE_PACKETS_WAITING_FOR_POSITION
         // whose interval is config.INTERVAL_TRACKING_IMMEDIATE
         addSingleRunTask(
-                EMainTask.RELEASE_PACKETS_IF_TIMEOUT_EXPIRED,
-                config.TIMEOUT_RELEASE_PACKETS_WITH_LOCATION,
+                EMainTask.RELEASE_LOCATION_PACKETS_ON_TIMEOUT,
+                config.TIMEOUT_RELEASE_LOCATION_PACKETS,
                 SchedulerPositionedWaitingRoom.class,
-                this::releasePacketsIfTimeout,
+                this::releasePacketsOnTimeout,
+                false);
+
+        addRepsLimitedTask(
+                EMainTask.RELEASE_PACKETS_ON_RESTORED_LOCATION,
+                config.INTERVAL_RELEASE_PACKETS_ON_RESTORED_LOCATION,
+                SchedulerPositionedWaitingRoom.class,
+                this::releasePacketsOnLocationRestored,
+                0,  // nReps will be set each time the task is enabled in LocTracker
                 false);
 
 
@@ -306,11 +316,11 @@ public class MainLoop extends TaskRunner<Void> {
             // will restore EMainTask.REMINDER.interval to its LoopTask.successInterval
 
 //            if (!getTask(REMINDERS).isActive() || runOnStart)
-                enableTaskRepsUnlimited(REMINDERS, runOnStart, runOnStart);
+            enableTaskRepsUnlimited(REMINDERS, runOnStart, runOnStart);
 
 //            if (!getTask(REMINDERS_NOTIFICATION).isActive())
 //                enableTaskRepsUnlimited(REMINDERS_NOTIFICATION, true, true);
-                enableTaskRepsUnlimited(REMINDERS_NOTIFICATION, runOnStart, runOnStart);
+            enableTaskRepsUnlimited(REMINDERS_NOTIFICATION, runOnStart, runOnStart);
         }
     }
 
@@ -385,8 +395,27 @@ public class MainLoop extends TaskRunner<Void> {
      * RELEASE PACKETS WAITING FOR POSITION IN SCHEDULER-POSITIONED-WAITING-ROOM
      */
     // ...........................................................................
-    protected void releasePacketsIfTimeout() {
+    protected void releasePacketsOnTimeout() {
         locTracker.releaseWaitingPacketsNow();
+    }
+
+    /**
+     * Gives a chance to the user to fix tracking problems.
+     * <br><br>Waits {@link Config#TIMEOUT_RELEASE_PACKETS_ON_RESTORED_LOCATION} for the user
+     * to fix them. During the time will try to release packets every {@link Config#INTERVAL_RELEASE_PACKETS_ON_RESTORED_LOCATION}.
+     * <br><br>Then
+     * <ul>
+     *     <li>if locating is restored - calls {@link LocTracker#releasePacketsWaitingForPosition()}
+     *     for it to try get fresh location,</li>
+     *     <li>else - releases the packets with any location we can get from {@link LocReceiver#getLastGoodLocation()}</li>.
+     * </ul>
+     */
+    @SuppressWarnings("ConstantConditions")
+    protected void releasePacketsOnLocationRestored() {
+        if (appState.isLocatingAvailableCheck())
+            locTracker.releasePacketsWaitingForPosition();
+        else if (getTask(RELEASE_PACKETS_ON_RESTORED_LOCATION).getNReps() == 0)
+            locTracker.releaseWaitingPacketsNow();
     }
 
 

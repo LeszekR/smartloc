@@ -10,7 +10,7 @@ import smartloc.truckphone.R;
 import smartloc.truckphone.features.tracking.controller.ELocTask;
 import smartloc.truckphone.features.tracking.model.Position;
 import smartloc.truckphone.globals.components.model.ProblemArr;
-import smartloc.truckphone.info.infoForPhoneUser.controller.Info;
+import smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTracking;
 import smartloc.truckphone.utilsForUnitTests.unitTestImplementations.unitTestSuperclasses.UnitTestBase_LocTracker;
 
 import static org.junit.Assert.assertEquals;
@@ -54,7 +54,7 @@ public class LocTracker_OtherMethods_Test extends UnitTestBase_LocTracker {
 //        ArgumentCaptor<IELoopTask> captor = ArgumentCaptor.forClass(IELoopTask.class);
 //        doNothing().when(mainLoopMock).disableTask(captor.capture());
 //        doNothing().when(mainLoopMock).disableTask(isA(IELoopTask.class));
-//        doNothing().when(mainLoopMock).disableTask(EMainTask.RELEASE_PACKETS_IF_TIMEOUT_EXPIRED);
+//        doNothing().when(mainLoopMock).disableTask(EMainTask.RELEASE_LOCATION_PACKETS_ON_TIMEOUT);
 
         // only save position
         prepTask(fConfig, true, 0, savePositions);
@@ -96,13 +96,13 @@ public class LocTracker_OtherMethods_Test extends UnitTestBase_LocTracker {
                 eq(R.string.dialog_enable_tracking_loctracker),
                 eq(R.string.dialog_enable_tracking_all_fixed),
                 eq(expectedProblems),
-                eq(Info.EShowAskEnableTracking.DIALOG_NEVER));
+                eq(EShowAskTracking.DIALOG_NEVER));
 
 
         // no problems, no dialog
         // ...........................................................
         reset(infoMock);
-        locTrackerSpy.setShowProblemDialog(Info.EShowAskEnableTracking.DIALOG_NEVER);
+        locTrackerSpy.setShowProblemDialog(EShowAskTracking.DIALOG_NEVER);
         expectedProblems = null;
         when(appStateMock.checkForTracking()).thenReturn(expectedProblems);
 
@@ -117,7 +117,7 @@ public class LocTracker_OtherMethods_Test extends UnitTestBase_LocTracker {
         // no problems with dialog
         // ...........................................................
         reset(infoMock);
-        locTrackerSpy.setShowProblemDialog(Info.EShowAskEnableTracking.DIALOG_ALWAYS);
+        locTrackerSpy.setShowProblemDialog(EShowAskTracking.DIALOG_ALWAYS);
         expectedProblems = null;
         when(appStateMock.checkForTracking()).thenReturn(expectedProblems);
 
@@ -130,7 +130,7 @@ public class LocTracker_OtherMethods_Test extends UnitTestBase_LocTracker {
         // has problems with dialog
         // ...........................................................
         reset(infoMock);
-        locTrackerSpy.setShowProblemDialog(Info.EShowAskEnableTracking.DIALOG_ALWAYS);
+        locTrackerSpy.setShowProblemDialog(EShowAskTracking.DIALOG_ALWAYS);
         expectedProblems = makeProblemArr(
                 PERMISSION_LOC_OFF,
                 RODO_DENIED,
@@ -144,6 +144,6 @@ public class LocTracker_OtherMethods_Test extends UnitTestBase_LocTracker {
                 eq(R.string.dialog_enable_tracking_loctracker),
                 eq(R.string.dialog_enable_tracking_all_fixed),
                 eq(expectedProblems),
-                eq(Info.EShowAskEnableTracking.DIALOG_ALWAYS));
+                eq(EShowAskTracking.DIALOG_ALWAYS));
     }
 }

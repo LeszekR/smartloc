@@ -12,7 +12,6 @@ import smartloc.truckphone.features.tracking.controller.locReceiver.LocReceiverG
 import smartloc.truckphone.features.tracking.controller.locReceiver.LocReceiverNet;
 import smartloc.truckphone.features.tracking.model.PositionFactory;
 import smartloc.truckphone.globals.components.taskRunner.LoopTask;
-import smartloc.truckphone.info.infoForPhoneUser.controller.Info;
 import smartloc.truckphone.main.controller.main.mainLoop.EMainTask;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerMailbox;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerPositioned;
@@ -59,7 +58,6 @@ public class InstrTestBase_LocTracker extends InstrTestBase {
 
     protected InstrTestConfig fConfig;
     protected InstrTestLocTracker locTrackerSpy;
-    protected Info infoSpy;
     protected InstrTestMainLoop mainLoopSpy;
     protected LocReceiver locReceiverSpy;
     protected LocReceiverNet locReceiverNetSpy;
@@ -68,9 +66,10 @@ public class InstrTestBase_LocTracker extends InstrTestBase {
     protected SchedulerPositioned schedulerPositionedSpy;
     protected SchedulerPositionedWaitingRoom waitingRoomSpy;
 
-    protected LoopTask savePositions;
-    protected LoopTask releasePackets;
-    protected LoopTask mainReleaseOnTimeout;
+    protected LoopTask taskSavePositions;
+    protected LoopTask taskReleasePackets;
+    protected LoopTask taskMainReleaseOnTimeout;
+    protected LoopTask taskMainReleaseOnRestored;
 
     protected int delayInstant;
     protected int intervalSavePosFast, intervalSavePosSlow, intervalReleasePack;
@@ -96,7 +95,6 @@ public class InstrTestBase_LocTracker extends InstrTestBase {
         instrTestLocationManagerSpy = InstrTestLocationManager.getSpyInstance();
 
         fConfig = (InstrTestConfig) appGraph.config();
-        infoSpy = appGraph.info();
         mainLoopSpy = (InstrTestMainLoop) appGraph.mainLoop();
         locTrackerSpy = (InstrTestLocTracker) appGraph.locTracker();
         locReceiverSpy = appGraph.locReceiver();
@@ -107,13 +105,14 @@ public class InstrTestBase_LocTracker extends InstrTestBase {
         waitingRoomSpy = appGraph.schedulerPositionWaitingRoom();
         positionFactory = appGraph.positionFactory();
 
-        savePositions = locTrackerSpy.getTask(ELocTask.SAVE_POSITION);
-        releasePackets = locTrackerSpy.getTask(ELocTask.RELEASE_PACKETS_WITH_POSITION);
-        mainReleaseOnTimeout = mainLoopSpy.getTask(EMainTask.RELEASE_PACKETS_IF_TIMEOUT_EXPIRED);
+        taskSavePositions = locTrackerSpy.getTask(ELocTask.SAVE_POSITION);
+        taskReleasePackets = locTrackerSpy.getTask(ELocTask.RELEASE_PACKETS_WITH_POSITION);
+        taskMainReleaseOnTimeout = mainLoopSpy.getTask(EMainTask.RELEASE_LOCATION_PACKETS_ON_TIMEOUT);
+        taskMainReleaseOnRestored = mainLoopSpy.getTask(EMainTask.RELEASE_PACKETS_ON_RESTORED_LOCATION);
 
         // prepare app state
-        prepTask(fConfig, false, 0, savePositions);
-        prepTask(fConfig, false, 0, releasePackets);
+        prepTask(fConfig, false, 0, taskSavePositions);
+        prepTask(fConfig, false, 0, taskReleasePackets);
 
         // set all test time-intervals
         intervalSavePosSlow = (int) fConfig.INTERVAL_TRACKING_SLOW;

@@ -711,6 +711,23 @@ public class AppState {
         return false;
     }
 
+    // IS LOCATING POSSIBLE
+    // ==============================================================================================
+    public boolean isLocatingAvailableCheck() {
+        return isLocatingAvailable(checkForTracking());
+    }
+    public boolean isLocatingAvailable(@androidx.annotation.Nullable ProblemArr problems) {
+        return problems == null || isGpsLocatingAvailable(problems) || isNetLocatingAvailable(problems);
+    }
+
+    public boolean isGpsLocatingAvailable(@androidx.annotation.Nullable ProblemArr problems) {
+        return problems == null || problems.containsNone(REQUIREMENTS_TRACKING_GPS_ALL);
+    }
+
+    public boolean isNetLocatingAvailable(@androidx.annotation.Nullable ProblemArr problems) {
+        return problems == null || problems.containsNone(REQUIREMENTS_TRACKING_NET_ALL);
+    }
+
 
     /**
      * CONNECTIVITY

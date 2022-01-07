@@ -35,8 +35,8 @@ import smartloc.truckphone.main.view.ActvMain;
 import static android.app.Activity.RESULT_CANCELED;
 import static android.app.Activity.RESULT_OK;
 import static smartloc.truckphone.globals.utils.UtilStatic.showToast;
-import static smartloc.truckphone.info.infoForPhoneUser.controller.Info.EShowAskEnableTracking.DIALOG_IF_HAS_PROBLEMS;
-import static smartloc.truckphone.info.infoForPhoneUser.controller.Info.EShowAskEnableTracking.DIALOG_IF_HAS_PROBLEMS_EXCEPT_TRACKINGOFF;
+import static smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTracking.DIALOG_IF_HAS_PROBLEMS;
+import static smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTracking.DIALOG_IF_HAS_PROBLEMS_EXCEPT_TRACKING_OFF;
 
 /**
  * Starts and stops tracking locations and updates TrackingButton accordingly.
@@ -106,7 +106,7 @@ public class LocActivator {
                 R.string.dialog_enable_tracking_locactivator_disable,
                 R.string.dialog_enable_tracking_all_fixed,
                 appState.checkForTracking(),
-                DIALOG_IF_HAS_PROBLEMS_EXCEPT_TRACKINGOFF);
+                DIALOG_IF_HAS_PROBLEMS_EXCEPT_TRACKING_OFF);
     }
 
     /**

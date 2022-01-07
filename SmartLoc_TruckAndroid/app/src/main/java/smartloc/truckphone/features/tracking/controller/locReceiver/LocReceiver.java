@@ -50,7 +50,7 @@ public class LocReceiver extends TaskRunnerEngine<Location> {
     // =============================================================================================
     @Override
     public void startLoop(@Nullable ProblemArr problems, long interval) {
-        if (isGpsLocatingAvailable(problems)) {
+        if (appState.isGpsLocatingAvailable(problems)) {
             locReceiverNet.stopTracking();
 
             if (!locReceiverGps.isRunning())
@@ -58,7 +58,7 @@ public class LocReceiver extends TaskRunnerEngine<Location> {
             else if (locReceiverGps.getLastInterval() != interval)
                 locReceiverGps.restartTracking(interval);
 
-        } else if (isNetLocatingAvailable(problems)) {
+        } else if (appState.isNetLocatingAvailable(problems)) {
             MyLog.d(TAG, "........... LOCATING NET START (STOP GPS)");
             locReceiverGps.stopTracking();
 
@@ -118,20 +118,5 @@ public class LocReceiver extends TaskRunnerEngine<Location> {
         if (location == null)
             return false;
         return (utilsTime.nowMillis() - location.getTime()) < config.MAX_AGE_LAST_LOC;
-    }
-
-
-    // IS LOCATING POSSIBLE
-    // ==============================================================================================
-    public boolean isLocatingAvailable(@Nullable ProblemArr problems) {
-        return problems == null || isGpsLocatingAvailable(problems) || isNetLocatingAvailable(problems);
-    }
-
-    private boolean isGpsLocatingAvailable(@Nullable ProblemArr problems) {
-        return problems == null || problems.containsNone(appState.REQUIREMENTS_TRACKING_GPS_ALL);
-    }
-
-    private boolean isNetLocatingAvailable(@Nullable ProblemArr problems) {
-        return problems == null || problems.containsNone(appState.REQUIREMENTS_TRACKING_NET_ALL);
     }
 }

@@ -88,13 +88,15 @@ public class Config {
     public /*final*/ long INTERVAL_TRACKING_FAST = ONE_MINUTE;                  // e.g. geofencing
     public /*final*/ long INTERVAL_TRACKING_SLOW = ONE_MINUTE * 15;             // default - location save
     public /*final*/ long INTERVAL_RELEASE_PACKETS_WITH_LOCATION = ONE_SECOND;
+    public /*final*/ long INTERVAL_RELEASE_PACKETS_ON_RESTORED_LOCATION = ONE_SECOND * 5;
 
     /** To try several times for the location to reach desired accuracy - it is adjusted
      * with each consecutive location read by the phone */
     public final int N_REPS_ADJUST_LOC_ACCURACY = 5;
 
     public /*final*/ long TIMEOUT_SLOW_DOWN_TRACKING = ONE_MINUTE;
-    public /*final*/ long TIMEOUT_RELEASE_PACKETS_WITH_LOCATION = N_REPS_ADJUST_LOC_ACCURACY * INTERVAL_RELEASE_PACKETS_WITH_LOCATION; // see comment in MainLoop where we create task RELEASE_PACKETS_IF_TIMEOUT_EXPIRED
+    public /*final*/ long TIMEOUT_RELEASE_LOCATION_PACKETS = N_REPS_ADJUST_LOC_ACCURACY * INTERVAL_RELEASE_PACKETS_WITH_LOCATION; // see comment in MainLoop where we create task RELEASE_LOCATION_PACKETS_ON_TIMEOUT
+    public /*final*/ long TIMEOUT_RELEASE_PACKETS_ON_RESTORED_LOCATION = ONE_MINUTE;
 
     public /*final*/ long MAX_AGE_LAST_LOC = ONE_MINUTE * 5;
     public /*final*/ int MIN_DISTANCE_CHANGE_M = 10;

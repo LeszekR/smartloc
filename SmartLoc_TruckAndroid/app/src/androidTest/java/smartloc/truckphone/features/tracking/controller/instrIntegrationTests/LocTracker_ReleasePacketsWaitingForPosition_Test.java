@@ -8,9 +8,10 @@ import org.junit.Test;
 
 import smartloc.truckphone.exceptions.MException;
 import smartloc.truckphone.globals.components.model.ProblemArr;
-import smartloc.truckphone.info.infoForPhoneUser.controller.Info;
+import smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTracking;
 import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.truckphone.info.infoForServer.EEventReport;
+import smartloc.truckphone.testTools.MyLog;
 import smartloc.truckphone.utilsForInstrTests.instrTestImplementations.instrTestSuperclasses.InstrTestBase_LocTracker;
 import smartloc.truckphone.utilsForInstrTests.instrTestTools.EInstrTestException;
 
@@ -35,7 +36,8 @@ import static smartloc.truckphone.features.tracking.controller.ELocTask.RELEASE_
 import static smartloc.truckphone.globals.components.taskRunner.TaskRunnerStorage.makeStorageId_active;
 import static smartloc.truckphone.globals.components.taskRunner.TaskRunnerStorage.makeStorageId_nReps;
 import static smartloc.truckphone.globals.components.taskRunner.TaskRunnerStorage.makeStorageId_timeNextRun;
-import static smartloc.truckphone.main.controller.main.mainLoop.EMainTask.RELEASE_PACKETS_IF_TIMEOUT_EXPIRED;
+import static smartloc.truckphone.main.controller.main.mainLoop.EMainTask.RELEASE_LOCATION_PACKETS_ON_TIMEOUT;
+import static smartloc.truckphone.testTools.MyLog.cleanName;
 import static smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils.joinWaitingThread;
 import static smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils.justStartWaiting;
 import static smartloc.truckphone.utilsForInstrTests.instrTestTools.InstrTestUtils.locationToString;
@@ -69,9 +71,9 @@ public class LocTracker_ReleasePacketsWaitingForPosition_Test extends InstrTestB
                 /* 1 */ timeRestartLocManager + delayInstant + timeRunTasks + timeRestartLocManager
                 /* 2 */ + intervalReleasePack * 6 + intervalReleasePack / 2;
 
-        prepTask(fConfig, false, 0, savePositions);
-        prepTask(fConfig, false, 0, 0, releasePackets);
-        doNothing().when(mainLoopSpy).enableTaskSingleRun(eq(RELEASE_PACKETS_IF_TIMEOUT_EXPIRED), anyBoolean(), anyBoolean());
+        prepTask(fConfig, false, 0, taskSavePositions);
+        prepTask(fConfig, false, 0, 0, taskReleasePackets);
+        doNothing().when(mainLoopSpy).enableTaskSingleRun(eq(RELEASE_LOCATION_PACKETS_ON_TIMEOUT), anyBoolean(), anyBoolean());
 
 
         // WITH
@@ -93,7 +95,7 @@ public class LocTracker_ReleasePacketsWaitingForPosition_Test extends InstrTestB
         joinWaitingThread(waitingThread_A);
         nRelease = 6;
         verify(locTrackerSpy, times(nRelease)).releaseWaitingPacketsTaskCallback();
-        assertTrue(releasePackets.isActive());
+        assertTrue(taskReleasePackets.isActive());
         verify(waitingRoomSpy, times(nRelease)).sendAllPackets(acLocation.capture());
     }
 
@@ -110,9 +112,9 @@ public class LocTracker_ReleasePacketsWaitingForPosition_Test extends InstrTestB
                 /* 1 */ timeRestartLocManager + delayInstant + timeRunTasks + timeRestartLocManager
                 /* 2 */ + intervalReleasePack * 3 + intervalReleasePack / 2;
 
-        prepTask(fConfig, false, 0, savePositions);
-        prepTask(fConfig, false, 0, 0, releasePackets);
-        doNothing().when(mainLoopSpy).enableTaskSingleRun(eq(RELEASE_PACKETS_IF_TIMEOUT_EXPIRED), anyBoolean(), anyBoolean());
+        prepTask(fConfig, false, 0, taskSavePositions);
+        prepTask(fConfig, false, 0, 0, taskReleasePackets);
+        doNothing().when(mainLoopSpy).enableTaskSingleRun(eq(RELEASE_LOCATION_PACKETS_ON_TIMEOUT), anyBoolean(), anyBoolean());
 
 
         // WITH
@@ -134,7 +136,7 @@ public class LocTracker_ReleasePacketsWaitingForPosition_Test extends InstrTestB
         joinWaitingThread(waitingThread_A);
         nRelease = 1;
         verify(waitingRoomSpy, times(nRelease)).sendAllPackets(any());
-        assertFalse(releasePackets.isActive());
+        assertFalse(taskReleasePackets.isActive());
     }
 
 
@@ -144,7 +146,7 @@ public class LocTracker_ReleasePacketsWaitingForPosition_Test extends InstrTestB
     @Test  // READY
     public void j12_with_locatingNotAvailable_andTrackingOn_andHasLastLocation__releases_immediately_withLastLocation() {
 
-        doNothing().when(infoSpy).askTrackingUpdateStatus(anyInt(), anyInt(), any(ProblemArr.class), any(Info.EShowAskEnableTracking.class));
+        doNothing().when(infoSpy).askTrackingUpdateStatus(anyInt(), anyInt(), any(ProblemArr.class), any(EShowAskTracking.class));
 
 
         // WITH
@@ -155,7 +157,7 @@ public class LocTracker_ReleasePacketsWaitingForPosition_Test extends InstrTestB
         doReturn(true).when(appStateSpy).isTrackingOn();
         // ........
         appStateSpy.prepProblems(makeProblemArr(EProblem.GPS_OFF, EProblem.NETWORK_OFF));
-        assertFalse(locReceiverSpy.isLocatingAvailable(appStateSpy.checkForTracking()));
+        assertFalse(appStateSpy.isLocatingAvailableCheck());
         // ........
         Location lastGoodLocation = makeLocationGps(49.0, 10.0, 700, fConfig.MIN_LOCATION_ACCURACY - 5);
         String expected = locationToString(lastGoodLocation);
@@ -179,37 +181,90 @@ public class LocTracker_ReleasePacketsWaitingForPosition_Test extends InstrTestB
         assertEquals(expected, locationToString(acLocation.getValue()));
     }
 
-    @Test  // READY
-    public void j14_with_locatingNotAvailable_andNoLastLocation__releases_immediately_withNullLocation() {
+    @Test  // FIXME 0: fix test
+//    public void j14_with_locatingNotAvailable_andNoLastLocation__releases_immediately_withNullLocation() {
+//
+//        doNothing().when(infoSpy).askTrackingUpdateStatus(anyInt(), anyInt(), any(ProblemArr.class), any(Info.EShowAskTracking.class));
+//
+//
+//        // WITH
+//        // - locating is NOT available
+//        // - LocReceiver has NO good location
+//        // ........
+//        appStateSpy.prepProblems(makeProblemArr(EProblem.GPS_OFF, EProblem.NETWORK_OFF));
+//        assertFalse(appStateSpy.isLocatingAvailableCheck());
+//        // ........
+//        doReturn(null).when(locReceiverSpy).getLastGoodLocation();
+//
+//
+//        // WHEN
+//        // - SchedulerPositioned scheduled packet to be sent immediately with fresh location
+//        schedulerPositionedSpy.scheduleConfirmMessageReceived(5);
+//
+//
+//        // THEN
+//        // - the waiting packets are released immediately
+//        // - with the last good location
+//        // .......
+//        nRelease = 1;
+//        verify(locTrackerSpy, times(nRelease)).releasePacketsWaitingForPosition();
+//        verify(waitingRoomSpy, times(nRelease)).sendAllPackets(acLocation.capture());
+//        assertEquals(0, locStorage.getPacketsWaitingForPosition().size());
+//        // .......
+//        assertNull(acLocation.getValue());
+//    }
 
-        doNothing().when(infoSpy).askTrackingUpdateStatus(anyInt(), anyInt(), any(ProblemArr.class), any(Info.EShowAskEnableTracking.class));
+    public void j16_with_locatingNotAvailable_andNoLastLocation___neverReleases_andShowsDialog_andStartsWaitingForProblemsFix() {
+
+        doNothing().when(infoSpy).askTrackingUpdateStatus(anyInt(), anyInt(), any(ProblemArr.class), any(EShowAskTracking.class));
 
 
         // WITH
         // - locating is NOT available
         // - LocReceiver has NO good location
+        // - MainLoop task RELEASE_PACKETS_ON_RESTORED_LOCATION is disabled
         // ........
         appStateSpy.prepProblems(makeProblemArr(EProblem.GPS_OFF, EProblem.NETWORK_OFF));
-        assertFalse(locReceiverSpy.isLocatingAvailable(appStateSpy.checkForTracking()));
+        assertFalse(appStateSpy.isLocatingAvailableCheck());
         // ........
         doReturn(null).when(locReceiverSpy).getLastGoodLocation();
+        // ........
+        assertFalse(taskMainReleaseOnRestored.isActive());
 
 
         // WHEN
         // - SchedulerPositioned scheduled packet to be sent immediately with fresh location
-        schedulerPositionedSpy.scheduleConfirmMessageReceived(5);
+        schedulerPositionedSpy.scheduleMessage("Titi", null, 5);
 
 
         // THEN
-        // - the waiting packets are released immediately
-        // - with the last good location
+        // - packets are NOT released
+        // - dialog asking user to fix problems is shown
+        // - MainLoop starts waiting for the problem fix
         // .......
-        nRelease = 1;
-        verify(locTrackerSpy, times(nRelease)).releasePacketsWaitingForPosition();
-        verify(waitingRoomSpy, times(nRelease)).sendAllPackets(acLocation.capture());
-        assertEquals(0, locStorage.getPacketsWaitingForPosition().size());
+        verify(locTrackerSpy, times(1)).releasePacketsWaitingForPosition();
+        verify(waitingRoomSpy, never()).sendAllPackets(acLocation.capture());
+        assertEquals(1, locStorage.getPacketsWaitingForPosition().size());
         // .......
-        assertNull(acLocation.getValue());
+        verify(infoSpy, times(1)).askTrackingUpdateStatus(anyInt(), anyInt(), any(ProblemArr.class), any(EShowAskTracking.class));
+        verify(dialogsSpy, times(1)).askEnableTracking(anyBoolean(), anyInt(), anyInt());
+        // .......
+        assertTrue(taskMainReleaseOnRestored.isActive());
+    }
+
+    @Test
+    public void j16_with_locatingNotAvailable_andNoLastLocation__whenLocatingRestored__releases_withFreshLocation() {
+        throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
+    }
+
+    @Test
+    public void j18_with_locatingNotAvailable_andNoLastLocation__whenLocatingRestored_andLost__releases_withLastGoodLocation() {
+        throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
+    }
+
+    @Test
+    public void j18_with_locatingNotAvailable_andNoLastLocation__whenTimeout__releases_withNullLocation() {
+        throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
     }
 
     @Test  // READY
@@ -227,14 +282,14 @@ public class LocTracker_ReleasePacketsWaitingForPosition_Test extends InstrTestB
         timeoutMs_B = timeoutMs_A
                 /* 3 */ + (intervalReleasePack + timeRunTasks) * 3;
 
-        prepTask(fConfig, false, 0, savePositions);
+        prepTask(fConfig, false, 0, taskSavePositions);
 
         // WITH
         // - locating available
         // - Location without accuracy provided by LocationManager
         // .......
         appStateSpy.killProblemsAll();
-        assertTrue(locReceiverSpy.isLocatingAvailable(appStateSpy.checkForTracking()));
+        assertTrue(appStateSpy.isLocatingAvailableCheck());
         // .......
         final Location location4 = makeLocationGps(1.04, 2.04, 400, null);
         final Location location5 = makeLocationGps(1.05, 2.05, 500, null);
@@ -271,8 +326,8 @@ public class LocTracker_ReleasePacketsWaitingForPosition_Test extends InstrTestB
         // .......
         joinWaitingThread(waitingThread_A);
         // .......
-        assertTrue(releasePackets.isActive());
-        assertTrue(mainReleaseOnTimeout.isActive());
+        assertTrue(taskReleasePackets.isActive());
+        assertTrue(taskMainReleaseOnTimeout.isActive());
         // .......
         verify(locTrackerSpy, times(1)).releasePacketsWaitingForPosition();
         nRelease = 4;
@@ -294,8 +349,8 @@ public class LocTracker_ReleasePacketsWaitingForPosition_Test extends InstrTestB
         // .......
         joinWaitingThread(waitingThread_B);
         // .......
-        assertFalse(releasePackets.isActive());
-        assertFalse(mainReleaseOnTimeout.isActive());
+        assertFalse(taskReleasePackets.isActive());
+        assertFalse(taskMainReleaseOnTimeout.isActive());
         // .......
         assertTrue(waitingRoomSpy.hasSuccess(RELEASE_PACKETS_WITH_POSITION));
         verify(locTrackerSpy, times(nRepsRelease)).releaseWaitingPacketsTaskCallback();
@@ -322,14 +377,14 @@ public class LocTracker_ReleasePacketsWaitingForPosition_Test extends InstrTestB
         timeoutMs_B = timeoutMs_A
                 /* 3 */ + (intervalReleasePack + timeRunTasks) * 3;
 
-        prepTask(fConfig, false, 0, savePositions);
+        prepTask(fConfig, false, 0, taskSavePositions);
 
         // WITH
         // - locating available
         // - Location without accuracy supplied
         // .......
         appStateSpy.killProblemsAll();
-        assertTrue(locReceiverSpy.isLocatingAvailable(appStateSpy.checkForTracking()));
+        assertTrue(appStateSpy.isLocatingAvailableCheck());
         // .......
         float minAccuracy = fConfig.MIN_LOCATION_ACCURACY;
         final Location location4 = makeLocationGps(1.04, 2.04, 400, minAccuracy * 1.2f);
@@ -367,8 +422,8 @@ public class LocTracker_ReleasePacketsWaitingForPosition_Test extends InstrTestB
         // .......
         joinWaitingThread(waitingThread_A);
         // .......
-        assertTrue(releasePackets.isActive());
-        assertTrue(mainReleaseOnTimeout.isActive());
+        assertTrue(taskReleasePackets.isActive());
+        assertTrue(taskMainReleaseOnTimeout.isActive());
         // .......
         verify(locTrackerSpy, times(1)).releasePacketsWaitingForPosition();
         nRelease = 4;
@@ -390,8 +445,8 @@ public class LocTracker_ReleasePacketsWaitingForPosition_Test extends InstrTestB
         // .......
         joinWaitingThread(waitingThread_B);
         // .......
-        assertFalse(releasePackets.isActive());
-        assertFalse(mainReleaseOnTimeout.isActive());
+        assertFalse(taskReleasePackets.isActive());
+        assertFalse(taskMainReleaseOnTimeout.isActive());
         // .......
         assertTrue(waitingRoomSpy.hasSuccess(RELEASE_PACKETS_WITH_POSITION));
         verify(locTrackerSpy, times(nRepsRelease)).releaseWaitingPacketsTaskCallback();
@@ -418,14 +473,14 @@ public class LocTracker_ReleasePacketsWaitingForPosition_Test extends InstrTestB
         timeoutMs_B = timeoutMs_A
                 /* 3 */ + (intervalReleasePack + timeRunTasks) * 3;
 
-        prepTask(fConfig, false, 0, savePositions);
+        prepTask(fConfig, false, 0, taskSavePositions);
 
         // WITH
         // - locating available
         // - Location without accuracy supplied
         // .......
         appStateSpy.killProblemsAll();
-        assertTrue(locReceiverSpy.isLocatingAvailable(appStateSpy.checkForTracking()));
+        assertTrue(appStateSpy.isLocatingAvailableCheck());
         // .......
         float minAccuracy = fConfig.MIN_LOCATION_ACCURACY;
         final Location location1 = makeLocationGps(1.01, 2.01, 100, minAccuracy * 1.5f);
@@ -464,8 +519,8 @@ public class LocTracker_ReleasePacketsWaitingForPosition_Test extends InstrTestB
         // .......
         joinWaitingThread(waitingThread_A);
         // .......
-        assertTrue(releasePackets.isActive());
-        assertTrue(mainReleaseOnTimeout.isActive());
+        assertTrue(taskReleasePackets.isActive());
+        assertTrue(taskMainReleaseOnTimeout.isActive());
         // .......
         nRelease = 2;
         verify(locTrackerSpy, times(nRelease)).releaseWaitingPacketsTaskCallback();
@@ -485,8 +540,8 @@ public class LocTracker_ReleasePacketsWaitingForPosition_Test extends InstrTestB
         // .......
         joinWaitingThread(waitingThread_B);
         // .......
-        assertFalse(releasePackets.isActive());
-        assertFalse(mainReleaseOnTimeout.isActive());
+        assertFalse(taskReleasePackets.isActive());
+        assertFalse(taskMainReleaseOnTimeout.isActive());
         // .......
         verify(locTrackerSpy, times(3)).releaseWaitingPacketsTaskCallback();
         assertTrue(waitingRoomSpy.hasSuccess(RELEASE_PACKETS_WITH_POSITION));
@@ -512,16 +567,16 @@ public class LocTracker_ReleasePacketsWaitingForPosition_Test extends InstrTestB
         timeoutMs_B = timeoutMs_A
                 /* 3 */ + (intervalReleasePack + timeRunTasks) * 3;
 
-        doNothing().when(mainLoopSpy).enableTaskSingleRun(eq(RELEASE_PACKETS_IF_TIMEOUT_EXPIRED), anyBoolean(), anyBoolean());
-        doNothing().when(mainLoopSpy).disableTask(eq(RELEASE_PACKETS_IF_TIMEOUT_EXPIRED));
-        prepTask(fConfig, false, 0, savePositions);
+        doNothing().when(mainLoopSpy).enableTaskSingleRun(eq(RELEASE_LOCATION_PACKETS_ON_TIMEOUT), anyBoolean(), anyBoolean());
+        doNothing().when(mainLoopSpy).disableTask(eq(RELEASE_LOCATION_PACKETS_ON_TIMEOUT));
+        prepTask(fConfig, false, 0, taskSavePositions);
 
         // WITH
         // - locating available
         // - Location with good accuracy supplied instantly
         // .......
         appStateSpy.killProblemsAll();
-        assertTrue(locReceiverSpy.isLocatingAvailable(appStateSpy.checkForTracking()));
+        assertTrue(appStateSpy.isLocatingAvailableCheck());
         // .......
         float minAccuracy = fConfig.MIN_LOCATION_ACCURACY;
         final Location location1 = makeLocationGps(1.01, 2.01, 100, minAccuracy);
@@ -562,7 +617,7 @@ public class LocTracker_ReleasePacketsWaitingForPosition_Test extends InstrTestB
         // .......
         joinWaitingThread(waitingThread_A);
         // .......
-        assertFalse(releasePackets.isActive());
+        assertFalse(taskReleasePackets.isActive());
         // .......
         verify(locTrackerSpy, times(1)).releaseWaitingPacketsTaskCallback();
         assertEquals(locationToString(location1), locationToString(locTrackerSpy.getInput()));
@@ -587,11 +642,11 @@ public class LocTracker_ReleasePacketsWaitingForPosition_Test extends InstrTestB
 
         timeoutMs_A =
                 /* 1 */ (timeRestartLocManager + delayInstant + timeRunTasks + timeRestartLocManager) * 2
-                /* 2 */ + (int) (fConfig.TIMEOUT_RELEASE_PACKETS_WITH_LOCATION) - intervalReleasePack;
+                /* 2 */ + (int) (fConfig.TIMEOUT_RELEASE_LOCATION_PACKETS) - intervalReleasePack;
         timeoutMs_B = timeoutMs_A
                 /* 3 */ + intervalReleasePack * 3;
 
-        prepTask(fConfig, false, 0, savePositions);
+        prepTask(fConfig, false, 0, taskSavePositions);
         final Location expectedLocation = makeLocationGps(1.01, 2.01, 100, null);
         doReturn(expectedLocation).when(locReceiverSpy).getLastGoodLocation();
 
@@ -604,7 +659,7 @@ public class LocTracker_ReleasePacketsWaitingForPosition_Test extends InstrTestB
         doReturn(true).when(appStateSpy).isTrackingOn();
         // .......
         appStateSpy.killProblemsAll();
-        assertTrue(locReceiverSpy.isLocatingAvailable(appStateSpy.checkForTracking()));
+        assertTrue(appStateSpy.isLocatingAvailableCheck());
         // .......
         doNothing().when(instrTestLocationManagerSpy).requestLocationUpdates(anyString(), anyLong(), anyFloat(), any(LocationListener.class));
 
@@ -629,14 +684,14 @@ public class LocTracker_ReleasePacketsWaitingForPosition_Test extends InstrTestB
         // BEFORE MAIN-LOOP TIMEOUT_RELEASE_PACKETS_WAITING
         // - release packets was called by SchedulerPositioned once
         // - RELEASE_PACKETS task is enabled
-        // - MainLoop task RELEASE_PACKETS_IF_TIMEOUT_EXPIRED is enabled
+        // - MainLoop task RELEASE_LOCATION_PACKETS_ON_TIMEOUT is enabled
         // - LocTracker was never called to release packets
         // - LocationManger is started (restarted once to adjust initial interval to the task)
         // .......
         joinWaitingThread(waitingThread_A);
         // .......
-        assertTrue(releasePackets.isActive());
-        assertTrue(mainReleaseOnTimeout.isActive());
+        assertTrue(taskReleasePackets.isActive());
+        assertTrue(taskMainReleaseOnTimeout.isActive());
         // .......
         verify(locTrackerSpy, never()).releaseWaitingPacketsTaskCallback();
         verify(locTrackerSpy, never()).releaseWaitingPacketsNow();
@@ -650,7 +705,7 @@ public class LocTracker_ReleasePacketsWaitingForPosition_Test extends InstrTestB
 
         // AFTER MAIN-LOOP TIMEOUT_RELEASE_PACKETS_WAITING
         // - RELEASE_PACKETS task is disabled
-        // - MainLoop task RELEASE_PACKETS_IF_TIMEOUT_EXPIRED is disabled
+        // - MainLoop task RELEASE_LOCATION_PACKETS_ON_TIMEOUT is disabled
         // - RELEASE_PACKETS run exactly 1 times
         // - LocTracker has released the packets
         // - with last good location
@@ -658,8 +713,8 @@ public class LocTracker_ReleasePacketsWaitingForPosition_Test extends InstrTestB
         // .......
         joinWaitingThread(waitingThread_B);
         // .......
-        assertFalse(releasePackets.isActive());
-        assertFalse(mainReleaseOnTimeout.isActive());
+        assertFalse(taskReleasePackets.isActive());
+        assertFalse(taskMainReleaseOnTimeout.isActive());
         // .......
         verify(locTrackerSpy, never()).releaseWaitingPacketsTaskCallback();
         verify(locTrackerSpy, times(1)).releaseWaitingPacketsNow();
@@ -681,14 +736,14 @@ public class LocTracker_ReleasePacketsWaitingForPosition_Test extends InstrTestB
         // releasePackets   --0--------------\-------
         //                  --1-------2-------------3
 
-        final int timeoutReleasePackets = (int) (fConfig.TIMEOUT_RELEASE_PACKETS_WITH_LOCATION);
+        final int timeoutReleasePackets = (int) (fConfig.TIMEOUT_RELEASE_LOCATION_PACKETS);
         timeoutMs_A =
                 /* 1 */ (timeRestartLocManager + delayInstant + timeRunTasks + timeRestartLocManager) * 2
                 /* 2 */ + intervalReleasePack * 2 + intervalReleasePack / 3;
         timeoutMs_B = timeoutMs_A
                 /* 3 */ + timeoutReleasePackets - (intervalReleasePack * 2 + intervalReleasePack / 3) + intervalReleasePack * 3;
 
-        prepTask(fConfig, false, 0, savePositions);
+        prepTask(fConfig, false, 0, taskSavePositions);
 
 
         // WITH
@@ -701,7 +756,7 @@ public class LocTracker_ReleasePacketsWaitingForPosition_Test extends InstrTestB
         doReturn(true).when(appStateSpy).isTrackingOn();
         // .......
         appStateSpy.killProblemsAll();
-        assertTrue(locReceiverSpy.isLocatingAvailable(appStateSpy.checkForTracking()));
+        assertTrue(appStateSpy.isLocatingAvailableCheck());
         // .......
         final Location badLocation = makeLocationGps(1.01, 1.01, 100, null);
         instrTestLocationManagerSpy.setMockLocation(badLocation);
@@ -731,7 +786,7 @@ public class LocTracker_ReleasePacketsWaitingForPosition_Test extends InstrTestB
 
         // BEFORE MAIN-LOOP TIMEOUT_RELEASE_PACKETS_WAITING
         // - RELEASE_PACKETS task is enabled
-        // - MainLoop task RELEASE_PACKETS_IF_TIMEOUT_EXPIRED is enabled
+        // - MainLoop task RELEASE_LOCATION_PACKETS_ON_TIMEOUT is enabled
         // - LocTracker was called 2 times to release packets
         // - packets are not sent yet
         // - LocationManger is started (restarted once to adjust initial interval to the task)
@@ -739,8 +794,8 @@ public class LocTracker_ReleasePacketsWaitingForPosition_Test extends InstrTestB
         // .......
         joinWaitingThread(waitingThread_A);
         // .......
-        assertTrue(releasePackets.isActive());
-        assertTrue(mainReleaseOnTimeout.isActive());
+        assertTrue(taskReleasePackets.isActive());
+        assertTrue(taskMainReleaseOnTimeout.isActive());
         // .......
         nRelease = 2;
         verify(locTrackerSpy, times(nRelease)).releaseWaitingPacketsTaskCallback();
@@ -756,7 +811,7 @@ public class LocTracker_ReleasePacketsWaitingForPosition_Test extends InstrTestB
 
         // AFTER MAIN-LOOP TIMEOUT_RELEASE_PACKETS_WAITING
         // - RELEASE_PACKETS task is disabled
-        // - MainLoop task RELEASE_PACKETS_IF_TIMEOUT_EXPIRED is disabled
+        // - MainLoop task RELEASE_LOCATION_PACKETS_ON_TIMEOUT is disabled
         // - RELEASE_PACKETS run exactly 1 times
         // - LocTracker has released the packets
         // - with last good location
@@ -764,8 +819,8 @@ public class LocTracker_ReleasePacketsWaitingForPosition_Test extends InstrTestB
         // .......
         joinWaitingThread(waitingThread_B);
         // .......
-        assertFalse(releasePackets.isActive());
-        assertFalse(mainReleaseOnTimeout.isActive());
+        assertFalse(taskReleasePackets.isActive());
+        assertFalse(taskMainReleaseOnTimeout.isActive());
         // .......
         verify(locTrackerSpy, times(nRelease)).releaseWaitingPacketsTaskCallback();
         verify(locTrackerSpy, times(1)).releaseWaitingPacketsNow();
@@ -797,7 +852,7 @@ public class LocTracker_ReleasePacketsWaitingForPosition_Test extends InstrTestB
         timeoutMs_B = timeoutMs_A
                 /* 3 */ + intervalReleasePack * 2;
 
-        prepTask(fConfig, false, 0, savePositions);
+        prepTask(fConfig, false, 0, taskSavePositions);
 
 
         // WITH
@@ -811,7 +866,7 @@ public class LocTracker_ReleasePacketsWaitingForPosition_Test extends InstrTestB
         doReturn(true).when(appStateSpy).isTrackingOn();
         // .......
         appStateSpy.killProblemsAll();
-        assertTrue(locReceiverSpy.isLocatingAvailable(appStateSpy.checkForTracking()));
+        assertTrue(appStateSpy.isLocatingAvailableCheck());
         // .......
         final Location badLocation = makeLocationGps(1.01, 1.01, 100, null);
         instrTestLocationManagerSpy.setMockLocation(badLocation);
@@ -835,14 +890,14 @@ public class LocTracker_ReleasePacketsWaitingForPosition_Test extends InstrTestB
 
         // BEFORE LocTracker.stop()
         // - RELEASE_PACKETS task is enabled
-        // - MainLoop task RELEASE_PACKETS_IF_TIMEOUT_EXPIRED is enabled
+        // - MainLoop task RELEASE_LOCATION_PACKETS_ON_TIMEOUT is enabled
         // - LocTracker was called 2 times to release packets
         // - packets are not sent yet
         // .......
         joinWaitingThread(waitingThread_A);
         // .......
-        assertTrue(releasePackets.isActive());
-        assertTrue(mainReleaseOnTimeout.isActive());
+        assertTrue(taskReleasePackets.isActive());
+        assertTrue(taskMainReleaseOnTimeout.isActive());
         // .......
         nRelease = 2;
         verify(locTrackerSpy, times(nRelease)).releaseWaitingPacketsTaskCallback();
@@ -859,7 +914,7 @@ public class LocTracker_ReleasePacketsWaitingForPosition_Test extends InstrTestB
 
         // THEN
         // - RELEASE_PACKETS task is disabled
-        // - MainLoop task RELEASE_PACKETS_IF_TIMEOUT_EXPIRED is disabled
+        // - MainLoop task RELEASE_LOCATION_PACKETS_ON_TIMEOUT is disabled
         // - RELEASE_PACKETS run exactly 1 time
         // - LocTracker has released the packets
         // - with last good location
@@ -867,9 +922,9 @@ public class LocTracker_ReleasePacketsWaitingForPosition_Test extends InstrTestB
         // .......
         joinWaitingThread(waitingThread_B);
         // .......
-        assertFalse(releasePackets.isActive());
+        assertFalse(taskReleasePackets.isActive());
         // .......
-        assertFalse(mainReleaseOnTimeout.isActive());
+        assertFalse(taskMainReleaseOnTimeout.isActive());
         // .......
         verify(locTrackerSpy, times(1)).releaseWaitingPacketsNow();
         verify(waitingRoomSpy, times(1)).sendAllPackets(acLocation.capture());
@@ -897,7 +952,7 @@ public class LocTracker_ReleasePacketsWaitingForPosition_Test extends InstrTestB
         timeoutMs_B = timeoutMs_A
                 /* 3 */ + intervalReleasePack * 2;
 
-        prepTask(fConfig, false, 0, savePositions);
+        prepTask(fConfig, false, 0, taskSavePositions);
 
 
         // WITH
@@ -911,7 +966,7 @@ public class LocTracker_ReleasePacketsWaitingForPosition_Test extends InstrTestB
         doReturn(true).when(appStateSpy).isTrackingOn();
         // .......
         appStateSpy.killProblemsAll();
-        assertTrue(locReceiverSpy.isLocatingAvailable(appStateSpy.checkForTracking()));
+        assertTrue(appStateSpy.isLocatingAvailableCheck());
         // .......
         final Location badLocation = makeLocationGps(1.01, 1.01, 100, null);
         instrTestLocationManagerSpy.setMockLocation(badLocation);
@@ -934,14 +989,14 @@ public class LocTracker_ReleasePacketsWaitingForPosition_Test extends InstrTestB
 
         // BEFORE LocTracker.stop()
         // - RELEASE_PACKETS task is enabled
-        // - MainLoop task RELEASE_PACKETS_IF_TIMEOUT_EXPIRED is enabled
+        // - MainLoop task RELEASE_LOCATION_PACKETS_ON_TIMEOUT is enabled
         // - LocTracker was called 2 times to release packets
         // - packets are not sent yet
         // .......
         joinWaitingThread(waitingThread_A);
         // .......
-        assertTrue(releasePackets.isActive());
-        assertTrue(mainReleaseOnTimeout.isActive());
+        assertTrue(taskReleasePackets.isActive());
+        assertTrue(taskMainReleaseOnTimeout.isActive());
         // .......
         nRelease = 2;
         verify(locTrackerSpy, times(nRelease)).releaseWaitingPacketsTaskCallback();
@@ -958,7 +1013,7 @@ public class LocTracker_ReleasePacketsWaitingForPosition_Test extends InstrTestB
 
         // THEN
         // - RELEASE_PACKETS task is disabled
-        // - MainLoop task RELEASE_PACKETS_IF_TIMEOUT_EXPIRED is disabled
+        // - MainLoop task RELEASE_LOCATION_PACKETS_ON_TIMEOUT is disabled
         // - RELEASE_PACKETS run exactly 1 time
         // - LocTracker has released the packets
         // - with last good location
@@ -966,9 +1021,9 @@ public class LocTracker_ReleasePacketsWaitingForPosition_Test extends InstrTestB
         // .......
         joinWaitingThread(waitingThread_B);
         // .......
-        assertFalse(releasePackets.isActive());
+        assertFalse(taskReleasePackets.isActive());
         // .......
-        assertFalse(mainReleaseOnTimeout.isActive());
+        assertFalse(taskMainReleaseOnTimeout.isActive());
         // .......
         verify(locTrackerSpy, times(1)).releaseWaitingPacketsNow();
         verify(waitingRoomSpy, times(1)).sendAllPackets(acLocation.capture());
@@ -981,7 +1036,7 @@ public class LocTracker_ReleasePacketsWaitingForPosition_Test extends InstrTestB
         assertFalse(locReceiverSpy.isRunning());
     }
 
-    @Test  // READY
+    @Test  // FIXME 0: fix test
     public void l30_with_trackingDisabled__whenScheduled__releases_immediately_withNullLocation() {
 
         // MainLoop engine  --S--\--\-Y--------
@@ -996,8 +1051,8 @@ public class LocTracker_ReleasePacketsWaitingForPosition_Test extends InstrTestB
         timeoutMs_B = timeoutMs_A
                 /* 3 */ + intervalReleasePack * 2;
 
-        prepTask(fConfig, false, 0, savePositions);
-        prepTask(fConfig, false, 0, 0, releasePackets);
+        prepTask(fConfig, false, 0, taskSavePositions);
+        prepTask(fConfig, false, 0, 0, taskReleasePackets);
 
 
         // WITH
@@ -1019,15 +1074,15 @@ public class LocTracker_ReleasePacketsWaitingForPosition_Test extends InstrTestB
 
         // THEN
         // - RELEASE_PACKETS task is disabled
-        // - MainLoop task RELEASE_PACKETS_IF_TIMEOUT_EXPIRED is disabled
+        // - MainLoop task RELEASE_LOCATION_PACKETS_ON_TIMEOUT is disabled
         // - LocTracker was called 1 time to release packets
         // - packet has been released
         // - with NULL location
         // .......
-        assertFalse(releasePackets.isActive());
+        assertFalse(taskReleasePackets.isActive());
         assertFalse(locStorage.readActive(makeStorageId_active(RELEASE_PACKETS_WITH_POSITION), false));
         // ........
-        assertFalse(mainReleaseOnTimeout.isActive());
+        assertFalse(taskMainReleaseOnTimeout.isActive());
         // ........
         verify(locTrackerSpy, times(1)).releaseWaitingPacketsNow();
         // ........
