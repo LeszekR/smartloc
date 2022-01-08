@@ -4,7 +4,7 @@ import org.junit.Ignore;
 import org.junit.Test;
 
 import smartloc.truckphone.exceptions.MException;
-import smartloc.truckphone.utilsForInstrTests.instrTestTools.EInstrTestException;
+import smartloc.truckphone.toolsForInstrTests.instrTestUtils.EInstrTestException;
 
 
 @Ignore("UiAutomator crashes on app kill - cannot test it this way. " +

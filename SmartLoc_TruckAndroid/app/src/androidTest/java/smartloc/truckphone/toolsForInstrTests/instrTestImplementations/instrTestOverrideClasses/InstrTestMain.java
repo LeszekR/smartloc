@@ -1,10 +1,10 @@
-package smartloc.truckphone.utilsForInstrTests.instrTestImplementations.instrTestOverrideClasses;
+package smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestOverrideClasses;
 
 import smartloc.truckphone.globals.dagger.AppGraph;
 import smartloc.truckphone.globals.dagger.DaggerAppGraph;
 import smartloc.truckphone.main.controller.main.Main;
-import smartloc.truckphone.utilsForInstrTests.instrTestImplementations.instrTestModules.InstrTestAppModule;
-import smartloc.truckphone.utilsForInstrTests.instrTestImplementations.instrTestModules.InstrTestMainModule;
+import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestModules.InstrTestAppModule;
+import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestModules.InstrTestMainModule;
 
 public class InstrTestMain extends Main {
 

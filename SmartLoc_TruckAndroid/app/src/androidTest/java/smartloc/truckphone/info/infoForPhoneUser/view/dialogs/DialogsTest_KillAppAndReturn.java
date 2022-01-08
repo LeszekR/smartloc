@@ -5,13 +5,13 @@ import org.junit.Test;
 
 import smartloc.truckphone.R;
 import smartloc.truckphone.exceptions.MException;
-import smartloc.truckphone.utilsForInstrTests.instrTestImplementations.instrTestSuperclasses.InstrTestBaseUiAuto_AppLaunched;
-import smartloc.truckphone.utilsForInstrTests.instrTestTools.EInstrTestException;
+import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestSuperclasses.InstrTestBaseUiAuto_AppLaunched;
+import smartloc.truckphone.toolsForInstrTests.instrTestUtils.EInstrTestException;
 
-import static smartloc.truckphone.utilsForInstrTests.instrTestTools.InstrTestUtils.isShowing;
-import static smartloc.truckphone.utilsForInstrTests.instrTestTools.InstrTestUtils.killApp;
-import static smartloc.truckphone.utilsForInstrTests.instrTestTools.InstrTestUtils.returnToApplicationFromRecent;
-import static smartloc.truckphone.utilsForInstrTests.instrTestTools.InstrTestUtils.viewWithTextId;
+import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.isShowing;
+import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.killApp;
+import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.returnToApplicationFromRecent;
+import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.viewWithTextId;
 
 @Ignore("Can't kill app in mid-test - test framework crashes then")
 public class DialogsTest_KillAppAndReturn extends InstrTestBaseUiAuto_AppLaunched {

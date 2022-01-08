@@ -1,4 +1,4 @@
-package smartloc.truckphone.utilsForInstrTests.instrTestTools;
+package smartloc.truckphone.toolsForInstrTests.instrTestUtils;
 
 import android.app.ActivityManager;
 import android.app.NotificationManager;
@@ -48,7 +48,7 @@ import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.truckphone.main.controller.main.Main;
 import smartloc.truckphone.testTools.MyLog;
 import smartloc.truckphone.test_helpers.waiting_counters.WaitingThread;
-import smartloc.truckphone.utilsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestConfig;
+import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestConfig;
 
 import static androidx.core.content.ContextCompat.getSystemService;
 import static androidx.test.espresso.Espresso.onData;

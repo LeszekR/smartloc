@@ -13,12 +13,12 @@ import smartloc.truckphone.features.messages.view.ActvMessagesQuick;
 import smartloc.truckphone.features.orders.view.ActvOrderCurrent;
 import smartloc.truckphone.features.orders.view.ActvOrdersAll;
 import smartloc.truckphone.main.view.ActvMain;
-import smartloc.truckphone.utilsForInstrTests.instrTestImplementations.instrTestSuperclasses.InstrTestBaseUiAuto_AppLaunched;
+import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestSuperclasses.InstrTestBaseUiAuto_AppLaunched;
 
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
-import static smartloc.truckphone.utilsForInstrTests.instrTestTools.InstrTestUtils.waitTime;
+import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.waitTime;
 
 /**
  * @author Dominik Kreński (adjusted: LR)

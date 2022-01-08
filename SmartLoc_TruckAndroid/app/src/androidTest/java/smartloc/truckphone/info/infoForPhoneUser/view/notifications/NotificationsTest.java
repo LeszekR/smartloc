@@ -5,8 +5,8 @@ import org.junit.Test;
 
 import smartloc.truckphone.R;
 import smartloc.truckphone.globals.components.model.ProblemArr;
-import smartloc.truckphone.utilsForInstrTests.instrTestTools.SwitchState;
-import smartloc.truckphone.utilsForInstrTests.instrTestImplementations.instrTestSuperclasses.InstrTestBaseUiAuto;
+import smartloc.truckphone.toolsForInstrTests.instrTestUtils.SwitchState;
+import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestSuperclasses.InstrTestBaseUiAuto;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyLong;

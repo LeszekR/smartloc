@@ -35,6 +35,7 @@ import static smartloc.truckphone.features.tracking.controller.ELocTask.RELEASE_
 import static smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTracking.DIALOG_ALWAYS;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTracking.DIALOG_NEVER;
 import static smartloc.truckphone.main.controller.main.mainLoop.EMainTask.RELEASE_LOCATION_PACKETS_ON_TIMEOUT;
+import static smartloc.truckphone.testTools.MyLog.cleanName;
 
 
 /**
@@ -248,7 +249,8 @@ public class LocTracker extends TaskRunner<Location> {
      * <br>- else after the timeout <tt>MainLoop</tt> will call {@link LocTracker#releaseWaitingPacketsNow()}
      * </li></ul>
      * <p><br>
-     * Immediately after that it shows the user current status of tracking problems
+     * Immediately after adding trying to release the packets it shows the user current status of
+     * tracking problems:
      * <ul> <li> if problems were found - shows notification and dialog demanding they fix location problems,
      * and updates color of button "Tracking" to red, </li>
      * <li> else - cancels the notification and updates button "Tracking" to green. </li> </ul>
@@ -313,7 +315,7 @@ public class LocTracker extends TaskRunner<Location> {
         }
 
         // TODO test-cleanup
-        MyLog.d(TAG, "LOC_TRACKER askTrackingUpdateStatus");
+        MyLog.d(TAG, "LOC_TRACKER askTrackingUpdateStatus: " + cleanName(info));
 
         // Update tracking status for the user to see
         info.askTrackingUpdateStatus(
@@ -321,7 +323,6 @@ public class LocTracker extends TaskRunner<Location> {
                 R.string.dialog_enable_tracking_all_fixed,
                 problems,
                 DIALOG_ALWAYS);
-
     }
 
 

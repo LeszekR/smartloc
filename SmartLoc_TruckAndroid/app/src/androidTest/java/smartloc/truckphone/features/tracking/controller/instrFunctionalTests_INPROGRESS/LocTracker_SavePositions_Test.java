@@ -5,8 +5,8 @@ import org.junit.Test;
 import org.junit.runners.MethodSorters;
 
 import smartloc.truckphone.exceptions.MException;
-import smartloc.truckphone.utilsForInstrTests.instrTestImplementations.instrTestSuperclasses.InstrTestBase_LocTracker;
-import smartloc.truckphone.utilsForInstrTests.instrTestTools.EInstrTestException;
+import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestSuperclasses.InstrTestBase_LocTracker;
+import smartloc.truckphone.toolsForInstrTests.instrTestUtils.EInstrTestException;
 
 
 @FixMethodOrder(MethodSorters.NAME_ASCENDING)

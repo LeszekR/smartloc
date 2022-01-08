@@ -1,4 +1,4 @@
-package smartloc.truckphone.utilsForInstrTests.instrTestTools;
+package smartloc.truckphone.toolsForInstrTests.instrTestUtils;
 
 import android.view.View;
 import android.widget.TextView;

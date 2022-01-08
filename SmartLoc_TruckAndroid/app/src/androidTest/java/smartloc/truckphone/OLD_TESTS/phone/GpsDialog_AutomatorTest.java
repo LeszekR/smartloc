@@ -29,10 +29,10 @@ import smartloc.truckphone.R;
 import static androidx.test.platform.app.InstrumentationRegistry.getInstrumentation;
 import static org.hamcrest.Matchers.hasSize;
 import static org.junit.Assert.assertThat;
-import static smartloc.truckphone.utilsForInstrTests.instrTestTools.InstrTestUtils.PACKAGE_NAME;
-import static smartloc.truckphone.utilsForInstrTests.instrTestTools.InstrTestUtils.PREFERENCES_NAME;
-import static smartloc.truckphone.utilsForInstrTests.instrTestTools.InstrTestUtils.returnToApplicationFromRecent;
-import static smartloc.truckphone.utilsForInstrTests.instrTestTools.InstrTestUtils.waitTime;
+import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.PACKAGE_NAME;
+import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.PREFERENCES_NAME;
+import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.returnToApplicationFromRecent;
+import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.waitTime;
 
 /**
  * This class contains methods for testing if GpsDialogFragment works properly.

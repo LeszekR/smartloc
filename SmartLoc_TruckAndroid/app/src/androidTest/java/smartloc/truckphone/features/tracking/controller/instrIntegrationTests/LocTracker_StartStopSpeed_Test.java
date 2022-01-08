@@ -5,8 +5,8 @@ import org.junit.Test;
 import smartloc.truckphone.features.tracking.controller.ELocTask;
 import smartloc.truckphone.main.controller.main.mainLoop.EMainTask;
 import smartloc.truckphone.testTools.MyLog;
-import smartloc.truckphone.utilsForInstrTests.instrTestImplementations.instrTestSuperclasses.InstrTestBase_LocTracker;
-import smartloc.truckphone.utilsForInstrTests.instrTestTools.InstrTestUtils;
+import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestSuperclasses.InstrTestBase_LocTracker;
+import smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;

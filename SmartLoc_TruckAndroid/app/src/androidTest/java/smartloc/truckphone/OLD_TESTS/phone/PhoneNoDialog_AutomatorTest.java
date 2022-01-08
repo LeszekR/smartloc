@@ -21,15 +21,15 @@ import androidx.test.uiautomator.UiScrollable;
 import androidx.test.uiautomator.UiSelector;
 import androidx.test.uiautomator.Until;
 import smartloc.truckphone.R;
-import smartloc.truckphone.utilsForInstrTests.instrTestImplementations.instrTestSuperclasses.InstrTestBaseUiAuto;
+import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestSuperclasses.InstrTestBaseUiAuto;
 
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.hasSize;
 import static org.hamcrest.text.IsEqualIgnoringCase.equalToIgnoringCase;
 import static smartloc.truckphone.test.BuildConfig.APPLICATION_ID;
-import static smartloc.truckphone.utilsForInstrTests.instrTestTools.InstrTestUtils.PACKAGE_NAME;
-import static smartloc.truckphone.utilsForInstrTests.instrTestTools.InstrTestUtils.returnToApplicationFromRecent;
-import static smartloc.truckphone.utilsForInstrTests.instrTestTools.InstrTestUtils.waitTime;
+import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.PACKAGE_NAME;
+import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.returnToApplicationFromRecent;
+import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.waitTime;
 
 
 /**

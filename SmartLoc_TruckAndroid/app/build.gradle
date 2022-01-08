@@ -49,7 +49,7 @@ android {
         // sources:
         // https://medium.com/appunite-edu-collection/ui-testing-on-android-with-dagger-espresso-and-mockito-12d37e5f613d
         // https://www.vogella.com/tutorials/AndroidTesting/article.html
-        testInstrumentationRunner "smartloc.truckphone.utilsForInstrTests.instrTestImplementations.instrTestSuperclasses.InstrTestMockRunner"
+        testInstrumentationRunner "smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestSuperclasses.InstrTestMockRunner"
 //        testInstrumentationRunnerRunner "androidx.test.runner.AndroidJUnitRunner"
         testInstrumentationRunnerArguments clearPackageData: 'true'
         testOptions {

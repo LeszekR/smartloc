@@ -20,6 +20,7 @@ import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.truckphone.main.controller.main.AppState;
 import smartloc.truckphone.main.controller.main.mainLoop.MainLoop;
 
+import static smartloc.truckphone.testTools.MyLog.cleanName;
 import static smartloc.truckphone.testTools.MyLog.logTaskRunner;
 import static smartloc.truckphone.test_helpers.TestUtils.getTimeMs;
 import static smartloc.truckphone.test_helpers.TestUtils.getTimeMsNs;
@@ -143,13 +144,12 @@ import static smartloc.truckphone.test_helpers.TestUtils.getTimeNs;
  */
 public abstract class TaskRunner<T> {
 
+    private final String TAG = cleanName(this);
     public String getMyId() {
-        return "(" + getClass().getSimpleName().split("\\$")[0] + ") TaskRunner @ " + idTime;
+        return "(" + getClass().getSimpleName().split("\\$")[0] + ") TaskRunner-" + idTime + "-ns";
     }
-
     final long idTime = getTimeNs(6);
 
-    private final String TAG = getClass().getSimpleName() + "@" + this.hashCode();
 
     protected final Config config;
     private final UtilsTime utilsTime;
@@ -425,7 +425,8 @@ public abstract class TaskRunner<T> {
      */
     private boolean isTaskDue(@NotNull LoopTask task, long timeNow) {
         // TODO test-cleanup: remove log after tests
-        logTaskRunner(TAG, "isTaskDue(): timeNow: " + timeNow % 100000 + ", task.timeNextRun: " + task.getTimeNextRun() % 100000 + ", task: " + task.id);
+        final boolean due = task.getTimeNextRun() < timeNow + loopInterval + config.INTERVAL_MARGIN;
+        logTaskRunner(TAG, "isTaskDue() = " + due + ": timeNow " + timeNow % 100000 + ", timeNextRun " + task.getTimeNextRun() % 100000 + ", " + task.id);
 
         return task.getTimeNextRun() < timeNow + loopInterval + config.INTERVAL_MARGIN;
     }
@@ -643,7 +644,7 @@ public abstract class TaskRunner<T> {
      */
     private long timeToNextRun(@NotNull LoopTask task, long timeNow) {
         // TODO test-cleanup: remove log after tests
-        logTaskRunner(TAG, "\t=> timeToNextRun: timeNow: " + timeNow % 10000 + ", task.timeNextRun: " + task.getTimeNextRun() % 10000 + ", task: " + task.id);
+        logTaskRunner(TAG, "\t=> timeNow: " + timeNow % 10000 + ", timeNextRun: " + task.getTimeNextRun() % 10000 + ", task: " + task.id);
 
         return Math.max(
                 task.getTimeNextRun() - timeNow,

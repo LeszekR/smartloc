@@ -25,12 +25,12 @@ import smartloc.truckphone.R;
 import static androidx.test.platform.app.InstrumentationRegistry.getInstrumentation;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.hasSize;
-import static smartloc.truckphone.utilsForInstrTests.instrTestTools.InstrTestUtils.PACKAGE_NAME;
-import static smartloc.truckphone.utilsForInstrTests.instrTestTools.InstrTestUtils.PREFERENCES_NAME;
-import static smartloc.truckphone.utilsForInstrTests.instrTestTools.InstrTestUtils.findButtonByResourceId;
-import static smartloc.truckphone.utilsForInstrTests.instrTestTools.InstrTestUtils.openPermissions;
-import static smartloc.truckphone.utilsForInstrTests.instrTestTools.InstrTestUtils.returnToApplicationFromRecent;
-import static smartloc.truckphone.utilsForInstrTests.instrTestTools.InstrTestUtils.waitTime;
+import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.PACKAGE_NAME;
+import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.PREFERENCES_NAME;
+import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.findButtonByResourceId;
+import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.openPermissions;
+import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.returnToApplicationFromRecent;
+import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.waitTime;
 
 
 @RunWith(AndroidJUnit4ClassRunner.class)

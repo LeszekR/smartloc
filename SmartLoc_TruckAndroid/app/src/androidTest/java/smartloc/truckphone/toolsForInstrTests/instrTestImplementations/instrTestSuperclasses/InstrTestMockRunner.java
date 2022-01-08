@@ -1,4 +1,4 @@
-package smartloc.truckphone.utilsForInstrTests.instrTestImplementations.instrTestSuperclasses;
+package smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestSuperclasses;
 
 import android.app.Application;
 import android.content.Context;
@@ -6,7 +6,7 @@ import android.os.Bundle;
 import android.os.StrictMode;
 
 import androidx.test.runner.AndroidJUnitRunner;
-import smartloc.truckphone.utilsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestMain;
+import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestMain;
 
 public class InstrTestMockRunner extends AndroidJUnitRunner {
 

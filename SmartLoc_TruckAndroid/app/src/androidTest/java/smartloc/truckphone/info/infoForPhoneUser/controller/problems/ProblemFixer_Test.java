@@ -4,8 +4,8 @@ import org.junit.Before;
 import org.junit.Test;
 
 import smartloc.truckphone.R;
-import smartloc.truckphone.utilsForInstrTests.instrTestTools.SwitchState;
-import smartloc.truckphone.utilsForInstrTests.instrTestImplementations.instrTestSuperclasses.InstrTestBaseUiAuto;
+import smartloc.truckphone.toolsForInstrTests.instrTestUtils.SwitchState;
+import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestSuperclasses.InstrTestBaseUiAuto;
 
 public class ProblemFixer_Test extends InstrTestBaseUiAuto {
 

@@ -1,4 +1,4 @@
-package smartloc.truckphone.utilsForInstrTests.instrTestImplementations.instrTestSuperclasses;
+package smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestSuperclasses;
 
 import android.Manifest;
 import android.content.Context;
@@ -29,20 +29,20 @@ import smartloc.truckphone.info.infoForPhoneUser.controller.Reminders;
 import smartloc.truckphone.info.infoForPhoneUser.view.notifications.Notifications;
 import smartloc.truckphone.main.controller.main.Main;
 import smartloc.truckphone.main.controller.main.mainLoop.MainLoopEngine;
-import smartloc.truckphone.utilsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestMain;
-import smartloc.truckphone.utilsForInstrTests.instrTestTools.SwitchState;
-import smartloc.truckphone.utilsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestAppState;
-import smartloc.truckphone.utilsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestDialogs;
-import smartloc.truckphone.utilsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestMainLoop;
-import smartloc.truckphone.utilsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestProblemFixer;
-import smartloc.truckphone.utilsForInstrTests.instrTestTools.InstrTestUtils;
+import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestMain;
+import smartloc.truckphone.toolsForInstrTests.instrTestUtils.SwitchState;
+import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestAppState;
+import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestDialogs;
+import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestMainLoop;
+import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestProblemFixer;
+import smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils;
 
 import static androidx.test.platform.app.InstrumentationRegistry.getInstrumentation;
 import static org.junit.Assert.assertTrue;
 import static org.mockito.Mockito.reset;
-import static smartloc.truckphone.utilsForInstrTests.instrTestTools.InstrTestUtils.PACKAGE_NAME;
-import static smartloc.truckphone.utilsForInstrTests.instrTestTools.InstrTestUtils.returnToApplicationFromRecent;
-import static smartloc.truckphone.utilsForInstrTests.instrTestTools.InstrTestUtils.waitTime;
+import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.PACKAGE_NAME;
+import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.returnToApplicationFromRecent;
+import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.waitTime;
 
 
 @SdkSuppress(minSdkVersion = 18)

@@ -291,12 +291,13 @@ public class Info {
     //  - tracking is on but problems stop it - ask user to solve the problems
     //  (follow "track_status" sheet in SmartLoc_project_01.xls)
 
-    public void askTrackingUpdateStatus(int messageFixProblemsId,
-                                        int messageAllFixedId,
-                                        @Nullable ProblemArr problems,
-                                        @NotNull EShowAskTracking eShowProblems) {
+    // TODO 2: probably introduce "synchronized" to many methods - analyze it
+    public synchronized void askTrackingUpdateStatus(int messageFixProblemsId,
+                                                     int messageAllFixedId,
+                                                     @Nullable ProblemArr problems,
+                                                     @NotNull EShowAskTracking eShowProblems) {
 
-        MyLog.d(TAG, "LOC_TRACKER askTrackingUpdateStatus INSIDE");
+        MyLog.d(TAG, "LOC_TRACKER askTrackingUpdateStatus INSIDE" + MyLog.cleanName(this));
 
         if (util.isArrayEmpty(problems)) {
             notifications.cancelAskTracking();

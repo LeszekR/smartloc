@@ -15,7 +15,7 @@ import smartloc.truckphone.globals.configuration.Config;
 import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.truckphone.info.infoForServer.EEventReport;
 import smartloc.truckphone.main.controller.main.mainLoop.EMainTask;
-import smartloc.truckphone.utilsForInstrTests.instrTestImplementations.instrTestSuperclasses.InstrTestBase;
+import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestSuperclasses.InstrTestBase;
 import smartloc.truckphone.test_helpers.waiting_counters.WaitingThread;
 import smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils;
 
@@ -67,18 +67,18 @@ import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EPro
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.SIGNAL_LOST;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.SWITCH_TO_GPS;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.TRACKING_OFF;
-import static smartloc.truckphone.utilsForInstrTests.instrTestTools.ColorMatcherBackground.matchesBackgroundColor;
-import static smartloc.truckphone.utilsForInstrTests.instrTestTools.ColorMatcherText.withTextColor;
-import static smartloc.truckphone.utilsForInstrTests.instrTestTools.InstrTestUtils.isNotifShowing;
-import static smartloc.truckphone.utilsForInstrTests.instrTestTools.InstrTestUtils.isShowing;
-import static smartloc.truckphone.utilsForInstrTests.instrTestTools.InstrTestUtils.mainThread;
-import static smartloc.truckphone.utilsForInstrTests.instrTestTools.InstrTestUtils.makeProblemArr;
-import static smartloc.truckphone.utilsForInstrTests.instrTestTools.InstrTestUtils.selectSpinnerInDialog;
-import static smartloc.truckphone.utilsForInstrTests.instrTestTools.InstrTestUtils.setNumber;
-import static smartloc.truckphone.utilsForInstrTests.instrTestTools.InstrTestUtils.viewWithId;
-import static smartloc.truckphone.utilsForInstrTests.instrTestTools.InstrTestUtils.viewWithProblem;
-import static smartloc.truckphone.utilsForInstrTests.instrTestTools.InstrTestUtils.viewWithText;
-import static smartloc.truckphone.utilsForInstrTests.instrTestTools.InstrTestUtils.viewWithTextId;
+import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.ColorMatcherBackground.matchesBackgroundColor;
+import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.ColorMatcherText.withTextColor;
+import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.isNotifShowing;
+import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.isShowing;
+import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.mainThread;
+import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.makeProblemArr;
+import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.selectSpinnerInDialog;
+import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.setNumber;
+import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.viewWithId;
+import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.viewWithProblem;
+import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.viewWithText;
+import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.viewWithTextId;
 
 public class DialogsTest_AllDialogs extends InstrTestBase {
 

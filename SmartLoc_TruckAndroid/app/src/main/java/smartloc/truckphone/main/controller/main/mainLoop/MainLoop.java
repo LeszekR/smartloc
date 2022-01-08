@@ -29,7 +29,7 @@ import static smartloc.truckphone.main.controller.main.mainLoop.EMainTask.REMIND
 @Singleton
 public class MainLoop extends TaskRunner<Void> {
 
-    private final String TAG = "MainLoop";
+    protected final String TAG = getClass().getSimpleName() + "@" + this.hashCode();
 
     private final AppState appState;
     private final Info info;
@@ -71,17 +71,6 @@ public class MainLoop extends TaskRunner<Void> {
         reminders.setMainLoop(this);
         info.setMainLoop(this);
     }
-
-//
-//    private void setCircularDependencies(@NonNull LocTracker locTracker, @NonNull LocActivator locActivator) {
-// // For LocTracker to disableAutoActivation task SLOW_DOWN_TRACKING.
-// locTracker.setMainLoop(this);
-//
-// // For LocActivator to start MainLoop counting time to activating LocTracker again.
-// // Could be avoided by separating LocActivator with LocDeactivator - left both actions in
-// // one class for better code clarity for now.
-// locActivator.setMainLoop(this);
-//    }
 
     public long getCheckReqsInterval() {
         return getTask(EMainTask.CHECK_REQUIREMENTS).getInterval();
@@ -184,14 +173,14 @@ public class MainLoop extends TaskRunner<Void> {
                 EMainTask.RELEASE_LOCATION_PACKETS_ON_TIMEOUT,
                 config.TIMEOUT_RELEASE_LOCATION_PACKETS,
                 SchedulerPositionedWaitingRoom.class,
-                this::releasePacketsOnTimeout,
+                this::releaseLocationPacketsOnTimeout,
                 false);
 
         addRepsLimitedTask(
                 EMainTask.RELEASE_PACKETS_ON_RESTORED_LOCATION,
                 config.INTERVAL_RELEASE_PACKETS_ON_RESTORED_LOCATION,
                 SchedulerPositionedWaitingRoom.class,
-                this::releasePacketsOnLocationRestored,
+                this::releasePacketsOnRestoredLocation,
                 0,  // nReps will be set each time the task is enabled in LocTracker
                 false);
 
@@ -231,14 +220,14 @@ public class MainLoop extends TaskRunner<Void> {
                 REMINDERS,
                 config.INTERVAL_REMINDER,
                 Reminders.class,
-                this::reminder,
+                this::reminders,
                 false);
 
         addRepsUnlimitedTask(
                 REMINDERS_NOTIFICATION,
                 config.INTERVAL_CHECK_REQUIREMENTS_NORMAL,
                 null,
-                this::reminderNotification,
+                this::remindersNotification,
                 false);
 
 
@@ -291,7 +280,7 @@ public class MainLoop extends TaskRunner<Void> {
         //  main loop
         //  -	cyklicznie wykonuje
         //  -	pierszy task: sprawdza wymagania
-        //  -	pierwszy task: włącza i wyłącza notyfikację i reminder
+        //  -	pierwszy task: włącza i wyłącza notyfikację i reminders
         //  -	następne taski: same sprawdzają wymagania
         //  -	nastepne taski: nie wzbudzają żądania wymagań
     }
@@ -304,11 +293,11 @@ public class MainLoop extends TaskRunner<Void> {
             info.cancelNotifDialogReminders();
 
         } else {
-            // "runOnStart=true" achieves this: each new reminder makes reminder window appear
+            // "runOnStart=true" achieves this: each new reminders makes reminders window appear
             // immediately even if has been shown less than reminders-interval before in MainLoop;
             //
-            // "runOnStart=false" will prevent reminder to show immediately if the problems have
-            // not changed and reminder-task is enabled already - in which case reminder will be
+            // "runOnStart=false" will prevent reminders to show immediately if the problems have
+            // not changed and reminders-task is enabled already - in which case reminders will be
             // shown at its next interval.
             //
             // MainLoop.setSuccessDependantTask() (TaskRunner impl. method) will keep EMainTask.REMINDER
@@ -395,7 +384,7 @@ public class MainLoop extends TaskRunner<Void> {
      * RELEASE PACKETS WAITING FOR POSITION IN SCHEDULER-POSITIONED-WAITING-ROOM
      */
     // ...........................................................................
-    protected void releasePacketsOnTimeout() {
+    protected void releaseLocationPacketsOnTimeout() {
         locTracker.releaseWaitingPacketsNow();
     }
 
@@ -411,7 +400,7 @@ public class MainLoop extends TaskRunner<Void> {
      * </ul>
      */
     @SuppressWarnings("ConstantConditions")
-    protected void releasePacketsOnLocationRestored() {
+    protected void releasePacketsOnRestoredLocation() {
         if (appState.isLocatingAvailableCheck())
             locTracker.releasePacketsWaitingForPosition();
         else if (getTask(RELEASE_PACKETS_ON_RESTORED_LOCATION).getNReps() == 0)
@@ -460,7 +449,7 @@ public class MainLoop extends TaskRunner<Void> {
      * REMINDERS
      */
     // ...........................................................................
-    protected void reminder() {
+    protected void reminders() {
         // reminderProblems have just been checked in checkRequirements - we just pass the
         // ProblemArr here to save resources and not repeat the check
 
@@ -470,7 +459,7 @@ public class MainLoop extends TaskRunner<Void> {
             info.scheduleShowReminders(reminderProblems, false);
     }
 
-    protected void reminderNotification() {
+    protected void remindersNotification() {
         // reminderProblems have just been checked in checkRequirements - we just read the
         // ProblemArr here to save resources and not repeat the check
 

@@ -1,4 +1,4 @@
-package smartloc.truckphone.utilsForInstrTests.instrTestImplementations.instrTestSuperclasses;
+package smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestSuperclasses;
 
 import android.location.Location;
 
@@ -19,14 +19,14 @@ import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.schedul
 import smartloc.truckphone.netGsmComm.model.packet.PacketToServerFactory;
 import smartloc.truckphone.netGsmComm.model.packetToServerHandlers.PacketToServerHandlerBox;
 import smartloc.truckphone.test_helpers.waiting_counters.WaitingThread;
-import smartloc.truckphone.utilsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestConfig;
-import smartloc.truckphone.utilsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestLocTracker;
-import smartloc.truckphone.utilsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestLocationManager;
-import smartloc.truckphone.utilsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestMainLoop;
+import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestConfig;
+import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestLocTracker;
+import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestLocationManager;
+import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestMainLoop;
 
 import static org.mockito.Mockito.reset;
-import static smartloc.truckphone.utilsForInstrTests.instrTestTools.InstrTestUtils.enablePhoneGps;
-import static smartloc.truckphone.utilsForInstrTests.instrTestTools.InstrTestUtils.prepTask;
+import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.enablePhoneGps;
+import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.prepTask;
 
 
 /**

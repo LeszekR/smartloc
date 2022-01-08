@@ -78,7 +78,7 @@ public class UnitTestMainLoop extends MainLoop {
     }
 
     @Override
-    protected void releasePacketsOnTimeout() {
+    protected void releaseLocationPacketsOnTimeout() {
     }
 
     @Override
@@ -98,13 +98,13 @@ public class UnitTestMainLoop extends MainLoop {
     }
 
 //    @Override
-//    protected void reminder() {
-//        super.reminder();
+//    protected void reminders() {
+//        super.reminders();
 //    }
 //
 //    @Override
-//    protected void reminderNotification() {
-//        super.reminderNotification();
+//    protected void remindersNotification() {
+//        super.remindersNotification();
 //    }
 
     @Override

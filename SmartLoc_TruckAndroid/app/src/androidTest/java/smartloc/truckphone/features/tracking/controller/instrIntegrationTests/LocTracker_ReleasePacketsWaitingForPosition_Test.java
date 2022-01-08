@@ -11,9 +11,8 @@ import smartloc.truckphone.globals.components.model.ProblemArr;
 import smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTracking;
 import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.truckphone.info.infoForServer.EEventReport;
-import smartloc.truckphone.testTools.MyLog;
-import smartloc.truckphone.utilsForInstrTests.instrTestImplementations.instrTestSuperclasses.InstrTestBase_LocTracker;
-import smartloc.truckphone.utilsForInstrTests.instrTestTools.EInstrTestException;
+import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestSuperclasses.InstrTestBase_LocTracker;
+import smartloc.truckphone.toolsForInstrTests.instrTestUtils.EInstrTestException;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
@@ -37,13 +36,12 @@ import static smartloc.truckphone.globals.components.taskRunner.TaskRunnerStorag
 import static smartloc.truckphone.globals.components.taskRunner.TaskRunnerStorage.makeStorageId_nReps;
 import static smartloc.truckphone.globals.components.taskRunner.TaskRunnerStorage.makeStorageId_timeNextRun;
 import static smartloc.truckphone.main.controller.main.mainLoop.EMainTask.RELEASE_LOCATION_PACKETS_ON_TIMEOUT;
-import static smartloc.truckphone.testTools.MyLog.cleanName;
 import static smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils.joinWaitingThread;
 import static smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils.justStartWaiting;
-import static smartloc.truckphone.utilsForInstrTests.instrTestTools.InstrTestUtils.locationToString;
-import static smartloc.truckphone.utilsForInstrTests.instrTestTools.InstrTestUtils.makeLocationGps;
-import static smartloc.truckphone.utilsForInstrTests.instrTestTools.InstrTestUtils.makeProblemArr;
-import static smartloc.truckphone.utilsForInstrTests.instrTestTools.InstrTestUtils.prepTask;
+import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.locationToString;
+import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.makeLocationGps;
+import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.makeProblemArr;
+import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.prepTask;
 
 
 public class LocTracker_ReleasePacketsWaitingForPosition_Test extends InstrTestBase_LocTracker {
@@ -59,7 +57,7 @@ public class LocTracker_ReleasePacketsWaitingForPosition_Test extends InstrTestB
      */
     // =============================================================================================
     @Test  // READY
-    public void d02_with_RELEASEPACKETS_active_andStillHasPacketsWaiting__doesNotDeactivateIt() {
+    public void d02_with_RELEASEPACKETS_active_stillHasPacketsWaiting__doesNotDeactivateIt() {
 
         // ...........................................................
         // engine         --S--\--\--\--\--\--\--
@@ -100,7 +98,7 @@ public class LocTracker_ReleasePacketsWaitingForPosition_Test extends InstrTestB
     }
 
     @Test  // READY
-    public void d04_with_RELEASEPACKETS_active_andNoPacketsWaiting__itsDeactivated_andIntervalSlowsDown() {
+    public void d04_with_RELEASEPACKETS_active_noPacketsWaiting__itsDeactivated_intervalSlowsDown() {
 
         // ...........................................................
         // engine         --S----\--------------
@@ -140,11 +138,9 @@ public class LocTracker_ReleasePacketsWaitingForPosition_Test extends InstrTestB
     }
 
 
-    /**
-     * SCHEDULING PACKET WITH LOCATION
-     */
+    /** SCHEDULING PACKET WITH LOCATION NOT AVAILABLE */
     @Test  // READY
-    public void j12_with_locatingNotAvailable_andTrackingOn_andHasLastLocation__releases_immediately_withLastLocation() {
+    public void j12_with_locatingNotAvailable_trackingOn_hasLastLocation__releases_immediately_withLastLocation() {
 
         doNothing().when(infoSpy).askTrackingUpdateStatus(anyInt(), anyInt(), any(ProblemArr.class), any(EShowAskTracking.class));
 
@@ -181,43 +177,8 @@ public class LocTracker_ReleasePacketsWaitingForPosition_Test extends InstrTestB
         assertEquals(expected, locationToString(acLocation.getValue()));
     }
 
-    @Test  // FIXME 0: fix test
-//    public void j14_with_locatingNotAvailable_andNoLastLocation__releases_immediately_withNullLocation() {
-//
-//        doNothing().when(infoSpy).askTrackingUpdateStatus(anyInt(), anyInt(), any(ProblemArr.class), any(Info.EShowAskTracking.class));
-//
-//
-//        // WITH
-//        // - locating is NOT available
-//        // - LocReceiver has NO good location
-//        // ........
-//        appStateSpy.prepProblems(makeProblemArr(EProblem.GPS_OFF, EProblem.NETWORK_OFF));
-//        assertFalse(appStateSpy.isLocatingAvailableCheck());
-//        // ........
-//        doReturn(null).when(locReceiverSpy).getLastGoodLocation();
-//
-//
-//        // WHEN
-//        // - SchedulerPositioned scheduled packet to be sent immediately with fresh location
-//        schedulerPositionedSpy.scheduleConfirmMessageReceived(5);
-//
-//
-//        // THEN
-//        // - the waiting packets are released immediately
-//        // - with the last good location
-//        // .......
-//        nRelease = 1;
-//        verify(locTrackerSpy, times(nRelease)).releasePacketsWaitingForPosition();
-//        verify(waitingRoomSpy, times(nRelease)).sendAllPackets(acLocation.capture());
-//        assertEquals(0, locStorage.getPacketsWaitingForPosition().size());
-//        // .......
-//        assertNull(acLocation.getValue());
-//    }
-
-    public void j16_with_locatingNotAvailable_andNoLastLocation___neverReleases_andShowsDialog_andStartsWaitingForProblemsFix() {
-
-        doNothing().when(infoSpy).askTrackingUpdateStatus(anyInt(), anyInt(), any(ProblemArr.class), any(EShowAskTracking.class));
-
+    @Test  // READY
+    public void j14_with_locatingNotAvailable_noLastLocation___neverReleases_showsDialog_startsWaitingForProblemsFix() {
 
         // WITH
         // - locating is NOT available
@@ -246,29 +207,31 @@ public class LocTracker_ReleasePacketsWaitingForPosition_Test extends InstrTestB
         verify(waitingRoomSpy, never()).sendAllPackets(acLocation.capture());
         assertEquals(1, locStorage.getPacketsWaitingForPosition().size());
         // .......
-        verify(infoSpy, times(1)).askTrackingUpdateStatus(anyInt(), anyInt(), any(ProblemArr.class), any(EShowAskTracking.class));
         verify(dialogsSpy, times(1)).askEnableTracking(anyBoolean(), anyInt(), anyInt());
+        verify(infoSpy, times(1)).askTrackingUpdateStatus(anyInt(), anyInt(), any(ProblemArr.class), any(EShowAskTracking.class));
         // .......
         assertTrue(taskMainReleaseOnRestored.isActive());
     }
 
     @Test
-    public void j16_with_locatingNotAvailable_andNoLastLocation__whenLocatingRestored__releases_withFreshLocation() {
+    public void j16_with_locatingNotAvailable_noLastLocation__whenLocatingRestored__releases_withFreshLocation() {
         throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
     }
 
     @Test
-    public void j18_with_locatingNotAvailable_andNoLastLocation__whenLocatingRestored_andLost__releases_withLastGoodLocation() {
+    public void j18_with_locatingNotAvailable_noLastLocation__whenLocatingRestored_andLost__releases_withLastGoodLocation() {
         throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
     }
 
     @Test
-    public void j18_with_locatingNotAvailable_andNoLastLocation__whenTimeout__releases_withNullLocation() {
+    public void j20_with_locatingNotAvailable_noLastLocation__whenTimeout__releases_withNullLocation() {
         throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
     }
 
+
+    /** SCHEDULING PACKET WITH LOCATION AVAILABLE */
     @Test  // READY
-    public void j16_with_locatingAvailable_andLocWithoutAccuracy__releases_after5Reps_withTheLocation() {
+    public void l22_with_locatingAvailable_locWithoutAccuracy__releases_after5Reps_withTheLocation() {
 
         // ...........................................................
         // engine         --S--\--\--\--\--Y-------
@@ -363,7 +326,7 @@ public class LocTracker_ReleasePacketsWaitingForPosition_Test extends InstrTestB
     }
 
     @Test  // READY
-    public void j18_with_locatingAvailable_andAccuracyTooLow_andNotImproved__releases_after5Reps_withTheLocation() {
+    public void l24_with_locatingAvailable_accuracyTooLow_andNotImproved__releases_after5Reps_withTheLocation() {
 
         // ...........................................................
         // engine         --S--\--\--\--\--Y-------
@@ -459,7 +422,7 @@ public class LocTracker_ReleasePacketsWaitingForPosition_Test extends InstrTestB
     }
 
     @Test  // READY
-    public void j20_with_locatingAvailable_andAccuracyTooLow_andImproved__releases_inMidRep_withTheLocation() {
+    public void l26_with_locatingAvailable_accuracyTooLow_andImproved__releases_inMidRep_withTheLocation() {
 
         // ...........................................................
         // engine         --S--\--\--Y-------------
@@ -553,8 +516,8 @@ public class LocTracker_ReleasePacketsWaitingForPosition_Test extends InstrTestB
         assertFalse(locReceiverSpy.isRunning());
     }
 
-    @Test  // READY
-    public void j22_with_locatingAvailable_accuracyGood__releases_inFistRep_withTheLocation() {
+    @Test  // FIXME 0: fix test
+    public void l28_with_locatingAvailable_accuracyGood__releases_inFistRep_withTheLocation() {
         // ...........................................................
         // engine         --S--Y-------------
         // savePositions  -------------------
@@ -629,8 +592,8 @@ public class LocTracker_ReleasePacketsWaitingForPosition_Test extends InstrTestB
         assertFalse(locReceiverSpy.isRunning());
     }
 
-    @Test // READY
-    public void j24_with_locatingAvailable__whenOnLocationChangedNeverCalled__releases_afterTimeout_with_lastGoodLocation() {
+    @Test  // FIXME 0: fix test
+    public void l30_with_locatingAvailable__whenOnLocationChangedNeverCalled__releases_afterTimeout_with_lastGoodLocation() {
 
         // CASE 1: LOCATION MANAGER NEVER STARTS
         // ...........................................................
@@ -727,8 +690,8 @@ public class LocTracker_ReleasePacketsWaitingForPosition_Test extends InstrTestB
         assertFalse(locReceiverSpy.isRunning());
     }
 
-    @Test  // READY
-    public void j25_with_locatingAvailable__whenLocationManagerStopped__releases_afterTimeout_with_lastGoodLocation() {
+    @Test  // FIXME 0: fix test
+    public void l32_with_locatingAvailable__whenLocationManagerStopped__releases_afterTimeout_with_lastGoodLocation() {
 
         // MainLoop engine  --S--\--\--------\-------
         // engine           --S--\--\----------------
@@ -837,8 +800,8 @@ public class LocTracker_ReleasePacketsWaitingForPosition_Test extends InstrTestB
     /**
      * RELEASING PACKETS ON LOCTRACKER STOP
      */
-    @Test  // READY
-    public void l26_with_hasLastLocation_andTrackingEnabled__whenStop__releases_immediately_withLastLocation() {
+    @Test  // FIXME 0: fix test
+    public void n34_with_hasLastLocation_trackingEnabled__whenStop__releases_immediately_withLastLocation() {
 
         // MainLoop engine  --S--\--\-Y--------
         // engine           --S--\--\----------
@@ -937,8 +900,8 @@ public class LocTracker_ReleasePacketsWaitingForPosition_Test extends InstrTestB
         assertFalse(locReceiverSpy.isRunning());
     }
 
-    @Test  // READY
-    public void l28_with_noLastLocation_andTrackingEnabled__whenStop__releases_immediately_withNullLocation() {
+    @Test  // FIXME 0: fix test
+    public void n28_with_noLastLocation_trackingEnabled__whenStop__releases_immediately_withNullLocation() {
 
         // MainLoop engine  --S--\--\-Y--------
         // engine           --S--\--\----------
@@ -1036,8 +999,8 @@ public class LocTracker_ReleasePacketsWaitingForPosition_Test extends InstrTestB
         assertFalse(locReceiverSpy.isRunning());
     }
 
-    @Test  // FIXME 0: fix test
-    public void l30_with_trackingDisabled__whenScheduled__releases_immediately_withNullLocation() {
+    @Test  // READY
+    public void n30_with_trackingDisabled__whenStop__releases_immediately_withNullLocation() {
 
         // MainLoop engine  --S--\--\-Y--------
         // engine           --S--\--\----------
@@ -1058,18 +1021,20 @@ public class LocTracker_ReleasePacketsWaitingForPosition_Test extends InstrTestB
         // WITH
         // - tracking disabled
         // - non-null last good location available
+        // - packet waiting for position scheduled
         // .......
         appStateSpy.makeProblem(EProblem.TRACKING_OFF);
         // .......
         final Location lastGoodLocation = makeLocationGps(2.02, 2.02, 200, null);
         doReturn(lastGoodLocation).when(locReceiverSpy).getLastGoodLocation();
-
-
-        // WHEN
-        // - packet waiting for position scheduled
         // ........
         schedulerPositionedSpy.scheduleConfirmMessageReceived(5);
         verify(locTrackerSpy, times(1)).releasePacketsWaitingForPosition();
+
+
+        // WHEN - LocTracker stopped
+        // ........
+        locTrackerSpy.stop();
 
 
         // THEN
@@ -1097,7 +1062,7 @@ public class LocTracker_ReleasePacketsWaitingForPosition_Test extends InstrTestB
      * LOCATING UNAVAILABLE
      */
     // =============================================================================================
-    @Test
+    @Test  //
     public void m08_with_locatingUnavailable__MainLoopRELEASEPACKETSIFTIMEOUTEXPIRED_isNeverEnabled() {
         // TU PRZERWAŁEM - put this assert in existing test
         throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
@@ -1105,7 +1070,7 @@ public class LocTracker_ReleasePacketsWaitingForPosition_Test extends InstrTestB
 
 
     @Test
-    public void m12_with_locatingUnavailable_andNoFreshLocation__sendsPacketsWithTimestampOnly_immediately_andShowsDialogRestoreTracking() {
+    public void m12_with_locatingUnavailable_noFreshLocation__sendsPacketsWithTimestampOnly_immediately_showsDialogRestoreTracking() {
         // TU PRZERWAŁEM - put this assert in existing test
         throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
     }

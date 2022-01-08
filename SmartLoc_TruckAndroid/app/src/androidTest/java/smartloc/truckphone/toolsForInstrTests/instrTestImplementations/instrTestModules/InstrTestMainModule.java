@@ -1,4 +1,4 @@
-package smartloc.truckphone.utilsForInstrTests.instrTestImplementations.instrTestModules;
+package smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestModules;
 
 import javax.inject.Singleton;
 

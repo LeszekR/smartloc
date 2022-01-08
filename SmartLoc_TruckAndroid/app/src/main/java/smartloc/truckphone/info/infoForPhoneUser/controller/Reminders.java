@@ -117,7 +117,7 @@ public class Reminders implements ILoopTaskSuccessChecker {
 
         // We assume that between check appState.isAppVisible() and showing the dialog
         // the app remains visible. For simplicity we ignore the rare case of app being pushed
-        // to back during the time. If it happens the the user will just not see the reminder once.
+        // to back during the time. If it happens the the user will just not see the reminders once.
         //
         // "success" will be returned from ILoopTaskSuccessChecker.hasSuccess()
         if (!appState.isAppVisible()) {

@@ -1,4 +1,4 @@
-package smartloc.truckphone.utilsForInstrTests.instrTestImplementations.instrTestOverrideClasses;
+package smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestOverrideClasses;
 
 import android.os.Handler;
 import android.os.HandlerThread;

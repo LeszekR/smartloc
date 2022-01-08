@@ -1,4 +1,4 @@
-package smartloc.truckphone.utilsForInstrTests.instrTestImplementations.instrTestSuperclasses;
+package smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestSuperclasses;
 
 import org.junit.Before;
 

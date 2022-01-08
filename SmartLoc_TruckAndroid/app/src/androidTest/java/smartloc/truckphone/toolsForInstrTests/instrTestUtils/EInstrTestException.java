@@ -1,4 +1,4 @@
-package smartloc.truckphone.utilsForInstrTests.instrTestTools;
+package smartloc.truckphone.toolsForInstrTests.instrTestUtils;
 
 import smartloc.truckphone.exceptions.IException;
 

@@ -1,4 +1,4 @@
-package smartloc.truckphone.utilsForInstrTests.instrTestTools;
+package smartloc.truckphone.toolsForInstrTests.instrTestUtils;
 
 import android.content.res.Resources;
 import android.graphics.PorterDuff;

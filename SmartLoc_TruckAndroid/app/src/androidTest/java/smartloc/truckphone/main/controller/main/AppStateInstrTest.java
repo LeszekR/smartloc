@@ -3,8 +3,8 @@ package smartloc.truckphone.main.controller.main;
 import org.junit.Ignore;
 import org.junit.Test;
 
-import smartloc.truckphone.utilsForInstrTests.instrTestTools.SwitchState;
-import smartloc.truckphone.utilsForInstrTests.instrTestImplementations.instrTestSuperclasses.InstrTestBaseUiAuto_AppLaunched;
+import smartloc.truckphone.toolsForInstrTests.instrTestUtils.SwitchState;
+import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestSuperclasses.InstrTestBaseUiAuto_AppLaunched;
 
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;

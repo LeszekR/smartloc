@@ -1,4 +1,4 @@
-package smartloc.truckphone.utilsForInstrTests.instrTestImplementations.instrTestOverrideClasses;
+package smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestOverrideClasses;
 
 import smartloc.truckphone.globals.configuration.Config;
 

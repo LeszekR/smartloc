@@ -2,7 +2,7 @@ package smartloc.truckphone.main.view;
 
 import org.junit.Test;
 
-import smartloc.truckphone.utilsForInstrTests.instrTestImplementations.instrTestSuperclasses.InstrTestBaseUiAuto;
+import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestSuperclasses.InstrTestBaseUiAuto;
 
 public class ActvMainTest extends InstrTestBaseUiAuto {
 

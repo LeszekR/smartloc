@@ -1,4 +1,4 @@
-package smartloc.truckphone.utilsForInstrTests.instrTestImplementations.instrTestOverrideClasses;
+package smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestOverrideClasses;
 
 import android.net.ConnectivityManager;
 import android.net.wifi.WifiManager;
