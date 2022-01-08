@@ -1,4 +1,4 @@
-package smartloc.truckphone.utilsForUnitTests.unitTestTools;
+package smartloc.truckphone.toolsForUnitTests.unitTestUtils;
 
 import android.app.Application;
 import android.location.Location;
@@ -23,7 +23,7 @@ import smartloc.truckphone.exceptions.MException;
 import smartloc.truckphone.globals.components.model.ProblemArr;
 import smartloc.truckphone.globals.components.taskRunner.LoopTask;
 import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
-import smartloc.truckphone.utilsForUnitTests.unitTestImplementations.unitTestOverrideClasses.UnitTestConfig;
+import smartloc.truckphone.toolsForUnitTests.unitTestImplementations.unitTestOverrideClasses.UnitTestConfig;
 
 import static org.mockito.Mockito.when;
 import static smartloc.truckphone.globals.utils.UtilStatic.minVersion_JELLY_BEAN;

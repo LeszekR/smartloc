@@ -1,4 +1,4 @@
-package smartloc.truckphone.utilsForUnitTests.unitTestImplementations.unitTestOverrideClasses.unitTestTaskRunner;
+package smartloc.truckphone.toolsForUnitTests.unitTestImplementations.unitTestOverrideClasses.unitTestTaskRunner;
 
 import org.jetbrains.annotations.NotNull;
 

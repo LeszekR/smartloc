@@ -65,40 +65,11 @@ public class DialogFrag_Problem_SingleFix extends DialogFragBase {
                 .build();
     }
 
-//    @Override
-//    public void showDialog() {
-////        boolean shouldShow = !isProblemFixed();
-////
-////        if (!shouldShow && !DebugSettings.DEBUG_SESSION)
-////            // The problem no longer persists - do not show the dialog
-////            // and instead immediately call next dialog from Dialogs.dialogQueue
-////            dialogs.showNextDialog();
-////
-////        else
-//            // the problem persists - show the dialog, then
-//            // dialogs.showNextDialog() will be called in onDestroy()
-//            super.showDialog();
-//    }
-
     @Override
     public void onAttach(@NotNull Context context) {
         super.onAttach(context);
         isCancel = false;
     }
-
-
-//    @Override
-//    public void onAttach(@NotNull Context context) {
-//        super.onAttach(context);
-//
-//        boolean shouldShow = !isProblemFixed();
-//
-//        if (!shouldShow && !DebugSettings.DEBUG_SESSION)
-//            // The problem no longer persists - do not show the dialog
-//            // and instead immediately call next dialog from Dialogs.dialogQueue
-//            // this will call onDetach() where Dialogs.showNextDialog() is called
-//            dismiss();
-//    }
 
     @Override
     public void onStart() {

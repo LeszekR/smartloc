@@ -60,7 +60,7 @@ import smartloc.truckphone.netGsmComm.model.SendStorage;
 import smartloc.truckphone.netGsmComm.model.packet.EPacketToServer;
 import smartloc.truckphone.netGsmComm.model.packet.PacketToServer;
 import smartloc.truckphone.testTools.DebugSettings;
-import smartloc.truckphone.utilsForUnitTests.unitTestTools.EUnitTestException;
+import smartloc.truckphone.toolsForUnitTests.unitTestUtils.EUnitTestException;
 
 import static android.Manifest.permission.INTERNET;
 import static androidx.test.core.app.ApplicationProvider.getApplicationContext;
@@ -93,7 +93,7 @@ import static smartloc.truckphone.main.controller.requirements.EServerErr.ERR_HT
 import static smartloc.truckphone.main.controller.requirements.EServerErr.ERR_SERV_ACTIV_WINDOW_EXPIRED;
 import static smartloc.truckphone.main.controller.requirements.EServerErr.ERR_SERV_PASSWORD_REJECT;
 import static smartloc.truckphone.main.controller.requirements.EServerErr.ERR_SERV_PHONE_UNKNOWN;
-import static smartloc.truckphone.utilsForUnitTests.unitTestTools.UnitTestUtils.makeProblemArr;
+import static smartloc.truckphone.toolsForUnitTests.unitTestUtils.UnitTestUtils.makeProblemArr;
 
 @RunWith(RobolectricTestRunner.class)
 @FixMethodOrder(MethodSorters.NAME_ASCENDING)

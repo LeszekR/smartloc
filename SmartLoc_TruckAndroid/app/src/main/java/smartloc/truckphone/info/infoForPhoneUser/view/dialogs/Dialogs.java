@@ -380,11 +380,9 @@ public class Dialogs {
      *     {@link DialogFrag_Problem_SingleFix}, will ask for fixing {@link EProblem} passed here
      *     right away,</li>
      *     <li>with some delay - when the <tt>dialogQueue</tt> is not empty; in such a case
-     *     <tt>{@link DialogFrag_Problem_SingleFix#checkBeforeShow}=true</tt> will be passed here ,
      *     <tt>DialogFrag_Problem_SingleFix</tt> will check if the problem still persists before
-     *     asking the user for fixing it, and will not show if the problem has been fixed by then.</li>.
+     *     asking the user for fixing it, and will not show if the problem has been fixed by then.</li>
      * </ul>
-     *
      * @see DialogFrag_Problem_SingleFix#DialogFrag_Problem_SingleFix()
      */
     private void scheduleProblemSingleFix(@NotNull EProblem problem) {
@@ -488,7 +486,7 @@ public class Dialogs {
     // ---------------------------------------------------------------------------------------------
     public synchronized void askEnableTracking(boolean showFirst,
                                                int messageFixProblemsId,
-                                               int messageAllFixedId) {
+                                               @Nullable Integer messageAllFixedId) {
 
         // We store custom elements of this dialog in reqsStorage because some problem fixes
         // navigate the user to Settings. While Settings are on the screen the app can get killed.
@@ -508,10 +506,13 @@ public class Dialogs {
         // we want to make sure that custom message and cancel-button requirement are observed on the
         // comeback, while we must not depend on RAM holding the params.
         int messageFixProblemsId = reqsStorage.readAskTrackingMsgId_FixProblems();
-        int messageAllFixedId = reqsStorage.readAskTrackingMsgId_AllFixed();
+        @Nullable Integer messageAllFixedId = reqsStorage.readAskTrackingMsgId_AllFixed();
+
+        // TODO 2: analyze if cancelButton is needed - use or remove the code in next line
         boolean withCancelButton = reqsStorage.isAskTrackingCancelButton();
 
-        if (messageFixProblemsId == 0 || messageAllFixedId == 0)
+        if (messageFixProblemsId == 0 || (messageAllFixedId != null && messageAllFixedId == 0))
+//        if (messageFixProblemsId == 0 || messageAllFixedId == 0)
             throw MException.get(EProdException.FAILED_TO_READ_ASK_TRACKING_MESSAGE_IDS, TAG);
 
         scheduleAskEnableTracking(true, messageFixProblemsId, messageAllFixedId);
@@ -519,7 +520,7 @@ public class Dialogs {
 
     private void scheduleAskEnableTracking(boolean showFirst,
                                            int messageFixProblemsId,
-                                           int messageAllFixedId) {
+                                           @Nullable Integer messageAllFixedId) {
         scheduleDialog(
                 showFirst,
                 brothersId_EnableTracking(messageFixProblemsId, messageAllFixedId));

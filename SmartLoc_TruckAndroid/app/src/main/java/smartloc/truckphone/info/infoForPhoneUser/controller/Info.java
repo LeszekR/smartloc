@@ -16,7 +16,6 @@ import smartloc.truckphone.info.infoForPhoneUser.view.sounds.Sound;
 import smartloc.truckphone.main.controller.main.AppState;
 import smartloc.truckphone.main.controller.main.mainLoop.MainLoop;
 import smartloc.truckphone.main.view.ActvMain;
-import smartloc.truckphone.testTools.MyLog;
 
 @Singleton
 public class Info {
@@ -293,11 +292,9 @@ public class Info {
 
     // TODO 2: probably introduce "synchronized" to many methods - analyze it
     public synchronized void askTrackingUpdateStatus(int messageFixProblemsId,
-                                                     int messageAllFixedId,
+                                                     @Nullable Integer messageAllFixedId,
                                                      @Nullable ProblemArr problems,
                                                      @NotNull EShowAskTracking eShowProblems) {
-
-        MyLog.d(TAG, "LOC_TRACKER askTrackingUpdateStatus INSIDE" + MyLog.cleanName(this));
 
         if (util.isArrayEmpty(problems)) {
             notifications.cancelAskTracking();

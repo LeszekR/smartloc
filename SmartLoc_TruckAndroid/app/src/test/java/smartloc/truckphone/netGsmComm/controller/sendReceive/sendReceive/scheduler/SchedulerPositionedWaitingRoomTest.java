@@ -7,7 +7,7 @@ import smartloc.truckphone.info.infoForServer.EEventReport;
 import smartloc.truckphone.netGsmComm.model.packet.EPacketToServer;
 import smartloc.truckphone.netGsmComm.model.packet.PacketToServer;
 import smartloc.truckphone.netGsmComm.model.packetToServerHandlers.PacketToServerHandler_EventReport;
-import smartloc.truckphone.utilsForUnitTests.unitTestImplementations.unitTestSuperclasses.UnitTestBaseRobo_Schedulers;
+import smartloc.truckphone.toolsForUnitTests.unitTestImplementations.unitTestSuperclasses.UnitTestBaseRobo_Schedulers;
 
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;

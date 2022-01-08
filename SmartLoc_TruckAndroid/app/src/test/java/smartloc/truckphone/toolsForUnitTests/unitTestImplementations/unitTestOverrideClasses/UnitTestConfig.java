@@ -1,4 +1,4 @@
-package smartloc.truckphone.utilsForUnitTests.unitTestImplementations.unitTestOverrideClasses;
+package smartloc.truckphone.toolsForUnitTests.unitTestImplementations.unitTestOverrideClasses;
 
 import smartloc.truckphone.globals.configuration.Config;
 

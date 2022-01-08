@@ -1,4 +1,4 @@
-package smartloc.truckphone.utilsForUnitTests.unitTestImplementations.unitTestOverrideClasses;
+package smartloc.truckphone.toolsForUnitTests.unitTestImplementations.unitTestOverrideClasses;
 
 import android.net.ConnectivityManager;
 import android.net.wifi.WifiManager;

@@ -32,6 +32,7 @@ import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUti
 /**
  * SYMBOLS for test TaskRunner states
  * <p><p>
+ * <p>X - engine was stopped and starts once with interval = shortest task interval
  * <p>T - engine restarts twice with interval = DELAY_INSTANT_RUN_ONCE => time to closest task
  * <p>S - engine restarts twice with interval = DELAY_INSTANT_RUN_ONCE => shortest task interval
  * <p>Y - engine stops and does not restart

@@ -1,4 +1,4 @@
-package smartloc.truckphone.utilsForUnitTests.unitTestImplementations.unitTestOverrideClasses;
+package smartloc.truckphone.toolsForUnitTests.unitTestImplementations.unitTestOverrideClasses;
 
 import android.location.Location;
 import android.location.LocationListener;
@@ -19,7 +19,7 @@ import smartloc.truckphone.exceptions.MException;
 import smartloc.truckphone.features.tracking.controller.ILocationManagerWrapper;
 import smartloc.truckphone.features.tracking.controller.locReceiver.LocReceiverGps;
 import smartloc.truckphone.testTools.MyLog;
-import smartloc.truckphone.utilsForUnitTests.unitTestTools.EUnitTestException;
+import smartloc.truckphone.toolsForUnitTests.unitTestUtils.EUnitTestException;
 
 import static android.Manifest.permission.ACCESS_COARSE_LOCATION;
 import static android.Manifest.permission.ACCESS_FINE_LOCATION;
@@ -27,7 +27,7 @@ import static org.mockito.Mockito.spy;
 import static smartloc.truckphone.globals.utils.UtilStatic.round;
 import static smartloc.truckphone.testTools.MyLog.bracedName;
 import static smartloc.truckphone.testTools.MyLog.cleanName;
-import static smartloc.truckphone.utilsForUnitTests.unitTestTools.UnitTestUtils.makeLocationGps;
+import static smartloc.truckphone.toolsForUnitTests.unitTestUtils.UnitTestUtils.makeLocationGps;
 
 /**
  * Class created to replace native {@link LocationManager} in tests.

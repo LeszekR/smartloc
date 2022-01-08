@@ -5,10 +5,10 @@ import smartloc.truckphone.globals.configuration.Config;
 public class InstrTestConfig extends Config {
 
     // Do NOT go below 200 ms - timer granularity is not small enough and estimated time
-    // of new TimerTask() is not precise enough, and Timer, TimerTask creation, runAllTasks() - all take
-    // too big part of shorter UNIT - tests may fail not because code is bad but because with
+    // of new TimerTask() is not precise enough, and Timer, TimerTask creation, runAllTasks() - all
+    // take too big part of shorter UNIT - tests may fail not because code is bad but because with
     // such short UNIT time margins get mixed.
-    private static final long UNIT = 200;
+    private static final long UNIT = 300;
 
     public static final long UNIT_1 = UNIT;
     public static final long UNIT_2 = UNIT * 2;

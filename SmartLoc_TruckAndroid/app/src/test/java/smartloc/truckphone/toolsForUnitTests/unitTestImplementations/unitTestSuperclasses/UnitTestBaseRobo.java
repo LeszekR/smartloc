@@ -1,4 +1,4 @@
-package smartloc.truckphone.utilsForUnitTests.unitTestImplementations.unitTestSuperclasses;
+package smartloc.truckphone.toolsForUnitTests.unitTestImplementations.unitTestSuperclasses;
 
 import org.junit.Before;
 import org.junit.FixMethodOrder;
@@ -13,9 +13,9 @@ import smartloc.truckphone.globals.dagger.AppGraph;
 import smartloc.truckphone.main.controller.main.Main;
 import smartloc.truckphone.main.model.MainStorage;
 import smartloc.truckphone.main.model.ReqsStorage;
-import smartloc.truckphone.utilsForUnitTests.unitTestImplementations.unitTestOverrideClasses.UnitTestAppState;
-import smartloc.truckphone.utilsForUnitTests.unitTestImplementations.unitTestOverrideClasses.UnitTestMain;
-import smartloc.truckphone.utilsForUnitTests.unitTestImplementations.unitTestOverrideClasses.UnitTestMainLoop;
+import smartloc.truckphone.toolsForUnitTests.unitTestImplementations.unitTestOverrideClasses.UnitTestAppState;
+import smartloc.truckphone.toolsForUnitTests.unitTestImplementations.unitTestOverrideClasses.UnitTestMain;
+import smartloc.truckphone.toolsForUnitTests.unitTestImplementations.unitTestOverrideClasses.UnitTestMainLoop;
 
 import static android.content.Context.MODE_PRIVATE;
 import static org.mockito.Mockito.reset;

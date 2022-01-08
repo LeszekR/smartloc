@@ -1,4 +1,4 @@
-package smartloc.truckphone.utilsForUnitTests.unitTestImplementations.unitTestSuperclasses;
+package smartloc.truckphone.toolsForUnitTests.unitTestImplementations.unitTestSuperclasses;
 
 import org.junit.Before;
 

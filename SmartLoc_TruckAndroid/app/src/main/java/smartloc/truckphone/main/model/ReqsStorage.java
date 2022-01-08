@@ -247,12 +247,16 @@ public class ReqsStorage extends StorageBase {
         return readInt(EReqsStorage.ASK_TRACKING_MESSAGE_FIX_PROBLEMS, 0);
     }
 
-    public void saveAskTrackingMsgId_AllFixed(int messageId) {
+    public void saveAskTrackingMsgId_AllFixed(@Nullable Integer messageId) {
+        if (messageId == null)
+            messageId = -1;
         commitInt(EReqsStorage.ASK_TRACKING_MESSAGE_ALL_FIXED, messageId);
     }
 
-    public int readAskTrackingMsgId_AllFixed() {
-        return readInt(EReqsStorage.ASK_TRACKING_MESSAGE_ALL_FIXED, 0);
+    @Nullable
+    public Integer readAskTrackingMsgId_AllFixed() {
+        int messageId = readInt(EReqsStorage.ASK_TRACKING_MESSAGE_ALL_FIXED, 0);
+        return messageId == -1 ? null : messageId;
     }
 
     public void saveAskTrackingShowCancel(boolean showCancelButton) {

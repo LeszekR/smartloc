@@ -32,10 +32,9 @@ import smartloc.truckphone.netGsmComm.model.packet.PacketToServer;
 import smartloc.truckphone.testTools.MyLog;
 
 import static smartloc.truckphone.features.tracking.controller.ELocTask.RELEASE_PACKETS_WITH_POSITION;
-import static smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTracking.DIALOG_ALWAYS;
+import static smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTracking.DIALOG_IF_HAS_PROBLEMS;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTracking.DIALOG_NEVER;
 import static smartloc.truckphone.main.controller.main.mainLoop.EMainTask.RELEASE_LOCATION_PACKETS_ON_TIMEOUT;
-import static smartloc.truckphone.testTools.MyLog.cleanName;
 
 
 /**
@@ -184,18 +183,16 @@ public class LocTracker extends TaskRunner<Location> {
 
             // After release no packets are waiting - we disable the task
             if (locStorage.getPacketsWaitingForPosition().isEmpty()) {
-                nRepsAdjustAccuracy = 0;
+                nRepsAdjustAccuracy = 0; // to unlock setting it next time in releasePacketsWaitingForPosition()
                 mainLoop.disableTask(RELEASE_LOCATION_PACKETS_ON_TIMEOUT);
             }
 
             // In case new packet waiting for location was scheduled right after waitingRoom released
-            // previous ones but before this method returned. In this case we must continue trying to
-            // release to send the new packet. Otherwise it will have to wait indefinitely for next call
-            // to release packets waiting for position.
-            else {
-                nRepsAdjustAccuracy = config.N_REPS_ADJUST_LOC_ACCURACY;
+            // previous ones but before this method returned. In this case MainLoop must continue
+            // making sure that releasing packets will be eventually called even if LocationManager
+            // fails to call onLocationChanged() ever again.
+            else
                 mainLoop.enableTaskSingleRun(RELEASE_LOCATION_PACKETS_ON_TIMEOUT, false, true);
-            }
         }
     }
 
@@ -303,7 +300,6 @@ public class LocTracker extends TaskRunner<Location> {
         }
 
         // No fresh location, can't get one at the moment, we need the user to fix the problems. We:
-        // - show the user dialog demanding they fix location problems.
         // - start waiting timeout (approx. 1 min) for the user to fix the problems
         // - after the timeout MainLoop should
         else {
@@ -314,15 +310,15 @@ public class LocTracker extends TaskRunner<Location> {
                     false);
         }
 
-        // TODO test-cleanup
-        MyLog.d(TAG, "LOC_TRACKER askTrackingUpdateStatus: " + cleanName(info));
-
-        // Update tracking status for the user to see
+        // We update tracking status for the user
+        // - to see current status
+        // - in case locating is not available be asked for fix with dialog demanding they fix
+        // location problems.
         info.askTrackingUpdateStatus(
                 R.string.dialog_enable_tracking_loctracker,
-                R.string.dialog_enable_tracking_all_fixed,
+                null,
                 problems,
-                DIALOG_ALWAYS);
+                DIALOG_IF_HAS_PROBLEMS);
     }
 
 
