@@ -258,7 +258,7 @@ public abstract class TaskRunner<T> {
      *
      * @param problems {@link ProblemArr} of problems preventing this <tt>TaskRunner</tt> from running
      */
-    public final void startTaskLoop(ProblemArr problems) {
+    public /*final*/ void startTaskLoop(ProblemArr problems) {
         adjustEngineSpeedIfShould(true, problems, timeMillisNow());
     }
 

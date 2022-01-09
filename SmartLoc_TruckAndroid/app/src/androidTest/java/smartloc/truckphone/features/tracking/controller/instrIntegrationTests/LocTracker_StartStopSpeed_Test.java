@@ -392,7 +392,6 @@ public class LocTracker_StartStopSpeed_Test extends InstrTestBase_LocTracker {
         verify(schedulerMailboxSpy, never()).savePosition(any());
     }
 
-
     @Test
     public void h08_startTaskLoop__whenGPSAvailable__startsLocReceiverGPS() {
 
@@ -449,7 +448,6 @@ public class LocTracker_StartStopSpeed_Test extends InstrTestBase_LocTracker {
         assertFalse(locReceiverNetSpy.isRunning());
     }
 
-
     @Test
     public void h10_startLoop__whenGPSUnavailable__startsLocReceiverNET() {
 
@@ -479,7 +477,6 @@ public class LocTracker_StartStopSpeed_Test extends InstrTestBase_LocTracker {
         assertFalse(locReceiverGpsSpy.isRunning());
         assertTrue(locReceiverNetSpy.isRunning());
     }
-
 
     @Test
     public void h12_startLoop__whenLocationUnavailable__neverStartsLocating() {

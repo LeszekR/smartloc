@@ -291,6 +291,18 @@ public class Info {
     //  (follow "track_status" sheet in SmartLoc_project_01.xls)
 
     // TODO 2: probably introduce "synchronized" to many methods - analyze it
+    /**
+     * Updates tracking status for the user:
+     * <ul>
+     *     <li>shows/dismisses notification</li>
+     *     <li>sets tracking-button color</li>
+     *     <li>in some cases (depending on relation between <tt>problems</tt> and
+     *     <tt>eShowProblems</tt>) shows dialog that asks the user to fix the problems</li>
+     * </ul>
+     * @param problems {@link EProblem}s preventing locating
+     * @param eShowProblems controls when to show the ask-fix-problems dialog
+     * <br><br>
+     */
     public synchronized void askTrackingUpdateStatus(int messageFixProblemsId,
                                                      @Nullable Integer messageAllFixedId,
                                                      @Nullable ProblemArr problems,
@@ -322,9 +334,12 @@ public class Info {
             case DIALOG_IF_HAS_PROBLEMS_EXCEPT_TRACKING_OFF: {
                 if (util.isArrayEmpty(problems))
                     return false;
-                if (problems.size() == 1 && problems.contains(EProblem.TRACKING_OFF))
+                return problems.size() != 1 || !problems.contains(EProblem.TRACKING_OFF);
+            }
+            case DIALOG_IF_TRACKING_ON_BUT_HAS_PROBLEMS: {
+                if (util.isArrayEmpty(problems))
                     return false;
-                return true;
+                return !problems.contains(EProblem.TRACKING_OFF);
             }
             default:
                 return true;

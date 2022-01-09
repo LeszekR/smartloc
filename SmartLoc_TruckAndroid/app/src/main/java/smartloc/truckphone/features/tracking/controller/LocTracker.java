@@ -32,7 +32,7 @@ import smartloc.truckphone.netGsmComm.model.packet.PacketToServer;
 import smartloc.truckphone.testTools.MyLog;
 
 import static smartloc.truckphone.features.tracking.controller.ELocTask.RELEASE_PACKETS_WITH_POSITION;
-import static smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTracking.DIALOG_IF_HAS_PROBLEMS;
+import static smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTracking.DIALOG_IF_TRACKING_ON_BUT_HAS_PROBLEMS;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTracking.DIALOG_NEVER;
 import static smartloc.truckphone.main.controller.main.mainLoop.EMainTask.RELEASE_LOCATION_PACKETS_ON_TIMEOUT;
 
@@ -136,6 +136,17 @@ public class LocTracker extends TaskRunner<Location> {
     @Nullable
     protected ProblemArr checkProblems() {
         return appState.checkForTracking();
+    }
+
+    @Override
+    public final void startTaskLoop(@Nullable ProblemArr problems) {
+        if (problems == null)
+            problems = appState.checkForTracking();
+
+        super.startTaskLoop(problems);
+
+        if (!appState.isLocatingAvailable(problems) && locStorage.getPacketsWaitingForPosition().size() > 0)
+            releaseWaitingPacketsNow();
     }
 
     @Override
@@ -311,14 +322,13 @@ public class LocTracker extends TaskRunner<Location> {
         }
 
         // We update tracking status for the user
-        // - to see current status
-        // - in case locating is not available be asked for fix with dialog demanding they fix
-        // location problems.
+        // - always - show current status by showing/dismissing notification and setting tracking-button color
+        // - if tracking on but locating not available show dialog asking to fix the problems
         info.askTrackingUpdateStatus(
                 R.string.dialog_enable_tracking_loctracker,
                 null,
                 problems,
-                DIALOG_IF_HAS_PROBLEMS);
+                DIALOG_IF_TRACKING_ON_BUT_HAS_PROBLEMS);
     }
 
 

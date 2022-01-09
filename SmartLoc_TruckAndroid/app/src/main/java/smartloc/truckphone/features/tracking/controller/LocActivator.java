@@ -79,6 +79,7 @@ public class LocActivator {
     public void enableTracking(ProblemArr problems) {
         if (problems == null)
             problems = appState.checkForTracking();
+
         locStorage.setTrackingEnabled(true);
         locTracker.startTaskLoop(problems);
         eventReport.sendEventPosition(EEventReport.TRACKING_ON);
