@@ -36,7 +36,7 @@ import smartloc.truckphone.netGsmComm.model.packetToServerHandlers.PacketToServe
  * to <tt>{@link SchedulerOutbox}</tt>.
  * <br>_________________________________________________________________________________________<br>
  * <br>
- * <tt>LocTracker</tt> activates the task in its <tt>releasePacketsWaitingForPosition()</tt> running the following steps:
+ * <tt>LocTracker</tt> activates the task in its <tt>releasePacketsWaitingForLocation()</tt> running the following steps:
  * <br><br>If <tt>LocTracker</tt> has fresh enough <tt>Location</tt> - then runs the
  * <tt>LoopTask.callback</tt> using this location.
  * <p><br>
@@ -54,7 +54,7 @@ import smartloc.truckphone.netGsmComm.model.packetToServerHandlers.PacketToServe
  * and getting fresh location is still impossible - calls the <tt>LoopTask.callback</tt>
  * with <tt>Location = null</tt>.
  * <p><br>
- * If timeout has not run yet - does nothing (<tt>releasePacketsWaitingForPosition()</tt> will be called again by
+ * If timeout has not run yet - does nothing (<tt>releasePacketsWaitingForLocation()</tt> will be called again by
  * <tt>{@link MainLoop}</tt>).
  * <p><br>
  * Finally if it is the first call and the above
@@ -176,6 +176,6 @@ public class SchedulerPositioned {
     // ==============================================================================================
     private void scheduleWithPosition(PacketToServer packet) {
         waitingRoom.addPacket(packet);
-        locTracker.releasePacketsWaitingForPosition();
+        locTracker.releasePacketsWaitingForLocation();
     }
 }

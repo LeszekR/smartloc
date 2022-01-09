@@ -76,7 +76,7 @@ public class UnitTestBaseRobo_LocTracker extends UnitTestBaseRobo {
         waitingRoomSpy = appGraph.schedulerPositionWaitingRoom();
 
         savePositions = locTrackerSpy.getTask(ELocTask.SAVE_POSITION);
-        releasePackets = locTrackerSpy.getTask(ELocTask.RELEASE_PACKETS_WITH_POSITION);
+        releasePackets = locTrackerSpy.getTask(ELocTask.RELEASE_PACKETS_WITH_LOCATION);
 
         prepTask(fConfig, false, 0, savePositions);
         prepTask(fConfig, false, 0, releasePackets);

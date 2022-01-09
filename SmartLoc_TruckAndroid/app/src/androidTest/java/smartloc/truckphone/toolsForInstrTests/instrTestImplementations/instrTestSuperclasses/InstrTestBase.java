@@ -28,7 +28,6 @@ import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTest
 import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestMainLoop;
 import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestProblemFixer;
 
-import static android.content.Context.MODE_PRIVATE;
 import static org.mockito.Mockito.reset;
 import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.disableAnimationsOnEmulator;
 
@@ -120,8 +119,9 @@ public class InstrTestBase {
         // Initialize clean app
         mainLoopSpy.stop();
         mainLoopSpy.doNothingExceptInTasks();
-        mainSpy.getSharedPreferences(locStorage.sharedPrefsId, MODE_PRIVATE).edit().clear().commit();
-        mainSpy.getSharedPreferences(reqsStorage.sharedPrefsId, MODE_PRIVATE).edit().clear().commit();
+        mainStorage.getSharedPreferences().edit().clear();
+        reqsStorage.getSharedPreferences().edit().clear();
+        locStorage.getSharedPreferences().edit().clear();
 
         appStateSpy.killProblemsAll();
         appGraph.debugSettings().doDebugInit();

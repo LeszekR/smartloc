@@ -352,7 +352,11 @@ public class InstrTestUtils {
 
     @NotNull
     public static ViewAssertion isNotShowing() {
-        return matches(not(isDisplayed()));
+//        try {
+            return matches(not(isDisplayed()));
+//        } catch (Exception e) {
+//            return doesNotExist();
+//        }
     }
 
     public static void selectSpinnerInDialog(int spinnerId, String selectText) {

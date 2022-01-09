@@ -339,7 +339,9 @@ public class Info {
             case DIALOG_IF_TRACKING_ON_BUT_HAS_PROBLEMS: {
                 if (util.isArrayEmpty(problems))
                     return false;
-                return !problems.contains(EProblem.TRACKING_OFF);
+                if (!appState.isTrackingOn())
+                    return appState.hasFreshLocationRequest();
+                return problems.size() != 1 || !problems.contains(EProblem.TRACKING_OFF);
             }
             default:
                 return true;

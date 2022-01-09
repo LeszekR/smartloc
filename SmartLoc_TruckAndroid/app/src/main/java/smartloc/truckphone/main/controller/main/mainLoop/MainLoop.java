@@ -159,11 +159,11 @@ public class MainLoop extends TaskRunner<Void> {
 
         // RELEASE PACKETS WAITING FOR POSITION IN SCHEDULER-POSITIONED-WAITING-ROOM
         // ...........................................................................
-        // This task's sole purpose is to call once LocTracker.releasePacketsWaitingForPosition
-        // in the case when for any reason LocReceiver failed to call LocTracker.releasePacketsWaitingForPosition
+        // This task's sole purpose is to call once LocTracker.releasePacketsWaitingForLocation
+        // in the case when for any reason LocReceiver failed to call LocTracker.releasePacketsWaitingForLocation
         // (via TaskRunner.runAllTasks) after ELocTask.RELEASE_PACKETS_WAITING_FOR_POSITION was activated.
         // RELEASE_PACKETS_WAITING_FOR_POSITION speeds-up LocReceiver and asynchronously waits for
-        // it to call LocTracker.releasePacketsWaitingForPosition. This being asynchronous is the
+        // it to call LocTracker.releasePacketsWaitingForLocation. This being asynchronous is the
         // reason for us to make sure we never wait indefinitely for the call. To avoid it here we
         // create single-run task which will fire in case timeout expired and this way by force
         // will release packets waiting (in vain) for new location (they will go with null location).
@@ -394,7 +394,7 @@ public class MainLoop extends TaskRunner<Void> {
      * to fix them. During the time will try to release packets every {@link Config#INTERVAL_RELEASE_PACKETS_ON_RESTORED_LOCATION}.
      * <br><br>Then
      * <ul>
-     *     <li>if locating is restored - calls {@link LocTracker#releasePacketsWaitingForPosition()}
+     *     <li>if locating is restored - calls {@link LocTracker#releasePacketsWaitingForLocation()}
      *     for it to try get fresh location,</li>
      *     <li>else - releases the packets with any location we can get from {@link LocReceiver#getLastGoodLocation()}</li>.
      * </ul>
@@ -402,7 +402,7 @@ public class MainLoop extends TaskRunner<Void> {
     @SuppressWarnings("ConstantConditions")
     protected void releasePacketsOnRestoredLocation() {
         if (appState.isLocatingAvailableCheck())
-            locTracker.releasePacketsWaitingForPosition();
+            locTracker.releasePacketsWaitingForLocation();
         else if (getTask(RELEASE_PACKETS_ON_RESTORED_LOCATION).getNReps() == 0)
             locTracker.releaseWaitingPacketsNow();
     }
