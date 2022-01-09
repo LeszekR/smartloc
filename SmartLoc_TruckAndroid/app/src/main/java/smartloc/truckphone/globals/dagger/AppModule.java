@@ -107,8 +107,8 @@ public class AppModule {
 
     @Singleton
     @Provides
-    protected MainLoopEngine provideMainLoopEngine() {
-        return new MainLoopEngine();
+    protected MainLoopEngine provideMainLoopEngine(@NotNull Config config) {
+        return new MainLoopEngine(config);
     }
 
     @Singleton

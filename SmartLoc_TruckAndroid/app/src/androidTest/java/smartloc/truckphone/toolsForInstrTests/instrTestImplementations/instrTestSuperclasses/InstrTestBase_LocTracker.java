@@ -72,9 +72,10 @@ public class InstrTestBase_LocTracker extends InstrTestBase {
     protected LoopTask taskMainReleaseOnTimeout;
     protected LoopTask taskMainReleaseOnRestored;
 
-    protected int delayInstant;
-    protected int intervalSavePosFast, intervalSavePosSlow, intervalReleasePack;
-    protected int timeRestartLocManager, timeRunTasks;
+    protected int delayInstant, delayInstantLocManager;
+    protected int intervalSavePosFast, intervalSavePosSlow, intervalReleasePack, intervalRestoreLocating;
+    protected int timeoutReleasePack, timeoutRestoreLocating;
+    protected int timeRestartMainLoop, timeRestartLocManager, timeRunTasks;
     protected int nRepsRelease;
 
     protected WaitingThread waitingThread_A, waitingThread_B, waitingThread_C, waitingThread_D;
@@ -108,19 +109,24 @@ public class InstrTestBase_LocTracker extends InstrTestBase {
 
         taskSavePositions = locTrackerSpy.getTask(ELocTask.SAVE_POSITION);
         taskReleasePackets = locTrackerSpy.getTask(ELocTask.RELEASE_PACKETS_WITH_LOCATION);
-        taskMainReleaseOnTimeout = mainLoopSpy.getTask(EMainTask.RELEASE_LOCATION_PACKETS_ON_TIMEOUT);
+        taskMainReleaseOnTimeout = mainLoopSpy.getTask(EMainTask.RELEASE_LOCATION_PACKETS_WAITING_ACCURACY);
         taskMainReleaseOnRestored = mainLoopSpy.getTask(EMainTask.RELEASE_PACKETS_ON_RESTORED_LOCATION);
 
         // prepare app state
-        prepTask(fConfig, false, 0, taskSavePositions);
+//        prepTask(fConfig, false, 0, taskSavePositions);
         prepTask(fConfig, false, 0, taskReleasePackets);
 
         // set all test time-intervals
         intervalSavePosSlow = (int) fConfig.INTERVAL_TRACKING_SLOW;
         intervalSavePosFast = (int) fConfig.INTERVAL_TRACKING_FAST;
         intervalReleasePack = (int) fConfig.INTERVAL_RELEASE_PACKETS_WITH_LOCATION;
+        timeoutReleasePack = (int) fConfig.TIMEOUT_RELEASE_LOCATION_PACKETS_WAITING_ACCURACY;
+        intervalRestoreLocating = (int) fConfig.INTERVAL_RELEASE_PACKETS_ON_RESTORED_LOCATION;
+        timeoutRestoreLocating = (int) fConfig.TIMEOUT_RELEASE_PACKETS_ON_RESTORED_LOCATION;
 
         delayInstant = (int) fConfig.DELAY_INSTANT_RUN_ONCE;
+        delayInstantLocManager = (int) fConfig.MIN_INTERVAL_LOCATION_MANAGER;
+        timeRestartMainLoop = 3;
         timeRestartLocManager = 8;
         timeRunTasks = 20;
         waitInterval = timeRestartLocManager / 2;

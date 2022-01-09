@@ -66,9 +66,10 @@ public class UnitTestBase_TaskRunner {
     protected LoopTask input_2_unlimit;
     protected LoopTask input_2_single_runSetter;
 
+    protected FakeTaskRunnerEngineVoid engineVoid;
+    protected FakeTaskRunnerEngineInput engineInput;
+
     @Spy protected UtilsTime utilsTime;
-    @Spy protected FakeTaskRunnerEngineVoid engineVoid;
-    @Spy protected FakeTaskRunnerEngineInput engineInput;
     @Spy protected FakeTaskOwner taskOwner;
     @Spy protected FakeTaskOwnerWithSuccess taskOwnerWithSuccess;
     @Captor protected ArgumentCaptor<Integer> acInteger1;
@@ -91,7 +92,12 @@ public class UnitTestBase_TaskRunner {
     public void setUp() {
         fConfig = new UnitTestConfig();
         fStorage = new TaskRunnerStorage(ApplicationProvider.getApplicationContext(), "TEST_STORAGE");
+
         utilsTime = spy(new UtilsTime());
+        engineVoid = spy(new FakeTaskRunnerEngineVoid(fConfig));
+        engineVoid.setThisEngine(engineVoid);
+        engineInput = spy(new FakeTaskRunnerEngineInput(fConfig));
+        engineInput.setThisEngine(engineInput);
 
         runnerVoid = new FakeTaskRunnerVoid(fConfig, fStorage, utilsTime, engineVoid, taskOwner, taskOwnerWithSuccess);
         void_1_unlimit = runnerVoid.getOneTask(EFakeTask.VOID_1_UNLIMIT);

@@ -89,8 +89,8 @@ public class UnitTestAppModule extends AppModule {
     @Override
     @Singleton
     @Provides
-    protected MainLoopEngine provideMainLoopEngine() {
-        return spy(new MainLoopEngine());
+    protected MainLoopEngine provideMainLoopEngine(@NotNull Config config) {
+        return spy(new MainLoopEngine(config));
     }
 
     @Override

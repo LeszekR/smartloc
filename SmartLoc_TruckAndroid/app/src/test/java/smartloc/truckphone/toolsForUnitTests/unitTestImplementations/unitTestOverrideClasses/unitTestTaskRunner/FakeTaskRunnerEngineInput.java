@@ -9,29 +9,32 @@ import lombok.Getter;
 import lombok.Setter;
 import smartloc.truckphone.globals.components.model.ProblemArr;
 import smartloc.truckphone.globals.components.taskRunner.TaskRunnerEngine;
+import smartloc.truckphone.globals.configuration.Config;
 
 import static smartloc.truckphone.test_helpers.TestUtils.getTimeMsNs;
 
 
 public class FakeTaskRunnerEngineInput extends TaskRunnerEngine<Integer> {
 
-    private final FakeTaskRunnerEngineInput thisEngine = this;
+    @Setter private FakeTaskRunnerEngineInput thisEngine;
     private long interval;
 
     private Timer timer;
     private TimerTask timerTask;
-    @Setter @Getter private int input = 0;
+    @Setter
+    @Getter
+    private int input = 0;
 
 
     // declaration for Mockito to create mocks
-    public FakeTaskRunnerEngineInput() {
-        super();
+    public FakeTaskRunnerEngineInput(@NotNull Config config) {
+        super(config);
     }
 
     // declaration for Mockito to verify times()
     @Override
     public void restartLoop(ProblemArr problems, long interval) {
-        super.restartLoop(problems,interval);
+        super.restartLoop(problems, interval);
     }
 
     @Override
@@ -63,6 +66,11 @@ public class FakeTaskRunnerEngineInput extends TaskRunnerEngine<Integer> {
     @Override
     public boolean isRunning() {
         return timer != null;
+    }
+
+    @Override
+    public long getDelayInstant() {
+        return config.DELAY_INSTANT_RUN_ONCE;
     }
 
     @NotNull

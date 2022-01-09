@@ -113,7 +113,7 @@ public class InstrTestMainLoop extends MainLoop {
 
         // RELEASE PACKETS WAITING FOR POSITION IN SCHEDULER-POSITIONED-WAITING-ROOM
         // ...........................................................................
-        if (!tasksArr.contains(EMainTask.RELEASE_LOCATION_PACKETS_ON_TIMEOUT))
+        if (!tasksArr.contains(EMainTask.RELEASE_LOCATION_PACKETS_WAITING_ACCURACY))
             doNothing().when(this).releaseLocationPacketsOnTimeout();
         if (!tasksArr.contains(EMainTask.RELEASE_PACKETS_ON_RESTORED_LOCATION))
             doNothing().when(this).releasePacketsOnRestoredLocation();

@@ -5,7 +5,9 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.TimerTask;
 
+import lombok.Setter;
 import smartloc.truckphone.globals.components.model.ProblemArr;
+import smartloc.truckphone.globals.configuration.Config;
 import smartloc.truckphone.main.controller.main.mainLoop.MainLoopEngine;
 
 import static smartloc.truckphone.test_helpers.TestUtils.getTimeMsNs;
@@ -15,13 +17,13 @@ public class FakeTaskRunnerEngineVoid extends MainLoopEngine {
 
     private final String TAG = getClass().getSimpleName() + "@" + this.hashCode();
 
-    private final FakeTaskRunnerEngineVoid thisEngine = this;
+    @Setter private FakeTaskRunnerEngineVoid thisEngine;
     private long interval;
 
 
     // declaration for Mockito to create mocks
-    public FakeTaskRunnerEngineVoid() {
-        super();
+    public FakeTaskRunnerEngineVoid(@NotNull Config config) {
+        super(config);
     }
 
     // declaration for Mockito to verify times()

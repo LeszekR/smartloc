@@ -19,7 +19,6 @@ public class LocReceiver extends TaskRunnerEngine<Location> {
 
     private final String TAG = getClass().getSimpleName() + "@" + this.hashCode();
 
-    private final Config config;
     private final AppState appState;
     private final LocReceiverGps locReceiverGps;
     private final LocReceiverNet locReceiverNet;
@@ -34,7 +33,8 @@ public class LocReceiver extends TaskRunnerEngine<Location> {
             @NonNull LocReceiverNet locReceiverNet,
             @NonNull UtilsTime utilsTime) {
 
-        this.config = config;
+        super(config);
+
         this.appState = appState;
         this.locReceiverGps = locReceiverGps;
         this.locReceiverNet = locReceiverNet;
@@ -88,6 +88,10 @@ public class LocReceiver extends TaskRunnerEngine<Location> {
         return locReceiverGps.isRunning() || locReceiverNet.isRunning();
     }
 
+    @Override
+    public long getDelayInstant() {
+        return config.MIN_INTERVAL_LOCATION_MANAGER;
+    }
 
     @Nullable
     public Location getLastGoodLocation() {

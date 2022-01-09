@@ -10,6 +10,7 @@ import javax.inject.Singleton;
 
 import smartloc.truckphone.globals.components.model.ProblemArr;
 import smartloc.truckphone.globals.components.taskRunner.TaskRunnerEngine;
+import smartloc.truckphone.globals.configuration.Config;
 
 
 @Singleton
@@ -21,8 +22,9 @@ public class MainLoopEngine extends TaskRunnerEngine<Void> {
     // TODO 0: if makes sense - replace Timer with Handler as in InstrTestLocationManager
 
 
-//    @Inject
-    public MainLoopEngine() {}
+    public MainLoopEngine(@NotNull Config config) {
+        super(config);
+    }
 
 
     // TASK_RUNNER_ENGINE
@@ -65,6 +67,11 @@ public class MainLoopEngine extends TaskRunnerEngine<Void> {
     @Override
     public boolean isRunning() {
         return timer != null;
+    }
+
+    @Override
+    public long getDelayInstant() {
+        return config.DELAY_INSTANT_RUN_ONCE;
     }
 
     @NotNull

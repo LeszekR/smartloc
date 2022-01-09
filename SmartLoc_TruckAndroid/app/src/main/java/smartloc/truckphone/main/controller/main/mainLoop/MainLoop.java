@@ -170,8 +170,8 @@ public class MainLoop extends TaskRunner<Void> {
         // Therefore its interval must be longer than LocTracker ELocTask.RELEASE_PACKETS_WAITING_FOR_POSITION
         // whose interval is config.INTERVAL_TRACKING_IMMEDIATE
         addSingleRunTask(
-                EMainTask.RELEASE_LOCATION_PACKETS_ON_TIMEOUT,
-                config.TIMEOUT_RELEASE_LOCATION_PACKETS,
+                EMainTask.RELEASE_LOCATION_PACKETS_WAITING_ACCURACY,
+                config.TIMEOUT_RELEASE_LOCATION_PACKETS_WAITING_ACCURACY,
                 SchedulerPositionedWaitingRoom.class,
                 this::releaseLocationPacketsOnTimeout,
                 false);
@@ -179,7 +179,8 @@ public class MainLoop extends TaskRunner<Void> {
         addRepsLimitedTask(
                 EMainTask.RELEASE_PACKETS_ON_RESTORED_LOCATION,
                 config.INTERVAL_RELEASE_PACKETS_ON_RESTORED_LOCATION,
-                SchedulerPositionedWaitingRoom.class,
+                null,
+//                SchedulerPositionedWaitingRoom.class,
                 this::releasePacketsOnRestoredLocation,
                 0,  // nReps will be set each time the task is enabled in LocTracker
                 false);
@@ -402,8 +403,9 @@ public class MainLoop extends TaskRunner<Void> {
     @SuppressWarnings("ConstantConditions")
     protected void releasePacketsOnRestoredLocation() {
         if (appState.isLocatingAvailableCheck())
+            // the task will be disabled when its successChecker - waitingRoom - says no more waiting packets
             locTracker.releasePacketsWaitingForLocation();
-        else if (getTask(RELEASE_PACKETS_ON_RESTORED_LOCATION).getNReps() == 0)
+        else if (getTask(RELEASE_PACKETS_ON_RESTORED_LOCATION).getNReps() == 1)
             locTracker.releaseWaitingPacketsNow();
     }
 

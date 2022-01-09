@@ -13,7 +13,6 @@ import smartloc.truckphone.globals.components.taskRunner.IELoopTask;
 import smartloc.truckphone.globals.components.taskRunner.ILoopTaskSuccessChecker;
 import smartloc.truckphone.globals.components.taskRunner.LoopTask;
 import smartloc.truckphone.globals.components.taskRunner.TaskRunner;
-import smartloc.truckphone.globals.components.taskRunner.TaskRunnerEngine;
 import smartloc.truckphone.globals.components.taskRunner.TaskRunnerStorage;
 import smartloc.truckphone.globals.utils.UtilsTime;
 import smartloc.truckphone.toolsForUnitTests.unitTestImplementations.unitTestOverrideClasses.UnitTestConfig;
@@ -42,7 +41,7 @@ public class FakeTaskRunnerVoid extends TaskRunner<Void> {
             @NonNull UnitTestConfig config,
             @NonNull TaskRunnerStorage storage,
             @NotNull UtilsTime utilsTime,
-            @NonNull TaskRunnerEngine<Void> engine,
+            @NonNull FakeTaskRunnerEngineVoid engine,
             @NonNull FakeTaskOwner fakeTaskOwner,
             @NonNull FakeTaskOwnerWithSuccess fakeTaskOwnerWithSuccess,
             boolean zeroTimeNextRun) {
@@ -61,7 +60,7 @@ public class FakeTaskRunnerVoid extends TaskRunner<Void> {
             @NonNull UnitTestConfig config,
             @NonNull TaskRunnerStorage storage,
             @NotNull UtilsTime utilsTime,
-            @NonNull TaskRunnerEngine<Void> engine,
+            @NonNull FakeTaskRunnerEngineVoid engine,
             @NonNull FakeTaskOwner fakeTaskOwner,
             @NonNull FakeTaskOwnerWithSuccess fakeTaskOwnerWithSuccess) {
 

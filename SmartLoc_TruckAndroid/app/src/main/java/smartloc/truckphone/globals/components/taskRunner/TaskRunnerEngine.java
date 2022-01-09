@@ -3,6 +3,7 @@ package smartloc.truckphone.globals.components.taskRunner;
 import android.location.Location;
 import android.location.LocationManager;
 
+import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Timer;
@@ -12,6 +13,7 @@ import smartloc.truckphone.exceptions.EProdException;
 import smartloc.truckphone.exceptions.MException;
 import smartloc.truckphone.features.tracking.controller.locReceiver.LocReceiver;
 import smartloc.truckphone.globals.components.model.ProblemArr;
+import smartloc.truckphone.globals.configuration.Config;
 import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
 
 
@@ -45,13 +47,19 @@ public abstract class TaskRunnerEngine<T> {
     @Setter
     private TaskRunner<T> listener = null;
 
+    protected final Config config;
 
     // ABSTRACT
     // ==============================================================================================
     public abstract void startLoop(@Nullable ProblemArr problems, long interval);
     public abstract void stopLoop();
     public abstract boolean isRunning();
+    public abstract long getDelayInstant();
 
+
+    public TaskRunnerEngine(@NotNull Config config) {
+        this.config = config;
+    }
 
     // PUBLIC
     // ==============================================================================================
@@ -75,7 +83,7 @@ public abstract class TaskRunnerEngine<T> {
     // ==============================================================================================
     protected void runListenerTasks(@Nullable T input) {
         if (listener == null)
-                throw MException.get(EProdException.NULL_TASK_RUNNER_LISTENER, TAG);
+            throw MException.get(EProdException.NULL_TASK_RUNNER_LISTENER, TAG);
 
         listener.runAllTasks(input);
     }

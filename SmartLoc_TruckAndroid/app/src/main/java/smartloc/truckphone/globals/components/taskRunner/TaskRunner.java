@@ -648,7 +648,7 @@ public abstract class TaskRunner<T> {
 
         return Math.max(
                 task.getTimeNextRun() - timeNow,
-                config.DELAY_INSTANT_RUN_ONCE);
+                engine.getDelayInstant());
     }
 
 

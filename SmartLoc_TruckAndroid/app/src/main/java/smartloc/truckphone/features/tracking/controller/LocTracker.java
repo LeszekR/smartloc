@@ -34,7 +34,7 @@ import smartloc.truckphone.testTools.MyLog;
 import static smartloc.truckphone.features.tracking.controller.ELocTask.RELEASE_PACKETS_WITH_LOCATION;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTracking.DIALOG_IF_TRACKING_ON_BUT_HAS_PROBLEMS;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTracking.DIALOG_NEVER;
-import static smartloc.truckphone.main.controller.main.mainLoop.EMainTask.RELEASE_LOCATION_PACKETS_ON_TIMEOUT;
+import static smartloc.truckphone.main.controller.main.mainLoop.EMainTask.RELEASE_LOCATION_PACKETS_WAITING_ACCURACY;
 import static smartloc.truckphone.main.controller.main.mainLoop.EMainTask.RELEASE_PACKETS_ON_RESTORED_LOCATION;
 
 
@@ -118,12 +118,12 @@ public class LocTracker extends TaskRunner<Location> {
     //==============================================================================================
     @Override
     protected void createTasks() {
-        addRepsUnlimitedTask(
+//        addRepsUnlimitedTask(
+        addPermanentTask(
                 ELocTask.SAVE_POSITION,
                 config.INTERVAL_TRACKING_SLOW,
                 null,
-                this::saveNewPosition,
-                false);
+                this::saveNewPosition);
 
         addSingleRunTask(
                 RELEASE_PACKETS_WITH_LOCATION,
@@ -196,7 +196,7 @@ public class LocTracker extends TaskRunner<Location> {
             // After release no packets are waiting - we disable the task
             if (locStorage.getPacketsWaitingForPosition().isEmpty()) {
                 nRepsAdjustAccuracy = 0; // to unlock setting it next time in releasePacketsWaitingForLocation()
-                mainLoop.disableTask(RELEASE_LOCATION_PACKETS_ON_TIMEOUT);
+                disableMainLoopLocWaitingTasks();
             }
 
             // In case new packet waiting for location was scheduled right after waitingRoom released
@@ -204,7 +204,7 @@ public class LocTracker extends TaskRunner<Location> {
             // making sure that releasing packets will be eventually called even if LocationManager
             // fails to call onLocationChanged() ever again.
             else
-                mainLoop.enableTaskSingleRun(RELEASE_LOCATION_PACKETS_ON_TIMEOUT, false, true);
+                mainLoop.enableTaskSingleRun(RELEASE_LOCATION_PACKETS_WAITING_ACCURACY, false, true);
         }
     }
 
@@ -222,7 +222,11 @@ public class LocTracker extends TaskRunner<Location> {
         // In such a case we disable the task to avoid it staying active with no packets waiting
         // for position. This will also call readjustment of LocationManager interval.
         disableTask(RELEASE_PACKETS_WITH_LOCATION);
-        mainLoop.disableTask(RELEASE_LOCATION_PACKETS_ON_TIMEOUT);
+        disableMainLoopLocWaitingTasks();
+    }
+
+    private void disableMainLoopLocWaitingTasks() {
+        mainLoop.disableTask(RELEASE_LOCATION_PACKETS_WAITING_ACCURACY);
         mainLoop.disableTask(RELEASE_PACKETS_ON_RESTORED_LOCATION);
     }
 
@@ -266,7 +270,7 @@ public class LocTracker extends TaskRunner<Location> {
      * <li> else - cancels the notification and updates button "Tracking" to green. </li> </ul>
      * <p><br>
      * <tt>EXPLANATION what MainLoop.RELEASE_LOCATION_PACKETS_ON_TIMEOUT</tt> does:
-     * <br>1. waits for {@link Config#TIMEOUT_RELEASE_LOCATION_PACKETS}
+     * <br>1. waits for {@link Config#TIMEOUT_RELEASE_LOCATION_PACKETS_WAITING_ACCURACY}
      * <br>2. if by the time the timeout expired it has not been disabled then it calls
      * {@link LocTracker#releaseWaitingPacketsNow()}
      * <br>- now all packets waiting for location get released - either with last location (if fresh
@@ -318,7 +322,7 @@ public class LocTracker extends TaskRunner<Location> {
                 nRepsAdjustAccuracy = config.N_REPS_ADJUST_LOC_ACCURACY;
 
             enableTaskSingleRun(RELEASE_PACKETS_WITH_LOCATION, false, false);
-            mainLoop.enableTaskSingleRun(RELEASE_LOCATION_PACKETS_ON_TIMEOUT, false, false);
+            mainLoop.enableTaskSingleRun(RELEASE_LOCATION_PACKETS_WAITING_ACCURACY, false, false);
         }
 
         // Tracking is on, locating is unavailable but we have fresh location. We:
@@ -326,7 +330,7 @@ public class LocTracker extends TaskRunner<Location> {
         // - turn off MainLoop.RELEASE_LOCATION_PACKETS_ON_TIMEOUT()
         else if (locReceiver.getLastGoodLocation() != null) {
             runTask(RELEASE_PACKETS_WITH_LOCATION, locReceiver.getLastGoodLocation());
-            mainLoop.disableTask(RELEASE_LOCATION_PACKETS_ON_TIMEOUT);
+            disableMainLoopLocWaitingTasks();
         }
 
         // Tracking is on but no fresh location, can't get one at the moment, we need the user to
