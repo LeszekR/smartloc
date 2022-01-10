@@ -186,9 +186,8 @@ public class LocTracker extends TaskRunner<Location> {
      */
     protected void releaseWaitingPacketsTaskCallback() {
         nRepsAdjustAccuracy -= 1;
-        boolean doRelease = input == null
-                || nRepsAdjustAccuracy == 0
-                || (input.hasAccuracy() && input.getAccuracy() <= config.MIN_LOCATION_ACCURACY);
+        boolean doRelease = (nRepsAdjustAccuracy == 0)
+                        || (input.hasAccuracy() && input.getAccuracy() <= config.MIN_LOCATION_ACCURACY);
 
         if (doRelease) {
             waitingRoom.sendAllPackets(input);
