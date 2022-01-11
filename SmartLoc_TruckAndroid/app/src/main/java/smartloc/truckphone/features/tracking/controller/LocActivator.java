@@ -93,15 +93,19 @@ public class LocActivator {
     }
 
     public void disableTracking() {
-        // Stop first.
+        // send event first, before you stop LocTracker
+        eventReport.sendEventPosition(EEventReport.TRACKING_OFF);
+
+        // Stop LocTracker before setting it disabled in LocStorage.
         // Here any packets waiting for position will be released with best obtainable location.
         locTracker.stop();
-        // Set tracking disabled ONLY after stop() - otherwise LocTracker will always release waiting
-        // packets with NULL position, because it only provides real one when tracking is enabled.
+
+        // Set tracking disabled ONLY after sendEventPosition() and stop() - otherwise LocTracker
+        // will always release waiting packets with NULL position, because it only provides real one
+        // when tracking is enabled.
         locStorage.setTrackingEnabled(false);
 
         mainLoop.enableTaskSingleRun(EMainTask.AUTOSTART_TRACKING, false, false);
-        eventReport.sendEventPosition(EEventReport.TRACKING_OFF);
 
         info.askTrackingUpdateStatus(
                 R.string.dialog_enable_tracking_locactivator_disable,

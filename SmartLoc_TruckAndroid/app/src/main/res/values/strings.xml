@@ -326,7 +326,7 @@
     <string name="dialog_enable_tracking_mainservice">You are carrying an order.\nTracking is obligatory during order drive but it can not start now.\n\nTap each of the following problems to fix it:</string>
     <string name="dialog_enable_tracking_mainactivity">Tracking is on but it will not work now.\n\nTap each of the following problems to fix it:</string>
 <!--    <string name="dialog_enable_tracking_locactivator">When tracking starts it will not work due to the problems shown below.\n\nTap each of the following problems to fix it:</string>-->
-    <string name="dialog_enable_tracking_all_fixed">All problems fixed.\n\nTracking will work now.</string>
+    <string name="dialog_enable_tracking_all_fixed">All problems fixed.\n\nTracking is now ready to start as planned.</string>
     <string name="dialog_enable_tracking_button_start_tracking">Keep tracking</string>
     <string name="dialog_enable_tracking_button_stop_tracking">Stop tracking</string>
     <!-- .......................................................................... -->

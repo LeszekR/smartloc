@@ -20,6 +20,7 @@ import smartloc.truckphone.globals.utils.UtilsTime;
 import smartloc.truckphone.main.controller.main.Main;
 import smartloc.truckphone.main.controller.requirements.Permissions;
 import smartloc.truckphone.testTools.DebugSettings;
+import smartloc.truckphone.testTools.MyLog;
 
 /**
  * Retrieves location from Android and passes it immediately to {@link LocTracker} via
@@ -172,8 +173,8 @@ abstract class LocReceiverBase implements LocationListener {
      */
     @Override
     public void onLocationChanged(Location location) {
-//        final String timeStr = location.getTime() / 100000 + "." + location.getTime() % 100000;
-//        MyLog.d(TAG, "SIM LOCATION: time: " + timeStr + ", lat: " + location.getLatitude() + ", lng: " + location.getLongitude());
+        final String timeStr = location.getTime() / 100000 + "." + location.getTime() % 100000;
+        MyLog.d(TAG, "SIM LOCATION: time: " + timeStr + ", lat: " + location.getLatitude() + ", lng: " + location.getLongitude());
         lastLocation = location;
         assert locReceiver != null;
         locReceiver.runLocTrackerTasks(location);

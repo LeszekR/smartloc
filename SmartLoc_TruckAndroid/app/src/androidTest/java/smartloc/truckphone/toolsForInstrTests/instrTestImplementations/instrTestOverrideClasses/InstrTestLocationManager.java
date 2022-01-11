@@ -19,6 +19,7 @@ import smartloc.truckphone.exceptions.EProdException;
 import smartloc.truckphone.exceptions.MException;
 import smartloc.truckphone.features.tracking.controller.ILocationManagerWrapper;
 import smartloc.truckphone.features.tracking.controller.locReceiver.LocReceiverGps;
+import smartloc.truckphone.globals.configuration.Config;
 import smartloc.truckphone.testTools.MyLog;
 import smartloc.truckphone.toolsForInstrTests.instrTestUtils.EInstrTestException;
 
@@ -65,11 +66,12 @@ public class InstrTestLocationManager implements ILocationManagerWrapper {
     public final double mockLat = 52.0;
     public final double mockLon = 18.0;
     public final long mockTime = 500L;
-    public final float mockAccuracy = 1f;  // keep it lower than Config.MIN_LOCATION_ACCURACY for tests
+    /** Keep <tt>mockAccuracy</tt> lower than {@link Config#MIN_LOCATION_ACCURACY} for tests */
+    public final float mockAccuracy = 1f;
     @Setter public Location mockLocation = makeLocationGps(mockLat, mockLon, mockTime, mockAccuracy);
 
     private double latSimulated, lonSimulated, latIncrement, lonIncrement;
-    private long timeSimulated;
+//    private long timeSimulated;
     private boolean simulate = false;
     private String providerSimulated;
 
@@ -106,19 +108,28 @@ public class InstrTestLocationManager implements ILocationManagerWrapper {
 
     public void activateDefaultLatSimulation() {
         setSimulation(LocationManager.GPS_PROVIDER,
-                mockLat, mockLon, mockTime,
+                mockLat, mockLon,
                 0.01, 0.02);
     }
 
+    /**
+     * Simulated Locations will have:
+     * <ul>
+     *     <li>coordinates: starting and incrementing with each simulation according to args passed
+     *     here,</li>
+     *     <li>time: true {@link System#currentTimeMillis()},</li>
+     *     <li>accuracy: {@link InstrTestLocationManager#mockAccuracy}.</tt></li>
+     * </ul>
+     */
     public void setSimulation(@NotNull String providerSimulated,
-                              double latStart, double lonStart, long timeStart,
+                              double latStart, double lonStart,
                               double latIncrement, double lonIncrement) {
 
         spyInstance.providerSimulated = providerSimulated;
 
         latSimulated = latStart;
         lonSimulated = lonStart;
-        timeSimulated = timeStart;
+//        timeSimulated = timeStart;
 
         spyInstance.latIncrement = latIncrement;
         spyInstance.lonIncrement = lonIncrement;

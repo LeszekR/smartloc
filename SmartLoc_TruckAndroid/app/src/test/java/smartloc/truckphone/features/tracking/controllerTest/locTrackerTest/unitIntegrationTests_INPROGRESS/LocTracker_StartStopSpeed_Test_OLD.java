@@ -70,7 +70,7 @@
 //        loc.setAltitude(8.8);
 //        shadowLocationManager.setLastKnownLocation(LocationManager.GPS_PROVIDER, loc);
 //
-//        locTrackerSpy.enableTaskRepsUnlimited(ELocTask.SAVE_POSITION, true, true);
+//        // locTrackerSpy.enableTaskRepsUnlimited(ELocTask.SAVE_POSITION, true, true);
 //
 //        shadowLocationManager.simulateLocation(location(LocationManager.GPS_PROVIDER, 1.1, 3.3));
 //        // ...........

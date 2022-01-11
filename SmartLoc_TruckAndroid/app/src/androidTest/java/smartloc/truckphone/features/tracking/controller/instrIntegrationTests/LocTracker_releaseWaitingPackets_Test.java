@@ -2,6 +2,7 @@ package smartloc.truckphone.features.tracking.controller.instrIntegrationTests;
 
 import android.location.Location;
 import android.location.LocationListener;
+import android.location.LocationManager;
 
 import org.junit.Test;
 
@@ -9,12 +10,14 @@ import smartloc.truckphone.exceptions.MException;
 import smartloc.truckphone.features.tracking.model.LocStorage;
 import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.truckphone.info.infoForServer.EEventReport;
+import smartloc.truckphone.main.controller.main.mainLoop.EMainTask;
 import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestLocTracker;
 import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestSuperclasses.InstrTestBase_LocTracker;
 import smartloc.truckphone.toolsForInstrTests.instrTestUtils.EInstrTestException;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
@@ -38,6 +41,7 @@ import static smartloc.truckphone.globals.components.taskRunner.TaskRunnerStorag
 import static smartloc.truckphone.main.controller.main.mainLoop.EMainTask.RELEASE_LOCATION_PACKETS_WAITING_ACCURACY;
 import static smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils.joinWaitingThread;
 import static smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils.justStartWaiting;
+import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.locationCoordsToString;
 import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.locationToString;
 import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.makeLocationGps;
 import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.makeProblemArr;
@@ -142,9 +146,79 @@ public class LocTracker_releaseWaitingPackets_Test extends InstrTestBase_LocTrac
     /**
      * RELEASING PACKETS ON TURNING TRACKING OFF
      */
-    @Test  // TODO 0: make test
+    @Test  // READY - 22.01.11 22:10
     public void lt44_with_trackingOn_locatingAvailable_hasLastLocation__whenTrackingDisabled__releases_immediately_withLastLocation() {
-        throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
+
+        // engine           --X--\------\------\-i-Y-------------
+        // savePositions    --0--1------\------\-----------------
+        // releasePackets   ---------------------0---------------
+        //                  --1------------------2-3-------------
+
+        timeoutMs_A =
+                /* 1 */ timeRestartLocManager + delayInstantLocManager + timeRunTasks + timeRestartLocManager
+                /* 2 */ + (intervalSavePosSlow + timeRunTasks) * 2 + intervalReleasePack / 3;
+        timeoutMs_B = timeoutMs_A
+                /* 3 */ + intervalReleasePack / 2;
+
+        doNothing().when(mainLoopSpy).enableTaskSingleRun(eq(EMainTask.AUTOSTART_TRACKING), anyBoolean(), anyBoolean());
+
+        // WITH
+        // - tracking on
+        // - locating available
+        // - has last good location
+        // - packet is waiting for location
+        // .......
+        doReturn(true).when(appStateSpy).isTrackingOn();
+        // .......
+        appStateSpy.killProblemsAll();
+        // .......
+        // InstrTestLocationManager simulation will produce Locations of growing coords and true current time
+        instrTestLocationManagerSpy.setSimulation(LocationManager.GPS_PROVIDER, 0.0, 0.0, 1.1, 1.1);
+        // the third location simulated in InstrTestLocationManager will be like this
+        final Location expected = makeLocationGps(3.3, 3.3, 0, instrTestLocationManagerSpy.mockAccuracy);
+        // .......
+        waitingThread_A = justStartWaiting(timeoutMs_A);
+        waitingThread_B = justStartWaiting(timeoutMs_B);
+        locTrackerSpy.startTaskLoop(null);
+        // .......
+        assertTrue(locReceiverSpy.isRunning());
+        assertTrue(taskSavePositions.isActive());
+        assertFalse(taskReleasePackets.isActive());
+        // .......
+        joinWaitingThread(waitingThread_A);
+        schedulerPositionedSpy.scheduleCurrentPositionReport();
+        assertEquals(1, locStorage.getPacketsWaitingForPosition().size());
+        verify(waitingRoomSpy, never()).sendAllPackets(any(Location.class));
+        assertTrue(taskReleasePackets.isActive());
+
+
+        // WHEN
+        // - tracking disabled
+        // .......
+        joinWaitingThread(waitingThread_B);
+        // .......
+        locActivatorSpy.disableTracking();
+
+
+        // THEN
+        // - packets have been released
+        // - with last good not-null location
+        // - LocTracker is stopped
+        // .......
+        assertNotNull(locReceiverSpy.getLastGoodLocation());
+        // .......
+        verify(locTrackerSpy, times(1)).releaseWaitingPacketsNow();
+        verify(waitingRoomSpy, times(1)).sendAllPackets(acLocation.capture());
+        assertEquals(0, locStorage.getPacketsWaitingForPosition().size());
+        // .......
+        assertNotNull(acLocation.getValue());
+        assertEquals(locationCoordsToString(expected), locationCoordsToString(acLocation.getValue()));
+        // .......
+        assertFalse(taskReleasePackets.isActive());
+        assertTrue(taskSavePositions.isActive());
+        assertFalse(locReceiverGpsSpy.isRunning());
+        assertFalse(locReceiverNetSpy.isRunning());
+        assertFalse(locReceiverSpy.isRunning());
     }
 
     @Test  // TODO 0: make test

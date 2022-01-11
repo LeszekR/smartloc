@@ -145,9 +145,11 @@ import static smartloc.truckphone.test_helpers.TestUtils.getTimeNs;
 public abstract class TaskRunner<T> {
 
     private final String TAG = cleanName(this);
+
     public String getMyId() {
         return "(" + getClass().getSimpleName().split("\\$")[0] + ") TaskRunner-" + idTime + "-ns";
     }
+
     final long idTime = getTimeNs(6);
 
 
@@ -749,7 +751,9 @@ public abstract class TaskRunner<T> {
             return;
 
         getTask(id).setActive(false);
-        adjustEngineSpeedIfShould(false, null, timeMillisNow());
+
+        if (engine.isRunning())
+            adjustEngineSpeedIfShould(false, null, timeMillisNow());
     }
 
 

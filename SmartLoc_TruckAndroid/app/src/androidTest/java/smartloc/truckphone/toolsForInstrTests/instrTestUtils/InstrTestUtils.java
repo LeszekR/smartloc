@@ -315,6 +315,17 @@ public class InstrTestUtils {
         return locString;
     }
 
+    @NotNull
+    public static String locationCoordsToString(@Nullable Location location) {
+        if (location == null)
+            return "NULL LOCATION";
+
+        String locString =  location.getLatitude() + "-" + location.getLongitude();
+        if (location.hasAccuracy())
+            locString += " " + location.getAccuracy();
+        return locString;
+    }
+
 
     public enum ProblemTextType {DIALOG, PROBLEM_LIST, NOTIF}
 
