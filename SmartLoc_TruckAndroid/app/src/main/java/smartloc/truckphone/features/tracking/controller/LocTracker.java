@@ -369,15 +369,11 @@ public class LocTracker extends TaskRunner<Location> {
 
         getTask(ELocTask.SAVE_POSITION).setInterval(config.INTERVAL_TRACKING_FAST);
         restartPermanentTask(ELocTask.SAVE_POSITION);
-//        restartPermanentTask(ELocTask.SAVE_POSITION, config.INTERVAL_TRACKING_FAST);
-//        enableTaskRepsUnlimited(ELocTask.SAVE_POSITION, true, true);
     }
 
     public void slowDownTracking() {
         getTask(ELocTask.SAVE_POSITION).setInterval(config.INTERVAL_TRACKING_SLOW);
         restartPermanentTask(ELocTask.SAVE_POSITION);
-//        restartPermanentTask(ELocTask.SAVE_POSITION, config.INTERVAL_TRACKING_FAST);
-//        enableTaskRepsUnlimited(ELocTask.SAVE_POSITION, false, true);
 
         mainLoop.disableTask(EMainTask.SLOW_DOWN_TRACKING);
     }
