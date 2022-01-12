@@ -72,7 +72,6 @@ public abstract class LoopTask {
 
     @NotNull
     protected final long delayInstant;
-//    protected final Config config;
 
     @NotNull
     public final IELoopTask id;
