@@ -7,7 +7,6 @@ import lombok.Getter;
 import lombok.NonNull;
 import smartloc.truckphone.exceptions.EProdException;
 import smartloc.truckphone.exceptions.MException;
-import smartloc.truckphone.globals.configuration.Config;
 import smartloc.truckphone.info.infoForPhoneUser.controller.Reminders;
 import smartloc.truckphone.main.controller.main.mainLoop.EMainTask;
 import smartloc.truckphone.main.controller.main.mainLoop.MainLoop;
@@ -41,7 +40,7 @@ public abstract class LoopTask {
 
     LoopTask(
             @NotNull TaskRunnerStorage storage,
-            @NotNull Config config,
+            @NotNull long delayInstant,
             @NotNull IELoopTask id,
             boolean permanent,
             @Nullable ILoopTaskSuccessChecker nextRunSetter,
@@ -51,7 +50,7 @@ public abstract class LoopTask {
             boolean active) {
 
         this.storage = storage;
-        this.config = config;
+        this.delayInstant = delayInstant;
         this.id = id;
         this.permanent = permanent;
         this.nextRunSetter = nextRunSetter;
@@ -72,7 +71,8 @@ public abstract class LoopTask {
     protected final TaskRunnerStorage storage;
 
     @NotNull
-    protected final Config config;
+    protected final long delayInstant;
+//    protected final Config config;
 
     @NotNull
     public final IELoopTask id;
@@ -189,7 +189,7 @@ public abstract class LoopTask {
     public abstract void setNReps(@Nullable Integer nReps);
 
     public void setInterval(long interval) {
-        if (interval < config.DELAY_INSTANT_RUN_ONCE)
+        if (interval < delayInstant)
             throw MException.get(EProdException.BAD_TASK_INTERVAL_TOO_SHORT, "(task: " + id + ")");
 
         storage.saveInterval(makeStorageId_interval(id), interval);

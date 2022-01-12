@@ -287,7 +287,7 @@ public abstract class TaskRunner<T> {
             @NotNull Runnable callback,
             boolean active) {
 
-        tasks.add(new LoopTaskSingleRun(storage, config, id, findRunSetter(nextRunSetterClass), callback, interval, active));
+        tasks.add(new LoopTaskSingleRun(storage, engine.getDelayInstant(), id, findRunSetter(nextRunSetterClass), callback, interval, active));
     }
 
     protected final void addRepsLimitedTask(
@@ -298,7 +298,7 @@ public abstract class TaskRunner<T> {
             @NotNull Integer nReps,
             boolean active) {
 
-        tasks.add(new LoopTaskRepsLimited(storage, config, id, findRunSetter(nextRunSetterClass), callback, interval, nReps, active));
+        tasks.add(new LoopTaskRepsLimited(storage, engine.getDelayInstant(), id, findRunSetter(nextRunSetterClass), callback, interval, nReps, active));
     }
 
     protected final void addRepsUnlimitedTask(
@@ -308,7 +308,7 @@ public abstract class TaskRunner<T> {
             @NotNull Runnable callback,
             boolean active) {
 
-        tasks.add(new LoopTaskRepsUnlimited(storage, config, id, findRunSetter(nextRunSetterClass), callback, interval, active));
+        tasks.add(new LoopTaskRepsUnlimited(storage, engine.getDelayInstant(), id, findRunSetter(nextRunSetterClass), callback, interval, active));
     }
 
     protected final void addPermanentTask(
@@ -317,7 +317,7 @@ public abstract class TaskRunner<T> {
             @Nullable Class<? extends ILoopTaskSuccessChecker> nextRunSetterClass,
             @NotNull Runnable callback) {
 
-        tasks.add(new LoopTaskPermanent(storage, config, id, findRunSetter(nextRunSetterClass), callback, interval));
+        tasks.add(new LoopTaskPermanent(storage, engine.getDelayInstant(), id, findRunSetter(nextRunSetterClass), callback, interval));
     }
 
 
@@ -702,11 +702,20 @@ public abstract class TaskRunner<T> {
     }
 
 //    // TODO 9: test it
-//    public void instantRunPermamentTask(@NotNull IELoopTask id) {
+//    public void instantRunPermanentTask(@NotNull IELoopTask id) {
 //        if (!(getTask(id) instanceof LoopTaskPermanent))
 //            throw MException.get(EProdException.FORBIDDEN_TASK_TYPE_FOR_INSTANT_PERMANENT, TAG);
 //        enableTask(id, new TaskEnableParams(true, null, true));
 //    }
+
+    // TODO 9: test it
+    public void restartPermanentTask(@NotNull IELoopTask id) {
+//    public void restartPermanentTask(@NotNull IELoopTask id, long interval) {
+        if (!(getTask(id) instanceof LoopTaskPermanent))
+            throw MException.get(EProdException.FORBIDDEN_TASK_TYPE_FOR_INSTANT_PERMANENT, TAG);
+//        getTask(id).setInterval(interval);
+        enableTask(id, new TaskEnableParams(true, null, true));
+    }
 
     // TODO 9: test it
     public final void enableTaskRepsLimited(@NotNull IELoopTask id, boolean runOnStart, @NotNull Integer nReps, boolean taskRestart) {

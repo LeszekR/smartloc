@@ -3,6 +3,7 @@ package smartloc.truckphone.globals.components.taskRunner.functionalityTests;
 import org.junit.Test;
 
 import smartloc.truckphone.toolsForUnitTests.unitTestImplementations.unitTestOverrideClasses.unitTestTaskRunner.EFakeTask;
+import smartloc.truckphone.toolsForUnitTests.unitTestImplementations.unitTestSuperclasses.UnitTestBase_TaskRunner;
 
 import static org.junit.Assert.assertFalse;
 import static org.mockito.ArgumentMatchers.any;
@@ -15,7 +16,7 @@ import static smartloc.truckphone.toolsForUnitTests.unitTestUtils.UnitTestUtils.
 import static smartloc.truckphone.toolsForUnitTests.unitTestUtils.UnitTestUtils.printCaseSeparator;
 
 
-public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextRun_Test {
+public class TaskRunnerFunc_TaskRestart_Test extends UnitTestBase_TaskRunner {
 
     // LEGEND
     // T - engine restarts twice with interval = DELAY_INSTANT_RUN_ONCE => time to closest task
@@ -199,6 +200,7 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
         nStartLoop += 4;
         verify(taskOwnerWithSuccess, times(nVoid4)).VOID_4_NREPS_3_RUNSETTER_action();
         verify(taskOwner, times(nVoid3)).VOID_3_NREPS_1_action();
+        // FIXME 0: fixt test - fails when run in whole package, passes when run separately
         verify(engineVoid, times(nStartLoop)).startLoop(any(), anyLong());
         // ............
         joinWaitingThread(waitingThread_D);
@@ -462,7 +464,6 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
         verify(taskOwnerWithSuccess, times(nVoid4)).VOID_4_NREPS_3_RUNSETTER_action();
         verify(taskOwner, times(nVoid3)).VOID_3_NREPS_1_action();
         // TU PRZERWAŁEM
-        // FIXME 0: fix test after "if (engine.isRunning())" in TaskRunner line 755
         verify(engineVoid, times(nStartLoop)).startLoop(any(), anyLong());
         // ............
         joinWaitingThread(waitingThread_D);

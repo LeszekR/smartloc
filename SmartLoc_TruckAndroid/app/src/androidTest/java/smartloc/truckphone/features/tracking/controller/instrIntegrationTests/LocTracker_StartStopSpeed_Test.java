@@ -2,7 +2,6 @@ package smartloc.truckphone.features.tracking.controller.instrIntegrationTests;
 
 import org.junit.Test;
 
-import smartloc.truckphone.features.tracking.controller.ELocTask;
 import smartloc.truckphone.main.controller.main.mainLoop.EMainTask;
 import smartloc.truckphone.testTools.MyLog;
 import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestSuperclasses.InstrTestBase_LocTracker;
@@ -19,6 +18,7 @@ import static org.mockito.ArgumentMatchers.anyLong;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.ArgumentMatchers.isNull;
 import static org.mockito.Mockito.doNothing;
+import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.reset;
 import static org.mockito.Mockito.times;
@@ -49,55 +49,66 @@ public class LocTracker_StartStopSpeed_Test extends InstrTestBase_LocTracker {
      * SAVING POSITIONS
      */
     // =============================================================================================
-    @Test // FIXME 0: fix test
+    @Test // READY 2022-01-12 10:57
     public void d01_withTrackingPossible__savesPosition_AtRegularInterval() {
 
         // ...........................................................
-        // engine         --i----\----\----\----  -----------
-        // savePositions  --1----\----\----\----  -----------
-        // releasePackets ----------------------  -----------
-        //                --1-2---------------3-  -----------
+        // engine         --i----\----\----\----
+        // savePositions  --1----\----\----\----
+        // releasePackets ----------------------
+        //                --1-2---------------3-
 
-        // with - 1 rep
-        locTrackerSpy.getTasks().remove(taskSavePositions);
-        InstrTestUtils.prepTask(fConfig, false, 0, 0, taskReleasePackets);
-
-        // when
         timeoutMs_A =
                 /* 1 */ timeRestartLocManager + delayInstant
                 /* 2 */ + intervalSavePosSlow / 2;
         timeoutMs_B = timeoutMs_A
                 /* 3 */ + timeRunTasks + intervalSavePosSlow * 3;
 
+        InstrTestUtils.prepTask(fConfig, false, 0, 0, taskReleasePackets);
+
+        // WITH
+        // - tracking ON
+        // - locating available
+        // - task SAVE_POSITIONS slow
+        // ...........
+        doReturn(true).when(appStateSpy).isTrackingOn();
+        // ...........
+        appStateSpy.killProblemsAll();
+        // ...........
+        taskSavePositions.setInterval(fConfig.INTERVAL_TRACKING_SLOW);
+
+        // WHEN
+        // - loc tracker starts
         waitingThread_A = justStartWaiting(timeoutMs_A, waitInterval);
         waitingThread_B = justStartWaiting(timeoutMs_B, waitInterval);
+        locTrackerSpy.startTaskLoop(null);
 
-        // locTrackerSpy.enableTaskRepsUnlimited(ELocTask.SAVE_POSITION, true, true);
-
-        // ...........
-        joinWaitingThread(waitingThread_A);
-        // then
+        // THEN - fist rep
         // - interval is INTERVAL_SAVE_POSITIONS_SLOW
         // - SAVE_POSITIONS task is active
         // - SAVE_POSITIONS has run once
         // - RELEASE_PACKETS task is disabled
+        // ...........
+        joinWaitingThread(waitingThread_A);
+        // ...........
         assertEquals(intervalSavePosSlow, locTrackerSpy.getLoopInterval());  // small loopInterval
+        // ...........
         assertTrue(taskSavePositions.isActive());
         assertFalse(taskReleasePackets.isActive());
+        // ...........
         nSavePos += 1;
         nRelease = 0;
         verify(schedulerMailboxSpy, times(nSavePos)).savePosition(any());
         verify(waitingRoomSpy, never()).sendAllPackets(any());
+
+        // THEN - more reps
+        // - interval is INTERVAL_SAVE_POSITIONS_SLOW
+        // - SAVE_POSITIONS has run 4 times
         // ...........
         joinWaitingThread(waitingThread_B);
-        locTrackerSpy.disableTask(ELocTask.SAVE_POSITION);
         // ...........
-        // then
-        // - interval is INTERVAL_SAVE_POSITIONS_SLOW
-        // - SAVE_POSITIONS task is disabled
-        // - SAVE_POSITIONS has run 4 times
         assertEquals(intervalSavePosSlow, locTrackerSpy.getLoopInterval());  // small loopInterval
-        assertFalse(taskSavePositions.isActive());
+        // ...........
         nSavePos += 3;
         nRelease = 0;
         verify(schedulerMailboxSpy, times(nSavePos)).savePosition(any());
