@@ -48,7 +48,7 @@ import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUti
 import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.viewWithTextId;
 
 
-public class LocTracker_scheduleWaitingPackets_Test extends InstrTestBase_LocTracker {
+public class LocTracker_ScheduleWaitingPackets_Test extends InstrTestBase_LocTracker {
 
     // TU PRZERWAŁEM
     // TODO 0 PRIORITY: learn about threading, locationRequest with PendingIntent (for release_packets_wating)

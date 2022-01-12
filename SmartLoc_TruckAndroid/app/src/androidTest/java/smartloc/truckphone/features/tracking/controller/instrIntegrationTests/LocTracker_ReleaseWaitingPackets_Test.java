@@ -48,7 +48,7 @@ import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUti
 import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.prepTask;
 
 
-public class LocTracker_releaseWaitingPackets_Test extends InstrTestBase_LocTracker {
+public class LocTracker_ReleaseWaitingPackets_Test extends InstrTestBase_LocTracker {
 
     /**
      * DISABLE TASK "RELEASE_PACKETS_WAITING_FOR_POSITION"
@@ -147,7 +147,7 @@ public class LocTracker_releaseWaitingPackets_Test extends InstrTestBase_LocTrac
      * RELEASING PACKETS ON TURNING TRACKING OFF
      */
     @Test  // READY 2022-01-11 22:10
-    public void lt44_with_trackingOn_locatingAvailable_hasLastLocation__whenTrackingDisabled__releases_immediately_withLastLocation() {
+    public void lt44_with_trackingOn_locatingAvailable_hasLastLocation_accuracyGood__whenTrackingDisabled__releases_immediately_withLastLocation() {
 
         // engine           --X--\------\------\-i-Y-------------
         // savePositions    --0--1------\------\-----------------
@@ -161,6 +161,7 @@ public class LocTracker_releaseWaitingPackets_Test extends InstrTestBase_LocTrac
                 /* 3 */ + intervalReleasePack / 2;
 
         doNothing().when(mainLoopSpy).enableTaskSingleRun(eq(EMainTask.AUTOSTART_TRACKING), anyBoolean(), anyBoolean());
+        prepTask(fConfig, false, 0, 0, taskReleasePackets);
 
         // WITH
         // - tracking on
@@ -222,13 +223,81 @@ public class LocTracker_releaseWaitingPackets_Test extends InstrTestBase_LocTrac
     }
 
     @Test  // TODO 0: make test
-    public void lt46_with_trackingOn_locatingNotAvailable_hasLastLocation__whenTrackingDisabled__releases_immediately_withLastLocation() {
-        throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
-    }
+    public void lt46_with_trackingOn_locatingAvailable_hasLastLocation_accuracyBad__whenTrackingDisabled__releases_immediately_withLastLocation() {
 
-    @Test  // TODO 0: make test
-    public void lt48_with_trackingOn_locatingNotAvailable_noLastLocation__whenTrackingDisabled__releases_immediately_withNullLocation() {
-        throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
+        // engine           --X--\------\------\-X-i--\--\Y-----
+        // savePositions    --0--1------\------\------\---------
+        // releasePackets   ---------------------0-\--\--\------
+        //                  --1------------------2--------3-----
+
+        // TU PRZERWAŁEM - finsh test
+
+//        timeoutMs_A =
+//                /* 1 */ timeRestartLocManager + delayInstantLocManager + timeRunTasks + timeRestartLocManager
+//                /* 2 */ + (intervalReleasePack + timeRunTasks) * 2 + intervalReleasePack / 2;
+//
+//        doNothing().when(mainLoopSpy).enableTaskSingleRun(eq(EMainTask.AUTOSTART_TRACKING), anyBoolean(), anyBoolean());
+        prepTask(fConfig, false, 0, 0, taskReleasePackets);
+
+
+        // WITH
+        // - tracking on
+        // - locating NOT available
+        // - has last good location
+        // - packet is waiting for location
+        // .......
+        doReturn(true).when(appStateSpy).isTrackingOn();
+        // .......
+        appStateSpy.prepProblems(makeProblemArr(EProblem.PERMISSION_LOC_OFF, EProblem.NETWORK_OFF, EProblem.RODO_MISSING));
+        assertFalse(appStateSpy.isLocatingAvailableCheck());
+        // check - with locating unavailable LocTracker should have not started
+        locTrackerSpy.startTaskLoop(null);
+        assertFalse(locReceiverSpy.isRunning());
+        assertTrue(taskSavePositions.isActive());
+        assertFalse(taskReleasePackets.isActive());
+        // .......
+        // InstrTestLocationManager simulation will produce Locations of growing coords and true current time
+        final float minAccuracy = fConfig.MIN_LOCATION_ACCURACY;
+        final float accuracyStart = minAccuracy * 3;
+        final float accuracyDecrement = minAccuracy / 10;
+        instrTestLocationManagerSpy.setSimulation(LocationManager.GPS_PROVIDER, 0.0, 0.0, 1.1, 1.1, accuracyStart, accuracyDecrement);
+        // the third location simulated in InstrTestLocationManager will be like this
+        final Location expected = makeLocationGps(3.3, 3.3, 0, accuracyStart - accuracyDecrement);
+        // .......
+        waitingThread_A = justStartWaiting(timeoutMs_A);
+        schedulerPositionedSpy.scheduleCurrentPositionReport();
+        assertEquals(1, locStorage.getPacketsWaitingForPosition().size());
+        assertTrue(taskReleasePackets.isActive());
+        verify(waitingRoomSpy, never()).sendAllPackets(any(Location.class));
+
+//
+//        // WHEN
+//        // - tracking disabled
+//        // .......
+//        joinWaitingThread(waitingThread_A);
+//        // .......
+//        locActivatorSpy.disableTracking();
+//        // .......
+//        assertNotNull(locReceiverSpy.getLastGoodLocation());
+//
+//
+//        // THEN
+//        // - packets have been released
+//        // - with last good not-null location
+//        // - LocTracker is stopped
+//        // .......
+//        verify(locTrackerSpy, times(1)).releaseWaitingPacketsNow();
+//        verify(waitingRoomSpy, times(1)).sendAllPackets(acLocation.capture());
+//        assertEquals(0, locStorage.getPacketsWaitingForPosition().size());
+//        // .......
+//        assertNotNull(acLocation.getValue());
+//        assertEquals(locationCoordsToString(expected), locationCoordsToString(acLocation.getValue()));
+//        // .......
+//        assertTrue(taskSavePositions.isActive());
+//        assertFalse(taskReleasePackets.isActive());
+//        assertFalse(locReceiverGpsSpy.isRunning());
+//        assertFalse(locReceiverNetSpy.isRunning());
+//        assertFalse(locReceiverSpy.isRunning());
     }
 
 
@@ -236,7 +305,7 @@ public class LocTracker_releaseWaitingPackets_Test extends InstrTestBase_LocTrac
      * RELEASING PACKETS ON LOCTRACKER STOP
      */
     @Test  // READY
-    public void lt50_with_trackingOn_hasLastLocation__whenStop__releases_immediately_withLastLocation() {
+    public void lt48_with_trackingOn_hasLastLocation__whenStop__releases_immediately_withLastLocation() {
 
         // MainLoop engine  --X--\--\-Y--------
         // engine           --X--\--\----------
@@ -344,7 +413,7 @@ public class LocTracker_releaseWaitingPackets_Test extends InstrTestBase_LocTrac
     }
 
     @Test  // READY
-    public void lt52_with_trackingOn_noLastLocation__whenStop__releases_immediately_withNullLocation() {
+    public void lt50_with_trackingOn_noLastLocation__whenStop__releases_immediately_withNullLocation() {
 
         // MainLoop engine  --X--\--\-Y--------
         // engine           --X--\--\----------
@@ -465,12 +534,12 @@ public class LocTracker_releaseWaitingPackets_Test extends InstrTestBase_LocTrac
      * RELEASING PACKETS SOON AFTER APP KILL AND RESTORE
      */
     @Test  // TODO 0: make test
-    public void lt54_with_trackingOff_justKilled__whenLocTrackerCreated__releases_immediately_withNullLocation() {
+    public void lt52_with_trackingOff_justKilled__whenLocTrackerCreated__releases_immediately_withNullLocation() {
         throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
     }
 
     @Test // READY
-    public void lt56_with_trackingOn_justKilled_locatingAvailable__whenLocTrackerCreated__releases_immediately_withNewLocation() {
+    public void lt54_with_trackingOn_justKilled_locatingAvailable__whenLocTrackerCreated__releases_immediately_withNewLocation() {
 
         // ...........................................................
         // engine         --X--|kill|--X--c--------------
@@ -551,7 +620,7 @@ public class LocTracker_releaseWaitingPackets_Test extends InstrTestBase_LocTrac
     }
 
     @Test // READY
-    public void lt58_with_trackingOn_justKilled_locatingNotAvailable_hasLastLocation__whenLocTrackerCreated__releases_immediately_withLastLocation() {
+    public void lt56_with_trackingOn_justKilled_locatingNotAvailable_hasLastLocation__whenLocTrackerCreated__releases_immediately_withLastLocation() {
 
         // ...........................................................
         // engine         --X--|kill|--------------------
@@ -637,7 +706,7 @@ public class LocTracker_releaseWaitingPackets_Test extends InstrTestBase_LocTrac
     }
 
     @Test  // READY
-    public void lt60_with_trackingOn_justKilled_locatingNotAvailable_noLastLocation__whenLocTrackerCreated__releases_immediately_withNullLocation() {
+    public void lt58_with_trackingOn_justKilled_locatingNotAvailable_noLastLocation__whenLocTrackerCreated__releases_immediately_withNullLocation() {
 
         // ...........................................................
         // engine         --X--|kill|--------------------
@@ -726,22 +795,22 @@ public class LocTracker_releaseWaitingPackets_Test extends InstrTestBase_LocTrac
      * RELEASING PACKETS LONG AFTER APP KILL AND RESTORE
      */
     @Test  // TODO 0: make test
-    public void lt62_with_trackingOff_longKilled__whenLocTrackerCreated__releases_immediately_withNullLocation() {
+    public void lt60_with_trackingOff_longKilled__whenLocTrackerCreated__releases_immediately_withNullLocation() {
         throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
     }
 
     @Test  // TODO 0: make test
-    public void lt64_with_trackingOn_longKilled_locatingAvailable__whenLocTrackerCreated__releases_immediately_withNullLocation() {
+    public void lt62_with_trackingOn_longKilled_locatingAvailable__whenLocTrackerCreated__releases_immediately_withNullLocation() {
         throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
     }
 
     @Test  // TODO 0: make test
-    public void lt66_with_trackingOn_longKilled_locatingNotAvailable_hasLastLocation__whenLocTrackerCreated__releases_immediately_withNullLocation() {
+    public void lt64_with_trackingOn_longKilled_locatingNotAvailable_hasLastLocation__whenLocTrackerCreated__releases_immediately_withNullLocation() {
         throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
     }
 
     @Test  // TODO 0: make test
-    public void lt68_with_trackingOn_longKilled_locatingNotAvailable_noLastLocation__whenLocTrackerCreated__releases_immediately_withNullLocation() {
+    public void lt66_with_trackingOn_longKilled_locatingNotAvailable_noLastLocation__whenLocTrackerCreated__releases_immediately_withNullLocation() {
         throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
     }
 }

@@ -328,8 +328,9 @@ public class LocTracker extends TaskRunner<Location> {
         // - use it and do not restart or speed-up LocTracker (to save resources).
         // - turn off MainLoop.RELEASE_LOCATION_PACKETS_ON_TIMEOUT()
         else if (locReceiver.getLastGoodLocation() != null) {
-            runTask(RELEASE_PACKETS_WITH_LOCATION, locReceiver.getLastGoodLocation());
-            disableMainLoopLocWaitingTasks();
+            releaseWaitingPacketsNow();
+//            runTask(RELEASE_PACKETS_WITH_LOCATION, locReceiver.getLastGoodLocation());
+//            disableMainLoopLocWaitingTasks();
         }
 
         // Tracking is on but no fresh location, can't get one at the moment, we need the user to

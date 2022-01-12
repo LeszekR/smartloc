@@ -71,12 +71,11 @@ public class InstrTestLocationManager implements ILocationManagerWrapper {
     @Setter public Location mockLocation = makeLocationGps(mockLat, mockLon, mockTime, mockAccuracy);
 
     private double latSimulated, lonSimulated, latIncrement, lonIncrement;
-//    private long timeSimulated;
+    private float accSimulated, accDecrement;
     private boolean simulate = false;
     private String providerSimulated;
 
     private long stopTime = 0;
-    private long startRunTasksTime;
 
     private static InstrTestLocationManager spyInstance = null;
 
@@ -123,17 +122,32 @@ public class InstrTestLocationManager implements ILocationManagerWrapper {
      */
     public void setSimulation(@NotNull String providerSimulated,
                               double latStart, double lonStart,
+                              double latIncrement, double lonIncrement,
+                              float accuracyStart, float accuracyDecrement) {
+
+        setSimulation(providerSimulated,latStart,lonStart,latIncrement,lonIncrement);
+        spyInstance.accSimulated = accuracyStart;
+        spyInstance.accDecrement = accuracyDecrement;
+    }
+    
+    /**
+     * Simulated Locations will have:
+     * <ul>
+     *     <li>coordinates: starting and incrementing with each simulation according to args passed
+     *     here,</li>
+     *     <li>time: true {@link System#currentTimeMillis()},</li>
+     *     <li>accuracy: {@link InstrTestLocationManager#mockAccuracy}.</tt></li>
+     * </ul>
+     */
+    public void setSimulation(@NotNull String providerSimulated,
+                              double latStart, double lonStart,
                               double latIncrement, double lonIncrement) {
-
+        
         spyInstance.providerSimulated = providerSimulated;
-
-        latSimulated = latStart;
-        lonSimulated = lonStart;
-//        timeSimulated = timeStart;
-
         spyInstance.latIncrement = latIncrement;
         spyInstance.lonIncrement = lonIncrement;
-
+        spyInstance.accSimulated = mockAccuracy;
+        spyInstance.accDecrement = 0f;
         simulate = true;
     }
 
@@ -217,9 +231,6 @@ public class InstrTestLocationManager implements ILocationManagerWrapper {
         if (!keepRunning)
             return;
 
-        // TODO test-cleanup: if necessary - spyInstance is just test implementation
-        startRunTasksTime = System.currentTimeMillis();
-
         if (listenerArr.size() == 0)
             throw MException.get(EInstrTestException.LOCATION_LISTENER_ARR_EMPTY, TAG);
 
@@ -262,12 +273,13 @@ public class InstrTestLocationManager implements ILocationManagerWrapper {
     private Location getNextSimulatedLocation() {
         latSimulated = round(latSimulated + latIncrement, 3);
         lonSimulated = round(lonSimulated + lonIncrement, 3);
+        accSimulated = (float) Math.max(mockAccuracy, round(accSimulated - accDecrement, 3));
 
         final Location location = new Location(providerSimulated);
         location.setLatitude(latSimulated);
         location.setLongitude(lonSimulated);
         location.setTime(System.currentTimeMillis());
-        location.setAccuracy(mockAccuracy);
+        location.setAccuracy(accSimulated);
 
         return location;
     }
