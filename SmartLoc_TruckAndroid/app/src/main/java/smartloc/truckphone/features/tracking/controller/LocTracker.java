@@ -32,6 +32,7 @@ import smartloc.truckphone.netGsmComm.model.packet.PacketToServer;
 import smartloc.truckphone.testTools.MyLog;
 
 import static smartloc.truckphone.features.tracking.controller.ELocTask.RELEASE_PACKETS_WITH_LOCATION;
+import static smartloc.truckphone.features.tracking.controller.ELocTask.SAVE_POSITION;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTracking.DIALOG_IF_TRACKING_ON_BUT_HAS_PROBLEMS;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTracking.DIALOG_NEVER;
 import static smartloc.truckphone.main.controller.main.mainLoop.EMainTask.RELEASE_LOCATION_PACKETS_WAITING_ACCURACY;
@@ -119,7 +120,7 @@ public class LocTracker extends TaskRunner<Location> {
     @Override
     protected void createTasks() {
         addPermanentTask(
-                ELocTask.SAVE_POSITION,
+                SAVE_POSITION,
                 config.INTERVAL_TRACKING_SLOW,
                 null,
                 null,
@@ -369,13 +370,13 @@ public class LocTracker extends TaskRunner<Location> {
 
         mainLoop.enableTaskSingleRun(EMainTask.SLOW_DOWN_TRACKING, false, true);
 
-        getTask(ELocTask.SAVE_POSITION).setInterval(config.INTERVAL_TRACKING_FAST);
-        restartPermanentTask(ELocTask.SAVE_POSITION);
+        getTask(SAVE_POSITION).setInterval(config.INTERVAL_TRACKING_FAST);
+        restartPermanentTask(SAVE_POSITION);
     }
 
     public void slowDownTracking() {
-        getTask(ELocTask.SAVE_POSITION).setInterval(config.INTERVAL_TRACKING_SLOW);
-        restartPermanentTask(ELocTask.SAVE_POSITION);
+        getTask(SAVE_POSITION).setInterval(config.INTERVAL_TRACKING_SLOW);
+        restartPermanentTask(SAVE_POSITION);
 
         mainLoop.disableTask(EMainTask.SLOW_DOWN_TRACKING);
     }

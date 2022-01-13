@@ -123,11 +123,11 @@ public class UnitTestLocationManager implements ILocationManagerWrapper {
     public void setSimulation(@NotNull String providerSimulated,
                               double latStart, double lonStart,
                               double latIncrement, double lonIncrement,
-                              float accuracyStart, float accuracyDecrement) {
+                              float accuracyStart, float accuracyIncrement) {
 
         setSimulation(providerSimulated,latStart,lonStart,latIncrement,lonIncrement);
         spyInstance.accSimulated = accuracyStart;
-        spyInstance.accDecrement = accuracyDecrement;
+        spyInstance.accDecrement = accuracyIncrement;
     }
 
     /**

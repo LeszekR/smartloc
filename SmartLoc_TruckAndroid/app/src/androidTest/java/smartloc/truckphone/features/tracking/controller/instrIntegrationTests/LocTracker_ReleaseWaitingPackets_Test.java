@@ -222,82 +222,93 @@ public class LocTracker_ReleaseWaitingPackets_Test extends InstrTestBase_LocTrac
         assertFalse(locReceiverSpy.isRunning());
     }
 
-    @Test  // TODO 0: make test
+    @Test  // READY 2022-01-12 11:00
     public void lt46_with_trackingOn_locatingAvailable_hasLastLocation_accuracyBad__whenTrackingDisabled__releases_immediately_withLastLocation() {
 
         // engine           --X--i------------\------------\-X-i--\--\Y-----
         // savePositions    --0--1------------\------------\---------2------
-        // releasePackets   ---------------------------------0-\--\--\  ------
+        // releasePackets   ---------------------------------0-\--\--\------
         //                  --1------------------------------2--------3-----
 
-        // TU PRZERWAŁEM - finsh test
+        timeoutMs_A =
+                /* 1 */ timeRestartLocManager + delayInstantLocManager + timeRunTasks + timeRestartLocManager
+                /* 2 */ + (intervalSavePosSlow + timeRunTasks) * 2 + intervalReleasePack / 2;
+        timeoutMs_B = timeoutMs_A +
+                /* 1 */ timeRestartLocManager + delayInstantLocManager + timeRunTasks + timeRestartLocManager
+                /* 2 */ + (intervalReleasePack + timeRunTasks) * 2 + intervalReleasePack / 2;
 
-//        timeoutMs_A =
-//                /* 1 */ timeRestartLocManager + delayInstantLocManager + timeRunTasks + timeRestartLocManager
-//                /* 2 */ + (intervalReleasePack + timeRunTasks) * 2 + intervalReleasePack / 2;
-//
-//        doNothing().when(mainLoopSpy).enableTaskSingleRun(eq(EMainTask.AUTOSTART_TRACKING), anyBoolean(), anyBoolean());
         prepTask(fConfig, false, 0, 0, taskReleasePackets);
 
 
         // WITH
         // - tracking on
-        // - locating NOT available
-        // - has last good location with unsufficient accuracy
+        // - locating available
+        // - locations have unsufficient accuracy
+        // - has last good location
+        // - LocTracker running
         // - packet is waiting for location
         // .......
         doReturn(true).when(appStateSpy).isTrackingOn();
         // .......
-        appStateSpy.prepProblems(makeProblemArr(EProblem.PERMISSION_LOC_OFF, EProblem.NETWORK_OFF, EProblem.RODO_MISSING));
-        assertFalse(appStateSpy.isLocatingAvailableCheck());
+        assertTrue(appStateSpy.isLocatingAvailableCheck());
+        // .......
+        // InstrTestLocationManager simulation will produce Locations of growing coords and true current time
+        final float accuracyStart = fConfig.MIN_LOCATION_ACCURACY * 3;
+        final float accuracyIncrement = fConfig.MIN_LOCATION_ACCURACY / 4;
+        final Location expected = makeLocationGps(6.6, 6.6, 0, accuracyStart - accuracyIncrement * 5);
+        // .......
+        // the 6-th location simulated in InstrTestLocationManager will be like this
+        instrTestLocationManagerSpy.setSimulation(LocationManager.GPS_PROVIDER, 1.1, 1.1, 1.1, 1.1, accuracyStart, accuracyIncrement);
+        // .......
+        waitingThread_A = justStartWaiting(timeoutMs_A);
+        waitingThread_B = justStartWaiting(timeoutMs_B);
         // check - with locating unavailable LocTracker should have not started
         locTrackerSpy.startTaskLoop(null);
-        assertFalse(locReceiverSpy.isRunning());
+        assertTrue(locReceiverSpy.isRunning());
         assertTrue(taskSavePositions.isActive());
         assertFalse(taskReleasePackets.isActive());
         // .......
-        // InstrTestLocationManager simulation will produce Locations of growing coords and true current time
-        final float minAccuracy = fConfig.MIN_LOCATION_ACCURACY;
-        final float accuracyStart = minAccuracy * 3;
-        final float accuracyDecrement = minAccuracy / 10;
-        instrTestLocationManagerSpy.setSimulation(LocationManager.GPS_PROVIDER, 1.1, 1.1, 1.1, 1.1, accuracyStart, accuracyDecrement);
-        // the 6-th location simulated in InstrTestLocationManager will be like this
-        final Location expected = makeLocationGps(6.6, 6.6, 0, accuracyStart - accuracyDecrement);
-        // .......
-        waitingThread_A = justStartWaiting(timeoutMs_A);
+        joinWaitingThread(waitingThread_A);
         schedulerPositionedSpy.scheduleCurrentPositionReport();
         assertEquals(1, locStorage.getPacketsWaitingForPosition().size());
         assertTrue(taskReleasePackets.isActive());
         verify(waitingRoomSpy, never()).sendAllPackets(any(Location.class));
+        // .......
+        // check
+        verify(locTrackerSpy, times(3)).saveNewPosition();
 
-//
-//        // WHEN
-//        // - tracking disabled
-//        // .......
-//        joinWaitingThread(waitingThread_A);
-//        // .......
-//        locActivatorSpy.disableTracking();
-//        // .......
-//        assertNotNull(locReceiverSpy.getLastGoodLocation());
-//
-//
-//        // THEN
-//        // - packets have been released
-//        // - with last good not-null location
-//        // - LocTracker is stopped
-//        // .......
-//        verify(locTrackerSpy, times(1)).releaseWaitingPacketsNow();
-//        verify(waitingRoomSpy, times(1)).sendAllPackets(acLocation.capture());
-//        assertEquals(0, locStorage.getPacketsWaitingForPosition().size());
-//        // .......
-//        assertNotNull(acLocation.getValue());
-//        assertEquals(locationCoordsToString(expected), locationCoordsToString(acLocation.getValue()));
-//        // .......
-//        assertTrue(taskSavePositions.isActive());
-//        assertFalse(taskReleasePackets.isActive());
-//        assertFalse(locReceiverGpsSpy.isRunning());
-//        assertFalse(locReceiverNetSpy.isRunning());
-//        assertFalse(locReceiverSpy.isRunning());
+
+        // WHEN
+        // - tracking disabled
+        // .......
+        joinWaitingThread(waitingThread_B);
+        // .......
+        locActivatorSpy.disableTracking();
+        // .......
+        assertNotNull(locReceiverSpy.getLastGoodLocation());
+
+
+        // THEN
+        // - RELEASE_PACKETS callback tried 3 times
+        // - RELEASE_PACKETS callback tried 3 times
+        // - packets have been released
+        // - with last good not-null location
+        // - LocTracker is stopped
+        // .......
+        verify(locTrackerSpy, times(3)).releaseWaitingPacketsTaskCallback();
+        // .......
+        verify(locTrackerSpy, times(1)).releaseWaitingPacketsNow();
+        verify(waitingRoomSpy, times(1)).sendAllPackets(acLocation.capture());
+        assertEquals(0, locStorage.getPacketsWaitingForPosition().size());
+        // .......
+        assertNotNull(acLocation.getValue());
+        assertEquals(locationCoordsToString(expected), locationCoordsToString(acLocation.getValue()));
+        // .......
+        assertTrue(taskSavePositions.isActive());
+        assertFalse(taskReleasePackets.isActive());
+        assertFalse(locReceiverGpsSpy.isRunning());
+        assertFalse(locReceiverNetSpy.isRunning());
+        assertFalse(locReceiverSpy.isRunning());
     }
 
 

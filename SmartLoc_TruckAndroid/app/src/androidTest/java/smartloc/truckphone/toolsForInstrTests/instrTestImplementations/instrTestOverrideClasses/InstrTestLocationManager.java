@@ -66,12 +66,14 @@ public class InstrTestLocationManager implements ILocationManagerWrapper {
     public final double mockLat = 52.0;
     public final double mockLon = 18.0;
     public final long mockTime = 500L;
-    /** Keep <tt>mockAccuracy</tt> lower than {@link Config#MIN_LOCATION_ACCURACY} for tests */
+    /**
+     * Keep <tt>mockAccuracy</tt> lower than {@link Config#MIN_LOCATION_ACCURACY} for tests
+     */
     public final float mockAccuracy = 1f;
     @Setter public Location mockLocation = makeLocationGps(mockLat, mockLon, mockTime, mockAccuracy);
 
     private double latSimulated, lonSimulated, latIncrement, lonIncrement;
-    private float accSimulated, accDecrement;
+    private float accSimulated, accIncrement;
     private boolean simulate = false;
     private String providerSimulated;
 
@@ -105,6 +107,20 @@ public class InstrTestLocationManager implements ILocationManagerWrapper {
         return spyInstance;
     }
 
+    private Location getNextSimulatedLocation() {
+        final Location location = new Location(providerSimulated);
+        location.setLatitude(latSimulated);
+        location.setLongitude(lonSimulated);
+        location.setTime(System.currentTimeMillis());
+        location.setAccuracy(accSimulated);
+
+        latSimulated = round(latSimulated + latIncrement, 3);
+        lonSimulated = round(lonSimulated + lonIncrement, 3);
+        accSimulated = (float) Math.max(mockAccuracy, round(accSimulated - accIncrement, 3));
+
+        return location;
+    }
+
     public void activateDefaultLatSimulation() {
         setSimulation(LocationManager.GPS_PROVIDER,
                 mockLat, mockLon,
@@ -123,13 +139,13 @@ public class InstrTestLocationManager implements ILocationManagerWrapper {
     public void setSimulation(@NotNull String providerSimulated,
                               double latStart, double lonStart,
                               double latIncrement, double lonIncrement,
-                              float accuracyStart, float accuracyDecrement) {
+                              float accuracyStart, float accuracyIncrement) {
 
-        setSimulation(providerSimulated,latStart,lonStart,latIncrement,lonIncrement);
-        spyInstance.accSimulated = accuracyStart;
-        spyInstance.accDecrement = accuracyDecrement;
+        setSimulation(providerSimulated, latStart, lonStart, latIncrement, lonIncrement);
+        accSimulated = accuracyStart;
+        accIncrement = accuracyIncrement;
     }
-    
+
     /**
      * Simulated Locations will have:
      * <ul>
@@ -142,13 +158,16 @@ public class InstrTestLocationManager implements ILocationManagerWrapper {
     public void setSimulation(@NotNull String providerSimulated,
                               double latStart, double lonStart,
                               double latIncrement, double lonIncrement) {
-        
-        spyInstance.providerSimulated = providerSimulated;
-        spyInstance.latIncrement = latIncrement;
-        spyInstance.lonIncrement = lonIncrement;
-        spyInstance.accSimulated = mockAccuracy;
-        spyInstance.accDecrement = 0f;
+
         simulate = true;
+        this.providerSimulated = providerSimulated;
+
+        latSimulated = latStart;
+        lonSimulated = lonStart;
+        this.latIncrement = latIncrement;
+        this.lonIncrement = lonIncrement;
+        accSimulated = mockAccuracy;
+        accIncrement = 0f;
     }
 
     public void setLocations(@NotNull String provider, @NotNull Location... locationsTab) {
@@ -268,20 +287,6 @@ public class InstrTestLocationManager implements ILocationManagerWrapper {
     private void stopRunnable() {
         handler.removeCallbacks(runnable);
         hasRunnable = false;
-    }
-
-    private Location getNextSimulatedLocation() {
-        final Location location = new Location(providerSimulated);
-        location.setLatitude(latSimulated);
-        location.setLongitude(lonSimulated);
-        location.setTime(System.currentTimeMillis());
-        location.setAccuracy(accSimulated);
-
-        latSimulated = round(latSimulated + latIncrement, 3);
-        lonSimulated = round(lonSimulated + lonIncrement, 3);
-        accSimulated = (float) Math.max(mockAccuracy, round(accSimulated - accDecrement, 3));
-
-        return location;
     }
 
     @Override
