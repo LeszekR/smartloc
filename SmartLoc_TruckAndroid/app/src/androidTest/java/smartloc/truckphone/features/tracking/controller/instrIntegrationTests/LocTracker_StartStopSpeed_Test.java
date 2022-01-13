@@ -530,7 +530,6 @@ public class LocTracker_StartStopSpeed_Test extends InstrTestBase_LocTracker {
         // WHEN start locating
         // ...........
         waitingThread_A = justStartWaiting(delayInstant * 4, waitInterval);
-        // locTrackerSpy.enableTaskRepsUnlimited(ELocTask.SAVE_POSITION, true, true);
 
         // THEN
         // ...........
