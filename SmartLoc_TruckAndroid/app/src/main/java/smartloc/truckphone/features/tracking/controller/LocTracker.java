@@ -118,15 +118,16 @@ public class LocTracker extends TaskRunner<Location> {
     //==============================================================================================
     @Override
     protected void createTasks() {
-//        addRepsUnlimitedTask(
         addPermanentTask(
                 ELocTask.SAVE_POSITION,
                 config.INTERVAL_TRACKING_SLOW,
+                null,
                 null,
                 this::saveNewPosition);
 
         addSingleRunTask(
                 RELEASE_PACKETS_WITH_LOCATION,
+                config.INTERVAL_RELEASE_PACKETS_WITH_LOCATION,
                 config.INTERVAL_RELEASE_PACKETS_WITH_LOCATION,
                 SchedulerPositionedWaitingRoom.class,
                 this::releaseWaitingPacketsTaskCallback,

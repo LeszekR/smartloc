@@ -174,7 +174,7 @@ public class LocTracker_ReleaseWaitingPackets_Test extends InstrTestBase_LocTrac
         appStateSpy.killProblemsAll();
         // .......
         // InstrTestLocationManager simulation will produce Locations of growing coords and true current time
-        instrTestLocationManagerSpy.setSimulation(LocationManager.GPS_PROVIDER, 0.0, 0.0, 1.1, 1.1);
+        instrTestLocationManagerSpy.setSimulation(LocationManager.GPS_PROVIDER, 1.1, 1.1, 1.1, 1.1);
         // the third location simulated in InstrTestLocationManager will be like this
         final Location expected = makeLocationGps(3.3, 3.3, 0, instrTestLocationManagerSpy.mockAccuracy);
         // .......
@@ -225,10 +225,10 @@ public class LocTracker_ReleaseWaitingPackets_Test extends InstrTestBase_LocTrac
     @Test  // TODO 0: make test
     public void lt46_with_trackingOn_locatingAvailable_hasLastLocation_accuracyBad__whenTrackingDisabled__releases_immediately_withLastLocation() {
 
-        // engine           --X--\------\------\-X-i--\--\Y-----
-        // savePositions    --0--1------\------\------\---------
-        // releasePackets   ---------------------0-\--\--\------
-        //                  --1------------------2--------3-----
+        // engine           --X--i------------\------------\-X-i--\--\Y-----
+        // savePositions    --0--1------------\------------\---------2------
+        // releasePackets   ---------------------------------0-\--\--\  ------
+        //                  --1------------------------------2--------3-----
 
         // TU PRZERWAŁEM - finsh test
 
@@ -243,7 +243,7 @@ public class LocTracker_ReleaseWaitingPackets_Test extends InstrTestBase_LocTrac
         // WITH
         // - tracking on
         // - locating NOT available
-        // - has last good location
+        // - has last good location with unsufficient accuracy
         // - packet is waiting for location
         // .......
         doReturn(true).when(appStateSpy).isTrackingOn();
@@ -260,9 +260,9 @@ public class LocTracker_ReleaseWaitingPackets_Test extends InstrTestBase_LocTrac
         final float minAccuracy = fConfig.MIN_LOCATION_ACCURACY;
         final float accuracyStart = minAccuracy * 3;
         final float accuracyDecrement = minAccuracy / 10;
-        instrTestLocationManagerSpy.setSimulation(LocationManager.GPS_PROVIDER, 0.0, 0.0, 1.1, 1.1, accuracyStart, accuracyDecrement);
-        // the third location simulated in InstrTestLocationManager will be like this
-        final Location expected = makeLocationGps(3.3, 3.3, 0, accuracyStart - accuracyDecrement);
+        instrTestLocationManagerSpy.setSimulation(LocationManager.GPS_PROVIDER, 1.1, 1.1, 1.1, 1.1, accuracyStart, accuracyDecrement);
+        // the 6-th location simulated in InstrTestLocationManager will be like this
+        final Location expected = makeLocationGps(6.6, 6.6, 0, accuracyStart - accuracyDecrement);
         // .......
         waitingThread_A = justStartWaiting(timeoutMs_A);
         schedulerPositionedSpy.scheduleCurrentPositionReport();

@@ -185,10 +185,10 @@ public abstract class TaskRunner<T> {
     /**
      * Here all <tt>{@link LoopTask}s</tt> must be created with the use of:
      * <ul>
-     * <li>{@link TaskRunner#addSingleRunTask(IELoopTask, long, Class, Runnable, boolean)} </li>
-     * <li>{@link TaskRunner#addRepsLimitedTask(IELoopTask, long, Class, Runnable, Integer, boolean)} </li>
-     * <li>{@link TaskRunner#addRepsUnlimitedTask(IELoopTask, long, Class, Runnable, boolean)} </li>
-     * <li>{@link TaskRunner#addPermanentTask(IELoopTask, long, Class, Runnable)} </li>
+     * <li>{@link TaskRunner#addSingleRunTask(IELoopTask, long, Long, Class, Runnable, boolean)} </li>
+     * <li>{@link TaskRunner#addRepsLimitedTask(IELoopTask, long, Long, Class, Runnable, Integer, boolean)} </li>
+     * <li>{@link TaskRunner#addRepsUnlimitedTask(IELoopTask, long, Long, Class, Runnable, boolean)} </li>
+     * <li>{@link TaskRunner#addPermanentTask(IELoopTask, long, Long, Class, Runnable)} </li>
      * </ul>
      */
     protected abstract void createTasks();
@@ -280,44 +280,48 @@ public abstract class TaskRunner<T> {
      * CREATE, DELETE, ENABLE, DISABLE TASKS
      */
     // ==============================================================================================
+    protected final void addPermanentTask(
+            @NotNull IELoopTask id,
+            long interval,
+            @Nullable Long failInterval,
+            @Nullable Class<? extends ILoopTaskSuccessChecker> nextRunSetterClass,
+            @NotNull Runnable callback) {
+
+        tasks.add(new LoopTaskPermanent(storage, id, callback, engine.getDelayInstant(), failInterval, findRunSetter(nextRunSetterClass), interval));
+    }
+
     protected final void addSingleRunTask(
             @NotNull IELoopTask id,
             long interval,
+            Long failInterval,
             @Nullable Class<? extends ILoopTaskSuccessChecker> nextRunSetterClass,
             @NotNull Runnable callback,
             boolean active) {
 
-        tasks.add(new LoopTaskSingleRun(storage, engine.getDelayInstant(), id, findRunSetter(nextRunSetterClass), callback, interval, active));
+        tasks.add(new LoopTaskSingleRun(storage, id, callback, engine.getDelayInstant(), failInterval, findRunSetter(nextRunSetterClass), interval, active));
     }
 
     protected final void addRepsLimitedTask(
             @NotNull IELoopTask id,
             long interval,
+            Long failInterval,
             @Nullable Class<? extends ILoopTaskSuccessChecker> nextRunSetterClass,
             @NotNull Runnable callback,
             @NotNull Integer nReps,
             boolean active) {
 
-        tasks.add(new LoopTaskRepsLimited(storage, engine.getDelayInstant(), id, findRunSetter(nextRunSetterClass), callback, interval, nReps, active));
+        tasks.add(new LoopTaskRepsLimited(storage, id, callback, engine.getDelayInstant(), failInterval, findRunSetter(nextRunSetterClass), interval, nReps, active));
     }
 
     protected final void addRepsUnlimitedTask(
             @NotNull IELoopTask id,
             long interval,
+            @Nullable Long failInterval,
             @Nullable Class<? extends ILoopTaskSuccessChecker> nextRunSetterClass,
             @NotNull Runnable callback,
             boolean active) {
 
-        tasks.add(new LoopTaskRepsUnlimited(storage, engine.getDelayInstant(), id, findRunSetter(nextRunSetterClass), callback, interval, active));
-    }
-
-    protected final void addPermanentTask(
-            @NotNull IELoopTask id,
-            long interval,
-            @Nullable Class<? extends ILoopTaskSuccessChecker> nextRunSetterClass,
-            @NotNull Runnable callback) {
-
-        tasks.add(new LoopTaskPermanent(storage, engine.getDelayInstant(), id, findRunSetter(nextRunSetterClass), callback, interval));
+        tasks.add(new LoopTaskRepsUnlimited(storage, id, callback, engine.getDelayInstant(), failInterval, findRunSetter(nextRunSetterClass), interval, active));
     }
 
 
@@ -496,6 +500,11 @@ public abstract class TaskRunner<T> {
             task.setTimeNextRun(timeNow + task.getInterval());
     }
 
+    /**
+     * SuccessDependantTask is guaranteed to have its <tt>failInterval</tt> set by <tt>Exception</tt>
+     * in {@link LoopTask} constructor
+     */
+    @SuppressWarnings("ConstantConditions")
     private void setSuccessDependantTask(LoopTask task, long timeNow) {
         final boolean isTaskSuccess = task.nextRunSetter.hasSuccess(task.id);
         final boolean isSuccessInterval = task.getInterval() == task.successInterval;
@@ -520,7 +529,7 @@ public abstract class TaskRunner<T> {
 //            logTaskRunner(TAG, "\t^^ setSuccessDependantTask 3: task gets its SUCCESS_INTERVAL, task: " + task.id);
 
         } else if (!isTaskSuccess && isSuccessInterval) {
-            task.setInterval(config.INTERVAL_BASE);
+            task.setInterval(task.failedInterval);
             // TODO test-cleanup: remove log after test
 //            logTaskRunner(TAG, "\t^^ setSuccessDependantTask 4: task gets INTERVAL_BASE interval: " + config.INTERVAL_BASE + " , task: " + task.id);
         }

@@ -16,13 +16,13 @@ public class InstrTestConfig extends Config {
     public static final long UNIT_5 = UNIT_1 * 5;
 
     public InstrTestConfig() {
-        INTERVAL_BASE = UNIT_1;
         INTERVAL_MARGIN = UNIT_1 / 4  ;
+        INTERVAL_FAILED_TASK_COMMON = UNIT_1;
         DELAY_INSTANT_RUN_ONCE = UNIT_1 / 4;
 
+        INTERVAL_RELEASE_PACKETS_WITH_LOCATION = UNIT_1;
         INTERVAL_TRACKING_FAST = UNIT_2;
         INTERVAL_TRACKING_SLOW = UNIT_4;
-        INTERVAL_RELEASE_PACKETS_WITH_LOCATION = UNIT_1;
 
         MIN_INTERVAL_LOCATION_MANAGER = UNIT_1;
         TIMEOUT_SLOW_DOWN_TRACKING = UNIT_2 * 5;

@@ -14,10 +14,12 @@ import java.util.concurrent.ConcurrentLinkedQueue;
 
 import androidx.annotation.RequiresPermission;
 import lombok.Getter;
+import lombok.Setter;
 import smartloc.truckphone.exceptions.EProdException;
 import smartloc.truckphone.exceptions.MException;
 import smartloc.truckphone.features.tracking.controller.ILocationManagerWrapper;
 import smartloc.truckphone.features.tracking.controller.locReceiver.LocReceiverGps;
+import smartloc.truckphone.globals.configuration.Config;
 import smartloc.truckphone.testTools.MyLog;
 import smartloc.truckphone.toolsForUnitTests.unitTestUtils.EUnitTestException;
 
@@ -64,15 +66,16 @@ public class UnitTestLocationManager implements ILocationManagerWrapper {
     public final double mockLat = 52.0;
     public final double mockLon = 18.0;
     public final long mockTime = 500L;
-    public final Location mockLocation = makeLocationGps(mockLat, mockLon, mockTime);
+    /** Keep <tt>mockAccuracy</tt> lower than {@link Config#MIN_LOCATION_ACCURACY} for tests */
+    public final float mockAccuracy = 1f;
+    @Setter public Location mockLocation = makeLocationGps(mockLat, mockLon, mockTime, mockAccuracy);
 
     private double latSimulated, lonSimulated, latIncrement, lonIncrement;
-    private long timeSimulated;
+    private float accSimulated, accDecrement;
     private boolean simulate = false;
     private String providerSimulated;
 
     private long stopTime = 0;
-    private long startRunTasksTime;
 
     private static UnitTestLocationManager spyInstance = null;
 
@@ -104,23 +107,47 @@ public class UnitTestLocationManager implements ILocationManagerWrapper {
 
     public void activateDefaultLatSimulation() {
         setSimulation(LocationManager.GPS_PROVIDER,
-                mockLat, mockLon, mockTime,
+                mockLat, mockLon,
                 0.01, 0.02);
     }
 
+    /**
+     * Simulated Locations will have:
+     * <ul>
+     *     <li>coordinates: starting and incrementing with each simulation according to args passed
+     *     here,</li>
+     *     <li>time: true {@link System#currentTimeMillis()},</li>
+     *     <li>accuracy: {@link UnitTestLocationManager#mockAccuracy}.</tt></li>
+     * </ul>
+     */
     public void setSimulation(@NotNull String providerSimulated,
-                              double latStart, double lonStart, long timeStart,
+                              double latStart, double lonStart,
+                              double latIncrement, double lonIncrement,
+                              float accuracyStart, float accuracyDecrement) {
+
+        setSimulation(providerSimulated,latStart,lonStart,latIncrement,lonIncrement);
+        spyInstance.accSimulated = accuracyStart;
+        spyInstance.accDecrement = accuracyDecrement;
+    }
+
+    /**
+     * Simulated Locations will have:
+     * <ul>
+     *     <li>coordinates: starting and incrementing with each simulation according to args passed
+     *     here,</li>
+     *     <li>time: true {@link System#currentTimeMillis()},</li>
+     *     <li>accuracy: {@link UnitTestLocationManager#mockAccuracy}.</tt></li>
+     * </ul>
+     */
+    public void setSimulation(@NotNull String providerSimulated,
+                              double latStart, double lonStart,
                               double latIncrement, double lonIncrement) {
 
         spyInstance.providerSimulated = providerSimulated;
-
-        latSimulated = latStart;
-        lonSimulated = lonStart;
-        timeSimulated = timeStart;
-
         spyInstance.latIncrement = latIncrement;
         spyInstance.lonIncrement = lonIncrement;
-
+        spyInstance.accSimulated = mockAccuracy;
+        spyInstance.accDecrement = 0f;
         simulate = true;
     }
 
@@ -182,7 +209,7 @@ public class UnitTestLocationManager implements ILocationManagerWrapper {
         MyLog.d(TAG, "*** LOCATING_REMOVE_UPDATES: " + bracedName(listener) + " nListeners = " + listenerArr.size() + " ***");
     }
 
-    private void stopLoop(@NotNull LocationListener listener) {
+    public void stopLoop(@NotNull LocationListener listener) {
         stopTime = System.currentTimeMillis();
         MyLog.d(TAG, "*** LOCATING_STOP: " + bracedName(listener) + " " + " ***");
 
@@ -192,14 +219,17 @@ public class UnitTestLocationManager implements ILocationManagerWrapper {
         stopRunnable();
     }
 
+    public void testCrash() {
+        MyLog.d(TAG, "*** LOCATING_SIMULATE_LOC_MANAGER_CRASH ***");
+        for (LocationListener listener : listenerArr)
+            stopLoop(listener);
+    }
+
     synchronized void sendNewLocation() {
 //        MyLog.d(TAG, "*** LOCATING_SEND_LOCATION - interval = " + interval + ", keepRunning = " + keepRunning + " ***");
         hasRunnable = false;
         if (!keepRunning)
             return;
-
-        // TODO test-cleanup: if necessary - spyInstance is just test implementation
-        startRunTasksTime = System.currentTimeMillis();
 
         if (listenerArr.size() == 0)
             throw MException.get(EUnitTestException.LOCATION_LISTENER_ARR_EMPTY, TAG);
@@ -241,13 +271,15 @@ public class UnitTestLocationManager implements ILocationManagerWrapper {
     }
 
     private Location getNextSimulatedLocation() {
-        latSimulated = round(latSimulated + latIncrement, 3);
-        lonSimulated = round(lonSimulated + lonIncrement, 3);
-
         final Location location = new Location(providerSimulated);
         location.setLatitude(latSimulated);
         location.setLongitude(lonSimulated);
         location.setTime(System.currentTimeMillis());
+        location.setAccuracy(accSimulated);
+
+        latSimulated = round(latSimulated + latIncrement, 3);
+        lonSimulated = round(lonSimulated + lonIncrement, 3);
+        accSimulated = (float) Math.max(mockAccuracy, round(accSimulated - accDecrement, 3));
 
         return location;
     }

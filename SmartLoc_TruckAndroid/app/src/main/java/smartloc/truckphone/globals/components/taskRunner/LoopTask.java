@@ -7,6 +7,7 @@ import lombok.Getter;
 import lombok.NonNull;
 import smartloc.truckphone.exceptions.EProdException;
 import smartloc.truckphone.exceptions.MException;
+import smartloc.truckphone.globals.configuration.Config;
 import smartloc.truckphone.info.infoForPhoneUser.controller.Reminders;
 import smartloc.truckphone.main.controller.main.mainLoop.EMainTask;
 import smartloc.truckphone.main.controller.main.mainLoop.MainLoop;
@@ -40,21 +41,27 @@ public abstract class LoopTask {
 
     LoopTask(
             @NotNull TaskRunnerStorage storage,
-            @NotNull long delayInstant,
             @NotNull IELoopTask id,
-            boolean permanent,
-            @Nullable ILoopTaskSuccessChecker nextRunSetter,
             @NotNull Runnable callback,
+            long delayInstant,
+            @Nullable Long failedInterval,
+            @Nullable ILoopTaskSuccessChecker nextRunSetter,
+            boolean permanent,
             long interval,
             @Nullable Integer nReps,
             boolean active) {
 
+        if ((failedInterval == null) != (nextRunSetter == null))
+            throw MException.get(EProdException.LOOP_TASK_RUNSETTER_OR_FAILINTERVAL_NULL, getClass().getSimpleName() + "@" + this.hashCode());
+
         this.storage = storage;
-        this.delayInstant = delayInstant;
         this.id = id;
-        this.permanent = permanent;
-        this.nextRunSetter = nextRunSetter;
         this.callback = callback;
+        this.delayInstant = delayInstant;
+        this.failedInterval = failedInterval;
+        this.nextRunSetter = nextRunSetter;
+        this.permanent = permanent;
+
         this.interval = interval;
         this.nReps = nReps;
         this.active = active;
@@ -62,6 +69,7 @@ public abstract class LoopTask {
         this.timeNextRun = 0;
         successInterval = interval;
     }
+
 
     /**
      * TASK IDENTITY - IMMUTABLE FIELDS
@@ -71,23 +79,52 @@ public abstract class LoopTask {
     protected final TaskRunnerStorage storage;
 
     @NotNull
-    protected final long delayInstant;
-
-    @NotNull
     public final IELoopTask id;
 
     /**
-     * If <tt>true</tt> - then this <tt>LoopTask</tt> must ALWAYS run when the app runs.
-     * <br>Hence it is illegal to try and disableAutoActivation this task.
+     * <tt>Runnable</tt> which will be run when this <tt>LoopTask</tt> is active.
+     * <br><br>If the <tt>callback</tt> needs some input data then the input must be set  prior to
+     * calling <tt>callback</tt> in <tt>input</tt> variable of this <tt>LoopTask's</tt> parent
+     * <tt>{@link TaskRunner}</tt>.
+     * <br><br>The <tt>callback</tt> must then get the <tt>input</tt> from its parent <tt>TaskRunner</tt>
+     * by itself. (This could be simplified with <tt>Java.callables</tt> but is impossible on old
+     * versions of Android with low Java versions. Therefore we stick to old solution here.)
+     * <br><br>The <tt>callback</tt> must support <tt>input=null</tt>
+     * <br><br>
+     */
+    @NotNull
+    public final Runnable callback;
+
+    protected final long delayInstant;
+
+    /**
+     * <tt>LoopTask</tt>s with <tt>nextRunSetter</tt> can fail.
+     * {@link TaskRunner} should then
+     * try running such task frequently until the task succeeds - with interval =
+     * {@link Config#INTERVAL_FAILED_TASK_COMMON}. Once such task succeeds its <tt>interval</tt> should be
+     * restored to its originally intended one (i.e. <tt>successInterval</tt>) - at which such task
+     * should run as long as it succeeds.
      * <br><br>
      * EXAMPLES:
      * <ul>
-     *     <li>{@link EMainTask#CHECK_REQUIREMENTS}</li>
-     *     <li>{@link EMainTask#CHECK_OLD_PACKETS}</li>
-     *     <li>...etc</li>
+     * <li>{@link EMainTask#REMINDERS} : it will only succeed if the app is visible. If not
+     * then <tt>TaskRunner</tt> should keep <tt>nReps</tt> unchanged, otherwise after one
+     * failure task like <tt>Reminders</tt> will not show when it becomes possible.
+     * Those must have <tt>nextRunChecker</tt> set to <tt>{@link ILoopTaskSuccessChecker}</tt> which
+     * will return <tt>true</tt> or <tt>false</tt> when asked if this task should keep running.</li>
+     * <li>{@link EMainTask#SEND_OLD_PACKETS_NOW} : it will only succeed if network is available,
+     * if not, <tt>TaskRunner</tt> should keep trying every <tt>INTERVAL_BASE</tt>. When it succeeds
+     * the task's <tt>interval</tt> should be restored to its original one (like 24 hrs - see {@link smartloc.truckphone.globals.configuration.Config}).</li>
      * </ul>
+     * <br>
+     * See: {@link ILoopTaskSuccessChecker} implementations - objects that determine whether their
+     * <tt>LoopTasks</tt> successfully performed their goals.
+     * <br><br>
      */
-    public final boolean permanent;
+    public final long successInterval;
+
+    @Nullable public final Long failedInterval;
+
 
     /**
      * Some <tt>LoopTaskS</tt> should try and run repeatedly, no matter whether conditions necessary for
@@ -110,72 +147,50 @@ public abstract class LoopTask {
      * in its <tt>onStart()</tt> callback).
      */
     // TODO 9: make sure REMINDERS call mainLoop.setTaskNextRun() in its onStart()
+
     @Nullable
     public final ILoopTaskSuccessChecker nextRunSetter;
-
     /**
-     * <tt>Runnable</tt> which will be run when this <tt>LoopTask</tt> is active.
-     * <br><br>If the <tt>callback</tt> needs some input data then the input must be set  prior to
-     * calling <tt>callback</tt> in <tt>input</tt> variable of this <tt>LoopTask's</tt> parent
-     * <tt>{@link TaskRunner}</tt>.
-     * <br><br>The <tt>callback</tt> must then get the <tt>input</tt> from its parent <tt>TaskRunner</tt>
-     * by itself. (This could be simplified with <tt>Java.callables</tt> but is impossible on old
-     * versions of Android with low Java versions. Therefore we stick to old solution here.)
-     * <br><br>The <tt>callback</tt> must support <tt>input=null</tt>
-     * <br><br>
-     */
-    @NotNull
-    public final Runnable callback;
-
-    /**
-     * <tt>LoopTask</tt>s with <tt>nextRunSetter</tt> can fail.
-     * {@link TaskRunner} should then
-     * try running such task frequently until the task succeeds - with interval =
-     * {@link smartloc.truckphone.globals.configuration.Config#INTERVAL_BASE}. Once such task succeeds its
-     * <tt>interval</tt> should be restored to its originally intended one (i.e. <tt>successInterval</tt>)
-     * - at which such task should run as long as it succeeds.
+     * If <tt>true</tt> - then this <tt>LoopTask</tt> must ALWAYS run when the app runs.
+     * <br>Hence it is illegal to try and disableAutoActivation this task.
      * <br><br>
      * EXAMPLES:
      * <ul>
-     * <li>{@link EMainTask#REMINDERS} : it will only succeed if the app is visible. If not
-     * then <tt>TaskRunner</tt> should keep <tt>nReps</tt> unchanged, otherwise after one
-     * failure task like <tt>Reminders</tt> will not show when it becomes possible.
-     * Those must have <tt>nextRunChecker</tt> set to <tt>{@link ILoopTaskSuccessChecker}</tt> which
-     * will return <tt>true</tt> or <tt>false</tt> when asked if this task should keep running.</li>
-     * <li>{@link EMainTask#SEND_OLD_PACKETS_NOW} : it will only succeed if network is available,
-     * if not, <tt>TaskRunner</tt> should keep trying every <tt>INTERVAL_BASE</tt>. When it succeeds
-     * the task's <tt>interval</tt> should be restored to its original one (like 24 hrs - see {@link smartloc.truckphone.globals.configuration.Config}).</li>
+     *     <li>{@link EMainTask#CHECK_REQUIREMENTS}</li>
+     *     <li>{@link EMainTask#CHECK_OLD_PACKETS}</li>
+     *     <li>...etc</li>
      * </ul>
-     * <br>
-     * See: {@link ILoopTaskSuccessChecker} implementations - objects that determine whether their
-     * <tt>LoopTasks</tt> successfully performed their goals.
-     * <br><br>
      */
-    public final long successInterval;
+
+    public final boolean permanent;
 
 
     /**
      * DYNAMIC CURRENT TASK STATUS - MUTABLE
      */
     // ==============================================================================================
-    @Getter protected boolean active;
-
     /**
      * Interval between subsequent runs of this <tt>LoopTask</tt> - in seconds
      */
-    @Getter protected long interval;
-
-    /**
-     * Time when this task should run called again - in seconds from epoch.
-     * <br><br>Should only be used together with <tt>storeTime=true</tt>.
-     */
-    @Getter protected long timeNextRun;
+    @Getter
+    protected long interval;
 
     /**
      * Number of repetitions after which this task should be disabled by its parent  <tt>{@link TaskRunner}</tt>.
      */
     @Nullable
-    @Getter protected Integer nReps;
+    @Getter
+    protected Integer nReps;
+
+    @Getter
+    protected boolean active;
+
+    /**
+     * Time when this task should run called again - in seconds from epoch.
+     * <br><br>Should only be used together with <tt>storeTime=true</tt>.
+     */
+    @Getter
+    protected long timeNextRun;
 
 
     /**
@@ -183,8 +198,11 @@ public abstract class LoopTask {
      */
     // =============================================================================================
     public abstract void readParams();
+
     public abstract void setActive(boolean active);
+
     public abstract boolean hasNReps();
+
     public abstract void setNReps(@Nullable Integer nReps);
 
     public void setInterval(long interval) {

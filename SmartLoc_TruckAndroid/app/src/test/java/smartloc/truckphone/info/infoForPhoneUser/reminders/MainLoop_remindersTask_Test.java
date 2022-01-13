@@ -146,7 +146,7 @@ public class MainLoop_remindersTask_Test {
         doReturn(makeProblemArr(PERMISSION_LOC_OFF, SIGNAL_LOST)).when(appStateMock).checkForReminders();
         mainLoopSpy.runAllTasks();
         assertReminderTasksDialogNotif(
-                true, config.INTERVAL_BASE, timeNow + config.INTERVAL_BASE, 0,
+                true, config.INTERVAL_FAILED_TASK_COMMON, timeNow + config.INTERVAL_FAILED_TASK_COMMON, 0,
                 true, 1, 0);
 
 
@@ -163,7 +163,7 @@ public class MainLoop_remindersTask_Test {
         doReturn(makeProblemArr(PERMISSION_LOC_OFF, SIGNAL_LOST, GPS_OFF)).when(appStateMock).checkForReminders();
         mainLoopSpy.runAllTasks();
         assertReminderTasksDialogNotif(
-                true, config.INTERVAL_BASE, timeNow + config.INTERVAL_BASE, 0,
+                true, config.INTERVAL_FAILED_TASK_COMMON, timeNow + config.INTERVAL_FAILED_TASK_COMMON, 0,
                 true, 1, 0);
 
 
@@ -180,7 +180,7 @@ public class MainLoop_remindersTask_Test {
         doReturn(makeProblemArr(GPS_OFF)).when(appStateMock).checkForReminders();
         mainLoopSpy.runAllTasks();
         assertReminderTasksDialogNotif(
-                true, config.INTERVAL_BASE, timeNow + config.INTERVAL_BASE, 0,
+                true, config.INTERVAL_FAILED_TASK_COMMON, timeNow + config.INTERVAL_FAILED_TASK_COMMON, 0,
                 true, 1, 0);
 
         // Finally ALL PROBLEMS FIXED
@@ -197,7 +197,7 @@ public class MainLoop_remindersTask_Test {
         doReturn(null).when(appStateMock).checkForReminders();
         mainLoopSpy.runAllTasks();
         assertReminderTasksDialogNotif(
-                false, config.INTERVAL_BASE, lastTime + config.INTERVAL_BASE, 0,
+                false, config.INTERVAL_FAILED_TASK_COMMON, lastTime + config.INTERVAL_FAILED_TASK_COMMON, 0,
                 false, 0, 1);
     }
 
@@ -338,7 +338,7 @@ public class MainLoop_remindersTask_Test {
         incrementTime(11);
         mainLoopSpy.runAllTasks();
         assertReminderTasksDialogNotif(
-                true, config.INTERVAL_BASE, timeNow + config.INTERVAL_BASE, 0,
+                true, config.INTERVAL_FAILED_TASK_COMMON, timeNow + config.INTERVAL_FAILED_TASK_COMMON, 0,
                 true, 1, 0);
 
         // app VISIBLE
@@ -394,7 +394,7 @@ public class MainLoop_remindersTask_Test {
         incrementTime(config.INTERVAL_REMINDER + 11);
         mainLoopSpy.runAllTasks();
         assertReminderTasksDialogNotif(
-                true, config.INTERVAL_BASE, timeNow + config.INTERVAL_BASE, 0,
+                true, config.INTERVAL_FAILED_TASK_COMMON, timeNow + config.INTERVAL_FAILED_TASK_COMMON, 0,
                 true, 1, 0);
 
         // App VISIBLE again - AFTER reminderTask.timeNextRun
@@ -427,7 +427,7 @@ public class MainLoop_remindersTask_Test {
         incrementTime(11);
         mainLoopSpy.runAllTasks();
         assertReminderTasksDialogNotif(
-                true, config.INTERVAL_BASE, timeNow + config.INTERVAL_BASE, 0,
+                true, config.INTERVAL_FAILED_TASK_COMMON, timeNow + config.INTERVAL_FAILED_TASK_COMMON, 0,
                 true, 1, 0);
 
         // NOT visible - PROBLEMS FIXED

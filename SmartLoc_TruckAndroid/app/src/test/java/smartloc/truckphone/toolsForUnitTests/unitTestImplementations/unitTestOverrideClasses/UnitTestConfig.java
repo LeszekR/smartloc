@@ -18,7 +18,7 @@ public class UnitTestConfig extends Config {
 
 
     public UnitTestConfig() {
-        INTERVAL_BASE = UNIT;
+        INTERVAL_FAILED_TASK_COMMON = UNIT;
         INTERVAL_MARGIN = UNIT / 8;
         DELAY_INSTANT_RUN_ONCE = UNIT / 4;
 

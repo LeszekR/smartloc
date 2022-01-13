@@ -12,13 +12,15 @@ import static smartloc.truckphone.globals.components.taskRunner.TaskRunnerStorag
 public class LoopTaskSingleRun extends LoopTask {
 
     public LoopTaskSingleRun(@NotNull TaskRunnerStorage storage,
-                             long delayInstant,
                              @NotNull IELoopTask id,
-                             @Nullable ILoopTaskSuccessChecker nextRunSetter,
                              @NotNull Runnable callback,
-                             long interval, boolean active) {
+                             long delayInstant,
+                             @Nullable Long failInterval,
+                             @Nullable ILoopTaskSuccessChecker nextRunSetter,
+                             long interval,
+                             boolean active) {
 
-        super(storage, delayInstant, id, false, nextRunSetter, callback, interval, (active ? 1 : 0), active);
+        super(storage, id, callback, delayInstant, failInterval, nextRunSetter, false, interval, (active ? 1 : 0), active);
     }
 
     @Override

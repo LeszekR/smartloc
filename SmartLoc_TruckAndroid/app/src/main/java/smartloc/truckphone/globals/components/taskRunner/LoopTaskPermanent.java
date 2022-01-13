@@ -9,13 +9,14 @@ import smartloc.truckphone.exceptions.MException;
 public class LoopTaskPermanent extends LoopTask {
 
     public LoopTaskPermanent(@NotNull TaskRunnerStorage storage,
-                             long delayInstant,
                              @NotNull IELoopTask id,
-                             @Nullable ILoopTaskSuccessChecker nextRunSetter,
                              @NotNull Runnable callback,
+                             long delayInstant,
+                             @Nullable Long failInterval,
+                             @Nullable ILoopTaskSuccessChecker nextRunSetter,
                              long interval) {
 
-        super(storage, delayInstant, id, true, nextRunSetter, callback, interval, null, true);
+        super(storage, id, callback, delayInstant, failInterval, nextRunSetter, true, interval, null, true);
     }
 
     @Override

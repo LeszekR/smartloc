@@ -32,6 +32,38 @@ import static smartloc.truckphone.globals.utils.UtilStatic.isRobolectricTest;
 
 public final class UnitTestUtils {
 
+
+    @NotNull
+    public static Location makeLocationGps(double lat, double lon, long time, @androidx.annotation.Nullable Float accuracy) {
+        Location location = new Location(LocationManager.GPS_PROVIDER);
+        location.setLatitude(lat);
+        location.setLongitude(lon);
+        location.setTime(time);
+        if (accuracy != null)
+            location.setAccuracy(accuracy);
+
+//        location.setAltitude(0.0);
+//        location.setSpeed(50.0f);
+//        location.setBearing(0.0f);
+
+        // https://stackoverflow.com/questions/29927799/settestproviderlocation-error-location-not-being-set-despite-all-parameters
+        if (minVersion_JELLY_BEAN())
+            location.setElapsedRealtimeNanos(SystemClock.elapsedRealtimeNanos());
+
+        return location;
+    }
+
+    @NotNull
+    public static String locationToString(@androidx.annotation.Nullable Location location) {
+        if (location == null)
+            return "NULL LOCATION";
+
+        String locString = location.getLatitude() + "-" + location.getLongitude() + " " + location.getTime();
+        if (location.hasAccuracy())
+            locString += " " + location.getAccuracy();
+        return locString;
+    }
+
     public static Location makeLocationGps(double lat, double lon, long time) {
         Location location = new Location(LocationManager.GPS_PROVIDER);
         location.setLatitude(lat);

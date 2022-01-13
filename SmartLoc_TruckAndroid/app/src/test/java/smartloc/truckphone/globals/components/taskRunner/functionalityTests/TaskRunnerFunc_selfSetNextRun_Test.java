@@ -93,8 +93,8 @@ public class TaskRunnerFunc_selfSetNextRun_Test extends UnitTestBase_TaskRunner 
         // This should have caused TaskRunner.loopInterval to be set to this timeNextRun for next run.
         /* 6 */
         joinWaitingThread(waitingThread_B);
-        assertTrue(runnerVoid.getLoopInterval() > fConfig.INTERVAL_BASE);  // small loopInterval
-        assertTrue(runnerVoid.getLoopInterval() <= interval4 - fConfig.INTERVAL_BASE);  // small loopInterval
+        assertTrue(runnerVoid.getLoopInterval() > fConfig.INTERVAL_FAILED_TASK_COMMON);  // small loopInterval
+        assertTrue(runnerVoid.getLoopInterval() <= interval4 - fConfig.INTERVAL_FAILED_TASK_COMMON);  // small loopInterval
         // ...........
         /* 8 */
         joinWaitingThread(waitingThread_C);

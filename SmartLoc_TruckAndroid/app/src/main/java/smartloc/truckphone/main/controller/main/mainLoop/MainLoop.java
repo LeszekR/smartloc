@@ -98,11 +98,13 @@ public class MainLoop extends TaskRunner<Void> {
                 EMainTask.CHECK_REQUIREMENTS,
                 config.INTERVAL_CHECK_REQUIREMENTS_NORMAL,
                 null,
+                null,
                 this::checkRequirements);
 
         addSingleRunTask(
                 EMainTask.SLOW_DOWN_CHECK_REQS,
                 config.INTERVAL_SLOW_DOWN_CHECK_REQS,
+                null,
                 null,
                 this::slowDownCheckReqs,
                 false);
@@ -114,11 +116,13 @@ public class MainLoop extends TaskRunner<Void> {
                 EMainTask.CHECK_SERVER,
                 config.INTERVAL_CHECK_SERVER,
                 null,
+                null,
                 this::checkServer);
 
         addRepsUnlimitedTask(
                 EMainTask.AUTHENTICATION,
                 config.INTERVAL_AUTHENTICATION,
+                null,
                 null,
                 this::authentication,
                 false);
@@ -134,11 +138,13 @@ public class MainLoop extends TaskRunner<Void> {
                 EMainTask.CHECK_TRACKING,
                 config.INTERVAL_CHECK_TRACKING,
                 null,
+                null,
                 this::checkTracking);
 
         addPermanentTask(
                 EMainTask.TRY_START_TRACKING,
                 config.INTERVAL_TRY_START_TRACKING,
+                null,
                 null,
                 this::tryStartTracking);
 
@@ -146,12 +152,14 @@ public class MainLoop extends TaskRunner<Void> {
                 EMainTask.AUTOSTART_TRACKING,
                 config.INTERVAL_AUTOSTART_TRACKING,
                 null,
+                null,
                 this::autostartTracking,
                 false);
 
         addSingleRunTask(
                 EMainTask.SLOW_DOWN_TRACKING,
                 config.TIMEOUT_SLOW_DOWN_TRACKING,
+                null,
                 null,
                 this::slowDownTracking,
                 false);
@@ -172,6 +180,7 @@ public class MainLoop extends TaskRunner<Void> {
         addSingleRunTask(
                 EMainTask.RELEASE_LOCATION_PACKETS_WAITING_ACCURACY,
                 config.TIMEOUT_RELEASE_LOCATION_PACKETS_WAITING_ACCURACY,
+                config.INTERVAL_FAILED_TASK_COMMON,
                 SchedulerPositionedWaitingRoom.class,
                 this::releaseLocationPacketsOnTimeout,
                 false);
@@ -179,6 +188,7 @@ public class MainLoop extends TaskRunner<Void> {
         addRepsLimitedTask(
                 EMainTask.RELEASE_PACKETS_ON_RESTORED_LOCATION,
                 config.INTERVAL_RELEASE_PACKETS_ON_RESTORED_LOCATION,
+                null,
                 null,
 //                SchedulerPositionedWaitingRoom.class,
                 this::releasePacketsOnRestoredLocation,
@@ -192,6 +202,7 @@ public class MainLoop extends TaskRunner<Void> {
                 EMainTask.TRY_SEND_NOW,
                 config.INTERVAL_TRY_SEND_NOW,
                 null,
+                null,
                 this::trySendNow);
 
         addPermanentTask(
@@ -199,17 +210,20 @@ public class MainLoop extends TaskRunner<Void> {
                 config.INTERVAL_TRY_SEND_ROUTE_VIA_NETWORK,
                 // TODO 9: add success checker, then on fail will try every minute until success
                 null,
+                null,
                 this::trySendRouteViaNetwork);
 
         addPermanentTask(
                 EMainTask.CHECK_OLD_PACKETS,
                 config.INTERVAL_CHECK_OLD_PACKETS,
                 null,
+                null,
                 this::checkOldPackets);
 
         addSingleRunTask(
                 EMainTask.SEND_OLD_PACKETS_NOW,
                 config.INTERVAL_SEND_OLD_PACKETS_NOW,
+                config.INTERVAL_FAILED_TASK_COMMON,
                 Sender.class,
                 this::sendOldPacketsNow,
                 false);
@@ -220,6 +234,7 @@ public class MainLoop extends TaskRunner<Void> {
         addRepsUnlimitedTask(
                 REMINDERS,
                 config.INTERVAL_REMINDER,
+                config.INTERVAL_FAILED_TASK_COMMON,
                 Reminders.class,
                 this::reminders,
                 false);
@@ -227,6 +242,7 @@ public class MainLoop extends TaskRunner<Void> {
         addRepsUnlimitedTask(
                 REMINDERS_NOTIFICATION,
                 config.INTERVAL_CHECK_REQUIREMENTS_NORMAL,
+                null,
                 null,
                 this::remindersNotification,
                 false);
@@ -237,6 +253,7 @@ public class MainLoop extends TaskRunner<Void> {
         addPermanentTask(
                 EMainTask.DELETE_OLD_MSGS,
                 config.INTERVAL_DELETE_OLD_MSGS,
+                null,
                 null,
                 this::deleteOldMsgs);
     }

@@ -88,7 +88,7 @@ public class TaskRunnerMeth_setTasksNrepsIntervalTime_Test extends UnitTestBase_
         prepTaskWithInterval(fConfig, true, timeNow, interval3, void_1_unlimit);
         prepTask(fConfig, true, 100, timeNow, void_3_nReps_1);
 
-        long baseInterval = fConfig.INTERVAL_BASE;
+        long baseInterval = fConfig.INTERVAL_FAILED_TASK_COMMON;
         taskOwnerWithSuccess.getSuccessMap().put(EFakeTask.VOID_4_NREPS_3_RUNSETTER, false);
 
         // with null nReps
@@ -125,7 +125,7 @@ public class TaskRunnerMeth_setTasksNrepsIntervalTime_Test extends UnitTestBase_
         prepTaskWithInterval(fConfig, true, timeNow, interval3, void_1_unlimit);
         prepTask(fConfig, true, 100, timeNow, void_3_nReps_1);
 
-        long baseInterval = fConfig.INTERVAL_BASE;
+        long baseInterval = fConfig.INTERVAL_FAILED_TASK_COMMON;
         taskOwnerWithSuccess.getSuccessMap().put(EFakeTask.VOID_4_NREPS_3_RUNSETTER, false);
 
         // with null nReps
@@ -166,7 +166,7 @@ public class TaskRunnerMeth_setTasksNrepsIntervalTime_Test extends UnitTestBase_
         prepTask(fConfig, true, 100, timeNow, void_3_nReps_1);
 
         long successInterval = void_4_nReps_3_runSetter.getInterval();
-        long baseInterval = fConfig.INTERVAL_BASE;
+        long baseInterval = fConfig.INTERVAL_FAILED_TASK_COMMON;
         taskOwnerWithSuccess.getSuccessMap().put(EFakeTask.VOID_4_NREPS_3_RUNSETTER, true);
 
         // with null nReps - TASK KEEPS RUNNING WITH SUCCESS_INTERVAL

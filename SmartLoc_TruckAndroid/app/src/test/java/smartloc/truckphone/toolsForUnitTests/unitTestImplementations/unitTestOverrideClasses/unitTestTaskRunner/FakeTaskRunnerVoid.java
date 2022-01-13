@@ -159,6 +159,7 @@ public class FakeTaskRunnerVoid extends TaskRunner<Void> {
                 EFakeTask.VOID_1_UNLIMIT,
                 UnitTestConfig.UNIT_1,
                 null,
+                null,
                 this::VOID_1_UNLIMIT_callback,
                 active);
         return tasks.get(tasks.size() - 1);
@@ -168,6 +169,7 @@ public class FakeTaskRunnerVoid extends TaskRunner<Void> {
         addRepsLimitedTask(
                 EFakeTask.VOID_1_NREPS_2,
                 UnitTestConfig.UNIT_1,
+                null,
                 null,
                 this::VOID_1_NREPS_2_callback,
                 2,
@@ -179,6 +181,7 @@ public class FakeTaskRunnerVoid extends TaskRunner<Void> {
         addSingleRunTask(
                 EFakeTask.VOID_2_SINGLE_RUNSETTER,
                 UnitTestConfig.UNIT_2,
+                config.INTERVAL_FAILED_TASK_COMMON,
                 ownerWithSuccessClass,
                 this::VOID_2_SINGLE_RUNSETTER,
                 active);
@@ -189,6 +192,7 @@ public class FakeTaskRunnerVoid extends TaskRunner<Void> {
         addRepsLimitedTask(
                 EFakeTask.VOID_3_NREPS_1,
                 UnitTestConfig.UNIT_3,
+                null,
                 null,
                 this::VOID_3_NREPS_3_callback,
                 1,
@@ -201,6 +205,7 @@ public class FakeTaskRunnerVoid extends TaskRunner<Void> {
         addRepsLimitedTask(
                 EFakeTask.VOID_4_NREPS_3_RUNSETTER,
                 UnitTestConfig.UNIT_4,
+                config.INTERVAL_FAILED_TASK_COMMON,
                 ownerWithSuccessClass,
                 this::VOID_4_NREPS_RUNSETTER_callback,
                 3,
@@ -212,6 +217,7 @@ public class FakeTaskRunnerVoid extends TaskRunner<Void> {
         addPermanentTask(
                 EFakeTask.VOID_4_PERMANENT,
                 UnitTestConfig.UNIT_4,
+                null,
                 null,
                 this::VOID_4_PERMANENT_callback);
         return tasks.get(tasks.size() - 1);

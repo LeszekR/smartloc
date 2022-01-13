@@ -271,15 +271,15 @@ public class InstrTestLocationManager implements ILocationManagerWrapper {
     }
 
     private Location getNextSimulatedLocation() {
-        latSimulated = round(latSimulated + latIncrement, 3);
-        lonSimulated = round(lonSimulated + lonIncrement, 3);
-        accSimulated = (float) Math.max(mockAccuracy, round(accSimulated - accDecrement, 3));
-
         final Location location = new Location(providerSimulated);
         location.setLatitude(latSimulated);
         location.setLongitude(lonSimulated);
         location.setTime(System.currentTimeMillis());
         location.setAccuracy(accSimulated);
+
+        latSimulated = round(latSimulated + latIncrement, 3);
+        lonSimulated = round(lonSimulated + lonIncrement, 3);
+        accSimulated = (float) Math.max(mockAccuracy, round(accSimulated - accDecrement, 3));
 
         return location;
     }

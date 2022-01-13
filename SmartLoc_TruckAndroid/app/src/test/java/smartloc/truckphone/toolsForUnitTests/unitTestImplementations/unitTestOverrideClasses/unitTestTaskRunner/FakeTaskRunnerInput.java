@@ -56,12 +56,14 @@ public class FakeTaskRunnerInput extends TaskRunner<Integer> {
                 EFakeTask.INPUT_1_UNLIMIT,
                 UnitTestConfig.UNIT_1,
                 null,
+                null,
                 this::INPUT_1_UNLIMIT_callback,
                 true);
 
         addRepsUnlimitedTask(
                 EFakeTask.INPUT_1_UNLIMIT_RUNSETTER,
                 UnitTestConfig.UNIT_1,
+                config.INTERVAL_FAILED_TASK_COMMON,
                 FakeTaskOwnerWithSuccess.class,
                 this::INPUT_1_UNLIMIT_RUNSETTER_callback,
                 false);
@@ -69,6 +71,7 @@ public class FakeTaskRunnerInput extends TaskRunner<Integer> {
         addRepsLimitedTask(
                 EFakeTask.INPUT_1_NREPS_9_RUNSETTER,
                 UnitTestConfig.UNIT_1,
+                config.INTERVAL_FAILED_TASK_COMMON,
                 FakeTaskOwnerWithSuccess.class,
                 this::INPUT_1_NREPS_9_RUNSETTER_callback,
                 9,
@@ -78,6 +81,7 @@ public class FakeTaskRunnerInput extends TaskRunner<Integer> {
                 EFakeTask.INPUT_2_NREPS_2,
                 UnitTestConfig.UNIT_2,
                 null,
+                null,
                 this::INPUT_2_NREPS_2_callback,
                 2,
                 true);
@@ -86,12 +90,14 @@ public class FakeTaskRunnerInput extends TaskRunner<Integer> {
                 EFakeTask.INPUT_2_UNLIMIT,
                 UnitTestConfig.UNIT_2,
                 null,
+                null,
                 this::INPUT_2_UNLIMIT_callback,
                 false);
 
         addSingleRunTask(
                 EFakeTask.INPUT_2_SINGLE_RUNSETTER,
                 UnitTestConfig.UNIT_2,
+                config.INTERVAL_FAILED_TASK_COMMON,
                 FakeTaskOwnerWithSuccess.class,
                 this::INPUT_2_SINGLE_RUNSETTER_callback,
                 false);
