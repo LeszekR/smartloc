@@ -146,9 +146,10 @@ public class LocTracker extends TaskRunner<Location> {
         if (problems == null)
             problems = appState.checkForTracking();
 
-        super.startTaskLoop(problems);
+        if (appState.isLocatingAvailable(problems))
+            super.startTaskLoop(problems);
 
-        if (!appState.isLocatingAvailable(problems) && locStorage.getPacketsWaitingForPosition().size() > 0)
+        else if (locStorage.getPacketsWaitingForPosition().size() > 0)
             releaseWaitingPacketsNow();
     }
 
@@ -170,7 +171,7 @@ public class LocTracker extends TaskRunner<Location> {
 
         // TODO test-cleanup: usunąc po testach
         Position position = positionFactory.getWithShortTimestamp(input);
-        MyLog.d(TAG, "NEW LOCATION: time: " + position.getTime() + ", lat: " + position.getLatitude() + ", lng: " + position.getLongitude());
+        MyLog.d(TAG, "NEW POSITION: time: " + position.getTime() + ", lat: " + position.getLatitude() + ", lng: " + position.getLongitude());
     }
 
 
@@ -189,7 +190,7 @@ public class LocTracker extends TaskRunner<Location> {
     protected void releaseWaitingPacketsTaskCallback() {
         nRepsAdjustAccuracy -= 1;
         boolean doRelease = (nRepsAdjustAccuracy == 0)
-                        || (input.hasAccuracy() && input.getAccuracy() <= config.MIN_LOCATION_ACCURACY);
+                || (input.hasAccuracy() && input.getAccuracy() <= config.MIN_LOCATION_ACCURACY);
 
         if (doRelease) {
             waitingRoom.sendAllPackets(input);
@@ -227,8 +228,10 @@ public class LocTracker extends TaskRunner<Location> {
     }
 
     private void disableMainLoopLocWaitingTasks() {
-        mainLoop.disableTask(RELEASE_LOCATION_PACKETS_WAITING_ACCURACY);
-        mainLoop.disableTask(RELEASE_PACKETS_ON_RESTORED_LOCATION);
+        mainLoop.disableTask(
+                RELEASE_LOCATION_PACKETS_WAITING_ACCURACY,
+                RELEASE_PACKETS_ON_RESTORED_LOCATION
+        );
     }
 
 

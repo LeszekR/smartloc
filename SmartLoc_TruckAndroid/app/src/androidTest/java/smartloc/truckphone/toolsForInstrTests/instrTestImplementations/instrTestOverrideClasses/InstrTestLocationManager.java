@@ -29,6 +29,7 @@ import static org.mockito.Mockito.spy;
 import static smartloc.truckphone.globals.utils.UtilStatic.round;
 import static smartloc.truckphone.testTools.MyLog.bracedName;
 import static smartloc.truckphone.testTools.MyLog.cleanName;
+import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.locationToString;
 import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.makeLocationGps;
 
 /**
@@ -264,6 +265,8 @@ public class InstrTestLocationManager implements ILocationManagerWrapper {
             location = getNextSimulatedLocation();
         } else
             location = mockLocation;
+
+        MyLog.d(TAG, "*** LOCATING MOCK_LOCATION: " + locationToString(location) + " ***");
 
         // run tasks with the location
         for (LocationListener listener : listenerArr)

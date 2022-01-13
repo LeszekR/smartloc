@@ -25,6 +25,8 @@ import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.schedul
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerPositionedWaitingRoom;
 import smartloc.truckphone.testTools.MyLog;
 
+import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.locationToString;
+
 public class InstrTestLocTracker extends LocTracker {
 
     private final String TAG = getClass().getSimpleName() + "@" + this.hashCode();
@@ -113,6 +115,7 @@ public class InstrTestLocTracker extends LocTracker {
         // TODO test-cleanup: if necessary - this is just test implementation
         final long time = System.currentTimeMillis();
         MyLog.d(TAG, "*** LOCATING RELEASE_PACKETS after: " + timeDiff(time, timeLastReleasedPackets) + " MILLIS ***");
+        MyLog.d(TAG, "*** LOCATING RELEASE_PACKETS location: " + locationToString(input) + " MILLIS ***");
         timeLastReleasedPackets = time;
 
         super.releaseWaitingPacketsTaskCallback();

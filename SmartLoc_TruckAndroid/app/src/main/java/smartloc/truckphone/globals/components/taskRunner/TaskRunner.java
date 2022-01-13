@@ -761,16 +761,22 @@ public abstract class TaskRunner<T> {
      *
      * @param id
      */
-    public /*final*/ synchronized void disableTask(@NotNull IELoopTask id) {
-        // TODO test-cleanup: remove log after tests
-        logTaskRunner(TAG, getMyId() + " => TaskRunner disableTask()  time " + getTimeMsNs() + " , task: " + id);
+    public /*final*/ synchronized void disableTask(@NotNull IELoopTask... taskIds) {
 
-        if (!getTask(id).isActive())
-            return;
+//        if (!getTask(id).isActive())
+//            return;
 
-        getTask(id).setActive(false);
+        boolean doAdjust = false;
 
-        if (engine.isRunning())
+        for (IELoopTask id : taskIds)
+            if (getTask(id).isActive()) {
+                // TODO test-cleanup: remove log after tests
+                logTaskRunner(TAG, getMyId() + " => TaskRunner disableTask()  time " + getTimeMsNs() + " , task: " + id);
+                doAdjust = true;
+                getTask(id).setActive(false);
+            }
+
+        if (doAdjust && engine.isRunning())
             adjustEngineSpeedIfShould(false, null, timeMillisNow());
     }
 

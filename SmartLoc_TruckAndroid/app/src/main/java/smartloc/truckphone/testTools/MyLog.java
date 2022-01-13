@@ -85,7 +85,7 @@ public final class MyLog {
     }
 
     public static String shortHash(Object object) {
-        final int hash =  object.hashCode() % 10000;
+        final int hash =  object.hashCode()/* % 10000*/;
         return (hash < 1000 ? "0" : "") + hash;
     }
 

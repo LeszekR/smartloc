@@ -68,8 +68,10 @@ public class MainLoop extends TaskRunner<Void> {
         this.locActivator = locActivator;
         this.sender = sender;
 
-        reminders.setMainLoop(this);
+        locTracker.setMainLoop(this);
+        locActivator.setMainLoop(this);
         info.setMainLoop(this);
+        reminders.setMainLoop(this);
     }
 
     public long getCheckReqsInterval() {

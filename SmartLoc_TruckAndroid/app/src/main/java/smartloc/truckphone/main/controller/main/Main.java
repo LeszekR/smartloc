@@ -125,9 +125,6 @@ public class Main extends Application implements Application.ActivityLifecycleCa
         mainContext = appGraph.main();
         mainContext.appGraph = appGraph;
 
-        locTracker.setMainLoop(appGraph.mainLoop());
-        locActivator.setMainLoop(appGraph.mainLoop());
-
         registerActivityLifecycleCallbacks(this);
         init();
         MyLog.i(TAG, "====>  Main.onCreate() APPLICATION INSTANCE CREATED");
