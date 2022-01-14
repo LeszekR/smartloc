@@ -47,10 +47,11 @@ public class UnitTestLocTracker extends LocTracker {
      * in tests) and create LoopTasks anew so they now point to our spy's methods and its "input"
      * field.
      */
-    @Override
-    public void createTasks() {
+    public void reCreateDependencies(@NotNull LocReceiver locReceiver) {
+        setDependencies(locReceiver);
         tasks.clear();
         super.createTasks();
+        super.restoreTaskParamsFromStorage();
     }
 
     /**

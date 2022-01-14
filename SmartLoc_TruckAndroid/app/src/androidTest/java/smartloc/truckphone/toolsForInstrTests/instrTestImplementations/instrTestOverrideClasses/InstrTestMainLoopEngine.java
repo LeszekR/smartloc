@@ -13,7 +13,7 @@ public class InstrTestMainLoopEngine extends MainLoopEngine {
     }
 
     public void testCrash() {
-        MyLog.d(TAG, "*** SIMULATE_APP_CRASH ***");
+        MyLog.d(TAG, "!!!!!!!!!!!!!!! SIMULATE_APP_CRASH !!!!!!!!!!!!!!!");
         stopLoop();
     }
 }

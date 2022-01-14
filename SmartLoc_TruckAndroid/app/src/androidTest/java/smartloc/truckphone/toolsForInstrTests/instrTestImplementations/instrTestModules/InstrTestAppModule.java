@@ -115,11 +115,7 @@ public class InstrTestAppModule extends AppModule {
                 config, utilsTime, appState, mainStorage, mainLoopEngine, locTracker, locActivator,
                 info, reminders, waitingRoom, sender, util));
 
-        mainLoopEngine.setListener(mainLoopSpy);
-        locTracker.setMainLoop(mainLoopSpy);
-        locActivator.setMainLoop(mainLoopSpy);
-        reminders.setMainLoop(mainLoopSpy);
-        mainLoopSpy.createTasks();
+        mainLoopSpy.reCreateDependencies(mainLoopEngine, locTracker, locActivator, info, reminders);
 
         return mainLoopSpy;
     }
@@ -266,8 +262,7 @@ public class InstrTestAppModule extends AppModule {
                 config, utilsTime, appState, locStorage, locReceiver,
                 positionFactory, schedulerMailbox, waitingRoom, info));
 
-        locReceiver.setListener(locTracker);
-        locTracker.createTasks();
+        locTracker.reCreateDependencies(locReceiver);
 
         return locTracker;
     }

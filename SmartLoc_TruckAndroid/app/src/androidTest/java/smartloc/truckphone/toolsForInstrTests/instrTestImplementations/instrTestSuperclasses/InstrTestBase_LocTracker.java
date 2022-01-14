@@ -174,6 +174,14 @@ public class InstrTestBase_LocTracker extends InstrTestBase {
         final int oldHashMainLoopEngine = mainLoopEngineSpy.hashCode();
         final int oldHashMainLoop = mainLoopSpy.hashCode();
 
+        locStorage = null;
+        mainStorage = null;
+        waitingRoomSpy = null;
+        locTrackerSpy = null;
+        locActivatorSpy = null;
+        mainLoopEngineSpy = null;
+        mainLoopSpy = null;
+
         locStorage = new LocStorage(mainSpy);
         mainStorage = new MainStorage(mainSpy);
 
@@ -183,9 +191,6 @@ public class InstrTestBase_LocTracker extends InstrTestBase {
         locTrackerSpy = spy(new InstrTestLocTracker(
                 config, utilsTimeSpy, appStateSpy, locStorage, locReceiverSpy, positionFactory,
                 schedulerMailboxSpy, waitingRoomSpy, infoSpy));
-        locTrackerSpy.createTasks();
-        taskSavePositions = locTrackerSpy.getTask(SAVE_POSITION);
-        taskReleasePackets = locTrackerSpy.getTask(RELEASE_PACKETS_WITH_LOCATION);
 
         locActivatorSpy = new LocActivator(appStateSpy, utilsTimeSpy, locTrackerSpy, eventReportSpy, locStorage, infoSpy);
 
@@ -195,9 +200,11 @@ public class InstrTestBase_LocTracker extends InstrTestBase {
                 config, utilsTimeSpy, appStateSpy, mainStorage, mainLoopEngineSpy,
                 locTrackerSpy, locActivatorSpy, infoSpy, remindersSpy, waitingRoomSpy,
                 mock(Sender.class), util));
+        mainLoopSpy.reCreateDependencies(mainLoopEngineSpy, locTrackerSpy, locActivatorSpy, infoSpy, remindersSpy);
 
-        locTrackerSpy.setMainLoop(mainLoopSpy);
-        locReceiverSpy.setListener(locTrackerSpy);
+        locTrackerSpy.reCreateDependencies(locReceiverSpy);
+        taskSavePositions = locTrackerSpy.getTask(SAVE_POSITION);
+        taskReleasePackets = locTrackerSpy.getTask(RELEASE_PACKETS_WITH_LOCATION);
 
         assertNotEquals(oldLocStorage, locStorage);
         assertNotEquals(oldHashMainStorage, mainStorage);

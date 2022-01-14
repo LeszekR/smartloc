@@ -366,20 +366,21 @@ public class LocTracker_StartStopSpeed_Test extends InstrTestBase_LocTracker {
 
         timeoutMs_A =
                 /* A */ timeRestartLocManager + delayInstantLocManager + timeRunTasks
-                /* A */ + (intervalSavePosFast + timeRunTasks) * 2 + intervalSavePosFast / 8;
+                /* A */ + intervalSavePosFast + timeRunTasks + intervalSavePosFast / 2;
         timeoutMs_B = timeoutMs_A
                 /* B */ + timeoutSlowDownTrackingMs / 2;
         timeoutMs_C = timeoutMs_B
                 /* B */ + delayInstantLocManager / 2;
         timeoutMs_D = // YES we start from zero here
-                /* C */ +timeRestartMainLoop + timeRunTasks
-                /* C */ + timeoutSlowDownTrackingMs + delayInstantLocManager / 2;
+                /* C */ + timeRestartMainLoop + timeRunTasks
+                /* C */ + timeoutSlowDownTrackingMs + delayInstantLocManager * 2;
         timeoutMs_E = timeoutMs_D
                 /* D */ + (intervalSavePosSlow + timeRunTasks) * 2 + intervalSavePosSlow / 4;
 
         final int nFastPositions =
                 (timeoutSlowDownTrackingMs - timeoutMs_B - timeRestartLocManager - delayInstantLocManager - timeRestartLocManager)
                         / intervalSavePosFast;
+
         mainLoopSpy.doChosenTasks(EMainTask.SLOW_DOWN_TRACKING);
 
         waitingThread_A = getWaitingThread(timeoutMs_A);
@@ -408,7 +409,6 @@ public class LocTracker_StartStopSpeed_Test extends InstrTestBase_LocTracker {
         joinWaitingThread(waitingThread_A);
         assertTrue(taskMainSlowDownTracking.isActive());
         // ..........
-        // TU PRZERWAŁEM - test fails
         verify(schedulerMailboxSpy, times(2)).savePosition(any(Position.class));
         reset(schedulerMailboxSpy);
 
@@ -426,6 +426,7 @@ public class LocTracker_StartStopSpeed_Test extends InstrTestBase_LocTracker {
         joinWaitingThread(waitingThread_B);
         // ..........
         createNewApplicationChunk();
+        mainLoopSpy.doChosenTasks(EMainTask.SLOW_DOWN_TRACKING);
         mainLoopSpy.startTaskLoop(null);
         locTrackerSpy.startTaskLoop(null);
         // ..........
@@ -452,6 +453,8 @@ public class LocTracker_StartStopSpeed_Test extends InstrTestBase_LocTracker {
         verify(schedulerMailboxSpy, atMost(nFastPositions + 1)).savePosition(any(Position.class));
         reset(schedulerMailboxSpy);
         // ..........
+        // TU PRZERWAŁEM - test fails
+        MyLog.d(TAG, "====> checking slowDownTracking()");
         verify(mainLoopSpy, times(1)).slowDownTracking();
         // ..........
         assertFalse(taskMainSlowDownTracking.isActive());

@@ -68,8 +68,12 @@ public class InstrTestMainLoop extends MainLoop {
      * in tests) and create LoopTasks anew so they now point to our spy's methods and its "input"
      * field.
      */
-    @Override
-    public void createTasks() {
+    public void reCreateDependencies(@NonNull MainLoopEngine mainLoopEngine,
+                                     @NonNull LocTracker locTracker,
+                                      @NonNull LocActivator locActivator,
+                                      @NonNull Info info,
+                                      @NonNull Reminders reminders) {
+        super.setDependencies(mainLoopEngine, locTracker, locActivator, info, reminders);
         tasks.clear();
         super.createTasks();
     }

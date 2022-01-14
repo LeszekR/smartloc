@@ -240,7 +240,7 @@ public class InstrTestLocationManager implements ILocationManagerWrapper {
     }
 
     public void testCrash() {
-        MyLog.d(TAG, "*** LOCATING_SIMULATE_LOC_MANAGER_CRASH ***");
+        MyLog.d(TAG, "!!!!!!!!!!!!!!! LOCATING_SIMULATE_LOC_MANAGER_CRASH !!!!!!!!!!!!!!!");
         for (LocationListener listener : listenerArr)
             stopLoop(listener);
     }

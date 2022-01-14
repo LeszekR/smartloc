@@ -45,7 +45,6 @@ public class MainLoop extends TaskRunner<Void> {
     private ProblemArr trackProblems = null;
 
 
-    //    @Inject
     public MainLoop(
             @NonNull Config config,
             @NotNull UtilsTime utilsTime,
@@ -69,6 +68,20 @@ public class MainLoop extends TaskRunner<Void> {
         this.locActivator = locActivator;
         this.sender = sender;
 
+        setDependencies(mainLoopEngine, locTracker, locActivator, info, reminders);
+    }
+
+
+    /**
+     * To be used in test implementations after creating <tt>spy</tt>
+     */
+    protected void setDependencies(@NonNull MainLoopEngine mainLoopEngine,
+                                   @NonNull LocTracker locTracker,
+                                   @NonNull LocActivator locActivator,
+                                   @NonNull Info info,
+                                   @NonNull Reminders reminders) {
+
+        mainLoopEngine.setListener(this);
         locTracker.setMainLoop(this);
         locActivator.setMainLoop(this);
         info.setMainLoop(this);

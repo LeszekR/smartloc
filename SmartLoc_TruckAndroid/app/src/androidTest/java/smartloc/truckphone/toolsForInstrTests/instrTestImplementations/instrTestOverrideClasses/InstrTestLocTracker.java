@@ -56,15 +56,15 @@ public class InstrTestLocTracker extends LocTracker {
      * in tests) and create LoopTasks anew so they now point to our spy's methods and its "input"
      * field.
      */
-    @Override
-    public void createTasks() {
+    public void reCreateDependencies(@NotNull LocReceiver locReceiver) {
+        setDependencies(locReceiver);
         tasks.clear();
         super.createTasks();
         super.restoreTaskParamsFromStorage();
     }
 
 
-        @Override
+    @Override
     public synchronized void adjustEngineSpeedIfShould(boolean engineRestart,
                                                        @Nullable ProblemArr problems,
                                                        @NotNull Long timeNow) {
@@ -134,7 +134,7 @@ public class InstrTestLocTracker extends LocTracker {
     }
 
     @Nullable
-    public Location getInput(){
+    public Location getInput() {
         return input;
     }
 }

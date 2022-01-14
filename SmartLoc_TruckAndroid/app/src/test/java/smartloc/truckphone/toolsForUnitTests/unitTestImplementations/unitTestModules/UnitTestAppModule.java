@@ -7,6 +7,7 @@ import android.telephony.TelephonyManager;
 import com.google.android.gms.common.GoogleApiAvailability;
 
 import org.jetbrains.annotations.NotNull;
+import org.mockito.Mockito;
 
 import javax.inject.Singleton;
 
@@ -63,6 +64,7 @@ import smartloc.truckphone.toolsForUnitTests.unitTestImplementations.unitTestOve
 import smartloc.truckphone.toolsForUnitTests.unitTestImplementations.unitTestOverrideClasses.UnitTestLocTracker;
 import smartloc.truckphone.toolsForUnitTests.unitTestImplementations.unitTestOverrideClasses.UnitTestLocationManager;
 import smartloc.truckphone.toolsForUnitTests.unitTestImplementations.unitTestOverrideClasses.UnitTestMainLoop;
+import smartloc.truckphone.toolsForUnitTests.unitTestImplementations.unitTestOverrideClasses.UnitTestMainLoopEngine;
 import smartloc.truckphone.toolsForUnitTests.unitTestImplementations.unitTestOverrideClasses.UnitTestProblemFixer;
 
 import static org.mockito.Mockito.spy;
@@ -90,7 +92,7 @@ public class UnitTestAppModule extends AppModule {
     @Singleton
     @Provides
     protected MainLoopEngine provideMainLoopEngine(@NotNull Config config) {
-        return spy(new MainLoopEngine(config));
+        return spy(new UnitTestMainLoopEngine(config));
     }
 
     @Override
@@ -109,17 +111,13 @@ public class UnitTestAppModule extends AppModule {
                                        @NonNull Sender sender,
                                        @NonNull Util util) {
 
-        MainLoop mainLoop = spy(new UnitTestMainLoop(
+        UnitTestMainLoop mainLoopSpy = Mockito.spy(new UnitTestMainLoop(
                 config, utilsTime, appState, mainStorage, mainLoopEngine, locTracker, locActivator,
                 info, reminders, waitingRoom, sender, util));
 
-        info.setMainLoop(mainLoop);
-        reminders.setMainLoop(mainLoop);
-        mainLoopEngine.setListener(mainLoop);
-        locTracker.setMainLoop(mainLoop);
-        locActivator.setMainLoop(mainLoop);
+        mainLoopSpy.reCreateDependencies(mainLoopEngine, locTracker, locActivator, info, reminders);
 
-        return mainLoop;
+        return mainLoopSpy;
     }
 
     @Override
@@ -147,7 +145,7 @@ public class UnitTestAppModule extends AppModule {
                                        @NotNull VisibilityChecker visibilityChecker,
                                        @NotNull DebugSettings debugSettings) {
 
-        return spy(new UnitTestAppState(
+        return Mockito.spy(new UnitTestAppState(
                 telephonyManager, locationManager, wifiManager, connectivityManager, googleApiAvailability,
                 main, config, utilsTime,
                 mainStorage, reqsStorage, locStorage, sendStorage, messagesStorage, ordersStorage, geofStorage,
@@ -162,7 +160,7 @@ public class UnitTestAppModule extends AppModule {
                                                @NonNull Info info,
                                                @NonNull LocActivator locActivator,
                                                @NonNull Util util) {
-        return spy(new UnitTestProblemFixer(main, appState, info, locActivator, util));
+        return Mockito.spy(new UnitTestProblemFixer(main, appState, info, locActivator, util));
     }
 
     @Override
@@ -190,7 +188,7 @@ public class UnitTestAppModule extends AppModule {
     @Provides
     protected Dialogs provideDialogs(@NonNull AppState appState,
                                      @NotNull ReqsStorage reqsStorage) {
-        return spy(new UnitTestDialogs(appState, reqsStorage));
+        return Mockito.spy(new UnitTestDialogs(appState, reqsStorage));
     }
 
     @Override
@@ -203,6 +201,34 @@ public class UnitTestAppModule extends AppModule {
     @Override
     @Singleton
     @Provides
+    protected LocReceiverGps provideLocReceiverGps(
+            @NonNull Main main,
+            @NonNull Config config,
+            @NonNull UtilsTime utilsTime,
+            @NonNull Permissions permissions,
+            @NotNull ILocationManagerWrapper locationManager,
+            @NonNull DebugSettings debugSettings) {
+//        return spy(new UnitTestLocReceiverGps(main, config, utilsTime, permissions, locationManager, debugSettings));
+        return spy(new LocReceiverGps(main, config, utilsTime, permissions, locationManager, debugSettings));
+    }
+
+    @Override
+    @Singleton
+    @Provides
+    protected LocReceiverNet provideLocReceiverNet(
+            @NonNull Main main,
+            @NonNull Config config,
+            @NonNull UtilsTime utilsTime,
+            @NonNull Permissions permissions,
+            @NotNull ILocationManagerWrapper locationManager,
+            @NonNull DebugSettings debugSettings) {
+//        return spy(new UnitTestLocReceiverNet(main, config, utilsTime, permissions, locationManager, debugSettings));
+        return spy(new LocReceiverNet(main, config, utilsTime, permissions, locationManager, debugSettings));
+    }
+
+    @Override
+    @Singleton
+    @Provides
     protected LocReceiver provideLocReceiver(
             @NonNull Config config,
             @NonNull AppState appState,
@@ -210,13 +236,13 @@ public class UnitTestAppModule extends AppModule {
             @NonNull LocReceiverNet locReceiverNet,
             @NonNull UtilsTime utilsTime) {
 
-        LocReceiver locReceiver = spy(new LocReceiver(config, appState, locReceiverGps, locReceiverNet, utilsTime));
-//        LocReceiver locReceiver = spy(new UnitTestLocReceiver(config, appState, locReceiverGps, locReceiverNet, utilsTime));
+        LocReceiver locReceiverSpy = spy(new LocReceiver(config, appState, locReceiverGps, locReceiverNet, utilsTime));
 
-        locReceiverGps.setLocReceiver(locReceiver);
-        locReceiverNet.setLocReceiver(locReceiver);
+        // we must set locReceiver to replace true object with just created spy
+        locReceiverGps.setLocReceiver(locReceiverSpy);
+        locReceiverNet.setLocReceiver(locReceiverSpy);
 
-        return locReceiver;
+        return locReceiverSpy;
     }
 
     @Override
@@ -232,15 +258,16 @@ public class UnitTestAppModule extends AppModule {
                                            @NonNull SchedulerPositionedWaitingRoom waitingRoom,
                                            @NonNull Info info) {
 
-        LocTracker locTracker = spy(new UnitTestLocTracker(
+        UnitTestLocTracker locTracker = spy(new UnitTestLocTracker(
                 config, utilsTime, appState, locStorage, locReceiver,
                 positionFactory, schedulerMailbox, waitingRoom, info));
 
-        locReceiver.setListener(locTracker);
+        locTracker.reCreateDependencies(locReceiver);
 
         return locTracker;
     }
 
+    @Override
     @Singleton
     @Provides
     protected UtilsTime provideUtilsTime() {
@@ -257,6 +284,7 @@ public class UnitTestAppModule extends AppModule {
         return spy(new Reminders(appState, dialogs, reqsStorage));
     }
 
+    @Override
     @Singleton
     @Provides
     public Sound provideSound(Main main) {
@@ -283,7 +311,6 @@ public class UnitTestAppModule extends AppModule {
             @NonNull SchedulerOutbox schedulerOutbox,
             @NonNull PacketToServerHandler_Activate packetToServerHandler_Activate,
             @NonNull PacketToServerHandler_PositionReport packetToServerHandler_PositionReport) {
-
         return spy(new SchedulerMailbox(schedulerOutbox, packetToServerHandler_Activate, packetToServerHandler_PositionReport));
     }
 
