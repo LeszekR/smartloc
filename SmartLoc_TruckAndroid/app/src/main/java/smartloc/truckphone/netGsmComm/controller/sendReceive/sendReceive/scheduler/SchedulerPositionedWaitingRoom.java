@@ -11,14 +11,11 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import io.reactivex.Scheduler;
 import smartloc.truckphone.features.tracking.model.LocStorage;
-import smartloc.truckphone.features.tracking.model.Position;
 import smartloc.truckphone.globals.components.taskRunner.IELoopTask;
 import smartloc.truckphone.globals.components.taskRunner.ILoopTaskSuccessChecker;
-import smartloc.truckphone.info.infoForServer.EEventReport;
-import smartloc.truckphone.info.infoForServer.EventReport;
-import smartloc.truckphone.main.controller.main.mainLoop.MainLoop;
+import smartloc.truckphone.globals.configuration.Config;
+import smartloc.truckphone.globals.utils.UtilStatic;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.Sender;
-import smartloc.truckphone.netGsmComm.model.packet.EPacketToServer;
 import smartloc.truckphone.netGsmComm.model.packet.PacketToServer;
 import smartloc.truckphone.netGsmComm.model.packet.PacketToServerUtil;
 
@@ -67,14 +64,14 @@ public class SchedulerPositionedWaitingRoom implements ILoopTaskSuccessChecker {
     void addPacket(@NonNull PacketToServer packet) {
         // We do not want multiple position requests to be sent with the same position - one will
         // suffice all waiting people. After several quick requests only one will return.
-        if (isPositionRequest(packet) && hasPositionRequestWaiting())
+        if (UtilStatic.isPositionRequest(packet) && hasPositionRequestWaiting())
             return;
         locStorage.addPacketToWaitingRoom(packet);
     }
 
     private boolean hasPositionRequestWaiting() {
         for (PacketToServer packet : locStorage.getPacketsWaitingForPosition())
-            if (isPositionRequest(packet))
+            if (UtilStatic.isPositionRequest(packet))
                 return true;
         return false;
     }
@@ -87,14 +84,19 @@ public class SchedulerPositionedWaitingRoom implements ILoopTaskSuccessChecker {
      * 1. Adds <tt>Position</tt> to each of waiting <tt>Packets</tt>.
      * <br>
      * 2. Schedules every <tt>Packet</tt> for sending. (With exception: in case <tt>Location</tt> is
-     * <tt>null</tt> all <tt>singlePositionRequest PacketS</tt> will be removed - sending them makes no sense.
+     * <tt>null</tt> all position-request <tt>Packet</tt>s will be removed - sending them makes no sense.
      * In such situation <tt>LocTracker</tt> will have scheduled <tt>EventReport.LOCATING_UNAVAILABLE</tt>.)
      * <br>
      * 3. Repeats steps 1-2 until <tt>queue</tt> is empty what guarantees scheduling all <tt>Packets</tt>
      * that arrived asynchronously while previous ones were being processed.
      * <br>
      * 4. Sends all packets immediately with <tt>Sender</tt>.
-     *
+     * <br><br>
+     * If <tt>packet</tt> waited for <tt>Location</tt> longer than {@link Config#MAX_AGE_LAST_LOC}
+     * and it is NOT position-request <tt>Packet</tt> then the coordinates will be left empty. This
+     * is to prevent sending packets telling phone events with locations far from where given event
+     * actually took place. It is better to send such <tt>Packet</tt> with no coordinates then
+     * although they will still have the event's timestamp.
      * @param location fresh <tt>Location</tt> just arrived from <tt>LocReceiver</tt> implementation.
      */
     public void sendAllPackets(@Nullable Location location) {
@@ -125,9 +127,10 @@ public class SchedulerPositionedWaitingRoom implements ILoopTaskSuccessChecker {
         if (location != null) {
             packetToServerUtil.setPositionInPacket(packet, location);
         }
-            // location is null => Packets that are created to carry position to server are thrown away
-        else if (isPositionRequest(packet))
-            // TODO 9: if the office users state the need for info that currently location is unavailable
+
+        // location is null => Packets that are created to carry position to server are thrown away
+        else if (UtilStatic.isPositionRequest(packet))
+            // TODO 1: if the office users state the need for info that currently location is unavailable
             //  then create method "private PacketToServer getLocationUnavailableMsgPacket()"
             //  and schedule such packet here - possibly with full list of problems preventing
             //  locating. This message will show in the office's browser UI. Use just ordinary
@@ -139,23 +142,5 @@ public class SchedulerPositionedWaitingRoom implements ILoopTaskSuccessChecker {
         // Don't send Packets to the server here yet - you will at the end of sendAllPackets,
         // that is why tryToSendImmediately=false here.
         schedulerOutbox.schedule(packet, false);
-    }
-
-    /**
-     * Checks if <code>packet</code> is of type <tt>POSITION_REPORT</tt> - which is response to
-     * server <tt>singlePositionRequest</tt>.
-     * <br><br>
-     * If the <tt>Packet</tt> results from server's <tt>singlePositionRequest</tt> and the
-     * <tt>Location</tt> is <tt>null</tt> then it makes no sense to send the packet.
-     * <br>In such situation {@link MainLoop} should have scheduled
-     * <tt>{@link EventReport}-{@link EEventReport#LOCATING_UNAVAILABLE}
-     * informing the office that getting
-     * fresh location is impossible at the moment.
-     *
-     * @param packet <tt>{@link PacketToServer}</tt> to check for type
-     * @return <tt>true</tt>: packet that should deliver fresh <tt>{@link Position}</tt> to server
-     */
-    private boolean isPositionRequest(PacketToServer packet) {
-        return packet.getEPacketToServer().equals(EPacketToServer.POSITION_REPORT);
     }
 }

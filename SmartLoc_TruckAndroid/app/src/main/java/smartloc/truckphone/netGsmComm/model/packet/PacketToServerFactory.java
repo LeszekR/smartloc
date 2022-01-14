@@ -12,6 +12,7 @@ import androidx.annotation.NonNull;
 import smartloc.truckphone.exceptions.EProdException;
 import smartloc.truckphone.exceptions.MException;
 import smartloc.truckphone.globals.utils.UtilsTime;
+import smartloc.truckphone.info.infoForServer.EEventReport;
 import smartloc.truckphone.netGsmComm.model.SendStorage;
 
 
@@ -80,16 +81,18 @@ public class PacketToServerFactory {
      * <br><br>If they finally get non-null <tt>Position</tt> then
      * empty coordinates get replaced with true ones in <tt>SchedulerPositionedWaitingRoom.sendAllPackets</tt>.
      * <br><br>If getting <tt>Location</tt> fails then they are sent to server with empty coordinates
-     * but still with timestamp - (apart from <tt>singlePositionRequest PacketS</tt> which are then
-     * removed since sending them with null <tt>Location</tt> does not make sense).
+     * but still with timestamp - except from <tt>singlePositionRequest PacketS</tt> which are then
+     * replaced with {@link EEventReport#LOCATING_UNAVAILABLE} since sending them with null
+     * <tt>Location</tt> does not make sense, but instead server gets informed about what causes
+     * locating unavailability.
      * @param ePacketToServer <tt>Packet</tt> type
      * @param vars <tt>Packet's</tt> payload
      * @return fully formed <tt>Packet</tt> with empty strings in place of coordinates
      */
     public PacketToServer getWithEmptyCoords(EPacketToServer ePacketToServer, String... vars) {
-        String[] emptyPosition = {Long.toString(utilsTime.currentTimestamp()), "", ""};
+        String[] positionWithTimeNoCoords = {Long.toString(utilsTime.currentTimestamp()), "", ""};
         ArrayList<String> varsList = new ArrayList<>();
-        Collections.addAll(varsList, emptyPosition);
+        Collections.addAll(varsList, positionWithTimeNoCoords);
         Collections.addAll(varsList, vars);
         return get(ePacketToServer, varsList);
     }

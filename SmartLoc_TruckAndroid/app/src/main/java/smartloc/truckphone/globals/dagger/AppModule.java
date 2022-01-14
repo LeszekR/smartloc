@@ -241,7 +241,7 @@ public class AppModule {
     protected EventReport provideEventReport(
             @NonNull SchedulerPositioned schedulerPositioned,
             @NonNull LocTracker locTracker) {
-        return new EventReport(schedulerPositioned, locTracker);
+        return new EventReport(schedulerPositioned);
     }
 
     @Singleton

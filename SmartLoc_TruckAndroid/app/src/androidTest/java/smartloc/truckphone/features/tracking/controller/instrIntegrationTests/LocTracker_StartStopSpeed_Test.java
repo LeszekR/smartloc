@@ -2,9 +2,11 @@ package smartloc.truckphone.features.tracking.controller.instrIntegrationTests;
 
 import org.junit.Test;
 
+import smartloc.truckphone.exceptions.MException;
 import smartloc.truckphone.main.controller.main.mainLoop.EMainTask;
 import smartloc.truckphone.testTools.MyLog;
 import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestSuperclasses.InstrTestBase_LocTracker;
+import smartloc.truckphone.toolsForInstrTests.instrTestUtils.EInstrTestException;
 import smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils;
 
 import static org.junit.Assert.assertEquals;
@@ -114,6 +116,16 @@ public class LocTracker_StartStopSpeed_Test extends InstrTestBase_LocTracker {
         nRelease = 0;
         verify(schedulerMailboxSpy, times(nSavePos)).savePosition(any());
         verify(waitingRoomSpy, never()).sendAllPackets(any());
+    }
+
+    @Test  // TODO 0: make test
+    public void lt04_with_trackingFast__slowsDownTracking_afterPresetTime() {
+        throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
+    }
+
+    @Test  // TODO 0: make test
+    public void lt06_with_trackingFast_presetFastTrackingTimeTooLong__slowsDownTracking_afterTimeout() {
+        throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
     }
 
 

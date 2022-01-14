@@ -16,6 +16,12 @@ import java.util.regex.Pattern;
 
 import androidx.annotation.NonNull;
 import smartloc.truckphone.exceptions.MException;
+import smartloc.truckphone.features.tracking.model.Position;
+import smartloc.truckphone.info.infoForServer.EEventReport;
+import smartloc.truckphone.info.infoForServer.EventReport;
+import smartloc.truckphone.main.controller.main.mainLoop.MainLoop;
+import smartloc.truckphone.netGsmComm.model.packet.EPacketToServer;
+import smartloc.truckphone.netGsmComm.model.packet.PacketToServer;
 
 import static smartloc.truckphone.exceptions.EProdException.INTENT_EXTRA_IS_NULL;
 
@@ -251,6 +257,24 @@ public class UtilStatic {
             product = "";
 
         return device.equals("robolectric") && product.equals("robolectric");
+    }
+
+    /**
+     * Checks if <code>packet</code> is of type <tt>POSITION_REPORT</tt> - which is response to
+     * server <tt>singlePositionRequest</tt>.
+     * <br><br>
+     * If the <tt>Packet</tt> results from server's <tt>singlePositionRequest</tt> and the
+     * <tt>Location</tt> is <tt>null</tt> then it makes no sense to send the packet.
+     * <br>In such situation {@link MainLoop} should have scheduled
+     * <tt>{@link EventReport}-{@link EEventReport#LOCATING_UNAVAILABLE}
+     * informing the office that getting
+     * fresh location is impossible at the moment.
+     *
+     * @param packet <tt>{@link PacketToServer}</tt> to check for type
+     * @return <tt>true</tt>: packet that should deliver fresh <tt>{@link Position}</tt> to server
+     */
+    public static boolean isPositionRequest(PacketToServer packet) {
+        return packet.getEPacketToServer().equals(EPacketToServer.POSITION_REPORT);
     }
 
 //    @Nullable

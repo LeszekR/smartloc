@@ -80,12 +80,12 @@ public class InstrTestAppState extends AppState {
     }
 
     /**
-     * Makes <tt>AppState.hasProblem(...)</tt> return false for all possible problems
-     * <tt>problems</tt> - which are left to return real method result.
+     * Makes <tt>AppState.hasProblem(...)</tt> return <tt>false</tt> for all possible
+     * {@link EProblem}s - except of <tt>problemsCheckReal</tt> which are left to return real method result.
      */
-    public void killProblemsAllExceptLeaveReal(@NotNull EProblem... problems) {
+    public void killProblemsAllExceptLeaveReal(@NotNull EProblem... problemsCheckReal) {
         reset(this);
-        ArrayList<EProblem> problemsArr = new ArrayList<>(Arrays.asList(problems));
+        ArrayList<EProblem> problemsArr = new ArrayList<>(Arrays.asList(problemsCheckReal));
         for (EProblem problem : PROBLEM_FIXER_PROBLEMS)
             if (!problemsArr.contains(problem))
                 killProblem(problem);

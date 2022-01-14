@@ -12,13 +12,17 @@ import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import smartloc.truckphone.features.tracking.controller.LocTracker;
 import smartloc.truckphone.features.tracking.model.Position;
 import smartloc.truckphone.features.tracking.model.PositionFactory;
-import smartloc.truckphone.netGsmComm.model.SendStorage;
+import smartloc.truckphone.globals.configuration.Config;
+import smartloc.truckphone.globals.utils.UtilsTime;
 import smartloc.truckphone.netGsmComm.controller.compression.PositionsCompressor;
+import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerPositionedWaitingRoom;
+import smartloc.truckphone.netGsmComm.model.SendStorage;
 
+import static smartloc.truckphone.globals.utils.UtilStatic.isPositionRequest;
 
-// ==================================================================================================
 // TODO 9: Dagger scope to SchedulerPositionedWaitingRoom dependencies
 @Singleton
 public class PacketToServerUtil {
@@ -26,19 +30,23 @@ public class PacketToServerUtil {
 
     private final String TAG = getClass().getSimpleName() + "@" + this.hashCode();
 
+    private final Config config;
+    private final UtilsTime utilsTime;
     private final SendStorage sendStorage;
     private final PositionFactory positionFactory;
     private final PositionsCompressor positionsCompressor;
 
 
-    // CONSTRUCTOR
-    // ==============================================================================================
     @Inject
     public PacketToServerUtil(
+            @NonNull Config config,
+            UtilsTime utilsTime,
             @NonNull SendStorage sendStorage,
             @NonNull PositionFactory positionFactory,
             @NonNull PositionsCompressor positionsCompressor) {
 
+        this.config = config;
+        this.utilsTime = utilsTime;
         this.sendStorage = sendStorage;
         this.positionFactory = positionFactory;
         this.positionsCompressor = positionsCompressor;
@@ -48,21 +56,33 @@ public class PacketToServerUtil {
     // PUBLIC
     // ==============================================================================================
     /**
-     * For use by <tt>SchedulerPositionedWaitingRoom</tt> to fill position in <tt>PacketS</tt>
+     * For use by {@link SchedulerPositionedWaitingRoom} to fill position in <tt>PacketS</tt>
      * waiting for being sent.
      * <br> The packets MUST NOT have position set - otherwise exception will be thrown. In order to
      * achieve that the packets must only be created by <tt>PacketToServerHandler_...</tt> classes
      * with their <tt>build</tt> methods that skip adding position to packet.
      * (E.g. <tt>PacketToServerHandler_Message</tt> and the likes). Those packet-handlers are only to
      * be used in <tt>SchedulerMailbox</tt>.
-     * @param location <tt>Location</tt> received from <tt>LocReceiver</tt> implementation
-     * @param packet <tt>Packet</tt> without <tt>Position</tt> waiting to be filled with one
+     * <br><br>
+     * If <tt>packet</tt> waited for <tt>Location</tt> longer than {@link Config#MAX_AGE_LAST_LOC}
+     * and it is NOT position-request <tt>Packet</tt> then the coordinates will be left empty. This
+     * is to prevent sending packets telling phone events with locations far from where given event
+     * actually took place. It is better to send such <tt>Packet</tt> with no coordinates then
+     * although they will still have the event's timestamp.
+     * @param location <tt>Location</tt> received from {@link LocTracker}
+     * @param packet {@link Packet} without <tt>Position</tt> waiting to be filled with one
+     */
 //     * @param increment small number adding seconds to consecutive <tt>PositionS</tt> in order to
 //     *                  keep original order of <tt>PacketS</tt> being sent in the system - it must
 //     *                  be provided by <tt>SchedulerPositiondeWaitingRoom</tt> by incrementation from
 //     *                  0 with each packet receiving fresh position
-     */
-    public void setPositionInPacket(@NonNull Packet packet, @Nullable Location location) { //}, long increment) {
+    public void setPositionInPacket(@NonNull Packet packet, @Nullable Location location) {
+
+        if (!isPositionRequest((PacketToServer) packet)) {
+            long packetCreationTime = Long.parseLong(packet.getVars().get(0));
+            if (packetCreationTime < utilsTime.nowMillis() - config.MAX_AGE_LAST_LOC)
+                location = null;
+        }
 
         boolean fullTimestamp = packet.getEPacketToServer().isFullTimestamp();
         Position position = positionFactory.makePosition(location, fullTimestamp);
@@ -168,8 +188,9 @@ public class PacketToServerUtil {
         for (int i = 3; i < otherPacketVars.size(); i++)
             vars.add(otherPacketVars.get(i)); // payload
 
-        // TODO 9: make sure this line is correct - was absent in original code in PacketToServer_Handler...S
-        //  from where the whole method has been moved here
+        // TODO 0: make sure this line is correct - was absent in original code in PacketToServer_Handler...S
+        //  from where the whole method has been moved here - test whether modified List of packets
+        //  is saved in ShredPreferences
         sendStorage.getPacketsToSend().remove(otherPacket);
 
         return true;

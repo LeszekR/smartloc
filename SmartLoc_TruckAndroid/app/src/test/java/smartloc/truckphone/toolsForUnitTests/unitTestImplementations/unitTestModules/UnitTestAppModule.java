@@ -182,7 +182,7 @@ public class UnitTestAppModule extends AppModule {
     @Provides
     protected EventReport provideEventReport(@NonNull SchedulerPositioned schedulerPositioned,
                                              @NonNull LocTracker locTracker) {
-        return spy(new EventReport(schedulerPositioned, locTracker));
+        return spy(new EventReport(schedulerPositioned));
     }
 
     @Override
