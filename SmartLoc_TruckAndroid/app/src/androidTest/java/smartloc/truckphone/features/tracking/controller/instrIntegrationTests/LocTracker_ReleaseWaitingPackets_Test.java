@@ -15,6 +15,7 @@ import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.Sender;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerOutbox;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerPositionedWaitingRoom;
 import smartloc.truckphone.netGsmComm.model.packet.PacketToServerUtil;
+import smartloc.truckphone.testTools.MyLog;
 import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestLocTracker;
 import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestSuperclasses.InstrTestBase_LocTracker;
 import smartloc.truckphone.toolsForInstrTests.instrTestUtils.EInstrTestException;
@@ -46,6 +47,7 @@ import static smartloc.truckphone.globals.components.taskRunner.TaskRunnerStorag
 import static smartloc.truckphone.globals.components.taskRunner.TaskRunnerStorage.makeStorageId_nReps;
 import static smartloc.truckphone.globals.components.taskRunner.TaskRunnerStorage.makeStorageId_timeNextRun;
 import static smartloc.truckphone.main.controller.main.mainLoop.EMainTask.RELEASE_LOCATION_PACKETS_WAITING_ACCURACY;
+import static smartloc.truckphone.testTools.MyLog.cleanName;
 import static smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils.joinWaitingThread;
 import static smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils.justStartWaiting;
 import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.locationCoordsToString;
@@ -595,8 +597,10 @@ public class LocTracker_ReleaseWaitingPackets_Test extends InstrTestBase_LocTrac
         assertEquals(nPackets, locStorage.getPacketsWaitingForPosition().size());
         assertTrue(locStorage.readActive(makeStorageId_active(RELEASE_PACKETS_WITH_LOCATION), false));
         // ........
-        appStateSpy.prepProblems(makeProblemArr(EProblem.TRACKING_OFF));
-        doReturn(false).when(appStateSpy).isTrackingOn();
+        locStorage.setTrackingEnabled(false);
+        assertFalse(appStateSpy.isTrackingOn());
+//        appStateSpy.prepProblems(makeProblemArr(EProblem.TRACKING_OFF));
+//        doReturn(false).when(appStateSpy).isTrackingOn();
         // ........
         assertEquals(1, appStateSpy.checkForTracking().size());
         assertEquals(EProblem.TRACKING_OFF, appStateSpy.checkForTracking().get(0));
@@ -611,16 +615,13 @@ public class LocTracker_ReleaseWaitingPackets_Test extends InstrTestBase_LocTrac
         // ........
         joinWaitingThread(waitingThread_A);
         // ........
-        createNewApplication();
+        createNewApplicationChunk();
         // ........
         assertEquals(nPackets, locStorage.getPacketsWaitingForPosition().size());
         assertTrue(locStorage.readActive(makeStorageId_active(RELEASE_PACKETS_WITH_LOCATION), false));
         // ........
         assertTrue(taskReleasePackets.isActive());
         verify(locTrackerSpy, never()).releaseWaitingPacketsTaskCallback();
-        // ........
-        locTrackerSpy.startTaskLoop(null); // problems=null will make LocTracker check problems
-        // ........
 
 
         // AND WHEN LocTracker starts
@@ -633,7 +634,7 @@ public class LocTracker_ReleaseWaitingPackets_Test extends InstrTestBase_LocTrac
         // - RELEASE_PACKETS task is disabled
         // - both RELEASE tasks in MainLoop are disabled
         // - the waiting packets have been released immediately
-        // - with the last good location
+        // - with the NULL location
         // .......
         joinWaitingThread(waitingThread_B);
         // .......
@@ -708,7 +709,7 @@ public class LocTracker_ReleaseWaitingPackets_Test extends InstrTestBase_LocTrac
         // ........
         waitingThread_A = justStartWaiting(timeoutMs_A);
         // ........
-        createNewApplication();
+        createNewApplicationChunk();
         // ........
         assertEquals(nPackets, locStorage.getPacketsWaitingForPosition().size());
         assertTrue(locStorage.readActive(makeStorageId_active(RELEASE_PACKETS_WITH_LOCATION), false));
@@ -799,7 +800,7 @@ public class LocTracker_ReleaseWaitingPackets_Test extends InstrTestBase_LocTrac
         // ........
         waitingThread_A = justStartWaiting(timeoutMs_A);
         // ........
-        createNewApplication();
+        createNewApplicationChunk();
         // ........
         assertEquals(nPackets, locStorage.getPacketsWaitingForPosition().size());
         assertTrue(locStorage.readActive(makeStorageId_active(RELEASE_PACKETS_WITH_LOCATION), false));
@@ -891,7 +892,7 @@ public class LocTracker_ReleaseWaitingPackets_Test extends InstrTestBase_LocTrac
         // ........
         waitingThread_A = justStartWaiting(timeoutMs_A);
         // ........
-        createNewApplication();
+        createNewApplicationChunk();
         // ........
         assertEquals(nPackets, locStorage.getPacketsWaitingForPosition().size());
         assertTrue(locStorage.readActive(makeStorageId_active(RELEASE_PACKETS_WITH_LOCATION), false));
@@ -926,14 +927,190 @@ public class LocTracker_ReleaseWaitingPackets_Test extends InstrTestBase_LocTrac
     /**
      * RELEASING PACKETS LONG AFTER APP KILL AND RESTORE
      */
-    @Test  // TODO 0: make test
+    @Test  // READY 2022-01-14 09:02
     public void lt60_with_trackingOff_longKilled__whenLocTrackerCreated__releases_immediately_withNullLocation() {
-        throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
+
+        // ...........................................................
+        // engine         --X--|kill-long|-------------------
+        // savePositions  -----|         |-------------------
+        // releasePackets --0--|         |-------------------
+        //                --1--------------2----3------------
+
+        timeoutMs_A =
+                /* 1 */ timeRestartLocManager + delayInstantLocManager +
+                /* 2 */ intervalReleasePack * 2;  // simulation of app restart after kill by OS
+        timeoutMs_B = timeoutMs_A +
+                /* 3 */ intervalReleasePack + (int) (fConfig.MAX_AGE_LAST_LOC);
+
+        prepTask(fConfig, false, 0, 0, taskReleasePackets);
+
+
+        // LOC_TRACKER KILLED by OS AND CREATED ON SERVICE RECREATION
+        // ...........................................................
+        // WITH
+        // - tracking is ON
+        // - locating is available
+        // - SchedulerPositioned has scheduled packets to be sent immediately with fresh location
+        // - the app (and LocTracker) was KILLED before releasing the packets
+        // - tracking is turned OFF during app kill
+        // - locating is available - except tracking off
+        // ........
+        locStorage.setTrackingEnabled(true);
+        assertTrue(appStateSpy.isTrackingOn());
+        // ........
+        appStateSpy.killProblemsAllExceptLeaveReal(EProblem.TRACKING_OFF);
+        assertTrue(appStateSpy.isLocatingAvailableCheck());
+        // ........
+        final int nPackets = 2;
+        schedulerPositionedSpy.scheduleConfirmMessageViewed(5); // now we schedule - the packet will land in storage
+        schedulerPositionedSpy.scheduleEventReport(EEventReport.TRACKING_ON); // now we schedule - the packet will land in storage
+        assertEquals(nPackets, locStorage.getPacketsWaitingForPosition().size());
+        // ........
+        waitingThread_A = justStartWaiting(timeoutMs_A);
+        waitingThread_B = justStartWaiting(timeoutMs_B);
+        instrTestLocationManagerSpy.testCrash();
+        assertEquals(nPackets, locStorage.getPacketsWaitingForPosition().size());
+        assertTrue(locStorage.readActive(makeStorageId_active(RELEASE_PACKETS_WITH_LOCATION), false));
+        // ........
+        MyLog.d(TAG, "LocStorage hash: " + cleanName(locStorage));
+        locStorage.setTrackingEnabled(false);
+        assertFalse(appStateSpy.isTrackingOn());
+        // ........
+        assertEquals(1, appStateSpy.checkForTracking().size());
+        assertEquals(EProblem.TRACKING_OFF, appStateSpy.checkForTracking().get(0));
+
+
+        // WHEN app is recreated
+        // - packets are waiting for release
+        // - LocStorage is CREATED and reads from persistent on the phone
+        // - LocTracker is CREATED
+        // - RELEASE_PACKETS task is activated on LocTracker creation
+        // - RELEASE_PACKETS has not run yet
+        // ........
+        joinWaitingThread(waitingThread_A);
+        // ........
+        createNewApplicationChunk();
+        // ........
+        assertEquals(nPackets, locStorage.getPacketsWaitingForPosition().size());
+        assertTrue(locStorage.readActive(makeStorageId_active(RELEASE_PACKETS_WITH_LOCATION), false));
+        // ........
+        assertTrue(taskReleasePackets.isActive());
+        verify(locTrackerSpy, never()).releaseWaitingPacketsTaskCallback();
+
+
+        // AND WHEN LocTracker starts
+        // ........
+        locTrackerSpy.startTaskLoop(null); // problems=null will make LocTracker check problems
+
+
+        // THEN
+        // - RELEASE_PACKETS task never run (because tracking is off)
+        // - RELEASE_PACKETS task is disabled
+        // - both RELEASE tasks in MainLoop are disabled
+        // - the waiting packets have been released immediately
+        // - with the NULL location
+        // .......
+        joinWaitingThread(waitingThread_B);
+        // .......
+        verify(locTrackerSpy, never()).releaseWaitingPacketsTaskCallback();
+        verify(locTrackerSpy, times(1)).releaseWaitingPacketsNow();
+        // .......
+        assertFalse(taskReleasePackets.isActive());
+        assertFalse(taskMainReleaseOnRestored.isActive());
+        assertFalse(taskMainReleaseOnTimeout.isActive());
+        // .......
+        verify(waitingRoomSpy, times(1)).sendAllPackets(acLocation.capture());
+        assertEquals(0, locStorage.getPacketsWaitingForPosition().size());
+        // .......
+        assertNull(acLocation.getValue());
     }
 
     @Test  // TODO 0: make test
     public void lt62_with_trackingOn_longKilled_locatingAvailable__whenLocTrackerCreated__releases_immediately_withNullLocation() {
-        throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
+
+        // ...........................................................
+        // engine         --X--|kill-long|--X--c--------------
+        // savePositions  -----|         |--0-----------------
+        // releasePackets --0--|         |--0--\--------------
+        //                --1---------------2----3------------
+
+        timeoutMs_A =
+                /* 1 */ timeRestartLocManager + intervalReleasePack + (int)(fConfig.MAX_AGE_LAST_LOC);
+        timeoutMs_B = timeoutMs_A +
+                /* 2 */ timeRestartLocManager
+                /* 3 */ + intervalReleasePack + timeRunTasks + intervalReleasePack / 2;
+
+        final Location expected = makeLocationGps(1.01, 1.01, 400, fConfig.MIN_LOCATION_ACCURACY);
+        instrTestLocationManagerSpy.setMockLocation(expected);
+
+        waitingThread_A = justStartWaiting(timeoutMs_A);
+        waitingThread_B = justStartWaiting(timeoutMs_B);
+
+
+        // LOC_TRACKER KILLED by OS AND CREATED ON SERVICE RECREATION
+        // ...........................................................
+        // WITH
+        // - tracking is ON
+        // - locating is available
+        // - SchedulerPositioned has scheduled packets to be sent immediately with fresh location
+        // - but the app (and LocTracker) was KILLED before releasing the packets
+        // ........
+        doReturn(true).when(appStateSpy).isTrackingOn();
+        // ........
+        appStateSpy.killProblemsAll();
+        assertTrue(appStateSpy.isLocatingAvailableCheck());
+        // ........
+        final int nPackets = 2;
+        schedulerPositionedSpy.scheduleConfirmMessageViewed(5); // now we schedule - the packet will land in storage
+        schedulerPositionedSpy.scheduleEventReport(EEventReport.TRACKING_ON); // now we schedule - the packet will land in storage
+
+
+        // WHEN app was killed
+        // ........
+//        instrTestLocationManagerSpy.stopLoop(locReceiverGpsSpy);
+        instrTestLocationManagerSpy.testCrash();
+        // ........
+        assertEquals(nPackets, locStorage.getPacketsWaitingForPosition().size());
+        assertTrue(locStorage.readActive(makeStorageId_active(RELEASE_PACKETS_WITH_LOCATION), false));
+        assertEquals(1, locStorage.readNreps(makeStorageId_nReps(RELEASE_PACKETS_WITH_LOCATION), 0));
+        assertTrue(0 < locStorage.readTimeNextRun(makeStorageId_timeNextRun(RELEASE_PACKETS_WITH_LOCATION)));
+
+
+        // AND WHEN app is recreated
+        // - LocStorage is CREATED and reads from persistent on the phone
+        // - LocTracker is CREATED
+        // - LocTracker is STARTED
+        // ........
+        waitingThread_A = justStartWaiting(timeoutMs_A);
+        // ........
+        createNewApplicationChunk();
+        // ........
+        assertEquals(nPackets, locStorage.getPacketsWaitingForPosition().size());
+        assertTrue(locStorage.readActive(makeStorageId_active(RELEASE_PACKETS_WITH_LOCATION), false));
+        assertEquals(1, locStorage.readNreps(makeStorageId_nReps(RELEASE_PACKETS_WITH_LOCATION), 0));
+        assertTrue(0 < locStorage.readTimeNextRun(makeStorageId_timeNextRun(RELEASE_PACKETS_WITH_LOCATION)));
+        // ........
+        locTrackerSpy.startTaskLoop(null); // problems=null will make LocTracker check problems
+
+
+        // THEN
+        // - the waiting packets are released immediately
+        // - with the last good location
+        // .......
+        joinWaitingThread(waitingThread_B);
+        // .......
+        verify(locTrackerSpy, times(1)).releaseWaitingPacketsTaskCallback();
+        verify(locTrackerSpy, never()).releaseWaitingPacketsNow();
+        // .......
+        assertFalse(taskReleasePackets.isActive());
+        assertFalse(taskMainReleaseOnRestored.isActive());
+        assertFalse(taskMainReleaseOnTimeout.isActive());
+        // .......
+        nRelease = 1;
+        verify(waitingRoomSpy, times(nRelease)).sendAllPackets(acLocation.capture());
+        assertEquals(0, locStorage.getPacketsWaitingForPosition().size());
+        // .......
+        assertEquals(locationToString(expected), locationToString(acLocation.getValue()));
     }
 
     @Test  // TODO 0: make test
@@ -949,7 +1126,7 @@ public class LocTracker_ReleaseWaitingPackets_Test extends InstrTestBase_LocTrac
 
     // TOOLS
     // =============================================================================================
-    private void createNewApplication() {
+    private void createNewApplicationChunk() {
         locStorage = new LocStorage(mainSpy);
         waitingRoomSpy = spy(new SchedulerPositionedWaitingRoom(locStorage, mock(SchedulerOutbox.class), mock(Sender.class), mock(PacketToServerUtil.class)));
         locTrackerSpy = spy(new InstrTestLocTracker(fConfig, utilsTimeSpy, appStateSpy, locStorage, locReceiverSpy, positionFactory, schedulerMailboxSpy, waitingRoomSpy, infoSpy));

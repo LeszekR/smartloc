@@ -8,6 +8,9 @@ import com.google.android.gms.common.GoogleApiAvailability;
 
 import org.jetbrains.annotations.NotNull;
 
+import java.util.ArrayList;
+import java.util.Arrays;
+
 import smartloc.truckphone.features.geofencing.model.GeofStorage;
 import smartloc.truckphone.features.messages.model.MessagesStorage;
 import smartloc.truckphone.features.orders.model.OrdersStorage;
@@ -27,6 +30,7 @@ import smartloc.truckphone.netGsmComm.model.SendStorage;
 import smartloc.truckphone.testTools.DebugSettings;
 
 import static org.mockito.Mockito.doReturn;
+import static org.mockito.Mockito.reset;
 import static org.mockito.Mockito.when;
 
 /**
@@ -73,6 +77,18 @@ public class InstrTestAppState extends AppState {
 //        doReturn(true).when(this).isRodoAccepted();
 //        doReturn(true).when(this).isGoogleInstalled();
 //        doReturn(true).when(this).isGoogleOn();
+    }
+
+    /**
+     * Makes <tt>AppState.hasProblem(...)</tt> return false for all possible problems
+     * <tt>problems</tt> - which are left to return real method result.
+     */
+    public void killProblemsAllExceptLeaveReal(@NotNull EProblem... problems) {
+        reset(this);
+        ArrayList<EProblem> problemsArr = new ArrayList<>(Arrays.asList(problems));
+        for (EProblem problem : PROBLEM_FIXER_PROBLEMS)
+            if (!problemsArr.contains(problem))
+                killProblem(problem);
     }
 
     public void prepProblems(@NotNull ProblemArr problemArr) {

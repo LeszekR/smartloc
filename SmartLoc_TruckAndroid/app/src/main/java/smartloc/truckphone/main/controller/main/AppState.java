@@ -53,6 +53,7 @@ import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.ESendNo
 import smartloc.truckphone.netGsmComm.model.SendStorage;
 import smartloc.truckphone.netGsmComm.model.packet.PacketToServer;
 import smartloc.truckphone.testTools.DebugSettings;
+import smartloc.truckphone.testTools.MyLog;
 
 import static smartloc.truckphone.globals.components.taskRunner.TaskRunnerStorage.makeStorageId_interval;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.FIREBASE_MISSING;
@@ -90,6 +91,7 @@ import static smartloc.truckphone.main.controller.requirements.EServerErr.ERR_SE
 import static smartloc.truckphone.main.controller.requirements.EServerErr.ERR_SERV_PHONE_UNKNOWN;
 import static smartloc.truckphone.main.controller.requirements.Permissions.PHONE_NO_PERMISSIONS_ARR;
 import static smartloc.truckphone.netGsmComm.model.packet.EPacketToServer.POSITION_REPORT;
+import static smartloc.truckphone.testTools.MyLog.cleanName;
 
 
 @Singleton
@@ -695,6 +697,7 @@ public class AppState {
     }
 
     public boolean isTrackingOn() {
+        MyLog.d(TAG,"LocStorage hash: " + cleanName(locStorage));
         return locStorage.getTrackingEnabled();
     }
 
