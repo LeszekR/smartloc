@@ -24,6 +24,7 @@ import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.schedul
 import static smartloc.truckphone.main.controller.main.mainLoop.EMainTask.RELEASE_PACKETS_ON_RESTORED_LOCATION;
 import static smartloc.truckphone.main.controller.main.mainLoop.EMainTask.REMINDERS;
 import static smartloc.truckphone.main.controller.main.mainLoop.EMainTask.REMINDERS_NOTIFICATION;
+import static smartloc.truckphone.main.controller.main.mainLoop.EMainTask.SLOW_DOWN_TRACKING;
 
 
 @Singleton
@@ -258,6 +259,10 @@ public class MainLoop extends TaskRunner<Void> {
                 null,
                 null,
                 this::deleteOldMsgs);
+    }
+
+    public void setSlowDownTrackingTimeout(long timeout){
+        getTask(SLOW_DOWN_TRACKING).setInterval(timeout);
     }
 
 

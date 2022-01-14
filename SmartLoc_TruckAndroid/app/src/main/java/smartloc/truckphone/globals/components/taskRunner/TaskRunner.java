@@ -719,10 +719,8 @@ public abstract class TaskRunner<T> {
 
     // TODO 9: test it
     public void restartPermanentTask(@NotNull IELoopTask id) {
-//    public void restartPermanentTask(@NotNull IELoopTask id, long interval) {
         if (!(getTask(id) instanceof LoopTaskPermanent))
             throw MException.get(EProdException.FORBIDDEN_TASK_TYPE_FOR_INSTANT_PERMANENT, TAG);
-//        getTask(id).setInterval(interval);
         enableTask(id, new TaskEnableParams(true, null, true));
     }
 
@@ -762,9 +760,6 @@ public abstract class TaskRunner<T> {
      * @param id
      */
     public /*final*/ synchronized void disableTask(@NotNull IELoopTask... taskIds) {
-
-//        if (!getTask(id).isActive())
-//            return;
 
         boolean doAdjust = false;
 

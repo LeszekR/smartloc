@@ -7,24 +7,37 @@ import org.mockito.ArgumentCaptor;
 
 import smartloc.truckphone.features.tracking.controller.ELocTask;
 import smartloc.truckphone.features.tracking.controller.ILocationManagerWrapper;
+import smartloc.truckphone.features.tracking.controller.LocActivator;
 import smartloc.truckphone.features.tracking.controller.locReceiver.LocReceiver;
 import smartloc.truckphone.features.tracking.controller.locReceiver.LocReceiverGps;
 import smartloc.truckphone.features.tracking.controller.locReceiver.LocReceiverNet;
+import smartloc.truckphone.features.tracking.model.LocStorage;
 import smartloc.truckphone.features.tracking.model.PositionFactory;
 import smartloc.truckphone.globals.components.taskRunner.LoopTask;
+import smartloc.truckphone.globals.utils.Util;
 import smartloc.truckphone.main.controller.main.mainLoop.EMainTask;
+import smartloc.truckphone.main.model.MainStorage;
+import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.Sender;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerMailbox;
+import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerOutbox;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerPositioned;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerPositionedWaitingRoom;
 import smartloc.truckphone.netGsmComm.model.packet.PacketToServerFactory;
+import smartloc.truckphone.netGsmComm.model.packet.PacketToServerUtil;
 import smartloc.truckphone.netGsmComm.model.packetToServerHandlers.PacketToServerHandlerBox;
 import smartloc.truckphone.test_helpers.waiting_counters.WaitingThread;
 import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestConfig;
 import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestLocTracker;
 import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestLocationManager;
 import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestMainLoop;
+import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestMainLoopEngine;
 
+import static org.junit.Assert.assertNotEquals;
+import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.reset;
+import static org.mockito.Mockito.spy;
+import static smartloc.truckphone.features.tracking.controller.ELocTask.RELEASE_PACKETS_WITH_LOCATION;
+import static smartloc.truckphone.features.tracking.controller.ELocTask.SAVE_POSITION;
 import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.enablePhoneGps;
 import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.prepTask;
 
@@ -57,10 +70,11 @@ public class InstrTestBase_LocTracker extends InstrTestBase {
     protected ILocationManagerWrapper locationManagerSpy;
     protected InstrTestLocationManager instrTestLocationManagerSpy;
 
-    protected InstrTestConfig fConfig;
-    protected InstrTestLocTracker locTrackerSpy;
-    protected InstrTestMainLoop mainLoopSpy;
+    protected InstrTestConfig config;
     protected LocReceiver locReceiverSpy;
+    protected InstrTestLocTracker locTrackerSpy;
+    protected InstrTestMainLoopEngine mainLoopEngineSpy;
+    protected InstrTestMainLoop mainLoopSpy;
     protected LocReceiverNet locReceiverNetSpy;
     protected LocReceiverGps locReceiverGpsSpy;
     protected SchedulerMailbox schedulerMailboxSpy;
@@ -71,6 +85,7 @@ public class InstrTestBase_LocTracker extends InstrTestBase {
     protected LoopTask taskReleasePackets;
     protected LoopTask taskMainReleaseOnTimeout;
     protected LoopTask taskMainReleaseOnRestored;
+    protected LoopTask taskMainSlowDownTracking;
 
     protected int delayInstant, delayInstantLocManager;
     protected int intervalSavePosFast, intervalSavePosSlow, intervalReleasePack, intervalRestoreLocating;
@@ -78,8 +93,8 @@ public class InstrTestBase_LocTracker extends InstrTestBase {
     protected int timeRestartMainLoop, timeRestartLocManager, timeRunTasks;
     protected int nRepsRelease;
 
-    protected WaitingThread waitingThread_A, waitingThread_B, waitingThread_C, waitingThread_D;
-    protected int timeoutMs_A, timeoutMs_B, timeoutMs_C, timeoutMs_D, waitInterval;
+    protected WaitingThread waitingThread_A, waitingThread_B, waitingThread_C, waitingThread_D, waitingThread_E;
+    protected int timeoutMs_A, timeoutMs_B, timeoutMs_C, timeoutMs_D, timeoutMs_E, waitInterval;
 
     protected int nSavePos, nRelease;
 
@@ -96,7 +111,8 @@ public class InstrTestBase_LocTracker extends InstrTestBase {
         locationManagerSpy = appGraph.locationManager();
         instrTestLocationManagerSpy = InstrTestLocationManager.getSpyInstance();
 
-        fConfig = (InstrTestConfig) appGraph.config();
+        config = (InstrTestConfig) appGraph.config();
+        mainLoopEngineSpy = (InstrTestMainLoopEngine) appGraph.mainLoopEngine();
         mainLoopSpy = (InstrTestMainLoop) appGraph.mainLoop();
         locTrackerSpy = (InstrTestLocTracker) appGraph.locTracker();
         locReceiverSpy = appGraph.locReceiver();
@@ -111,26 +127,27 @@ public class InstrTestBase_LocTracker extends InstrTestBase {
         taskReleasePackets = locTrackerSpy.getTask(ELocTask.RELEASE_PACKETS_WITH_LOCATION);
         taskMainReleaseOnTimeout = mainLoopSpy.getTask(EMainTask.RELEASE_LOCATION_PACKETS_WAITING_ACCURACY);
         taskMainReleaseOnRestored = mainLoopSpy.getTask(EMainTask.RELEASE_PACKETS_ON_RESTORED_LOCATION);
+        taskMainSlowDownTracking = mainLoopSpy.getTask(EMainTask.SLOW_DOWN_TRACKING);
 
         // prepare app state
 //        prepTask(fConfig, false, 0, taskSavePositions);
-        prepTask(fConfig, false, 0, taskReleasePackets);
+        prepTask(config, false, 0, taskReleasePackets);
 
         // set all test time-intervals
-        intervalSavePosSlow = (int) fConfig.INTERVAL_TRACKING_SLOW;
-        intervalSavePosFast = (int) fConfig.INTERVAL_TRACKING_FAST;
-        intervalReleasePack = (int) fConfig.INTERVAL_RELEASE_PACKETS_WITH_LOCATION;
-        timeoutReleasePack = (int) fConfig.TIMEOUT_RELEASE_LOCATION_PACKETS_WAITING_ACCURACY;
-        intervalRestoreLocating = (int) fConfig.INTERVAL_RELEASE_PACKETS_ON_RESTORED_LOCATION;
-        timeoutRestoreLocating = (int) fConfig.TIMEOUT_RELEASE_PACKETS_ON_RESTORED_LOCATION;
+        intervalSavePosSlow = (int) config.INTERVAL_TRACKING_SLOW;
+        intervalSavePosFast = (int) config.INTERVAL_TRACKING_FAST;
+        intervalReleasePack = (int) config.INTERVAL_RELEASE_PACKETS_WITH_LOCATION;
+        timeoutReleasePack = (int) config.TIMEOUT_RELEASE_LOCATION_PACKETS_WAITING_ACCURACY;
+        intervalRestoreLocating = (int) config.INTERVAL_RELEASE_PACKETS_ON_RESTORED_LOCATION;
+        timeoutRestoreLocating = (int) config.TIMEOUT_RELEASE_PACKETS_ON_RESTORED_LOCATION;
 
-        delayInstant = (int) fConfig.DELAY_INSTANT_RUN_ONCE;
-        delayInstantLocManager = (int) fConfig.MIN_INTERVAL_LOCATION_MANAGER;
+        delayInstant = (int) config.DELAY_INSTANT_RUN_ONCE;
+        delayInstantLocManager = (int) config.MIN_INTERVAL_LOCATION_MANAGER;
         timeRestartMainLoop = 3;
         timeRestartLocManager = 8;
         timeRunTasks = 20;
         waitInterval = timeRestartLocManager / 2;
-        nRepsRelease = fConfig.N_REPS_ADJUST_LOC_ACCURACY;
+        nRepsRelease = config.N_REPS_ADJUST_LOC_ACCURACY;
 
         // reset counters
         nSavePos = nRelease = 0;
@@ -143,5 +160,51 @@ public class InstrTestBase_LocTracker extends InstrTestBase {
         // simpler but not explored:
         // https://stackoverflow.com/questions/57557046/how-to-send-mock-location-coordinates-when-androidtest-is-running
 //        LocationServices.getFusedLocationProviderClient(mainSpy).setMockMode(true);
+    }
+
+
+    // TOOLS
+    // =============================================================================================
+    protected void createNewApplicationChunk() {
+        final int oldLocStorage = locStorage.hashCode();
+        final int oldHashMainStorage = mainStorage.hashCode();
+        final int oldHashWaitingRoom = waitingRoomSpy.hashCode();
+        final int oldHashLocTracker = locTrackerSpy.hashCode();
+        final int oldHashLocActivator = locActivatorSpy.hashCode();
+        final int oldHashMainLoopEngine = mainLoopEngineSpy.hashCode();
+        final int oldHashMainLoop = mainLoopSpy.hashCode();
+
+        locStorage = new LocStorage(mainSpy);
+        mainStorage = new MainStorage(mainSpy);
+
+        waitingRoomSpy = spy(new SchedulerPositionedWaitingRoom(
+                locStorage, mock(SchedulerOutbox.class), mock(Sender.class), mock(PacketToServerUtil.class)));
+
+        locTrackerSpy = spy(new InstrTestLocTracker(
+                config, utilsTimeSpy, appStateSpy, locStorage, locReceiverSpy, positionFactory,
+                schedulerMailboxSpy, waitingRoomSpy, infoSpy));
+        locTrackerSpy.createTasks();
+        taskSavePositions = locTrackerSpy.getTask(SAVE_POSITION);
+        taskReleasePackets = locTrackerSpy.getTask(RELEASE_PACKETS_WITH_LOCATION);
+
+        locActivatorSpy = new LocActivator(appStateSpy, utilsTimeSpy, locTrackerSpy, eventReportSpy, locStorage, infoSpy);
+
+        Util util = new Util(mainSpy);
+        mainLoopEngineSpy = new InstrTestMainLoopEngine(config);
+        mainLoopSpy = spy(new InstrTestMainLoop(
+                config, utilsTimeSpy, appStateSpy, mainStorage, mainLoopEngineSpy,
+                locTrackerSpy, locActivatorSpy, infoSpy, remindersSpy, waitingRoomSpy,
+                mock(Sender.class), util));
+
+        locTrackerSpy.setMainLoop(mainLoopSpy);
+        locReceiverSpy.setListener(locTrackerSpy);
+
+        assertNotEquals(oldLocStorage, locStorage);
+        assertNotEquals(oldHashMainStorage, mainStorage);
+        assertNotEquals(oldHashWaitingRoom, waitingRoomSpy);
+        assertNotEquals(oldHashLocTracker, locTrackerSpy);
+        assertNotEquals(oldHashLocActivator, locActivatorSpy);
+        assertNotEquals(oldHashMainLoopEngine, mainLoopEngineSpy);
+        assertNotEquals(oldHashMainLoop, mainLoopSpy);
     }
 }

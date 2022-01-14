@@ -2,11 +2,10 @@ package smartloc.truckphone.features.tracking.controller.instrIntegrationTests;
 
 import org.junit.Test;
 
-import smartloc.truckphone.exceptions.MException;
+import smartloc.truckphone.features.tracking.model.Position;
 import smartloc.truckphone.main.controller.main.mainLoop.EMainTask;
 import smartloc.truckphone.testTools.MyLog;
 import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestSuperclasses.InstrTestBase_LocTracker;
-import smartloc.truckphone.toolsForInstrTests.instrTestUtils.EInstrTestException;
 import smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils;
 
 import static org.junit.Assert.assertEquals;
@@ -19,6 +18,8 @@ import static org.mockito.ArgumentMatchers.anyBoolean;
 import static org.mockito.ArgumentMatchers.anyLong;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.ArgumentMatchers.isNull;
+import static org.mockito.Mockito.atLeast;
+import static org.mockito.Mockito.atMost;
 import static org.mockito.Mockito.doNothing;
 import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.never;
@@ -27,6 +28,7 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.GPS_OFF;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.SIGNAL_LOST;
+import static smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils.getWaitingThread;
 import static smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils.joinWaitingThread;
 import static smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils.justBlockAndWait;
 import static smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils.justStartWaiting;
@@ -67,7 +69,7 @@ public class LocTracker_StartStopSpeed_Test extends InstrTestBase_LocTracker {
         timeoutMs_B = timeoutMs_A
                 /* 3 */ + timeRunTasks + intervalSavePosSlow * 3;
 
-        InstrTestUtils.prepTask(fConfig, false, 0, 0, taskReleasePackets);
+        InstrTestUtils.prepTask(config, false, 0, 0, taskReleasePackets);
 
         // WITH
         // - tracking ON
@@ -78,7 +80,7 @@ public class LocTracker_StartStopSpeed_Test extends InstrTestBase_LocTracker {
         // ...........
         appStateSpy.killProblemsAll();
         // ...........
-        taskSavePositions.setInterval(fConfig.INTERVAL_TRACKING_SLOW);
+        taskSavePositions.setInterval(config.INTERVAL_TRACKING_SLOW);
 
         // WHEN
         // - loc tracker starts
@@ -118,14 +120,350 @@ public class LocTracker_StartStopSpeed_Test extends InstrTestBase_LocTracker {
         verify(waitingRoomSpy, never()).sendAllPackets(any());
     }
 
-    @Test  // TODO 0: make test
+
+    /**
+     * SPEEDUPTRACKING()
+     */
+    // =============================================================================================
+    @Test // READY 2022-01-12 20:43
+    public void d02_speedUpTracking__speedsUp_SavingPosition() {
+
+        // ...........................................................
+        // engine         --S-i------\------\--c-i--\--\--\--
+        // savePositions  --0-1------\------\----\--\--\--\--
+        // releasePackets -----------------------------------
+        //                --1----------------2-3------------4
+
+        timeoutMs_A =
+                /* 1 */  timeRestartLocManager + delayInstantLocManager + timeRunTasks + timeRestartLocManager
+                /* 2 */ + (intervalSavePosSlow + timeRunTasks) * 2 + intervalSavePosSlow / 8;
+        timeoutMs_B = timeoutMs_A
+                /* 3 */ + intervalSavePosSlow / 8;
+        timeoutMs_C = timeoutMs_B
+                /* 3 */ + timeRestartLocManager + delayInstantLocManager + timeRunTasks + timeRestartLocManager
+                /* 4 */ + (intervalSavePosFast + timeRunTasks) * 3 + intervalSavePosFast / 2;
+
+        instrTestLocationManagerSpy.activateDefaultLatSimulation();
+        doNothing().when(mainLoopSpy).enableTaskSingleRun(eq(EMainTask.SLOW_DOWN_TRACKING), anyBoolean(), anyBoolean());
+        InstrTestUtils.prepTask(config, false, 0, 0, taskReleasePackets);
+
+
+        // WITH start tracking slow
+        // ...........
+        waitingThread_A = justStartWaiting(timeoutMs_A, waitInterval);
+        waitingThread_B = justStartWaiting(timeoutMs_B, waitInterval);
+        waitingThread_C = justStartWaiting(timeoutMs_C, waitInterval);
+        locTrackerSpy.slowDownTracking();
+        // ...........
+        // check
+        // - SAVE_POSITIONS is enabled
+        // - LocTracker interval is slow
+        // - SAVE_POSITIONS has been called 3 times
+        joinWaitingThread(waitingThread_A);
+        // ...........
+        assertTrue(taskSavePositions.isActive());
+        assertFalse(taskReleasePackets.isActive());
+        assertEquals(intervalSavePosSlow, locTrackerSpy.getLoopInterval());
+        nSavePos += 3;
+        verify(schedulerMailboxSpy, times(nSavePos)).savePosition(any());
+
+
+        // WHEN speed up tracking
+        // ...........
+        joinWaitingThread(waitingThread_B);
+        locTrackerSpy.speedUpTracking(config.TIMEOUT_SLOW_DOWN_TRACKING);
+
+
+        // THEN
+        // ...........
+        // - SAVE_POSITIONS is enabled
+        // - LocTracker interval is fast
+        // - SAVE_POSITIONS has been called another 4 times
+        // ...........
+        joinWaitingThread(waitingThread_C);
+        // ...........
+        assertTrue(taskSavePositions.isActive());
+        assertEquals(intervalSavePosFast, locTrackerSpy.getLoopInterval());
+        nSavePos += 4;
+        verify(schedulerMailboxSpy, times(nSavePos)).savePosition(any());
+    }
+
+    @Test // READY 2022-01-14 13:22
     public void lt04_with_trackingFast__slowsDownTracking_afterPresetTime() {
-        throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
+
+        // MainLoop engine    --X------------------i----------\-----------------------
+        // slowDownTracking   ---------------------0----------3-----------------------
+
+        // LocTracker engine  --X--\--------\------i--c--\--\-i--\--------\--------\--
+        // savePositions      --0--\--------\------0--\--\--\-0--\--------\--------\--
+        // releasePackets     --------------------------------------------------------
+        //                    --1-------------A----B------------C--------------------D
+
+        timeoutMs_A =
+                timeRestartLocManager + delayInstantLocManager + timeRunTasks
+                        + intervalSavePosSlow + timeRunTasks + intervalSavePosSlow / 8;
+        timeoutMs_B = timeoutMs_A
+                + intervalSavePosSlow / 2;
+        timeoutMs_C = timeoutMs_B
+                + timeRestartLocManager + delayInstantLocManager + timeRunTasks + timeRestartLocManager
+                + (intervalSavePosFast + timeRunTasks) * 3;
+        timeoutMs_D = timeoutMs_C
+                + (intervalSavePosSlow + timeRunTasks) * 2 + intervalSavePosSlow / 4;
+
+        final int fastTrackingDurationSec = timeoutMs_C - timeoutMs_B - intervalSavePosFast / 2;
+        mainLoopSpy.doChosenTasks(EMainTask.SLOW_DOWN_TRACKING);
+
+        // WITH
+        // - tracking slow
+        // - (WAIT - check position saved 2 times)
+        // - (check MainLoop.SLOW_DOWN_TRACKING is NOT active)
+        // - tracking sped up
+        // - for time shorter than max time of fast tracking set in Config
+        // - (check MainLoop.SLOW_DOWN_TRACKING is active)
+        // ..........
+        waitingThread_A = justStartWaiting(timeoutMs_A);
+        waitingThread_B = justStartWaiting(timeoutMs_B);
+        waitingThread_C = justStartWaiting(timeoutMs_C);
+        waitingThread_D = justStartWaiting(timeoutMs_D);
+        locTrackerSpy.slowDownTracking();
+        // ..........
+        joinWaitingThread(waitingThread_A);
+        verify(schedulerMailboxSpy, times(2)).savePosition(any(Position.class));
+        reset(schedulerMailboxSpy);
+        // ..........
+        assertFalse(taskMainSlowDownTracking.isActive());
+        // ..........
+        joinWaitingThread(waitingThread_B);
+        locTrackerSpy.speedUpTracking(fastTrackingDurationSec);
+        // ..........
+        assertTrue(fastTrackingDurationSec < config.TIMEOUT_SLOW_DOWN_TRACKING);
+        // ..........
+        assertTrue(taskMainSlowDownTracking.isActive());
+
+
+        // WHEN PRESET FAST-TRACKING TIME expires
+        joinWaitingThread(waitingThread_C);
+
+
+        // THEN
+        // - tracking has been fast - saved 3 positions
+        // - MainLoop task SLOW_DOWN_TRACKING run once
+        // - MainLoop task SLOW_DOWN_TRACKING is no longer active
+        // AFTER SOME TIME
+        // - tracking interval is slow again
+        // - saved 2 positions
+        // ..........
+        verify(schedulerMailboxSpy, times(3)).savePosition(any(Position.class));
+        reset(schedulerMailboxSpy);
+        // ..........
+        verify(mainLoopSpy, times(1)).slowDownTracking();
+        // ..........
+        assertFalse(taskMainSlowDownTracking.isActive());
+        // ..........
+        joinWaitingThread(waitingThread_D);
+        assertEquals(config.INTERVAL_TRACKING_SLOW, locTrackerSpy.getLoopInterval());
+        // ..........
+        verify(schedulerMailboxSpy, times(3)).savePosition(any(Position.class));
+    }
+
+    @Test // READY 2022-01-14 13:46
+    public void lt06_with_trackingFast_presetFastTrackingTimeTooLong__slowsDownTracking_afterTimeout() {
+
+        // MainLoop engine    --X------------------i-     timeout     -\-----------------------
+        // slowDownTracking   ---------------------0-------  .......  -3-----------------------
+
+        // LocTracker engine  --X--\--------\------i--c--\-  .......  -i--\--------\--------\--
+        // savePositions      --0--\--------\------0--\--\-  .......  -0--\--------\--------\--
+        // releasePackets     -----------------------------  .......  -------------------------
+        //                    --1-------------A----B-------  .......  ---C--------------------D
+
+        // timeout must be in seconds for LocTracker - so we must cut it down to millis for test
+        final int timeoutSlowDownTracking = (int) (config.TIMEOUT_SLOW_DOWN_TRACKING) / 1000;
+
+        timeoutMs_A =
+                timeRestartLocManager + delayInstantLocManager + timeRunTasks
+                        + intervalSavePosSlow + timeRunTasks + intervalSavePosSlow / 8;
+        timeoutMs_B = timeoutMs_A
+                + intervalSavePosSlow / 2;
+        timeoutMs_C = timeoutMs_B
+                + timeoutSlowDownTracking + delayInstantLocManager / 2;
+        timeoutMs_D = timeoutMs_C
+                + (intervalSavePosSlow + timeRunTasks) * 2 + intervalSavePosSlow / 4;
+
+        mainLoopSpy.doChosenTasks(EMainTask.SLOW_DOWN_TRACKING);
+        final int nFastPositions = (timeoutSlowDownTracking - timeRestartLocManager - delayInstantLocManager) / intervalSavePosFast;
+
+        // WITH
+        // - tracking slow
+        // - (WAIT - check position saved 2 times)
+        // - (check MainLoop.SLOW_DOWN_TRACKING is NOT active)
+        // - tracking sped up
+        // - for time LONGER than max time of fast tracking set in Config
+        // - (check MainLoop.SLOW_DOWN_TRACKING is active)
+        // ..........
+        waitingThread_A = justStartWaiting(timeoutMs_A);
+        waitingThread_B = justStartWaiting(timeoutMs_B);
+        waitingThread_C = justStartWaiting(timeoutMs_C);
+        waitingThread_D = justStartWaiting(timeoutMs_D);
+        locTrackerSpy.slowDownTracking();
+        // ..........
+        joinWaitingThread(waitingThread_A);
+        verify(schedulerMailboxSpy, times(2)).savePosition(any(Position.class));
+        reset(schedulerMailboxSpy);
+        // ..........
+        assertFalse(taskMainSlowDownTracking.isActive());
+        // ..........
+        joinWaitingThread(waitingThread_B);
+        // timeout must be in seconds for LocTracker - so we must extend millis to seconds for test
+        final int fastTrackingDurationSec = (timeoutSlowDownTracking + intervalSavePosSlow) * 1000;
+        locTrackerSpy.speedUpTracking(fastTrackingDurationSec);
+        // ..........
+        assertTrue(fastTrackingDurationSec > config.TIMEOUT_SLOW_DOWN_TRACKING);
+        // ..........
+        assertTrue(taskMainSlowDownTracking.isActive());
+
+
+        // WHEN PRESET FAST-TRACKING TIME expires
+        joinWaitingThread(waitingThread_C);
+
+
+        // THEN
+        // - tracking has been fast - saved as many positions as fits in timeout
+        // - MainLoop task SLOW_DOWN_TRACKING run once
+        // - MainLoop task SLOW_DOWN_TRACKING is no longer active
+        // AFTER SOME TIME
+        // - tracking interval is slow again
+        // - saved 2 positions
+        // ..........
+        // MainLoop and LocationManager run on separate threads - better not verify exact n positions
+        // but assess their number fits between racing conditions brackets
+        verify(schedulerMailboxSpy, atLeast(nFastPositions - 1)).savePosition(any(Position.class));
+        verify(schedulerMailboxSpy, atMost(nFastPositions + 1)).savePosition(any(Position.class));
+        reset(schedulerMailboxSpy);
+        // ..........
+        verify(mainLoopSpy, times(1)).slowDownTracking();
+        // ..........
+        assertFalse(taskMainSlowDownTracking.isActive());
+        // ..........
+        joinWaitingThread(waitingThread_D);
+        assertEquals(config.INTERVAL_TRACKING_SLOW, locTrackerSpy.getLoopInterval());
+        // ..........
+        verify(schedulerMailboxSpy, times(3)).savePosition(any(Position.class));
     }
 
     @Test  // TODO 0: make test
-    public void lt06_with_trackingFast_presetFastTrackingTimeTooLong__slowsDownTracking_afterTimeout() {
-        throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
+    public void lt08_with_trackingFast_appKilled__whenAppCreated__keepsTrackingFast_stopsAfterTimeout() {
+
+        // MainLoop engine    --X------| app-kill | X- remaining timeout -\-----------------------
+        // slowDownTracking   --0-------|          | 0------     ...     -3-----------------------
+
+        // LocTracker engine  --X-c--\-|          | X-i--\--     ...     -c--i--------\--------\--
+        // savePositions      --0-\--\-|          | 0-\--\--     ...     -0--\--------\--------\--
+        //                    --1------A----------B--C------     ...     ---D--------------------E
+
+        // timeout must be in seconds for LocTracker - so we must cut it down to millis for test
+        final int timeoutSlowDownTrackingMs = (int) (config.TIMEOUT_SLOW_DOWN_TRACKING / 1000);
+
+        timeoutMs_A =
+                /* A */ timeRestartLocManager + delayInstantLocManager + timeRunTasks
+                /* A */ + (intervalSavePosFast + timeRunTasks) * 2 + intervalSavePosFast / 8;
+        timeoutMs_B = timeoutMs_A
+                /* B */ + timeoutSlowDownTrackingMs / 2;
+        timeoutMs_C = timeoutMs_B
+                /* B */ + delayInstantLocManager / 2;
+        timeoutMs_D = // YES we start from zero here
+                /* C */ +timeRestartMainLoop + timeRunTasks
+                /* C */ + timeoutSlowDownTrackingMs + delayInstantLocManager / 2;
+        timeoutMs_E = timeoutMs_D
+                /* D */ + (intervalSavePosSlow + timeRunTasks) * 2 + intervalSavePosSlow / 4;
+
+        final int nFastPositions =
+                (timeoutSlowDownTrackingMs - timeoutMs_B - timeRestartLocManager - delayInstantLocManager - timeRestartLocManager)
+                        / intervalSavePosFast;
+        mainLoopSpy.doChosenTasks(EMainTask.SLOW_DOWN_TRACKING);
+
+        waitingThread_A = getWaitingThread(timeoutMs_A);
+        waitingThread_B = getWaitingThread(timeoutMs_B);
+        waitingThread_C = getWaitingThread(timeoutMs_C);
+        waitingThread_D = getWaitingThread(timeoutMs_D);
+        waitingThread_E = getWaitingThread(timeoutMs_E);
+
+        // WITH
+        // - fast tracking timeout set for longer than Config.TIMEOUT_SLOW_DOWN_TRACKING
+        // - tracking fast started with the timeout
+        // - (check MainLoop.SLOW_DOWN_TRACKING is active)
+        // - (check SAVE_POSITION run 2 times)
+        // ..........
+        waitingThread_A.start();
+        waitingThread_B.start();
+        waitingThread_C.start();
+        waitingThread_D.start();
+        waitingThread_E.start();
+        final int fastTrackingDurationSec = timeoutSlowDownTrackingMs * 2;
+        // timeout must be in seconds for LocTracker - so we must cut it down to millis for test
+        assertTrue(fastTrackingDurationSec > config.TIMEOUT_SLOW_DOWN_TRACKING / 1000);
+        // ..........
+        locTrackerSpy.speedUpTracking(fastTrackingDurationSec);
+        // ..........
+        joinWaitingThread(waitingThread_A);
+        assertTrue(taskMainSlowDownTracking.isActive());
+        // ..........
+        // TU PRZERWAŁEM - test fails
+        verify(schedulerMailboxSpy, times(2)).savePosition(any(Position.class));
+        reset(schedulerMailboxSpy);
+
+        // AND WITH
+        // - app killed
+        // - some time passed
+        // - app started
+        // - (check task MainLoop.SLOW_DOWN_TRACKING is active)
+        // - (check task SAVE_POSITION is fast)
+        // - no position was saved after app start yet
+        // ..........
+        mainLoopEngineSpy.testCrash();
+        instrTestLocationManagerSpy.testCrash();
+        // ..........
+        joinWaitingThread(waitingThread_B);
+        // ..........
+        createNewApplicationChunk();
+        mainLoopSpy.startTaskLoop(null);
+        locTrackerSpy.startTaskLoop(null);
+        // ..........
+        joinWaitingThread(waitingThread_C);
+        assertTrue(taskMainSlowDownTracking.isActive());
+        // ..........
+        assertEquals(config.INTERVAL_TRACKING_FAST, taskSavePositions.getInterval());
+        // ..........
+        verify(schedulerMailboxSpy, never()).savePosition(any(Position.class));
+
+
+        // WHEN fast-tracking-timeout expired
+        joinWaitingThread(waitingThread_D);
+
+
+        // THEN
+        // - tracking has been fast - saved as many positions as fits in timeout
+        // - MainLoop task SLOW_DOWN_TRACKING run once
+        // - MainLoop task SLOW_DOWN_TRACKING is no longer active
+        // ..........
+        // MainLoop and LocationManager run on separate threads - better not verify exact n positions
+        // but assess their number fits between racing conditions brackets
+        verify(schedulerMailboxSpy, atLeast(nFastPositions - 1)).savePosition(any(Position.class));
+        verify(schedulerMailboxSpy, atMost(nFastPositions + 1)).savePosition(any(Position.class));
+        reset(schedulerMailboxSpy);
+        // ..........
+        verify(mainLoopSpy, times(1)).slowDownTracking();
+        // ..........
+        assertFalse(taskMainSlowDownTracking.isActive());
+
+        // AND THEN AFTER SOME TIME
+        // - tracking interval is slow again
+        // - saved 2 positions
+        // ..........
+        joinWaitingThread(waitingThread_E);
+        assertEquals(config.INTERVAL_TRACKING_SLOW, locTrackerSpy.getLoopInterval());
+        // ..........
+        verify(schedulerMailboxSpy, times(3)).savePosition(any(Position.class));
     }
 
 
@@ -154,7 +492,7 @@ public class LocTracker_StartStopSpeed_Test extends InstrTestBase_LocTracker {
 
         instrTestLocationManagerSpy.activateDefaultLatSimulation();
         doNothing().when(mainLoopSpy).enableTaskSingleRun(eq(EMainTask.SLOW_DOWN_TRACKING), anyBoolean(), anyBoolean());
-        InstrTestUtils.prepTask(fConfig, false, 0, 0, taskReleasePackets);
+        InstrTestUtils.prepTask(config, false, 0, 0, taskReleasePackets);
         appStateSpy.killProblemsAll();
 
 
@@ -164,7 +502,7 @@ public class LocTracker_StartStopSpeed_Test extends InstrTestBase_LocTracker {
         waitingThread_A = justStartWaiting(timeoutMs_A, waitInterval);
         waitingThread_B = justStartWaiting(timeoutMs_B, waitInterval);
         waitingThread_C = justStartWaiting(timeoutMs_C, waitInterval);
-        locTrackerSpy.speedUpTracking(fConfig.TIMEOUT_SLOW_DOWN_TRACKING);
+        locTrackerSpy.speedUpTracking(config.TIMEOUT_SLOW_DOWN_TRACKING);
         // ...........
         joinWaitingThread(waitingThread_A);
         // check
@@ -211,75 +549,6 @@ public class LocTracker_StartStopSpeed_Test extends InstrTestBase_LocTracker {
 
 
     /**
-     * SPEEDUPTRACKING()
-     */
-    // =============================================================================================
-    @Test // READY 2022-01-12 20:43
-    public void d02_speedUpTracking__speedsUp_SavingPosition() {
-
-        // ...........................................................
-        // engine         --S-i------\------\--c-i--\--\--\--
-        // savePositions  --0-1------\------\----\--\--\--\--
-        // releasePackets -----------------------------------
-        //                --1----------------2-3------------4
-
-        // WITH
-        timeoutMs_A =
-                /* 1 */  timeRestartLocManager + delayInstantLocManager + timeRunTasks + timeRestartLocManager
-                /* 2 */ + (intervalSavePosSlow + timeRunTasks) * 2 + intervalSavePosSlow / 8;
-        timeoutMs_B = timeoutMs_A
-                /* 3 */ + intervalSavePosSlow / 8;
-        timeoutMs_C = timeoutMs_B
-                /* 3 */ + timeRestartLocManager + delayInstantLocManager + timeRunTasks + timeRestartLocManager
-                /* 4 */ + (intervalSavePosFast + timeRunTasks) * 3 + intervalSavePosFast / 2;
-
-        instrTestLocationManagerSpy.activateDefaultLatSimulation();
-        doNothing().when(mainLoopSpy).enableTaskSingleRun(eq(EMainTask.SLOW_DOWN_TRACKING), anyBoolean(), anyBoolean());
-        InstrTestUtils.prepTask(fConfig, false, 0, 0, taskReleasePackets);
-
-
-        // WITH start tracking slow
-        // ...........
-        waitingThread_A = justStartWaiting(timeoutMs_A, waitInterval);
-        waitingThread_B = justStartWaiting(timeoutMs_B, waitInterval);
-        waitingThread_C = justStartWaiting(timeoutMs_C, waitInterval);
-        locTrackerSpy.slowDownTracking();
-        // ...........
-        // check
-        // - SAVE_POSITIONS is enabled
-        // - LocTracker interval is slow
-        // - SAVE_POSITIONS has been called 3 times
-        joinWaitingThread(waitingThread_A);
-        // ...........
-        assertTrue(taskSavePositions.isActive());
-        assertFalse(taskReleasePackets.isActive());
-        assertEquals(intervalSavePosSlow, locTrackerSpy.getLoopInterval());
-        nSavePos += 3;
-        verify(schedulerMailboxSpy, times(nSavePos)).savePosition(any());
-
-
-        // WHEN speed up tracking
-        // ...........
-        joinWaitingThread(waitingThread_B);
-        locTrackerSpy.speedUpTracking(fConfig.TIMEOUT_SLOW_DOWN_TRACKING);
-
-
-        // THEN
-        // ...........
-        // - SAVE_POSITIONS is enabled
-        // - LocTracker interval is fast
-        // - SAVE_POSITIONS has been called another 4 times
-        // ...........
-        joinWaitingThread(waitingThread_C);
-        // ...........
-        assertTrue(taskSavePositions.isActive());
-        assertEquals(intervalSavePosFast, locTrackerSpy.getLoopInterval());
-        nSavePos += 4;
-        verify(schedulerMailboxSpy, times(nSavePos)).savePosition(any());
-    }
-
-
-    /**
      * STARTTASKLOOP() - STOPTASKLOOP()
      */
     // =============================================================================================
@@ -299,7 +568,7 @@ public class LocTracker_StartStopSpeed_Test extends InstrTestBase_LocTracker {
         timeoutMs_B = timeoutMs_A
                 /* 1 */ + intervalSavePosSlow * 2;
 
-        InstrTestUtils.prepTask(fConfig, false, 0, 0, taskReleasePackets);
+        InstrTestUtils.prepTask(config, false, 0, 0, taskReleasePackets);
 
 
         // LOC-RECEIVER-GPS
@@ -313,7 +582,7 @@ public class LocTracker_StartStopSpeed_Test extends InstrTestBase_LocTracker {
         waitingThread_B = justStartWaiting(timeoutMs_B, waitInterval);
         // ...........
         MyLog.d(TAG, "........... LOCATING ENABLE GPS");
-        taskSavePositions.setInterval(fConfig.INTERVAL_TRACKING_SLOW);
+        taskSavePositions.setInterval(config.INTERVAL_TRACKING_SLOW);
         locTrackerSpy.startTaskLoop(null);
         // ...........
         // check
@@ -391,7 +660,7 @@ public class LocTracker_StartStopSpeed_Test extends InstrTestBase_LocTracker {
         waitingThread_A = justStartWaiting(timeoutMs_A, waitInterval);
         waitingThread_B = justStartWaiting(timeoutMs_B, waitInterval);
         MyLog.d(TAG, "........... LOCATING ENABLE NET");
-        taskSavePositions.setInterval(fConfig.INTERVAL_TRACKING_SLOW);
+        taskSavePositions.setInterval(config.INTERVAL_TRACKING_SLOW);
         locTrackerSpy.startTaskLoop(null);
         // ...........
         // check
@@ -440,8 +709,8 @@ public class LocTracker_StartStopSpeed_Test extends InstrTestBase_LocTracker {
     @Test // READY 2022-01-12 21:04
     public void h08_startTaskLoop__whenGPSAvailable__startsLocReceiverGPS() {
 
-        taskSavePositions.setInterval(fConfig.INTERVAL_TRACKING_SLOW);
-        InstrTestUtils.prepTask(fConfig, false, 0, 0, taskReleasePackets);
+        taskSavePositions.setInterval(config.INTERVAL_TRACKING_SLOW);
+        InstrTestUtils.prepTask(config, false, 0, 0, taskReleasePackets);
 
         // WITH NO PROBLEMS
         // ...........................................................
@@ -501,7 +770,7 @@ public class LocTracker_StartStopSpeed_Test extends InstrTestBase_LocTracker {
     @Test // READY 2022-01-12 21:05
     public void h10_startLoop__whenGPSUnavailable__startsLocReceiverNET() {
 
-        InstrTestUtils.prepTask(fConfig, false, 0, 0, taskReleasePackets);
+        InstrTestUtils.prepTask(config, false, 0, 0, taskReleasePackets);
 
         // WITH GPS HAS PROBLEMS - BUT NETWORK LOCATION HAS NO PROBLEMS
         // ...........................................................
@@ -527,11 +796,11 @@ public class LocTracker_StartStopSpeed_Test extends InstrTestBase_LocTracker {
         assertTrue(locReceiverNetSpy.isRunning());
     }
 
-    @Test
+    @Test  // READY
     public void h12_startLoop__whenLocationUnavailable__neverStartsLocating() {
 
         locTrackerSpy.getTasks().remove(taskSavePositions);
-        InstrTestUtils.prepTask(fConfig, false, 0, 0, taskReleasePackets);
+        InstrTestUtils.prepTask(config, false, 0, 0, taskReleasePackets);
 
         // WITH GPS HAS PROBLEMS - BUT NETWORK LOCATION HAS NO PROBLEMS
         // ...........................................................

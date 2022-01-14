@@ -64,6 +64,7 @@ import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTest
 import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestLocTracker;
 import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestLocationManager;
 import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestMainLoop;
+import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestMainLoopEngine;
 import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestProblemFixer;
 
 import static org.mockito.Mockito.spy;
@@ -91,7 +92,7 @@ public class InstrTestAppModule extends AppModule {
     @Singleton
     @Provides
     protected MainLoopEngine provideMainLoopEngine(@NotNull Config config) {
-        return spy(new MainLoopEngine(config));
+        return spy(new InstrTestMainLoopEngine(config));
     }
 
     @Override

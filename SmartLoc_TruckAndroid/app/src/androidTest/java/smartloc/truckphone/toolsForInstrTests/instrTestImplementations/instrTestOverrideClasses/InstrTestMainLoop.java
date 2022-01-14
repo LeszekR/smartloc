@@ -80,6 +80,8 @@ public class InstrTestMainLoop extends MainLoop {
     }
 
     public void doNothingExceptInTasks(@Nullable EMainTask... exceptTasks) {
+        reset(this);
+
         ArrayList<EMainTask> tasksArr;
         if (exceptTasks != null)
             tasksArr = new ArrayList<>(Arrays.asList(exceptTasks));

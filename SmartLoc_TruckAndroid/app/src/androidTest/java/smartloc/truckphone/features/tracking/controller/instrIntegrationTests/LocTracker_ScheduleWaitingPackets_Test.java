@@ -74,7 +74,7 @@ public class LocTracker_ScheduleWaitingPackets_Test extends InstrTestBase_LocTra
         // ........
         assertTrue(appStateSpy.isLocatingAvailableCheck());
         // ........
-        Location lastGoodLocation = makeLocationGps(49.0, 10.0, 700, fConfig.MIN_LOCATION_ACCURACY - 5);
+        Location lastGoodLocation = makeLocationGps(49.0, 10.0, 700, config.MIN_LOCATION_ACCURACY - 5);
         doReturn(lastGoodLocation).when(locReceiverSpy).getLastGoodLocation();
 
 
@@ -121,7 +121,7 @@ public class LocTracker_ScheduleWaitingPackets_Test extends InstrTestBase_LocTra
         appStateSpy.prepProblems(makeProblemArr(EProblem.PERMISSION_LOC_OFF, EProblem.GPS_OFF));
         assertFalse(appStateSpy.isLocatingAvailableCheck());
         // ........
-        Location lastGoodLocation = makeLocationGps(49.0, 10.0, 700, fConfig.MIN_LOCATION_ACCURACY - 5);
+        Location lastGoodLocation = makeLocationGps(49.0, 10.0, 700, config.MIN_LOCATION_ACCURACY - 5);
         doReturn(lastGoodLocation).when(locReceiverSpy).getLastGoodLocation();
 
 
@@ -213,7 +213,7 @@ public class LocTracker_ScheduleWaitingPackets_Test extends InstrTestBase_LocTra
         assertFalse(appStateSpy.isTrackingOn());
         assertEquals(1, appStateSpy.checkForTracking().size());
         // ........
-        Location lastGoodLocation = makeLocationGps(49.0, 10.0, 700, fConfig.MIN_LOCATION_ACCURACY - 5);
+        Location lastGoodLocation = makeLocationGps(49.0, 10.0, 700, config.MIN_LOCATION_ACCURACY - 5);
         doReturn(lastGoodLocation).when(locReceiverSpy).getLastGoodLocation();
 
 
@@ -265,7 +265,7 @@ public class LocTracker_ScheduleWaitingPackets_Test extends InstrTestBase_LocTra
         appStateSpy.prepProblems(makeProblemArr(EProblem.GPS_OFF, EProblem.NETWORK_OFF));
         assertFalse(appStateSpy.isLocatingAvailableCheck());
         // ........
-        Location lastGoodLocation = makeLocationGps(49.0, 10.0, 700, fConfig.MIN_LOCATION_ACCURACY - 5);
+        Location lastGoodLocation = makeLocationGps(49.0, 10.0, 700, config.MIN_LOCATION_ACCURACY - 5);
         String expected = locationToString(lastGoodLocation);
         doReturn(lastGoodLocation).when(locReceiverSpy).getLastGoodLocation();
 
@@ -379,7 +379,7 @@ public class LocTracker_ScheduleWaitingPackets_Test extends InstrTestBase_LocTra
 
         mainLoopSpy.doChosenTasks(EMainTask.RELEASE_PACKETS_ON_RESTORED_LOCATION);
 //        prepTask(fConfig, true, 0, taskSavePositions);
-        prepTask(fConfig, false, 0, 0, taskReleasePackets);
+        prepTask(config, false, 0, 0, taskReleasePackets);
 
         // WITH
         // - tracking on
@@ -524,7 +524,7 @@ public class LocTracker_ScheduleWaitingPackets_Test extends InstrTestBase_LocTra
                 /* 3 */ + intervalRestoreLocating;
 
         mainLoopSpy.doChosenTasks(EMainTask.RELEASE_PACKETS_ON_RESTORED_LOCATION);
-        prepTask(fConfig, false, 0, 0, taskReleasePackets);
+        prepTask(config, false, 0, 0, taskReleasePackets);
 
         // WITH
         // - tracking on
@@ -756,7 +756,7 @@ public class LocTracker_ScheduleWaitingPackets_Test extends InstrTestBase_LocTra
         assertTrue(appStateSpy.isTrackingOn());
         assertTrue(appStateSpy.isLocatingAvailableCheck());
         // .......
-        float minAccuracy = fConfig.MIN_LOCATION_ACCURACY;
+        float minAccuracy = config.MIN_LOCATION_ACCURACY;
         final Location location4 = makeLocationGps(1.04, 2.04, 400, minAccuracy * 1.2f);
         final Location location5 = makeLocationGps(1.05, 2.05, 500, minAccuracy * 1.1f);
         instrTestLocationManagerSpy.setLocations(LocationManager.GPS_PROVIDER,
@@ -866,7 +866,7 @@ public class LocTracker_ScheduleWaitingPackets_Test extends InstrTestBase_LocTra
         assertTrue(appStateSpy.isTrackingOn());
         assertTrue(appStateSpy.isLocatingAvailableCheck());
         // .......
-        float minAccuracy = fConfig.MIN_LOCATION_ACCURACY;
+        float minAccuracy = config.MIN_LOCATION_ACCURACY;
         final Location location1 = makeLocationGps(1.01, 2.01, 100, minAccuracy * 1.5f);
         final Location location2 = makeLocationGps(1.02, 2.02, 200, minAccuracy * 1.2f);
         final Location location3 = makeLocationGps(1.05, 2.05, 500, minAccuracy);
@@ -976,7 +976,7 @@ public class LocTracker_ScheduleWaitingPackets_Test extends InstrTestBase_LocTra
         appStateSpy.killProblemsAll();
         assertTrue(appStateSpy.isLocatingAvailableCheck());
         // .......
-        float minAccuracy = fConfig.MIN_LOCATION_ACCURACY;
+        float minAccuracy = config.MIN_LOCATION_ACCURACY;
         final Location location1 = makeLocationGps(1.01, 2.01, 100, minAccuracy);
         instrTestLocationManagerSpy.setLocations(LocationManager.GPS_PROVIDER,
                 location1,
@@ -1058,7 +1058,7 @@ public class LocTracker_ScheduleWaitingPackets_Test extends InstrTestBase_LocTra
 
         timeoutMs_A =
                 /* 1 */ (timeRestartLocManager + delayInstant + timeRunTasks + timeRestartLocManager) * 2
-                /* 2 */ + (int) (fConfig.TIMEOUT_RELEASE_LOCATION_PACKETS_WAITING_ACCURACY) - intervalReleasePack;
+                /* 2 */ + (int) (config.TIMEOUT_RELEASE_LOCATION_PACKETS_WAITING_ACCURACY) - intervalReleasePack;
         timeoutMs_B = timeoutMs_A
                 /* 3 */ + intervalReleasePack * 3;
 
@@ -1170,7 +1170,7 @@ public class LocTracker_ScheduleWaitingPackets_Test extends InstrTestBase_LocTra
         // releasePackets   --0--------------\-------
         //                  --1-------2-------------3
 
-        final int timeoutReleasePackets = (int) (fConfig.TIMEOUT_RELEASE_LOCATION_PACKETS_WAITING_ACCURACY);
+        final int timeoutReleasePackets = (int) (config.TIMEOUT_RELEASE_LOCATION_PACKETS_WAITING_ACCURACY);
         timeoutMs_A =
                 /* 1 */ (timeRestartLocManager + delayInstant + timeRunTasks + timeRestartLocManager) * 2
                 /* 2 */ + intervalReleasePack * 2 + intervalReleasePack / 3;

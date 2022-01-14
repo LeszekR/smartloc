@@ -339,6 +339,7 @@ public class LocTracker extends TaskRunner<Location> {
         }
 
         // Tracking is on but no fresh location, can't get one at the moment, we need the user to
+        // Tracking is on but no fresh location, can't get one at the moment, we need the user to
         // fix the problems. We:
         // - start waiting timeout (approx. 1 min) for the user to fix the problems
         // - after the timeout MainLoop should
@@ -371,6 +372,7 @@ public class LocTracker extends TaskRunner<Location> {
         long endTimestamp = (timeSecondsNow() + durationSec);
         locStorage.setTimeEndFastTracking(endTimestamp);
 
+        mainLoop.setSlowDownTrackingTimeout(durationSec);
         mainLoop.enableTaskSingleRun(EMainTask.SLOW_DOWN_TRACKING, false, true);
 
         getTask(SAVE_POSITION).setInterval(config.INTERVAL_TRACKING_FAST);

@@ -6,16 +6,10 @@ import android.location.LocationManager;
 
 import org.junit.Test;
 
-import smartloc.truckphone.features.tracking.model.LocStorage;
 import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.truckphone.info.infoForServer.EEventReport;
 import smartloc.truckphone.main.controller.main.mainLoop.EMainTask;
-import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.Sender;
-import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerOutbox;
-import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerPositionedWaitingRoom;
-import smartloc.truckphone.netGsmComm.model.packet.PacketToServerUtil;
 import smartloc.truckphone.testTools.MyLog;
-import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestLocTracker;
 import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestSuperclasses.InstrTestBase_LocTracker;
 
 import static org.junit.Assert.assertEquals;
@@ -33,14 +27,11 @@ import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.ArgumentMatchers.isNull;
 import static org.mockito.Mockito.doNothing;
 import static org.mockito.Mockito.doReturn;
-import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.reset;
-import static org.mockito.Mockito.spy;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static smartloc.truckphone.features.tracking.controller.ELocTask.RELEASE_PACKETS_WITH_LOCATION;
-import static smartloc.truckphone.features.tracking.controller.ELocTask.SAVE_POSITION;
 import static smartloc.truckphone.globals.components.taskRunner.TaskRunnerStorage.makeStorageId_active;
 import static smartloc.truckphone.globals.components.taskRunner.TaskRunnerStorage.makeStorageId_nReps;
 import static smartloc.truckphone.globals.components.taskRunner.TaskRunnerStorage.makeStorageId_timeNextRun;
@@ -56,6 +47,7 @@ import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUti
 
 
 public class LocTracker_ReleaseWaitingPackets_Test extends InstrTestBase_LocTracker {
+
 
     /**
      * DISABLE TASK "RELEASE_PACKETS_WAITING_FOR_POSITION"
@@ -74,7 +66,7 @@ public class LocTracker_ReleaseWaitingPackets_Test extends InstrTestBase_LocTrac
                 /* 2 */ + (intervalReleasePack + timeRunTasks) * 6 + intervalReleasePack / 2;
 
         locTrackerSpy.getTasks().remove(taskSavePositions);
-        prepTask(fConfig, false, 0, 0, taskReleasePackets);
+        prepTask(config, false, 0, 0, taskReleasePackets);
         doNothing().when(mainLoopSpy).enableTaskSingleRun(eq(RELEASE_LOCATION_PACKETS_WAITING_ACCURACY), anyBoolean(), anyBoolean());
 
 
@@ -123,7 +115,7 @@ public class LocTracker_ReleaseWaitingPackets_Test extends InstrTestBase_LocTrac
 
         locTrackerSpy.getTasks().remove(taskSavePositions);
 
-        prepTask(fConfig, false, 0, 0, taskReleasePackets);
+        prepTask(config, false, 0, 0, taskReleasePackets);
         doNothing().when(mainLoopSpy).enableTaskSingleRun(eq(RELEASE_LOCATION_PACKETS_WAITING_ACCURACY), anyBoolean(), anyBoolean());
 
 
@@ -168,7 +160,7 @@ public class LocTracker_ReleaseWaitingPackets_Test extends InstrTestBase_LocTrac
                 /* 3 */ + intervalReleasePack / 2;
 
         doNothing().when(mainLoopSpy).enableTaskSingleRun(eq(EMainTask.AUTOSTART_TRACKING), anyBoolean(), anyBoolean());
-        prepTask(fConfig, false, 0, 0, taskReleasePackets);
+        prepTask(config, false, 0, 0, taskReleasePackets);
 
         // WITH
         // - tracking on
@@ -244,7 +236,7 @@ public class LocTracker_ReleaseWaitingPackets_Test extends InstrTestBase_LocTrac
                 /* 1 */ timeRestartLocManager + delayInstantLocManager + timeRunTasks + timeRestartLocManager
                 /* 2 */ + (intervalReleasePack + timeRunTasks) * 2 + intervalReleasePack / 2;
 
-        prepTask(fConfig, false, 0, 0, taskReleasePackets);
+        prepTask(config, false, 0, 0, taskReleasePackets);
 
 
         // WITH
@@ -260,8 +252,8 @@ public class LocTracker_ReleaseWaitingPackets_Test extends InstrTestBase_LocTrac
         assertTrue(appStateSpy.isLocatingAvailableCheck());
         // .......
         // InstrTestLocationManager simulation will produce Locations of growing coords and true current time
-        final float accuracyStart = fConfig.MIN_LOCATION_ACCURACY * 3;
-        final float accuracyIncrement = fConfig.MIN_LOCATION_ACCURACY / 4;
+        final float accuracyStart = config.MIN_LOCATION_ACCURACY * 3;
+        final float accuracyIncrement = config.MIN_LOCATION_ACCURACY / 4;
         final Location expected = makeLocationGps(6.6, 6.6, 0, accuracyStart - accuracyIncrement * 5);
         // .......
         // the 6-th location simulated in InstrTestLocationManager will be like this
@@ -564,9 +556,9 @@ public class LocTracker_ReleaseWaitingPackets_Test extends InstrTestBase_LocTrac
                 /* 1 */ timeRestartLocManager + delayInstantLocManager +
                 /* 2 */ intervalReleasePack * 2;  // simulation of app restart after kill by OS
         timeoutMs_B = timeoutMs_A +
-                /* 3 */ intervalReleasePack + (int) (fConfig.MAX_AGE_LAST_LOC);
+                /* 3 */ intervalReleasePack + (int) (config.MAX_AGE_LAST_LOC);
 
-        prepTask(fConfig, false, 0, 0, taskReleasePackets);
+        prepTask(config, false, 0, 0, taskReleasePackets);
 
 
         // LOC_TRACKER KILLED by OS AND CREATED ON SERVICE RECREATION
@@ -664,7 +656,7 @@ public class LocTracker_ReleaseWaitingPackets_Test extends InstrTestBase_LocTrac
                 /* 2 */ timeRestartLocManager
                 /* 3 */ + intervalReleasePack + timeRunTasks + intervalReleasePack / 2;
 
-        final Location expected = makeLocationGps(1.01, 1.01, 400, fConfig.MIN_LOCATION_ACCURACY);
+        final Location expected = makeLocationGps(1.01, 1.01, 400, config.MIN_LOCATION_ACCURACY);
         instrTestLocationManagerSpy.setMockLocation(expected);
 
         waitingThread_A = justStartWaiting(timeoutMs_A);
@@ -753,7 +745,7 @@ public class LocTracker_ReleaseWaitingPackets_Test extends InstrTestBase_LocTrac
                 /* 3 */ + intervalReleasePack + timeRunTasks + intervalReleasePack / 2;
 
         instrTestLocationManagerSpy.setMockLocation(null);
-        final Location expected = makeLocationGps(1.01, 1.01, 400, fConfig.MIN_LOCATION_ACCURACY);
+        final Location expected = makeLocationGps(1.01, 1.01, 400, config.MIN_LOCATION_ACCURACY);
         doReturn(expected).when(locReceiverSpy).getLastGoodLocation();
 
         waitingThread_A = justStartWaiting(timeoutMs_A);
@@ -919,19 +911,5 @@ public class LocTracker_ReleaseWaitingPackets_Test extends InstrTestBase_LocTrac
         assertNull(acLocation.getValue());
         // .......
         verify(instrTestLocationManagerSpy, never()).requestLocationUpdates(anyString(), anyLong(), anyFloat(), any());
-    }
-
-
-    // TOOLS
-    // =============================================================================================
-    private void createNewApplicationChunk() {
-        locStorage = new LocStorage(mainSpy);
-        waitingRoomSpy = spy(new SchedulerPositionedWaitingRoom(locStorage, mock(SchedulerOutbox.class), mock(Sender.class), mock(PacketToServerUtil.class)));
-        locTrackerSpy = spy(new InstrTestLocTracker(fConfig, utilsTimeSpy, appStateSpy, locStorage, locReceiverSpy, positionFactory, schedulerMailboxSpy, waitingRoomSpy, infoSpy));
-        locTrackerSpy.createTasks();
-        locTrackerSpy.setMainLoop(mainLoopSpy);
-        locReceiverSpy.setListener(locTrackerSpy);
-        taskSavePositions = locTrackerSpy.getTask(SAVE_POSITION);
-        taskReleasePackets = locTrackerSpy.getTask(RELEASE_PACKETS_WITH_LOCATION);
     }
 }
