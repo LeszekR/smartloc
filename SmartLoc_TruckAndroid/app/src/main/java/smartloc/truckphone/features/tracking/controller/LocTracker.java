@@ -107,14 +107,6 @@ public class LocTracker extends TaskRunner<Location> {
         this.info = info;
 
         isInputNullable = true;
-        setDependencies(locReceiver);
-    }
-
-    /**
-     * To be used in test implementations after creating <tt>spy</tt>
-     */
-    protected void setDependencies(@NonNull LocReceiver locReceiver) {
-        locReceiver.setListener(this);
     }
 
 

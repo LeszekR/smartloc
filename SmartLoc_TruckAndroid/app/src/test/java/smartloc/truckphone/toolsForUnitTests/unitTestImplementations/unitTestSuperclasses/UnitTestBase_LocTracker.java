@@ -24,9 +24,12 @@ import smartloc.truckphone.main.controller.main.mainLoop.MainLoop;
 import smartloc.truckphone.netGsmComm.controller.compression.CompressorTools;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerMailbox;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerPositionedWaitingRoom;
+import smartloc.truckphone.toolsForUnitTests.unitTestImplementations.unitTestModules.UnitTestDependenciesSetter;
 import smartloc.truckphone.toolsForUnitTests.unitTestImplementations.unitTestOverrideClasses.UnitTestConfig;
 import smartloc.truckphone.toolsForUnitTests.unitTestImplementations.unitTestOverrideClasses.UnitTestLocTracker;
+import smartloc.truckphone.toolsForUnitTests.unitTestImplementations.unitTestOverrideClasses.UnitTestMainLoop;
 
+import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.spy;
 
 @RunWith(RobolectricTestRunner.class)
@@ -38,8 +41,8 @@ public class UnitTestBase_LocTracker {
     protected LoopTask savePositions;
     protected LoopTask releasePacketsWaiting;
 
-    protected UnitTestConfig fConfig;
-    protected LocStorage fLocStorage;
+    protected UnitTestConfig config;
+    protected LocStorage LocStorage;
     protected PositionFactory positionFactorySpy;
 
     @Mock protected UtilsTime utilsTimeMock;
@@ -55,16 +58,16 @@ public class UnitTestBase_LocTracker {
 
     @Before
     public void setUp() throws Exception {
-        fConfig = new UnitTestConfig();
-        fLocStorage = new LocStorage(ApplicationProvider.getApplicationContext());
+        config = new UnitTestConfig();
+        LocStorage = new LocStorage(ApplicationProvider.getApplicationContext());
 
         positionFactorySpy = spy(new PositionFactory(new CompressorTools(), utilsTimeMock));
 
         final UnitTestLocTracker testLocTracker = new UnitTestLocTracker(
-                fConfig,
+                config,
                 utilsTimeMock,
                 appStateMock,
-                fLocStorage,
+                LocStorage,
                 locReceiverSpy,
                 positionFactorySpy,
                 schedulerMailboxMock,
@@ -73,19 +76,17 @@ public class UnitTestBase_LocTracker {
         );
 
         locTrackerSpy = spy(testLocTracker);
-        locTrackerSpy.setMainLoop(mainLoopMock);
-        locTrackerSpy.reCreateDependencies(locReceiverSpy);
 
-        savePositions = testLocTracker.getTask(ELocTask.SAVE_POSITION);
-        releasePacketsWaiting = testLocTracker.getTask(ELocTask.RELEASE_PACKETS_WITH_LOCATION);
+        new UnitTestDependenciesSetter().reCreateAllDependencies(
+                locTrackerSpy, locReceiverSpy, mock(UnitTestMainLoop.class), null, null, infoMock, null);
 
-        // uncomment if spy is needed
-//        locReceiverMock.setListener(locTrackerSpy);
+        savePositions = locTrackerSpy.getTask(ELocTask.SAVE_POSITION);
+        releasePacketsWaiting = locTrackerSpy.getTask(ELocTask.RELEASE_PACKETS_WITH_LOCATION);
     }
 
     @After
     public void tearDown() {
-        fLocStorage = null;
+        LocStorage = null;
         locTrackerSpy = null;
     }
 }

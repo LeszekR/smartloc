@@ -19,11 +19,22 @@ public class MainLoopEngine extends TaskRunnerEngine<Void> {
     private Timer timer = null;
     private TimerTask timerTask;
 
-    // TODO 0: if makes sense - replace Timer with Handler as in InstrTestLocationManager
+    private MainLoopEngine THIS;
 
+
+    // TODO 0: if makes sense - replace Timer with Handler as in InstrTestLocationManager
 
     public MainLoopEngine(@NotNull Config config) {
         super(config);
+    }
+
+    /**
+     * Setting MainLoopEngine to its <tt>TimerTask</tt> has to be done outside of constructor to
+     * make it possible for tests to create correct reference when after creation of
+     * spy(MainLoopEngine) loopTimer reference has to point to the spy.
+     */
+    protected void setTHIS(){
+        THIS = this;
     }
 
 
@@ -76,11 +87,10 @@ public class MainLoopEngine extends TaskRunnerEngine<Void> {
 
     @NotNull
     protected TimerTask makeTimerTask() {
-        final MainLoopEngine loopTimer = this;
         return new TimerTask() {
             @Override
             public void run() {
-                loopTimer.runListenerTasks(null);
+                THIS.runListenerTasks(null);
             }
         };
     }

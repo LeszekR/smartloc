@@ -351,7 +351,7 @@ public class LocTracker_StartStopSpeed_Test extends InstrTestBase_LocTracker {
         verify(schedulerMailboxSpy, times(3)).savePosition(any(Position.class));
     }
 
-    @Test  // TODO 0: make test
+    @Test // READY 2022-01-15 13:46:16
     public void lt08_with_trackingFast_appKilled__whenAppCreated__keepsTrackingFast_stopsAfterTimeout() {
 
         // MainLoop engine    --X------| app-kill | X- remaining timeout -\-----------------------
@@ -375,7 +375,7 @@ public class LocTracker_StartStopSpeed_Test extends InstrTestBase_LocTracker {
                 /* C */ + timeRestartMainLoop + timeRunTasks
                 /* C */ + timeoutSlowDownTrackingMs + delayInstantLocManager * 2;
         timeoutMs_E = timeoutMs_D
-                /* D */ + (intervalSavePosSlow + timeRunTasks) * 2 + intervalSavePosSlow / 4;
+                /* D */ + delayInstantLocManager * 2 + (intervalSavePosSlow + timeRunTasks) * 2 + intervalSavePosSlow / 4;
 
         final int nFastPositions =
                 (timeoutSlowDownTrackingMs - timeoutMs_B - timeRestartLocManager - delayInstantLocManager - timeRestartLocManager)
@@ -454,7 +454,6 @@ public class LocTracker_StartStopSpeed_Test extends InstrTestBase_LocTracker {
         reset(schedulerMailboxSpy);
         // ..........
         // TU PRZERWAŁEM - test fails
-        MyLog.d(TAG, "====> checking slowDownTracking()");
         verify(mainLoopSpy, times(1)).slowDownTracking();
         // ..........
         assertFalse(taskMainSlowDownTracking.isActive());

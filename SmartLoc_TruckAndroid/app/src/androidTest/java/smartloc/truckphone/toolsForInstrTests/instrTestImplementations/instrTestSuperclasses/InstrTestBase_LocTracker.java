@@ -26,6 +26,7 @@ import smartloc.truckphone.netGsmComm.model.packet.PacketToServerFactory;
 import smartloc.truckphone.netGsmComm.model.packet.PacketToServerUtil;
 import smartloc.truckphone.netGsmComm.model.packetToServerHandlers.PacketToServerHandlerBox;
 import smartloc.truckphone.test_helpers.waiting_counters.WaitingThread;
+import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestModules.InstrTestDependenciesSetter;
 import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestConfig;
 import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestLocTracker;
 import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestLocationManager;
@@ -36,8 +37,6 @@ import static org.junit.Assert.assertNotEquals;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.reset;
 import static org.mockito.Mockito.spy;
-import static smartloc.truckphone.features.tracking.controller.ELocTask.RELEASE_PACKETS_WITH_LOCATION;
-import static smartloc.truckphone.features.tracking.controller.ELocTask.SAVE_POSITION;
 import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.enablePhoneGps;
 import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.prepTask;
 
@@ -123,11 +122,7 @@ public class InstrTestBase_LocTracker extends InstrTestBase {
         waitingRoomSpy = appGraph.schedulerPositionWaitingRoom();
         positionFactory = appGraph.positionFactory();
 
-        taskSavePositions = locTrackerSpy.getTask(ELocTask.SAVE_POSITION);
-        taskReleasePackets = locTrackerSpy.getTask(ELocTask.RELEASE_PACKETS_WITH_LOCATION);
-        taskMainReleaseOnTimeout = mainLoopSpy.getTask(EMainTask.RELEASE_LOCATION_PACKETS_WAITING_ACCURACY);
-        taskMainReleaseOnRestored = mainLoopSpy.getTask(EMainTask.RELEASE_PACKETS_ON_RESTORED_LOCATION);
-        taskMainSlowDownTracking = mainLoopSpy.getTask(EMainTask.SLOW_DOWN_TRACKING);
+        setTasks();
 
         // prepare app state
 //        prepTask(fConfig, false, 0, taskSavePositions);
@@ -162,6 +157,14 @@ public class InstrTestBase_LocTracker extends InstrTestBase {
 //        LocationServices.getFusedLocationProviderClient(mainSpy).setMockMode(true);
     }
 
+    private void setTasks() {
+        taskSavePositions = locTrackerSpy.getTask(ELocTask.SAVE_POSITION);
+        taskReleasePackets = locTrackerSpy.getTask(ELocTask.RELEASE_PACKETS_WITH_LOCATION);
+        taskMainReleaseOnTimeout = mainLoopSpy.getTask(EMainTask.RELEASE_LOCATION_PACKETS_WAITING_ACCURACY);
+        taskMainReleaseOnRestored = mainLoopSpy.getTask(EMainTask.RELEASE_PACKETS_ON_RESTORED_LOCATION);
+        taskMainSlowDownTracking = mainLoopSpy.getTask(EMainTask.SLOW_DOWN_TRACKING);
+    }
+
 
     // TOOLS
     // =============================================================================================
@@ -173,14 +176,6 @@ public class InstrTestBase_LocTracker extends InstrTestBase {
         final int oldHashLocActivator = locActivatorSpy.hashCode();
         final int oldHashMainLoopEngine = mainLoopEngineSpy.hashCode();
         final int oldHashMainLoop = mainLoopSpy.hashCode();
-
-        locStorage = null;
-        mainStorage = null;
-        waitingRoomSpy = null;
-        locTrackerSpy = null;
-        locActivatorSpy = null;
-        mainLoopEngineSpy = null;
-        mainLoopSpy = null;
 
         locStorage = new LocStorage(mainSpy);
         mainStorage = new MainStorage(mainSpy);
@@ -200,11 +195,12 @@ public class InstrTestBase_LocTracker extends InstrTestBase {
                 config, utilsTimeSpy, appStateSpy, mainStorage, mainLoopEngineSpy,
                 locTrackerSpy, locActivatorSpy, infoSpy, remindersSpy, waitingRoomSpy,
                 mock(Sender.class), util));
-        mainLoopSpy.reCreateDependencies(mainLoopEngineSpy, locTrackerSpy, locActivatorSpy, infoSpy, remindersSpy);
 
-        locTrackerSpy.reCreateDependencies(locReceiverSpy);
-        taskSavePositions = locTrackerSpy.getTask(SAVE_POSITION);
-        taskReleasePackets = locTrackerSpy.getTask(RELEASE_PACKETS_WITH_LOCATION);
+        new InstrTestDependenciesSetter().reCreateAllDependencies(
+                locTrackerSpy, locReceiverSpy,
+                mainLoopSpy, mainLoopEngineSpy, locActivatorSpy, infoSpy, remindersSpy);
+
+        setTasks();
 
         assertNotEquals(oldLocStorage, locStorage);
         assertNotEquals(oldHashMainStorage, mainStorage);

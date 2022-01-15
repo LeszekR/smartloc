@@ -15,6 +15,9 @@ import smartloc.truckphone.features.tracking.controller.locReceiver.LocReceiver;
 import smartloc.truckphone.globals.components.model.ProblemArr;
 import smartloc.truckphone.globals.configuration.Config;
 import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
+import smartloc.truckphone.testTools.MyLog;
+
+import static smartloc.truckphone.testTools.MyLog.cleanName;
 
 
 /**
@@ -41,7 +44,7 @@ import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
  */
 public abstract class TaskRunnerEngine<T> {
 
-    protected final String TAG = getClass().getSimpleName();
+    protected final String TAG = cleanName(this);
 
 
     @Setter
@@ -85,6 +88,7 @@ public abstract class TaskRunnerEngine<T> {
         if (listener == null)
             throw MException.get(EProdException.NULL_TASK_RUNNER_LISTENER, TAG);
 
+        MyLog.d(TAG, " listener: " + MyLog.bracedName(listener));
         listener.runAllTasks(input);
     }
 }

@@ -115,7 +115,7 @@ public class UnitTestAppModule extends AppModule {
                 config, utilsTime, appState, mainStorage, mainLoopEngine, locTracker, locActivator,
                 info, reminders, waitingRoom, sender, util));
 
-        mainLoopSpy.reCreateDependencies(mainLoopEngine, locTracker, locActivator, info, reminders);
+        ((UnitTestMainLoop) mainLoopSpy).reCreateSpyDependencies(mainLoopEngine, locTracker, locActivator, info, reminders);
 
         return mainLoopSpy;
     }
@@ -258,13 +258,13 @@ public class UnitTestAppModule extends AppModule {
                                            @NonNull SchedulerPositionedWaitingRoom waitingRoom,
                                            @NonNull Info info) {
 
-        UnitTestLocTracker locTracker = spy(new UnitTestLocTracker(
+        UnitTestLocTracker locTrackerSpy = spy(new UnitTestLocTracker(
                 config, utilsTime, appState, locStorage, locReceiver,
                 positionFactory, schedulerMailbox, waitingRoom, info));
 
-        locTracker.reCreateDependencies(locReceiver);
+        ((UnitTestLocTracker) locTrackerSpy).reCreateSpyDependencies(locReceiver);
 
-        return locTracker;
+        return locTrackerSpy;
     }
 
     @Override

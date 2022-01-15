@@ -115,7 +115,7 @@ public class InstrTestAppModule extends AppModule {
                 config, utilsTime, appState, mainStorage, mainLoopEngine, locTracker, locActivator,
                 info, reminders, waitingRoom, sender, util));
 
-        mainLoopSpy.reCreateDependencies(mainLoopEngine, locTracker, locActivator, info, reminders);
+        mainLoopSpy.reCreateSpyDependencies(mainLoopEngine, locTracker, locActivator, info, reminders);
 
         return mainLoopSpy;
     }
@@ -262,7 +262,7 @@ public class InstrTestAppModule extends AppModule {
                 config, utilsTime, appState, locStorage, locReceiver,
                 positionFactory, schedulerMailbox, waitingRoom, info));
 
-        locTracker.reCreateDependencies(locReceiver);
+        locTracker.reCreateSpyDependencies(locReceiver);
 
         return locTracker;
     }

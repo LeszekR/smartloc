@@ -12,6 +12,13 @@ public class UnitTestMainLoopEngine extends MainLoopEngine {
         super(config);
     }
 
+    public void reCreateSpyDependencies(@NotNull UnitTestMainLoop unitTestMainLoop){
+        assert unitTestMainLoop != null;
+
+        super.setTHIS();
+        setListener(unitTestMainLoop);
+    }
+
     public void testCrash() {
         MyLog.d(TAG, "!!!!!!!!!!!!!!! SIMULATE_APP_CRASH !!!!!!!!!!!!!!!");
         stopLoop();

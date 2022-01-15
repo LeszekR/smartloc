@@ -68,20 +68,19 @@ public class MainLoop extends TaskRunner<Void> {
         this.locActivator = locActivator;
         this.sender = sender;
 
-        setDependencies(mainLoopEngine, locTracker, locActivator, info, reminders);
+        setDependencies(locTracker, locActivator, info, reminders);
     }
 
 
     /**
      * To be used in test implementations after creating <tt>spy</tt>
      */
-    protected void setDependencies(@NonNull MainLoopEngine mainLoopEngine,
-                                   @NonNull LocTracker locTracker,
+    protected void setDependencies(@NonNull LocTracker locTracker,
                                    @NonNull LocActivator locActivator,
                                    @NonNull Info info,
                                    @NonNull Reminders reminders) {
 
-        mainLoopEngine.setListener(this);
+        // MainLoopEngine is set in super
         locTracker.setMainLoop(this);
         locActivator.setMainLoop(this);
         info.setMainLoop(this);
