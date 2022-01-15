@@ -116,6 +116,9 @@ public class ActvMain extends BaseActivity {
         return intent.getIntExtra(String.valueOf(actionId), -1) > 0;
     }
 
+    /**
+     * Part of solution showing "enable GPS" Google dialog to the user
+     */
     @Override
     protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
         super.onActivityResult(requestCode, resultCode, data);

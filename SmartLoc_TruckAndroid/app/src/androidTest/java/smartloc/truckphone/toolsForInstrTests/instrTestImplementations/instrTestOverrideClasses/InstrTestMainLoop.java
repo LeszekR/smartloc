@@ -121,7 +121,7 @@ public class InstrTestMainLoop extends MainLoop {
         if (!tasksArr.contains(EMainTask.TRY_START_TRACKING))
             doNothing().when(this).tryStartTracking();
         if (!tasksArr.contains(EMainTask.AUTOSTART_TRACKING))
-            doNothing().when(this).autostartTracking();
+            doNothing().when(this).autoStartTracking();
         if (!tasksArr.contains(EMainTask.SLOW_DOWN_TRACKING))
             doNothing().when(this).slowDownTracking();
 
@@ -197,9 +197,9 @@ public class InstrTestMainLoop extends MainLoop {
     }
 
     @Override
-    public void autostartTracking() {
-        MyLog.d(TAG, "\t==> autostartTracking()");
-        super.autostartTracking();
+    public void autoStartTracking() {
+        MyLog.d(TAG, "\t==> tryActivateTracking()");
+        super.autoStartTracking();
     }
 
     @Override

@@ -52,11 +52,7 @@ public class DialogFrag_LocTrackerStart extends DialogFragBaseLocTracker {
             locActivator.askGpsOn();
 
         locActivator.disableAutoActivation();
-
         locActivator.enableTracking(null);
-
-        // TODO 3: make sure the event should not be sent by LocActivator
-//        eventReport.sendEventPosition(EEventReport.TRACKING_ON);
     }
 
     private void butStartLaterOnClick() {

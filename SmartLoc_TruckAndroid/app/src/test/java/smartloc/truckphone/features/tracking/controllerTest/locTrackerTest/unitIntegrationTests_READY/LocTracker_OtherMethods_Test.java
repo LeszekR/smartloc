@@ -37,12 +37,10 @@ public class LocTracker_OtherMethods_Test extends UnitTestBase_LocTracker {
         assertTrue(locTrackerSpy.getTasks().stream().anyMatch(t -> t.id.equals(ELocTask.RELEASE_PACKETS_WITH_LOCATION)));
     }
 
-    @Test  // FIXME 0: fix test
+    @Test  // READY 22.01.15 11:05
     public void runAllTasks() {
         Location location = new Location("LR");
         location.setAccuracy(config.MIN_LOCATION_ACCURACY);
-//        location.setAltitude(1.1);
-//        location.setLatitude(2.2);
 
         // this will trigger running tasks
         when(utilsTimeMock.nowMillis()).thenReturn(500L);

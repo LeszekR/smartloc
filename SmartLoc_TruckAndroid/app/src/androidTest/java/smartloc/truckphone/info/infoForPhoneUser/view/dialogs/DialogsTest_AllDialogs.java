@@ -11,13 +11,12 @@ import java.util.List;
 import androidx.core.content.ContextCompat;
 import smartloc.truckphone.R;
 import smartloc.truckphone.globals.components.model.ProblemArr;
-import smartloc.truckphone.globals.configuration.Config;
 import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.truckphone.info.infoForServer.EEventReport;
 import smartloc.truckphone.main.controller.main.mainLoop.EMainTask;
-import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestSuperclasses.InstrTestBase;
 import smartloc.truckphone.test_helpers.waiting_counters.WaitingThread;
 import smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils;
+import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestSuperclasses.InstrTestBase;
 
 import static androidx.test.espresso.Espresso.onView;
 import static androidx.test.espresso.action.ViewActions.clearText;
@@ -140,7 +139,7 @@ public class DialogsTest_AllDialogs extends InstrTestBase {
         viewWithId(R.layout.dialog_auth_progres).check(doesNotExist());
     }
 
-    @Test
+    @Test  // TODO 1: fix test
     public void askReminders() {
         doNothing().when(mainLoopSpy).enableTaskRepsUnlimited(eq(EMainTask.REMINDERS), anyBoolean(), anyBoolean());
         doNothing().when(mainLoopSpy).runAllTasks(isNull());
@@ -187,7 +186,7 @@ public class DialogsTest_AllDialogs extends InstrTestBase {
         viewWithTextId(R.string.dialog_reminders_ok).check(isShowing());
     }
 
-    @Test
+    @Test  // TODO 1: fix test
     public void infoServerStatus_allProblems() {
         appStateSpy.prepProblems(makeProblemArr(
                 RODO_DENIED,
@@ -228,7 +227,7 @@ public class DialogsTest_AllDialogs extends InstrTestBase {
         onView(withText(R.string.dialog_button_ok)).perform(click());
     }
 
-    @Test
+    @Test  // TODO 1: fix test
     public void infoServerStatus_fewProblems() {
         appStateSpy.prepProblems(makeProblemArr(
                 SIGNAL_LOST,
@@ -263,7 +262,7 @@ public class DialogsTest_AllDialogs extends InstrTestBase {
         viewWithId(R.layout.dialog_problem_multi_fix).check(doesNotExist());
     }
 
-    @Test
+    @Test  // TODO 1: fix test
     public void locTrackerStart() {
         ProblemArr problems = makeProblemArr(TRACKING_OFF);
         appStateSpy.prepProblems(problems);
@@ -303,7 +302,7 @@ public class DialogsTest_AllDialogs extends InstrTestBase {
         int daysExpect = 2;
         int hoursExpect = 15;
         int minutesExpect = 48;
-        Date dateExpect = new Date(daysExpect * Config.ONE_DAY + hoursExpect * Config.ONE_HOUR + minutesExpect * Config.ONE_MINUTE);
+        Date dateExpect = new Date(daysExpect * config.ONE_DAY + hoursExpect * config.ONE_HOUR + minutesExpect * config.ONE_MINUTE);
 
         dialogsSpy.dlgLocTrackerStart();
         viewWithId(R.id.dialog_tracking_spinner_days).perform(setNumber(daysExpect));
@@ -360,7 +359,7 @@ public class DialogsTest_AllDialogs extends InstrTestBase {
         viewWithId(R.id.button_tracking).check(matches(matchesBackgroundColor(R.color.background_button_main_ok)));
     }
 
-    @Test
+    @Test  // TODO 1: fix test
     public void locTrackerStop() {
         appStateSpy.killProblemsAll();
         doReturn(true).when(appStateSpy).isGpsOn();
@@ -432,7 +431,7 @@ public class DialogsTest_AllDialogs extends InstrTestBase {
         viewWithId(R.id.button_tracking).check(matches(matchesBackgroundColor(R.color.background_button_main_alarm)));
     }
 
-    @Test
+    @Test  // TODO 1: fix test
     public void askEnableTracking() {
         ProblemArr problemArr = makeProblemArr(
                 PERMISSION_LOC_OFF,

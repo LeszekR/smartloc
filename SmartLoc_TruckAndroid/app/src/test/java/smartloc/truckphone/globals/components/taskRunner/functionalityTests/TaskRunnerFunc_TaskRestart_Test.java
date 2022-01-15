@@ -200,7 +200,7 @@ public class TaskRunnerFunc_TaskRestart_Test extends UnitTestBase_TaskRunner {
         nStartLoop += 4;
         verify(taskOwnerWithSuccess, times(nVoid4)).VOID_4_NREPS_3_RUNSETTER_action();
         verify(taskOwner, times(nVoid3)).VOID_3_NREPS_1_action();
-        // FIXME 0: fixt test - fails when run in whole package, passes when run separately
+        // FIXME 1: fixt test - fails when run in whole package, passes when run separately
         verify(engineVoid, times(nStartLoop)).startLoop(any(), anyLong());
         // ............
         joinWaitingThread(waitingThread_D);

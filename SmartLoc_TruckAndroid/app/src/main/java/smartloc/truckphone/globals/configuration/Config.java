@@ -39,10 +39,10 @@ public class Config {
     public final String SERVER_PHONE = "123456789";
 
 
-    public static final long ONE_SECOND = 1000;
-    public static final long ONE_MINUTE = ONE_SECOND * 60;
-    public static final long ONE_HOUR = ONE_MINUTE * 60;
-    public static final long ONE_DAY = ONE_HOUR * 24;
+    public final long ONE_SECOND = 1000;
+    public final long ONE_MINUTE = ONE_SECOND * 60;
+    public final long ONE_HOUR = ONE_MINUTE * 60;
+    public final long ONE_DAY = ONE_HOUR * 24;
 
 
     // TASK RUNNER

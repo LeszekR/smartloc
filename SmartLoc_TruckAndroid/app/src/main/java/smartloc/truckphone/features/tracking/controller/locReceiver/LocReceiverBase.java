@@ -43,39 +43,12 @@ abstract class LocReceiverBase implements LocationListener {
     @Setter private LocReceiver locReceiver;
 
     protected final String providerType;
-
-//    /**
-//     * ONLY CREATED FOR TESTS (replacing simple read of <tt>providerType</tt>)
-//     * <br><br>
-//     * Override this in Robolectric test implementation. Create <tt>roboTestProviderIndex</tt> there,
-//     * increment it in each call to <tt>stopTracking</tt> and add <tt>roboTestProviderIndex</tt> to
-//     * <tt>providerType</tt> in this method override to make the implementation get new
-//     * <tt>providerType</tt> after each call to Robolectric's <tt>ShadowLocationManager.removeUpdates()</tt>.
-//     * <br><br>
-//     * This provides workaround enabling repeated sequence of removeUpdates -> requestUpdates in Robolectric
-//     * ShadowLocationManager. Necessary since Robolectric after first removeUpdates(listener) never
-//     * allows to register the same listener again, because ShadowLocationManager.removedLocationListeners
-//     * is never cleared - any listener once put there is always removed again before simulateLocation.
-//     * <br><br>
-//     * HOW TO USE: increment <tt>testProviderIndex</tt> in {@link LocReceiverBase} test implementation
-//     * before each call to LocationManager.removeUpdates(). Then at next call to
-//     * LocationManager.requestLocationUpdates() this implementation will be recognized as new for
-//     * ShadowLocationManager and will be registered.
-//     * <br><br>
-//     * See implementation of {@link LocReceiverBase#startTracking(long)} here.
-//     * <br><br>
-//     */
-//    @NotNull
-//    public String getProvider() {
-//        return providerType;
-//    }
-
     @Getter private boolean isRunning = false;
     @Getter private long lastInterval = -1;
     @Nullable private Location lastLocation = null;
 
-    // TODO 0: probably get last location fusedLocationClient? read and decide: https://developer.android.com/training/location/retrieve-current
-    // TODO 0: probably use fusedLocationClient? read and decide:  https://developer.android.com/training/location/request-updates
+    // TODO 2: probably get last location fusedLocationClient? read and decide: https://developer.android.com/training/location/retrieve-current
+    // TODO 2: probably use fusedLocationClient? read and decide:  https://developer.android.com/training/location/request-updates
 
 
     // ABSTRACT
@@ -89,7 +62,6 @@ abstract class LocReceiverBase implements LocationListener {
 
 
     // CONSTRUCTOR
-    //==============================================================================================
     LocReceiverBase(
             @NonNull Main main,
             @NonNull Config config,

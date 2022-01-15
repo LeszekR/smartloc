@@ -51,8 +51,6 @@ import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUti
  */
 public class InstrTestLocationManager implements ILocationManagerWrapper {
 
-    // TODO 0: replace Timer with Handler in MainLoopEngine - like here
-
     private String TAG;
 
     private volatile Handler handler;
@@ -61,7 +59,7 @@ public class InstrTestLocationManager implements ILocationManagerWrapper {
     private volatile boolean hasRunnable = false;
     private volatile long interval = 66;
 
-    private volatile ArrayList<LocationListener> listenerArr = new ArrayList<>();
+    private final ArrayList<LocationListener> listenerArr = new ArrayList<>();
     private volatile ConcurrentLinkedQueue<Location> locationQueue = null;
 
     public final double mockLat = 52.0;

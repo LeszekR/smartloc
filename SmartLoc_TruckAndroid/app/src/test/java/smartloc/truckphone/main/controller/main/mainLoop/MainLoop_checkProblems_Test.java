@@ -12,7 +12,7 @@ import smartloc.truckphone.toolsForUnitTests.unitTestUtils.EUnitTestException;
 @FixMethodOrder(MethodSorters.NAME_ASCENDING)
 public class MainLoop_checkProblems_Test {
 
-    // TODO 0: implement tests
+    // TODO 1: implement tests
 
     private final String TAG = getClass().getSimpleName() + "@" + this.hashCode();
 
@@ -25,29 +25,25 @@ public class MainLoop_checkProblems_Test {
     }
 
 
-    // CHECK PROBLEMS
-    // ==============================================================================================
-    @Test
+    /** CHECK PROBLEMS */
+    @Test  // TODO 1: make test
     public void n30_checkProblems_forLocTracker__whenProblemsExist__returnsTheProblems() {
         // check each problem from LocTracker checklist
         throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
     }
 
-
-    @Test
+    @Test  // TODO 1: make test
     public void n32_checkProblems_forLocTracker__whenNoProblems__returnsEmptyList() {
         throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
     }
 
-
-    @Test
+    @Test  // TODO 1: make test
     public void n34_checkProblems_forMainLoop__whenProblemsExist__returnsTheProblems() {
         // check each problem from MainLoop checklist
         throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
     }
 
-
-    @Test
+    @Test  // TODO 1: make test
     public void n36_checkProblems_forMainLoop__whenNoProblems__returnsEmptyList() {
         throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
     }

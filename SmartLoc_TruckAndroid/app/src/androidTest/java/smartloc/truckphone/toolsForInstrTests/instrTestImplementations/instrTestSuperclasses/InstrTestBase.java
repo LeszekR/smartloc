@@ -24,6 +24,7 @@ import smartloc.truckphone.main.model.MainStorage;
 import smartloc.truckphone.main.model.ReqsStorage;
 import smartloc.truckphone.main.view.ActvMain;
 import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestAppState;
+import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestConfig;
 import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestMain;
 import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestMainLoop;
 import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestProblemFixer;
@@ -37,6 +38,7 @@ public class InstrTestBase {
     protected final String TAG = getClass().getSimpleName();
 
     protected AppGraph appGraph;
+    protected InstrTestConfig config;
     protected InstrTestMain mainSpy;
     protected InstrTestAppState appStateSpy;
     protected UtilsTime utilsTimeSpy;
@@ -48,7 +50,6 @@ public class InstrTestBase {
     protected LocActivator locActivatorSpy;
     protected LocTracker locTrackerSpy;
     protected InstrTestMainLoop mainLoopSpy;
-    //    protected MainLoop mainLoopSpy;
     protected Reminders remindersSpy;
 
     protected MainStorage mainStorage;
@@ -93,9 +94,9 @@ public class InstrTestBase {
         disableAnimationsOnEmulator();
         appGraph = ((InstrTestMain) Main.getMainContext()).appGraph;
 
+        config = (InstrTestConfig) appGraph.config();
         mainSpy = (InstrTestMain) appGraph.main();
         mainLoopSpy = (InstrTestMainLoop) appGraph.mainLoop();
-//        mainLoopSpy = appGraph.mainLoop();
         appStateSpy = (InstrTestAppState) appGraph.appState();
         utilsTimeSpy = appGraph.utilsTime();
         problemFixerSpy = (InstrTestProblemFixer) appGraph.problemFixer();

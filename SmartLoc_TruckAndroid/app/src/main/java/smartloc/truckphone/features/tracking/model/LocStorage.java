@@ -75,17 +75,6 @@ public class LocStorage extends TaskRunnerStorage {
         return readBool(ELocStorage.FAST_LOCATING_FREQUENCY, false);
     }
 
-//    public void setTimeoutWaitFreshLoc(long time) {
-//        commitLong(ELocStorage.TIMEOUT_WAIT_FOR_FRESH_LOCATION, time);
-//    }
-//
-//    public long getTimeoutWaitFreshLoc() {
-//        return readLong(ELocStorage.TIMEOUT_WAIT_FOR_FRESH_LOCATION, 0);
-//    }
-
-
-    /** PACKETS WAITING ROOM */
-    // ==============================================================================================
     public synchronized void addPacketToWaitingRoom(PacketToServer packet) {
         Set<PacketToServer> packetSet = getPacketsWaitingForPosition();
         if (packetSet.contains(packet)) return;
@@ -101,23 +90,12 @@ public class LocStorage extends TaskRunnerStorage {
         packetsWaitingSet.set(new HashSet<>());
     }
 
-
-    /** OLD IMPLEMENTATION - REMOVE? REPLACE? LEAVE? */
-    // TODO 9: replace after refactoring with new app flow ********************************************
-    @Nullable
-    public Date getTrackingAutoActivateDate() {
-        long value = readLong(ELocStorage.TRACKING_AUTO_ACTIVATE_TIME, 0);
-        return value != Long.MIN_VALUE ? new Date(value) : null;
+    public long getTrackingAutoActivateDate() {
+        return readLong(ELocStorage.TRACKING_AUTO_ACTIVATE_TIME, 0);
     }
 
     public void setTrackingAutoActivateDate(@Nullable Date date) {
-        long value = date != null ? date.getTime() : Long.MIN_VALUE;
+        long value = date == null ? 0 : date.getTime();
         commitLong(ELocStorage.TRACKING_AUTO_ACTIVATE_TIME, value);
     }
-
-    public void setTrackingAutoDeactivatorDate(@Nullable Date date) {
-        long value = date != null ? date.getTime() : Long.MIN_VALUE;
-        commitLong(ELocStorage.TRACKING_AUTO_ACTIVATE_TIME, value);
-    }
-    // **********************************************************************************************
 }

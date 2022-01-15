@@ -27,7 +27,6 @@ import smartloc.truckphone.netGsmComm.model.packet.PacketToServerUtil;
 import smartloc.truckphone.netGsmComm.model.packetToServerHandlers.PacketToServerHandlerBox;
 import smartloc.truckphone.test_helpers.waiting_counters.WaitingThread;
 import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestModules.InstrTestDependenciesSetter;
-import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestConfig;
 import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestLocTracker;
 import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestLocationManager;
 import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestMainLoop;
@@ -69,7 +68,6 @@ public class InstrTestBase_LocTracker extends InstrTestBase {
     protected ILocationManagerWrapper locationManagerSpy;
     protected InstrTestLocationManager instrTestLocationManagerSpy;
 
-    protected InstrTestConfig config;
     protected LocReceiver locReceiverSpy;
     protected InstrTestLocTracker locTrackerSpy;
     protected InstrTestMainLoopEngine mainLoopEngineSpy;
@@ -110,7 +108,6 @@ public class InstrTestBase_LocTracker extends InstrTestBase {
         locationManagerSpy = appGraph.locationManager();
         instrTestLocationManagerSpy = InstrTestLocationManager.getSpyInstance();
 
-        config = (InstrTestConfig) appGraph.config();
         mainLoopEngineSpy = (InstrTestMainLoopEngine) appGraph.mainLoopEngine();
         mainLoopSpy = (InstrTestMainLoop) appGraph.mainLoop();
         locTrackerSpy = (InstrTestLocTracker) appGraph.locTracker();
@@ -187,7 +184,7 @@ public class InstrTestBase_LocTracker extends InstrTestBase {
                 config, utilsTimeSpy, appStateSpy, locStorage, locReceiverSpy, positionFactory,
                 schedulerMailboxSpy, waitingRoomSpy, infoSpy));
 
-        locActivatorSpy = new LocActivator(appStateSpy, utilsTimeSpy, locTrackerSpy, eventReportSpy, locStorage, infoSpy);
+        locActivatorSpy = new LocActivator(config, appStateSpy, utilsTimeSpy, locTrackerSpy, eventReportSpy, locStorage, infoSpy);
 
         Util util = new Util(mainSpy);
         mainLoopEngineSpy = new InstrTestMainLoopEngine(config);

@@ -329,66 +329,66 @@ public class Main extends Application implements Application.ActivityLifecycleCa
 
     // PERMISSIONS, RODO, GPS_LOCATOR, GOOGLE
     //==============================================================================================
-    private boolean waitPermisRodoPhoneGoogle() {
-
-        BaseActivity activity = BaseActivity.getCurrentActivity();
-
-        // PERMISSIONS
-        // If Android hasn't killed all our activityComponents to reclaim resources - check permissions.
-        if (activity != null)
-            checkAndAskPermissions(activity);
-
-
-        // If all our activityComponents are dead or if permissions are still being checked in parallel thread
-        // we will assume the last state of permissions as valid for the time being.
-        // (checkAndAskPermissions() called above runs on separate thread.)
-        if (!permissionsGranted) {
-            locActivator.disableTracking();
-            return true;
-        }
-
-        // RODO
-        if (!appState.isRodoAccepted()) {
-            locActivator.disableTracking();
-            info.infAskRodo();
-            return true;
-        }
-
-        // CHECK IF GPS IS TURNED OFF
-        if (!appState.isGpsOn()) {
-            if (appState.isAppVisible())
-                info.askLocTrackerStart();
-            return true;
-        }
-
-        // PHONE NO
-        if (reqsStorage.getPhoneNo() == null) {
-            info.askPhone();
-            return true;
-        }
-
-//        // PHONE GPS -> TRACKING
-//        if (appState.isTrackingOn()) {
-//            if (appState.isGpsOn())
-////            if (Main.getInstance().getLocTracker().isGpsOn())
-//                locActivator.enableTracking();
-//            else {
-//                locActivator.disableTracking();
-//                if (activity != null)
-//                    Dialogs.askTurnOnGps(activity);
-//            }
+//    private boolean waitPermisRodoPhoneGoogle() {
+//
+//        BaseActivity activity = BaseActivity.getCurrentActivity();
+//
+//        // PERMISSIONS
+//        // If Android hasn't killed all our activityComponents to reclaim resources - check permissions.
+//        if (activity != null)
+//            checkAndAskPermissions(activity);
+//
+//
+//        // If all our activityComponents are dead or if permissions are still being checked in parallel thread
+//        // we will assume the last state of permissions as valid for the time being.
+//        // (checkAndAskPermissions() called above runs on separate thread.)
+//        if (!permissionsGranted) {
+//            locActivator.disableTracking();
+//            return true;
 //        }
-
-        // In the absence of net this stops instrumented test classes from finish - the app tries
-        // for 1 min to get Firebase token
-//        // FIREBASE
-//        if (!appState.isGoogleOn())
-//            provideGooglePlayServices(activity);
-
-
-        // All ok - do not wait any longer
-        return false;
-    }
+//
+//        // RODO
+//        if (!appState.isRodoAccepted()) {
+//            locActivator.disableTracking();
+//            info.infAskRodo();
+//            return true;
+//        }
+//
+//        // CHECK IF GPS IS TURNED OFF
+//        if (!appState.isGpsOn()) {
+//            if (appState.isAppVisible())
+//                info.askLocTrackerStart();
+//            return true;
+//        }
+//
+//        // PHONE NO
+//        if (reqsStorage.getPhoneNo() == null) {
+//            info.askPhone();
+//            return true;
+//        }
+//
+////        // PHONE GPS -> TRACKING
+////        if (appState.isTrackingOn()) {
+////            if (appState.isGpsOn())
+//////            if (Main.getInstance().getLocTracker().isGpsOn())
+////                locActivator.enableTracking();
+////            else {
+////                locActivator.disableTracking();
+////                if (activity != null)
+////                    Dialogs.askTurnOnGps(activity);
+////            }
+////        }
+//
+//        // In the absence of net this stops instrumented test classes from finish - the app tries
+//        // for 1 min to get Firebase token
+////        // FIREBASE
+////        if (!appState.isGoogleOn())
+////            provideGooglePlayServices(activity);
+//
+//
+//        // All ok - do not wait any longer
+//        return false;
+//    }
 
     private void checkAndAskPermissions(Activity activity) {
 

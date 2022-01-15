@@ -50,8 +50,6 @@ import static smartloc.truckphone.toolsForUnitTests.unitTestUtils.UnitTestUtils.
  */
 public class UnitTestLocationManager implements ILocationManagerWrapper {
 
-    // TODO 0: replace Timer with Handler in MainLoopEngine - like here
-
     private String TAG;
 
     private volatile Handler handler;

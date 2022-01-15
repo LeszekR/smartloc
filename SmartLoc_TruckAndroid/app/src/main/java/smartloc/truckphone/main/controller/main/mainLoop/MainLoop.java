@@ -168,7 +168,7 @@ public class MainLoop extends TaskRunner<Void> {
                 config.INTERVAL_AUTOSTART_TRACKING,
                 null,
                 null,
-                this::autostartTracking,
+                this::autoStartTracking,
                 false);
 
         addSingleRunTask(
@@ -408,8 +408,8 @@ public class MainLoop extends TaskRunner<Void> {
         locTracker.startTaskLoop(trackProblems);
     }
 
-    protected void autostartTracking() {
-        // TODO 1: implement method or restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "autostartTracking", TAG);
+    protected void autoStartTracking() {
+        locActivator.tryActivateTracking();
     }
 
     protected void slowDownTracking() {

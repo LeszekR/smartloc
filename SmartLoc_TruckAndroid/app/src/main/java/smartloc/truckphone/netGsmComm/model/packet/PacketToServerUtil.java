@@ -162,8 +162,8 @@ public class PacketToServerUtil {
 
 
     /**
-     * Absorbs payload of <tt>Packet</tt> containing just one string into another packet of the same
-     * type. The destination <tt>Packet</tt> now contains
+     * Absorbs payload of {@link PacketToServer} containing just one string into another packet of the same
+     * type. The destination <tt>PacketToServer</tt> now contains
      * <ul>
      *     <li>packet id-symbol</li>
      *     <li>original <tt>Position's</tt> timestamp-longitude-lattitude-payload</li>
@@ -178,7 +178,7 @@ public class PacketToServerUtil {
      * @return <tt>true</tt> - <tt>otherPacket</tt> has been absorbed, <tt>false</tt> - <tt>otherPacket</tt>
      * has not been absorbed
      */
-    public boolean absorbOneStringPacket(@NonNull Packet packet, @NonNull Packet otherPacket) {
+    public boolean absorbOneStringPacket(@NonNull PacketToServer packet, @NonNull PacketToServer otherPacket) {
         List<String> vars = packet.getVars();
         List<String> otherPacketVars = otherPacket.getVars();
 
@@ -188,7 +188,7 @@ public class PacketToServerUtil {
         for (int i = 3; i < otherPacketVars.size(); i++)
             vars.add(otherPacketVars.get(i)); // payload
 
-        // TODO 0: make sure this line is correct - was absent in original code in PacketToServer_Handler...S
+        // TODO 1: make sure this line is correct - was absent in original code in PacketToServer_Handler...S
         //  from where the whole method has been moved here - test whether modified List of packets
         //  is saved in ShredPreferences
         sendStorage.getPacketsToSend().remove(otherPacket);

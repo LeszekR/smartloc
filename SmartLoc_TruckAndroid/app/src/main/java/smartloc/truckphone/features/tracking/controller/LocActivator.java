@@ -46,6 +46,7 @@ public class LocActivator {
 
     private static final int REQUEST_CODE_ASK_GPS = 999;
 
+    private final Config config;
     private final AppState appState;
     private final UtilsTime utilsTime;
     private final LocTracker locTracker;
@@ -58,6 +59,7 @@ public class LocActivator {
 
 
     public LocActivator(
+            @NonNull Config config, 
             @NonNull AppState appState,
             @NonNull UtilsTime utilsTime,
             @NonNull LocTracker locTracker,
@@ -65,6 +67,7 @@ public class LocActivator {
             @NonNull LocStorage locStorage,
             @NonNull Info info) {
 
+        this.config = config;
         this.appState = appState;
         this.utilsTime = utilsTime;
         this.locTracker = locTracker;
@@ -74,8 +77,6 @@ public class LocActivator {
     }
 
 
-    // PUBLIC
-    //==============================================================================================
     public void enableTracking(ProblemArr problems) {
         if (problems == null)
             problems = appState.checkForTracking();
@@ -122,26 +123,18 @@ public class LocActivator {
         Date activateDate = new Date();
 
         activateDate.setTime(utilsTime.nowMillis()
-                + days * Config.ONE_DAY
-                + hours * Config.ONE_HOUR
-                + minutes * Config.ONE_MINUTE
+                + days * config.ONE_DAY
+                + hours * config.ONE_HOUR
+                + minutes * config.ONE_MINUTE
         );
 
         locStorage.setTrackingAutoActivateDate(activateDate);
     }
 
-//    public void deactivateAfter(int hours, int minutes) {
-//        Date activateDate = new Date();
-//
-//        activateDate.setTime(activateDate.getTime()
-//                + days * 24 * 60 * 60 * 1000
-//            + hours * 60 * 60 * 1000
-//            + minutes * 60 * 1000
-//            );
-//
-//        // TODO 9: make it WORK - now only temp mock/fix/totally untested, necessary for LocTrackerStop Dialog
-//        locStorage.setTrackingAutoDeactivatorDate(activateDate);
-//    }
+    public void tryActivateTracking() {
+        if (locStorage.getTrackingAutoActivateDate() <= utilsTime.nowMillis())
+            enableTracking(null);
+    }
 
     /**
      * Disables this tracking auto-activation while the user chooses new tracking auto-startTracking time.
@@ -150,41 +143,17 @@ public class LocActivator {
         locStorage.setTrackingAutoActivateDate(null);
     }
 
-
-    // PRIVATE
-    //==============================================================================================
-//    // Adds status bar icon
-//    private void addTrackingStatusBarIcon() {
-//
-//        NotificationCompat.Builder mBuilder = new NotificationCompat.Builder(main)
-//                .setSmallIcon(android.R.drawable.stat_notify_sync_noanim)
-//                .setContentTitle(main.getString(R.string.app_name));
-//        Intent resultIntent = new Intent(main, main.getClass());
-//        PendingIntent resultPendingIntent = PendingIntent.getActivity(
-//                main,
-//                0,
-//                resultIntent,
-//                PendingIntent.FLAG_UPDATE_CURRENT);
-//        mBuilder.setContentIntent(resultPendingIntent);
-//        Notification notification = mBuilder.build();
-//        notification.flags |= Notification.FLAG_NO_CLEAR | Notification.FLAG_ONGOING_EVENT;
-//        NotificationManager mNotifyMgr = (NotificationManager) main.getSystemService(Context.NOTIFICATION_SERVICE);
-//        mNotifyMgr.notify(NOTIFICATION_ID, notification);
-//    }
-
-
-    // Sources:
-    // https://stackoverflow.com/questions/4721449/how-can-i-enable-or-disable-the-gps-programmatically-on-android
-    // https://www.youtube.com/watch?v=iz0mnhhcthg
-    // https://developers.google.com/android/reference/com/google/android/gms/location/LocationRequest
-    // https://stackoverflow.com/questions/31235564/locationsettingsrequest-dialog-to-enable-gps-onactivityresult-skipped
-    // https://developers.google.com/android/reference/com/google/android/gms/location/SettingsApi
-    // https://developers.google.com/android/reference/com/google/android/gms/location/LocationSettingsRequest.Builder
-    // https://developers.google.com/android/reference/com/google/android/gms/location/LocationSettingsResult#getLocationSettingsStates()
-
-
     /**
      * If devices GPS is off will show dialog where the user can turn it on immediately
+     * <br><br>
+     * Sources:
+     * <br>https: *stackoverflow.com/questions/4721449/how-can-i-enable-or-disable-the-gps-programmatically-on-android
+     * <br>https: *www.youtube.com/watch?v=iz0mnhhcthg
+     * <br>https: *developers.google.com/android/reference/com/google/android/gms/location/LocationRequest
+     * <br>https: *stackoverflow.com/questions/31235564/locationsettingsrequest-dialog-to-enable-gps-onactivityresult-skipped
+     * <br>https: *developers.google.com/android/reference/com/google/android/gms/location/SettingsApi
+     * <br>https: *developers.google.com/android/reference/com/google/android/gms/location/LocationSettingsRequest.Builder
+     * <br>https: *developers.google.com/android/reference/com/google/android/gms/location/LocationSettingsResult#getLocationSettingsStates()
      */
     public void askGpsOn() {
         final LocationRequest locationRequest = LocationRequest.create();
@@ -201,7 +170,7 @@ public class LocActivator {
 
         final Task<LocationSettingsResponse> task = client.checkLocationSettings(request);
 
-        // TODO 3: test this:
+        // TODO 0: test this:
         //  - toggle GPS changes color of ActvMain toggle-tracking button
         //  - with some dialog in dialogQueue the dialog is shown immediately after askGpsOn dialog
         task.addOnSuccessListener(
@@ -216,8 +185,8 @@ public class LocActivator {
             if (e instanceof ResolvableApiException) {
                 // GPS is off, but this can be fixed by showing the user a dialog.
                 try {
-                    // Show the dialog by calling startResolutionForResult(),
-                    // and check the result in onActivityResult().
+                    // Show the dialog by calling startResolutionForResult() and check the result
+                    // in onActivityResult().
                     ((ResolvableApiException) e).startResolutionForResult(actvMain, REQUEST_CODE_ASK_GPS);
                 } catch (IntentSender.SendIntentException sendEx) {
                     // Ignore the error.
@@ -227,6 +196,8 @@ public class LocActivator {
     }
 
     /**
+     * Part of solution showing "enable GPS" Google dialog to the user.
+     * <br>
      * Only to be called in {@link ActvMain#onActivityResult(int, int, android.content.Intent)}
      */
     public void onGpsRequestResult(int requestCode, int resultCode, @Nullable Intent data) {

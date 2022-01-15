@@ -17,7 +17,7 @@ import static org.junit.Assert.assertTrue;
 
 public class SchedulerPositionedWaitingRoomTest extends UnitTestBaseRobo_Schedulers {
 
-    // TODO 0: finish the tests
+    // TODO 1: finish the tests
 
     /**
      * SUCCESS CHECKER
@@ -38,17 +38,17 @@ public class SchedulerPositionedWaitingRoomTest extends UnitTestBaseRobo_Schedul
     /**
      * ADD PACKETS
      */
-    @Test  // TODO 0: make test
+    @Test  // TODO 1: make test
     public void wt01_addPacket() {
         throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
     }
 
-    @Test  // TODO 0: make test
+    @Test  // TODO 1: make test
     public void wt02_with_positionRequestPacket_waiting__neverAddsAnother() {
         throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
     }
 
-    @Test  // TODO 0: make test
+    @Test  // TODO 1: make test
     public void isEmpty() {
         throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
     }
@@ -57,12 +57,12 @@ public class SchedulerPositionedWaitingRoomTest extends UnitTestBaseRobo_Schedul
     /**
      * RELEASE PACKETS
      */
-    @Test  // TODO 0: make test
+    @Test  // TODO 1: make test
     public void wt03_with_freshLocation__releases_allPackets_withTheLocation() {
         throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
     }
 
-    @Test  // TODO 0: make test
+    @Test  // TODO 1: make test
     public void wt04_with_nullLocation__releases_nonPositionRequestPackets_withTimestampNoCoords() {
         throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
     }
@@ -73,7 +73,7 @@ public class SchedulerPositionedWaitingRoomTest extends UnitTestBaseRobo_Schedul
         throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
     }
 
-    @Test  // TODO 0: make test
+    @Test  // TODO 1: make test
     public void wt06_duringReleasingPackets__whenNewPacketIsAddedAsynchronously__itIsSentWithTheSameLocation_immediately() {
         throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
     }
@@ -82,12 +82,12 @@ public class SchedulerPositionedWaitingRoomTest extends UnitTestBaseRobo_Schedul
     /**
      * RELEASE AFTER APP KILLED AND RESTORED
      */
-    @Test  // TODO 0: make test
+    @Test  // TODO 1: make test
     public void wt07_with_appJustKilled__releases__allWithReceivedLocation() {
         throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
     }
 
-    @Test  // TODO 0: make test
+    @Test  // TODO 1: make test
     public void wt08_with_appLongKilled__releases__positionRequestWithReceivedLocation_othersWithNullLocation() {
         throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
     }

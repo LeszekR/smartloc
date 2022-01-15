@@ -40,7 +40,7 @@ public class DialogsTest_AllDialogs_UiAuto extends InstrTestBaseUiAuto {
         launchApp();
     }
 
-    @Test
+    @Test  // TODO 1: fix test
     public void whenComingFromBack__showPendingDialogs() throws RemoteException, UiObjectNotFoundException {
         appStateSpy.prepProblems(makeProblemArr(
                 GOOGLE_MISSING,
@@ -94,7 +94,7 @@ public class DialogsTest_AllDialogs_UiAuto extends InstrTestBaseUiAuto {
     // app has been KILLED.
     // The below test is only done manually - via ActvDebug button. So far no way to test it
     // automatically since test framework crashes whey app is killed during test.
-    @Test
+    @Test  // TODO 1: fix test
     public void whenComingFromBack__showDialogs_scheduledInBack() throws UiObjectNotFoundException {
         appStateSpy.prepProblems(makeProblemArr(
                 NETWORK_LONG_OFF,

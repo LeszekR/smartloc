@@ -9,8 +9,8 @@ import java.util.Locale;
 
 public class UtilsTime {
 
-//    @Inject
-    public UtilsTime() {
+    public Date nowDate(){
+        return new Date(nowMillis());
     }
 
     public long nowMillis() {

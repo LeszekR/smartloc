@@ -173,13 +173,14 @@ public class AppModule {
     @Singleton
     @Provides
     protected LocActivator provideLocActivator(
+            @NonNull Config config,
             @NonNull AppState appState,
             @NonNull UtilsTime utilsTime,
             @NonNull LocTracker locTracker,
             @NonNull EventReport eventReport,
             @NonNull LocStorage locStorage,
             @NonNull Info info) {
-        return new LocActivator(appState, utilsTime, locTracker, eventReport, locStorage, info);
+        return new LocActivator(config, appState, utilsTime, locTracker, eventReport, locStorage, info);
     }
 
     @Singleton
