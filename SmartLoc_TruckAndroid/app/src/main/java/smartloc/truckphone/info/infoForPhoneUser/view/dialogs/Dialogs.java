@@ -4,6 +4,7 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.concurrent.Callable;
 
 import javax.inject.Singleton;
 
@@ -15,9 +16,11 @@ import smartloc.truckphone.R;
 import smartloc.truckphone.exceptions.EProdException;
 import smartloc.truckphone.exceptions.MException;
 import smartloc.truckphone.info.infoForPhoneUser.controller.Info;
+import smartloc.truckphone.info.infoForPhoneUser.controller.Reminders;
 import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.truckphone.main.controller.main.AppState;
 import smartloc.truckphone.main.model.ReqsStorage;
+import smartloc.truckphone.testTools.MyLog;
 
 import static smartloc.truckphone.globals.utils.UtilStatic.isStringNumeric;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.GOOGLE_MISSING;
@@ -39,8 +42,14 @@ import static smartloc.truckphone.info.infoForPhoneUser.view.dialogs.DialogFrag_
 
 /**
  * Central hub for showing all dialogs in the app.
- * <br>Must ONLY be used by {@link Info} which is central hub for all UI elements other than
- * <tt>Activities</tt> providing communication with the user.
+ * <br>Must ONLY be used by
+ *
+ * <ul>
+ *     <li>{@link Info} which is central hub for all UI elements other than <tt>Activities</tt>
+ *     providing communication with the user,</li>
+ *     <li>{@link Reminders} whose purpose contains direct control over showing reminders dialog
+ *     and which is part of <tt>smartloc.truckphone.info.infoForPhoneUser</tt> package where
+ *     {@link Info} resides.</li>
  * <br><br>
  * Rules of showing dialogs:
  * <ul>
@@ -81,24 +90,37 @@ import static smartloc.truckphone.info.infoForPhoneUser.view.dialogs.DialogFrag_
 @Singleton
 public class Dialogs {
 
-    private final String TAG = getClass().getSimpleName();
+    private final String TAG = getClass().getSimpleName() + "@" + this.hashCode();
 
     private final AppState appState;
     private final ReqsStorage reqsStorage;
 
-    private final DialogQueue dialogQueue = new DialogQueue();
+    /**
+     * Only protected for tests
+     */
+    protected final DialogQueue dialogQueue = new DialogQueue();
 
-    @Setter @Getter private DialogFragBase dialogShowingNow;
+    @Setter
+    @Getter
+    private DialogFragBase dialogShowingNow;
     private String dialogClass;
     private Integer messageFixProblemsId;
     private Integer messageAllFixedId;
 
-    // TODO 3: dodać notę prawną? oraz PrivacyPolicy? do przeczytania w telefonie - uzupełnią RODO
-    //  (notuję byle gdzie, żeby nie zapomnieć - to nie ma związku z Dialogs)
+    // TODO 1: Wątki
+    //        -	główny (dialogi)
+    //        -	serwis
+    //        -	TimerTask
+    //  - czy można wywołać dialog z wątku innego niż główny
+    //  - Dialogs = observer
+    //  - klasy wywołujące = Observables
+    //  - Dialogs dostaje hadler do wątków gdzie są wywoływane?
+    //  - lub Dialogs pracuje w wątku background i tylko wywołuje okna dialogowe w wątku głównym -
+    //    sprawdzić czy w takich przypadku wątki obsługuje  programista czy OS po prostu wyświetla
+    //    wątku głównym
 
-    // TODO - poprawić wywołanie dialogu gdy app wraca z back
-    //  - przypadek gdy wraca z dialogiem na top: nie wywoływać showNextDialog
-    //  - przypadek gdy wraca bez dialogu : wywołać
+    // TODO 9: dodać notę prawną? oraz PrivacyPolicy? do przeczytania w telefonie - uzupełnią RODO
+    //  (notuję byle gdzie, żeby nie zapomnieć - to nie ma związku z Dialogs)
 
 
     public Dialogs(@NonNull AppState appState,
@@ -118,24 +140,30 @@ public class Dialogs {
     /**
      * Middle-stop between the call <tt>showFragment()</tt> and actual showing the dialog. This method
      * guards multithreaded access to <tt>Dialogs</tt> queueing dialog requests and showing
-     * them one-after-another in FIFO.
+     * them one-after-one in FIFO.
      *
      * @param dialogId DialogFragBase implementation to be shown
      */
     private void scheduleDialog(boolean showImmediately, @NotNull String dialogId) {
-        if (noDialogOnTop() && appState.isAppVisible()) {
+        if (dlgNoDialogOnTop() && appState.isAppVisible()) {
             // 1. If the app is not on top now then dialog.showDialogById() will return with no action.
-            // 2. Later, when the app comes back from background to top then Main it will trigger Dialogs.showRestoredDialog().
+            // 2. Later, when the app comes back from background to top then Main it will trigger Dialogs.dlgShowRestoredDialog().
             showDialogById(dialogId);
 
-        } else if (showImmediately) {
+        }
+        // This will put the dialog at the very front of the dialogQueue because another dialog is
+        // showing at the moment. Dialog at the front of the dialogQueue will be shown immediately
+        // as next the moment the dialog currently visible on screen is dismissed.
+        else if (showImmediately) {
             ArrayDeque<String> deque = new ArrayDeque<>(dialogQueue);
             dialogQueue.clear();
             dialogQueue.add(dialogId);
             dialogQueue.addAll(deque);
             storeDialogQueue();
 
-        } else {
+        }
+        // This will put the dialog at the end of the dialogQueue
+        else {
             dialogQueue.add(dialogId);
             storeDialogQueue();
         }
@@ -184,7 +212,7 @@ public class Dialogs {
      *     will show no dialog at all.</li>
      * </ul>
      */
-    public void showRestoredDialog() {
+    public void dlgShowRestoredDialog() {
         final String storedDialogId = reqsStorage.getDialogId();
 
         if (storedDialogId != null)
@@ -193,7 +221,10 @@ public class Dialogs {
             showNextDialog();
     }
 
-    private void showDialogById(@NotNull String dialogId) {
+    /**
+     * <tt>protected</tt> only for test implementation : test.smartloc.truckphone.testImplementations.SpyDialogs
+     */
+    protected void showDialogById(@NotNull String dialogId) {
 
         // This must NOT be moved in createDialog() because it sets the dialogs params which
         // in case of killing and restoring the app by Android OS will be serialized and
@@ -217,7 +248,7 @@ public class Dialogs {
         dialog.showDialog();
     }
 
-    public void saveCurrentDialog(@Nullable String dialogId, @Nullable  DialogFragBase dialog) {
+    public void saveCurrentDialog(@Nullable String dialogId, @Nullable DialogFragBase dialog) {
         reqsStorage.setDialogId(dialogId);
         dialogShowingNow = dialog;
     }
@@ -236,7 +267,7 @@ public class Dialogs {
         dialogQueue.removeAll(brothers);
     }
 
-    public boolean noDialogOnTop() {
+    public boolean dlgNoDialogOnTop() {
         return dialogShowingNow == null;
     }
 
@@ -304,9 +335,9 @@ public class Dialogs {
             dialogP.setMessageFixProblemsId(messageFixProblemsId);
             dialogP.setMessageAllFixedId(messageAllFixedId);
 
-            if (messageFixProblemsId == R.string.dialog_reminders) {
+            if (messageFixProblemsId == R.string.dialog_reminders_with_problems) {
                 dialogP.setParentDialogCall(this::repeatReminders);
-                dialogP.setCheckProblemArrCall(appState::checkRequirementsBase);
+                dialogP.setCheckProblemArrCall(appState::checkForReminders);
 
             } else if (messageFixProblemsId == R.string.dialog_problems_network) {
                 dialogP.setParentDialogCall(this::repeatAskEnableNetwork);
@@ -323,6 +354,10 @@ public class Dialogs {
             } else if (messageFixProblemsId == R.string.dialog_problems_auth) {
                 dialogP.setParentDialogCall(this::repeatAskEnableAuth);
                 dialogP.setCheckProblemArrCall(appState::checkForAuth);
+
+            } else if (messageFixProblemsId == R.string.dialog_problems_sender_with_problems) {
+                dialogP.setParentDialogCall(this::repeatAskEnableSending);
+                dialogP.setCheckProblemArrCall(appState::checkForSending);
             }
         }
 
@@ -330,10 +365,12 @@ public class Dialogs {
         else if (dialogClass.equals(DialogFrag_Problems_EnableTracking.class.getName())) {
             ((DialogFrag_Problems_EnableTracking) dialog).setMessageFixProblemsId(messageFixProblemsId);
             ((DialogFrag_Problems_EnableTracking) dialog).setMessageAllFixedId(messageAllFixedId);
+        }
 
-
-        } /*else
-            throw MException.get(EProdException.DIALOG_UNKNOWN_INJECTION, dialogClass);*/
+        // EXCLUDE CLASSES INHERITING AFTER DialogFrag_Problems BUT NOT NEEDING ANY INJECTION
+        // THROW IF NOT ONE OF THEM
+        else if (!dialogClass.equals(DialogFrag_Problems_ServerStatus.class.getName()))
+            throw MException.get(EProdException.DIALOG_UNKNOWN_INJECTION, dialogClass);
     }
 
     /**
@@ -343,11 +380,9 @@ public class Dialogs {
      *     {@link DialogFrag_Problem_SingleFix}, will ask for fixing {@link EProblem} passed here
      *     right away,</li>
      *     <li>with some delay - when the <tt>dialogQueue</tt> is not empty; in such a case
-     *     <tt>{@link DialogFrag_Problem_SingleFix#checkBeforeShow}=true</tt> will be passed here ,
      *     <tt>DialogFrag_Problem_SingleFix</tt> will check if the problem still persists before
-     *     asking the user for fixing it, and will not show if the problem has been fixed by then.</li>.
+     *     asking the user for fixing it, and will not show if the problem has been fixed by then.</li>
      * </ul>
-     *
      * @see DialogFrag_Problem_SingleFix#DialogFrag_Problem_SingleFix()
      */
     private void scheduleProblemSingleFix(@NotNull EProblem problem) {
@@ -355,7 +390,10 @@ public class Dialogs {
     }
 
     /**
-     * Can be called by <tt>Dialogs</tt> :
+     * Before use you must add case in {@link Dialogs#inject(DialogFragBase)} here - for the
+     * Problems-dialog to set its problem-checking <tt>Callable</tt> in {@link DialogFrag_Problems#setCheckProblemArrCall(Callable)}
+     * <br><br>
+     * Showing a dialog here can be called by <tt>Dialogs</tt> :
      * <ul>
      *     <li>immediately - when <tt>dialogQueue</tt> is empty; in such a case
      *     {@link DialogFrag_Problems}, will show not-null {@link EProblem} list
@@ -384,7 +422,7 @@ public class Dialogs {
      * INFO DIALOGS
      */
     // =============================================================================================
-    public synchronized void cantCopyFromUnreadOrd() {
+    public synchronized void dlgCantCopyFromUnreadOrd() {
         scheduleDialog(true, brothersId_InfoMessage(R.string.dialog_info_cant_copy_unread_order));
     }
 
@@ -392,7 +430,7 @@ public class Dialogs {
         scheduleDialog(true, brothersId_InfoMessage(R.string.dialog_info_zero_curr_orders));
     }
 
-    public synchronized void showAuthProgres() {
+    public synchronized void dlgShowAuthProgres() {
         scheduleDialog(false, brothersId_ProgressAuth());
     }
 
@@ -401,11 +439,11 @@ public class Dialogs {
      * TRACKING DIALOGS
      */
     // =============================================================================================
-    public synchronized void locTrackerStart() {
+    public synchronized void dlgLocTrackerStart() {
         scheduleDialog(true, brothersId_LocTrackerStart());
     }
 
-    public synchronized void locTrackerStop() {
+    public synchronized void dlgLocTrackerStop() {
         scheduleDialog(true, brothersId_LocTrackerStop());
     }
 
@@ -423,10 +461,11 @@ public class Dialogs {
     }
 
     private void scheduleReminders(boolean showFirst) {
+        MyLog.v(TAG, "::::>> scheduleReminders()");
         scheduleProblemMultiFix(
                 showFirst,
-                R.string.dialog_reminders,
-                null);
+                R.string.dialog_reminders_with_problems,
+                R.string.dialog_reminders_ok);
     }
 
 
@@ -447,7 +486,7 @@ public class Dialogs {
     // ---------------------------------------------------------------------------------------------
     public synchronized void askEnableTracking(boolean showFirst,
                                                int messageFixProblemsId,
-                                               int messageAllFixedId) {
+                                               @Nullable Integer messageAllFixedId) {
 
         // We store custom elements of this dialog in reqsStorage because some problem fixes
         // navigate the user to Settings. While Settings are on the screen the app can get killed.
@@ -467,25 +506,28 @@ public class Dialogs {
         // we want to make sure that custom message and cancel-button requirement are observed on the
         // comeback, while we must not depend on RAM holding the params.
         int messageFixProblemsId = reqsStorage.readAskTrackingMsgId_FixProblems();
-        int messageAllFixedId = reqsStorage.readAskTrackingMsgId_AllFixed();
+        @Nullable Integer messageAllFixedId = reqsStorage.readAskTrackingMsgId_AllFixed();
+
+        // TODO 2: analyze if cancelButton is needed - use or remove the code in next line
         boolean withCancelButton = reqsStorage.isAskTrackingCancelButton();
 
-        if (messageFixProblemsId == 0 || messageAllFixedId == 0)
+        if (messageFixProblemsId == 0 || (messageAllFixedId != null && messageAllFixedId == 0))
+//        if (messageFixProblemsId == 0 || messageAllFixedId == 0)
             throw MException.get(EProdException.FAILED_TO_READ_ASK_TRACKING_MESSAGE_IDS, TAG);
 
         scheduleAskEnableTracking(true, messageFixProblemsId, messageAllFixedId);
     }
 
     private void scheduleAskEnableTracking(boolean showFirst,
-                                           Integer messageFixProblemsId,
-                                           Integer messageAllFixedId) {
+                                           int messageFixProblemsId,
+                                           @Nullable Integer messageAllFixedId) {
         scheduleDialog(
                 showFirst,
                 brothersId_EnableTracking(messageFixProblemsId, messageAllFixedId));
     }
 
     // ---------------------------------------------------------------------------------------------
-    public synchronized void askEnableNetwork() {
+    public synchronized void dlgAskEnableNetwork() {
         scheduleAskEnableNetwork(false);
     }
 
@@ -501,7 +543,24 @@ public class Dialogs {
     }
 
     // ---------------------------------------------------------------------------------------------
-    public synchronized void askEnableCamera() {
+    public synchronized void askEnableSending() {
+        scheduleAskEnableSending(false);
+    }
+
+    public void repeatAskEnableSending() {
+        scheduleAskEnableSending(true);
+    }
+
+    // TODO 1: TEST add test of showing dialog scheduleAskEnableSending
+    private void scheduleAskEnableSending(boolean showFirst) {
+        scheduleProblemMultiFix(
+                showFirst,
+                R.string.dialog_problems_sender_with_problems,
+                R.string.dialog_problems_sender_ok);
+    }
+
+    // ---------------------------------------------------------------------------------------------
+    public synchronized void dlgAskEnableCamera() {
         scheduleAskEnableCamera(false);
     }
 
@@ -517,7 +576,7 @@ public class Dialogs {
     }
 
     // ---------------------------------------------------------------------------------------------
-    public synchronized void askEnableGallery() {
+    public synchronized void dlgAskEnableGallery() {
         scheduleAskEnableGallery(false);
     }
 
@@ -533,7 +592,7 @@ public class Dialogs {
     }
 
     // ---------------------------------------------------------------------------------------------
-    public synchronized void askEnableAuth() {
+    public synchronized void dlgAskEnableAuth() {
         scheduleAskEnableAuth(false);
     }
 
@@ -559,12 +618,7 @@ public class Dialogs {
     public synchronized void askPhoneNo() {
         scheduleDialog(true, brothersId_AskPhoneNo());
 
-        // TU PRZERWAŁEM
-        // TODO get phone No automatically - maybe only country has to be enhrtered?
-        //  https://www.tutorialspoint.com/how-to-get-phone-number-in-android
-        //  https://stackoverflow.com/questions/2480288/programmatically-obtain-the-phone-number-of-the-android-phone
-
-        // TODO after PHONE-NO first-time save | change saved-No to new number => immediately call AuthChecker
+        // TODO 9: after PHONE-NO first-time save | change saved-No to new number => immediately call AuthChecker
         //  to get new Firebase and password. Do NOT rely on MainLoop.checkRequirements() with this
         //  since that may not be called in a minute or so while we need to establish new auth IMMEDIATELY
     }
@@ -577,15 +631,15 @@ public class Dialogs {
         scheduleProblemSingleFix(GOOGLE_OFF);
     }
 
-    public synchronized void askPermissionsAll() {
+    public synchronized void dlgAskPermissionsAll() {
         scheduleProblemSingleFix(PERMISSIONS_ANY_OFF);
     }
 
-    public synchronized void askDoExit() {
+    public synchronized void dlgAskDoExit() {
         scheduleDialog(true, brothersId_AskDoExit());
     }
 
-    public synchronized void askDoNotExit() {
+    public synchronized void dlgAskDoNotExit() {
         scheduleDialog(true, brothersId_AskDoNotExit());
     }
 }

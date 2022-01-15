@@ -3,205 +3,217 @@ package smartloc.truckphone.info.infoForPhoneUser.controller.problems;
 import com.google.android.gms.tasks.RuntimeExecutionException;
 
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import lombok.Getter;
-import smartloc.truckphone.globals.components.problemList.ActvProblemList;
-import smartloc.truckphone.globals.components.problemList.ProblemArr;
-import smartloc.truckphone.main.controller.main.Main;
 import smartloc.truckphone.R;
+//import smartloc.truckphone.globals.components.problemList.ActvProblemList;
+import smartloc.truckphone.globals.components.model.ProblemArr;
+import smartloc.truckphone.info.infoForPhoneUser.view.dialogs.DialogFrag_Problems;
+
+import static smartloc.truckphone.info.infoForPhoneUser.view.notifications.Notifications.CHANNEL_ID_MSG;
+import static smartloc.truckphone.info.infoForPhoneUser.view.notifications.Notifications.CHANNEL_ID_ORDER;
+import static smartloc.truckphone.info.infoForPhoneUser.view.notifications.Notifications.CHANNEL_ID_REQUIREMENTS;
+import static smartloc.truckphone.info.infoForPhoneUser.view.notifications.Notifications.CHANNEL_ID_TRACKING;
 
 public enum EProblem {
 
-    /**
-     * MESSAGE EVENT
-     */
+    /** MESSAGE EVENT */
     // ============================================================================================
-    MSG_NEW(
+    MESSAGE_NEW(
             null,
-            getString(R.string.problem_msg_new_notif),
-            getString(R.string.problem_msg_new_remind)),
+            R.string.problem_msg_new_remind,
+            R.string.problem_msg_new_notif_title,
+            R.string.problem_msg_new_notif_text,
+            CHANNEL_ID_MSG),
 
-    /**
-     * ORDER EVENT
-     */
+    /** ORDER EVENT */
     // ============================================================================================
     ORDER_NEW(
             null,
-            getString(R.string.problem_order_new_notif),
-            getString(R.string.problem_order_new_remind)),
+            R.string.problem_order_new_remind,
+            R.string.problem_order_new_notif_title,
+            R.string.problem_order_new_notif_text,
+            CHANNEL_ID_ORDER),
 
-    /**
-     * ORDER UNDER WAY BUT TRACKING IS OFF
-     */
+    /** TRACKING */
     // ============================================================================================
-    ORDER_ON_TRACKING_OFF(
-            getString(R.string.problem_order_on_tracking_off_dialog),
-            getString(R.string.problem_order_on_tracking_off_notif),
-            getString(R.string.problem_order_on_tracking_off_remind)),
+    TRACKING_OFF(
+            R.string.problem_tracking_off_dialog,
+            R.string.problem_tracking_off_remind,
+            R.string.problem_tracking_off_notif_title,
+            R.string.problem_tracking_off_notif_text,
+            CHANNEL_ID_TRACKING),
 
-    /**
-     * PERMISSIONS
-     */
+    // TODO 9: does it bring any value above TRACKING_OFF? If not - remove it
+    ORDER_ON_TRACKING_OFF(
+            R.string.problem_order_on_tracking_off_dialog,
+            R.string.problem_order_on_tracking_off_remind,
+            R.string.problem_order_on_tracking_off_notif_title,
+            R.string.problem_order_on_tracking_off_notif_text,
+            CHANNEL_ID_TRACKING),
+
+    GPS_OFF(
+            R.string.problem_gps_off_dialog,
+            R.string.problem_gps_off_remind,
+            R.string.problem_gps_off_notif_title,
+            R.string.problem_gps_off_notif_text,
+            CHANNEL_ID_TRACKING
+    ),
+
+    // TODO 9: does it bring any value above GPS_OFF? If not - remove it
+    SWITCH_TO_GPS(
+            R.string.problem_switch_to_gps_dialog,
+            R.string.problem_switch_to_gps_remind,
+            R.string.problem_switch_to_gps_notif_title,
+            R.string.problem_switch_to_gps_notif_text,
+            CHANNEL_ID_TRACKING),
+
+    /** PERMISSIONS */
     // ============================================================================================
     PERMISSIONS_ANY_OFF(
-            getString(R.string.problem_permissions_any_off_dialog),
-            getString(R.string.problem_permissions_any_off_notif),
-            getString(R.string.problem_permissions_any_off_remind)),
+            R.string.problem_permissions_any_off_dialog,
+            R.string.problem_permissions_any_off_remind,
+            R.id.notif_ask_requirements),
 
     PERMISSION_CAMERA_OFF(
-            getString(R.string.problem_permission_camera_off_dialog),
-            null,
-            getString(R.string.problem_permission_camera_off_remind)),
+            R.string.problem_permission_camera_off_dialog,
+            R.string.problem_permission_camera_off_remind,
+            R.id.notif_ask_requirements),
 
     PERMISSION_FILES_OFF(
-            getString(R.string.problem_permission_files_off_dialog),
-            null,
-            getString(R.string.problem_permission_files_off_remind)),
+            R.string.problem_permission_files_off_dialog,
+            R.string.problem_permission_files_off_remind,
+            R.id.notif_ask_requirements),
 
     PERMISSION_NET_OFF(
             null,
-            null,
-            getString(R.string.problem_permission_network_off_remind)),
+            R.string.problem_permission_network_off_remind,
+            R.id.notif_ask_requirements),
 
     PERMISSION_SMS_OFF(
             null,
-            null,
-            getString(R.string.problem_permission_sms_off_remind)),
+            R.string.problem_permission_sms_off_remind,
+            R.id.notif_ask_requirements),
 
     PERMISSION_LOC_OFF(
             null,
-            null,
-            getString(R.string.problem_permission_location_off_remind)),
+            R.string.problem_permission_location_off_remind,
+            R.id.notif_ask_requirements),
 
-
-    /**
-     * APP PERSISTENT DATA STATE
-     */
+    /** APP PERSISTENT DATA STATE */
     // ============================================================================================
     DATA_WIPED(
             null,
-            getString(R.string.problem_data_wiped_notif),
-            null),
+            null,
+            R.id.notif_ask_requirements),
 
     RODO_DENIED(
             null,
-            null,
-            getString(R.string.problem_rodo_denied_remind)),
+            R.string.problem_rodo_denied_remind,
+            R.id.notif_ask_requirements),
 
-    RODO_MISSING(null, null, null),
+    RODO_MISSING(
+            null,
+            null,
+            R.id.notif_ask_requirements),
 
     PHONE_MISSING(
             null,
-            null,
-            getString(R.string.problem_phone_missing_remind)),
+            R.string.problem_phone_missing_remind,
+            R.id.notif_ask_requirements),
 
     PASSWORD_MISSING(
             null,
-            getString(R.string.problem_password_missing_notif),
-            getString(R.string.problem_password_missing_remind)),
+            R.string.problem_password_missing_remind,
+            R.id.notif_ask_requirements),
 
     FIREBASE_MISSING(
             null,
-            getString(R.string.problem_firebase_missing_notif),
-            getString(R.string.problem_firebase_missing_remind)),
+            R.string.problem_firebase_missing_remind,
+            R.id.notif_ask_requirements),
 
-
-    /**
-     * SERVER AND CONNECTIVITY
-     */
+    /** SERVER AND CONNECTIVITY */
     // ============================================================================================
     NETWORK_OFF(
-            getString(R.string.problem_network_off_dialog),
-            getString(R.string.problem_network_off_notif),
-            getString(R.string.problem_network_off_remind)),
+            R.string.problem_network_off_dialog,
+            R.string.problem_network_long_off_remind,
+            R.string.problem_network_off_notif_title,
+            R.string.problem_network_off_notif_text,
+            CHANNEL_ID_REQUIREMENTS),
+
+    NETWORK_LONG_OFF(
+            R.string.problem_network_long_off_dialog,
+            R.string.problem_network_long_off_remind,
+            R.id.notif_ask_requirements),
 
     SERVER_OUT(
             null, // (dialogTxt is created by DIALOGS.dlgInfoServerStatus),
-            getString(R.string.problem_server_out_notif),
-            getString(R.string.problem_server_out_remind)),
+            R.string.problem_server_out_remind,
+            R.id.notif_ask_requirements),
 
     SERVER_SMS_ONLY(
             null, // (dialogTxt is created by DIALOGS.dlgInfoServerStatus),
-            getString(R.string.problem_server_sms_only_notif),
-            getString(R.string.problem_server_sms_only_remind)),
+            R.string.problem_server_sms_only_remind,
+            R.id.notif_ask_requirements),
 
     SIGNAL_LOST(
             null,
-            getString(R.string.problem_signal_lost_notif),
-            getString(R.string.problem_signal_lost_remind)),
+            R.string.problem_signal_lost_remind,
+            R.id.notif_ask_requirements),
 
     HTTP_CONN_TIMEOUT(
             null,
-            null,
-            getString(R.string.problem_http_conn_timeout_remind)),
+            R.string.problem_http_conn_timeout_remind,
+            R.id.notif_ask_requirements),
 
     HTTP_SERV_NOT_FOUND(
             null,
-            null,
-            getString(R.string.problem_http_serv_not_found_remind)),
+            R.string.problem_http_serv_not_found_remind,
+            R.id.notif_ask_requirements),
 
     SERV_INTERNAL_ERR(
             null,
-            null,
-            getString(R.string.problem_http_serv_internal_err_remind)),
+            R.string.problem_http_serv_internal_err_remind,
+            R.id.notif_ask_requirements),
 
     SERV_PHONE_UNKNOWN_TO_SERVER(
             null,
-            null,
-            getString(R.string.problem_serv_phone_unknonwn_to_server_remind)),
+            R.string.problem_serv_phone_unknonwn_to_server_remind,
+            R.id.notif_ask_requirements),
 
     SERV_ACTIVATE_WINDOW_EXPIRED(
             null,
-            null,
-            getString(R.string.problem_serv_activate_window_expired_remind)),
+            R.string.problem_serv_activate_window_expired_remind,
+            R.id.notif_ask_requirements),
 
     SERV_PASSWORD_REJECT(
             null,
-            null,
-            getString(R.string.problem_serv_password_reject_remind)),
+            R.string.problem_serv_password_reject_remind,
+            R.id.notif_ask_requirements),
 
-
-    //**TRACKING */
-    // ============================================================================================
-    TRACKING_OFF(
-            getString(R.string.problem_tracking_off_dialog),
-            getString(R.string.problem_tracking_off_notif),
-            getString(R.string.problem_tracking_off_remind)),
-
-    GPS_OFF(
-            getString(R.string.problem_gps_off_dialog),
-            getString(R.string.problem_gps_off_notif),
-            getString(R.string.problem_gps_off_remind)),
-
-    SWITCH_TO_GPS(
-            getString(R.string.problem_switch_to_gps_dialog),
-            getString(R.string.problem_switch_to_gps_notif),
-            getString(R.string.problem_switch_to_gps_remind)),
-
-
-    /**
-     * GOOGLE
-     */
+    /** GOOGLE */
     // ============================================================================================
     GOOGLE_MISSING(
-            getString(R.string.problem_google_missing_dialog),
-            getString(R.string.problem_google_missing_notif),
-            getString(R.string.problem_google_missing_remind)),
+            R.string.problem_google_missing_dialog,
+            R.string.problem_google_missing_remind,
+            R.id.notif_ask_requirements),
 
     GOOGLE_OFF(
-            getString(R.string.problem_google_off_dialog),
-            getString(R.string.problem_google_off_notif),
-            getString(R.string.problem_google_off_remind));
-
-    @NotNull
-    private static String getString(int resourceId) {
-        return Main.getMainContext().getString(resourceId);
-    }
+            R.string.problem_google_off_dialog,
+            R.string.problem_google_off_remind,
+            R.id.notif_ask_requirements);
 
 
-    public final String dialogTxt;
-    public final String notifTxt;
-    public final String problemListTxt;
+
+    // ============================================================================================
+    @Nullable public final Integer dialogTxt;
+    @Nullable public final Integer problemListTxt;
+    @Nullable public final Integer notifTitle;
+    @Nullable public final Integer notifTxt;
+    @Nullable public final String notifChannelId;
+    @Nullable public final Integer notifId;
+
     @Getter private int sortOrder;
 
     /**
@@ -218,19 +230,37 @@ public enum EProblem {
      */
     //==============================================================================================
     EProblem(
-            String dialogTxt,
-            String notifTxt,
-            String problemListTxt) {
+            @Nullable Integer dialogTxt,
+            @Nullable Integer problemListTxt,
+            @NotNull Integer notifId) {
 
         this.dialogTxt = dialogTxt;
-        this.notifTxt = notifTxt;
         this.problemListTxt = problemListTxt;
+        this.notifTitle = null;
+        this.notifTxt = null;
+        this.notifChannelId = null;
+        this.notifId = notifId;
+    }
+    
+    EProblem(
+            @Nullable Integer dialogTxt,
+            @Nullable Integer problemListTxt,
+            @NotNull Integer notifTitle,
+            @NotNull Integer notifTxt,
+            @NotNull String notifChannelId) {
+
+        this.dialogTxt = dialogTxt;
+        this.problemListTxt = problemListTxt;
+        this.notifTitle = notifTitle;
+        this.notifTxt = notifTxt;
+        this.notifChannelId = notifChannelId;
+        this.notifId = null;
     }
 
     /**
      * (This array is <tt>public</tt> for test purposes only.)
      * <br><br>
-     * This will be order of problems from top to bottom in {@link ActvProblemList}
+     * This will be order of problems from top to bottom in Reminders-{@link DialogFrag_Problems}
      * The user should see problem more critical to app operation above problem less critical -
      * so when they start solving the problems from top to bottom they do not try to solve
      * a problem dependant on unsolved one presented above.
@@ -249,7 +279,7 @@ public enum EProblem {
             PERMISSION_CAMERA_OFF,
             PERMISSIONS_ANY_OFF,
 
-            NETWORK_OFF,
+            NETWORK_LONG_OFF,
             GOOGLE_MISSING,
             GOOGLE_OFF,
             FIREBASE_MISSING,
@@ -270,7 +300,7 @@ public enum EProblem {
             SWITCH_TO_GPS,
             GPS_OFF,
 
-            MSG_NEW,
+            MESSAGE_NEW,
             ORDER_NEW,
 
             SIGNAL_LOST
@@ -313,14 +343,14 @@ public enum EProblem {
                 RODO_DENIED, RODO_MISSING,
                 PHONE_MISSING,
                 FIREBASE_MISSING,
-                NETWORK_OFF, SIGNAL_LOST,
+                NETWORK_LONG_OFF, SIGNAL_LOST,
                 HTTP_CONN_TIMEOUT, HTTP_SERV_NOT_FOUND,
                 SERV_INTERNAL_ERR, SERV_PHONE_UNKNOWN_TO_SERVER, SERV_ACTIVATE_WINDOW_EXPIRED);
 
         FIREBASE_MISSING.setHidingParents(
                 PERMISSION_NET_OFF,
                 PHONE_MISSING,
-                NETWORK_OFF,
+                NETWORK_LONG_OFF,
                 SIGNAL_LOST,
                 GOOGLE_MISSING,
                 GOOGLE_OFF
@@ -332,7 +362,7 @@ public enum EProblem {
 
         // CONNECTION
         // ...........................................................
-        SIGNAL_LOST.setHidingParents(PERMISSION_NET_OFF, NETWORK_OFF);
+        SIGNAL_LOST.setHidingParents(PERMISSION_NET_OFF, NETWORK_LONG_OFF);
         HTTP_CONN_TIMEOUT.setHidingParents(SIGNAL_LOST);
         HTTP_SERV_NOT_FOUND.setHidingParents(SIGNAL_LOST);
         SERV_INTERNAL_ERR.setHidingParents(SIGNAL_LOST);
@@ -345,7 +375,7 @@ public enum EProblem {
         // ...........................................................
         GOOGLE_MISSING.setHidingParents(
                 PERMISSION_NET_OFF,
-                NETWORK_OFF,
+                NETWORK_LONG_OFF,
                 SIGNAL_LOST);
 
         GOOGLE_OFF.setHidingParents(GOOGLE_MISSING);

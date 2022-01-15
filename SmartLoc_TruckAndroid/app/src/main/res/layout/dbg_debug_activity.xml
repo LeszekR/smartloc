@@ -5,7 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:padding="@dimen/offset_small_4"
-    tools:context="smartloc.truckphone.utils.debugTools.ActvDebug">
+    tools:context=".testTools.ActvDebug">
 
     <ScrollView
         android:layout_width="match_parent"
@@ -54,9 +54,121 @@
             </LinearLayout>
 
 
+            <!-- SOUNDS -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="notification:S" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+                <Button
+                    style="@style/but_debug"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:onClick="buttonSoundOnClick"
+                    android:text="play SOUND" />
+<!--                <Button-->
+<!--                    style="@style/but_debug"-->
+<!--                    android:layout_width="match_parent"-->
+<!--                    android:layout_height="match_parent"-->
+<!--                    android:layout_weight="1"-->
+<!--                    android:onClick="buttonServerOnClick"-->
+<!--                    android:text="server status" />-->
+            </LinearLayout>
+
             <!-- DIALOGS SPECIALIZED -->
             <TextView
-                android:id="@+id/dbg_dialogs_loc_tracker"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="notification:S" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+                <Button
+                    style="@style/but_debug"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:onClick="buttonNotifAskRequirements"
+                    android:text="notification:\nAsk REQUIREMENTS" />
+                <Button
+                    style="@style/but_debug"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:onClick="buttonNotifAskTracking"
+                    android:text="notification:\nAsk TRACKING" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+                <Button
+                    style="@style/but_debug"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:onClick="buttonNotifAskGps"
+                    android:text="notification:\nAsk GPS" />
+                <Button
+                    style="@style/but_debug"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:onClick="buttonNotifAskSwitchToGps"
+                    android:text="notification:\nAsk SWITCH TO GPS" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+                <Button
+                    style="@style/but_debug"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:onClick="buttonNotifAskNetwork"
+                    android:text="notification:\nAsk NETWORK" />
+<!--                <Button-->
+<!--                    style="@style/but_debug"-->
+<!--                    android:layout_width="match_parent"-->
+<!--                    android:layout_height="match_parent"-->
+<!--                    android:layout_weight="1"-->
+<!--                    android:onClick="buttonNotifAskSwitchToGps"-->
+<!--                    android:text="notification:\nAsk SWITCH TO GPS" />-->
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+                <Button
+                    style="@style/but_debug"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:onClick="buttonNotifNewMessage"
+                    android:text="notification:\nNew MESSAGE" />
+                <Button
+                    style="@style/but_debug"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:onClick="buttonNotifNewOrder"
+                    android:text="notification:\nNew ORDER" />
+            </LinearLayout>
+
+
+            <!-- DIALOGS SPECIALIZED -->
+            <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="Dialogs - SPECIALIZED" />
@@ -67,7 +179,7 @@
                 android:orientation="horizontal">
                 <Button
                     style="@style/but_debug"
-                    android:layout_width="0dp"
+                    android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:layout_weight="1"
                     android:onClick="buttonNoShowAfterAppKill"
@@ -223,13 +335,35 @@
                 android:layout_height="wrap_content"
                 android:orientation="horizontal">
                 <Button
+                    android:id="@+id/but_ask_enable_sending"
+                    style="@style/but_debug"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:onClick="buttonAskEnableSendingClick"
+                    android:text="dialog:\nAskEnableSending" />
+<!--                <Button-->
+<!--                    android:id="@+id/but_ask_enable_auth_has_fireb"-->
+<!--                    style="@style/but_debug"-->
+<!--                    android:layout_width="match_parent"-->
+<!--                    android:layout_height="match_parent"-->
+<!--                    android:layout_weight="1"-->
+<!--                    android:onClick="buttonEnableAuthClickNoFireb"-->
+<!--                    android:text="dialog:\nasEnableAuth(false)" />-->
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+                <Button
                     android:id="@+id/but_ask_enable_auth_no_fireb"
                     style="@style/but_debug"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:layout_weight="1"
                     android:onClick="buttonEnableAuthClickHasFireb"
-                    android:text="dialog:\nasEnableAuth(true)" />
+                    android:text="dialog:\nAskEnableAuth(true)" />
                 <Button
                     android:id="@+id/but_ask_enable_auth_has_fireb"
                     style="@style/but_debug"
@@ -237,7 +371,7 @@
                     android:layout_height="match_parent"
                     android:layout_weight="1"
                     android:onClick="buttonEnableAuthClickNoFireb"
-                    android:text="dialog:\nasEnableAuth(false)" />
+                    android:text="dialog:\nAskEnableAuth(false)" />
             </LinearLayout>
 
             <LinearLayout
@@ -319,7 +453,7 @@
                     android:layout_height="match_parent"
                     android:layout_weight="1"
                     android:onClick="buttonGetGoogleMissingClick"
-                    android:text="dialog:\nGetGoogleMissing" />
+                    android:text="dialog:\nAskInstallGoogle" />
                 <Button
                     android:id="@+id/but_get_google_off"
                     style="@style/but_debug"
@@ -327,7 +461,7 @@
                     android:layout_height="match_parent"
                     android:layout_weight="1"
                     android:onClick="buttonGetGoogleOffClick"
-                    android:text="dialog:\nGetGoogleOff" />
+                    android:text="dialog:\nAskTurnGoogleOn" />
             </LinearLayout>
             <LinearLayout
                 android:layout_width="match_parent"

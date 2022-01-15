@@ -18,10 +18,10 @@ import smartloc.truckphone.features.orders.model.OrdersStorage;
 import smartloc.truckphone.main.controller.main.Main;
 import smartloc.truckphone.main.view.ActvMain;
 import smartloc.truckphone.globals.utils.Util;
-import smartloc.truckphone.utils.debugTools.MyLog;
+import smartloc.truckphone.testTools.MyLog;
 
 
-// TODO - add Dagger scope annotation here and to its dependencies
+// TODO 9: - add Dagger scope annotation here and to its dependencies
 public class ActvOrdersAll extends ActvWebView {
 
     private static final String LOG_TAG = "ActvOrdersAll";
@@ -34,7 +34,7 @@ public class ActvOrdersAll extends ActvWebView {
 
     @Override
     protected int getLayoutID() {
-        return R.layout.activity_all_orders;
+        return R.layout.activity_orders_all;
     }
 
     @Override
@@ -50,7 +50,7 @@ public class ActvOrdersAll extends ActvWebView {
         sb.append("<body style='margin: 0; font-size: 18pt;'>");
         sb.append("<div style='overflow-x: hidden;'>");
         {
-            // TODO pass some default? user-set? time limits for orders fetched from storage
+            // TODO 9: pass some default? user-set? time limits for orders fetched from storage
             Set<Order> orders = ordersStorage.getOrdersAll(0, utilsTime.nowMillis());
 
             if (!orders.isEmpty()) {

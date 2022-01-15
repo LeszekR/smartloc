@@ -7,7 +7,7 @@ import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
 import smartloc.truckphone.features.miscServerRequests.controller.ServerCommandExecutor;
-import smartloc.truckphone.utils.debugTools.MyLog;
+import smartloc.truckphone.testTools.MyLog;
 
 
 @Singleton

@@ -2,7 +2,7 @@ package smartloc.truckphone.globals.components.taskRunner.functionalityTests;
 
 import org.junit.Test;
 
-import smartloc.truckphone.unitTestTools.TaskRunnerTestBase;
+import smartloc.truckphone.toolsForUnitTests.unitTestImplementations.unitTestSuperclasses.UnitTestBase_TaskRunner;
 
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
@@ -13,12 +13,12 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils.joinWaitingThread;
 import static smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils.justStartWaiting;
-import static smartloc.truckphone.unitTestTools.UnitTestUtils.prepTask;
-import static smartloc.truckphone.unitTestTools.UnitTestUtils.prepTaskWithInterval;
-import static smartloc.truckphone.unitTestTools.UnitTestUtils.printCaseSeparator;
+import static smartloc.truckphone.toolsForUnitTests.unitTestUtils.UnitTestUtils.prepTask;
+import static smartloc.truckphone.toolsForUnitTests.unitTestUtils.UnitTestUtils.prepTaskWithInterval;
+import static smartloc.truckphone.toolsForUnitTests.unitTestUtils.UnitTestUtils.printCaseSeparator;
 
 
-public class TaskRunnerFunc_nReps_Test extends TaskRunnerTestBase {
+public class TaskRunnerFunc_nReps_Test extends UnitTestBase_TaskRunner {
 
     // LEGEND
     // T - engine restarts twice with interval = DELAY_INSTANT_RUN_ONCE => time to closest task
@@ -53,7 +53,7 @@ public class TaskRunnerFunc_nReps_Test extends TaskRunnerTestBase {
 
         // SOME TASKS DUE AT START AFTER ENGINE PAUSE - LONG PAUSE (TASKS GET OVERDUE)
         // ...........................................................
-        // engine_____  --S--\-x_____________S--\--\--y____________
+        // engine       --S--\-x_____________S--\--\--y____________
         // interval: 1  --\--\---------------\--\--\--3------------
         // interval: 3  --\------------------\-----3---------------
         //              --1--2-3-------------4--5--6--7------------
@@ -83,7 +83,7 @@ public class TaskRunnerFunc_nReps_Test extends TaskRunnerTestBase {
         runnerVoid.startTaskLoop(null);
         // ...........
         joinWaitingThread(waitingThread_A);
-        runnerVoid.stopTaskLoop();
+        runnerVoid.stop();
         System.out.println("_____ TaskRunnerEngine STOPPED ______");
         assertFalse(engineVoid.isRunning());
         nVoid1 += 2;
@@ -118,7 +118,7 @@ public class TaskRunnerFunc_nReps_Test extends TaskRunnerTestBase {
 
         // SOME TASKS DUE AT START AFTER ENGINE PAUSE - SHORT PAUSE (TASKS GET CALLED EARLY)
         // ...........................................................
-        // engine_____  --S--\xT--i--\--y____________
+        // engine       --S--\xT--i--\--y____________
         // interval: 1  --\--\-2--\--\--3------------
         // interval: 3  --\-------2-----3------------
         //              --1--234--5--6--7------------
@@ -148,7 +148,7 @@ public class TaskRunnerFunc_nReps_Test extends TaskRunnerTestBase {
         runnerVoid.startTaskLoop(null);
         // ...........
         joinWaitingThread(waitingThread_A);
-        runnerVoid.stopTaskLoop();
+        runnerVoid.stop();
         System.out.println("_____ TaskRunnerEngine STOPPED ______");
         assertFalse(engineVoid.isRunning());
         nVoid1 += 2;
@@ -183,7 +183,7 @@ public class TaskRunnerFunc_nReps_Test extends TaskRunnerTestBase {
 
         // NO TASK IS DUE IMMEDIATELY AT START AFTER ENGINE PAUSE - ENGINE DOES NOT RUN TASKS AT START
         // ...........................................................
-        // engine_____  --S-x__c---i--------y___________
+        // engine       --S-x__c---i--------y___________
         // interval: 1  --\--------\--------3-----------
         // interval: 3  --\--------2--------3-----------
         //              --1-2--34--5--------6-----------
@@ -214,7 +214,7 @@ public class TaskRunnerFunc_nReps_Test extends TaskRunnerTestBase {
         runnerVoid.startTaskLoop(null);
         // ...........
         joinWaitingThread(waitingThread_A);
-        runnerVoid.stopTaskLoop();
+        runnerVoid.stop();
         System.out.println("_____ TaskRunnerEngine STOPPED ______");
         assertFalse(engineVoid.isRunning());
         nVoid1 += 1;
@@ -278,7 +278,7 @@ public class TaskRunnerFunc_nReps_Test extends TaskRunnerTestBase {
 
         // Used symbols are explained at the beginning of this class
         // ...........................................................
-        // engine_____  --S--------\c--c---i--------\--
+        // engine       --S--------\c--c---i--------\--
         // interval: 1  ------------0--3---------------
         // interval: 3  --\--------\-------\--------\--
         //              --1--------234-5---6--------7--
@@ -300,7 +300,7 @@ public class TaskRunnerFunc_nReps_Test extends TaskRunnerTestBase {
         verify(engineVoid, times(nStartLoop)).startLoop(any(), anyLong());
         // ...........
         joinWaitingThread(waitingThread_D);
-        runnerVoid.stopTaskLoop();
+        runnerVoid.stop();
         assertFalse(engineVoid.isRunning());
 
         // then
@@ -344,7 +344,7 @@ public class TaskRunnerFunc_nReps_Test extends TaskRunnerTestBase {
 
         // Used symbols are explained at the beginning of this class
         // ...........................................................
-        // engine_____  --S--------\i-----i--c-----i--
+        // engine       --S--------\i-----i--c-----i--
         // interval: 1  ------------0-----\--3--------
         // interval: 3  --\--------\------2--------\--
         //              --1--------23--4--56-7-----8--
@@ -379,7 +379,7 @@ public class TaskRunnerFunc_nReps_Test extends TaskRunnerTestBase {
         verify(engineVoid, times(nStartLoop)).startLoop(any(), anyLong());
         // ...........
         joinWaitingThread(waitingThread_D);
-        runnerVoid.stopTaskLoop();
+        runnerVoid.stop();
         assertFalse(engineVoid.isRunning());
 
         // then
@@ -419,7 +419,7 @@ public class TaskRunnerFunc_nReps_Test extends TaskRunnerTestBase {
 
         // Used symbols are explained at the beginning of this class
         // ...........................................................
-        // engine_____  --S--------\--------\--
+        // engine       --S--------\--------\--
         // interval: 1  ------------3----------
         // interval: 3  --\--------\--------\--
         //              --1--------234------5--
@@ -445,7 +445,7 @@ public class TaskRunnerFunc_nReps_Test extends TaskRunnerTestBase {
         verify(engineVoid, times(nStartLoop)).startLoop(any(), anyLong());
         // ...........
         joinWaitingThread(waitingThread_D);
-        runnerVoid.stopTaskLoop();
+        runnerVoid.stop();
         assertFalse(engineVoid.isRunning());
 
         // then
@@ -484,7 +484,7 @@ public class TaskRunnerFunc_nReps_Test extends TaskRunnerTestBase {
 
         // Used symbols are explained at the beginning of this class
         // ...........................................................
-        // engine_____  --S--------\T-------i--
+        // engine       --S--------\T-------i--
         // interval: 1  ------------3----------
         // interval: 3  --\--------\--------\--
         //              --1--------2AB------3--
@@ -508,7 +508,7 @@ public class TaskRunnerFunc_nReps_Test extends TaskRunnerTestBase {
         verify(engineInput, times(nStartLoop)).startLoop(any(), anyLong());
         // ...........
         joinWaitingThread(waitingThread_D);
-        runnerInput.stopTaskLoop();
+        runnerInput.stop();
         assertFalse(engineInput.isRunning());
 
         // then

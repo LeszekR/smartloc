@@ -7,11 +7,9 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.Locale;
 
-import javax.inject.Inject;
-
 public class UtilsTime {
 
-    @Inject
+//    @Inject
     public UtilsTime() {
     }
 
@@ -47,20 +45,6 @@ public class UtilsTime {
     public boolean isToday(Date date, Util util) {
         return isSameDay(date, new Date());
     }
-
-//    public long longCurrTime() {
-//        // TODO implement it PROPERLY
-//        return Calendar.getInstance().getTimeInMillis() / 1000;
-//    }
-
-    //    public long timeToLong(Date date) {
-//        return date.getTime();
-//    }
-
-//    public Date longToTime(long lDate) {
-//        // TODO implement it
-//        // TODO: restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, TAG);
-//    }
 
     public String secondsToTimestampString(long timestampSeconds) {
         return new SimpleDateFormat("yyyy-MM-dd HH:mm:ss z", Locale.getDefault())

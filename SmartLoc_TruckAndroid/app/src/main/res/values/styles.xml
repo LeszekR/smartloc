@@ -16,10 +16,12 @@
         <item name="android:foregroundGravity">center_vertical</item>
         <item name="android:gravity">center</item>
         <item name="android:textSize">@dimen/font_size_05</item>
+        <item name="android:textStyle">bold</item>
     </style>
 
+<!--        <item name="android:background">@drawable/button_language_background</item>-->
     <style name="but_language_background">
-        <item name="android:background">@drawable/button_language_background</item>
+        <item name="android:background">@drawable/button_main_background</item>
         <item name="android:textColor">@color/button_language_front</item>
         <item name="android:layout_marginEnd">@dimen/offset_small_1</item>
         <item name="android:layout_marginRight">@dimen/offset_small_1</item>
@@ -115,7 +117,7 @@
 
     <!--..................................................................................-->
     <!-- AlertDialog theme. -->
-    <!-- TODO finish this - not working now:
+    <!-- TODO 9: finish this - not working now:
     https://stackoverflow.com/questions/27965662/how-can-i-change-default-dialog-button-text-color-in-android-5-->
     <style name="AlertDialogTheme" parent="Theme.AppCompat.Light.Dialog.Alert">
             <item name="buttonBarNeutralButtonStyle">@style/NeutralButtonStyle</item>

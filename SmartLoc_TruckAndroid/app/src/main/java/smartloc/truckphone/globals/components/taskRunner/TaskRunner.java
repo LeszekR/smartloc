@@ -12,13 +12,16 @@ import androidx.annotation.VisibleForTesting;
 import smartloc.truckphone.exceptions.EProdException;
 import smartloc.truckphone.exceptions.MException;
 import smartloc.truckphone.features.tracking.controller.LocTracker;
-import smartloc.truckphone.globals.components.problemList.ProblemArr;
+import smartloc.truckphone.globals.components.model.ProblemArr;
 import smartloc.truckphone.globals.configuration.Config;
 import smartloc.truckphone.globals.utils.UtilsTime;
 import smartloc.truckphone.info.infoForPhoneUser.controller.Info;
 import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.truckphone.main.controller.main.AppState;
+import smartloc.truckphone.main.controller.main.mainLoop.MainLoop;
 
+import static smartloc.truckphone.testTools.MyLog.cleanName;
+import static smartloc.truckphone.testTools.MyLog.logTaskRunner;
 import static smartloc.truckphone.test_helpers.TestUtils.getTimeMs;
 import static smartloc.truckphone.test_helpers.TestUtils.getTimeMsNs;
 import static smartloc.truckphone.test_helpers.TestUtils.getTimeNs;
@@ -109,29 +112,29 @@ import static smartloc.truckphone.test_helpers.TestUtils.getTimeNs;
  * <br> 2 - task runs sooner than its interval
  * <br><br><code>
  * <br> NO RUN-ON-START
- * <br> engine_____  ---\-----------\--\--\--\--\--\--\-
+ * <br> engine       ---\-----------\--\--\--\--\--\--\-
  * <br> interval__4  ---\-----------\--------2--------2-
  * <br> interval__2  -------------0-2--\--\--\--\--\--\-
  * <br>
- * <br> engine_____  ---\-----------\-S--\--\--\--\--\--
+ * <br> engine       ---\-----------\-S--\--\--\--\--\--
  * <br> interval: 4  ---\-----------\----------2--------
  * <br> interval: 1  -----------------1--\--\--\--\--\--
  * <br>
- * <br> engine_____  --\--\--\--\--\--\--\--\--\--\--\--
+ * <br> engine       --\--\--\--\--\--\--\--\--\--\--\--
  * <br> interval: 4  -------0---------2--------2--------
  * <br> interval: 1  --\--\--\--\--\--\--\--\--\--\--\--
  * <br>
  * <br>
  * <br> WITH RUN-ON-START
- * <br> engine_____  ---\---------T-i--\--\--\--\--\--\-
+ * <br> engine       ---\---------T-i--\--\--\--\--\--\-
  * <br> interval: 4  ---\-----------\--------2--------2-
  * <br> interval: 1  -------------1-2--\--\--\--\--\--\-
  * <br>
- * <br> engine_____  ---\-----------\-S--\--\--\--\--\--
+ * <br> engine       ---\-----------\-S--\--\--\--\--\--
  * <br> interval: 4  ---\-----------\----------2--------
  * <br> interval: 1  -----------------1--\--\--\--\--\--
  * <br>
- * <br> engine_____  --\--\-S--\--\--\--\--\--\--\--\--\
+ * <br> engine       --\--\-S--\--\--\--\--\--\--\--\--\
  * <br> interval: 4  -------1--------2--------2--------2
  * <br> interval: 1  --\--\-2--\--\--\--\--\--\--\--\--\
  * </code>
@@ -141,15 +144,16 @@ import static smartloc.truckphone.test_helpers.TestUtils.getTimeNs;
  */
 public abstract class TaskRunner<T> {
 
+    private final String TAG = cleanName(this);
+
     public String getMyId() {
-        return "TaskRunner @" + idTime;
+        return "(" + getClass().getSimpleName().split("\\$")[0] + ") TaskRunner-" + idTime + "-ns";
     }
 
     final long idTime = getTimeNs(6);
 
-    private final String TAG = getClass().getSimpleName();
 
-    protected Config config;
+    protected final Config config;
     private final UtilsTime utilsTime;
     private final TaskRunnerEngine<T> engine;
     private final TaskRunnerStorage storage;
@@ -158,6 +162,7 @@ public abstract class TaskRunner<T> {
     protected boolean isInputNullable;
 
     protected final ArrayList<LoopTask> tasks = new ArrayList<>();
+    protected final ArrayList<LoopTask> tasksToRun = new ArrayList<>();
     protected long loopInterval;
     protected long loopNextTime;
 
@@ -180,10 +185,10 @@ public abstract class TaskRunner<T> {
     /**
      * Here all <tt>{@link LoopTask}s</tt> must be created with the use of:
      * <ul>
-     * <li>{@link TaskRunner#addSingleRunTask(IELoopTask, long, Class, Runnable, boolean)} </li>
-     * <li>{@link TaskRunner#addRepsLimitedTask(IELoopTask, long, Class, Runnable, Integer, boolean)} </li>
-     * <li>{@link TaskRunner#addRepsUnlimitedTask(IELoopTask, long, Class, Runnable, boolean)} </li>
-     * <li>{@link TaskRunner#addPermanentTask(IELoopTask, long, Class, Runnable)} </li>
+     * <li>{@link TaskRunner#addSingleRunTask(IELoopTask, long, Long, Class, Runnable, boolean)} </li>
+     * <li>{@link TaskRunner#addRepsLimitedTask(IELoopTask, long, Long, Class, Runnable, Integer, boolean)} </li>
+     * <li>{@link TaskRunner#addRepsUnlimitedTask(IELoopTask, long, Long, Class, Runnable, boolean)} </li>
+     * <li>{@link TaskRunner#addPermanentTask(IELoopTask, long, Long, Class, Runnable)} </li>
      * </ul>
      */
     protected abstract void createTasks();
@@ -255,13 +260,18 @@ public abstract class TaskRunner<T> {
      *
      * @param problems {@link ProblemArr} of problems preventing this <tt>TaskRunner</tt> from running
      */
-    public void startTaskLoop(ProblemArr problems) {
+    public /*final*/ void startTaskLoop(ProblemArr problems) {
         adjustEngineSpeedIfShould(true, problems, timeMillisNow());
     }
 
-    public void stopTaskLoop() {
+    /**
+     * Implementations MUST call <tt>super.stop()</tt>.
+     * <br>Otherwise the {@link TaskRunnerEngine} may keep running with unpredictable consequences
+     */
+    public void stop() {
         // TODO test-cleanup: remove log after tests
-        System.out.println("++ TaskRunner stopTaskLoop() time; " + getTimeMsNs() + " ++");
+        logTaskRunner(TAG, "++ TaskRunner stop() time; " + getTimeMsNs() + " ++");
+
         engine.stopLoop();
     }
 
@@ -270,44 +280,48 @@ public abstract class TaskRunner<T> {
      * CREATE, DELETE, ENABLE, DISABLE TASKS
      */
     // ==============================================================================================
-    protected void addSingleRunTask(
+    protected final void addPermanentTask(
             @NotNull IELoopTask id,
             long interval,
+            @Nullable Long failInterval,
+            @Nullable Class<? extends ILoopTaskSuccessChecker> nextRunSetterClass,
+            @NotNull Runnable callback) {
+
+        tasks.add(new LoopTaskPermanent(storage, id, callback, engine.getDelayInstant(), failInterval, findRunSetter(nextRunSetterClass), interval));
+    }
+
+    protected final void addSingleRunTask(
+            @NotNull IELoopTask id,
+            long interval,
+            Long failInterval,
             @Nullable Class<? extends ILoopTaskSuccessChecker> nextRunSetterClass,
             @NotNull Runnable callback,
             boolean active) {
 
-        tasks.add(new LoopTaskSingleRun(storage, config, id, findRunSetter(nextRunSetterClass), callback, interval, active));
+        tasks.add(new LoopTaskSingleRun(storage, id, callback, engine.getDelayInstant(), failInterval, findRunSetter(nextRunSetterClass), interval, active));
     }
 
-    protected void addRepsLimitedTask(
+    protected final void addRepsLimitedTask(
             @NotNull IELoopTask id,
             long interval,
+            Long failInterval,
             @Nullable Class<? extends ILoopTaskSuccessChecker> nextRunSetterClass,
             @NotNull Runnable callback,
             @NotNull Integer nReps,
             boolean active) {
 
-        tasks.add(new LoopTaskRepsLimited(storage, config, id, findRunSetter(nextRunSetterClass), callback, interval, nReps, active));
+        tasks.add(new LoopTaskRepsLimited(storage, id, callback, engine.getDelayInstant(), failInterval, findRunSetter(nextRunSetterClass), interval, nReps, active));
     }
 
-    protected void addRepsUnlimitedTask(
+    protected final void addRepsUnlimitedTask(
             @NotNull IELoopTask id,
             long interval,
+            @Nullable Long failInterval,
             @Nullable Class<? extends ILoopTaskSuccessChecker> nextRunSetterClass,
             @NotNull Runnable callback,
             boolean active) {
 
-        tasks.add(new LoopTaskRepsUnlimited(storage, config, id, findRunSetter(nextRunSetterClass), callback, interval, active));
-    }
-
-    protected void addPermanentTask(
-            @NotNull IELoopTask id,
-            long interval,
-            @Nullable Class<? extends ILoopTaskSuccessChecker> nextRunSetterClass,
-            @NotNull Runnable callback) {
-
-        tasks.add(new LoopTaskPermanent(storage, config, id, findRunSetter(nextRunSetterClass), callback, interval));
+        tasks.add(new LoopTaskRepsUnlimited(storage, id, callback, engine.getDelayInstant(), failInterval, findRunSetter(nextRunSetterClass), interval, active));
     }
 
 
@@ -317,31 +331,49 @@ public abstract class TaskRunner<T> {
     // ==============================================================================================
 
     /**
+     * Utility method for implementations of {@link TaskRunner} parametrized with <tt>Void</tt>.
+     * <br>Example of such implementation: {@link MainLoop}.
+     * <br><br>Will throw when used with implementations requiring non-null input.
+     */
+    public final synchronized void runAllTasks() {
+        if (!isVoidInputType)
+            throw MException.get(EProdException.NULL_INPUT_FOR_NONNULL_TASK_RUNNER, TAG);
+        runAllTasks(null);
+    }
+
+    /**
      * <tt>Synchronized</tt> in case like {@link LocTracker} who has 2 engines to toggle between.
      * If one egine runs tasks (in its <tt>Thread</tt>), and at this moment the other is started
      * then they can get race conditions in <tt>runAllTasks()</tt>.
      *
      * @param input
      */
-    public synchronized void runAllTasks(T input) {
+    public final synchronized void runAllTasks(T input) {
         setInput(input);
 
         // TODO test-cleanup: remove log after tests
-        System.out.println("*** TaskRuner.runAllTasks() ==> time: " + getTimeMsNs() + " ****************");
+        logTaskRunner(TAG, "*** TaskRuner.runAllTasks() ==> time: " + getTimeMsNs() + " ****************");
 
         long timeNow = timeMillisNow();
 
-        ArrayList<LoopTask> tasksReadyToRun = getRunList(timeNow);
+        /*ArrayList<LoopTask> runList = */
+        getRunList(timeNow);
 
         // time has changed, but for now we plan with old interval
         loopNextTime = timeNow + loopInterval;
 
         // TODO test-cleanup: remove log after tests
-        System.out.println("\t----- running -> time: " + getTimeMsNs() + " -----------------");
-        for (LoopTask loopTask : tasksReadyToRun)
-            loopTask.callback.run();
+        logTaskRunner(TAG, "\t----- running -> time: " + getTimeMsNs() + " -----------------");
+        for (LoopTask loopTask : tasksToRun)
+            if (loopTask.isActive())   // the task may have just been disabled by another task
+                loopTask.callback.run();
 
-        setAllTasksNrepsIntervalTime(tasksReadyToRun, timeNow);
+        setAllTasksNrepsIntervalTime(tasksToRun, timeNow);
+
+        // tasksToRun must be cleared for enableTask() with runOnStart to be called immediately
+        // between calls to runAllTasks() - such task checks if it is already in tasksToRun and
+        // does not run if it is
+        tasksToRun.clear();
 
         adjustEngineSpeedIfShould(false, null, timeNow);
     }
@@ -363,20 +395,21 @@ public abstract class TaskRunner<T> {
      *                <tt>loopInterval</tt> is shortened accordingly. To avoid this happening
      *                EVERY TIME after <tt>runAllTasks()</tt> (running tasks always takes time) - time
      *                of <tt>runAllTasks()</tt> start is passed as reference point.
-     * @return <tt>ArrayList</tt> of {@link LoopTask}s that should run now
+     * @return <tt>ArrayList</tt> of {@link LoopTask}s that should run now - not used in <tt>TaskRunner</tt>
+     * but used in tests
      */
     protected ArrayList<LoopTask> getRunList(long timeNow) {
-        ArrayList<LoopTask> runList = new ArrayList<>();
+//        ArrayList<LoopTask> tasksReadyToRun = new ArrayList<>();
 
         synchronized (this) {
             // TODO test-cleanup: remove log after tests
-            System.out.println("  === TaskRuner.getRunList() ==> time: " + getTimeMs() + " =================");
+            logTaskRunner(TAG, "  === TaskRuner.getRunList() ==> time: " + getTimeMs() + " =================");
 
             for (LoopTask task : tasks)
                 if (task.isActive() && isTaskDue(task, timeNow))
-                    runList.add(task);
+                    tasksToRun.add(task);
         }
-        return runList;
+        return tasksToRun;
     }
 
     /**
@@ -398,7 +431,8 @@ public abstract class TaskRunner<T> {
      */
     private boolean isTaskDue(@NotNull LoopTask task, long timeNow) {
         // TODO test-cleanup: remove log after tests
-        System.out.println("isTaskDue(): timeNow: " + timeNow % 100000 + ", task.timeNextRun: " + task.getTimeNextRun() % 100000 + ", task: " + task.id);
+        final boolean due = task.getTimeNextRun() < timeNow + loopInterval + config.INTERVAL_MARGIN;
+        logTaskRunner(TAG, "isTaskDue() = " + due + ": timeNow " + timeNow % 100000 + ", timeNextRun " + task.getTimeNextRun() % 100000 + ", " + task.id);
 
         return task.getTimeNextRun() < timeNow + loopInterval + config.INTERVAL_MARGIN;
     }
@@ -416,20 +450,33 @@ public abstract class TaskRunner<T> {
      * @param input <tt>input</tt> to be used by the <tt>LoopTask</tt>
      */
     @VisibleForTesting(otherwise = VisibleForTesting.PROTECTED)
-    public void runTask(@NotNull IELoopTask id, @Nullable T input) {
+    public final void runTask(@NotNull IELoopTask id, @Nullable T input) {
         setInput(input);
         getTask(id).callback.run();
     }
 
     private void runTaskInstantly(@NotNull LoopTask task, long timeNow) {
-        if (isVoidInputType) {
-            runTask(task.id, null);
-            setTaskNrepsIntervalTime(task, timeNow);
-        } else {
+        if (!isVoidInputType) {
             // DO NOT run input-dependent task DIRECTLY - instead make it due now - that will restart
             // TaskRunnerEngine which will first yield input for the task before running it.
             task.setTimeNextRun(-1);
         }
+        // for task enabled by another task during TaskRunner.runAllTasks() with runOnStart=true
+        // to check if it should be called immediately or not because it is already in tasksToRun,
+        // what will make it run just now anyway (we prevent double-run this way)
+        else if (!tasksToRun.contains(task)) {
+            runTask(task.id, null);
+            setTaskNrepsIntervalTime(task, timeNow);
+        }
+
+        //        if (isVoidInputType) {
+//            runTask(task.id, null);
+//            setTaskNrepsIntervalTime(task, timeNow);
+//        } else {
+//            // DO NOT run input-dependent task DIRECTLY - instead make it due now - that will restart
+//            // TaskRunnerEngine which will first yield input for the task before running it.
+//            task.setTimeNextRun(-1);
+//        }
     }
 
 
@@ -453,20 +500,25 @@ public abstract class TaskRunner<T> {
             task.setTimeNextRun(timeNow + task.getInterval());
     }
 
+    /**
+     * SuccessDependantTask is guaranteed to have its <tt>failInterval</tt> set by <tt>Exception</tt>
+     * in {@link LoopTask} constructor
+     */
+    @SuppressWarnings("ConstantConditions")
     private void setSuccessDependantTask(LoopTask task, long timeNow) {
         final boolean isTaskSuccess = task.nextRunSetter.hasSuccess(task.id);
         final boolean isSuccessInterval = task.getInterval() == task.successInterval;
 
         // TODO test-cleanup: remove log after test
-//        System.out.println("\t^^ setSuccessDependantTask 0: interval: " + task.getInterval() + ", successInterval: " + task.successInterval + ", task: " + task.id);
-//        System.out.println("\t^^ setSuccessDependantTask 1: isTaskSuccess: " + isTaskSuccess + ", isSuccessInterval: " + isSuccessInterval + ", task: " + task.id);
+//        logTaskRunner(TAG, "\t^^ setSuccessDependantTask 0: interval: " + task.getInterval() + ", successInterval: " + task.successInterval + ", task: " + task.id);
+//        logTaskRunner(TAG, "\t^^ setSuccessDependantTask 1: isTaskSuccess: " + isTaskSuccess + ", isSuccessInterval: " + isSuccessInterval + ", task: " + task.id);
 
         if (task.getNReps() != null)
             if (isTaskSuccess)
                 setNRepsDependantTask(task);
 
         // TODO test-cleanup: remove log after test
-//        if (!task.isActive()) System.out.println("\t^^ setSuccessDependantTask 2: task got DISABLED, task: " + task.id);
+//        if (!task.isActive()) logTaskRunner(TAG, "\t^^ setSuccessDependantTask 2: task got DISABLED, task: " + task.id);
 
         if (!task.isActive())
             return;
@@ -474,12 +526,12 @@ public abstract class TaskRunner<T> {
         if (isTaskSuccess && !isSuccessInterval) {
             task.setInterval(task.successInterval);
             // TODO test-cleanup: remove log after test
-//            System.out.println("\t^^ setSuccessDependantTask 3: task gets its SUCCESS_INTERVAL, task: " + task.id);
+//            logTaskRunner(TAG, "\t^^ setSuccessDependantTask 3: task gets its SUCCESS_INTERVAL, task: " + task.id);
 
         } else if (!isTaskSuccess && isSuccessInterval) {
-            getTask(task.id).setInterval(config.INTERVAL_BASE);
+            task.setInterval(task.failedInterval);
             // TODO test-cleanup: remove log after test
-//            System.out.println("\t^^ setSuccessDependantTask 4: task gets INTERVAL_BASE interval: " + config.INTERVAL_BASE + " , task: " + task.id);
+//            logTaskRunner(TAG, "\t^^ setSuccessDependantTask 4: task gets INTERVAL_BASE interval: " + config.INTERVAL_BASE + " , task: " + task.id);
         }
     }
 
@@ -489,7 +541,7 @@ public abstract class TaskRunner<T> {
         task.setActive(task.getNReps() > 0);
 
         // TODO test-cleanup: remove log after test
-        System.out.println("\t @@ " + task.id + " nReps: " + task.getNReps());
+        logTaskRunner(TAG, "\t @@ " + task.id + " nReps: " + task.getNReps());
     }
 
 
@@ -527,13 +579,13 @@ public abstract class TaskRunner<T> {
         loopNextTime = timeNow + loopInterval;
 
         // TODO test-cleanup: remove log after test
-        System.out.println(getMyId() + " => adjustEngineSpeedIfShould().minInterval: " + minInterval + ", loopInterval before/after: " + intervalBefore + "/" + loopInterval);
+        logTaskRunner(TAG, getMyId() + " => adjustEngineSpeedIfShould().minInterval: " + minInterval + ", loopInterval before/after: " + intervalBefore + "/" + loopInterval);
 
         if (problems == null)
             problems = checkProblems();
 
         // TODO test-cleanup: remove log after test
-        System.out.println(getMyId() + " => adjustEngineSpeedIfShould().restartLoop() time: " + getTimeMs() + ", interval: " + minInterval + ", engineRestart: " + engineRestart);
+        logTaskRunner(TAG, getMyId() + " => adjustEngineSpeedIfShould().restartLoop() time: " + getTimeMs() + ", interval: " + minInterval + ", engineRestart: " + engineRestart);
 
         // if problems prevent engine from running it should stop here - check the TaskRunnerEngine implementation
         engine.restartLoop(problems, minInterval);
@@ -566,7 +618,7 @@ public abstract class TaskRunner<T> {
         long timeLeft;
 
         // TODO test-cleanup: remove log after tests
-//        System.out.println(getMyId() + " => getMinIntervalOfActiveTasks: timeNow: " + timeNow % 10000);
+//        logTaskRunner(TAG, getMyId() + " => getMinIntervalOfActiveTasks: timeNow: " + timeNow % 10000);
 
         for (LoopTask task : tasks) {
 
@@ -574,13 +626,13 @@ public abstract class TaskRunner<T> {
                 continue;
 
             // TODO test-cleanup: remove log after tests
-//            System.out.println("\t(task.getInterval(): " + task.getInterval() + ", minInterval: " + minInterval + ", task.id: " + task.id + ")");
+//            logTaskRunner(TAG, "\t(task.getInterval(): " + task.getInterval() + ", minInterval: " + minInterval + ", task.id: " + task.id + ")");
             if (task.getInterval() < minInterval)
                 minInterval = task.getInterval();
 
             timeLeft = timeToNextRun(task, timeNow);
             // TODO test-cleanup: remove log after tests
-//            System.out.println("\t\t(timeLeft: " + timeLeft + ", minInterval: " + minInterval + ", task.id: " + task.id + ")");
+//            logTaskRunner(TAG, "\t\t(timeLeft: " + timeLeft + ", minInterval: " + minInterval + ", task.id: " + task.id + ")");
             if (timeLeft < minInterval)
                 minInterval = timeLeft;
         }
@@ -603,11 +655,11 @@ public abstract class TaskRunner<T> {
      */
     private long timeToNextRun(@NotNull LoopTask task, long timeNow) {
         // TODO test-cleanup: remove log after tests
-        System.out.println("\t=> timeToNextRun: timeNow: " + timeNow % 10000 + ", task.timeNextRun: " + task.getTimeNextRun() % 10000 + ", task: " + task.id);
+        logTaskRunner(TAG, "\t=> timeNow: " + timeNow % 10000 + ", timeNextRun: " + task.getTimeNextRun() % 10000 + ", task: " + task.id);
 
         return Math.max(
                 task.getTimeNextRun() - timeNow,
-                config.DELAY_INSTANT_RUN_ONCE);
+                engine.getDelayInstant());
     }
 
 
@@ -615,27 +667,6 @@ public abstract class TaskRunner<T> {
      * ENABLE / DISABLE TASKS
      */
     // =============================================================================================
-    // TODO test it
-    public void enableTaskRepsLimited(@NotNull IELoopTask id, boolean runOnStart, @NotNull Integer nReps, boolean taskRestart) {
-        if (!(getTask(id) instanceof LoopTaskRepsLimited))
-            throw MException.get(EProdException.FORBIDDEN_TASK_TYPE_FOR_ENABLE_LIMITED, TAG);
-        enableTask(id, new TaskEnableParams(runOnStart, nReps, taskRestart));
-    }
-
-    // TODO test it
-    public void enableTaskRepsUnlimited(@NotNull IELoopTask id, boolean runOnStart, boolean taskRestart) {
-        if (!(getTask(id) instanceof LoopTaskRepsUnlimited))
-            throw MException.get(EProdException.FORBIDDEN_TASK_TYPE_FOR_ENABLE_UNLIMITED, TAG);
-        enableTask(id, new TaskEnableParams(runOnStart, null, taskRestart));
-    }
-
-    // TODO test it
-    public void enableTaskSingleRun(@NotNull IELoopTask id, boolean runOnStart, boolean taskRestart) {
-        if (!(getTask(id) instanceof LoopTaskSingleRun))
-            throw MException.get(EProdException.FORBIDDEN_TASK_TYPE_FOR_ENABLE_SINGLERUN, TAG);
-        enableTask(id, new TaskEnableParams(runOnStart, 1, taskRestart));
-    }
-
 
     /**
      * Default <tt>{@link TaskEnableParams}</tt> if <tt>params = null</tt> is passed here:
@@ -656,8 +687,9 @@ public abstract class TaskRunner<T> {
      */
     private synchronized void enableTask(@NotNull IELoopTask id, @Nullable TaskEnableParams params) {
         // TODO test-cleanup: remove log after tests
-        System.out.println(getMyId() + " => TaskRunner enableTask()  time " + getTimeMsNs() + " , task: " + id);
+        logTaskRunner(TAG, getMyId() + " => TaskRunner enableTask()  time " + getTimeMsNs() + " , task: " + id);
 
+        // default params in the absence of specified ones
         if (params == null)
             params = new TaskEnableParams();
 
@@ -678,15 +710,69 @@ public abstract class TaskRunner<T> {
             adjustEngineSpeedIfShould(false, null, timeNow);
     }
 
-    public synchronized void disableTask(@NotNull IELoopTask id) {
-        // TODO test-cleanup: remove log after tests
-        System.out.println(getMyId() + " => TaskRunner disableTask()  time " + getTimeMsNs() + " , task: " + id);
+//    // TODO 9: test it
+//    public void instantRunPermanentTask(@NotNull IELoopTask id) {
+//        if (!(getTask(id) instanceof LoopTaskPermanent))
+//            throw MException.get(EProdException.FORBIDDEN_TASK_TYPE_FOR_INSTANT_PERMANENT, TAG);
+//        enableTask(id, new TaskEnableParams(true, null, true));
+//    }
 
-        if (!getTask(id).isActive())
-            return;
+    // TODO 9: test it
+    public void restartPermanentTask(@NotNull IELoopTask id) {
+        if (!(getTask(id) instanceof LoopTaskPermanent))
+            throw MException.get(EProdException.FORBIDDEN_TASK_TYPE_FOR_INSTANT_PERMANENT, TAG);
+        enableTask(id, new TaskEnableParams(true, null, true));
+    }
 
-        getTask(id).setActive(false);
-        adjustEngineSpeedIfShould(false, null, timeMillisNow());
+    // TODO 9: test it
+    public final void enableTaskRepsLimited(@NotNull IELoopTask id, boolean runOnStart, @NotNull Integer nReps, boolean taskRestart) {
+        if (!(getTask(id) instanceof LoopTaskRepsLimited))
+            throw MException.get(EProdException.FORBIDDEN_TASK_TYPE_FOR_ENABLE_LIMITED, TAG);
+        enableTask(id, new TaskEnableParams(runOnStart, nReps, taskRestart));
+    }
+
+    // TODO 9: test it
+    public final void enableTaskRepsUnlimited(@NotNull IELoopTask id, boolean runOnStart, boolean taskRestart) {
+        if (!(getTask(id) instanceof LoopTaskRepsUnlimited))
+            throw MException.get(EProdException.FORBIDDEN_TASK_TYPE_FOR_ENABLE_UNLIMITED, TAG);
+        enableTask(id, new TaskEnableParams(runOnStart, null, taskRestart));
+    }
+
+    // TODO 9: test it
+    // "final" prevents it from Mockito.doNothing()
+    // Yet PowerMock cannot be used in Android tests because of missing dependencies in JavaBeans
+    // used by Google in Android
+    public /*final*/ void enableTaskSingleRun(@NotNull IELoopTask id, boolean runOnStart, boolean taskRestart) {
+        if (!(getTask(id) instanceof LoopTaskSingleRun))
+            throw MException.get(EProdException.FORBIDDEN_TASK_TYPE_FOR_ENABLE_SINGLERUN, TAG);
+        enableTask(id, new TaskEnableParams(runOnStart, 1, taskRestart));
+    }
+
+    /**
+     * Only use from outside {@link TaskRunner#runAllTasks()} - intended for other objects to
+     * control task active state.
+     * <br><br>If some task in <tt>runAllTasks</tt> needs to disable another task then get the task
+     * with {@link TaskRunner#getTask(IELoopTask)} and call its {@link LoopTask#setActive(boolean)}
+     * - to avoid calling twice  {@link TaskRunner#adjustEngineSpeedIfShould(boolean, ProblemArr, Long)}.
+     * <br>(Otherwise it will be called both in <tt>disableTask()</tt> and at the end of
+     * {@link TaskRunner#runAllTasks(Object)} immediately one by one)
+     *
+     * @param id
+     */
+    public /*final*/ synchronized void disableTask(@NotNull IELoopTask... taskIds) {
+
+        boolean doAdjust = false;
+
+        for (IELoopTask id : taskIds)
+            if (getTask(id).isActive()) {
+                // TODO test-cleanup: remove log after tests
+                logTaskRunner(TAG, getMyId() + " => TaskRunner disableTask()  time " + getTimeMsNs() + " , task: " + id);
+                doAdjust = true;
+                getTask(id).setActive(false);
+            }
+
+        if (doAdjust && engine.isRunning())
+            adjustEngineSpeedIfShould(false, null, timeMillisNow());
     }
 
 
@@ -700,8 +786,13 @@ public abstract class TaskRunner<T> {
     }
 
     private void checkInputValid(@Nullable T input) {
-        if ((isVoidInputType || isInputNullable) == (input == null))
-            return;
+        if (isVoidInputType) {
+            if (input == null)
+                return;
+        } else {
+            if (isInputNullable || input != null)
+                return;
+        }
 
         // Exception
         String inputClass = (input == null) ? "Void" : input.getClass().getSimpleName();
@@ -720,7 +811,10 @@ public abstract class TaskRunner<T> {
         return getParameterClass().getSimpleName();
     }
 
-    private Class<T> getParameterClass() {
+    /**
+     * Only protected for test implementation
+     */
+    protected Class<T> getParameterClass() {
         return (Class<T>)
                 ((ParameterizedType) getClass().getGenericSuperclass())
                         .getActualTypeArguments()[0];
@@ -731,10 +825,15 @@ public abstract class TaskRunner<T> {
      * INTERNAL TOOLS
      */
     // =============================================================================================
+
     /**
      * Use this method in {@link TaskRunner#createTasks()} to retrieve the one
      * {@link ILoopTaskSuccessChecker} which has to be set as {@link LoopTask#nextRunSetter} in given
      * <tt>LoopTask</tt>
+     * <br><br>We cannot pass ready objects to <tt>createTasks</tt> since <tt>TaskRunner</tt> is generic
+     * and concrete objects will only be set in its implementations in any number and type as needed
+     * by them. Hence we only set <tt>runSetterClass</tt> for the implementation to look it up in
+     * its array of runSetters passed to constructor.
      *
      * @param runSetterClass class of the <tt>ILoopTaskSuccessChecker</tt> we want to get from the array
      * @return one <tt>ILoopTaskSuccessChecker</tt>
@@ -752,8 +851,8 @@ public abstract class TaskRunner<T> {
         throw MException.get(EProdException.RUN_SETTER_NOT_FOUND, " runSetterClass: " + runSetterClass.getSimpleName(), TAG);
     }
 
-    // TODO android test tasks' params at creation and then at app-kill -> recreation
-    protected void restoreTaskParamsFromStorage() {
+    // TODO 9: android test tasks' params at creation and then at app-kill -> recreation
+    protected final void restoreTaskParamsFromStorage() {
         for (LoopTask task : tasks)
             task.readParams();
     }
@@ -769,8 +868,12 @@ public abstract class TaskRunner<T> {
     /**
      * Private clock of the task-runner - unifies time reads for all its purposes.
      */
-    protected long timeMillisNow() {
+    protected final long timeMillisNow() {
         return utilsTime.nowMillis(); // timeNowMillis();
+    }
+
+    protected final long timeSecondsNow() {
+        return utilsTime.currentTimestamp(); // timeNowMillis();
     }
 
 //    // source:

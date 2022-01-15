@@ -2,13 +2,13 @@ package smartloc.truckphone.globals.components.taskRunner.methodTests;
 
 import org.junit.Test;
 
-import smartloc.truckphone.globals.components.problemList.ProblemArr;
-import smartloc.truckphone.globals.components.taskRunner.testImplementation.EFakeTask;
-import smartloc.truckphone.globals.components.taskRunner.testImplementation.FakeConfig;
+import smartloc.truckphone.globals.components.model.ProblemArr;
+import smartloc.truckphone.toolsForUnitTests.unitTestImplementations.unitTestOverrideClasses.UnitTestConfig;
+import smartloc.truckphone.toolsForUnitTests.unitTestImplementations.unitTestOverrideClasses.unitTestTaskRunner.EFakeTask;
 import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.truckphone.test_helpers.waiting_counters.WaitingThread;
 import smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils;
-import smartloc.truckphone.unitTestTools.TaskRunnerTestBase;
+import smartloc.truckphone.toolsForUnitTests.unitTestImplementations.unitTestSuperclasses.UnitTestBase_TaskRunner;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
@@ -21,12 +21,12 @@ import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils.joinWaitingThread;
-import static smartloc.truckphone.unitTestTools.UnitTestUtils.prepTask;
-import static smartloc.truckphone.unitTestTools.UnitTestUtils.prepTaskWithInterval;
-import static smartloc.truckphone.unitTestTools.UnitTestUtils.printCaseSeparator;
+import static smartloc.truckphone.toolsForUnitTests.unitTestUtils.UnitTestUtils.prepTask;
+import static smartloc.truckphone.toolsForUnitTests.unitTestUtils.UnitTestUtils.prepTaskWithInterval;
+import static smartloc.truckphone.toolsForUnitTests.unitTestUtils.UnitTestUtils.printCaseSeparator;
 
 
-public class TaskRunnerMeth_adjustEngineSpeed_Test extends TaskRunnerTestBase {
+public class TaskRunnerMeth_adjustEngineSpeed_Test extends UnitTestBase_TaskRunner {
 
     // LEGEND
     // T - engine restarts twice with interval = DELAY_INSTANT_RUN_ONCE => time to closest task
@@ -50,7 +50,6 @@ public class TaskRunnerMeth_adjustEngineSpeed_Test extends TaskRunnerTestBase {
     @Test
     public void c10__setsIntervalToMinimalOf_onlyTasksWhoShouldRun_andIgnoresTheRest() {
         doNothing().when(engineVoid).startLoop(any(), anyLong());
-//        long exp = interval2;
         long timeNow = 1000L;
 
         // takes to calculation all tasks which are active
@@ -84,7 +83,7 @@ public class TaskRunnerMeth_adjustEngineSpeed_Test extends TaskRunnerTestBase {
         final int delayInstant = (int) fConfig.DELAY_INSTANT_RUN_ONCE;
         final int timeNewTimerTask = 10;
         final int timeRunTasks = 5;
-        final int interval1 = (int) FakeConfig.UNIT_1;
+        final int interval1 = (int) UnitTestConfig.UNIT_1;
         final int interval3 = interval1 * 3;
         int timeoutMs_SMALL, timeoutMs_BIG;
         int nVoid1 = 0, nVoid3 = 0, nRestart = 0;
@@ -94,7 +93,7 @@ public class TaskRunnerMeth_adjustEngineSpeed_Test extends TaskRunnerTestBase {
         printCaseSeparator(1);
 
         // ...........................................................
-        // engine_____  ---s--\--\--\-  -\--\--\--\--\--\-
+        // engine       ---s--\--\--\-  -\--\--\--\--\--\-
         // interval__1  ---\--\--\--\-  -\--\--\--\--\--\-
         // interval__1  --------01--\-  -\--\--\--\--\--\-
 
@@ -117,7 +116,7 @@ public class TaskRunnerMeth_adjustEngineSpeed_Test extends TaskRunnerTestBase {
         WaitingUtils.joinWaitingThread(waitingThread_SMALL);
         runnerVoid.enableTaskRepsLimited(void_3_nReps_1.id, false, 100, false);
         WaitingUtils.joinWaitingThread(waitingThread_BIG);
-        runnerVoid.stopTaskLoop();
+        runnerVoid.stop();
 
         // then
         assertFalse(engineVoid.isRunning());
@@ -132,7 +131,7 @@ public class TaskRunnerMeth_adjustEngineSpeed_Test extends TaskRunnerTestBase {
         printCaseSeparator(2);
 
         // ...........................................................
-        // engine_____  ---s--\--\--\--\--\-  -\--\--\--\-
+        // engine       ---s--\--\--\--\--\-  -\--\--\--\-
         // interval__1  ---\--\--\--\--\--\-  -\--\--\--\-
         // interval__3  --------0------2----  -\--\--\--\-
 
@@ -155,7 +154,7 @@ public class TaskRunnerMeth_adjustEngineSpeed_Test extends TaskRunnerTestBase {
         WaitingUtils.joinWaitingThread(waitingThread_SMALL);
         runnerVoid.enableTaskRepsLimited(void_3_nReps_1.id, false, 100, false);
         WaitingUtils.joinWaitingThread(waitingThread_BIG);
-        runnerVoid.stopTaskLoop();
+        runnerVoid.stop();
 
         // then
         assertFalse(engineVoid.isRunning());
@@ -213,7 +212,7 @@ public class TaskRunnerMeth_adjustEngineSpeed_Test extends TaskRunnerTestBase {
         // when - new loopInterval different = 2, ProblemArr = null
         noEngineRestart = false;
         problems = new ProblemArr();
-        problems.add(EProblem.NETWORK_OFF);
+        problems.add(EProblem.NETWORK_LONG_OFF);
         problems.add(EProblem.PASSWORD_MISSING);
         expInterval = interval3;
         prepTask(fConfig, false, timeNow + interval1, void_1_unlimit);
@@ -259,7 +258,7 @@ public class TaskRunnerMeth_adjustEngineSpeed_Test extends TaskRunnerTestBase {
         // - check interval is now equal to shortest of active tasks
         // FakeTaskRunnerVoid starts with tasks that should set the interval to DELAY_INSTANT_RUN_ONCE
         runnerVoid.startTaskLoop(null);
-        runnerVoid.stopTaskLoop();
+        runnerVoid.stop();
         assertEquals(fConfig.DELAY_INSTANT_RUN_ONCE, runnerVoid.getLoopInterval());
 
 
@@ -272,7 +271,7 @@ public class TaskRunnerMeth_adjustEngineSpeed_Test extends TaskRunnerTestBase {
         void_3_nReps_1.setNReps(100);
 
         // ...........................................................
-        // engine_____  --S--c--  ---i--------\--  ------\-
+        // engine       --S--c--  ---i--------\--  ------\-
         // interval: 1  --\--3--  ---------------  --------
         // interval: 3  --\-----  ---\--------\--  ------\-
         //              --1--2--  ---3--------4--  --------
@@ -285,7 +284,7 @@ public class TaskRunnerMeth_adjustEngineSpeed_Test extends TaskRunnerTestBase {
         waitingThread_D = WaitingUtils.justStartWaiting(timeoutMs_D, waitInterval);
         runnerVoid.startTaskLoop(null);
         WaitingUtils.joinWaitingThread(waitingThread_D);
-        runnerVoid.stopTaskLoop();
+        runnerVoid.stop();
 
         // - TaskRunner.getInterval() = longActiveTask.getInterval() - shortFinishedTask.getInterval()
         assertTrue(runnerVoid.getLoopInterval() > void_1_unlimit.getInterval());
@@ -308,7 +307,7 @@ public class TaskRunnerMeth_adjustEngineSpeed_Test extends TaskRunnerTestBase {
                 /* test */ + interval1;
 
         // ...........................................................
-        // engine_____  --S--c-----i--------\--  ------\-
+        // engine       --S--c-----i--------\--  ------\-
         // interval: 1  --\--3-----------------  --------
         // interval: 3  --\--------\--------\--  ------\-
         //              --1--2----34--------5--  --------
@@ -330,7 +329,7 @@ public class TaskRunnerMeth_adjustEngineSpeed_Test extends TaskRunnerTestBase {
         verify(engineVoid, times(nStartLoop)).startLoop(any(), anyLong());
         // ...........
         WaitingUtils.joinWaitingThread(waitingThread_D);
-        runnerVoid.stopTaskLoop();
+        runnerVoid.stop();
 
         // verify
         // - adjustInterval() should have been called 2 times
@@ -380,7 +379,7 @@ public class TaskRunnerMeth_adjustEngineSpeed_Test extends TaskRunnerTestBase {
                 /* test */ + interval2 * 3;
 
         // ...........................................................
-        // engine_____  --S-----x--------  -----------------
+        // engine       --S-----x--------  -----------------
         // interval: 2  --\-----3--------  -----------------
         // interval: 2  --3--------------  -----------------
         //              --1-----2--------  -----------------

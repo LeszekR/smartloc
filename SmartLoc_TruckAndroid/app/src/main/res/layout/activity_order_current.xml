@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/activity_current_order"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/activity_background"
+    android:padding="@dimen/offset_small_1"
+    tools:context="smartloc.truckphone.features.orders.view.ActvOrderCurrent">
+
+    <!-- TODO 9: replace ALL dimens like ..offset.. with dimens_aliases for given density in ALL xml files-->
+
+    <LinearLayout
+        android:id="@+id/curr_order_but_home"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintEnd_toStartOf="@id/curr_order_title"
+        app:layout_constraintHorizontal_chainStyle="spread_inside"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@id/curr_order_title">
+
+        <include layout="@layout/merge_actv_button_home" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/curr_order_title"
+        style="@style/activity_title"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/offset_big_05"
+        android:layout_marginStart="@dimen/offset_small_1"
+        android:layout_marginLeft="@dimen/offset_small_1"
+        android:layout_marginBottom="@dimen/offset_small_1"
+        android:text="@string/activity_order_current_title"
+        app:layout_constraintBottom_toTopOf="@id/curr_order_web_view"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintStart_toEndOf="@id/curr_order_but_home"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="1.0" />
+
+    <WebView
+        android:id="@+id/curr_order_web_view"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="@dimen/offset_small_1"
+        android:layout_marginBottom="@dimen/offset_small_1"
+        android:background="@color/activity_title_background"
+        app:layout_constraintBottom_toTopOf="@id/curr_order_but_messages"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/curr_order_title">
+
+    </WebView>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/curr_order_but_messages"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/activity_background"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/curr_order_web_view">
+
+        <include layout="@layout/merge_actv_button_bar_msgs" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

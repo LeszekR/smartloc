@@ -5,27 +5,28 @@ import org.jetbrains.annotations.NotNull;
 import androidx.annotation.Nullable;
 import smartloc.truckphone.exceptions.EProdException;
 import smartloc.truckphone.exceptions.MException;
-import smartloc.truckphone.globals.configuration.Config;
 
 import static smartloc.truckphone.globals.components.taskRunner.TaskRunnerStorage.makeStorageId_active;
 
 public class LoopTaskRepsUnlimited extends LoopTask {
 
     public LoopTaskRepsUnlimited(@NotNull TaskRunnerStorage storage,
-                                 @NotNull Config config,
                                  @NotNull IELoopTask id,
-                                 @Nullable ILoopTaskSuccessChecker nextRunSetter,
                                  @NotNull Runnable callback,
-                                 long interval, boolean active) {
+                                 long delayInstant,
+                                 @Nullable Long failInterval,
+                                 @Nullable ILoopTaskSuccessChecker nextRunSetter,
+                                 long interval,
+                                 boolean active) {
 
-        super(storage, config, id, false, nextRunSetter, callback, interval, null, active);
+        super(storage, id, callback, delayInstant, failInterval, nextRunSetter, false, interval, null, active);
     }
 
     @Override
     public final void readParams() {
         readInterval();
         readTimeNextRun();
-        active = storage.readActive(makeStorageId_active(id));
+        active = storage.readActive(makeStorageId_active(id), active);
     }
 
     @Override

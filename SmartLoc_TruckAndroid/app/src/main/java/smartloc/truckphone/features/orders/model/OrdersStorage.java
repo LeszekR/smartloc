@@ -16,13 +16,13 @@ import smartloc.truckphone.exceptions.MException;
 import smartloc.truckphone.globals.components.model.StorageBase;
 import smartloc.truckphone.globals.components.model.JsonEntry;
 import smartloc.truckphone.main.controller.main.Main;
-import smartloc.truckphone.utils.debugTools.MyLog;
+import smartloc.truckphone.testTools.MyLog;
 
 @Singleton
 public class OrdersStorage extends StorageBase {
 
 
-    private final String TAG = getClass().getSimpleName();
+    private final String TAG = getClass().getSimpleName() + "@" + this.hashCode();
 
     private static final String ORDERS = "orders";
 
@@ -69,14 +69,14 @@ public class OrdersStorage extends StorageBase {
     }
 
     public void setOrdersTimeSpan (long start, long end) {
-        // TODO consider changing to analysis of all saved orders and getting oldest date of unfinshed
+        // TODO 9: consider changing to analysis of all saved orders and getting oldest date of unfinshed
         //  loading to latest date of unfinished unloading
         commitLong(EOrdersStorage.ORDERS_START, start);
         commitLong(EOrdersStorage.ORDERS_END, end);
     }
 
     public Pair<Long, Long> getOrdersTimeSpan () {
-        // TODO consider changing to analysis of all saved orders and getting oldest date of unfinshed
+        // TODO 9: consider changing to analysis of all saved orders and getting oldest date of unfinshed
         //  loading to latest date of unfinished unloading
         return new Pair<Long, Long>(
                 readLong(EOrdersStorage.ORDERS_START, 0),
@@ -85,7 +85,7 @@ public class OrdersStorage extends StorageBase {
     }
 
     public Set<Order> getOrdersAll(long timeFrom, long timeTo) {
-        // TODO add filter of returned orders - between timeFrom and timeTo
+        // TODO 9: add filter of returned orders - between timeFrom and timeTo
         //     return orders_found within date limits;
         return ordersData.get();
     }
@@ -98,7 +98,7 @@ public class OrdersStorage extends StorageBase {
     //     orders[] = THIS.getOrdersAll (now, 1 year back);
     //     currOrders [] = … pick only current ones …;
     //     return currOrders;
-        // TODO implement getCurrentOrders() - mocked null now
+        // TODO 9: implement getCurrentOrders() - mocked null now
         MyLog.d(TAG, EProdException.UNIMPLEMENTED_METHOD.name());
         return null;
 //        throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);

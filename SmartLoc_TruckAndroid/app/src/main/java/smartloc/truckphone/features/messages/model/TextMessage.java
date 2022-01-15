@@ -3,10 +3,10 @@ package smartloc.truckphone.features.messages.model;
 import java.util.Date;
 
 import androidx.annotation.NonNull;
-import smartloc.truckphone.utils.debugTools.MyLog;
+import smartloc.truckphone.testTools.MyLog;
 
 
-// TODO clean this class - leave only data, move methods to other singleton class
+// TODO 9: clean this class - leave only data, move methods to other singleton class
 public class TextMessage implements Comparable<TextMessage> {
 
     //Data

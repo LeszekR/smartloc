@@ -16,7 +16,7 @@ import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceiveRaw.rawS
 import smartloc.truckphone.netGsmComm.model.SendStorage;
 import smartloc.truckphone.netGsmComm.model.packet.PacketToServer;
 import smartloc.truckphone.netGsmComm.model.packetToServerHandlers.PacketToServerHandlerBox;
-import smartloc.truckphone.utils.debugTools.MyLog;
+import smartloc.truckphone.testTools.MyLog;
 
 
 /**
@@ -91,7 +91,7 @@ public class SchedulerOutbox {
             }
 
             // successfully merged!
-            if (packetToServerHandlerBox.getHandlerToServer(packetToSend).tryAbsorb(packetToSend, packet)) {
+            if (packetToServerHandlerBox.get(packetToSend).tryAbsorb(packetToSend, packet)) {
 //                if (packet != null)
 //                    packet.setAbsorbedByOtherPacket(true);
                 packet.setAbsorbedByOtherPacket(true);

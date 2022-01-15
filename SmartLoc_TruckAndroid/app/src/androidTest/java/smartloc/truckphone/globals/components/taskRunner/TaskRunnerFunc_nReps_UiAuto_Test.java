@@ -1,15 +1,21 @@
 package smartloc.truckphone.globals.components.taskRunner;
 
+import org.junit.Ignore;
 import org.junit.Test;
 
 import smartloc.truckphone.exceptions.MException;
-import smartloc.truckphone.utils.EInstrTestException;
+import smartloc.truckphone.toolsForInstrTests.instrTestUtils.EInstrTestException;
 
 
+@Ignore("UiAutomator crashes on app kill - cannot test it this way. " +
+        "Underlying logic is tested in TaskRunnerMeth_constructor_Test." +
+        "Once you find a way of testing quit/kill the app without testCrash - finish the tests.")
 public class TaskRunnerFunc_nReps_UiAuto_Test {
 
+    // TODO 2: UiAutomator TaskRunner tests - up till noww this seemed impossible to test since this
+    //  action kills the app - UIAutomator cannot cope with this situation.
 
-    private final String TAG = getClass().getSimpleName();
+    private final String TAG = getClass().getSimpleName() + "@" + this.hashCode();
 
     // LEGEND
     // T - engine restarts twice with interval = DELAY_INSTANT_RUN_ONCE => time to closest task
@@ -30,8 +36,8 @@ public class TaskRunnerFunc_nReps_UiAuto_Test {
     // TASK WITH NREPS RUNS ONLY NREPS
     // =============================================================================================
     @Test
-    public void c13_withOnlySomeNRepsLeft__whenTaskRunnerCreated__onlyRemainingRepsRun_() {
-        // TODO implement : notCreatedYet:StoreReps + test with UiAutomator turning app off => on
+    public void c13_withOnlySomeNRepsLeft__whenTaskRunnerCreated__onlyRemainingRepsRun() {
+        // Store reps + test with UiAutomator turning app off => on
         //  - look to: TaskRunnerFunc_nReps_Test.c12_withOnlySomeNRepsLeft__whenTaskRunnerRestarts__onlyRemainingRepsRun
         throw MException.get(EInstrTestException.UNIMPLEMENTED_UIAUTOMATOR_TEST, TAG);
     }
@@ -41,7 +47,6 @@ public class TaskRunnerFunc_nReps_UiAuto_Test {
     // =============================================================================================
     @Test
     public void c28_whenTaskRunnerCreated__tasksWithNoStoreTime_runImmediately() {
-        // TODO test with UiAutomator - turn app off => on
 //        when created TaskRunner then all tasks with no storeTime run
 //        when created TaskRunner then all tasks with storeTime run if time due
         throw MException.get(EInstrTestException.UNIMPLEMENTED_UIAUTOMATOR_TEST, TAG);
@@ -49,8 +54,7 @@ public class TaskRunnerFunc_nReps_UiAuto_Test {
 
     @Test
     public void c29_whenTaskRunnerCreated__storeTimeTasks_dontRunUnlessDue() {
-        // TODO test with UiAutomator - turn app off => on
-//        when stopped and started TaskRunner then only tasks with timeNextRun expired run   others dont
+        //  when stopped and started TaskRunner then only tasks with timeNextRun expired run others dont
         throw MException.get(EInstrTestException.UNIMPLEMENTED_UIAUTOMATOR_TEST, TAG);
     }
 

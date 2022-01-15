@@ -16,7 +16,7 @@ import smartloc.truckphone.netGsmComm.model.BinaryDataWrapper;
 import smartloc.truckphone.netGsmComm.model.packet.CompositePacketToServer;
 import smartloc.truckphone.netGsmComm.model.packet.PacketToServer;
 import smartloc.truckphone.netGsmComm.model.packet.PacketToServerUtil;
-import smartloc.truckphone.utils.debugTools.MyLog;
+import smartloc.truckphone.testTools.MyLog;
 
 import static smartloc.truckphone.globals.configuration.StringConstants.COMPOSITE_PACKET_KEY;
 import static smartloc.truckphone.globals.configuration.StringConstants.PASSWORD_KEY;
@@ -60,11 +60,11 @@ public class AsyncHttpRequest extends AsyncTask<Void, Void, String> {
         Map<String, String> params = new HashMap<>();
 
         // phone number
-        // TODO what if getPhoneNo() returns null ?? - solve it or ignore if this check is done prior to this
+        // TODO 9: what if getPhoneNo() returns null ?? - solve it or ignore if this check is done prior to this
         params.put(PHONE_NUMBER_KEY, reqsStorage.getPhoneNo());
 
         // password, if we have one
-        // TODO : Sprawdzić czy obsłużono przypadek braku hasła tutaj. Jesli nie - obsłuzyć.
+        // TODO 9: : Sprawdzić czy obsłużono przypadek braku hasła tutaj. Jesli nie - obsłuzyć.
         String password = reqsStorage.getPassword();
         usedPassword = password;
         if (password != null)

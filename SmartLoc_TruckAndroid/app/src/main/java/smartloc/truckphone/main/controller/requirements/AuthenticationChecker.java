@@ -9,7 +9,7 @@ import smartloc.truckphone.main.controller.main.AppState;
 import smartloc.truckphone.main.model.ReqsStorage;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceiveRaw.rawNetwork.RawReceiverPush;
 import smartloc.truckphone.netGsmComm.model.SendStorage;
-import smartloc.truckphone.utils.debugTools.MyLog;
+import smartloc.truckphone.testTools.MyLog;
 
 
 @Singleton
@@ -99,8 +99,16 @@ public class AuthenticationChecker {
             if (reqsStorage.getPhoneNo() == null)
                 return;
 
-            // TODO why do we keep asking new firebaseId here? How can we detect our id is stale and
+            // TODO 9: why do we keep asking new firebaseId here? How can we detect our id is stale and
             //  only request new one then?
+
+            // TODO 1: show dialog with progress
+            //  - czy athentication checker wyświetla / nie wyświetla pasek postępu zależnie
+            //  - wyświetlić tylko jesli użytkownik ręcznie uruchomił uzyskanie hasła
+            //  - jeśli już ma firebase i hasło - to ma nie wyświetlić progressbaru
+            //  - być może dodać dialog że hjasło już jest - zakóńczono - po pobraniu obu - jeśli pzredtem widoczny był progressbar
+            //  - wyświetlać za pierwszym otwarciem / po utracie hasła - przy pierwszej próbie authentication checker ? - a przy kolejnych już nie?
+            //  - jeśli przyszedł timeout - nie wyświetlać ponownie - rozwiązać to gdy tiemout powoduje że autentykacja jest wywoływana co chwila
             String firebaseId = rawReceiverPush.getCurrentFirebaseInstanceId();
 
             if (firebaseId == null) {

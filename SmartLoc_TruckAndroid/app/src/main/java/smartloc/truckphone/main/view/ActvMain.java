@@ -5,10 +5,15 @@ import android.graphics.PorterDuff;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
+import android.widget.ImageButton;
+
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import javax.inject.Inject;
 
 import androidx.core.content.ContextCompat;
+import smartloc.truckphone.R;
 import smartloc.truckphone.features.drivingStyle.view.ActvDrivingStyle;
 import smartloc.truckphone.features.messages.controller.MessageUIUtility;
 import smartloc.truckphone.features.messages.view.ActvMessagesQuick;
@@ -16,15 +21,16 @@ import smartloc.truckphone.features.orders.view.ActvOrderCurrent;
 import smartloc.truckphone.features.orders.view.ActvOrdersAll;
 import smartloc.truckphone.features.tracking.controller.LocActivator;
 import smartloc.truckphone.globals.components.activityComponents.BaseActivity;
+import smartloc.truckphone.globals.utils.EPhoneSettings;
 import smartloc.truckphone.globals.utils.Util;
-import smartloc.truckphone.info.infoForPhoneUser.view.dialogs.Dialogs;
+import smartloc.truckphone.info.infoForPhoneUser.controller.Info;
 import smartloc.truckphone.main.controller.language.LanguageCodes;
 import smartloc.truckphone.main.controller.main.AppState;
 import smartloc.truckphone.main.controller.main.Main;
-import smartloc.truckphone.R;
-import smartloc.truckphone.utils.debugTools.ActvDebug;
-import smartloc.truckphone.utils.debugTools.DebugSettings;
-import smartloc.truckphone.utils.debugTools.MyLog;
+import smartloc.truckphone.main.controller.main.mainLoop.MainLoop;
+import smartloc.truckphone.testTools.ActvDebug;
+import smartloc.truckphone.testTools.DebugSettings;
+import smartloc.truckphone.testTools.MyLog;
 
 
 public class ActvMain extends BaseActivity {
@@ -34,7 +40,6 @@ public class ActvMain extends BaseActivity {
     private static final String EXIT_DIALOG_TAG = "EXIT_DIALOG";
     private static final String TRACKING_DIALOG_TAG = "tracking_time_dialog_fragment";
     private static final String DIALOG_TURN_TRACKING_ON_TAG = "dialog_turn_tracking_on";
-//    private DlgLocTrackerStartFrag trackingDialogFragment;
 
     @Override
     protected int getLayoutID() {
@@ -42,11 +47,14 @@ public class ActvMain extends BaseActivity {
     }
 
     @Inject protected AppState appState;
-    @Inject protected Dialogs dialogs;
+    @Inject protected MainLoop mainLoop;
     @Inject protected LocActivator locActivator;
+    @Inject protected Info info;
     @Inject protected MessageUIUtility messageUIUtility;
     @Inject protected Util util;
     @Inject protected DebugSettings debugSettings;
+
+    private Intent intent;
 
 
     // ACTIVITY LIFE CYCLE
@@ -55,31 +63,64 @@ public class ActvMain extends BaseActivity {
     protected void onCreate(Bundle savedInstanceState) {
         ((Main) getApplicationContext()).appGraph.inject(this);
         super.onCreate(savedInstanceState);
+        locActivator.setActvMain(this);
         addDebugButton();
-        MyLog.v(LOG_TAG, "ActvMain created.");
+        intent = getIntent();
     }
-
-//    @Override
-//    protected void onStart() {
-//        super.onStart();
-//        updateTrackingButton();
-//    }
 
     @Override
     public void onResume() {
         super.onResume();
-        updateTrackingButton();
+        runIntentAction();
+        updateButtonTracking();
+        updateButtonServer(false);
+        // TODO 1: uncomment when appState hasNewMessage() and hasNewOrder() are implemented
+//        updateButtonMessages();
+//        updateButtonOrdersAll();
     }
 
-//    @Override
-//    protected void onPause() {
-////        if (trackingDialogFragment != null) {
-////            trackingDialogFragment.dismiss();
-////            trackingDialogFragment = null;
-////        }
-//        super.onPause();
-//    }
+    /**
+     * When it is called:
+     * https://developer.android.com/guide/components/activities/tasks-and-back-stack#IntentFlagsForTasks
+     */
+    @Override
+    public void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        this.intent = intent;
+    }
 
+    private void runIntentAction() {
+        if (intent == null || intent.getExtras() == null) {
+            MyLog.v(LOG_TAG,
+                    "....>> runIntentAction(): intent = " + (intent == null ? "NULL" : "NOT NULL")
+                            + (intent == null ? "" : ", getExtras() = " + (intent.getExtras() == null ? "NULL" : "NOT NULL")));
+            return;
+        }
+
+        if (isIntentAction(R.id.action_show_reminders))
+            info.actionNotifShowReminder();
+
+        else if (isIntentAction(R.id.action_turn_on_gps))
+            locActivator.askGpsOn();
+
+        else if (isIntentAction(R.id.action_turn_on_tracking))
+            info.askLocTrackerStart();
+
+        else if (isIntentAction(R.id.action_turn_on_network))
+            util.openPhoneSettings(EPhoneSettings.MOBILE_DATA);
+
+        intent = null;
+    }
+
+    private boolean isIntentAction(int actionId) {
+        return intent.getIntExtra(String.valueOf(actionId), -1) > 0;
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        locActivator.onGpsRequestResult(requestCode, resultCode, data);
+    }
 
     // LANGUAGE BUTTONS ONCLICK
     //==============================================================================================
@@ -127,26 +168,112 @@ public class ActvMain extends BaseActivity {
     }
 
     public void buttonExitOnClick(View view) {
-        dialogs.askDoExit();
+        info.askDoExit();
+    }
+
+    // ****************************8
+    // TODO 1: remove after creating test for ActvMain.updateButtonServer()
+    private boolean serverOk;
+    // ****************************
+    public void buttonServerOnClick(View view) {
+        // TODO 1: replace after manual test with call to appState.getServerStatus() and setting
+        //  color of server-button to red-yellow-green
+        serverOk = !serverOk;
+        updateButtonServer(serverOk);
+
+        // TODO 9:
+        //  - set color of server-button to red-yellow-green for : OUT, SMS_ONLY, HTTLP_OK
+        //  - add dialog asking to enable net if server is on sms only
     }
 
 
     // PUBLIC
     //==============================================================================================
-    public void updateTrackingButton() {
+    public void updateButtonTracking() {
         final Button trackingButton = findViewById(R.id.button_tracking);
 
-        if (appState.isTrackingOn()) {
-            trackingButton.setText(R.string.button_tracking_disable);
-            trackingButton.getBackground().setColorFilter(
-                    ContextCompat.getColor(main, R.color.background_button_tracking_on),
+        if (!appState.isTrackingOn())
+            setButtonTextAndColor(trackingButton,
+                    R.string.button_main_tracking_enable,
+                    R.color.background_button_main_alarm);
+
+        else if (!appState.isGpsOn() && appState.isNetAvailable())
+            setButtonTextAndColor(trackingButton,
+                    R.string.button_tracking_disable,
+                    R.color.background_button_main_warning);
+
+        else
+            setButtonTextAndColor(trackingButton,
+                    R.string.button_tracking_disable,
+                    R.color.background_button_main_ok);
+    }
+
+    public void updateButtonMessages() {
+        // TODO 1: TEST updateButtonMessages()
+        final Button messagesButton = findViewById(R.id.button_messages_main);
+
+        if (appState.hasNewMsg())
+            setButtonTextAndColor(messagesButton,
+                    R.string.button_main_messages_new,
+                    R.color.background_button_main_warning);
+        else
+            setButtonTextAndColor(messagesButton,
+                    R.string.button_main_messages,
+                    R.color.background_button_main_ok);
+    }
+
+    public void updateButtonOrdersAll() {
+        // TODO 1: TEST updateButtonOrdersAll()
+        final Button ordersButton = findViewById(R.id.button_all_orders);
+
+        if (appState.hasNewMsg())
+            setButtonTextAndColor(ordersButton,
+                    R.string.button_main_all_orders_new,
+                    R.color.background_button_main_warning);
+        else
+            setButtonTextAndColor(ordersButton,
+                    R.string.button_main_all_orders,
+                    R.color.background_button_main_ok);
+    }
+
+    public void updateButtonServer(boolean serverOk) {
+        // TODO 1: TEST updateButtonServer()
+        final ImageButton serverButton = findViewById(R.id.but_server);
+
+        if (serverOk)
+            setButtonIconAndColor(serverButton,
+                    R.drawable.icons8_online_48,
+                    R.color.background_button_main_ok);
+
+        else
+            setButtonIconAndColor(serverButton,
+                    R.drawable.icons8_offline_48,
+                    R.color.background_button_main_alarm);
+    }
+
+    private void setButtonIconAndColor(@NotNull ImageButton button, int iconId, @Nullable Integer colorId) {
+        button.setImageDrawable(getResources().getDrawable(iconId));
+        setButtonColor(button, colorId);
+    }
+
+    private void setButtonColor(@NotNull Button button, @Nullable Integer colorId) {
+        button.getBackground().setColorFilter(
+                ContextCompat.getColor(main, colorId),
+                PorterDuff.Mode.MULTIPLY);
+    }
+
+    private void setButtonTextAndColor(@NotNull Button button, int stringId, @Nullable Integer colorId) {
+        button.setText(stringId);
+        setButtonColor(button, colorId);
+    }
+
+    private void setButtonColor(@NotNull ImageButton button, @Nullable Integer colorId) {
+        if (colorId != null)
+            button.getBackground().setColorFilter(
+                    ContextCompat.getColor(main, colorId),
                     PorterDuff.Mode.MULTIPLY);
-        } else {
-            trackingButton.setText(R.string.button_main_tracking_enable);
-            trackingButton.getBackground().setColorFilter(
-                    ContextCompat.getColor(main, R.color.background_button_tracking_off),
-                    PorterDuff.Mode.MULTIPLY);
-        }
+        else
+            button.getBackground().setColorFilter(null);
     }
 
 
@@ -162,9 +289,9 @@ public class ActvMain extends BaseActivity {
 
     private void toggleTracking() {
         if (appState.isTrackingOn())
-            dialogs.locTrackerStop();
+            info.askLocTrackerStop();
         else
-            dialogs.locTrackerStart();
+            info.askLocTrackerStart();
     }
 
     private void addDebugButton() {

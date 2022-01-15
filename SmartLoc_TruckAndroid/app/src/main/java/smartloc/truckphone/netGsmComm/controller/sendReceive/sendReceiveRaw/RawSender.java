@@ -7,7 +7,7 @@ import androidx.annotation.NonNull;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceiveRaw.rawNetwork.RawSenderHttp;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceiveRaw.rawSms.RawSenderSms;
 import smartloc.truckphone.netGsmComm.model.packet.CompositePacketToServer;
-import smartloc.truckphone.utils.debugTools.MyLog;
+import smartloc.truckphone.testTools.MyLog;
 
 
 /**

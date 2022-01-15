@@ -76,9 +76,9 @@ public class Sender implements ILoopTaskSuccessChecker {
     // =============================================================================================
     @Override
     public boolean hasSuccess(IELoopTask id) {
-        // TODO return true if SEND_OLD_PACKETS was successful - all old packets have been sent
+        // TODO 9: return true if SEND_OLD_PACKETS was successful - all old packets have been sent
         // TODO: restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, TAG);
-        // TODO remove temp stub!
+        // TODO 9: remove temp stub!
         return false;
     }
 
@@ -95,11 +95,13 @@ public class Sender implements ILoopTaskSuccessChecker {
 
     /**
      * Tries to send all packets recorded in SharedPreferences, which ar not yet being sent.
-     * First will try to send them via locProviderNet, if that fails - via sms.
+     * First will try to send them via locReceiverNet, if that fails - via sms.
      */
     public void trySendScheduledPackets() {
 
-        // TODO
+        // TODO 9: move sending Packets with Positions to other thread ?
+
+        // TODO 1:
         //  1. Sender - nie usuwać ze Storage wysłanych packets, tylko oflagować do czasu
         //     potwierdzenia, że poszły - dopóki sa oflagowane wyłączyć z kolejnych transmisji; jeśli
         //     sukces - usunąć, jesli nie udało się - usunąć flagę (na wypadek np zamknięcia aplikacji
@@ -137,7 +139,7 @@ public class Sender implements ILoopTaskSuccessChecker {
 
 
         // ---SMS---
-        // Sending via locProviderNet will have removed all successfully sent packets,
+        // Sending via locReceiverNet will have removed all successfully sent packets,
         // hence we need to get new packetsToSend and check if there are any left.
         // See : RawSenderHttp.handleAsyncHttpRequestResponse()
         packetsToSend = sendStorage.getPacketsToSend();
@@ -165,7 +167,7 @@ public class Sender implements ILoopTaskSuccessChecker {
         if (allPacketsNotBeingSent.isEmpty())
             return;
 
-//        // TODO usunąć logi po testach
+//        // TODO 9: usunąć logi po testach
 //        MyLog.d(TAG, "******************************");
 //        DebugSettings.logAllPacketsInList(packetsToSend, true);
 //        DebugSettings.logAllPacketsInList(allPacketsNotBeingSent, true);

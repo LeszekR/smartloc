@@ -2,7 +2,7 @@ package smartloc.truckphone.globals.components.taskRunner.functionalityTests;
 
 import org.junit.Test;
 
-import smartloc.truckphone.unitTestTools.TaskRunnerTestBase;
+import smartloc.truckphone.toolsForUnitTests.unitTestImplementations.unitTestSuperclasses.UnitTestBase_TaskRunner;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
@@ -14,12 +14,12 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils.joinWaitingThread;
 import static smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils.justStartWaiting;
-import static smartloc.truckphone.unitTestTools.UnitTestUtils.prepTask;
-import static smartloc.truckphone.unitTestTools.UnitTestUtils.prepTaskWithInterval;
-import static smartloc.truckphone.unitTestTools.UnitTestUtils.printCaseSeparator;
+import static smartloc.truckphone.toolsForUnitTests.unitTestUtils.UnitTestUtils.prepTask;
+import static smartloc.truckphone.toolsForUnitTests.unitTestUtils.UnitTestUtils.prepTaskWithInterval;
+import static smartloc.truckphone.toolsForUnitTests.unitTestUtils.UnitTestUtils.printCaseSeparator;
 
 
-public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerTestBase {
+public class TaskRunnerFunc_EnableDisable_Test extends UnitTestBase_TaskRunner {
 
     // LEGEND
     // T - engine restarts twice with interval = DELAY_INSTANT_RUN_ONCE => time to closest task
@@ -50,7 +50,7 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerTestBase {
 
         // when
         // ...........................................................
-        // engine_____  --S-----------------\--------\----
+        // engine       --S-----------------\--------\----
         // interval: 1  ----------------0---2-------------
         // interval: 3  --\--------\--------\--------\----
         //              --1--------2----3-4-5--------6----
@@ -82,7 +82,7 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerTestBase {
         verify(taskOwner, never()).VOID_1_UNLIMIT_action();
         // ............
         joinWaitingThread(waitingThread_D);
-        runnerVoid.stopTaskLoop();
+        runnerVoid.stop();
 
         // then
         // - loopInterval is unchanged
@@ -99,7 +99,7 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerTestBase {
     public void c03_activeTask__whenDisabled__taskStopsRunning() {
 
         // ...........................................................
-        // engine_____  --S--\--\-ci--------\--------\-  ---
+        // engine       --S--\--\-ci--------\--------\-  ---
         // interval: 1  --\--\--\-x--------------------  ---
         // interval: 3  --\--------\--------\--------\-  ---
         //              --1--2--3-45--------6--------7-  ---
@@ -131,7 +131,7 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerTestBase {
         // ...........
         runnerVoid.disableTask(void_1_unlimit.id);
         joinWaitingThread(waitingThread_D);
-        runnerVoid.stopTaskLoop();
+        runnerVoid.stop();
         // ...........
         assertFalse(engineVoid.isRunning());
 
@@ -155,7 +155,7 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerTestBase {
 
         // when
         // ...........................................................
-        // engine_____  --S-----------------\--------\----
+        // engine       --S-----------------\--------\----
         // interval: 1  ----------------------------------
         // interval: 3  --\--------\--------\--------\----
         //              --1--------2----3-4-5--------6----
@@ -192,7 +192,7 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerTestBase {
         verify(engineVoid, times(nStartLoop)).startLoop(any(), anyLong());
         // ............
         joinWaitingThread(waitingThread_D);
-        runnerVoid.stopTaskLoop();
+        runnerVoid.stop();
 
         // then
         // - loopInterval is unchanged
@@ -211,7 +211,7 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerTestBase {
 
         // NO FORCE-RESTART
         // ...........................................................
-        // engine_____  --S--\--\--\--\--\-  -\--\--\--  ---
+        // engine       --S--\--\--\--\--\-  -\--\--\--  ---
         // interval: 1  --\--\--\-0\--\--\-  -\--\--\--  ---
         // interval: 3  --\-----2-----2----  -2-----2--  ---
         //              --1--2--3-45--6--7-  --------6-  ---
@@ -238,7 +238,7 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerTestBase {
         joinWaitingThread(waitingThread_A);
         runnerVoid.enableTaskRepsUnlimited(void_1_unlimit.id, false, false);
         joinWaitingThread(waitingThread_D);
-        runnerVoid.stopTaskLoop();
+        runnerVoid.stop();
 
         // then
         assertFalse(engineVoid.isRunning());
@@ -255,7 +255,7 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerTestBase {
 
         // WITH RUN-ON-START & TASK-RESTART
         // ...........................................................
-        // engine_____  --S--\--\-i--\--\--\-  -\--\--\--
+        // engine       --S--\--\-i--\--\--\-  -\--\--\--
         // interval: 1  --\--\--\-1--\--\--\-  -\--\--\--
         // interval: 3  --\-----2-------\----  -2-----2--
         //              --1--2--3-45-6--7--8-  ----------
@@ -292,7 +292,7 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerTestBase {
         verify(taskOwner, times(nVoid1)).VOID_1_UNLIMIT_action();
         // ............
         joinWaitingThread(waitingThread_D);
-        runnerVoid.stopTaskLoop();
+        runnerVoid.stop();
 
         // then
         assertFalse(engineVoid.isRunning());
@@ -313,7 +313,7 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerTestBase {
         printCaseSeparator(1);
 
         // ...........................................................
-        // engine_____  ---S--------\--\--\--\-  -\--\--\-
+        // engine       ---S--------\--\--\--\-  -\--\--\-
         // interval__8  ---\--------\--------\-  -------\-
         // interval__2  ----------0-2--\--\--\-  -\--\--\-
 
@@ -338,7 +338,7 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerTestBase {
         // ............
         runnerVoid.enableTaskRepsUnlimited(void_1_unlimit.id, false, false);
         joinWaitingThread(waitingThread_D);
-        runnerVoid.stopTaskLoop();
+        runnerVoid.stop();
         // ............
         assertFalse(engineVoid.isRunning());
 
@@ -358,7 +358,7 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerTestBase {
         printCaseSeparator(2);
 
         // ...........................................................
-        // engine_____  -S--------\-i--\--\--\--\--\-
+        // engine       -S--------\-i--\--\--\--\--\-
         // interval: 3  -\--------\-------2--------\-
         // interval: 1  ------------0--1--\--\--\--\-
 
@@ -384,7 +384,7 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerTestBase {
         // ............
         runnerVoid.enableTaskRepsUnlimited(void_1_unlimit.id, false, false);
         joinWaitingThread(waitingThread_D);
-        runnerVoid.stopTaskLoop();
+        runnerVoid.stop();
         // ............
         assertFalse(engineVoid.isRunning());
 
@@ -404,7 +404,7 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerTestBase {
         printCaseSeparator(3);
 
         // ...........................................................
-        // engine_____  --S--\--\--\--\--\--\--\--\--\--
+        // engine       --S--\--\--\--\--\--\--\--\--\--
         // interval: 3  -------0------2--------\--------
         // interval: 1  --\--\--\--\--\--\--\--\--\--\--
 
@@ -427,7 +427,7 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerTestBase {
         joinWaitingThread(waitingThread_A);
         runnerVoid.enableTaskRepsLimited(void_3_nReps_1.id, false, 100, false);
         joinWaitingThread(waitingThread_D);
-        runnerVoid.stopTaskLoop();
+        runnerVoid.stop();
 
         // then
         assertFalse(engineVoid.isRunning());
@@ -443,7 +443,7 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerTestBase {
         // WITH RUN-ON-START & FORCE-RESTART
         // ...........................................................
         // ...........................................................
-        // engine_____  ---S--------i-  -\--\--\--\--\--\-
+        // engine       ---S--------i-  -\--\--\--\--\--\-
         // interval: 3  ---\--------\-  -------\--------\-
         // interval: 1  ----------1-2-  -\--\--\--\--\--\-
 
@@ -469,7 +469,7 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerTestBase {
         // ............
         runnerVoid.enableTaskRepsUnlimited(void_1_unlimit.id, true, true);
         joinWaitingThread(waitingThread_D);
-        runnerVoid.stopTaskLoop();
+        runnerVoid.stop();
         // ............
         assertFalse(engineVoid.isRunning());
 
@@ -490,7 +490,7 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerTestBase {
         printCaseSeparator(5);
 
         // ...........................................................
-        // engine_____  ---S--------\-i--\--\-  -\--\--\--
+        // engine       ---S--------\-i--\--\-  -\--\--\--
         // interval: 3  ---\--------\-------2-  -------\--
         // interval: 1  --------------1--\--\-  -\--\--\--
 
@@ -517,7 +517,7 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerTestBase {
         // ............
         runnerVoid.enableTaskRepsUnlimited(void_1_unlimit.id, true, true);
         joinWaitingThread(waitingThread_D);
-        runnerVoid.stopTaskLoop();
+        runnerVoid.stop();
         // ............
         assertFalse(engineVoid.isRunning());
 
@@ -538,7 +538,7 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerTestBase {
         printCaseSeparator(6);
 
         // ...........................................................
-        // engine_____  --S--\--\--\--\-  -\--\--\--\--\--\
+        // engine       --S--\--\--\--\-  -\--\--\--\--\--\
         // interval: 3  -------1------2-  -------\--------\
         // interval: 1  --\--\--\--\--\-  -\--\--\--\--\--\
 
@@ -562,7 +562,7 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerTestBase {
         joinWaitingThread(waitingThread_A);
         runnerVoid.enableTaskRepsLimited(void_3_nReps_1.id, true, 100, true);
         joinWaitingThread(waitingThread_D);
-        runnerVoid.stopTaskLoop();
+        runnerVoid.stop();
 
         // then
         // - with TaskEnableParams.runOnStart and TaskRunner <Void> task runs immediately on enableTask

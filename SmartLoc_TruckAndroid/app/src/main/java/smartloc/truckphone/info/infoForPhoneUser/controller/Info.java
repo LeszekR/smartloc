@@ -1,386 +1,485 @@
 package smartloc.truckphone.info.infoForPhoneUser.controller;
 
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
-import javax.inject.Inject;
 import javax.inject.Singleton;
 
-import smartloc.truckphone.globals.components.problemList.ProblemArr;
-import smartloc.truckphone.info.infoForPhoneUser.controller.reminders.Reminders;
+import lombok.Setter;
+import smartloc.truckphone.globals.components.model.ProblemArr;
+import smartloc.truckphone.globals.utils.Util;
+import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
+import smartloc.truckphone.info.infoForPhoneUser.view.dialogs.DialogFrag_ProgressAuth;
 import smartloc.truckphone.info.infoForPhoneUser.view.dialogs.Dialogs;
 import smartloc.truckphone.info.infoForPhoneUser.view.notifications.Notifications;
+import smartloc.truckphone.info.infoForPhoneUser.view.sounds.Sound;
 import smartloc.truckphone.main.controller.main.AppState;
+import smartloc.truckphone.main.controller.main.mainLoop.MainLoop;
 import smartloc.truckphone.main.view.ActvMain;
 
 @Singleton
 public class Info {
 
-    private final String TAG = getClass().getSimpleName();
+    private final String TAG = getClass().getSimpleName() + "@" + this.hashCode();
 
     private final AppState appState;
     private final Dialogs dialogs;
     private final Notifications notifications;
     private final Reminders reminders;
+    private final Sound sound;
+    private final Util util;
+
+    @Setter MainLoop mainLoop;
 
 
-    // CONSTRUCTOR
-    //==============================================================================================
-    @Inject
     public Info(
             @NotNull AppState appState,
             @NotNull Dialogs dialogs,
             @NotNull Notifications notifications,
-            @NotNull Reminders reminders/*,
-            @NotNull ProblemFixer problemFixer,
-            @NotNull LocActivator locActivator,
-            @NotNull LocTracker locTracker*/) {
+            @NotNull Reminders reminders,
+            @NotNull Sound sound,
+            @NotNull Util util) {
 
         this.appState = appState;
         this.dialogs = dialogs;
         this.notifications = notifications;
         this.reminders = reminders;
-
-//        // Circular dependencies - must be done out of Dagger DI
-//        problemFixer.setInfo(this);
-//        locActivator.setInfo(this);
-//        locTracker.setInfo(this);
+        this.sound = sound;
+        this.util = util;
     }
 
+    // TODO 1: replace all calls to Info with external-thread subscription to Observer
     // <= extends OBSERVABLE () {
     // }
-
     // constructor () {
     //     THIS.subscribe (LOC_TRACKER);
     //     THIS.subscribe (MESSAGES);
-    //     …. TODO - list of subscribers;
+    //     …. TODO 9: - list of subscribers;
     // }
 
 
-    // showNewMsg () {
-    //     if APP_ST.isAppVisible
-    //         SOUND.playSound;
-    //     // TODO - consider turning off NOTIFICATIONS playing sound on every showNotification if it irks the driver - but then remofe if APP_ST.isAppVisible here!;
-    //     ICONS.addLaunchNewMsgsNo;
-    //     if not APP_ST.isAppVisible
-    //         NOTIFICATIONS.showNotification (MSG_NEW)
-    //     else if APP_ST.isMainActvVisible
-    //         THIS.updateButtonMsgs;
-    // }
-
-
-    // hideNewMsg () {
-    //     ICONS.decrLaunchNewMsgsNo;
-    //     NOTIFICATIONS.clearNotification (MSG_NEW)
-    //     THIS.updateButtonMsgs;
-    // }
-
-
-    // ORDERS
+    // MESSAGES */
     // ==============================================================================================
-    // showNewOrder () {
-    //     if APP_ST.isAppVisible
-    //         SOUND.playSound;
-    //     // TODO - consider turning off NOTIFICATIONS playing sound on every showNotification if it irks the driver - but then remofe if APP_ST.isAppVisible here!;
-    //     ICONS.addLaunchNewMsgsNo;
-    //     if not APP_ST.isAppVisible
-    //         NOTIFICATIONS.showNotification (ORDER_NEW)
-    //     else if APP_ST.isMainActvVisible
-    //         THIS.updateButtonOrder;
-    // }
+    public void showNewMsg() {
+        // TODO 3: add support for badges ICONS.addLaunchNewMsgsNo;
 
+        // TODO 9: - consider turning off NOTIFICATIONS playing sound on every showNotification
+        //      if it irks the driver - play them remove if appState.isAppVisible() here;
 
-    // hideNewOrder () {
-    //     ICONS.decrLaunchNewMsgsNo;
-    //     NOTIFICATIONS.clearNotification (ORDER_NEW)
-    //     THIS.updateButtonOrder;
-    // }
+        if (!appState.isAppVisible())
+            // TODO 2: TEST when app NOT visible then new msg
+            //  + shows new-msg-notification
+            //  + plays sound
+            // notification will play sound
+            notifications.showNewMessage();
 
+        else {
+            // TODO 2: TEST with app VISIBLE new msg
+            //  + does not show notification
+            //  + plays sound
+            sound.playSound();
 
-    // noCurrentOrder () {
-    //     DIALOGS.dlgInfoZeroCurrOrders;
-    // }
+            if (appState.isMainActvVisible())
+                // TODO 4: TEST when app VISIBLE and ActvMain VISIBLE then new msg
+                //  + changes Messages-button to yellow
+                //  + changes Messages-button text to text with "NEW MESSAGE"
+                updateMainButtonMessages();
 
+            else if (appState.isMsgsVisible()) {
+                // TODO 1: implement update ActvMessages with new message
+                // TODO 1: TEST when app VISIBLE + ActvMessgaes VISIBLE then new message
+                //  + appears in ActvMessages
+//                ((ActvMessages) appState.getCurrActivity()).showMessage...();
+            }
+        }
+    }
 
-    // noCopyFromUreadOrder () {
-    //     DIALOGS.dlgCantCopyFromUnreadOrd;
-    // }
+    public void hideNewMsg() {
+        // TODO 2: when new-message-notification SHOWN + new-msg notification SHOWING then READING new msg
+        //  + cancels new-msg notification
+        notifications.cancelNewMessage();
 
+        if (appState.isMainActvVisible()) {
+            // TODO 2: TEST when app VISIBLE + ActvMain VISIBLE then SHOWING new msg
+            //  + changes Messages-button to green
+            //  + changes Messages-button text to one WITHOUT "NEW MESSAGE"
+            updateMainButtonMessages();
+        }
 
-    // SERVER STATUS
-    // ==============================================================================================
-    // showServerStatus (problems[]) {
-    //     if APP_ST.isAppVisible
-    //         MAIN_ACTV.updateServerConnButt (problems);
-    //     DIALOGS.dlgInfoServerStatus (problems[]);
-    //     if APP_ST.isNetAvailable
-    //         THIS.clearAskEnableNetwork;
-    //     switch APP_ST.defServerStatus (problems)
-    //     case: Enum.SERV_STATUS.HTTP_OK
-    //         THIS.hideServerBad (SERVER_OUT);
-    //     THIS.hideServerBad (SERVER_SMS_ONLY);
-    //     case: Enum.SERV_STATUS.SMS_OK
-    //         THIS.hideServerBad (SERVER_OUT);
-    //     THIS.showServerBad (SERVER_SMS_ONLY);
-    //     case: Enum.SERV_STATUS.OUT
-    //         THIS.hideServerBad (SERVER_SMS_ONLY);
-    //     THIS.showServerBad (SERVER_OUT);
-    // }
+        // TODO 3: add support for badges ICONS.addLaunchNewMsgsNo;
+        // ICONS.decrLaunchNewMsgsNo;
+    }
 
-
-    // private showServerBad (type) {
-    //     REMINDERS.enableReminders (types[]);
-    //     if not APP_ST.isAppVisible
-    //         NOTIFICATIONS.showNotification (type)
-    // }
-
-
-    // private hideServerBad (type) {
-    //     REMINDERS.disableReminders (types[]);
-    //     NOTIFICATIONS.clearNotification (type)
-    // }
-
-
-    // SENDER
-    // ==============================================================================================
-    // askEnableSender (problems[], forceDialog) {
-    //     if APP_ST.shouldShowDialog (Enum.dialogType.Sender_DLG, forceDialog)
-    //         DIALOGS.askEnableSender (problems[]);
-    // }
-
-
-    // GOOGLE
-    // ==============================================================================================
-    // askGoogle (problem) {
-    //     if APP_ST.isAppVisible
-    //         DIALOGS.dlgAskGetGoogle (problem);
-    //     else
-    //         NOTIFICATIONS.showNotification (problem)
-    //     REMINDERS.enableReminders (problems[]);
-    // }
-
-
-    // clearAskGoogle (problem) {
-    //     REMINDERS.disableReminders (problems[]);
-    //     NOTIFICATIONS.clearNotification (problem)
-    // }
-
-
-    // RODO
-    // ==============================================================================================
-    // infAskRodo () {
-    //     if APP_ST.isAppVisible
-    //         bool hasPhone = APP_ST.hasPhoneNo;
-    //     DIALOGS.dlgAskRodo (hasPhone);
-    //     else
-    //         NOTIFICATIONS.showNotification (DATA_WIPED)
-    // }
-
-
-    // askPhone () {
-    //     if APP_ST.isAppVisible
-    //         bool hasPhone = APP_ST.hasPhoneNo;
-    //     DIALOGS.dlgAskPhoneNo (hasPhone);
-    //     else
-    //         NOTIFICATIONS.showNotification (DATA_WIPED)
-    // }
-
-
-    // clearAskRodoPhone () {
-    //     NOTIFICATIONS.clearNotification (DATA_WIPED)
-    // }
-
-
-    // TRACKING
-
-    /**
-     * TODO: implement properly along "Smartloc_projekt_UNKNOWN/track_status"
-     * remove arg "trackActive"
-     */
-    public void askTrackingUpdateStatus(String txt, ProblemArr problems, boolean buttStop) {
-        // TODO replace temp mock with full implementation
-
-        // TODO
-        //  - circular dependency dialogs-> LocActitor - set it out of constructor
-        if (appState.isMainActvVisible())
-            ((ActvMain) appState.getCurrActivity()).updateTrackingButton();
-
-        if (appState.isTrackingOn())
-            notifications.showTrackingOn();
-        else
-            notifications.cancelTrackingOn();
-
-        // TODO - if:
-        //  - tracking is off while should be on (order under way) - ask user for turning on and solving problems.
-        //  - tracking is off while does not have to be on - do NOT ask the user for tracking and solving
-        //  - tracking is on but problems stop it - ask user to solve the problems
-        //  (follow "track_status" sheet in SmartLoc_project_01.xls)
-        // TODO: restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD,"checkForTracking", TAG);
-        //     APP_ST.setLastTrackProblems (problems);
-        //     APP_ST.isTrackingOn;
-        //     APP_ST.isOrderUnderWay;
-        //     APP_ST.isGpsOn;
-        //     APP_ST.isNetAvailable;
-        //     APP_ST.hasPermisLoc;
-        //     APP_ST.isRodoAccepted;
-        //     APP_ST.isAppVisible;
-        //     APP_ST.isMainActvVisible;
-        //     APP_ST.hasStatusIcon (other);
-        //     APP_ST.apstHasNotification (type);
-        //     APP_ST.hasReminder;
-        //     APP_ST.isDialogShowing;
-        //     (follow "track_status" sheet);
-        //         ... DIALOGS.dlgAskEnableTracking ... txt, buttStop ... ...;
-        //     (follow "track_status" sheet);
-        //         ICONS.switchStatusIcon ... TRACKING_ON ..._OFF ...;
-        //     (follow "track_status" sheet);
-        //         ... for each problem if shouldNOTIFICATIONS.showNotification (problem)  ||NOTIFICATION.clearNotification (problem)  ...;
-        //     (follow "track_status" sheet);
-        //         ... for each problem if should REMINDERS.enableReminders (problems[])  || REMINDERS.disableReminders (problems[])  ...;
-        //     (follow "track_status" sheet);
-        //         ... THIS.updateButtonTracking  ...;
+    private void updateMainButtonMessages() {
+        ((ActvMain) appState.getCurrActivity()).updateButtonMessages();
     }
 
 
-    // askLocTrackerStart () {
-    //     DIALOGS.dlgLocTrackerStart;
-    // }
-
-
-    // askLocTrackerStop () {
-    //     DIALOGS.dlgLocTrackerStop;
-    // }
-
-
-    // NETWORK
+    // ORDERS */
     // ==============================================================================================
-    // askEnableNetwork () {
-    //     if APP_ST.isAppVisible& APP_ST.shouldShowDialog (Enum.dialogType.Network_DLG, true)
-    //         DIALOGS.dlgAskEnableNetwork;
-    //     else
-    //         NOTIFICATIONS.showNotification (NETWORK_OFF)
-    //     REMINDERS.enableReminders (NETWORK_OFF);
-    // }
+    public void showNewOrder() {
+        // TODO 3: add support for badges ICONS.addLaunchNewMsgsNo;
 
-    // clearAskEnableNetwork () {
-    //     NOTIFICATIONS.clearNotification (NETWORK_OFF)
-    //     REMINDERS.disableReminders (NETWORK_OFF);
-    // }
+        if (!appState.isAppVisible())
+            // TODO 2: TEST when app NOT visible then new order
+            //  + shows new-order-notification
+            //  + plays sound
+            // notification will play sound
+            notifications.showNewOrder();
+
+        else {
+            // TODO 2: TEST with app VISIBLE new order
+            //  + does not show notification
+            //  + plays sound
+            sound.playSound();
+
+            if (appState.isMainActvVisible())
+                // TODO 2: TEST when app VISIBLE and ActvMain VISIBLE then new order
+                //  + changes orders-all-button to yellow
+                //  + changes orders-all-button text to text with "NEW ORDER"
+                updateMainButtonOrdersAll();
+
+            else if (appState.isAllOrdersVisible()) {
+                // TODO 1: implement update ActvOrdersAll with new order
+                // TODO 1: TEST when app VISIBLE + ActvOrdersAll VISIBLE then new order
+                //  + appears in ActvOrdersAll
+//                ((ActvMessages) appState.getCurrActivity()).showMessage...();
+            }
+        }
+    }
+
+    public void hideNewOrder() {
+        // TODO 2: when new-order notification SHOWING then OPENING new the order
+        //  + cancels new-order notification
+        notifications.cancelNewOrder();
+
+        if (appState.isMainActvVisible()) {
+            // TODO 2: TEST when app VISIBLE + ActvMain VISIBLE then OPENING new order
+            //  + changes orders-all-button to green
+            //  + changes orders-all-button text to one WITHOUT "NEW ORDER"
+            updateMainButtonOrdersAll();
+        }
+
+        // TODO 3: add support for badges ICONS.addLaunchNewMsgsNo;
+        // ICONS.decrLaunchNewMsgsNo;
+    }
+
+    public void noCurrentOrder() {
+        dialogs.infoZeroCurrOrders();
+    }
+
+    public void cantCopyFromUnreadOrder() {
+        dialogs.dlgCantCopyFromUnreadOrd();
+    }
+
+    private void updateMainButtonOrdersAll() {
+        ((ActvMain) appState.getCurrActivity()).updateButtonOrdersAll();
+    }
 
 
-    // CAMERA
+    // SERVER STATUS */
     // ==============================================================================================
-    // askEnableCamera () {
-    //     if APP_ST.isAppVisible
-    //         DIALOGS.dlgAskEnableCamera;
-    // }
+    public void showServerStatus(@Nullable ProblemArr problems) {
 
+        // TODO 1: TEST when app is visible
+        //  - server-button is updated
+        //  - server-status dialog is shown
+        // If app is visible - immediately show the user the server status
+        if (appState.isAppVisible()) {
+            updateMainButtonServer(problems);
 
-    // askEnableFiles () {
-    //     if APP_ST.isAppVisible
-    //         DIALOGS.dlgAskEnableFiles;
-    // }
+            // infoServerStatus() will show dialog which will check the problems by itself
+            // This is necessary since the dialog may not be first in Dialogs.dialogQueue and then,
+            // between this call and actual showing the dialog the problems may have changed or
+            // even been all fixed
+            dialogs.infoServerStatus();
+        }
 
+        // TODO 2: TEST when notif askNetwork showing + now net available then notif gets cancelled
+        if (appState.isNetAvailable())
+            clearAskEnableNetwork();
 
-    // PERMISSIONS
+        // CASE 1: problems == null
+        // If server problems existed before and now are fixed:
+        // - Reminders will check current problems on their next call and they will not show
+        // - reminders-notification will be cancelled by MainLoop in next call to runAllTasks()
+        // (In case the notification persists while all problems were solved - tapping it will show
+        // dialog "All problems are fixed now")
+
+        // TODO 2: TEST when problems not null then
+        //  + Reminders.showReminders is called
+        //  + notification askReminders is shown
+        // CASE 2: problems != null
+        if (problems != null) {
+            if (appState.isAppVisible())
+                reminders.showReminders(problems, true);
+            else
+                notifications.showAskReminders();
+        } else
+            checkCancelRemindersNotif();
+    }
+
+    private void updateMainButtonServer(@Nullable ProblemArr problems) {
+        // TODO 1: TEST
+        //  - server status showing bad + server now is ok => updates server button to green + shows dialog server ok
+        //  - server status showing ok + server now is ok => shows dialog server ok
+        //  - server status showing bad + server now is ok => updates server button to red + shows dialog server bad
+        //  - server status showing bad + server now is bad => shows dialog server bad
+        ((ActvMain) appState.getCurrActivity()).updateButtonServer(util.isArrayEmpty(problems));
+    }
+
+    // SENDER
     // ==============================================================================================
-    // askPermissionsAll () {
-    //     if APP_ST.isAppVisible
-    //         … DIALOGS   PERMISSIONS … show what needed;
-    //     else
-    //         NOTIFICATIONS.showNotification (PERMISSIONS_OFF)
-    //     REMINDERS.enableReminders (PERMISSIONS_OFF);
-    // }
+    public void askEnableSender(@NotNull ProblemArr problems) {
+        dialogs.repeatAskEnableSending();
+    }
 
 
-    // clearAskPermissionsAll () {
-    //     NOTIFICATIONS.clearNotification (PERMISSIONS_OFF)
-    //     REMINDERS.disableReminders (PERMISSIONS_OFF);
-    // }
-
-
-    // infAskPermission (Enum.PROBLEMS permission) {
-    //     DIALOGS.dlgAskPermission (permission);
-    // }
-
-
-    // AUTHENTICATION
+    // GOOGLE */
     // ==============================================================================================
-    // askAuthentication (problems[], hasFirebase) {
-    //     if APP_ST.isAppVisible
-    //         DIALOGS.dlgAskEnableAuth (problems[], hasFirebase);
-    //     else
-    //         NOTIFICATIONS.showNotification (PASSWORD_MISSING)
-    //     REMINDERS.enableReminders (PASSWORD_MISSING);
-    //     0;
-    //     if not hasFirebase
-    //         NOTIFICATIONS.showNotification (FIREBASE_MISSING)
-    //     REMINDERS.enableReminders (FIREBASE_MISSING);
-    // }
+    // TODO 2: TEST all cases of askGoogle()
+    public void askGoogle() {
+        if (appState.isAppVisible())
+            if (!appState.isGoogleInstalled())
+                dialogs.askInstallGoogle();
+            else
+                dialogs.askTurnOnGoogle();
+        else
+            notifications.showAskReminders();
+    }
+
+    // TODO 2: TEST clearAskGoogle()
+    public void clearAskGoogle() {
+        checkCancelRemindersNotif();
+    }
+
+    private void checkCancelRemindersNotif() {
+        if (appState.checkForReminders() == null)
+            cancelNotifDialogReminders();
+    }
+
+    // TODO 2: TEST consider testing all methods below, create necessary tests - for those
+    //  whose actions are not tested as part of functional tests
+
+    // RODO */
+    // =============================================================================================
+    public void infAskRodo() {
+        if (appState.isAppVisible())
+            dialogs.askRodo();
+        else
+            notifications.showAskReminders();
+    }
+
+    public void askPhone() {
+        if (appState.isAppVisible())
+            dialogs.askPhoneNo();
+        else
+            notifications.showAskReminders();
+    }
+
+    public void clearAskRodoPhone() {
+        checkCancelRemindersNotif();
+    }
 
 
-    // clearAskAuthentication (clearPassInfo) {
-    //     NOTIFICATIONS.clearNotification (PASSWORD_MISSING)
-    //     REMINDERS.disableReminders (PASSWORD_MISSING);
-    //     if clearPassInfo
-    //         NOTIFICATIONS.clearNotification (FIREBASE_MISSING)
-    //     REMINDERS.disableReminders (FIREBASE_MISSING);
-    // }
+    // TRACKING
+    // =============================================================================================
+    // TODO 9: - if:
+    //  - tracking is off while should be on (order under way) - ask user for turning on and solving problems.
+    //  - tracking is off while does not have to be on - do NOT ask the user for tracking and solving
+    //  - tracking is on but problems stop it - ask user to solve the problems
+    //  (follow "track_status" sheet in SmartLoc_project_01.xls)
+
+    // TODO 2: probably introduce "synchronized" to many methods - analyze it
+    /**
+     * Updates tracking status for the user:
+     * <ul>
+     *     <li>shows/dismisses notification</li>
+     *     <li>sets tracking-button color</li>
+     *     <li>in some cases (depending on relation between <tt>problems</tt> and
+     *     <tt>eShowProblems</tt>) shows dialog that asks the user to fix the problems</li>
+     * </ul>
+     * @param problems {@link EProblem}s preventing locating
+     * @param eShowProblems controls when to show the ask-fix-problems dialog
+     * <br><br>
+     */
+    public synchronized void askTrackingUpdateStatus(int messageFixProblemsId,
+                                                     @Nullable Integer messageAllFixedId,
+                                                     @Nullable ProblemArr problems,
+                                                     @NotNull EShowAskTracking eShowProblems) {
+
+        if (util.isArrayEmpty(problems)) {
+            notifications.cancelAskTracking();
+            checkCancelRemindersNotif();    // in case tracking problems were the only problems left
+
+        } else
+            notifications.showAskTracking();
+
+        if (appState.isAppVisible()) {
+            updateButtonTracking();
+
+            if (shouldShowAskEnableTracking(problems, eShowProblems))
+                dialogs.askEnableTracking(true, messageFixProblemsId, messageAllFixedId);
+        }
+    }
+
+    private boolean shouldShowAskEnableTracking(@Nullable ProblemArr problems, @NotNull EShowAskTracking eShowAskTracking) {
+        switch (eShowAskTracking) {
+            case DIALOG_NEVER:
+                return false;
+            case DIALOG_ALWAYS:
+                return true;
+            case DIALOG_IF_HAS_PROBLEMS:
+                return !util.isArrayEmpty(problems);
+            case DIALOG_IF_HAS_PROBLEMS_EXCEPT_TRACKING_OFF: {
+                if (util.isArrayEmpty(problems))
+                    return false;
+                // null problems is checked in isArrayEmpty()
+                return problems.size() != 1 || !problems.contains(EProblem.TRACKING_OFF);
+            }
+            case DIALOG_IF_TRACKING_ON_BUT_HAS_PROBLEMS: {
+                if (util.isArrayEmpty(problems))
+                    return false;
+                if (!appState.isTrackingOn())
+                    return appState.hasFreshLocationRequest();
+                // null problems is checked in isArrayEmpty()
+                return problems.size() != 1 || !problems.contains(EProblem.TRACKING_OFF);
+            }
+            default:
+                return true;
+        }
+    }
+
+    public void askLocTrackerStart() {
+        dialogs.dlgLocTrackerStart();
+    }
+
+    public void askLocTrackerStop() {
+        dialogs.dlgLocTrackerStop();
+    }
+
+    public void updateButtonTracking() {
+        if (appState.isMainActvVisible())
+            ((ActvMain) appState.getCurrActivity()).updateButtonTracking();
+    }
 
 
-    // showAuthProgres (hasFireb, hasPass) {
-    //     if APP_ST.isAuthStatusShowing
-    //         ... dismiss DIALOGS.dlgInfoAuthStatus    // or instead of dismiss-show - just refresh it to new state following hasFireb and hasPass;
-    //     if not hasFireb || not hasPass
-    //         DIALOGS.dlgInfoAuthStatus (hasFireb, hasPass);
-    // }
-
-
-    // BUTTONS
+    // NETWORK */
     // ==============================================================================================
-    // updateButtonTracking (status) {
-    //     status = GREEN;
-    //         MAIN_ACTV.showTrackingEnabledIcon;
-    //     MAIN_ACTV.setButtonColor (tracking, GREEN);
-    //     status =  YELLOW;
-    //         MAIN_ACTV.showTrackingEnabledIcon;
-    //     MAIN_ACTV.setButtonColor (tracking, YELLOW);
-    //     status = RED;
-    //         MAIN_ACTV.showTrackingDisabledIcon;
-    //     MAIN_ACTV.setButtonColor (tracking, RED);
-    // }
+    public void askEnableNetwork() {
+        if (appState.isAppVisible())
+            dialogs.dlgAskEnableNetwork();
+        else
+            notifications.showAskNetwork();
+    }
+
+    public void clearAskEnableNetwork() {
+        notifications.cancelAskNetwork();
+    }
 
 
-    // updateButtonMsgs () {
-    //     if APP_ST.hasNewMsg
-    //         MAIN_ACTV.showMsgNewIcon;
-    //     MAIN_ACTV.setButtonColor (messages, YELLOW);
-    //     else
-    //         MAIN_ACTV.hideMsgNewIcon;
-    //     MAIN_ACTV.setButtonColor (messages, GREEN);
-    // }
+    // CAMERA */
+    // ==============================================================================================
+    public void askEnableCamera() {
+        if (appState.isAppVisible())
+            dialogs.dlgAskEnableCamera();
+    }
+
+    public void askEnableGallery() {
+        if (appState.isAppVisible())
+            dialogs.dlgAskEnableGallery();
+    }
 
 
-    // updateButtonOrder () {
-    //     if APP_ST.hasNewOrder
-    //         MAIN_ACTV.showOrderNewIcon;
-    //     MAIN_ACTV.setButtonColor (order, YELLOW);
-    //     else
-    //         MAIN_ACTV.hideOrderNewIcon;
-    //     MAIN_ACTV.setButtonColor (order, GREEN);
-    // }
+    // PERMISSIONS */
+    // ==============================================================================================
+    public void askPermissionsAll() {
+        if (appState.isAppVisible())
+            dialogs.dlgAskPermissionsAll();
+        else
+            notifications.showAskReminders();
+    }
+
+    public void clearAskPermissionsAll() {
+        checkCancelRemindersNotif();
+    }
+
+    // TODO 1: remove after full implementation if proves it redundant - for now only necessary for
+    //  Permissions.checkAskPermission() which only is used while trying to add photo from gallery
+    //  to message - but this is already solved with Dialogs.dlgAskEnableGallery()
+    //  Is infAskPermission necessary at all? If so - add case in ProblemFixer for each single
+    //  permission that got don't-ask-again, etc
+//     public void infAskPermission (EProblem permissionProblem) {
+////         dialogs.askPermission (permissionProblem);
+//     }
 
 
-    // REMINDERS
+    // AUTHENTICATION */
+    // ==============================================================================================
+    public void askAuthentication() {
+        if (appState.isAppVisible())
+            dialogs.dlgAskEnableAuth();
+        else
+            notifications.showAskReminders();
+    }
+
+    public void clearAskAuthentication() {
+        checkCancelRemindersNotif();
+    }
+
+    public void showAuthProgres() {
+        if (dialogs.getDialogShowingNow() instanceof DialogFrag_ProgressAuth)
+            return;
+        dialogs.dlgShowAuthProgres();
+    }
+
+
+    // REMINDERS */
     // ==============================================================================================
     // DONE directly in MainLoop -> Reminders - to keep both call to showReminders and
     // Reminders successChecker in one place
-//    public void checkShowReminder() {
-//        dialogs.askReminders();
-//    }
+    public boolean shouldRunRemindersOnStart(ProblemArr reminderProblems) {
+        return reminders.shouldRunOnStart(reminderProblems);
+    }
 
+    public void scheduleShowReminders(ProblemArr reminderProblems, boolean showImmediately) {
+        reminders.showReminders(reminderProblems, showImmediately);
+    }
 
-    // infAskDoNotExit () {
-    //     DIALOGS.dlgAskDoNotExit;
-    // }
+    /**
+     * Must ONLY to be called in {@link ActvMain} by notification created in {@link Notifications#showAskReminders()}.
+     * <br><br>
+     * (Other than that {@link Reminders#showReminders(ProblemArr, boolean)} should only be called by
+     * {@link MainLoop} to guarantee their interval in <tt>MainLoop</tt> is properly maintained
+     * and adjusted.)
+     */
+    public void actionNotifShowReminder() {
+        reminders.checkShowReminders();
+    }
 
+    public void cancelNotifDialogReminders() {
+        dialogs.dropDialog(Reminders.makeBrotherRemindersName());
+        notifications.cancelAskReminders();
+    }
+
+    public void showNotifReminders() {
+        notifications.showAskReminders();
+    }
+
+    public void askDoExit() {
+        dialogs.dlgAskDoExit();
+    }
+
+    public void askDoNotExit() {
+        dialogs.dlgAskDoNotExit();
+    }
+
+    // Dialogs API
+    public boolean noDialogOnTop() {
+        return dialogs.dlgNoDialogOnTop();
+    }
+
+    public void showRestoredDialog() {
+        dialogs.dlgShowRestoredDialog();
+    }
 }

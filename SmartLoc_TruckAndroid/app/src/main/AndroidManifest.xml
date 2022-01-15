@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     package="smartloc.truckphone">
 
@@ -9,6 +8,7 @@
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.READ_PHONE_NUMBERS" />
     <uses-permission android:name="android.permission.READ_PHONE_STATE" />
     <uses-permission android:name="android.permission.READ_SMS" />
     <uses-permission android:name="android.permission.SEND_SMS" />
@@ -16,20 +16,20 @@
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
 
-<!--    &lt;!&ndash; TODO remove if not necessary after tests&ndash;&gt;-->
-<!--    <uses-permission android:name="android.permission.KILL_BACKGROUND_PROCESSES" />-->
+    <!--    TODO 9: remove if not necessary after tests -->
+    <!--    <uses-permission android:name="android.permission.KILL_BACKGROUND_PROCESSES" />-->
 
     <supports-screens
-        android:smallScreens="true"
-        android:normalScreens="true"
         android:largeScreens="true"
+        android:normalScreens="true"
+        android:smallScreens="true"
         android:xlargeScreens="false" />
 
     <application
         android:name="smartloc.truckphone.main.controller.main.Main"
-        android:label="@string/app_name"
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
         android:networkSecurityConfig="@xml/network_security_config"
         android:resizeableActivity="false"
         android:supportsRtl="true"
@@ -44,6 +44,8 @@
             android:name="smartloc.truckphone.main.view.ActvMain"
             android:configChanges="orientation|screenSize"
             android:label="@string/app_name"
+            android:launchMode="singleTask"
+            android:alwaysRetainTaskState="true"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme.NoActionBar">
             <intent-filter>
@@ -52,42 +54,52 @@
             </intent-filter>
         </activity>
 
-<!--        <activity-->
-<!--            android:name="smartloc.truckphone.info.infoForPhoneUser.view.dialogs.DlgAskRodoActv"-->
-<!--            android:configChanges="orientation|screenSize"-->
-<!--            android:label="@string/rodo_dialog_title"-->
-<!--            android:theme="@android:style/Theme.Holo.Light.Dialog" />-->
+        <!--        <activity-->
+        <!--            android:name="smartloc.truckphone.info.infoForPhoneUser.view.dialogs.DlgAskRodoActv"-->
+        <!--            android:configChanges="orientation|screenSize"-->
+        <!--            android:label="@string/rodo_dialog_title"-->
+        <!--            android:theme="@android:style/Theme.Holo.Light.Dialog" />-->
 
+        <!-- launchMode: https://developer.android.com/guide/components/activities/tasks-and-back-stack#ManifestForTasks -->
         <activity
             android:name="smartloc.truckphone.features.orders.view.ActvOrderCurrent"
             android:configChanges="orientation|screenSize" />
+<!--            android:launchMode="singleTask" />-->
 
         <activity
             android:name="smartloc.truckphone.features.orders.view.ActvOrdersAll"
             android:configChanges="orientation|screenSize" />
+        <!--            android:launchMode="singleTask" />-->
 
         <activity
             android:name="smartloc.truckphone.features.drivingStyle.view.ActvDrivingStyle"
             android:configChanges="orientation|screenSize" />
+        <!--            android:launchMode="singleTask" />-->
 
         <activity
             android:name="smartloc.truckphone.features.messages.view.ActvMessages"
             android:configChanges="orientation|screenSize" />
+        <!--            android:launchMode="singleTask" />-->
 
         <activity
             android:name="smartloc.truckphone.features.messages.view.ActvMessagesQuick"
             android:configChanges="orientation|screenSize" />
+        <!--            android:launchMode="singleTask" />-->
 
         <activity
-            android:name="smartloc.truckphone.utils.debugTools.ActvDebug"
+            android:name=".testTools.ActvDebug"
             android:configChanges="orientation|screenSize" />
+        <!--            android:launchMode="singleTask" />-->
 
         <activity
-            android:name="smartloc.truckphone.utils.debugTools.ActvLog"
+            android:name=".testTools.ActvLog"
             android:configChanges="orientation|screenSize" />
+        <!--            android:launchMode="singleTask" />-->
 
-        <activity android:name="smartloc.truckphone.main.view.ExitActivity"
+        <activity
+            android:name="smartloc.truckphone.main.view.ExitActivity"
             android:configChanges="orientation|screenSize" />
+        <!--            android:launchMode="singleTask" />-->
 
 
         <!--SERVICES-->

@@ -3,8 +3,8 @@ package smartloc.truckphone.globals.components.taskRunner.functionalityTests;
 import org.junit.Test;
 import org.junit.function.ThrowingRunnable;
 
-import smartloc.truckphone.globals.components.taskRunner.testImplementation.EFakeTask;
-import smartloc.truckphone.unitTestTools.TaskRunnerTestBase;
+import smartloc.truckphone.toolsForUnitTests.unitTestImplementations.unitTestOverrideClasses.unitTestTaskRunner.EFakeTask;
+import smartloc.truckphone.toolsForUnitTests.unitTestImplementations.unitTestSuperclasses.UnitTestBase_TaskRunner;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
@@ -16,10 +16,10 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils.joinWaitingThread;
 import static smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils.justStartWaiting;
-import static smartloc.truckphone.unitTestTools.UnitTestUtils.prepTaskWithInterval;
+import static smartloc.truckphone.toolsForUnitTests.unitTestUtils.UnitTestUtils.prepTaskWithInterval;
 
 
-public class TaskRunnerFunc_runOnStart_Test extends TaskRunnerTestBase {
+public class TaskRunnerFunc_runOnStart_Test extends UnitTestBase_TaskRunner {
 
     // LEGEND
     // T - engine restarts twice with interval = DELAY_INSTANT_RUN_ONCE => time to closest task
@@ -46,7 +46,7 @@ public class TaskRunnerFunc_runOnStart_Test extends TaskRunnerTestBase {
 
         // when
         // ...........................................................
-        // engine_____  --S----T--i--\-  -\--\--\--\--\--\--
+        // engine       --S----T--i--\-  -\--\--\--\--\--\--
         // interval: 1  -------1--\--\-  -\--\--\--\--\--\--
         // interval: 3  --\-------2----  -2-----2-----2-----
         //              --1----23-4--5-  -------------------
@@ -81,7 +81,7 @@ public class TaskRunnerFunc_runOnStart_Test extends TaskRunnerTestBase {
         System.out.println("\t|||||| input_1 SHOULD HAVE RUN HERE ||||||");
         // ............
         joinWaitingThread(waitingThread_D);
-        runnerInput.stopTaskLoop();
+        runnerInput.stop();
         assertFalse(engineInput.isRunning());
 
         // then-2

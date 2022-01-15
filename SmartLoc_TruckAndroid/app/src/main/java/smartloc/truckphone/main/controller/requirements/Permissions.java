@@ -19,6 +19,7 @@ import smartloc.truckphone.main.controller.main.Main;
 import smartloc.truckphone.main.model.ReqsStorage;
 
 import static smartloc.truckphone.globals.configuration.StringConstants.PERMISSIONS_REQUEST_CODE;
+import static smartloc.truckphone.globals.utils.UtilStatic.joinStringArraysUnique;
 
 
 @Singleton
@@ -36,13 +37,21 @@ public class Permissions {
         this.main = main;
         this.config = config;
         this.reqsStorage = reqsStorage;
+
+//        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O)
+//            PHONE_NO_PERMISSIONS_ARR = new String[]{
+//                    Manifest.permission.READ_PHONE_NUMBERS,
+//                    Manifest.permission.READ_PHONE_STATE,
+//                    Manifest.permission.READ_SMS
+//            };
+
     }
 
     /**
      * NECESSARY PERMISSIONS LISTS
      */
-    //==============================================================================================
-    public final String[] APP_PERMISSIONS_REQUIRED_ARR = {
+    //=============================================================================================
+    public static final String[] APP_PERMISSIONS_REQUIRED_ARR = {
             Manifest.permission.READ_PHONE_STATE,
             Manifest.permission.WRITE_EXTERNAL_STORAGE,
 //            Manifest.permission.READ_EXTERNAL_STORAGE, // automatically granted with WRITE_EXTERNAL_STORAGE
@@ -57,25 +66,57 @@ public class Permissions {
             Manifest.permission.SEND_SMS
     };
 
-    private final String[] NET_PERMISSIONS_ARR = {
+    private static final String[] NET_PERMISSIONS_ARR = {
             Manifest.permission.INTERNET,
             Manifest.permission.ACCESS_NETWORK_STATE
     };
 
-    private final String[] SMS_PERMISSIONS_ARR = {
+    private static final String[] PHONE_PERMISSIONS_ARR = {
+            Manifest.permission.READ_PHONE_STATE,
+            Manifest.permission.READ_SMS
+    };
+
+    private static final String[] SMS_PERMISSIONS_ARR = {
             Manifest.permission.READ_SMS,
             Manifest.permission.SEND_SMS
     };
 
-    private final String[] LOCATION_GPS_PERMISSIONS_ARR = {
+    private static final String[] LOCATION_GPS_PERMISSIONS_ARR = {
             Manifest.permission.ACCESS_FINE_LOCATION,
             Manifest.permission.ACCESS_COARSE_LOCATION
     };
 
-    private final String[] LOCATION_NET_PERMISSIONS_ARR = {
+    private static final String[] LOCATION_NET_PERMISSIONS_ARR = {
             Manifest.permission.ACCESS_FINE_LOCATION,
             Manifest.permission.ACCESS_COARSE_LOCATION
     };
+
+    public static final String[] PHONE_NO_PERMISSIONS_ARR;
+    public static final String[] TEST_PERMISSIONS_ALL;
+
+    static {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O)
+            PHONE_NO_PERMISSIONS_ARR = new String[]{
+                    Manifest.permission.READ_PHONE_NUMBERS,
+                    Manifest.permission.READ_PHONE_STATE,
+                    Manifest.permission.READ_SMS
+            };
+        else
+            PHONE_NO_PERMISSIONS_ARR = new String[]{
+                    Manifest.permission.READ_PHONE_STATE,
+                    Manifest.permission.READ_SMS
+            };
+
+        TEST_PERMISSIONS_ALL = joinStringArraysUnique(
+                APP_PERMISSIONS_REQUIRED_ARR,
+                NET_PERMISSIONS_ARR,
+                PHONE_PERMISSIONS_ARR,
+                SMS_PERMISSIONS_ARR,
+                LOCATION_GPS_PERMISSIONS_ARR,
+                LOCATION_NET_PERMISSIONS_ARR,
+                PHONE_NO_PERMISSIONS_ARR
+        );
+    }
 
     // PUBLIC
     //==============================================================================================
@@ -93,7 +134,7 @@ public class Permissions {
             return true;
 
         // Android version 6 and higher
-        return hasAllPermissions(APP_PERMISSIONS_REQUIRED_ARR);
+        return hasAllPermissionsInArray(APP_PERMISSIONS_REQUIRED_ARR);
     }
 
     public boolean hasCameraPermission() {
@@ -101,20 +142,20 @@ public class Permissions {
     }
 
     public boolean hasNetPermissions() {
-        return hasAllPermissions(NET_PERMISSIONS_ARR);
+        return hasAllPermissionsInArray(NET_PERMISSIONS_ARR);
     }
 
     public boolean hasSmsPermissions() {
-        return hasAllPermissions(SMS_PERMISSIONS_ARR);
+        return hasAllPermissionsInArray(SMS_PERMISSIONS_ARR);
     }
 
-    // TODO make sure GPS needs both or just one - and correct this method accordingly
+    // TODO 9: make sure GPS needs both or just one - and correct this method accordingly
     public boolean hasGpsPermissions() {
-        return hasAllPermissions(LOCATION_GPS_PERMISSIONS_ARR);
+        return hasAllPermissionsInArray(LOCATION_GPS_PERMISSIONS_ARR);
     }
 
     public boolean hasNetLocationPermission() {
-        return hasAllPermissions(LOCATION_NET_PERMISSIONS_ARR);
+        return hasAllPermissionsInArray(LOCATION_NET_PERMISSIONS_ARR);
     }
 
     public boolean hasFilesPermission() {
@@ -122,11 +163,22 @@ public class Permissions {
 //            Manifest.permission.READ_EXTERNAL_STORAGE, // automatically granted with WRITE_EXTERNAL_STORAGE
     }
 
-    private boolean hasAllPermissions(String[] permissions) {
+    public boolean hasPhoneNoPermissions() {
+        return hasAnyPermissionsInArray(PHONE_NO_PERMISSIONS_ARR);
+    }
+
+    private boolean hasAllPermissionsInArray(String[] permissions) {
         for (String permission : permissions)
             if (!isPermissionGranted(permission))
                 return false;
         return true;
+    }
+
+    private boolean hasAnyPermissionsInArray(String[] permissions) {
+        for (String permission : permissions)
+            if (isPermissionGranted(permission))
+                return true;
+        return false;
     }
 
     public List<String> getMissingPermissions() {
@@ -141,13 +193,13 @@ public class Permissions {
         return deniedPermissionList;
     }
 
-    public void grantPermissions(@NonNull Activity activity, @NonNull List<String> permissions) {
+    public void grantPermissions(@NonNull Activity activity, @NonNull List<String> permissionList) {
 //        // Option 1
 //        ActivityCompat.requestPermissions(activity,
-//                permissions.toArray(new String[0]),
+//                permissionList.toArray(new String[0]),
 //                PERMISSIONS_REQUEST_CODE
 //        );
-        for (String permission : permissions) {
+        for (String permission : permissionList) {
             // Option 2
             ActivityCompat.requestPermissions(activity, new String[]{permission}, PERMISSIONS_REQUEST_CODE);
             reqsStorage.setPermissionDenied(permission, !isPermissionGranted(permission));

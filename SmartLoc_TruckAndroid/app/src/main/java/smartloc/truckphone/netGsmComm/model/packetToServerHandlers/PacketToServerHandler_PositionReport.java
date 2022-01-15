@@ -12,28 +12,28 @@ import smartloc.truckphone.netGsmComm.model.SendStorage;
 import smartloc.truckphone.netGsmComm.model.packet.EPacketToServer;
 import smartloc.truckphone.netGsmComm.model.packet.PacketToServer;
 import smartloc.truckphone.netGsmComm.model.packet.PacketToServerFactory;
-import smartloc.truckphone.utils.debugTools.MyLog;
+import smartloc.truckphone.testTools.MyLog;
 
 
 @Singleton
 public class PacketToServerHandler_PositionReport extends PacketToServerHandler {
 
     private final SendStorage sendStorage;
-    private final PacketToServerFactory packetFactory;
+    private final PacketToServerFactory packetToServerFactory;
 
 
     @Inject
     public PacketToServerHandler_PositionReport(
             @NonNull SendStorage sendStorage,
-            @NonNull PacketToServerFactory packetFactory) {
+            @NonNull PacketToServerFactory packetToServerFactory) {
 
         this.sendStorage = sendStorage;
-        this.packetFactory = packetFactory;
+        this.packetToServerFactory = packetToServerFactory;
     }
 
     @NonNull
     public PacketToServer build(@NonNull Position position) {
-        return packetFactory.get(
+        return packetToServerFactory.get(
                 EPacketToServer.POSITION_REPORT,
                 position.getTime(),
                 position.getLongitude(),
@@ -41,7 +41,13 @@ public class PacketToServerHandler_PositionReport extends PacketToServerHandler 
     }
 
     public PacketToServer buildEmpty() {
-        return packetFactory.get(EPacketToServer.POSITION_REPORT);
+        final PacketToServer packet = packetToServerFactory.get(EPacketToServer.POSITION_REPORT);
+        final ArrayList<String> vars = new ArrayList<>();
+        vars.add("");  // empty time
+        vars.add("");  // empty longitude
+        vars.add("");  // empty latitude
+        packet.setVars(vars);
+        return packet;
     }
 
     @NonNull
@@ -57,7 +63,7 @@ public class PacketToServerHandler_PositionReport extends PacketToServerHandler 
             timeAndCoords.addAll(packet.getVars());
         }
 
-        return packetFactory.get(EPacketToServer.POSITION_REPORT, timeAndCoords);
+        return packetToServerFactory.get(EPacketToServer.POSITION_REPORT, timeAndCoords);
     }
 
     // PACKET TO SERVER HANDLER

@@ -2,7 +2,6 @@ package smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.schedu
 
 import android.graphics.Bitmap;
 
-import javax.inject.Inject;
 import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
@@ -17,13 +16,15 @@ import smartloc.truckphone.info.infoForServer.EEventReport;
 import smartloc.truckphone.info.infoForServer.EventReport;
 import smartloc.truckphone.main.controller.main.mainLoop.MainLoop;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.Receiver;
+import smartloc.truckphone.netGsmComm.model.packet.EPacketFromServer;
+import smartloc.truckphone.netGsmComm.model.packet.EPacketToServer;
 import smartloc.truckphone.netGsmComm.model.packet.PacketToServer;
+import smartloc.truckphone.netGsmComm.model.packetFromServerHandlers.PacketFromServerHandlerBox;
 import smartloc.truckphone.netGsmComm.model.packetFromServerHandlers.PacketFromServerHandler_Message;
-import smartloc.truckphone.netGsmComm.model.packetToServerHandlers.PacketToServerHandler_Activate;
+import smartloc.truckphone.netGsmComm.model.packetToServerHandlers.PacketToServerHandlerBox;
 import smartloc.truckphone.netGsmComm.model.packetToServerHandlers.PacketToServerHandler_ConfirmMessageReception;
 import smartloc.truckphone.netGsmComm.model.packetToServerHandlers.PacketToServerHandler_ConfirmMessageView;
 import smartloc.truckphone.netGsmComm.model.packetToServerHandlers.PacketToServerHandler_EventReport;
-import smartloc.truckphone.netGsmComm.model.packetToServerHandlers.PacketToServerHandler_Message;
 import smartloc.truckphone.netGsmComm.model.packetToServerHandlers.PacketToServerHandler_MessageWithImage;
 import smartloc.truckphone.netGsmComm.model.packetToServerHandlers.PacketToServerHandler_PositionReport;
 
@@ -35,79 +36,93 @@ import smartloc.truckphone.netGsmComm.model.packetToServerHandlers.PacketToServe
  * to <tt>{@link SchedulerOutbox}</tt>.
  * <br>_________________________________________________________________________________________<br>
  * <br>
- * <tt>LocTracker</tt> activates the task in its <tt>runTaskWithFreshLoc()</tt> running the following steps:
+ * <tt>LocTracker</tt> activates the task in its <tt>releasePacketsWaitingForLocation()</tt> running the following steps:
  * <br><br>If <tt>LocTracker</tt> has fresh enough <tt>Location</tt> - then runs the
  * <tt>LoopTask.callback</tt> using this location.
  * <p><br>
  * If <tt>LocTracker</tt> has no fresh <tt>Location</tt> but can get one now:
  * <br>1. enables <tt>RELEASE_PACKETS_WITH_POSITION</tt>
  * task
- * <br>2. speeds up <tt>LocProvider</tt> to get the new location as soon as possible,
- * <br>3. the moment fresh <tt>Location</tt> is delivered by the <tt>LocProvider</tt> it calls
+ * <br>2. speeds up <tt>LocReceiver</tt> to get the new location as soon as possible,
+ * <br>3. the moment fresh <tt>Location</tt> is delivered by the <tt>LocReceiver</tt> it calls
  * <tt>runAllTasks</tt> => which will call <tt>RELEASE_PACKETS_WITH_POSITION.callback</tt>
  * => which will set <tt>Location</tt> in every task waiting in <tt>SchedulerPositionedWaitingRoom</tt>
  * for fresh location and then call <tt>Sender</tt> to try and them all immediately.
  * <p><br>
- *     If this is not the first call and timeout of waiting for fresh location expired
- * (the timeout is set in <tt>{@link Config#TRACK_WAIT_FOR_FRESH_LOC_TIMEOUT}</tt>)
+ * If this is not the first call and timeout of waiting for fresh location expired
+ * (the timeout is set in <tt>{@link Config#TIMEOUT_RELEASE_LOCATION_PACKETS_WAITING_ACCURACY}</tt>)
  * and getting fresh location is still impossible - calls the <tt>LoopTask.callback</tt>
  * with <tt>Location = null</tt>.
  * <p><br>
- * If timeout has not run yet - does nothing (<tt>runTaskWithFreshLoc()</tt> will be called again by
+ * If timeout has not run yet - does nothing (<tt>releasePacketsWaitingForLocation()</tt> will be called again by
  * <tt>{@link MainLoop}</tt>).
  * <p><br>
  * Finally if it is the first call and the above
  * conditions were not fulfilled - activates
  * waiting for fresh location by setting timeout in <tt>{@link LocStorage}</tt> and activating
- * <tt>{@link MainLoop}.RELEASE_PACKETS_IF_LOCATING_RESTORED</tt> task.
+ * <tt>{@link MainLoop}.RELEASE_LOCATION_PACKETS_ON_TIMEOUT</tt> task.
  * <br><br>
  * Clients: <tt>{@link Messages}</tt>, <tt>{@link EventReport}</tt>, <tt>{@link Receiver}</tt>.
  */
 @Singleton
 public class SchedulerPositioned {
 
-    private final String TAG = getClass().getSimpleName();
+    private final String TAG = getClass().getSimpleName() + "@" + this.hashCode();
 
     private final LocTracker locTracker;
     private final SchedulerPositionedWaitingRoom waitingRoom;
-    private final PacketToServerHandler_Activate packetToServerHandler_Activate;
     private final PacketToServerHandler_ConfirmMessageReception packetToServerHandler_ConfirmMessageReception;
     private final PacketToServerHandler_ConfirmMessageView packetToServerHandler_ConfirmMessageView;
     private final PacketToServerHandler_EventReport packetToServerHandler_EventReport;
-    private final PacketToServerHandler_Message packetToServerHandler_Message;
     private final PacketToServerHandler_MessageWithImage packetToServerHandler_MessageWithImage;
     private final PacketToServerHandler_PositionReport packetToServerHandler_PositionReport;
+    //    private final PacketToServerHandler_Activate packetToServerHandler_Activate;
+    //    private final PacketToServerHandler_Message packetToServerHandler_Message;
 
 
     // CONSTRUCTOR
     // ==============================================================================================
-    @Inject
     public SchedulerPositioned(
             @NonNull LocTracker locTracker,
             @NonNull SchedulerPositionedWaitingRoom waitingRoom,
-            @NonNull PacketToServerHandler_Activate packetToServerHandler_Activate,
-            @NonNull PacketToServerHandler_ConfirmMessageReception packetToServerHandler_ConfirmMessageReception,
-            @NonNull PacketToServerHandler_ConfirmMessageView packetToServerHandler_ConfirmMessageView,
-            @NonNull PacketToServerHandler_EventReport packetToServerHandler_EventReport,
-            @NonNull PacketToServerHandler_Message packetToServerHandler_Message,
-            @NonNull PacketToServerHandler_MessageWithImage packetToServerHandler_MessageWithImage,
-            @NonNull PacketToServerHandler_PositionReport packetToServerHandler_PositionReport,
-            @NonNull PacketFromServerHandler_Message packetFromServerHandler_Message,
+            @NonNull PacketToServerHandlerBox packetToServerHandlerBox,
+            @NonNull PacketFromServerHandlerBox packetFromServerHandlerBox,
             @NonNull ServerCommandExecutor serverCommandExecutor) {
 
         this.locTracker = locTracker;
         this.waitingRoom = waitingRoom;
-        this.packetToServerHandler_Activate = packetToServerHandler_Activate;
-        this.packetToServerHandler_ConfirmMessageReception = packetToServerHandler_ConfirmMessageReception;
-        this.packetToServerHandler_ConfirmMessageView = packetToServerHandler_ConfirmMessageView;
-        this.packetToServerHandler_EventReport = packetToServerHandler_EventReport;
-        this.packetToServerHandler_Message = packetToServerHandler_Message;
-        this.packetToServerHandler_MessageWithImage = packetToServerHandler_MessageWithImage;
-        this.packetToServerHandler_PositionReport = packetToServerHandler_PositionReport;
+        this.packetToServerHandler_ConfirmMessageReception =
+                (PacketToServerHandler_ConfirmMessageReception) packetToServerHandlerBox
+                        .get(EPacketToServer.CONFIRMED_MESSAGE_RECEPTION);
+        this.packetToServerHandler_ConfirmMessageView =
+                (PacketToServerHandler_ConfirmMessageView) packetToServerHandlerBox
+                        .get(EPacketToServer.CONFIRMED_MESSAGE_VIEW);
+        this.packetToServerHandler_EventReport =
+                (PacketToServerHandler_EventReport) packetToServerHandlerBox
+                        .get(EPacketToServer.EVENT_REPORT);
+        this.packetToServerHandler_MessageWithImage =
+                (PacketToServerHandler_MessageWithImage) packetToServerHandlerBox
+                        .get(EPacketToServer.MESSAGE_WITH_IMAGE);
+        this.packetToServerHandler_PositionReport =
+                (PacketToServerHandler_PositionReport) packetToServerHandlerBox
+                        .get(EPacketToServer.POSITION_REPORT);
 
-        setCircularDependencies(
-                packetFromServerHandler_Message,
-                serverCommandExecutor);
+//        this.packetToServerHandler_Activate = packetToServerHandler_Activate;
+//        this.packetToServerHandler_Message = packetToServerHandler_Message;
+
+//        this.packetToServerHandler_ConfirmMessageReception = packetToServerHandler_ConfirmMessageReception;
+//        this.packetToServerHandler_ConfirmMessageView = packetToServerHandler_ConfirmMessageView;
+//        this.packetToServerHandler_EventReport = packetToServerHandler_EventReport;
+//        this.packetToServerHandler_MessageWithImage = packetToServerHandler_MessageWithImage;
+//        this.packetToServerHandler_PositionReport = packetToServerHandler_PositionReport;
+
+        // Circular dependencies - necessary for:
+        // - PacketFromServerHandler_Message to send confirmation of Message reception the
+        //   moment the message arrived
+        // - ServerCommandExecutor to reply to singlePositionRequest from server
+        ((PacketFromServerHandler_Message) packetFromServerHandlerBox
+                .getHandlerFromServer(EPacketFromServer.MESSAGE)).setSchedulerPositioned(this);
+        serverCommandExecutor.setSchedulerPositioned(this);
     }
 
 
@@ -125,27 +140,33 @@ public class SchedulerPositioned {
         scheduleWithPosition(packet);
     }
 
+    // TODO 9: now if problems prevent getting current position - new message will not be sent
+    //  immediately because the app will wait Config.TRACK_WAIT_FOR_FRESH_LOC_TIMEOUT for the user
+    //  to fix the problems. Only when the problems are fixed or timeout expired the message will be
+    //  sent. If this causes unwelcome delays in sending messages (some of them should be sent
+    //  asap while the timeout is several minutes) then add code sending messages immediately with
+    //  null position if fresh one is not available.
     public void scheduleMessage(@NonNull String text, @Nullable Bitmap photo, int textMessageID) {
         PacketToServer packet = packetToServerHandler_MessageWithImage.build(text, photo, textMessageID);
         scheduleWithPosition(packet);
     }
 
-    public void schedulePasswordRequest(@NonNull String firebaseId) {
-        PacketToServer packet = packetToServerHandler_Activate.build(firebaseId);
-        scheduleWithPosition(packet);
-    }
+//    public void schedulePasswordRequest(@NonNull String firebaseId) {
+//        PacketToServer packet = packetToServerHandler_Activate.build(firebaseId);
+//        scheduleWithPosition(packet);
+//    }
 
-    public void scheduleConfirmedMessageReception(int textMessageID) {
+    public void scheduleConfirmMessageReceived(int textMessageID) {
         PacketToServer packet = packetToServerHandler_ConfirmMessageReception.build(textMessageID);
         scheduleWithPosition(packet);
     }
 
-    public void scheduleConfirmedMessageView(int textMessageID) {
+    public void scheduleConfirmMessageViewed(int textMessageID) {
         PacketToServer packet = packetToServerHandler_ConfirmMessageView.build(textMessageID);
         scheduleWithPosition(packet);
     }
 
-    public void scheduleSinglePositionReport() {
+    public void scheduleCurrentPositionReport() {
         PacketToServer packet = packetToServerHandler_PositionReport.buildEmpty();
         scheduleWithPosition(packet);
     }
@@ -153,30 +174,8 @@ public class SchedulerPositioned {
 
     // PRIVATE
     // ==============================================================================================
-    /**
-     * Circular dependencies - necessary for:
-     * <ul>
-     * <li><tt>PacketFromServerHandler_Message</tt> to send confirmation
-     * of <tt>Message</tt> reception the moment the message arrived</li>
-     * <li><tt>ServerCommandExecutor</tt> to reply to <tt>singlePositionRequest</tt> from server</li>
-     * </ul>
-     * (and possibly others)
-     *
-     * @param packetFromServerHandler_Message
-     * @param serverCommandExecutor
-     */
-    private void setCircularDependencies(
-            @NonNull PacketFromServerHandler_Message packetFromServerHandler_Message,
-            @NonNull ServerCommandExecutor serverCommandExecutor) {
-
-        packetFromServerHandler_Message.setSchedulerPositioned(this);
-        serverCommandExecutor.setSchedulerPositioned(this);
-    }
-
-
-
     private void scheduleWithPosition(PacketToServer packet) {
         waitingRoom.addPacket(packet);
-        locTracker.runTaskWithFreshLoc();
+        locTracker.releasePacketsWaitingForLocation();
     }
 }

@@ -8,7 +8,35 @@
     android:background="@color/common_google_signin_btn_text_dark_focused"
     android:fitsSystemWindows="true"
     android:paddingTop="@dimen/offset_small_1"
-    tools:context="smartloc.smartloc.truckphone.truckphone.main.view.ActvMain">
+    tools:context="smartloc.truckphone.main.view.ActvMain">
+
+
+
+    <TextView
+        android:id="@+id/smartloc_title"
+        style="@style/activity_title"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/offset_big_05"
+        android:layout_marginEnd="@dimen/offset_small_1"
+        android:layout_marginRight="@dimen/offset_small_1"
+        android:layout_marginBottom="@dimen/offset_small_1"
+        android:text="@string/app_title"
+        app:layout_constraintBottom_toTopOf="@id/main_bar_langs"
+        app:layout_constraintEnd_toStartOf="@id/all_orders_but_home"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <LinearLayout
+        android:id="@+id/all_orders_but_home"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintHorizontal_chainStyle="spread_inside"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/smartloc_title"
+        app:layout_constraintTop_toTopOf="@id/smartloc_title">
+
+        <include layout="@layout/merge_actv_button_server" />
+    </LinearLayout>
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/main_bar_langs"
@@ -19,7 +47,7 @@
         app:layout_constraintBottom_toTopOf="@+id/main_navigation_body"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent">
+        app:layout_constraintTop_toBottomOf="@id/smartloc_title">
 
         <Button
             android:id="@+id/button_pl"
@@ -123,7 +151,7 @@
             android:layout_width="0dp"
             android:layout_height="0dp"
             android:layout_marginBottom="@dimen/offset_small_1"
-            android:drawableLeft="@drawable/main_but_messages"
+            android:drawableLeft="@drawable/main_but_quick_messages"
             android:onClick="buttonMessagesOnClick"
             android:text="@string/button_main_messages"
             app:layout_constraintBottom_toTopOf="@+id/button_quick_messages_main"
@@ -138,7 +166,7 @@
             android:layout_width="0dp"
             android:layout_height="0dp"
             android:layout_marginBottom="@dimen/main_button_group_margin"
-            android:drawableLeft="@drawable/main_but_quick_messages"
+            android:drawableLeft="@drawable/main_but_messages"
             android:onClick="buttonQuickMessagesOnClick"
             android:text="@string/button_main_quick_messages"
             app:layout_constraintBottom_toTopOf="@+id/button_driving_style"

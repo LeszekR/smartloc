@@ -1,12 +1,9 @@
 package smartloc.truckphone.OLD_TESTS.phone;
 
-import android.Manifest;
 import android.content.Context;
-import android.content.Intent;
 import android.content.SharedPreferences;
 
-import org.junit.Before;
-import org.junit.Rule;
+import org.junit.Ignore;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 
@@ -16,24 +13,23 @@ import androidx.test.InstrumentationRegistry;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 import androidx.test.filters.MediumTest;
 import androidx.test.filters.SdkSuppress;
-import androidx.test.rule.GrantPermissionRule;
 import androidx.test.uiautomator.By;
-import androidx.test.uiautomator.UiDevice;
 import androidx.test.uiautomator.UiObject;
 import androidx.test.uiautomator.UiObject2;
 import androidx.test.uiautomator.UiObjectNotFoundException;
 import androidx.test.uiautomator.UiScrollable;
 import androidx.test.uiautomator.UiSelector;
 import androidx.test.uiautomator.Until;
+import smartloc.truckphone.R;
+import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestSuperclasses.InstrTestBaseUiAuto;
 
-import static androidx.test.platform.app.InstrumentationRegistry.getInstrumentation;
+import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.hasSize;
 import static org.hamcrest.text.IsEqualIgnoringCase.equalToIgnoringCase;
-import static org.junit.Assert.assertThat;
-import static smartloc.truckphone.utils.InstrTestUtils.PACKAGE_NAME;
-import static smartloc.truckphone.utils.InstrTestUtils.PREFERENCES_NAME;
-import static smartloc.truckphone.utils.InstrTestUtils.returnToApplicationFromRecent;
-import static smartloc.truckphone.utils.InstrTestUtils.waitTime;
+import static smartloc.truckphone.BuildConfig.APPLICATION_ID;
+import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.PACKAGE_NAME;
+import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.returnToApplicationFromRecent;
+import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.waitTime;
 
 
 /**
@@ -47,63 +43,20 @@ import static smartloc.truckphone.utils.InstrTestUtils.waitTime;
 @RunWith(AndroidJUnit4.class)
 @SdkSuppress(minSdkVersion = 18)
 @MediumTest
-public class PhoneNoDialog_AutomatorTest {
-
-    // TODO TEST: fix, restore or remove OLD TEST
+// TODO 9: TEST: fix, restore or remove OLD TEST
+public class PhoneNoDialog_AutomatorTest extends InstrTestBaseUiAuto {
 
     private static final String PHONE_NUMBER = "536171969";
     private static final String COUNTRY_SYMBOL = "IT";
     private static final String COUNTRY_CODE_NO = "39";
 
-    private UiDevice device;
-
-    Context context = getInstrumentation().getContext();
-
-
-    // RULES
-    //==============================================================================================
-    @Rule
-    public GrantPermissionRule runtimePermissionsRule = GrantPermissionRule.grant(Manifest.permission.INTERNET,
-            Manifest.permission.ACCESS_NETWORK_STATE, Manifest.permission.ACCESS_FINE_LOCATION,
-            Manifest.permission.ACCESS_COARSE_LOCATION, Manifest.permission.READ_PHONE_STATE,
-            Manifest.permission.READ_SMS, Manifest.permission.SEND_SMS, Manifest.permission.CAMERA,
-            Manifest.permission.READ_EXTERNAL_STORAGE, Manifest.permission.WRITE_EXTERNAL_STORAGE);
-
-
-    // SET APP STATE
-    //==============================================================================================
-    @Before
-    public void startMainActivityFromHomeScreen() {
-        SharedPreferences preferences = context.getSharedPreferences(PREFERENCES_NAME, Context.MODE_PRIVATE);
-
-        preferences.edit().putBoolean("firstRun", true).apply();
-        preferences.edit().putBoolean("rodoAgreement", true).apply();
-        preferences.edit().putString("phoneNumber", null).apply();
-
-        // Initialize UiDevice instance
-        device = UiDevice.getInstance(getInstrumentation());
-        device.pressHome();
-
-        // Wait for the launcher
-        final String launcherPackage = device.getLauncherPackageName();
-        device.wait(Until.hasObject(By.pkg(launcherPackage).depth(0)), waitTime());
-
-        // Launch the application
-        Context context = getInstrumentation().getContext();
-        Intent intent = context
-                .getPackageManager().getLaunchIntentForPackage(PACKAGE_NAME)
-                .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK);
-        context.startActivity(intent);
-
-        // Wait for activity to appear
-        device.wait(Until.hasObject(By.pkg(PACKAGE_NAME).depth(0)), waitTime());
-    }
-
 
     // TESTS
     //==============================================================================================
+    @Ignore("Restore or remove when app is fully implemented and MainLoop works")
     @Test
     public void phoneDialogShows() {
+        // TODO 3: restore or remove the test once app full functionality is implemented
 
         List<UiObject2> objectList;
 
@@ -116,75 +69,73 @@ public class PhoneNoDialog_AutomatorTest {
     }
 
     @Test
-    public void phoneDialogCountryCodePickerReturnsCorrectCode() {
+    public void phoneDialogCountryCodePickerReturnsCorrectCode() throws UiObjectNotFoundException {
         List<UiObject2> objectList;
         UiObject countryCode;
         UiScrollable spinner;
 
-        try {
+        launchApp();
+        dialogsSpy.askPhoneNo();
 
-            // Choosing COUNTRY_SYMBOL in country-code spinner should return COUNTRY_SYMBOL
-            // ..........................................................................
-            // Find spinner element with text PL and click
-            spinner = new UiScrollable(new UiSelector().scrollable(true));
-            spinner.clickAndWaitForNewWindow();
-            spinner.scrollIntoView(new UiSelector().text(COUNTRY_SYMBOL));
+        // Choosing COUNTRY_SYMBOL in country-code spinner should return COUNTRY_SYMBOL
+        // ..........................................................................
+        // Find spinner element with text PL and click
+        spinner = new UiScrollable(new UiSelector().scrollable(true));
+        spinner.clickAndWaitForNewWindow();
+        spinner.scrollIntoView(new UiSelector().text(COUNTRY_SYMBOL));
 
-            countryCode = device.findObject(new UiSelector().text(COUNTRY_SYMBOL));
+        countryCode = device.findObject(new UiSelector().text(COUNTRY_SYMBOL));
 
-            // Check if country code equals PL
-            assertThat(COUNTRY_SYMBOL, equalToIgnoringCase(countryCode.getText()));
+        // Check if country code equals PL
+        assertThat(COUNTRY_SYMBOL, equalToIgnoringCase(countryCode.getText()));
 
 
-            // After picking contry-code focus should go to phone-No text view
-            // ..........................................................................
-            // Close spinner
-            countryCode.clickAndWaitForNewWindow();
-            device.wait(Until.hasObject(By.res("phone_number_edit_text")), waitTime());
+        // After picking contry-code focus should go to phone-No text view
+        // ..........................................................................
+        // Close spinner
+        countryCode.clickAndWaitForNewWindow();
+        // FIXME 1: PICKING COUNTRY CODE does not put it in country code dropbox
+        device.wait(Until.hasObject(By.res(String.valueOf(R.id.phone_number_edit_text))), waitTime());
 //            editText = device.findObject(new UiSelector().resourceId("smartloc.truckphone:id/phone_number_edit_text"));
 //            HOW TO CHECK FOCUS?? assertThat(...);
 //            assertThat(editText,hasFocus());
 
 
-            // Picked conutry-code should be COUNTRY_SYMBOL
-            // ..........................................................................
-            objectList = device.findObjects(By.text(COUNTRY_SYMBOL));
-            assertThat(objectList, hasSize(1));
-
-        } catch (UiObjectNotFoundException ex) {
-            System.out.print(ex.getStackTrace());
-        }
+        // Picked conutry-code should be COUNTRY_SYMBOL
+        // ..........................................................................
+        objectList = device.findObjects(By.text(COUNTRY_SYMBOL));
+        assertThat(objectList, hasSize(1));
     }
 
-    @Test
-    public void phoneDialogShouldBeJustOneInstance() {
-        List<UiObject2> objectList;
-        UiObject editText;
-
-        try {
-
-            // After pause in app there should be just one instance of phone-No dialog
-            // ..........................................................................
-            // Set phone number
-            editText = device.findObject(new UiSelector().resourceId("smartloc.truckphone:id/phone_number_edit_text"));
-            editText.clickAndWaitForNewWindow();
-            editText.setText(PHONE_NUMBER);
-
-            // Simulate unexpected behavior
-            device.pressHome();
-            returnToApplicationFromRecent(device);
-            device.wait(Until.hasObject(By.res(PACKAGE_NAME)), waitTime());
-
-            // Check if there is only one instance of DlgAskPhoneFrag
-            objectList = device.findObjects(By.res("smartloc.truckphone:id/phone_number_title"));
-            assertThat(objectList, hasSize(1));
-//            objectList.clear();
-
-
-        } catch (UiObjectNotFoundException ex) {
-            System.out.print(ex.getStackTrace());
-        }
-    }
+//    @Test
+//    public void phoneDialogShouldBeJustOneInstance() {
+//        List<UiObject2> objectList;
+//        UiObject editText;
+//
+//        try {
+//
+//            // After pause in app there should be just one instance of phone-No dialog
+//            // ..........................................................................
+//            // Set phone number
+//            editText = device.findObject(new UiSelector().resourceId("smartloc.truckphone:id/phone_number_edit_text"));
+//            editText.clickAndWaitForNewWindow();
+//            editText.setText(PHONE_NUMBER);
+//
+//            // Simulate unexpected behavior
+//            device.pressHome();
+//            returnToApplicationFromRecent(device);
+//            device.wait(Until.hasObject(By.res(PACKAGE_NAME)), waitTime());
+//
+//            // Check if there is only one instance of DlgAskPhoneFrag
+//            objectList = device.findObjects(By.res("smartloc.truckphone:id/phone_number_title"));
+//            assertThat(objectList, hasSize(1));
+////            objectList.clear();
+//
+//
+//        } catch (UiObjectNotFoundException ex) {
+//            System.out.print(ex.getStackTrace());
+//        }
+//    }
 
     @Test
     public void phoneDialogEditedTextIsPreserved() {
@@ -249,7 +200,7 @@ public class PhoneNoDialog_AutomatorTest {
             // Check if phone number was saved in SharedPreferences correctly
             // ..........................................................................
             Context context = InstrumentationRegistry.getTargetContext();
-            SharedPreferences preferences = context.getSharedPreferences("smartloc.truckphone", Context.MODE_PRIVATE);
+            SharedPreferences preferences = context.getSharedPreferences(APPLICATION_ID, Context.MODE_PRIVATE);
             String phoneNumber = preferences.getString("phoneNumber", null);
             assertThat(phoneNumber, equalToIgnoringCase(COUNTRY_CODE_NO + PHONE_NUMBER));
 

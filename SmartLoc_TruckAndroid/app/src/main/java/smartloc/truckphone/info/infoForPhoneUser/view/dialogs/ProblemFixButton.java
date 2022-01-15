@@ -5,6 +5,8 @@ import android.view.ContextThemeWrapper;
 
 import org.jetbrains.annotations.NotNull;
 
+import java.util.Objects;
+
 import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.truckphone.R;
 
@@ -25,7 +27,7 @@ public class ProblemFixButton extends androidx.appcompat.widget.AppCompatButton 
         this.parentDialog = parentDialog;
         this.problem = problem;
 
-        this.setText(problem.problemListTxt);
+        this.setText(Objects.requireNonNull(problem.problemListTxt));
         this.setOnClickListener(v -> fixOnClick());
     }
 

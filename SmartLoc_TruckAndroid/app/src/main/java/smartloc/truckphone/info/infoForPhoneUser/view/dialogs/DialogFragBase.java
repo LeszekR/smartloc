@@ -1,6 +1,5 @@
 package smartloc.truckphone.info.infoForPhoneUser.view.dialogs;
 
-import android.app.AlertDialog;
 import android.app.Dialog;
 import android.content.Context;
 import android.os.Bundle;
@@ -14,6 +13,7 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import androidx.annotation.NonNull;
+import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.DialogFragment;
 import smartloc.truckphone.R;
 import smartloc.truckphone.exceptions.EProdException;
@@ -117,6 +117,13 @@ abstract class DialogFragBase extends DialogFragment {
      */
     public abstract String brothersId();
 
+    /**
+     * @param messageId1 Some implementations are specialised dialogs and can be uniquely identified
+     *                   by their class name, while having fixed message - hence both message ids
+     *                   can be <tt>null</tt> for those implementations.
+     * @param messageId2
+     * @return unique id of the dialog to be used in {@link Dialogs#dialogQueue}
+     */
     protected static String makeBrothersId(@NotNull String className, @Nullable Integer messageId1, @Nullable Integer messageId2) {
         return className
                 + (messageId1 == null ? "" : CONNECTOR + messageId1)
@@ -254,6 +261,13 @@ abstract class DialogFragBase extends DialogFragment {
     @Override
     public void show(@NonNull androidx.fragment.app.FragmentManager manager, @Nullable String tag) {
         this.showDialog();
+    }
+
+    @Nullable
+    protected String stringRes(@Nullable Integer stringId) {
+        if (stringId == null)
+            return null;
+        return main.getString(stringId);
     }
 
 //    @Override

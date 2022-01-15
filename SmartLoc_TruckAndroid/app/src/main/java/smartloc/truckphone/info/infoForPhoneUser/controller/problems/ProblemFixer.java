@@ -2,6 +2,8 @@ package smartloc.truckphone.info.infoForPhoneUser.controller.problems;
 
 import android.content.Intent;
 
+import org.jetbrains.annotations.NotNull;
+
 import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
@@ -9,9 +11,14 @@ import smartloc.truckphone.exceptions.EProdException;
 import smartloc.truckphone.exceptions.MException;
 import smartloc.truckphone.features.messages.view.ActvMessages;
 import smartloc.truckphone.features.orders.view.ActvOrdersAll;
+import smartloc.truckphone.features.tracking.controller.LocActivator;
+import smartloc.truckphone.globals.utils.EPhoneSettings;
+import smartloc.truckphone.globals.utils.Util;
 import smartloc.truckphone.info.infoForPhoneUser.controller.Info;
 import smartloc.truckphone.main.controller.main.AppState;
 import smartloc.truckphone.main.controller.main.Main;
+
+import static smartloc.truckphone.BuildConfig.APPLICATION_ID;
 
 /**
  * All fix-methods are <tt>protected</tt> only for <tt>MockProblemFixer</tt> to mock them for tests.
@@ -20,21 +27,26 @@ import smartloc.truckphone.main.controller.main.Main;
 public class ProblemFixer {
 
 
-    private final String TAG = getClass().getSimpleName();
+    private final String TAG = getClass().getSimpleName() + "@" + this.hashCode();
 
     private final Main main;
     protected final AppState appState;
     protected final Info info;
+    protected final LocActivator locActivator;
+    protected final Util util;
 //    @Setter protected Info info;
 
 
     public ProblemFixer(
             @NonNull Main main,
             @NonNull AppState appState,
-            @NonNull Info info) {
+            @NonNull Info info,
+            @NonNull LocActivator locActivator, @NotNull Util util) {
         this.main = main;
         this.appState = appState;
         this.info = info;
+        this.locActivator = locActivator;
+        this.util = util;
     }
 
     // PUBLIC
@@ -50,7 +62,7 @@ public class ProblemFixer {
         switch (problem) {
 
             // MESSAGE EVENT
-            case MSG_NEW:
+            case MESSAGE_NEW:
                 fix_MSG_NEW();
                 break;
 
@@ -120,6 +132,12 @@ public class ProblemFixer {
             case SERV_PASSWORD_REJECT:
                 fix_PASSWORD_REJECT();
                 break;
+            case NETWORK_OFF:
+                fix_NETWORK_OFF();
+                break;
+            case NETWORK_LONG_OFF:
+                fix_NETWORK_OFF();
+                break;
 
             // TRACKING
             case TRACKING_OFF:
@@ -130,9 +148,6 @@ public class ProblemFixer {
                 break;
             case SWITCH_TO_GPS:
                 fix_SWITCH_TO_GPS();
-                break;
-            case NETWORK_OFF:
-                fix_NETWORK_OFF();
                 break;
 
             // GOOGLE
@@ -151,34 +166,33 @@ public class ProblemFixer {
 
     // MESSAGE EVENT
     protected void fix_MSG_NEW() {
-        if (!appState.isAppVisible()) {
-            Intent intent = main.getPackageManager().getLaunchIntentForPackage("smartloc.truckphone")
-                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-            main.startActivity(intent);
-        }
+        openApp();
 
         if (!appState.isMsgsVisible()) {
             Intent intent = new Intent(main, ActvMessages.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
             main.startActivity(intent);
         }
-        //     ... if not APP_ST.isAppVisible  => ... open app
-        //     ... open MessagesActivity;
     }
 
     // ORDER EVENT
     protected void fix_ORDER_NEW() {
-        if (!appState.isAppVisible()) {
-            Intent intent = main.getPackageManager().getLaunchIntentForPackage("smartloc.truckphone")
+        openApp();
+
+        if (!appState.isAllOrdersVisible()) {
+            Intent intent = new Intent(main, ActvOrdersAll.class)
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
             main.startActivity(intent);
         }
+    }
 
-        if (!appState.isAllOrdersVisible()) {
-            Intent intent = new Intent(main, ActvOrdersAll.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-            main.startActivity(intent);
-        }
-        //     ... if not APP_ST.isAppVisible  => ... open app
-        //     ... open ActvOrdersAll;
+    private void openApp() {
+        if (appState.isAppVisible())
+            return;
+
+        Intent intent = main.getPackageManager()
+                .getLaunchIntentForPackage(APPLICATION_ID)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        main.startActivity(intent);
     }
 
 
@@ -280,35 +294,24 @@ public class ProblemFixer {
 
     // TRACKING
     protected void fix_TRACKING_OFF() {
-        info.askTrackingUpdateStatus("", null, false);
-//        if (!appState.isAppVisible()) {
-//            Intent intent = main.getPackageManager().getLaunchIntentForPackage("smartloc.truckphone")
-//                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-//            main.startActivity(intent);
-//        }
-//
-//        if (!appState.isMainActvVisible()) {
-//            Intent intent = new Intent(main, ActvMain.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-//            main.startActivity(intent);
-//        }
+        info.askLocTrackerStart();
+//        info.askTrackingUpdateStatus("", null);
 
         //     ... if not APP_ST.isAppVisible  => open app
         //     ... show MainActivity;
     }
 
     protected void fix_GPS_OFF() {
-        throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
-        //     UTILS.openSettings (GPS);
+        locActivator.askGpsOn();
     }
 
     protected void fix_SWITCH_TO_GPS() {
-        throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
-        //     UTILS.openSettings (GPS);
+        locActivator.askGpsOn();
     }
 
     protected void fix_NETWORK_OFF() {
-        throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
-        //     UTILS.openSettings (WIFI, GSM_DATA);
+//        throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
+             util.openPhoneSettings (EPhoneSettings.MOBILE_DATA);
     }
 
 

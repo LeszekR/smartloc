@@ -44,7 +44,7 @@
             android:scaleType="center"
             android:src="@drawable/main_but_order_curr" />
 
-        <!--    TODO replace indeterminateTint with all-SDK version !-->
+        <!--    TODO 9: replace indeterminateTint with all-SDK version !-->
         <ProgressBar
             android:id="@+id/auth_firebase_progressbar"
             style="?android:attr/progressBarStyle"

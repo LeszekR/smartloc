@@ -1,10 +1,8 @@
 package smartloc.truckphone.globals.components.taskRunner.methodTests;
 
-import android.os.SystemClock;
-
 import org.junit.Test;
 
-import smartloc.truckphone.unitTestTools.TaskRunnerTestBase;
+import smartloc.truckphone.toolsForUnitTests.unitTestImplementations.unitTestSuperclasses.UnitTestBase_TaskRunner;
 
 import static org.junit.Assert.assertFalse;
 import static org.mockito.ArgumentMatchers.any;
@@ -15,10 +13,10 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils.joinWaitingThread;
 import static smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils.justStartWaiting;
-import static smartloc.truckphone.unitTestTools.UnitTestUtils.prepTask;
-import static smartloc.truckphone.unitTestTools.UnitTestUtils.prepTaskWithInterval;
+import static smartloc.truckphone.toolsForUnitTests.unitTestUtils.UnitTestUtils.prepTask;
+import static smartloc.truckphone.toolsForUnitTests.unitTestUtils.UnitTestUtils.prepTaskWithInterval;
 
-public class TaskRunnerMeth_StartStopTaskLoop_Test extends TaskRunnerTestBase {
+public class TaskRunnerMeth_StartStopTaskLoop_Test extends UnitTestBase_TaskRunner {
 
 
     /** START TASK LOOP() */
@@ -35,7 +33,7 @@ public class TaskRunnerMeth_StartStopTaskLoop_Test extends TaskRunnerTestBase {
     public void c16_withEngineHalted_andSomeTasksTimeExpired__whenStartTaskLoop__runsAllExpiredTasksImmediately() {
 
         // ...........................................................
-        // engine_____  --S--
+        // engine       --S--
         // interval: 1  --\--
         // interval: 3  --\--
         //              --1--
@@ -53,7 +51,7 @@ public class TaskRunnerMeth_StartStopTaskLoop_Test extends TaskRunnerTestBase {
         runnerVoid.startTaskLoop(null);
         // ...........
         joinWaitingThread(waitingThread_D);
-        runnerVoid.stopTaskLoop();
+        runnerVoid.stop();
         // ...........
         assertFalse(engineVoid.isRunning());
 
@@ -70,13 +68,14 @@ public class TaskRunnerMeth_StartStopTaskLoop_Test extends TaskRunnerTestBase {
     public void c18_withEngineHalted_andTasksSoonDue__whenStartTaskLoop__runsTasksAtTheirNextRunTime() {
 
         // ...........................................................
-        // engine_____  --c-----c--  ---\-----\--
+        // engine       --c-----c--  ---\-----\--
         // interval: 2  --------1--  ---\-----\--
         // interval: 3  --------2--  ---2-----2--
-        //              --1----23--  ---5-----6--
+        //              --1----23--  ---4--------
 
         // with
-        long timeNow = SystemClock.elapsedRealtime() + timeNewTimerTask;
+//        long timeNow = SystemClock.elapsedRealtime() + timeNewTimerTask;
+        long timeNow = System.currentTimeMillis() + timeNewTimerTask;
         prepTaskWithInterval(fConfig, true, 100, (timeNow + interval2), interval2, void_1_nReps_2);
         prepTaskWithInterval(fConfig, true, 100, (timeNow + interval3), interval3, void_3_nReps_1);
 
@@ -86,7 +85,7 @@ public class TaskRunnerMeth_StartStopTaskLoop_Test extends TaskRunnerTestBase {
                 /* 2 */ + (interval2 - interval1 / 2);
         timeoutMs_D = timeoutMs_A
                 /* 3 */ + interval1 / 2 + timeRunTasks + timeNewTimerTask
-                /* test */ + interval1 / 2;
+                /* 4 */ + interval1 / 2;
 
         waitingThread_A = justStartWaiting(timeoutMs_A, waitInterval);
         waitingThread_D = justStartWaiting(timeoutMs_D, waitInterval);
@@ -99,7 +98,7 @@ public class TaskRunnerMeth_StartStopTaskLoop_Test extends TaskRunnerTestBase {
         verify(engineVoid, times(nStartLoop)).startLoop(any(), anyLong());
         // ...........
         joinWaitingThread(waitingThread_D);
-        runnerVoid.stopTaskLoop();
+        runnerVoid.stop();
 
         // then
         nVoid1 += 1;
@@ -116,7 +115,7 @@ public class TaskRunnerMeth_StartStopTaskLoop_Test extends TaskRunnerTestBase {
     public void c40_stopTaskLoop__stopsTaskRunnerEngine() {
 
         // ...........................................................
-        // engine_____  --S--\--\--\-x---------
+        // engine       --S--\--\--\-x---------
         // interval: 1  --1--\--\--\-----------
         // interval: 3  --1-----2--------------
         //              --1--2--3--4-5---------
@@ -140,7 +139,7 @@ public class TaskRunnerMeth_StartStopTaskLoop_Test extends TaskRunnerTestBase {
         runnerVoid.startTaskLoop(null);
         // ...........
         joinWaitingThread(waitingThread_A);
-        runnerVoid.stopTaskLoop();
+        runnerVoid.stop();
         assertFalse(engineVoid.isRunning());
         // up till now tasks have run some nReps
         nVoid1 += 4;

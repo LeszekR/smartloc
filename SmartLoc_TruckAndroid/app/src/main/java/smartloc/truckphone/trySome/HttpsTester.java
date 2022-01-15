@@ -15,11 +15,11 @@ import javax.inject.Singleton;
 import javax.net.ssl.HttpsURLConnection;
 
 import androidx.annotation.NonNull;
-import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerPositioned;
-import smartloc.truckphone.main.controller.main.Main;
-import smartloc.truckphone.main.controller.main.AppState;
 import smartloc.truckphone.globals.utils.Util;
-import smartloc.truckphone.utils.debugTools.MyLog;
+import smartloc.truckphone.main.controller.main.AppState;
+import smartloc.truckphone.main.controller.main.Main;
+import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerMailbox;
+import smartloc.truckphone.testTools.MyLog;
 
 
 @Singleton
@@ -29,7 +29,8 @@ public class HttpsTester extends AsyncTask<Void, Void, String> {
 
     private final Main context;
     private final AppState appState;
-    private final SchedulerPositioned schedulerPositioned;
+    private final SchedulerMailbox schedulerMailbox;
+//    private final SchedulerPositioned schedulerPositioned;
     private final Util util;
 
 
@@ -39,12 +40,12 @@ public class HttpsTester extends AsyncTask<Void, Void, String> {
     public HttpsTester(
             @NonNull Main context,
             @NonNull AppState appState,
-            @NonNull SchedulerPositioned schedulerPositioned,
+            @NonNull SchedulerMailbox schedulerMailbox,
             @NonNull Util util) {
 
         this.context = context;
         this.appState = appState;
-        this.schedulerPositioned = schedulerPositioned;
+        this.schedulerMailbox = schedulerMailbox;
         this.util = util;
     }
 
@@ -68,7 +69,8 @@ public class HttpsTester extends AsyncTask<Void, Void, String> {
 //        String tx = connectWiki();
 //        return tx;
 
-        schedulerPositioned.schedulePasswordRequest("mock_HttpTester_firebase");
+        schedulerMailbox.schedulePasswordRequest("mock_HttpTester_firebase");
+//        schedulerPositioned.schedulePasswordRequest("mock_HttpTester_firebase");
 //        Sender authCkeck = new Sender();
 //        authCkeck.trySendScheduledPackets();
         return null;

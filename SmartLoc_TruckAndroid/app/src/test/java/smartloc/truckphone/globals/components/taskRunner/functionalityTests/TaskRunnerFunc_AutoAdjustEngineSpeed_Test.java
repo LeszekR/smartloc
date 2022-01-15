@@ -2,7 +2,7 @@ package smartloc.truckphone.globals.components.taskRunner.functionalityTests;
 
 import org.junit.Test;
 
-import smartloc.truckphone.unitTestTools.TaskRunnerTestBase;
+import smartloc.truckphone.toolsForUnitTests.unitTestImplementations.unitTestSuperclasses.UnitTestBase_TaskRunner;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
@@ -12,11 +12,11 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils.joinWaitingThread;
 import static smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils.justStartWaiting;
-import static smartloc.truckphone.unitTestTools.UnitTestUtils.prepTask;
-import static smartloc.truckphone.unitTestTools.UnitTestUtils.prepTaskWithInterval;
+import static smartloc.truckphone.toolsForUnitTests.unitTestUtils.UnitTestUtils.prepTask;
+import static smartloc.truckphone.toolsForUnitTests.unitTestUtils.UnitTestUtils.prepTaskWithInterval;
 
 
-public class TaskRunnerFunc_AutoAdjustEngineSpeed_Test extends TaskRunnerTestBase {
+public class TaskRunnerFunc_AutoAdjustEngineSpeed_Test extends UnitTestBase_TaskRunner {
 
     /** LEGEND */
     // T - engine restarts twice with interval = DELAY_INSTANT_RUN_ONCE => time to closest task
@@ -39,7 +39,7 @@ public class TaskRunnerFunc_AutoAdjustEngineSpeed_Test extends TaskRunnerTestBas
     public void c26_whenNRepsTask_getsDownToZero__adjustEngineSpeed_isCalled() {
 
         // ...........................................................
-        // engine_____  --S--c-----i--------\--  ------\----
+        // engine       --S--c-----i--------\--  ------\----
         // interval: 1  --\--3-----------------  -----------
         // interval: 3  --\--------\--------\--  ------\----
         //              --1-23-----4--------5--  -----------
@@ -66,7 +66,7 @@ public class TaskRunnerFunc_AutoAdjustEngineSpeed_Test extends TaskRunnerTestBas
         assertEquals(interval1, runnerVoid.getLoopInterval());  // small loopInterval
         // ...........
         joinWaitingThread(waitingThread_D);
-        runnerVoid.stopTaskLoop();
+        runnerVoid.stop();
         // ...........
         assertFalse(engineVoid.isRunning());
 
@@ -105,7 +105,7 @@ public class TaskRunnerFunc_AutoAdjustEngineSpeed_Test extends TaskRunnerTestBas
         // "false" in the task's test-double owner. That results in correct behaviour of TaskRunner -
         // the task is run one last time and disabled.
         // ...........................................................
-        // engine_____  --S--\--\--\--c--------i-  ------------
+        // engine       --S--\--\--\--c--------i-  ------------
         // interval: 4  --\--------2-----------\-  ----------\--
         // success?: 4  --\--\--\--\-x\----------  -------------
         //              --1--2--3--4-56--------7-  -------------
@@ -140,7 +140,7 @@ public class TaskRunnerFunc_AutoAdjustEngineSpeed_Test extends TaskRunnerTestBas
         System.out.println("taskOwnerWithSuccess ==> void_4_nReps_3_storeTime_runSetter SUCCESS = true");
         // ...........
         joinWaitingThread(waitingThread_D);
-        runnerVoid.stopTaskLoop();
+        runnerVoid.stop();
         // ...........
         assertFalse(engineVoid.isRunning());
 

@@ -6,34 +6,59 @@ import org.jetbrains.annotations.Nullable;
 import java.util.Timer;
 import java.util.TimerTask;
 
-import javax.inject.Inject;
 import javax.inject.Singleton;
 
-import smartloc.truckphone.globals.components.problemList.ProblemArr;
+import smartloc.truckphone.globals.components.model.ProblemArr;
 import smartloc.truckphone.globals.components.taskRunner.TaskRunnerEngine;
+import smartloc.truckphone.globals.configuration.Config;
 
 
 @Singleton
 public class MainLoopEngine extends TaskRunnerEngine<Void> {
 
-    private final String TAG = getClass().getSimpleName();
-
     private Timer timer = null;
     private TimerTask timerTask;
 
-    protected final MainLoopEngine loopTimer = this;
+    private MainLoopEngine THIS;
 
 
-    @Inject
-    public MainLoopEngine() {}
+    // TODO 0: if makes sense - replace Timer with Handler as in InstrTestLocationManager
+
+    public MainLoopEngine(@NotNull Config config) {
+        super(config);
+    }
+
+    /**
+     * Setting MainLoopEngine to its <tt>TimerTask</tt> has to be done outside of constructor to
+     * make it possible for tests to create correct reference when after creation of
+     * spy(MainLoopEngine) loopTimer reference has to point to the spy.
+     */
+    protected void setTHIS(){
+        THIS = this;
+    }
 
 
     // TASK_RUNNER_ENGINE
     // ==============================================================================================
     @Override
+    public void stopLoop() {
+        if (timer == null && timerTask == null)
+            return;
+
+        if (timer != null)
+            timer.cancel();
+
+        if (timerTask != null)
+            timerTask.cancel();
+
+        timerTask = null;
+        timer = null;
+    }
+
+    @Override
     public void startLoop(@Nullable ProblemArr problems, long interval) {
         if (problems != null) {
-            // TODO implement specific reaction to problems here
+            // TODO 9: implement specific reaction to problems here
             return;
         }
 
@@ -51,23 +76,13 @@ public class MainLoopEngine extends TaskRunnerEngine<Void> {
     }
 
     @Override
-    public void stopLoop() {
-        if (timer == null && timerTask == null)
-            return;
-
-        if (timer != null)
-            timer.cancel();
-
-        if (timerTask != null)
-            timerTask.cancel();
-
-        timerTask = null;
-        timer = null;
+    public boolean isRunning() {
+        return timer != null;
     }
 
     @Override
-    public boolean isRunning() {
-        return timer != null;
+    public long getDelayInstant() {
+        return config.DELAY_INSTANT_RUN_ONCE;
     }
 
     @NotNull
@@ -75,7 +90,7 @@ public class MainLoopEngine extends TaskRunnerEngine<Void> {
         return new TimerTask() {
             @Override
             public void run() {
-                loopTimer.runListenerTasks(null);
+                THIS.runListenerTasks(null);
             }
         };
     }

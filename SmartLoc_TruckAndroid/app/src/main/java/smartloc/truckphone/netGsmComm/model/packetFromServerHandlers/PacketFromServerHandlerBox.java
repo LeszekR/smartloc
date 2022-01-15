@@ -6,6 +6,7 @@ import javax.inject.Singleton;
 import androidx.annotation.NonNull;
 import smartloc.truckphone.exceptions.EProdException;
 import smartloc.truckphone.exceptions.MException;
+import smartloc.truckphone.netGsmComm.model.packet.EPacketFromServer;
 import smartloc.truckphone.netGsmComm.model.packet.PacketFromServer;
 
 
@@ -13,7 +14,7 @@ import smartloc.truckphone.netGsmComm.model.packet.PacketFromServer;
 public class PacketFromServerHandlerBox {
 
 
-    private final String TAG = getClass().getSimpleName();
+    private final String TAG = getClass().getSimpleName() + "@" + this.hashCode();
 
     private final PacketFromServerHandler_Activation packetFromServerHandler_Activation;
     private final PacketFromServerHandler_ConfirmedMessageReception packetFromServerHandler_ConfirmedMessageReception;
@@ -51,7 +52,11 @@ public class PacketFromServerHandlerBox {
 
 
     public PacketFromServerHandler getHandlerFromServer(PacketFromServer packet) {
-        switch (packet.getEPacketFromServer()) {
+        return getHandlerFromServer(packet.getEPacketFromServer());
+    }
+
+    public PacketFromServerHandler getHandlerFromServer(EPacketFromServer ePacketFromServer) {
+        switch (ePacketFromServer) {
             case ACTIVATION:
                 return packetFromServerHandler_Activation;
             case CONFIRMED_MESSAGE_RECEPTION:

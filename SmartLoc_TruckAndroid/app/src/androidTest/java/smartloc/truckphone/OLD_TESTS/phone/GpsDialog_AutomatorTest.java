@@ -6,6 +6,7 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 
 import org.junit.Before;
+import org.junit.Ignore;
 import org.junit.Rule;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -28,10 +29,10 @@ import smartloc.truckphone.R;
 import static androidx.test.platform.app.InstrumentationRegistry.getInstrumentation;
 import static org.hamcrest.Matchers.hasSize;
 import static org.junit.Assert.assertThat;
-import static smartloc.truckphone.utils.InstrTestUtils.PACKAGE_NAME;
-import static smartloc.truckphone.utils.InstrTestUtils.PREFERENCES_NAME;
-import static smartloc.truckphone.utils.InstrTestUtils.returnToApplicationFromRecent;
-import static smartloc.truckphone.utils.InstrTestUtils.waitTime;
+import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.PACKAGE_NAME;
+import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.PREFERENCES_NAME;
+import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.returnToApplicationFromRecent;
+import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.waitTime;
 
 /**
  * This class contains methods for testing if GpsDialogFragment works properly.
@@ -44,8 +45,6 @@ import static smartloc.truckphone.utils.InstrTestUtils.waitTime;
 @RunWith(AndroidJUnit4.class)
 @SdkSuppress(minSdkVersion = 18)
 public class GpsDialog_AutomatorTest {
-
-    // TODO TEST: fix, restore or remove OLD TEST
 
     private UiDevice device;
 
@@ -86,8 +85,10 @@ public class GpsDialog_AutomatorTest {
         device.wait(Until.hasObject(By.pkg(PACKAGE_NAME).depth(0)), waitTime());
     }
 
+    @Ignore("Restore or remove when app is fully implemented and MainLoop works")
     @Test
     public void shouldShowGpsDialogOnlyOnce() {
+        // TODO 3: restore or remove the test once app full functionality is implemented
         List<UiObject2> objects;
 
         // Check if GPS dialog is displayed
@@ -107,13 +108,15 @@ public class GpsDialog_AutomatorTest {
             objects = device.findObjects(By.text(InstrumentationRegistry.getTargetContext().getString(R.string.gps_ok_button_text)));
             assertThat(objects, hasSize(1));
             objects.clear();
-        }catch (Exception ex) {
+        } catch (Exception ex) {
             System.out.println(ex.getMessage());
         }
     }
 
+    @Ignore("Restore or remove when app is fully implemented and MainLoop works")
     @Test
     public void shouldShowDialogIfGpsWasNotEnabledByUserInSettingPane() {
+        // TODO 3: restore the test once app full functionality is implemented
         List<UiObject2> objects;
 
         objects = device.findObjects(By.text(InstrumentationRegistry.getTargetContext().getString(R.string.gps_ok_button_text)));
@@ -130,8 +133,10 @@ public class GpsDialog_AutomatorTest {
         assertThat(objects, hasSize(1));
     }
 
+    @Ignore("Restore or remove when app is fully implemented and MainLoop works")
     @Test
-    public void shouldNotShowDialogIfGpsWasEnabledByUserInSettingsPane() {
+    public void shouldNotShowDialogIfGpsWasEnabledByUserInSettingsPane() throws UiObjectNotFoundException {
+        // TODO 3: restore the test once app full functionality is implemented
         List<UiObject2> objects;
 
         objects = device.findObjects(By.text(InstrumentationRegistry.getTargetContext().getString(R.string.gps_ok_button_text)));
@@ -142,9 +147,8 @@ public class GpsDialog_AutomatorTest {
 
         objects = device.findObjects(By.clazz("android.widget.Switch"));
 
-        if (objects.get(0).getText().equalsIgnoreCase("OFF")) {
+        if (objects.get(0).getText().equalsIgnoreCase("OFF"))
             objects.get(0).click();
-        }
 
         // Return to the application
         objects.clear();
@@ -165,32 +169,24 @@ public class GpsDialog_AutomatorTest {
 
         // Open apps
         objects = device.findObjects(By.desc("All apps"));
-
-
         objects.get(0).click();
         device.wait(Until.hasObject(By.clazz("android.widget.TextView")), waitTime());
 
-        try {
-            UiScrollable scrollable = new UiScrollable(new UiSelector().scrollable(true));
+        UiScrollable scrollable = new UiScrollable(new UiSelector().scrollable(true));
+        scrollable.scrollIntoView(new UiSelector().description("Settings"));
 
-            scrollable.scrollIntoView(new UiSelector().description("Settings"));
+        objects = device.findObjects(By.desc("Settings"));
+        objects.get(0).click();
 
-            objects = device.findObjects(By.desc("Settings"));
+        scrollable = new UiScrollable(new UiSelector().scrollable(true));
+        scrollable.scrollIntoView(new UiSelector().text("Location"));
+
+        objects = device.findObjects(By.text("Location"));
+        objects.get(0).click();
+
+        objects = device.findObjects(By.clazz("android.widget.Switch"));
+
+        if (objects.get(0).getText().equalsIgnoreCase("ON"))
             objects.get(0).click();
-
-            scrollable = new UiScrollable(new UiSelector().scrollable(true));
-            scrollable.scrollIntoView(new UiSelector().text("Location"));
-
-            objects = device.findObjects(By.text("Location"));
-            objects.get(0).click();
-
-            objects = device.findObjects(By.clazz("android.widget.Switch"));
-
-            if (objects.get(0).getText().equalsIgnoreCase("ON")) {
-                objects.get(0).click();
-            }
-        } catch(UiObjectNotFoundException ex) {
-            System.out.println(ex.getMessage());
-        }
     }
 }

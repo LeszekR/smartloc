@@ -15,10 +15,10 @@ import smartloc.truckphone.features.orders.model.Order;
 import smartloc.truckphone.main.controller.main.Main;
 import smartloc.truckphone.main.view.ActvMain;
 import smartloc.truckphone.globals.utils.Util;
-import smartloc.truckphone.utils.debugTools.MyLog;
+import smartloc.truckphone.testTools.MyLog;
 
 
-// TODO - add Dagger scope annotation here and to its dependencies
+// TODO 9: - add Dagger scope annotation here and to its dependencies
 public class ActvOrderCurrent extends ActvWebView {
 
     private static final String LOG_TAG = "ActvOrderCurrent";
@@ -32,7 +32,7 @@ public class ActvOrderCurrent extends ActvWebView {
 
     @Override
     protected int getLayoutID() {
-        return R.layout.activity_current_order;
+        return R.layout.activity_order_current;
     }
 
     @Override

@@ -2,7 +2,8 @@ package smartloc.truckphone.globals.components.taskRunner.functionalityTests;
 
 import org.junit.Test;
 
-import smartloc.truckphone.globals.components.taskRunner.testImplementation.EFakeTask;
+import smartloc.truckphone.toolsForUnitTests.unitTestImplementations.unitTestOverrideClasses.unitTestTaskRunner.EFakeTask;
+import smartloc.truckphone.toolsForUnitTests.unitTestImplementations.unitTestSuperclasses.UnitTestBase_TaskRunner;
 
 import static org.junit.Assert.assertFalse;
 import static org.mockito.ArgumentMatchers.any;
@@ -11,11 +12,11 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils.joinWaitingThread;
 import static smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils.justStartWaiting;
-import static smartloc.truckphone.unitTestTools.UnitTestUtils.prepTask;
-import static smartloc.truckphone.unitTestTools.UnitTestUtils.printCaseSeparator;
+import static smartloc.truckphone.toolsForUnitTests.unitTestUtils.UnitTestUtils.prepTask;
+import static smartloc.truckphone.toolsForUnitTests.unitTestUtils.UnitTestUtils.printCaseSeparator;
 
 
-public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextRun_Test {
+public class TaskRunnerFunc_TaskRestart_Test extends UnitTestBase_TaskRunner {
 
     // LEGEND
     // T - engine restarts twice with interval = DELAY_INSTANT_RUN_ONCE => time to closest task
@@ -40,7 +41,7 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
 
         // WITH RUN-ON-START & TASK-RESTART
         // ...........................................................
-        // engine_____  --S--\--\--\--i--------\-  -------
+        // engine       --S--\--\--\--i--------\-  -------
         // interval: 1  --\--\--\0-\--3----------  -------
         // interval: 3  --\-----2-----2--------\-  -------
         //              --1--2--3456--7--------8-  -------
@@ -79,7 +80,7 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
         verify(engineVoid, times(nStartLoop)).startLoop(any(), anyLong());
         // ............
         joinWaitingThread(waitingThread_D);
-        runnerVoid.stopTaskLoop();
+        runnerVoid.stop();
 
         // then
         // - task re-enabled with nReps!= null but taskRestart=false only runs remaining reps
@@ -100,7 +101,7 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
         // ...........................................................
         printCaseSeparator(1);
 
-        // engine_____  --S--\--\i--\--\--c------i--
+        // engine       --S--\--\i--\--\--c------i--
         // interval: 1  --\--\--\1--\--\--3---------  // void_1 does NOT run its original 10 nReps
         // interval: 3  --\-----2------2---------\--
         //              --1--2--34-56--7--8------9--
@@ -142,7 +143,7 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
         verify(engineVoid, times(nStartLoop)).startLoop(any(), anyLong());
         // ............
         joinWaitingThread(waitingThread_D);
-        runnerVoid.stopTaskLoop();
+        runnerVoid.stop();
 
         // then
         // - task re-enabled with nReps!= null but taskRestart=false only runs remaining reps
@@ -160,7 +161,7 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
         // ...........................................................
         printCaseSeparator(2);
 
-        // engine_____  --S-------ci--------\--------\--
+        // engine       --S-------ci--------\--------\--
         // interval: 1  --\-------1---------3-----------  // void_4 does NOT run its original 10 nReps
         // interval: 3  --\--------\--------\--------\--
         //              --1-------23--4-----5--------6--
@@ -199,10 +200,11 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
         nStartLoop += 4;
         verify(taskOwnerWithSuccess, times(nVoid4)).VOID_4_NREPS_3_RUNSETTER_action();
         verify(taskOwner, times(nVoid3)).VOID_3_NREPS_1_action();
+        // FIXME 0: fixt test - fails when run in whole package, passes when run separately
         verify(engineVoid, times(nStartLoop)).startLoop(any(), anyLong());
         // ............
         joinWaitingThread(waitingThread_D);
-        runnerVoid.stopTaskLoop();
+        runnerVoid.stop();
 
         // then
         // - task re-enabled with nReps!= null but taskRestart=false only runs remaining reps
@@ -223,7 +225,7 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
         // ...........................................................
         printCaseSeparator(1);
 
-        // engine_____  --S--\--\S--\--\--\--\-
+        // engine       --S--\--\S--\--\--\--\-
         // interval: 2  --\--2--21--2--3-------  // void_1 does NOT run its original 10 nReps
         // interval: 1  --\--\--\2--1--1--1--1-
         //              --1--2--34-56--7--8--9-
@@ -265,7 +267,7 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
         verify(engineInput, times(nStartLoop)).startLoop(any(), anyLong());
         // ............
         joinWaitingThread(waitingThread_D);
-        runnerInput.stopTaskLoop();
+        runnerInput.stop();
 
         // then
         // - task re-enabled with nReps!= null but taskRestart=false only runs remaining reps
@@ -283,7 +285,7 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
         // ...........................................................
         printCaseSeparator(2);
 
-        // engine_____  --S--\--\S--\--\--\--\-
+        // engine       --S--\--\S--\--\--\--\-
         // interval: 2  --\--\--\1--\--3-------  // void_1 does NOT run its original 10 nReps
         // interval: 1  --\--\--\2--1--1--1--1-
         //              --1--2--34-56--7--8--9-
@@ -326,7 +328,7 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
         verify(engineInput, times(nStartLoop)).startLoop(any(), anyLong());
         // ............
         joinWaitingThread(waitingThread_D);
-        runnerInput.stopTaskLoop();
+        runnerInput.stop();
 
         // then
         // - task re-enabled with nReps!= null but taskRestart=false only runs remaining reps
@@ -368,7 +370,7 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
                 /* 7 */ + interval3 + timeRunTasks
                 /* test */ + interval1 / 2;
 
-        // engine_____  --S--\--\i--\--\--\--i--------\-
+        // engine       --S--\--\i--\--\--\--i--------\-
         // interval: 1  --\--\--\0--1--\--\--3----------  // void_1 does NOT run its original 10 nReps
         // interval: 3  --\-----2------2-----2--------\-
         //              --1--2--3AB---C4--5--6--------7-
@@ -403,7 +405,7 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
         verify(engineVoid, times(nStartLoop)).startLoop(any(), anyLong());
         // ............
         joinWaitingThread(waitingThread_D);
-        runnerVoid.stopTaskLoop();
+        runnerVoid.stop();
 
         // then
         // - task re-enabled with nReps!= null but taskRestart=false only runs remaining reps
@@ -441,7 +443,7 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
                 /* 7 */ + interval3 + timeRunTasks
                 /* test */ + interval2;
 
-        // engine_____  --S-------ci--------\--------\--------\-----
+        // engine       --S-------ci--------\--------\--------\-----
         // interval: 1  --\-------0---------2--------3--------------  // void_4 does NOT run its original 10 nReps
         // interval: 3  --\--------\--------\--------\--------\-----
         //              --1-------A2--B-----3--------4--------5-----
@@ -461,10 +463,11 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
         nStartLoop += 4;
         verify(taskOwnerWithSuccess, times(nVoid4)).VOID_4_NREPS_3_RUNSETTER_action();
         verify(taskOwner, times(nVoid3)).VOID_3_NREPS_1_action();
+        // TU PRZERWAŁEM
         verify(engineVoid, times(nStartLoop)).startLoop(any(), anyLong());
         // ............
         joinWaitingThread(waitingThread_D);
-        runnerVoid.stopTaskLoop();
+        runnerVoid.stop();
 
         // then
         // - task re-enabled with nReps!= null but taskRestart=false only runs remaining reps
@@ -505,7 +508,7 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
                 /* 8 */ + interval1 + timeRunTasks
                 /* test */ + interval1 / 2;
 
-        // engine_____  --S--\--\--\--\--\--\--\-
+        // engine       --S--\--\--\--\--\--\--\-
         // interval: 2  --\--2--20----2--2--3----  // void_1 does NOT run its original 10 nReps
         // interval: 1  --\--\--\--\--\--\--\--\-
         //              --1--2--3A-4B-5--6--7--8-
@@ -529,7 +532,7 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
         verify(engineInput, times(nStartLoop)).startLoop(any(), anyLong());
         // ............
         joinWaitingThread(waitingThread_D);
-        runnerInput.stopTaskLoop();
+        runnerInput.stop();
 
         // then
         // - task re-enabled with nReps!= null but taskRestart=false only runs remaining reps
@@ -568,7 +571,7 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
                 /* 8 */ + interval1 + timeRunTasks
                 /* test */ + interval1 / 2;
 
-        // engine_____  --S--\--\--\--\--\--\--\-
+        // engine       --S--\--\--\--\--\--\--\-
         // interval: 1  --\--\--\0-\--\--3-------  // input_1 does NOT run its original 10 nReps
         // interval: 1  --\--\--\--\--\--\--\--\-
         //              --1--2--3AB4--5--6--7--8-
@@ -592,7 +595,7 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
         verify(engineInput, times(nStartLoop)).startLoop(any(), anyLong());
         // ............
         joinWaitingThread(waitingThread_D);
-        runnerInput.stopTaskLoop();
+        runnerInput.stop();
         // ............
         // then
         // - task re-enabled with nReps!= null but taskRestart=false only runs remaining reps

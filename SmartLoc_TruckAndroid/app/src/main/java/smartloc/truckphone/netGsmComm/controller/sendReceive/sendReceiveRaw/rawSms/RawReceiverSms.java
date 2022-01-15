@@ -12,8 +12,8 @@ import androidx.annotation.NonNull;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceiveRaw.RawReceiver;
 import smartloc.truckphone.globals.configuration.Config;
 import smartloc.truckphone.main.controller.main.Main;
-import smartloc.truckphone.utils.debugTools.DebugSettings;
-import smartloc.truckphone.utils.debugTools.MyLog;
+import smartloc.truckphone.testTools.DebugSettings;
+import smartloc.truckphone.testTools.MyLog;
 
 
 @Singleton
@@ -30,7 +30,7 @@ public class RawReceiverSms extends BroadcastReceiver {
 
 //    // CONSTRUCTOR
 //    // ==============================================================================================
-//    // TODO - THIS CONSTRUCTOR WILL NOT WORK! It is manifest-declared - DI will not work there - fix it!
+//    // TODO 9: - THIS CONSTRUCTOR WILL NOT WORK! It is manifest-declared - DI will not work there - fix it!
 //    @Inject
 //    public RawReceiverSms(
 //            @NonNull Config config,

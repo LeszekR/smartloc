@@ -5,17 +5,19 @@ import android.widget.ProgressBar;
 
 import org.junit.Test;
 
+import java.sql.Date;
 import java.util.List;
 
 import androidx.core.content.ContextCompat;
-import smartloc.truckphone.globals.components.problemList.ProblemArr;
+import smartloc.truckphone.R;
+import smartloc.truckphone.globals.components.model.ProblemArr;
+import smartloc.truckphone.globals.configuration.Config;
 import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.truckphone.info.infoForServer.EEventReport;
 import smartloc.truckphone.main.controller.main.mainLoop.EMainTask;
-import smartloc.truckphone.testInstrImplementations.TestBaseDialogs;
+import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestSuperclasses.InstrTestBase;
 import smartloc.truckphone.test_helpers.waiting_counters.WaitingThread;
 import smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils;
-import smartloc.truckphone.R;
 
 import static androidx.test.espresso.Espresso.onView;
 import static androidx.test.espresso.action.ViewActions.clearText;
@@ -41,12 +43,13 @@ import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
+import static smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTracking.DIALOG_NEVER;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.GOOGLE_MISSING;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.GOOGLE_OFF;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.GPS_OFF;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.HTTP_CONN_TIMEOUT;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.HTTP_SERV_NOT_FOUND;
-import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.NETWORK_OFF;
+import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.NETWORK_LONG_OFF;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.ORDER_ON_TRACKING_OFF;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.PASSWORD_MISSING;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.PERMISSIONS_ANY_OFF;
@@ -64,19 +67,20 @@ import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EPro
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.SIGNAL_LOST;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.SWITCH_TO_GPS;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.TRACKING_OFF;
-import static smartloc.truckphone.testInstrImplementations.ColorMatcherBackground.matchesBackgroundColor;
-import static smartloc.truckphone.testInstrImplementations.ColorMatcherText.withTextColor;
-import static smartloc.truckphone.utils.InstrTestUtils.isShowing;
-import static smartloc.truckphone.utils.InstrTestUtils.mainThread;
-import static smartloc.truckphone.utils.InstrTestUtils.makeProblemArr;
-import static smartloc.truckphone.utils.InstrTestUtils.selectSpinnerInDialog;
-import static smartloc.truckphone.utils.InstrTestUtils.setNumber;
-import static smartloc.truckphone.utils.InstrTestUtils.viewWithId;
-import static smartloc.truckphone.utils.InstrTestUtils.viewWithProblem;
-import static smartloc.truckphone.utils.InstrTestUtils.viewWithText;
-import static smartloc.truckphone.utils.InstrTestUtils.viewWithTextId;
+import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.ColorMatcherBackground.matchesBackgroundColor;
+import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.ColorMatcherText.withTextColor;
+import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.isNotifShowing;
+import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.isShowing;
+import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.mainThread;
+import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.makeProblemArr;
+import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.selectSpinnerInDialog;
+import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.setNumber;
+import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.viewWithId;
+import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.viewWithProblem;
+import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.viewWithText;
+import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.viewWithTextId;
 
-public class DialogsTest_AllDialogs extends TestBaseDialogs {
+public class DialogsTest_AllDialogs extends InstrTestBase {
 
     @Test
     public void a03_androidDaggerMocking() {
@@ -93,10 +97,10 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
 
     @Test
     public void cantCopyFromUnreadOrd() {
-        String message = mockMain.getString(R.string.dialog_info_cant_copy_unread_order);
-        String buttonText = mockMain.getString(R.string.dialog_button_ok);
+        String message = mainSpy.getString(R.string.dialog_info_cant_copy_unread_order);
+        String buttonText = mainSpy.getString(R.string.dialog_button_ok);
 
-        dialogsSpy.cantCopyFromUnreadOrd();
+        dialogsSpy.dlgCantCopyFromUnreadOrd();
 
         viewWithText(message).check(isShowing());
         viewWithText(buttonText).check(isShowing()).perform(click());
@@ -105,8 +109,8 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
 
     @Test
     public void infoZeroCurrOrders() {
-        String message = mockMain.getString(R.string.dialog_info_zero_curr_orders);
-        String buttonText = mockMain.getString(R.string.dialog_button_ok);
+        String message = mainSpy.getString(R.string.dialog_info_zero_curr_orders);
+        String buttonText = mainSpy.getString(R.string.dialog_button_ok);
 
         dialogsSpy.infoZeroCurrOrders();
 
@@ -119,7 +123,7 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
     public void showAuthProgres() {
         when(appStateSpy.isAuthCheckerWorking()).thenReturn(true);
 
-        dialogsSpy.showAuthProgres();
+        dialogsSpy.dlgShowAuthProgres();
 
         // Espresso hangs on ProgressBars - we must replace animated drawable with static one
         stopPasswordProgressAnimation();
@@ -128,7 +132,7 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
         viewWithTextId(R.string.dialog_auth_firebase_id).check(isShowing());
         viewWithTextId(R.string.dialog_auth_password).check(isShowing());
 
-        // TODO adjust when icons and progressbars get bound with actual state of auth
+        // TODO 9: adjust when icons and progressbars get bound with actual state of auth
         viewWithId(R.id.auth_firebase_icon).check(isShowing());
         viewWithId(R.id.auth_password_progressbar).check(isShowing());
 
@@ -138,7 +142,7 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
 
     @Test
     public void askReminders() {
-        doNothing().when(mainLoopSpy).enableTaskRepsUnlimited(eq(EMainTask.REMINDER), anyBoolean(), anyBoolean());
+        doNothing().when(mainLoopSpy).enableTaskRepsUnlimited(eq(EMainTask.REMINDERS), anyBoolean(), anyBoolean());
         doNothing().when(mainLoopSpy).runAllTasks(isNull());
 
         ProblemArr problems = makeProblemArr(
@@ -150,7 +154,7 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
                 SERV_ACTIVATE_WINDOW_EXPIRED,
                 SERV_PASSWORD_REJECT,
                 PERMISSION_NET_OFF,
-                NETWORK_OFF,
+                NETWORK_LONG_OFF,
                 HTTP_CONN_TIMEOUT,
                 HTTP_SERV_NOT_FOUND,
                 SERV_INTERNAL_ERR,
@@ -162,12 +166,12 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
         appStateSpy.prepProblems(problems);
         dialogsSpy.askReminders();
 
-        viewWithTextId(R.string.dialog_reminders).check(isShowing());
+        viewWithTextId(R.string.dialog_reminders_with_problems).check(isShowing());
 
         tapFixProblem(PHONE_MISSING);
         tapFixProblem(RODO_DENIED);
         tapFixProblem(PERMISSIONS_ANY_OFF);
-        tapFixProblem(NETWORK_OFF);
+        tapFixProblem(NETWORK_LONG_OFF);
         tapFixProblem(SIGNAL_LOST);
         tapFixProblem(GOOGLE_MISSING);
         tapFixProblem(GOOGLE_OFF);
@@ -179,7 +183,8 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
         tapFixProblem(SERV_ACTIVATE_WINDOW_EXPIRED);
         tapFixProblem(PASSWORD_MISSING);
 
-        viewWithTextId(R.string.dialog_reminders).check(doesNotExist());
+        viewWithTextId(R.string.dialog_reminders_with_problems).check(doesNotExist());
+        viewWithTextId(R.string.dialog_reminders_ok).check(isShowing());
     }
 
     @Test
@@ -193,7 +198,7 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
                 SERV_ACTIVATE_WINDOW_EXPIRED,
                 SERV_PASSWORD_REJECT,
                 PERMISSION_NET_OFF,
-                NETWORK_OFF,
+                NETWORK_LONG_OFF,
                 HTTP_CONN_TIMEOUT,
                 HTTP_SERV_NOT_FOUND,
                 SERV_INTERNAL_ERR,
@@ -202,14 +207,13 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
                 PERMISSION_SMS_OFF
         ));
 
-        // TU PRZERWAŁEM - Dialogs.createDialog() => server status constructor fails on resource id 0x0
         dialogsSpy.infoServerStatus();
         assertTrue(dialogsSpy.getDialogShowingNow() instanceof DialogFrag_Problems_ServerStatus);
 
         tapFixProblem(RODO_DENIED);
         tapFixProblem(PHONE_MISSING);
         tapFixProblem(PERMISSIONS_ANY_OFF);
-        tapFixProblem(NETWORK_OFF);
+        tapFixProblem(NETWORK_LONG_OFF);
         tapFixProblem(SIGNAL_LOST);
         tapFixProblem(GOOGLE_MISSING);
         tapFixProblem(GOOGLE_OFF);
@@ -229,7 +233,7 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
         appStateSpy.prepProblems(makeProblemArr(
                 SIGNAL_LOST,
                 PERMISSION_NET_OFF,
-                NETWORK_OFF,
+                NETWORK_LONG_OFF,
                 GOOGLE_MISSING,
                 GOOGLE_OFF,
                 PERMISSION_SMS_OFF
@@ -247,7 +251,7 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
         tapFixProblem(PERMISSIONS_ANY_OFF);
         verify(dialogsSpy, times(1)).repeatInfoServerStatus();
 
-        tapFixProblem(NETWORK_OFF);
+        tapFixProblem(NETWORK_LONG_OFF);
         verify(dialogsSpy, times(2)).repeatInfoServerStatus();
 
         tapFixProblem(SIGNAL_LOST);
@@ -261,38 +265,47 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
 
     @Test
     public void locTrackerStart() {
-        doReturn(null).when(appStateSpy).checkForTracking();
+        ProblemArr problems = makeProblemArr(TRACKING_OFF);
+        appStateSpy.prepProblems(problems);
+        doReturn(true).when(appStateSpy).isGpsOn();
 
         // prepare app with tracking disabled
         locStorage.setTrackingEnabled(false);
-        mainThread(() -> appGraph.info().askTrackingUpdateStatus("", null, false));
+        mainThread(() -> appGraph.info().askTrackingUpdateStatus(
+                R.string.dialog_enable_tracking_loctracker,
+                R.string.dialog_enable_tracking_all_fixed,
+                problems, DIALOG_NEVER));
         assertFalse(appStateSpy.isTrackingOn());
-        assertFalse(notificationsSpy.isShowing(R.id.notif_tracking_on));
-        viewWithId(R.id.button_tracking).check(matches(matchesBackgroundColor(R.color.background_button_tracking_off)));
+        assertTrue(isNotifShowing(R.id.notif_ask_tracking));
+        viewWithId(R.id.button_tracking).check(matches(matchesBackgroundColor(R.color.background_button_main_alarm)));
 
 
         // Cancel
         // ...........................................................
-        dialogsSpy.locTrackerStart();
+        dialogsSpy.dlgLocTrackerStart();
         viewWithTextId(R.string.dialog_button_cancel).perform(click());
         viewWithTextId(R.string.dialog_tracking_start_button_start_now).check(doesNotExist());
+
+        // resulting method calls
         verify(locActivatorSpy, never()).disableAutoActivation();
-        verify(locActivatorSpy, never()).enableTracking((ProblemArr) isNull());
+        verify(locActivatorSpy, never()).enableTracking(isNull());
         verify(locActivatorSpy, never()).activateAfter(acInt.capture(), acInt.capture(), acInt.capture());
 
         // app state after cancel
         assertFalse(appStateSpy.isTrackingOn());
-        assertFalse(notificationsSpy.isShowing(R.id.notif_tracking_on));
-        viewWithId(R.id.button_tracking).check(matches(matchesBackgroundColor(R.color.background_button_tracking_off)));
+        assertTrue(isNotifShowing(R.id.notif_ask_tracking));
+        viewWithId(R.id.button_tracking).check(matches(matchesBackgroundColor(R.color.background_button_main_alarm)));
 
 
         // Start delayed
         // ...........................................................
+        doReturn(0L).when(utilsTimeSpy).nowMillis();
         int daysExpect = 2;
         int hoursExpect = 15;
         int minutesExpect = 48;
+        Date dateExpect = new Date(daysExpect * Config.ONE_DAY + hoursExpect * Config.ONE_HOUR + minutesExpect * Config.ONE_MINUTE);
 
-        dialogsSpy.locTrackerStart();
+        dialogsSpy.dlgLocTrackerStart();
         viewWithId(R.id.dialog_tracking_spinner_days).perform(setNumber(daysExpect));
         viewWithId(R.id.dialog_tracking_spinner_hours).perform(setNumber(hoursExpect));
         viewWithId(R.id.dialog_tracking_spinner_minutes).perform(setNumber(minutesExpect));
@@ -312,21 +325,23 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
         assertEquals(minutesExpect, minutes);
 
         // app state after DELAYED start
+        assertEquals(dateExpect, locStorage.getTrackingAutoActivateDate());
         assertFalse(appStateSpy.isTrackingOn());
         verify(locTrackerSpy, never()).startTaskLoop(any(ProblemArr.class));
         verify(locTrackerSpy, never()).startTaskLoop(isNull());
         verify(eventReportSpy, never()).sendEventPosition(eq(EEventReport.TRACKING_ON));
-        assertFalse(notificationsSpy.isShowing(R.id.notif_tracking_on));
-        viewWithId(R.id.button_tracking).check(matches(matchesBackgroundColor(R.color.background_button_tracking_off)));
+        assertTrue(isNotifShowing(R.id.notif_ask_tracking));
+        viewWithId(R.id.button_tracking).check(matches(matchesBackgroundColor(R.color.background_button_main_alarm)));
 
 
         // Start immediately
         // ...........................................................
+        appStateSpy.killProblemsAll();
         doNothing().when(locTrackerSpy).startTaskLoop(any(ProblemArr.class));
         doNothing().when(locTrackerSpy).startTaskLoop(isNull());
         doNothing().when(eventReportSpy).sendEventPosition(eq(EEventReport.TRACKING_ON));
 
-        dialogsSpy.locTrackerStart();
+        dialogsSpy.dlgLocTrackerStart();
         viewWithTextId(R.string.dialog_tracking_start_button_start_now).perform(click());
         viewWithTextId(R.string.dialog_tracking_start_button_start_now).check(doesNotExist());
 
@@ -341,25 +356,30 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
         assertTrue(appStateSpy.isTrackingOn());
         verify(locTrackerSpy, times(1)).startTaskLoop(isNull());  // we mocked appState to return null
         verify(eventReportSpy, times(1)).sendEventPosition(eq(EEventReport.TRACKING_ON));
-        assertTrue(notificationsSpy.isShowing(R.id.notif_tracking_on));
-        viewWithId(R.id.button_tracking).check(matches(matchesBackgroundColor(R.color.background_button_tracking_on)));
+        assertFalse(isNotifShowing(R.id.notif_ask_tracking));
+        viewWithId(R.id.button_tracking).check(matches(matchesBackgroundColor(R.color.background_button_main_ok)));
     }
 
     @Test
     public void locTrackerStop() {
+        appStateSpy.killProblemsAll();
+        doReturn(true).when(appStateSpy).isGpsOn();
         doNothing().when(locActivatorSpy).activateAfter(anyInt(), anyInt(), anyInt());
 
         // prepare app with tracking disabled
         locStorage.setTrackingEnabled(true);
-        mainThread(() -> appGraph.info().askTrackingUpdateStatus("", null, false));
+        mainThread(() -> appGraph.info().askTrackingUpdateStatus(
+                R.string.dialog_enable_tracking_loctracker,
+                R.string.dialog_enable_tracking_all_fixed,
+                null, DIALOG_NEVER));
         assertTrue(appStateSpy.isTrackingOn());
-        assertTrue(notificationsSpy.isShowing(R.id.notif_tracking_on));
-        viewWithId(R.id.button_tracking).check(matches(matchesBackgroundColor(R.color.background_button_tracking_on)));
+        assertFalse(isNotifShowing(R.id.notif_ask_tracking));
+        viewWithId(R.id.button_tracking).check(matches(matchesBackgroundColor(R.color.background_button_main_ok)));
 
 
         // Do not stop
         // ...........................................................
-        dialogsSpy.locTrackerStop();
+        dialogsSpy.dlgLocTrackerStop();
         viewWithTextId(R.string.dialog_tracking_stop_button_dont_stop).perform(click());
         viewWithTextId(R.string.dialog_tracking_stop_button_dont_stop).check(doesNotExist());
         verify(locActivatorSpy, never()).disableAutoActivation();
@@ -368,23 +388,24 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
 
         // app state after cancel
         assertTrue(appStateSpy.isTrackingOn());
-        verify(locTrackerSpy, never()).stopTaskLoop();
-        assertTrue(notificationsSpy.isShowing(R.id.notif_tracking_on));
-        viewWithId(R.id.button_tracking).check(matches(matchesBackgroundColor(R.color.background_button_tracking_on)));
+        verify(locTrackerSpy, never()).stop();
+        assertFalse(isNotifShowing(R.id.notif_ask_tracking));
+        viewWithId(R.id.button_tracking).check(matches(matchesBackgroundColor(R.color.background_button_main_ok)));
         verify(eventReportSpy, never()).sendEventPosition(eq(EEventReport.TRACKING_OFF));
 
 
         // Stop tracking
         // ...........................................................
-        doNothing().when(locTrackerSpy).stopTaskLoop();
+        doNothing().when(locTrackerSpy).stop();
         doNothing().when(mainLoopSpy).enableTaskSingleRun(eq(EMainTask.AUTOSTART_TRACKING), anyBoolean(), anyBoolean());
         doNothing().when(eventReportSpy).sendEventPosition(eq(EEventReport.TRACKING_OFF));
+        appStateSpy.realCheckProblem(TRACKING_OFF);
 
         int daysExpect = 7;
         int hoursExpect = 23;
         int minutesExpect = 59;
 
-        dialogsSpy.locTrackerStop();
+        dialogsSpy.dlgLocTrackerStop();
         viewWithId(R.id.dialog_tracking_spinner_days).perform(setNumber(daysExpect));
         viewWithId(R.id.dialog_tracking_spinner_hours).perform(setNumber(hoursExpect));
         viewWithId(R.id.dialog_tracking_spinner_minutes).perform(setNumber(minutesExpect));
@@ -404,11 +425,11 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
 
         // app state after stop tracking
         assertFalse(appStateSpy.isTrackingOn());
-        verify(locTrackerSpy, times(1)).stopTaskLoop();
+        verify(locTrackerSpy, times(1)).stop();
         verify(mainLoopSpy, times(1)).enableTaskSingleRun(eq(EMainTask.AUTOSTART_TRACKING), eq(false), eq(false));
         verify(eventReportSpy, times(1)).sendEventPosition(eq(EEventReport.TRACKING_OFF));
-        assertFalse(notificationsSpy.isShowing(R.id.notif_tracking_on));
-        viewWithId(R.id.button_tracking).check(matches(matchesBackgroundColor(R.color.background_button_tracking_off)));
+        assertTrue(isNotifShowing(R.id.notif_ask_tracking));
+        viewWithId(R.id.button_tracking).check(matches(matchesBackgroundColor(R.color.background_button_main_alarm)));
     }
 
     @Test
@@ -416,7 +437,7 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
         ProblemArr problemArr = makeProblemArr(
                 PERMISSION_LOC_OFF,
                 RODO_DENIED,
-                NETWORK_OFF,
+                NETWORK_LONG_OFF,
                 SIGNAL_LOST,
                 ORDER_ON_TRACKING_OFF,
                 TRACKING_OFF,
@@ -429,29 +450,29 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
         // ...........................................................
         appStateSpy.prepProblems(problemArr);
         dialogsSpy.askEnableTracking(
-                false, R.string.dialog_enable_tracking_smartloc_needs_location,
+                false, R.string.dialog_enable_tracking_loctracker,
                 R.string.dialog_enable_tracking_all_fixed
         );
 
-        viewWithTextId(R.string.dialog_enable_tracking_smartloc_needs_location).check(isShowing());
+        viewWithTextId(R.string.dialog_enable_tracking_loctracker).check(isShowing());
         viewWithTextId(R.string.dialog_enable_tracking_all_fixed).check(doesNotExist());
         viewWithTextId(R.string.dialog_button_cancel).perform(click());
-        viewWithTextId(R.string.dialog_enable_tracking_smartloc_needs_location).check(doesNotExist());
+        viewWithTextId(R.string.dialog_enable_tracking_loctracker).check(doesNotExist());
 
 
         // with problems, clicked each PROBLEM one-by-one
         // ...........................................................
         appStateSpy.prepProblems(problemArr);
         dialogsSpy.askEnableTracking(
-                false, R.string.dialog_enable_tracking_smartloc_needs_location,
+                false, R.string.dialog_enable_tracking_loctracker,
                 R.string.dialog_enable_tracking_all_fixed
         );
 
-        viewWithTextId(R.string.dialog_enable_tracking_smartloc_needs_location).check(isShowing());
+        viewWithTextId(R.string.dialog_enable_tracking_loctracker).check(isShowing());
 
         tapFixProblem(RODO_DENIED);
         tapFixProblem(PERMISSIONS_ANY_OFF);
-        tapFixProblem(NETWORK_OFF);
+        tapFixProblem(NETWORK_LONG_OFF);
         tapFixProblem(TRACKING_OFF);
         tapFixProblem(SWITCH_TO_GPS);
         tapFixProblem(SIGNAL_LOST);
@@ -460,10 +481,10 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
 
         // ...with NO problems
         // ...........................................................
-        viewWithTextId(R.string.dialog_enable_tracking_smartloc_needs_location).check(doesNotExist());
+        viewWithTextId(R.string.dialog_enable_tracking_loctracker).check(doesNotExist());
         viewWithTextId(R.string.dialog_enable_tracking_all_fixed).check(isShowing());
         viewWithTextId(R.string.dialog_button_ok).perform(click());
-        viewWithTextId(R.string.dialog_enable_tracking_smartloc_needs_location).check(doesNotExist());
+        viewWithTextId(R.string.dialog_enable_tracking_loctracker).check(doesNotExist());
         viewWithTextId(R.string.dialog_enable_tracking_all_fixed).check(doesNotExist());
     }
 
@@ -471,14 +492,14 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
     public void askEnableNetwork() {
         appStateSpy.prepProblems(makeProblemArr(
                 PERMISSION_NET_OFF,
-                NETWORK_OFF,
+                NETWORK_LONG_OFF,
                 SIGNAL_LOST
         ));
-        dialogsSpy.askEnableNetwork();
+        dialogsSpy.dlgAskEnableNetwork();
         viewWithTextId(R.string.dialog_problems_network).check(isShowing());
 
         tapFixProblem(PERMISSIONS_ANY_OFF);
-        tapFixProblem(NETWORK_OFF);
+        tapFixProblem(NETWORK_LONG_OFF);
         tapFixProblem(SIGNAL_LOST);
 
         viewWithTextId(R.string.dialog_problems_network_ok).check(isShowing());
@@ -492,7 +513,7 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
                 PERMISSION_FILES_OFF,
                 PERMISSION_CAMERA_OFF
         ));
-        dialogsSpy.askEnableCamera();
+        dialogsSpy.dlgAskEnableCamera();
         viewWithTextId(R.string.dialog_problems_camera).check(isShowing());
 
         tapFixProblem(PERMISSION_FILES_OFF);
@@ -511,14 +532,14 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
 
         // Cancel
         // ...........................................................
-        dialogsSpy.askEnableGallery();
+        dialogsSpy.dlgAskEnableGallery();
         viewWithTextId(R.string.dialog_problems_files).check(isShowing());
         onView(withText(R.string.dialog_button_cancel)).perform(click());
         viewWithTextId(R.string.dialog_problems_files_ok).check(doesNotExist());
 
         // Fix - no message, the dialog just disappears
         // ...........................................................
-        dialogsSpy.askEnableGallery();
+        dialogsSpy.dlgAskEnableGallery();
         viewWithTextId(R.string.dialog_problems_files).check(isShowing());
 
         tapFixProblem(PERMISSION_FILES_OFF);
@@ -529,16 +550,16 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
     public void askEnableAuth() {
         appStateSpy.prepProblems(makeProblemArr(
                 PERMISSION_NET_OFF,
-                NETWORK_OFF,
+                NETWORK_LONG_OFF,
                 SIGNAL_LOST,
                 GOOGLE_MISSING,
                 GOOGLE_OFF
         ));
-        dialogsSpy.askEnableAuth();
+        dialogsSpy.dlgAskEnableAuth();
         viewWithTextId(R.string.dialog_problems_auth).check(isShowing());
 
         tapFixProblem(PERMISSIONS_ANY_OFF);
-        tapFixProblem(NETWORK_OFF);
+        tapFixProblem(NETWORK_LONG_OFF);
         tapFixProblem(SIGNAL_LOST);
         tapFixProblem(GOOGLE_MISSING);
         tapFixProblem(GOOGLE_OFF);
@@ -567,7 +588,8 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
         // ...........................................................
         reqsStorage.setRodoAccepted(false);
         assertFalse(appStateSpy.isRodoAccepted());
-        doNothing().when(mockMain).exitWithLocationSave();
+//        doNothing().when(testMain).exitWithLocationSave();
+        doNothing().when(mainSpy).exitNoLocationSave();
 
         dialogsSpy.askRodo();
 
@@ -576,7 +598,7 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
         viewWithTextId(R.string.rodo_reject_button_text).perform(click());
         viewWithTextId(R.string.rodo_dialog_message).check(doesNotExist());
         assertFalse(appStateSpy.isRodoAccepted());
-        verify(mockMain, times(1)).exitWithLocationSave();
+        verify(mainSpy, times(1)).exitNoLocationSave();
     }
 
     @Test
@@ -586,10 +608,10 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
         reqsStorage.setPhoneCountryName(null);
 
         phoneNo = "555666888";
-        // TODO test askPhoneNo and other dialogs in UiAutomator for situation when some external
+        // TODO 9: test askPhoneNo and other dialogs in UiAutomator for situation when some external
         //  action pushed SmartLoc to background - what happens when it comes back to front (sms,
         //  phone call, switching to other app, locking the phone, etc)
-        doNothing().when(mockMain).exitNoLocationSave();
+        doNothing().when(mainSpy).exitNoLocationSave();
 
         // clear saved dialog state from prev tests
         dialogsSpy.askPhoneNo();
@@ -607,7 +629,7 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
 
         viewWithTextId(R.string.dialog_button_quit_smartloc).perform(click());
         assertNull(reqsStorage.getPhoneNo());
-        verify(mockMain, times(2)).exitNoLocationSave();
+        verify(mainSpy, times(2)).exitNoLocationSave();
         viewWithTextId(R.string.dialog_phone_first_declare).check(doesNotExist());
 
 
@@ -654,11 +676,11 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
         // cancel before saving phone
         // - nothing is saved
         // - app is exited
-        doNothing().when(mockMain).exitNoLocationSave();
+        doNothing().when(mainSpy).exitNoLocationSave();
         countryName = "UA";
         selectSpinnerInDialog(R.id.phone_country_code_spinner, countryName);
         viewWithTextId(R.string.dialog_button_quit_smartloc).perform(click());
-        verify(mockMain, times(3)).exitNoLocationSave();
+        verify(mainSpy, times(3)).exitNoLocationSave();
         viewWithTextId(R.string.dialog_phone_change).check(doesNotExist());
         assertNull(dialogsSpy.getDialogShowingNow());
         assertNull(reqsStorage.getPhoneCountryName());
@@ -754,14 +776,14 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
 
         // Cancel
         dialogsSpy.askInstallGoogle();
-        viewWithText(GOOGLE_MISSING.dialogTxt).check(matches(isDisplayed()));
+        viewWithTextId(GOOGLE_MISSING.dialogTxt).check(matches(isDisplayed()));
         viewWithTextId(R.string.dialog_button_fix_problem).check(matches(isDisplayed()));
         viewWithTextId(R.string.dialog_button_cancel).perform(click());
         assertTrue(appStateSpy.hasProblem(GOOGLE_MISSING));
 
         // Fix
         dialogsSpy.askInstallGoogle();
-        viewWithText(GOOGLE_MISSING.dialogTxt).check(matches(isDisplayed()));
+        viewWithTextId(GOOGLE_MISSING.dialogTxt).check(matches(isDisplayed()));
         viewWithTextId(R.string.dialog_button_fix_problem).perform(click());
         assertFalse(appStateSpy.hasProblem(GOOGLE_MISSING));
     }
@@ -773,14 +795,14 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
 
         // Cancel
         dialogsSpy.askTurnOnGoogle();
-        viewWithText(GOOGLE_OFF.dialogTxt).check(matches(isDisplayed()));
+        viewWithTextId(GOOGLE_OFF.dialogTxt).check(matches(isDisplayed()));
         viewWithTextId(R.string.dialog_button_fix_problem).check(matches(isDisplayed()));
         viewWithTextId(R.string.dialog_button_cancel).perform(click());
         assertTrue(appStateSpy.hasProblem(GOOGLE_OFF));
 
         // Fix
         dialogsSpy.askTurnOnGoogle();
-        viewWithText(GOOGLE_OFF.dialogTxt).check(matches(isDisplayed()));
+        viewWithTextId(GOOGLE_OFF.dialogTxt).check(matches(isDisplayed()));
         viewWithTextId(R.string.dialog_button_fix_problem).perform(click());
         assertFalse(appStateSpy.hasProblem(GOOGLE_OFF));
     }
@@ -791,51 +813,51 @@ public class DialogsTest_AllDialogs extends TestBaseDialogs {
         assertTrue(appStateSpy.hasProblem(PERMISSIONS_ANY_OFF));
 
         // Cancel
-        dialogsSpy.askPermissionsAll();
-        viewWithText(PERMISSIONS_ANY_OFF.dialogTxt).check(matches(isDisplayed()));
+        dialogsSpy.dlgAskPermissionsAll();
+        viewWithTextId(PERMISSIONS_ANY_OFF.dialogTxt).check(matches(isDisplayed()));
         viewWithTextId(R.string.dialog_button_fix_problem).check(matches(isDisplayed()));
         viewWithTextId(R.string.dialog_button_cancel).perform(click());
         assertTrue(appStateSpy.hasProblem(PERMISSIONS_ANY_OFF));
 
         // Fix
-        dialogsSpy.askPermissionsAll();
-        viewWithText(PERMISSIONS_ANY_OFF.dialogTxt).check(matches(isDisplayed()));
+        dialogsSpy.dlgAskPermissionsAll();
+        viewWithTextId(PERMISSIONS_ANY_OFF.dialogTxt).check(matches(isDisplayed()));
         viewWithTextId(R.string.dialog_button_fix_problem).perform(click());
         assertFalse(appStateSpy.hasProblem(PERMISSIONS_ANY_OFF));
     }
 
     @Test
     public void askDoExit() {
-        doNothing().when(mockMain).exitWithLocationSave();
+        doNothing().when(mainSpy).exitWithLocationSave();
 
         // Cancel
-        dialogsSpy.askDoExit();
+        dialogsSpy.dlgAskDoExit();
         viewWithTextId(R.string.dialog_quit).check(matches(isDisplayed()));
         viewWithTextId(R.string.dialog_button_quit_smartloc).check(matches(isDisplayed()));
         viewWithTextId(R.string.dialog_button_dont_quit).perform(click());
-        verify(mockMain, never()).exitWithLocationSave();
+        verify(mainSpy, never()).exitWithLocationSave();
 
         // Quit
-        dialogsSpy.askDoExit();
+        dialogsSpy.dlgAskDoExit();
         viewWithTextId(R.string.dialog_button_quit_smartloc).perform(click());
-        verify(mockMain, times(1)).exitWithLocationSave();
+        verify(mainSpy, times(1)).exitWithLocationSave();
     }
 
     @Test
     public void askDoNotExit() {
-        doNothing().when(mockMain).exitWithLocationSave();
+        doNothing().when(mainSpy).exitWithLocationSave();
 
         // Cancel
-        dialogsSpy.askDoNotExit();
+        dialogsSpy.dlgAskDoNotExit();
         viewWithTextId(R.string.dialog_really_quit).check(matches(isDisplayed()));
         viewWithTextId(R.string.dialog_button_quit_smartloc).check(matches(isDisplayed()));
         viewWithTextId(R.string.dialog_button_dont_quit).perform(click());
-        verify(mockMain, never()).exitWithLocationSave();
+        verify(mainSpy, never()).exitWithLocationSave();
 
         // Quit
-        dialogsSpy.askDoNotExit();
+        dialogsSpy.dlgAskDoNotExit();
         viewWithTextId(R.string.dialog_button_quit_smartloc).perform(click());
-        verify(mockMain, times(1)).exitWithLocationSave();
+        verify(mainSpy, times(1)).exitWithLocationSave();
     }
 
 

@@ -5,18 +5,18 @@ import org.jetbrains.annotations.NotNull;
 import androidx.annotation.Nullable;
 import smartloc.truckphone.exceptions.EProdException;
 import smartloc.truckphone.exceptions.MException;
-import smartloc.truckphone.globals.configuration.Config;
 
 public class LoopTaskPermanent extends LoopTask {
 
     public LoopTaskPermanent(@NotNull TaskRunnerStorage storage,
-                             @NotNull Config config,
                              @NotNull IELoopTask id,
-                             @Nullable ILoopTaskSuccessChecker nextRunSetter,
                              @NotNull Runnable callback,
+                             long delayInstant,
+                             @Nullable Long failInterval,
+                             @Nullable ILoopTaskSuccessChecker nextRunSetter,
                              long interval) {
 
-        super(storage, config, id, true, nextRunSetter, callback, interval, null, true);
+        super(storage, id, callback, delayInstant, failInterval, nextRunSetter, true, interval, null, true);
     }
 
     @Override
@@ -37,6 +37,7 @@ public class LoopTaskPermanent extends LoopTask {
 
     @Override
     public final void setActive(boolean active) {
-        throw MException.get(EProdException.FORBIDDEN_PERMANENT_TASK_TOGGLE_ACTIVE, id.toString());
+        if (!active)
+            throw MException.get(EProdException.FORBIDDEN_PERMANENT_TASK_TOGGLE_ACTIVE, id.toString());
     }
 }

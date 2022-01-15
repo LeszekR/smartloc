@@ -1,42 +1,50 @@
 package smartloc.truckphone.main.controller.main.mainLoop;
 
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
 import smartloc.truckphone.features.tracking.controller.LocActivator;
 import smartloc.truckphone.features.tracking.controller.LocTracker;
-import smartloc.truckphone.globals.components.problemList.ProblemArr;
+import smartloc.truckphone.features.tracking.controller.locReceiver.LocReceiver;
+import smartloc.truckphone.globals.components.model.ProblemArr;
 import smartloc.truckphone.globals.components.taskRunner.TaskRunner;
 import smartloc.truckphone.globals.configuration.Config;
+import smartloc.truckphone.globals.utils.Util;
 import smartloc.truckphone.globals.utils.UtilsTime;
-import smartloc.truckphone.info.infoForPhoneUser.controller.reminders.Reminders;
+import smartloc.truckphone.info.infoForPhoneUser.controller.Info;
+import smartloc.truckphone.info.infoForPhoneUser.controller.Reminders;
 import smartloc.truckphone.main.controller.main.AppState;
 import smartloc.truckphone.main.model.MainStorage;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.Sender;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerPositionedWaitingRoom;
 
+import static smartloc.truckphone.main.controller.main.mainLoop.EMainTask.RELEASE_PACKETS_ON_RESTORED_LOCATION;
+import static smartloc.truckphone.main.controller.main.mainLoop.EMainTask.REMINDERS;
+import static smartloc.truckphone.main.controller.main.mainLoop.EMainTask.REMINDERS_NOTIFICATION;
+import static smartloc.truckphone.main.controller.main.mainLoop.EMainTask.SLOW_DOWN_TRACKING;
+
 
 @Singleton
 public class MainLoop extends TaskRunner<Void> {
 
-    private final String TAG = "MainLoop";
+    protected final String TAG = getClass().getSimpleName() + "@" + this.hashCode();
 
     private final AppState appState;
+    private final Info info;
+    private final Util util;
     private final LocTracker locTracker;
     private final LocActivator locActivator;
-    private final Reminders reminders;
-    private final SchedulerPositionedWaitingRoom waitingRoom;
     private final Sender sender;
 
     private final ProblemArr reminderProblems = new ProblemArr();
-    private final ProblemArr reqsProblems = null;
-    private final ProblemArr serverProblems = null;
-    private final ProblemArr trackProblems = null;
+    private ProblemArr reqsProblems = null;
+    private ProblemArr serverProblems = null;
+    private ProblemArr trackProblems = null;
 
 
-//    @Inject
     public MainLoop(
             @NonNull Config config,
             @NotNull UtilsTime utilsTime,
@@ -45,32 +53,39 @@ public class MainLoop extends TaskRunner<Void> {
             @NonNull MainLoopEngine mainLoopEngine,
             @NonNull LocTracker locTracker,
             @NonNull LocActivator locActivator,
+            @NonNull Info info,
             @NonNull Reminders reminders,
             @NonNull SchedulerPositionedWaitingRoom waitingRoom,
-            @NonNull Sender sender) {
+            @NonNull Sender sender,
+            @NonNull Util util) {
 
         super(config, mainStorage, utilsTime, mainLoopEngine, reminders, waitingRoom, sender);
 
         this.appState = appState;
+        this.info = info;
+        this.util = util;
         this.locTracker = locTracker;
         this.locActivator = locActivator;
-        this.reminders = reminders;
-        this.waitingRoom = waitingRoom;
         this.sender = sender;
 
-//        setCircularDependencies(locTracker, locActivator);
+        setDependencies(locTracker, locActivator, info, reminders);
     }
 
-//
-//    private void setCircularDependencies(@NonNull LocTracker locTracker, @NonNull LocActivator locActivator) {
-//        // For LocTracker to disableAutoActivation task SLOW_DOWN_TRACKING.
-//        locTracker.setMainLoop(this);
-//
-//        // For LocActivator to start MainLoop counting time to activating LocTracker again.
-//        // Could be avoided by separating LocActivator with LocDeactivator - left both actions in
-//        // one class for better code clarity for now.
-//        locActivator.setMainLoop(this);
-//    }
+
+    /**
+     * To be used in test implementations after creating <tt>spy</tt>
+     */
+    protected void setDependencies(@NonNull LocTracker locTracker,
+                                   @NonNull LocActivator locActivator,
+                                   @NonNull Info info,
+                                   @NonNull Reminders reminders) {
+
+        // MainLoopEngine is set in super
+        locTracker.setMainLoop(this);
+        locActivator.setMainLoop(this);
+        info.setMainLoop(this);
+        reminders.setMainLoop(this);
+    }
 
     public long getCheckReqsInterval() {
         return getTask(EMainTask.CHECK_REQUIREMENTS).getInterval();
@@ -78,6 +93,7 @@ public class MainLoop extends TaskRunner<Void> {
 
     /** TASK RUNNER */
     // ==============================================================================================
+
     /**
      * <tt>{@link MainLoopEngine}</tt> is .... (timer?) - does depend on any factors to run.
      *
@@ -97,11 +113,13 @@ public class MainLoop extends TaskRunner<Void> {
                 EMainTask.CHECK_REQUIREMENTS,
                 config.INTERVAL_CHECK_REQUIREMENTS_NORMAL,
                 null,
+                null,
                 this::checkRequirements);
 
         addSingleRunTask(
                 EMainTask.SLOW_DOWN_CHECK_REQS,
                 config.INTERVAL_SLOW_DOWN_CHECK_REQS,
+                null,
                 null,
                 this::slowDownCheckReqs,
                 false);
@@ -113,16 +131,18 @@ public class MainLoop extends TaskRunner<Void> {
                 EMainTask.CHECK_SERVER,
                 config.INTERVAL_CHECK_SERVER,
                 null,
+                null,
                 this::checkServer);
 
         addRepsUnlimitedTask(
                 EMainTask.AUTHENTICATION,
                 config.INTERVAL_AUTHENTICATION,
                 null,
+                null,
                 this::authentication,
                 false);
 
-        // TODO is it possible that checking authentication hangs indefinitely? should it be stopped
+        // TODO 9: is it possible that checking authentication hangs indefinitely? should it be stopped
         //  then? Or is it sufficient that it only runs when there is network and firebase token is empty?
         //  Check, correct if should.
 
@@ -133,11 +153,13 @@ public class MainLoop extends TaskRunner<Void> {
                 EMainTask.CHECK_TRACKING,
                 config.INTERVAL_CHECK_TRACKING,
                 null,
+                null,
                 this::checkTracking);
 
         addPermanentTask(
                 EMainTask.TRY_START_TRACKING,
                 config.INTERVAL_TRY_START_TRACKING,
+                null,
                 null,
                 this::tryStartTracking);
 
@@ -145,12 +167,14 @@ public class MainLoop extends TaskRunner<Void> {
                 EMainTask.AUTOSTART_TRACKING,
                 config.INTERVAL_AUTOSTART_TRACKING,
                 null,
+                null,
                 this::autostartTracking,
-                true);
+                false);
 
         addSingleRunTask(
                 EMainTask.SLOW_DOWN_TRACKING,
-                config.INTERVAL_SLOW_DOWN_TRACKING,
+                config.TIMEOUT_SLOW_DOWN_TRACKING,
+                null,
                 null,
                 this::slowDownTracking,
                 false);
@@ -158,11 +182,32 @@ public class MainLoop extends TaskRunner<Void> {
 
         // RELEASE PACKETS WAITING FOR POSITION IN SCHEDULER-POSITIONED-WAITING-ROOM
         // ...........................................................................
+        // This task's sole purpose is to call once LocTracker.releasePacketsWaitingForLocation
+        // in the case when for any reason LocReceiver failed to call LocTracker.releasePacketsWaitingForLocation
+        // (via TaskRunner.runAllTasks) after ELocTask.RELEASE_PACKETS_WAITING_FOR_POSITION was activated.
+        // RELEASE_PACKETS_WAITING_FOR_POSITION speeds-up LocReceiver and asynchronously waits for
+        // it to call LocTracker.releasePacketsWaitingForLocation. This being asynchronous is the
+        // reason for us to make sure we never wait indefinitely for the call. To avoid it here we
+        // create single-run task which will fire in case timeout expired and this way by force
+        // will release packets waiting (in vain) for new location (they will go with null location).
+        // Therefore its interval must be longer than LocTracker ELocTask.RELEASE_PACKETS_WAITING_FOR_POSITION
+        // whose interval is config.INTERVAL_TRACKING_IMMEDIATE
         addSingleRunTask(
-                EMainTask.RELEASE_PACKETS_IF_LOCATING_RESTORED,
-                config.INTERVAL_CHECK_LOCATING_RESTORED,
+                EMainTask.RELEASE_LOCATION_PACKETS_WAITING_ACCURACY,
+                config.TIMEOUT_RELEASE_LOCATION_PACKETS_WAITING_ACCURACY,
+                config.INTERVAL_FAILED_TASK_COMMON,
                 SchedulerPositionedWaitingRoom.class,
-                this::releasePacketsIfLocatingRestored,
+                this::releaseLocationPacketsOnTimeout,
+                false);
+
+        addRepsLimitedTask(
+                EMainTask.RELEASE_PACKETS_ON_RESTORED_LOCATION,
+                config.INTERVAL_RELEASE_PACKETS_ON_RESTORED_LOCATION,
+                null,
+                null,
+//                SchedulerPositionedWaitingRoom.class,
+                this::releasePacketsOnRestoredLocation,
+                0,  // nReps will be set each time the task is enabled in LocTracker
                 false);
 
 
@@ -172,12 +217,14 @@ public class MainLoop extends TaskRunner<Void> {
                 EMainTask.TRY_SEND_NOW,
                 config.INTERVAL_TRY_SEND_NOW,
                 null,
+                null,
                 this::trySendNow);
 
         addPermanentTask(
                 EMainTask.TRY_SEND_ROUTE_VIA_NETWORK,
                 config.INTERVAL_TRY_SEND_ROUTE_VIA_NETWORK,
-                // TODO add success checker, then on fail will try every minute until success
+                // TODO 9: add success checker, then on fail will try every minute until success
+                null,
                 null,
                 this::trySendRouteViaNetwork);
 
@@ -185,11 +232,13 @@ public class MainLoop extends TaskRunner<Void> {
                 EMainTask.CHECK_OLD_PACKETS,
                 config.INTERVAL_CHECK_OLD_PACKETS,
                 null,
+                null,
                 this::checkOldPackets);
 
         addSingleRunTask(
                 EMainTask.SEND_OLD_PACKETS_NOW,
                 config.INTERVAL_SEND_OLD_PACKETS_NOW,
+                config.INTERVAL_FAILED_TASK_COMMON,
                 Sender.class,
                 this::sendOldPacketsNow,
                 false);
@@ -198,160 +247,268 @@ public class MainLoop extends TaskRunner<Void> {
         // REMINDERS
         // ...........................................................................
         addRepsUnlimitedTask(
-                EMainTask.REMINDER,
+                REMINDERS,
                 config.INTERVAL_REMINDER,
+                config.INTERVAL_FAILED_TASK_COMMON,
                 Reminders.class,
-                this::reminder,
+                this::reminders,
                 false);
 
+        addRepsUnlimitedTask(
+                REMINDERS_NOTIFICATION,
+                config.INTERVAL_CHECK_REQUIREMENTS_NORMAL,
+                null,
+                null,
+                this::remindersNotification,
+                false);
+
+
+        // DELETE OLD PACKETS
+        // ...........................................................................
         addPermanentTask(
                 EMainTask.DELETE_OLD_MSGS,
                 config.INTERVAL_DELETE_OLD_MSGS,
                 null,
+                null,
                 this::deleteOldMsgs);
+    }
+
+    public void setSlowDownTrackingTimeout(long timeout){
+        getTask(SLOW_DOWN_TRACKING).setInterval(timeout);
     }
 
 
     /** CALLBACKS */
     // ==============================================================================================
-    /** REQUIREMENTS */
+
+    /**
+     * REQUIREMENTS
+     */
     // ...........................................................................
-    private void checkRequirements() {
-        // TODO: set ProblemArr reqsProblems = ...
+    protected void checkRequirements() {
+        // TODO 1: - tidy up the mess with requirements categories - what where should be checked
+        reqsProblems = appState.checkForReminders();
 
-        // TODO if reqsProblems prevent the rest of tasks from running - stop running remaining tasks here
+        // TODO 9: if reqsProblems prevent the rest of tasks from running - stop running remaining tasks here
+        serverProblems = appState.checkForServer();
+        trackProblems = appState.checkForTracking();
 
-        // TODO
-        //  - reminders.enableReminders() or reminders.disableReminders() - depending on problems found
-        //  - pass ProblemArr resulting from checking permanent requirements of the app
         reminderProblems.clear();
-        reminderProblems.addAllElements(reqsProblems);
-        reminderProblems.addAllElements(serverProblems);
-        reminderProblems.addAllElements(trackProblems);
+        reminderProblems.addAllElementsUnique(reqsProblems);
+        reminderProblems.addAllElementsUnique(serverProblems);
+        reminderProblems.addAllElementsUnique(trackProblems);
+        boolean runOnStart = info.shouldRunRemindersOnStart(reminderProblems);
+        remindersToggle(runOnStart);
 
-        if (reminderProblems.isEmpty())
-            disableTask(EMainTask.REMINDER);
-        else {
-            // "runOnStart=true" achieves this: each new reminder makes reminder window appear
+        // TODO 1:
+        //  przestawić rodo na koniec sprawdzania - żeby można było wysłac na serwer odmowę rodo
+        //  wymagania
+        //  -	permissions
+        //  -	phone
+        //  -	server
+        //  -	rodo - jesli odmowa - wysłać info na serwer bez pozycji (bo odmowa RODO)
+        //  scenariusze
+        //  -	main loop widoczna
+        //          o	sprawdza wszystko i wrzuca do kolejki wszytkie dialogi
+        //  -	mail loop niewidoczna
+        //          o	po pierwszym nie spełnionym - nie sprawdza dalej i wrzuca reminders i notyfikcaję -
+        //            lub sprawdza do końca ponieważ wszystke robią to samo - uruchamiają reminders i notyfikcaję
+        //  -	punktowo: autentykacja, permissions
+        //  main loop
+        //  -	cyklicznie wykonuje
+        //  -	pierszy task: sprawdza wymagania
+        //  -	pierwszy task: włącza i wyłącza notyfikację i reminders
+        //  -	następne taski: same sprawdzają wymagania
+        //  -	nastepne taski: nie wzbudzają żądania wymagań
+    }
+
+    private void remindersToggle(boolean runOnStart) {
+
+        if (util.isArrayEmpty(reminderProblems)) {
+            getTask(REMINDERS).setActive(false);
+            getTask(REMINDERS_NOTIFICATION).setActive(false);
+            info.cancelNotifDialogReminders();
+
+        } else {
+            // "runOnStart=true" achieves this: each new reminders makes reminders window appear
             // immediately even if has been shown less than reminders-interval before in MainLoop;
             //
-            // MainLoop (TaskRunner impl.) setSuccessDependantTask() will keep EMainTask.REMINDER
-            // interval short until Reminders dialog is shown successfully - when MainLoop will
-            // restore EMainTask.REMINDER to its LoopTask.successInterval
-            boolean runOnStart = reminders.shouldRunOnStart(reminderProblems);
-            enableTaskRepsUnlimited(EMainTask.REMINDER, runOnStart, true);
+            // "runOnStart=false" will prevent reminders to show immediately if the problems have
+            // not changed and reminders-task is enabled already - in which case reminders will be
+            // shown at its next interval.
+            //
+            // MainLoop.setSuccessDependantTask() (TaskRunner impl. method) will keep EMainTask.REMINDER
+            // interval short until Reminders dialog is shown successfully - at which moment MainLoop
+            // will restore EMainTask.REMINDER.interval to its LoopTask.successInterval
+
+//            if (!getTask(REMINDERS).isActive() || runOnStart)
+            enableTaskRepsUnlimited(REMINDERS, runOnStart, runOnStart);
+
+//            if (!getTask(REMINDERS_NOTIFICATION).isActive())
+//                enableTaskRepsUnlimited(REMINDERS_NOTIFICATION, true, true);
+            enableTaskRepsUnlimited(REMINDERS_NOTIFICATION, runOnStart, runOnStart);
         }
     }
 
-    private void slowDownCheckReqs() {
+    public void remindersSetProblemsAndToggle(@Nullable ProblemArr problems) {
+        reminderProblems.clear();
+        reminderProblems.addAllElementsUnique(problems);
+        remindersToggle(true);
+    }
+
+    public void slowDownReminders() {
+        getTask(REMINDERS).setInterval(getTask(REMINDERS).successInterval);
+    }
+
+    protected void slowDownCheckReqs() {
         // reqsProblems ...
-        // TODO only check problems still not checked in checkRequirements
-//        serverProblems = ...
-        // TODO: restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "slowDownCheckReqs", TAG);
+        // TODO 9: only check problems still not checked in checkRequirements
+// serverProblems = ...
+        // TODO 1: implement method or restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "slowDownCheckReqs", TAG);
     }
 
 
-    /** SERVER AND AUTHENTICATION */
+    /**
+     * SERVER AND AUTHENTICATION
+     */
     // ...........................................................................
-    private void checkServer() {
-        // TODO: set ProblemArr serverProblems = ...
-        //  only check problems still not checked in checkRequirements
-        // TODO: restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "checkServer", TAG);
+    protected void checkServer() {
+        // TODO 2: set ProblemArr serverProblems = ... only check problems still not checked in
+        //  checkRequirements
+        // TODO 1: implement method or restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "checkServer", TAG);
     }
 
-    private void authentication() {
-        // TODO: restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "authentication", TAG);
+    protected void authentication() {
+        // TODO 1: implement method or restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "authentication", TAG);
     }
 
 
-    /** TRACKING */
+    /**
+     * TRACKING
+     */
     // ...........................................................................
-    private void checkTracking() {
+    protected void checkTracking() {
         // reqsProblems ...
         // serverProblems ...
-        // TODO only check problems still not checked in checkRequirements, checkServer
-//        trackProblems = ...
-        // TODO: restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "checkTracking", TAG);
+        // TODO 1:
+        //  - keep in storage last status of locating - available / not available
+        //  - on change of status save it in storage and send EventReport.LOCATING_ON / OFF
+        //  - very important! this EventReport now replaces PostionReport in cases when the
+        //  request came while locating was unavailable (because then the PositionReport package
+        //  got scrapped and no location info was sent back to the server).
+
+        // TODO 9: only check problems still not checked in checkRequirements, checkServer
+// trackProblems = ...
+        // TODO 1: implement method or restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "checkTracking", TAG);
     }
 
     // 1. trackProblems MUST be checked just prior to running this task - it is done by task CHECK_TRACKING
     // 2. LocTracker will not start if current problems make it impossible
-    private void tryStartTracking() {
+    protected void tryStartTracking() {
         locTracker.startTaskLoop(trackProblems);
     }
 
-    private void autostartTracking() {
-        // TODO: restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "autostartTracking", TAG);
+    protected void autostartTracking() {
+        // TODO 1: implement method or restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "autostartTracking", TAG);
     }
 
-    private void slowDownTracking() {
+    protected void slowDownTracking() {
         locTracker.slowDownTracking();
-//        locTracker.setLocSaveInterval();
     }
 
 
-    /** RELEASE PACKETS WAITING FOR POSITION IN SCHEDULER-POSITIONED-WAITING-ROOM */
+    /**
+     * RELEASE PACKETS WAITING FOR POSITION IN SCHEDULER-POSITIONED-WAITING-ROOM
+     */
     // ...........................................................................
-    private void releasePacketsIfLocatingRestored() {
-        locTracker.runTaskWithFreshLoc();
+    protected void releaseLocationPacketsOnTimeout() {
+        locTracker.releaseWaitingPacketsNow();
+    }
+
+    /**
+     * Gives a chance to the user to fix tracking problems.
+     * <br><br>Waits {@link Config#TIMEOUT_RELEASE_PACKETS_ON_RESTORED_LOCATION} for the user
+     * to fix them. During the time will try to release packets every {@link Config#INTERVAL_RELEASE_PACKETS_ON_RESTORED_LOCATION}.
+     * <br><br>Then
+     * <ul>
+     *     <li>if locating is restored - calls {@link LocTracker#releasePacketsWaitingForLocation()}
+     *     for it to try get fresh location,</li>
+     *     <li>else - releases the packets with any location we can get from {@link LocReceiver#getLastGoodLocation()}</li>.
+     * </ul>
+     */
+    @SuppressWarnings("ConstantConditions")
+    protected void releasePacketsOnRestoredLocation() {
+        if (appState.isLocatingAvailableCheck())
+            // the task will be disabled when its successChecker - waitingRoom - says no more waiting packets
+            locTracker.releasePacketsWaitingForLocation();
+        else if (getTask(RELEASE_PACKETS_ON_RESTORED_LOCATION).getNReps() == 1)
+            locTracker.releaseWaitingPacketsNow();
     }
 
 
-    /** SENDING */
+    /**
+     * SENDING
+     */
     // ...........................................................................
-    private void trySendNow() {
-        // TODO if async send failed and packets are returned to Storage - immediately enable this LoopTask
+    protected void trySendNow() {
+        // TODO 9: if async send failed and packets are returned to Storage - immediately enable this LoopTask
         //  or it will NOT be repeated in spite of send failure (this nextRunSetter task should
         //  have 1 rep and while AsyncTask is waiting for http MainLoop may receive
         //  (ILoopTaskSuccessChecker) MainLoop.hasSuccess() = true, what will disableAutoActivation this task. Then
         //  when http response returns with failure the task may be already disabled.
-        // TODO: restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "trySendNow", TAG);
+        // TODO 1: implement method or restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "trySendNow", TAG);
     }
 
-    private void trySendRouteViaNetwork() {
-        // TODO if async send failed and packets are returned to Storage - immediately enable this LoopTask
+    protected void trySendRouteViaNetwork() {
+        // TODO 9: if async send failed and packets are returned to Storage - immediately enable this LoopTask
         //  or it will NOT be repeated in spite of send failure (this nextRunSetter task should
         //  have 1 rep and while AsyncTask is waiting for http MainLoop may receive
         //  (ILoopTaskSuccessChecker) MainLoop.hasSuccess() = true, what will disableAutoActivation this task. Then
         //  when http response returns with failure the task may be already disabled.
-        // TODO: restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "trySendRouteViaNetwork", TAG);
+        // TODO 1: implement method or restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "trySendRouteViaNetwork", TAG);
     }
 
-    private void checkOldPackets() {
-        // TODO: restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "checkOldPackets", TAG);
+    protected void checkOldPackets() {
+        // TODO 1: implement method or restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "checkOldPackets", TAG);
     }
 
-    private void sendOldPacketsNow() {
-        // TODO if async send failed and packets are returned to Storage - immediately enable this LoopTask
+    protected void sendOldPacketsNow() {
+        // TODO 9: if async send failed and packets are returned to Storage - immediately enable this LoopTask
         //  or it will NOT be repeated in spite of send failure (this nextRunSetter task should
         //  have 1 rep and while AsyncTask is waiting for http MainLoop may receive
         //  (ILoopTaskSuccessChecker) MainLoop.hasSuccess() = true, what will disableAutoActivation this task. Then
         //  when http response returns with failure the task may be already disabled.
-        // TODO make sure once sent Sender will return hasSuccess=true regardless of any new packets added to send
-        // TODO: restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "sendOldPacketsNow", TAG);
+        // TODO 9: make sure once sent Sender will return hasSuccess=true regardless of any new packets added to send
+        // TODO 1: implement method or restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "sendOldPacketsNow", TAG);
     }
 
 
-    /** REMINDERS */
+    /**
+     * REMINDERS
+     */
     // ...........................................................................
-    // TODO test UiAutomator: when all reminders inactive, and activate some,
-    //  - reminders are shown immediately
-    //  - with set of newProblems passed here
-    //  - EMainTask.REMINDER interval is initially short
-    //  - EMainTask.REMINDER interval becomes long (1 hr) after first show of DialogFrag_Problems
-    //  - if other problemArr Reminder dialog is in Dialogs.dialogQueue then it is dropped and never shows, instead new problems show
-    // TODO test UiAutomator:
-    //  - when app visible - should show + return success + slow down reminders LoopTask in MainLoop
-    //  - when app not visible - should not show + return no success + speed up LoopTask in MainLoop
-    private void reminder() {
+    protected void reminders() {
         // reminderProblems have just been checked in checkRequirements - we just pass the
         // ProblemArr here to save resources and not repeat the check
-        reminders.showReminders(reminderProblems);
+
+        if (reminderProblems.size() == 0)
+            getTask(REMINDERS).setActive(false);
+        else
+            info.scheduleShowReminders(reminderProblems, false);
+    }
+
+    protected void remindersNotification() {
+        // reminderProblems have just been checked in checkRequirements - we just read the
+        // ProblemArr here to save resources and not repeat the check
+
+        if (reminderProblems.size() == 0)
+            info.cancelNotifDialogReminders();
+        else
+            info.showNotifReminders();
     }
 
 
-
-    private void deleteOldMsgs() {
-        // TODO: restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "deleteOldMsgs", TAG);
+    protected void deleteOldMsgs() {
+        // TODO 1: implement method or restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "deleteOldMsgs", TAG);
     }
 }

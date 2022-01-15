@@ -2,8 +2,8 @@ package smartloc.truckphone.globals.components.taskRunner.methodTests;
 
 import org.junit.Test;
 
-import smartloc.truckphone.unitTestTools.TaskRunnerTestBase;
-import smartloc.truckphone.globals.components.taskRunner.testImplementation.EFakeTask;
+import smartloc.truckphone.toolsForUnitTests.unitTestImplementations.unitTestSuperclasses.UnitTestBase_TaskRunner;
+import smartloc.truckphone.toolsForUnitTests.unitTestImplementations.unitTestOverrideClasses.unitTestTaskRunner.EFakeTask;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
@@ -11,11 +11,11 @@ import static org.junit.Assert.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyLong;
 import static org.mockito.Mockito.doNothing;
-import static smartloc.truckphone.unitTestTools.UnitTestUtils.prepTask;
-import static smartloc.truckphone.unitTestTools.UnitTestUtils.prepTaskWithInterval;
-import static smartloc.truckphone.unitTestTools.UnitTestUtils.restoreTaskSuccessInterval;
+import static smartloc.truckphone.toolsForUnitTests.unitTestUtils.UnitTestUtils.prepTask;
+import static smartloc.truckphone.toolsForUnitTests.unitTestUtils.UnitTestUtils.prepTaskWithInterval;
+import static smartloc.truckphone.toolsForUnitTests.unitTestUtils.UnitTestUtils.restoreTaskSuccessInterval;
 
-public class TaskRunnerMeth_setTasksNrepsIntervalTime_Test extends TaskRunnerTestBase {
+public class TaskRunnerMeth_setTasksNrepsIntervalTime_Test extends UnitTestBase_TaskRunner {
 
     @Test
     public void j44_taskWithNextRunSetter__whenFails__doesntDisableTheTask() {
@@ -88,7 +88,7 @@ public class TaskRunnerMeth_setTasksNrepsIntervalTime_Test extends TaskRunnerTes
         prepTaskWithInterval(fConfig, true, timeNow, interval3, void_1_unlimit);
         prepTask(fConfig, true, 100, timeNow, void_3_nReps_1);
 
-        long baseInterval = fConfig.INTERVAL_BASE;
+        long baseInterval = fConfig.INTERVAL_FAILED_TASK_COMMON;
         taskOwnerWithSuccess.getSuccessMap().put(EFakeTask.VOID_4_NREPS_3_RUNSETTER, false);
 
         // with null nReps
@@ -125,7 +125,7 @@ public class TaskRunnerMeth_setTasksNrepsIntervalTime_Test extends TaskRunnerTes
         prepTaskWithInterval(fConfig, true, timeNow, interval3, void_1_unlimit);
         prepTask(fConfig, true, 100, timeNow, void_3_nReps_1);
 
-        long baseInterval = fConfig.INTERVAL_BASE;
+        long baseInterval = fConfig.INTERVAL_FAILED_TASK_COMMON;
         taskOwnerWithSuccess.getSuccessMap().put(EFakeTask.VOID_4_NREPS_3_RUNSETTER, false);
 
         // with null nReps
@@ -166,7 +166,7 @@ public class TaskRunnerMeth_setTasksNrepsIntervalTime_Test extends TaskRunnerTes
         prepTask(fConfig, true, 100, timeNow, void_3_nReps_1);
 
         long successInterval = void_4_nReps_3_runSetter.getInterval();
-        long baseInterval = fConfig.INTERVAL_BASE;
+        long baseInterval = fConfig.INTERVAL_FAILED_TASK_COMMON;
         taskOwnerWithSuccess.getSuccessMap().put(EFakeTask.VOID_4_NREPS_3_RUNSETTER, true);
 
         // with null nReps - TASK KEEPS RUNNING WITH SUCCESS_INTERVAL

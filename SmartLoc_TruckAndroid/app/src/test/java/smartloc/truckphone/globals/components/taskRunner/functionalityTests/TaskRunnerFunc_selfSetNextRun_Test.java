@@ -2,7 +2,7 @@ package smartloc.truckphone.globals.components.taskRunner.functionalityTests;
 
 import org.junit.Test;
 
-import smartloc.truckphone.unitTestTools.TaskRunnerTestBase;
+import smartloc.truckphone.toolsForUnitTests.unitTestImplementations.unitTestSuperclasses.UnitTestBase_TaskRunner;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
@@ -13,11 +13,11 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils.joinWaitingThread;
 import static smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils.justStartWaiting;
-import static smartloc.truckphone.unitTestTools.UnitTestUtils.prepTask;
-import static smartloc.truckphone.unitTestTools.UnitTestUtils.prepTaskWithInterval;
+import static smartloc.truckphone.toolsForUnitTests.unitTestUtils.UnitTestUtils.prepTask;
+import static smartloc.truckphone.toolsForUnitTests.unitTestUtils.UnitTestUtils.prepTaskWithInterval;
 
 
-public class TaskRunnerFunc_selfSetNextRun_Test extends TaskRunnerTestBase {
+public class TaskRunnerFunc_selfSetNextRun_Test extends UnitTestBase_TaskRunner {
 
     // LEGEND
     // T - engine restarts twice with interval = DELAY_INSTANT_RUN_ONCE => time to closest task
@@ -50,7 +50,7 @@ public class TaskRunnerFunc_selfSetNextRun_Test extends TaskRunnerTestBase {
         // "false" in the task's test-double owner. That results in correct behaviour of TaskRunner -
         // the task is run one last time and disabled.
         // ...........................................................
-        // engine_____  --S--\--\--\--c--------i-----------\-
+        // engine       --S--\--\--\--c--------i-----------\-
         // interval: 4  --\--------2-----------2-----------\-
         // success?: 4  --\--\--\--\-x\--------3-------------
         //              --1--2--3--4-5--6------7-8-----------
@@ -93,8 +93,8 @@ public class TaskRunnerFunc_selfSetNextRun_Test extends TaskRunnerTestBase {
         // This should have caused TaskRunner.loopInterval to be set to this timeNextRun for next run.
         /* 6 */
         joinWaitingThread(waitingThread_B);
-        assertTrue(runnerVoid.getLoopInterval() > fConfig.INTERVAL_BASE);  // small loopInterval
-        assertTrue(runnerVoid.getLoopInterval() <= interval4 - fConfig.INTERVAL_BASE);  // small loopInterval
+        assertTrue(runnerVoid.getLoopInterval() > fConfig.INTERVAL_FAILED_TASK_COMMON);  // small loopInterval
+        assertTrue(runnerVoid.getLoopInterval() <= interval4 - fConfig.INTERVAL_FAILED_TASK_COMMON);  // small loopInterval
         // ...........
         /* 8 */
         joinWaitingThread(waitingThread_C);
@@ -106,7 +106,7 @@ public class TaskRunnerFunc_selfSetNextRun_Test extends TaskRunnerTestBase {
         verify(engineVoid, times(nStartLoop)).startLoop(any(), anyLong());
         // ...........
         joinWaitingThread(waitingThread_D);
-        runnerVoid.stopTaskLoop();
+        runnerVoid.stop();
         // ...........
         assertFalse(engineVoid.isRunning());
 

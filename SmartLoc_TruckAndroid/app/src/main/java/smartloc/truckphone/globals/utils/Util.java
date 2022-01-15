@@ -15,6 +15,7 @@ import android.view.View;
 
 import java.io.PrintWriter;
 import java.io.StringWriter;
+import java.util.ArrayList;
 import java.util.Locale;
 
 import javax.inject.Inject;
@@ -41,6 +42,9 @@ public class Util {
         this.main = main;
     }
 
+    public boolean isArrayEmpty(@Nullable ArrayList arrayList) {
+        return arrayList == null || arrayList.isEmpty();
+    }
 
     public String translate(int id) {
         return main.getString(id);
@@ -113,21 +117,24 @@ public class Util {
 
 
     public void openPhoneSettings(EPhoneSettings settings) {
-        Intent intent = new Intent().addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        Intent intent = new Intent().addFlags(
+                Intent.FLAG_ACTIVITY_NEW_TASK |
+                        Intent.FLAG_ACTIVITY_NO_HISTORY |
+                        Intent.FLAG_ACTIVITY_EXCLUDE_FROM_RECENTS);
+        intent.addCategory(Intent.CATEGORY_DEFAULT);
+
         switch (settings) {
+            case NOTIFICATIONS:
+            case PERMISSIONS:
+                intent.setAction(Settings.ACTION_APPLICATION_DETAILS_SETTINGS);
+//                intent.setData(Uri.parse("package:" + main.getPackageName()));
+                intent.setData(Uri.fromParts("package", main.getPackageName(), null));
+                break;
             case LOCATION:
                 intent.setAction(Settings.ACTION_LOCATION_SOURCE_SETTINGS);
                 break;
-            case NOTIFICATIONS:
-                intent.setAction(Settings.ACTION_APPLICATION_DETAILS_SETTINGS);
-                Uri uri = Uri.fromParts("package", main.getPackageName(), null);
-                intent.setData(uri);
-                break;
             case MOBILE_DATA:
                 intent.setAction(Settings.ACTION_SETTINGS);
-                break;
-            case PERMISSIONS:
-                // TODO: restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, TAG);
                 break;
             case ROAMING:
                 intent.setAction(Settings.ACTION_DATA_ROAMING_SETTINGS);
@@ -138,6 +145,7 @@ public class Util {
             default:
                 throw MException.get(EProdException.UNKNOWN_PERMISSION_REQUIREMENT, TAG);
         }
+
         main.startActivity(intent);
     }
 }

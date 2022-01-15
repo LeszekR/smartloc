@@ -11,10 +11,17 @@ import org.jetbrains.annotations.Nullable;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
+import java.util.ArrayList;
 import java.util.regex.Pattern;
 
 import androidx.annotation.NonNull;
 import smartloc.truckphone.exceptions.MException;
+import smartloc.truckphone.features.tracking.model.Position;
+import smartloc.truckphone.info.infoForServer.EEventReport;
+import smartloc.truckphone.info.infoForServer.EventReport;
+import smartloc.truckphone.main.controller.main.mainLoop.MainLoop;
+import smartloc.truckphone.netGsmComm.model.packet.EPacketToServer;
+import smartloc.truckphone.netGsmComm.model.packet.PacketToServer;
 
 import static smartloc.truckphone.exceptions.EProdException.INTENT_EXTRA_IS_NULL;
 
@@ -24,6 +31,7 @@ public class UtilStatic {
     // https://developer.android.com/guide/topics/manifest/uses-sdk-element.html?hl=ru
 
     private static final String TAG = "UtilStatic";
+
 
     public static boolean isStringNumeric(@Nullable String str) {
         final Pattern pattern = Pattern.compile("-?\\d+(\\.\\d+)?");
@@ -211,4 +219,82 @@ public class UtilStatic {
         bd = bd.setScale(places, RoundingMode.HALF_UP);
         return bd.doubleValue();
     }
+
+    @Nullable
+    public static String[] joinStringArraysUnique(@Nullable String[]... listOfStringArrays){
+//        return joinArraysUnique(listOfStringArrays);
+
+        if (listOfStringArrays == null)
+            return null;
+
+        ArrayList<String> arrayList = new ArrayList<>();
+        for (String[] stringArr : listOfStringArrays)
+            for (String s : stringArr)
+                if (!arrayList.contains(s))
+                    arrayList.add(s);
+
+        if (arrayList.size() == 0)
+            return null;
+
+        String[] problemArray = new String[arrayList.size()];
+        for (int i = 0; i < arrayList.size(); i++)
+            problemArray[i] = arrayList.get(i);
+
+        return problemArray;
+    }
+
+    /** check if app is being tested and with what runner
+    * https://stackoverflow.com/questions/6776689/is-it-possible-to-find-out-if-an-android-application-runs-as-part-of-an-instrume
+    */
+    public static boolean isRobolectricTest() {
+        String device = Build.DEVICE;
+        String product = Build.PRODUCT;
+
+        if (device == null)
+            device = "";
+
+        if (product == null)
+            product = "";
+
+        return device.equals("robolectric") && product.equals("robolectric");
+    }
+
+    /**
+     * Checks if <code>packet</code> is of type <tt>POSITION_REPORT</tt> - which is response to
+     * server <tt>singlePositionRequest</tt>.
+     * <br><br>
+     * If the <tt>Packet</tt> results from server's <tt>singlePositionRequest</tt> and the
+     * <tt>Location</tt> is <tt>null</tt> then it makes no sense to send the packet.
+     * <br>In such situation {@link MainLoop} should have scheduled
+     * <tt>{@link EventReport}-{@link EEventReport#LOCATING_UNAVAILABLE}
+     * informing the office that getting
+     * fresh location is impossible at the moment.
+     *
+     * @param packet <tt>{@link PacketToServer}</tt> to check for type
+     * @return <tt>true</tt>: packet that should deliver fresh <tt>{@link Position}</tt> to server
+     */
+    public static boolean isPositionRequest(PacketToServer packet) {
+        return packet.getEPacketToServer().equals(EPacketToServer.POSITION_REPORT);
+    }
+
+//    @Nullable
+//    private static <T> T[] joinArraysUnique(@Nullable T[]... listOfArrays) {
+//        if (listOfArrays == null)
+//            return null;
+//
+//        ArrayList<T> arrayList = new ArrayList<>();
+//
+//        for (T[] stringArr : listOfArrays)
+//            for (T s : stringArr)
+//                if (!arrayList.contains(s))
+//                    arrayList.add(s);
+//
+//        if (arrayList.size() == 0)
+//            return null;
+//
+//        //noinspection unchecked
+//        T[] result = new T[arrayList.size()]{};
+//
+//        return (T[]) arrayList.toArray();
+//    }
 }

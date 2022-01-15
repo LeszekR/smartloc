@@ -12,7 +12,7 @@ import lombok.Getter;
 import smartloc.truckphone.R;
 import smartloc.truckphone.main.controller.main.mainLoop.MainLoop;
 import smartloc.truckphone.main.controller.requirements.AuthenticationChecker;
-import smartloc.truckphone.utils.debugTools.DebugSettings;
+import smartloc.truckphone.testTools.DebugSettings;
 
 import static smartloc.truckphone.info.infoForPhoneUser.view.dialogs.DialogParams.addButton;
 
@@ -68,7 +68,7 @@ public class DialogFrag_ProgressAuth extends DialogFragBase {
 
     @Override
     protected void prepViewCustom(@NotNull View view, Bundle savedInstanceState) {
-        // TODO control icons and progress-bars from outside in line with actual progress of authentication process
+        // TODO 9: control icons and progress-bars from outside in line with actual progress of authentication process
         //  => ? bind both widgets - Firebase and Password - with LiveData controlled by AuthenticationChecker
         //  or by appState.hasPassword() and appState.hasFirebase()
 

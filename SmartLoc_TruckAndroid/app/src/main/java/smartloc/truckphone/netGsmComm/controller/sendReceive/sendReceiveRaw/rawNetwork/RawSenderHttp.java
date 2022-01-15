@@ -47,8 +47,8 @@ import smartloc.truckphone.netGsmComm.model.packet.CompositePacketToServer;
 import smartloc.truckphone.netGsmComm.model.packet.PacketToServer;
 import smartloc.truckphone.netGsmComm.model.packet.PacketToServerUtil;
 import smartloc.truckphone.R;
-import smartloc.truckphone.utils.debugTools.DebugSettings;
-import smartloc.truckphone.utils.debugTools.MyLog;
+import smartloc.truckphone.testTools.DebugSettings;
+import smartloc.truckphone.testTools.MyLog;
 
 
 @Singleton
@@ -149,7 +149,7 @@ public class RawSenderHttp {
         // connection failed
         catch (Exception e) {
             MyLog.e(LOG_TAG, "Could not send HTTP request: " + util.exceptionToString(e));
-            return null;    // TODO connection will not be closed in "finally" - perhaps remove this "return"?
+            return null;    // TODO 9: connection will not be closed in "finally" - perhaps remove this "return"?
         } finally {
             if (conn != null)
                 conn.disconnect();
@@ -185,7 +185,7 @@ public class RawSenderHttp {
         // Server rejected the message
         if (statusCode != HttpURLConnection.HTTP_OK) {
 
-            // TODO - patrz to samo TODO w Sender
+            // TODO 9: - patrz to samo TODO w Sender
             //  1. Sender - nie usuwać ze Storage wysłanych packets, tylko oflagować do czasu
             //     potwierdzenia, że poszły - dopóki sa oflagowane wyłączyć z kolejnych transmisji; jeśli
             //     sukces - usunąć, jesli nie udało się - usunąć flagę (na wypadek np zamknięcia aplikacji
@@ -201,7 +201,7 @@ public class RawSenderHttp {
             // record error-response for the user to see it
             reqsStorage.setLastNetworkRequestStatus(new LastNetworkRequestStatus(statusCode, response, usedPassword));
 
-            // TODO activate Sender.trySendScheduledPackets() on delivery failure, so MainLoop speeds-up sending
+            // TODO 9: activate Sender.trySendScheduledPackets() on delivery failure, so MainLoop speeds-up sending
         }
 
         // Succesful transmission to server
@@ -447,7 +447,7 @@ public class RawSenderHttp {
 
 
     // ********************************************
-    //TODO - usunąć po testach - FOR TESTING ONLY
+    //TODO 9: - usunąć po testach - FOR TESTING ONLY
     //==============================================================================================
     @NonNull
     public List<PacketToServer> getPacketsBeingSent() {

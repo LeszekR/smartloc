@@ -4,7 +4,7 @@ import org.jetbrains.annotations.NotNull;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import smartloc.truckphone.utils.debugTools.MyLog;
+import smartloc.truckphone.testTools.MyLog;
 
 import static smartloc.truckphone.test_helpers.TestUtils.getTimeMs;
 
@@ -72,14 +72,14 @@ public class WaitingUtils {
                 return false;
             }
         };
-        // TODO remove after tests
+        // TODO test-cleanup: remove after tests
         long start = getTimeMs();
         MyLog.d(TAG, "justBlockAndWait() Start: " + start);
 
         waitingThread.start();
         waitingThread.threadJoin();
 
-        // TODO remove after tests
+        // TODO test-cleanup: remove after tests
         long stop = getTimeMs();
         MyLog.d(TAG, "justBlockAndWait() Stop: " + stop + " (" + (stop - start) + ")");
     }
@@ -92,7 +92,7 @@ public class WaitingUtils {
         return justStartWaiting(timeoutMs, null, runAtTheEnd);
     }
 
-        public static WaitingThread justStartWaiting(int timeoutMs, int intervalMs) {
+    public static WaitingThread justStartWaiting(int timeoutMs, int intervalMs) {
         return justStartWaiting(timeoutMs, intervalMs, null);
     }
 
@@ -101,23 +101,38 @@ public class WaitingUtils {
     }
 
     private static WaitingThread justStartWaiting(int timeoutMs, @Nullable Integer intervalMs, @Nullable Runnable runAtTheEnd) {
+        WaitingThread waitingThread = getWaitingThread(timeoutMs, intervalMs, runAtTheEnd);
+
+        // TODO test-cleanup: remove after tests
+        MyLog.d(TAG, "waitAndRun() Start: " + getTimeMs() + ", (wait: " + timeoutMs + ")");
+
+        waitingThread.start();
+        return waitingThread;
+    }
+
+    @NotNull
+    public static WaitingThread getWaitingThread(int timeoutMs) {
+        return getWaitingThread(timeoutMs, null, null);
+    }
+
+    @NotNull
+    private static WaitingThread getWaitingThread(int timeoutMs, @Nullable Integer intervalMs, @Nullable Runnable runAtTheEnd) {
         WaitingThread waitingThread;
         if (intervalMs != null)
             waitingThread = new WaitingThread(0, timeoutMs, intervalMs) {
-                public boolean task() { return false; }
+                public boolean task() {
+                    return false;
+                }
             };
         else
             waitingThread = new WaitingThread(0, timeoutMs) {
-                public boolean task() { return false; }
+                public boolean task() {
+                    return false;
+                }
             };
 
         if (runAtTheEnd != null)
             waitingThread.setRunAtTheEnd(runAtTheEnd);
-
-        // TODO remove after tests
-        MyLog.d(TAG, "waitAndRun() Start: " + getTimeMs() + ", (wait: " + timeoutMs + ")");
-
-        waitingThread.start();
         return waitingThread;
     }
 }

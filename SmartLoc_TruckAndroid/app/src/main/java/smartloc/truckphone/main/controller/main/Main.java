@@ -5,6 +5,7 @@ import android.app.Application;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
+import android.os.Looper;
 
 import com.google.android.gms.common.GoogleApiAvailability;
 import com.google.android.gms.tasks.OnCompleteListener;
@@ -32,7 +33,7 @@ import smartloc.truckphone.globals.dagger.MainModule;
 import smartloc.truckphone.globals.utils.GlobalJavascriptInterface;
 import smartloc.truckphone.globals.utils.Util;
 import smartloc.truckphone.globals.utils.UtilsTime;
-import smartloc.truckphone.info.infoForPhoneUser.view.dialogs.Dialogs;
+import smartloc.truckphone.info.infoForPhoneUser.controller.Info;
 import smartloc.truckphone.info.infoForServer.EEventReport;
 import smartloc.truckphone.info.infoForServer.EventReport;
 import smartloc.truckphone.main.controller.requirements.AuthenticationChecker;
@@ -43,10 +44,8 @@ import smartloc.truckphone.main.view.ExitActivity;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.Receiver;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.Sender;
 import smartloc.truckphone.netGsmComm.model.SendStorage;
-import smartloc.truckphone.test_helpers.waiting_counters.WaitingThread;
-import smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils;
-import smartloc.truckphone.utils.debugTools.DebugSettings;
-import smartloc.truckphone.utils.debugTools.MyLog;
+import smartloc.truckphone.testTools.DebugSettings;
+import smartloc.truckphone.testTools.MyLog;
 
 //import androidx.annotation.NonNull;
 
@@ -56,13 +55,13 @@ public class Main extends Application implements Application.ActivityLifecycleCa
 
     //Constants
     private static final String TAG = "=MainApplication=";
-    private static final String DIALOG_TAG = "notification_dialog_fragment";
-    private static final String SHARED_PREFERENCES_NAME = "smartloc.truckphone";
+//    private static final String DIALOG_TAG = "notification_dialog_fragment";
+//    private static final String SHARED_PREFERENCES_NAME = "smartloc.truckphone.storage";
 
     @Getter private static Main mainContext;
 
 
-//    // TODO make test of it!
+//    // TODO 9: make test of it!
 //    /**
 //     * <tt>Service</tt> of this <tt>Class</tt> will be automatically started by <tt>RestartBroadcastReceiver</tt>
 //     * in case it receives one of OS-sent intents:
@@ -98,7 +97,7 @@ public class Main extends Application implements Application.ActivityLifecycleCa
     @Inject protected Util util;
     @Inject protected UtilsTime utilsTime;
     @Inject protected DebugSettings debugSettings;
-    @Inject protected Dialogs dialogs;
+    @Inject protected Info info;
     @Inject protected VisibilityChecker visibilityChecker;
 
 
@@ -121,13 +120,10 @@ public class Main extends Application implements Application.ActivityLifecycleCa
         appGraph.inject(this);
 
         // FOR TESTS ONLY - this changes originally set Main to mock created for tests
-        // and since the mock has appGraph field empty after building off real Main we also
+        // and since the mock has appGraph field empty after being built with real Main we also
         // must restore the appGraph field here
         mainContext = appGraph.main();
         mainContext.appGraph = appGraph;
-
-        locTracker.setMainLoop(appGraph.mainLoop());
-        locActivator.setMainLoop(appGraph.mainLoop());
 
         registerActivityLifecycleCallbacks(this);
         init();
@@ -163,14 +159,14 @@ public class Main extends Application implements Application.ActivityLifecycleCa
          * {@link Dialogs#dialogQueue} in time before the app went to background and now need to
          * be shown as soon as the app comes back.
          */
-//        MyLog.d(TAG, "+++> MAIN: BEFORE CALLING dialogs.showRestoredDialog()");
-        if (appState.isComingFromBackground() && dialogs.noDialogOnTop()) {
-//            MyLog.d(TAG, "+++> MAIN: ACTUALLY CALLING dialogs.showRestoredDialog()");
+//        MyLog.d(TAG, "+++> MAIN: BEFORE CALLING info.showRestoredDialog()");
+        if (appState.isComingFromBackground() && info.noDialogOnTop()) {
+//            MyLog.d(TAG, "+++> MAIN: ACTUALLY CALLING info.showRestoredDialog()");
             DebugSettings.NO_PROBLEMS = false;
-            dialogs.showRestoredDialog();
+            info.showRestoredDialog();
         }
 
-        // TODO do NOT remove, uncomment and refactor or remove while implementing new check-permissions-etc
+        // TODO 9: do NOT remove, uncomment and refactor or remove while implementing new check-permissions-etc
         // Permissions, RODO, phone No and Google are checked regularly in Main.triggerUpdateOfEverything()
         // but in case an activity is resumed between that loop cycles here they are additionally
         // checked the moment the activity resumes.
@@ -178,7 +174,7 @@ public class Main extends Application implements Application.ActivityLifecycleCa
         // waitForPermissions and waitForInput prevent multi-calls to associated UI windows.
 //        if (waitPermisRodoPhoneGoogle()) return;
 
-        // TODO do NOT remove, uncomment and refactor or remove while implementing new server-status monitor and presentation
+        // TODO 9: do NOT remove, uncomment and refactor or remove while implementing new server-status monitor and presentation
 //        showLastNetworkError(activity);
     }
 
@@ -209,8 +205,6 @@ public class Main extends Application implements Application.ActivityLifecycleCa
 
         // instantiate late-created components
 
-        // debug init
-        debugSettings.doDebugInit();
         MyLog.v(TAG, "Initializing.");
 
         // Start the loop of regular sending data, requests, turning on activityComponents, etc.
@@ -219,7 +213,7 @@ public class Main extends Application implements Application.ActivityLifecycleCa
 //        startUpdateTimerLoop();
     }
 
-    // TODO do NOT remove, uncomment and refactor or remove while implementing new server-status monitor and presentation
+    // TODO 9: do NOT remove, uncomment and refactor or remove while implementing new server-status monitor and presentation
 //    private void showLastNetworkError(Activity activity) {
 //        LastNetworkRequestStatus lastNetworkRequestStatus = reqsStorage.getLastNetworkRequestStatus();
 //
@@ -240,7 +234,7 @@ public class Main extends Application implements Application.ActivityLifecycleCa
 ////                // set password to null because it's invalid
 ////                mainStorage.setPassword(null);
 //
-//            dialogs.showNetworkErrorDialog(statusCode, lastNetworkRequestStatus.getResponse());
+//            info.showNetworkErrorDialog(statusCode, lastNetworkRequestStatus.getResponse());
 //
 //            //            }
 //            reqsStorage.setLastNetworkRequestStatus(null); // Assume now everything will be =button_ok
@@ -297,11 +291,11 @@ public class Main extends Application implements Application.ActivityLifecycleCa
      */
     private void triggerUpdateOfEverything() {
 
-//        // Permisssions and locProviderGps can be switched off by the user while SmartLoc is active but in background.
+//        // Permisssions and locReceiverGps can be switched off by the user while SmartLoc is active but in background.
 //        // Therefore they have to be checked regularly here, not only in BaseActivity.onResume().
 //        // If the user switched any of them off - here they will be prompted to switch back on.
 //        // (RODO, phone No and Google services can not but for the sake of code clarity they are
-//        // checked together with permissions and locProviderGps in one function. Resuliting verhead is negligible
+//        // checked together with permissions and locReceiverGps in one function. Resuliting verhead is negligible
 //        // since only simple values have to be read from shared preferences to check those.)
 //        if (waitPermisRodoPhoneGoogle())
 //            return;
@@ -356,22 +350,20 @@ public class Main extends Application implements Application.ActivityLifecycleCa
         // RODO
         if (!appState.isRodoAccepted()) {
             locActivator.disableTracking();
-            if (appState.isAppVisible())
-                dialogs.askRodo();
+            info.infAskRodo();
             return true;
         }
 
         // CHECK IF GPS IS TURNED OFF
         if (!appState.isGpsOn()) {
             if (appState.isAppVisible())
-                dialogs.locTrackerStart();
+                info.askLocTrackerStart();
             return true;
         }
 
         // PHONE NO
         if (reqsStorage.getPhoneNo() == null) {
-            if (appState.isAppVisible())
-                dialogs.askPhoneNo();
+            info.askPhone();
             return true;
         }
 
@@ -425,8 +417,8 @@ public class Main extends Application implements Application.ActivityLifecycleCa
         // STILL not all PERMISSIONS accepted, asking for them is still allowed
         // .............................................................
         else if (!baseActivity.isDontAskAgainChecked())
-            // TODO this is only TEMPORARY MOCK! the params here must be set properly in MainLoop
-            dialogs.askPermissionsAll();
+            // TODO 9: this is only TEMPORARY MOCK! the params here must be set properly in MainLoop
+            info.askPermissionsAll();
     }
 
     private void provideGooglePlayServices(Activity activity) {
@@ -456,21 +448,42 @@ public class Main extends Application implements Application.ActivityLifecycleCa
 
     public void exitWithLocationSave() {
         eventReport.sendEventPosition(EEventReport.APP_STOP);
-        locActivator.disableTracking();
 
         // Give EventReport a chance to get location and report app-kill.
-        WaitingThread waitingThread = WaitingUtils.justStartWaiting((int) (config.INTERVAL_CHECK_REQUIREMENTS_FAST * 2));
-        waitingThread.threadJoin();
-
-        exitNoLocationSave();
+        // TODO 1: this is TEMP only! replace the handler with
+        //  - MainLoop limitedRepsTask for releasing packets,
+        //  - task with with 5 reps, 1s interval, successChecker waitingRoom - stops when packets
+        //    are released
+        //  - add dialog for the user that the app is closing - counting seconds possibly? to
+        //    show it has not hanged
+        // TODO 1: test the task!
+        final int interval = (int) (config.INTERVAL_TRACKING_FAST);
+        Handler handler = new Handler(Looper.myLooper());
+        Runnable runnable = new Runnable() {
+            int n = config.N_REPS_ADJUST_LOC_ACCURACY;
+            @Override
+            public void run() {
+                if (n > 0 && locStorage.getPacketsWaitingForPosition().size() > 0) {
+                    handler.postDelayed(this, interval);
+                    n--;
+                } else
+                    exitNoLocationSave();
+            }
+        };
+        handler.postDelayed(runnable, interval);
     }
 
     public void exitNoLocationSave() {
+        // TODO 2: wait for Sender to try send and receive response from server - otherwise if
+        //  packets are not delivered then they will NOT return to packets-to-send in storage and
+        //  will be lost
+
+        locActivator.disableTracking();
 
         // Clean up dialog queue and last seen dialog - they are kept in storage for the app to
         // restore them whey OS kills the app (or the user closes it from recent - what does not
         // work since the app will restart immediately). If the user really exits the app via
-        // QuitSmartloc dialog - we want to clean up the dialogs.
+        // QuitSmartloc dialog - we want to clean up all dialogs pending in Dialogs.dialogQueue
         reqsStorage.setDialogQueue(null);
         reqsStorage.setDialogId(null);
 
@@ -490,7 +503,7 @@ public class Main extends Application implements Application.ActivityLifecycleCa
         }
         //=======================================================================
 
-        // TODO - remove System.exit(1) ?
+        // TODO 9: - remove System.exit(1) ?
         System.exit(1);
     }
 }

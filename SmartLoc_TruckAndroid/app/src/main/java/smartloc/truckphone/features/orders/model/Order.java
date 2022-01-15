@@ -23,7 +23,7 @@ public class Order {
     private String loadingRefNo;
     private String extraInfo;
     private boolean read;
-    // TODO correct temporary fields loadingDate, unloadingDate - now added for AppState tests ORDER_ON_TRACKING_OFF
+    // TODO 9: correct temporary fields loadingDate, unloadingDate - now added for AppState tests ORDER_ON_TRACKING_OFF
     @Setter @Getter private long loadingDate;
     @Setter @Getter private long unloadingDate;
     @Setter @Getter private boolean unloaded;

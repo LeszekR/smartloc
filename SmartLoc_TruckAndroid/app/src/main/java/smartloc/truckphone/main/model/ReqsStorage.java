@@ -22,7 +22,7 @@ import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceiveRaw.rawN
 @Singleton
 public class ReqsStorage extends StorageBase {
 
-    private final String TAG = getClass().getSimpleName();
+    private final String TAG = getClass().getSimpleName() + "@" + this.hashCode();
 
     private static final String LAST_NETWORK_REQUEST_STATUS = "lastNetworkRequestStatus";
 
@@ -35,6 +35,7 @@ public class ReqsStorage extends StorageBase {
         PASSWORD,
         DIALOG_ID,
         DIALOG_QUEUE,
+        REMINDERS,
         PHONE_NUMBER,
         PHONE_COUNTRY_NAME,
         RODO_AGREEMENT,
@@ -126,6 +127,7 @@ public class ReqsStorage extends StorageBase {
         return "shouldShowRationale_" + permission;
     }
 
+    // ...........................................................
     public void setFirebaseId(String id) {
         commitString(EReqsStorage.FIREBASE_ID, id);
     }
@@ -138,6 +140,7 @@ public class ReqsStorage extends StorageBase {
         return hasEntry(EReqsStorage.FIREBASE_ID);
     }
 
+    // ...........................................................
     public void setPassword(String password) {
         commitString(EReqsStorage.PASSWORD, password);
     }
@@ -147,6 +150,7 @@ public class ReqsStorage extends StorageBase {
         return readString(EReqsStorage.PASSWORD, null);
     }
 
+    // ...........................................................
     public void setDialogId(@Nullable String dialogId) {
         commitString(EReqsStorage.DIALOG_ID, dialogId);
     }
@@ -156,6 +160,7 @@ public class ReqsStorage extends StorageBase {
         return readString(EReqsStorage.DIALOG_ID, null);
     }
 
+    // ...........................................................
     public void setDialogQueue(@Nullable String dialogQueueStr) {
         commitString(EReqsStorage.DIALOG_QUEUE, dialogQueueStr);
     }
@@ -165,6 +170,17 @@ public class ReqsStorage extends StorageBase {
         return readString(EReqsStorage.DIALOG_QUEUE, null);
     }
 
+    // ...........................................................
+    public void setReminders(@Nullable String remindersStr) {
+        commitString(EReqsStorage.REMINDERS, remindersStr);
+    }
+
+    @Nullable
+    public String getReminders() {
+        return readString(EReqsStorage.REMINDERS, null);
+    }
+
+    // ...........................................................
     public boolean hasPasswordInStorage() {
         return hasEntry(EReqsStorage.PASSWORD);
     }
@@ -231,12 +247,16 @@ public class ReqsStorage extends StorageBase {
         return readInt(EReqsStorage.ASK_TRACKING_MESSAGE_FIX_PROBLEMS, 0);
     }
 
-    public void saveAskTrackingMsgId_AllFixed(int messageId) {
+    public void saveAskTrackingMsgId_AllFixed(@Nullable Integer messageId) {
+        if (messageId == null)
+            messageId = -1;
         commitInt(EReqsStorage.ASK_TRACKING_MESSAGE_ALL_FIXED, messageId);
     }
 
-    public int readAskTrackingMsgId_AllFixed() {
-        return readInt(EReqsStorage.ASK_TRACKING_MESSAGE_ALL_FIXED, 0);
+    @Nullable
+    public Integer readAskTrackingMsgId_AllFixed() {
+        int messageId = readInt(EReqsStorage.ASK_TRACKING_MESSAGE_ALL_FIXED, 0);
+        return messageId == -1 ? null : messageId;
     }
 
     public void saveAskTrackingShowCancel(boolean showCancelButton) {

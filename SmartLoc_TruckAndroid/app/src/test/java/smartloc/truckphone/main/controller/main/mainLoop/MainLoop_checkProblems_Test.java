@@ -7,12 +7,14 @@ import org.junit.Test;
 import org.junit.runners.MethodSorters;
 
 import smartloc.truckphone.exceptions.MException;
-import smartloc.truckphone.unitTestTools.EUnitTestException;
+import smartloc.truckphone.toolsForUnitTests.unitTestUtils.EUnitTestException;
 
 @FixMethodOrder(MethodSorters.NAME_ASCENDING)
 public class MainLoop_checkProblems_Test {
 
-    private final String TAG = getClass().getSimpleName();
+    // TODO 0: implement tests
+
+    private final String TAG = getClass().getSimpleName() + "@" + this.hashCode();
 
     @Before
     public void setUp() throws Exception {

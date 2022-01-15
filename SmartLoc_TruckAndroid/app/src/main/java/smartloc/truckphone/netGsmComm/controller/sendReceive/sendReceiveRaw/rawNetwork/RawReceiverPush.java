@@ -16,7 +16,7 @@ import javax.inject.Inject;
 import androidx.annotation.NonNull;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceiveRaw.RawReceiver;
 import smartloc.truckphone.main.model.ReqsStorage;
-import smartloc.truckphone.utils.debugTools.MyLog;
+import smartloc.truckphone.testTools.MyLog;
 
 import static smartloc.truckphone.globals.configuration.StringConstants.COMPOSITE_PACKET_KEY;
 
@@ -73,10 +73,10 @@ public class RawReceiverPush extends FirebaseMessagingService {
     }
 
     public String getCurrentFirebaseInstanceId() {
-        // TODO this is async? move it to proper place - possibly MainLoop checkReqs?
+        // TODO 9: this is async? move it to proper place - possibly MainLoop checkReqs?
         requestFirebaseIdFromGoogle();
 
-        // TODO move it from here directly to AuthenticationChecker
+        // TODO 9: move it from here directly to AuthenticationChecker
         return reqsStorage.getFirebaseId();
     }
 
@@ -134,7 +134,7 @@ public class RawReceiverPush extends FirebaseMessagingService {
 
     private void setNewFirebaseId(String token) {
         Log.d(TAG, "New Instance ID token: " + token);
-        // TODO add sending new firebaseId to server here
+        // TODO 9: add sending new firebaseId to server here
         reqsStorage.setFirebaseId(token);
         Log.d(TAG, "FIREBASE INSTANCE ID FROM SHARED PREFERENCES: " + reqsStorage.getFirebaseId());
     }

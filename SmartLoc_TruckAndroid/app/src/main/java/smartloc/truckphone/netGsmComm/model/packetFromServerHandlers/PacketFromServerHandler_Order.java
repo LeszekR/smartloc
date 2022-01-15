@@ -13,8 +13,8 @@ import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import smartloc.truckphone.globals.components.mutableTypes.MutableBoolean;
-import smartloc.truckphone.globals.components.mutableTypes.MutableFloat;
+import smartloc.truckphone.globals.components.model.MutableBoolean;
+import smartloc.truckphone.globals.components.model.MutableFloat;
 import smartloc.truckphone.features.orders.controller.Orders;
 import smartloc.truckphone.features.orders.model.Order;
 import smartloc.truckphone.features.orders.model.OrderStatus;
@@ -30,7 +30,7 @@ import smartloc.truckphone.features.orders.view.ActvOrdersAll;
 import smartloc.truckphone.features.orders.view.ActvWebView;
 import smartloc.truckphone.globals.utils.Util;
 import smartloc.truckphone.globals.utils.UtilsTime;
-import smartloc.truckphone.utils.debugTools.MyLog;
+import smartloc.truckphone.testTools.MyLog;
 
 
 /**

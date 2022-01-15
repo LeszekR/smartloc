@@ -38,9 +38,9 @@ import smartloc.truckphone.main.controller.main.Main;
 import smartloc.truckphone.main.view.ActvMain;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerPositioned;
 import smartloc.truckphone.R;
-import smartloc.truckphone.utils.debugTools.MyLog;
+import smartloc.truckphone.testTools.MyLog;
 
-// TODO - add Dagger scope annotation here and to its dependencies
+// TODO 9: - add Dagger scope annotation here and to its dependencies
 public class ActvMessages extends ActvWebView {
 
     private static final String TAG = "ActvMessages";
@@ -127,7 +127,7 @@ public class ActvMessages extends ActvWebView {
         Set<TextMessage> messages = messagesStorage.getMessagesSet();
         for (TextMessage message : messages) {
             if (message.isFromServer() && !message.getViewConfirmationSentToServer()) {
-                schedulerPositioned.scheduleConfirmedMessageView(message.getTextMessageIDAssignedByServer());
+                schedulerPositioned.scheduleConfirmMessageViewed(message.getTextMessageIDAssignedByServer());
                 message.setViewConfirmationSentToServer(true);
                 changedAnything = true;
             }

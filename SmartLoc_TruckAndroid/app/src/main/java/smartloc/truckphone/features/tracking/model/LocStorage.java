@@ -59,8 +59,8 @@ public class LocStorage extends TaskRunnerStorage {
         return readBool(ELocStorage.TRACKING_ENABLED, false);
     }
 
-    public void setTimeEndFastTracking(@NonNull Long endTime) {
-        commitLong(ELocStorage.TIMEOUT_FAST_TRACKING, endTime);
+    public void setTimeEndFastTracking(@NonNull Long endTimestamp) {
+        commitLong(ELocStorage.TIMEOUT_FAST_TRACKING, endTimestamp);
     }
 
     public long getTimeEndFastTracking() {
@@ -71,17 +71,17 @@ public class LocStorage extends TaskRunnerStorage {
         commitBool(ELocStorage.FAST_LOCATING_FREQUENCY, wait);
     }
 
-    public boolean isWaitingForFreshLoc() {
+    public boolean isLocatingFreqFast() {
         return readBool(ELocStorage.FAST_LOCATING_FREQUENCY, false);
     }
 
-    public void setTimeoutWaitFreshLoc(long time) {
-        commitLong(ELocStorage.TIMEOUT_WAIT_FOR_FRESH_LOCATION, time);
-    }
-
-    public long getTimeoutWaitFreshLoc() {
-        return readLong(ELocStorage.TIMEOUT_WAIT_FOR_FRESH_LOCATION, 0);
-    }
+//    public void setTimeoutWaitFreshLoc(long time) {
+//        commitLong(ELocStorage.TIMEOUT_WAIT_FOR_FRESH_LOCATION, time);
+//    }
+//
+//    public long getTimeoutWaitFreshLoc() {
+//        return readLong(ELocStorage.TIMEOUT_WAIT_FOR_FRESH_LOCATION, 0);
+//    }
 
 
     /** PACKETS WAITING ROOM */
@@ -103,7 +103,7 @@ public class LocStorage extends TaskRunnerStorage {
 
 
     /** OLD IMPLEMENTATION - REMOVE? REPLACE? LEAVE? */
-    // TODO replace after refactoring with new app flow ********************************************
+    // TODO 9: replace after refactoring with new app flow ********************************************
     @Nullable
     public Date getTrackingAutoActivateDate() {
         long value = readLong(ELocStorage.TRACKING_AUTO_ACTIVATE_TIME, 0);

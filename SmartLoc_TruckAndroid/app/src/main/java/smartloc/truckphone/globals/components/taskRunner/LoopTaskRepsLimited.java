@@ -5,7 +5,6 @@ import org.jetbrains.annotations.NotNull;
 import androidx.annotation.Nullable;
 import smartloc.truckphone.exceptions.EProdException;
 import smartloc.truckphone.exceptions.MException;
-import smartloc.truckphone.globals.configuration.Config;
 
 import static smartloc.truckphone.globals.components.taskRunner.TaskRunnerStorage.makeStorageId_active;
 import static smartloc.truckphone.globals.components.taskRunner.TaskRunnerStorage.makeStorageId_nReps;
@@ -13,23 +12,24 @@ import static smartloc.truckphone.globals.components.taskRunner.TaskRunnerStorag
 public class LoopTaskRepsLimited extends LoopTask {
 
     public LoopTaskRepsLimited(@NotNull TaskRunnerStorage storage,
-                               @NotNull Config config,
                                @NotNull IELoopTask id,
-                               @Nullable ILoopTaskSuccessChecker nextRunSetter,
                                @NotNull Runnable callback,
+                               long delayInstant,
+                               @Nullable Long failInterval,
+                               @Nullable ILoopTaskSuccessChecker nextRunSetter,
                                long interval,
                                @NotNull Integer nReps,
                                boolean active) {
 
-        super(storage, config, id, false, nextRunSetter, callback, interval, nReps, active);
+        super(storage, id, callback, delayInstant, failInterval, nextRunSetter, false, interval, nReps, active);
     }
 
     @Override
     public final void readParams() {
         readInterval();
         readTimeNextRun();
-        active = storage.readActive(makeStorageId_active(id));
-        nReps = storage.readNreps(makeStorageId_nReps(id));
+        active = storage.readActive(makeStorageId_active(id), active);
+        nReps = storage.readNreps(makeStorageId_nReps(id), nReps);
     }
 
     @Override

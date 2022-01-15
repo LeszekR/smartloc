@@ -3,6 +3,7 @@ package smartloc.truckphone.globals.components.taskRunner;
 import android.location.Location;
 import android.location.LocationManager;
 
+import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Timer;
@@ -10,9 +11,13 @@ import java.util.Timer;
 import lombok.Setter;
 import smartloc.truckphone.exceptions.EProdException;
 import smartloc.truckphone.exceptions.MException;
-import smartloc.truckphone.features.tracking.controller.locProvider.LocProvider;
-import smartloc.truckphone.globals.components.problemList.ProblemArr;
+import smartloc.truckphone.features.tracking.controller.locReceiver.LocReceiver;
+import smartloc.truckphone.globals.components.model.ProblemArr;
+import smartloc.truckphone.globals.configuration.Config;
 import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
+import smartloc.truckphone.testTools.MyLog;
+
+import static smartloc.truckphone.testTools.MyLog.cleanName;
 
 
 /**
@@ -39,19 +44,25 @@ import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
  */
 public abstract class TaskRunnerEngine<T> {
 
-    protected final String TAG = getClass().getSimpleName();
+    protected final String TAG = cleanName(this);
 
 
     @Setter
     private TaskRunner<T> listener = null;
 
+    protected final Config config;
 
     // ABSTRACT
     // ==============================================================================================
     public abstract void startLoop(@Nullable ProblemArr problems, long interval);
     public abstract void stopLoop();
     public abstract boolean isRunning();
+    public abstract long getDelayInstant();
 
+
+    public TaskRunnerEngine(@NotNull Config config) {
+        this.config = config;
+    }
 
     // PUBLIC
     // ==============================================================================================
@@ -59,7 +70,7 @@ public abstract class TaskRunnerEngine<T> {
      * <tt>{@link ProblemArr}</tt> of identified <tt>{@link EProblem}</tt> must be passed to both
      * <tt>startLoop()</tt> and <tt>restartLoop()</tt> for the implementation to decide wheteher to start
      * or not since implementation may have its own options for different sets of <tt>{@link EProblem}</tt>.
-     * <br><br>(Exaple:  <tt>{@link LocProvider}</tt> with two sources of <tt>Location</tt>
+     * <br><br>(Exaple:  <tt>{@link LocReceiver}</tt> with two sources of <tt>Location</tt>
      * to be used depending on <tt>problems</tt> contents.)
      *
      * @param problems <tt>ArrayList</tt> of {@link EProblem}
@@ -77,6 +88,7 @@ public abstract class TaskRunnerEngine<T> {
         if (listener == null)
             throw MException.get(EProdException.NULL_TASK_RUNNER_LISTENER, TAG);
 
+        MyLog.d(TAG, " listener: " + MyLog.bracedName(listener));
         listener.runAllTasks(input);
     }
 }

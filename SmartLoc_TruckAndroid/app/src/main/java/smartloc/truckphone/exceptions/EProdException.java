@@ -8,6 +8,7 @@ public enum EProdException implements IException {
     DIALOG_BUTTON_YES_NOT_DEFINED("DialogParams must receive at least caption for button YES (listener is optional)"),
 
     FAILED_TO_READ_ASK_TRACKING_MESSAGE_IDS("Failed to read message ids in Dialogs.repeatAskEnableTracking()"),
+    TRACKING_TOO_FAST("To short tracking interval - LocationManager fastest interval is 1 second"),
 
     UNIMPLEMENTED_METHOD("This method has not been implemented"),
     SWITCH_MISSING_CASE("Switch case missing"),
@@ -18,9 +19,11 @@ public enum EProdException implements IException {
 
     NULL_TASK_RUNNER_LISTENER("TaskRunnerEngine.listener<TaskRunner> must not be NULL"),
     BAD_INPUT_FOR_TASK_RUNNER("Illegal input for this TaskRunner implementation"),
+    NULL_INPUT_FOR_NONNULL_TASK_RUNNER("This implementation of TaskRunner requires non-null input"),
     FORBIDDEN_PERMANENT_TASK_TOGGLE_ACTIVE("LoopTaskPermanent must NEVER toggle its active field"),
     FORBIDDEN_PERMANENT_TASK_TOGGLE_NREPS("LoopTaskPermanent must NEVER toggle its nReps field"),
     BAD_TASK_INTERVAL_TOO_SHORT("LoopTask interval must be at least = Config.DELAY_INSTANT_RUN_ONCE"),
+    FORBIDDEN_TASK_TYPE_FOR_INSTANT_PERMANENT("instantRunPermanentTask only accepts LoopTaskPermanent"),
     FORBIDDEN_TASK_TYPE_FOR_ENABLE_UNLIMITED("enableTaskRepsUnlimited only accepts LoopTaskRepsUnlimited"),
     FORBIDDEN_TASK_TYPE_FOR_ENABLE_LIMITED("enableTaskRepsLimited only accepts LoopTaskRepsLimited"),
     FORBIDDEN_TASK_TYPE_FOR_ENABLE_SINGLERUN("enableTaskRepsSingleRun only accepts LoopTaskSinglerun"),
@@ -31,6 +34,7 @@ public enum EProdException implements IException {
     LOOP_TASK_NREPS_NOT_NULL ("This task has nReps!=null - cannot set nReps=null from TaskEnableParams"),
     LOOP_TASK_NREPS_SINGLE ("LoopTaskSingeRun - can only set nReps=1 or nReps=0"),
     RUN_SETTER_NOT_FOUND ("Could not find ILoopTaskSuccessChecker for runSetter role in provide array."),
+    LOOP_TASK_RUNSETTER_OR_FAILINTERVAL_NULL ("LoopTask must either have both or none of: nextRunSetter and failInterval"),
 
     NOT_IMPLEMENTED_METHOD ("Method not implemented yet"),
     PACKET_TYPE_UNKNOWN("Packet type unknown"),
@@ -41,7 +45,7 @@ public enum EProdException implements IException {
     PACKET_STRING_NO_PAYLOAD("No payload in packet string"),
     UNKNOWN_PERMISSION_REQUIREMENT ("Permission is not supported by the app - should it? be"),
 
-    // TODO remove all redundant values - but only after full implementation of self-restart-service
+    // TODO 9: remove all redundant values - but only after full implementation of self-restart-service
     SERVICE_MULTI_INSTANCES("MULTIPLE INSTANCES OF SERVICE FOUND"),
     INTENT_WITH_NO_EXTRAS("INTENT HAS NO EXTRAS"),
     SERVICE_HAS_NOT_STARTED("Service has not started"),

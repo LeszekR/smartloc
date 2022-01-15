@@ -1,7 +1,9 @@
 package smartloc.truckphone.main.controller.main;
 
 import android.Manifest;
+import android.annotation.SuppressLint;
 import android.content.Context;
+import android.content.pm.PackageManager;
 import android.location.LocationManager;
 import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
@@ -22,6 +24,7 @@ import java.util.List;
 
 import javax.inject.Singleton;
 
+import androidx.core.app.ActivityCompat;
 import androidx.fragment.app.FragmentActivity;
 import lombok.Setter;
 import smartloc.truckphone.exceptions.EProdException;
@@ -34,8 +37,9 @@ import smartloc.truckphone.features.orders.model.Order;
 import smartloc.truckphone.features.orders.model.OrdersStorage;
 import smartloc.truckphone.features.orders.view.ActvOrderCurrent;
 import smartloc.truckphone.features.orders.view.ActvOrdersAll;
+import smartloc.truckphone.features.tracking.controller.ILocationManagerWrapper;
 import smartloc.truckphone.features.tracking.model.LocStorage;
-import smartloc.truckphone.globals.components.problemList.ProblemArr;
+import smartloc.truckphone.globals.components.model.ProblemArr;
 import smartloc.truckphone.globals.configuration.Config;
 import smartloc.truckphone.globals.utils.UtilsTime;
 import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
@@ -48,7 +52,8 @@ import smartloc.truckphone.main.view.ActvMain;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.ESendNowMode;
 import smartloc.truckphone.netGsmComm.model.SendStorage;
 import smartloc.truckphone.netGsmComm.model.packet.PacketToServer;
-import smartloc.truckphone.utils.debugTools.DebugSettings;
+import smartloc.truckphone.testTools.DebugSettings;
+import smartloc.truckphone.testTools.MyLog;
 
 import static smartloc.truckphone.globals.components.taskRunner.TaskRunnerStorage.makeStorageId_interval;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.FIREBASE_MISSING;
@@ -57,8 +62,8 @@ import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EPro
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.GPS_OFF;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.HTTP_CONN_TIMEOUT;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.HTTP_SERV_NOT_FOUND;
+import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.NETWORK_LONG_OFF;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.NETWORK_OFF;
-import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.ORDER_ON_TRACKING_OFF;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.PASSWORD_MISSING;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.PERMISSIONS_ANY_OFF;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.PERMISSION_CAMERA_OFF;
@@ -74,7 +79,6 @@ import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EPro
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.SERV_PASSWORD_REJECT;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.SERV_PHONE_UNKNOWN_TO_SERVER;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.SIGNAL_LOST;
-import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.SWITCH_TO_GPS;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.TRACKING_OFF;
 import static smartloc.truckphone.info.infoForPhoneUser.model.EServerStatus.HTTP_OK;
 import static smartloc.truckphone.info.infoForPhoneUser.model.EServerStatus.OUT;
@@ -85,15 +89,17 @@ import static smartloc.truckphone.main.controller.requirements.EServerErr.ERR_HT
 import static smartloc.truckphone.main.controller.requirements.EServerErr.ERR_SERV_ACTIV_WINDOW_EXPIRED;
 import static smartloc.truckphone.main.controller.requirements.EServerErr.ERR_SERV_PASSWORD_REJECT;
 import static smartloc.truckphone.main.controller.requirements.EServerErr.ERR_SERV_PHONE_UNKNOWN;
+import static smartloc.truckphone.main.controller.requirements.Permissions.PHONE_NO_PERMISSIONS_ARR;
 import static smartloc.truckphone.netGsmComm.model.packet.EPacketToServer.POSITION_REPORT;
+import static smartloc.truckphone.testTools.MyLog.cleanName;
 
 
 @Singleton
 public class AppState {
 
-    private final String TAG = getClass().getSimpleName();
+    private final String TAG = getClass().getSimpleName() + "@" + this.hashCode();
 
-    private final LocationManager locationManager;
+    private final ILocationManagerWrapper locationManager;
     private final TelephonyManager telephonyManager;
     private final WifiManager wifiManager;
     private final ConnectivityManager connectivityManager;
@@ -123,7 +129,7 @@ public class AppState {
 //    @Inject
     public AppState(
             @NotNull TelephonyManager telephonyManager,
-            @NotNull LocationManager locationManager,
+            @NotNull ILocationManagerWrapper locationManager,
             @NotNull WifiManager wifiManager,
             @NotNull ConnectivityManager connectivityManager,
             @NotNull GoogleApiAvailability googleApiAvailability,
@@ -167,22 +173,41 @@ public class AppState {
 
         this.debugSettings = debugSettings;
 
-        REQUIREMENTS_SERVER_ALL = makeReqsServerAll();
+        REQUIREMENTS_SERVER_ALL = joinReqsArrays(
+                REQUIREMENTS_SERVER_COMMON,
+                REQUIREMENTS_SERVER_HTTP,
+                REQUIREMENTS_SERVER_SMS);
+
+        REQUIREMENTS_REMINDERS = joinReqsArrays(
+                REQUIREMENTS_SERVER_ALL,
+                REQUIREMENTS_TRACKING_ANY,
+                REQUIREMENTS_TRACKING_GPS,
+                REQUIREMENTS_TRACKING_NET,
+                REQUIREMENTS_SENDING);
+
+        REQUIREMENTS_TRACKING_GPS_ALL = joinReqsArrays(
+                REQUIREMENTS_TRACKING_ANY,
+                REQUIREMENTS_TRACKING_GPS);
+
+        REQUIREMENTS_TRACKING_NET_ALL = joinReqsArrays(
+                REQUIREMENTS_TRACKING_ANY,
+                REQUIREMENTS_TRACKING_NET);
     }
 
-    private EProblem[] makeReqsServerAll() {
+    private EProblem[] joinReqsArrays(@NotNull EProblem[]... problemCheckLists) {
         ProblemArr requirements = new ProblemArr();
-        requirements.addAll(Arrays.asList(REQUIREMENTS_SERVER_COMMON));
-        requirements.addAll(Arrays.asList(REQUIREMENTS_SERVER_HTTP));
-        requirements.addAll(Arrays.asList(REQUIREMENTS_SERVER_SMS));
+        for (EProblem[] problemCheckList : problemCheckLists)
+            requirements.addAllElementsUnique(Arrays.asList(problemCheckList));
+
         EProblem[] problemArray = new EProblem[requirements.size()];
         for (int i = 0; i < requirements.size(); i++)
             problemArray[i] = requirements.get(i);
+
         return problemArray;
     }
 
 
-    // TODO finish when all atomic app-state methods are ready so can be used here
+    // TODO 9: finish when all atomic app-state methods are ready so can be used here
     // // (marker for Excel filter only) {
     //     ...follow sheet "app_state" here;
     //     Enum dialogType {Sender_DLG, Server_DLG, Tracking_DLG, …};
@@ -198,20 +223,18 @@ public class AppState {
      * REQUIREMENTS
      */
     // =============================================================================================
-    public ProblemArr checkRequirementsBase() {
-        ProblemArr problems = new ProblemArr();
-        problems.addAllElements(checkForTracking());
-        problems.addAllElements(checkForAuth());
-        problems.addAllElements(checkForNetwork());
-        problems.addAllElements(checkForSending());
-        problems.addAllElements(checkForServer());
-        return problems.isEmpty() ? null : problems;
+    private final EProblem[] REQUIREMENTS_REMINDERS;
+
+    @Nullable
+    public ProblemArr checkForReminders() {
+        return checkForFeature(REQUIREMENTS_REMINDERS);
     }
 
     /**
      * Check problems that block tracking
      */
     // ---------------------------------------------------------------------------------------------
+
     /**
      * Checks problems that block connection to app server over http or sms
      */
@@ -236,6 +259,7 @@ public class AppState {
     private final EProblem[] REQUIREMENTS_SERVER_HTTP = {
             PERMISSION_NET_OFF,
             NETWORK_OFF,
+//            NETWORK_LONG_OFF,
             HTTP_CONN_TIMEOUT,
             HTTP_SERV_NOT_FOUND,
             SERV_INTERNAL_ERR,
@@ -253,18 +277,42 @@ public class AppState {
     // ---------------------------------------------------------------------------------------------
     @Nullable
     public ProblemArr checkForTracking() {
-        return checkForFeature(REQUIREMENTS_TRACKING);
+        ProblemArr problemsTrackingAny = checkForFeature(REQUIREMENTS_TRACKING_ANY);
+        ProblemArr problemsTrackingGps = checkForFeature(REQUIREMENTS_TRACKING_GPS);
+        ProblemArr problemsTrackingNet = checkForFeature(REQUIREMENTS_TRACKING_NET);
+
+        ProblemArr problems = new ProblemArr().prepForProblemList();
+        problems.addAllElementsUnique(problemsTrackingAny);
+        problems.addAllElementsUnique(problemsTrackingGps);
+        problems.addAllElementsUnique(problemsTrackingNet);
+
+        return problems.isEmpty() ? null : problems;
     }
 
-    private final EProblem[] REQUIREMENTS_TRACKING = {
+    // Theese are created in constructor by combining all three following server-connect-problem arrays
+    public final EProblem[] REQUIREMENTS_TRACKING_GPS_ALL;
+    public final EProblem[] REQUIREMENTS_TRACKING_NET_ALL;
+
+    // Location Services is part of the Google Play services APK. Since it's hard to anticipate
+    // the state of the user's device, you should always check that the APK is installed before you
+    // attempt to connect to Location Services.
+    // https://docs.huihoo.com/android/4.4/training/location/retrieve-current.html
+    private final EProblem[] REQUIREMENTS_TRACKING_ANY = {
             PERMISSION_LOC_OFF,
             RODO_DENIED,
-            NETWORK_OFF,
-            SIGNAL_LOST,
-            ORDER_ON_TRACKING_OFF,
             TRACKING_OFF,
-            GPS_OFF,
-            SWITCH_TO_GPS
+            GOOGLE_MISSING,
+            GOOGLE_OFF
+//            ORDER_ON_TRACKING_OFF,
+//            SWITCH_TO_GPS
+    };
+    private final EProblem[] REQUIREMENTS_TRACKING_GPS = {
+            GPS_OFF
+    };
+    private final EProblem[] REQUIREMENTS_TRACKING_NET = {
+            PERMISSION_NET_OFF,
+            NETWORK_OFF,
+            SIGNAL_LOST
     };
 
 
@@ -283,7 +331,7 @@ public class AppState {
             RODO_DENIED,
             PHONE_MISSING,
             PASSWORD_MISSING,
-            NETWORK_OFF,
+            NETWORK_LONG_OFF,
             SIGNAL_LOST
     };
 
@@ -299,11 +347,43 @@ public class AppState {
 
     private final EProblem[] REQUIREMENTS_AUTH = {
             PERMISSION_NET_OFF,
-            NETWORK_OFF,
+            NETWORK_LONG_OFF,
             SIGNAL_LOST,
             GOOGLE_MISSING,
             GOOGLE_OFF
     };
+
+
+    /**
+     * Checks problems that prevent saving files - necessary to save pic received in a message
+     */
+    // ---------------------------------------------------------------------------------------------
+    // TODO 9: test checkForNetwork
+    @Nullable
+    public ProblemArr checkForNetwork() {
+        return checkForFeature(REQUIREMENTS_NETWORK);
+    }
+
+    private final EProblem[] REQUIREMENTS_NETWORK = {
+            PERMISSION_NET_OFF,
+            NETWORK_LONG_OFF,
+            SIGNAL_LOST
+    };
+
+
+//    /**
+//     * Checks problems that signal incoming messages
+//     */
+//    // ---------------------------------------------------------------------------------------------
+//    @Nullable
+//    public ProblemArr checkForMsgOrder() {
+//        return checkForFeature(REQUIREMENTS_MSG_ORDER);
+//    }
+//
+//    private final EProblem[] REQUIREMENTS_MSG_ORDER = {
+//            MSG_NEW,
+//            ORDER_NEW
+//    };
 
 
     /**
@@ -337,23 +417,6 @@ public class AppState {
 
 
     /**
-     * Checks problems that prevent saving files - necessary to save pic received in a message
-     */
-    // ---------------------------------------------------------------------------------------------
-    // TODO test checkForNetwork
-    @Nullable
-    public ProblemArr checkForNetwork() {
-        return checkForFeature(REQUIREMENTS_NETWORK);
-    }
-
-    private final EProblem[] REQUIREMENTS_NETWORK = {
-            PERMISSION_NET_OFF,
-            NETWORK_OFF,
-            SIGNAL_LOST
-    };
-
-
-    /**
      * REQUIREMENTS - PRIVATE TOOLS
      */
     // =============================================================================================
@@ -378,7 +441,7 @@ public class AppState {
 
             // MESSAGE EVENT
             // =====================================================================================
-            case MSG_NEW:
+            case MESSAGE_NEW:
                 return hasNewMsg();
 
 
@@ -444,6 +507,9 @@ public class AppState {
             case NETWORK_OFF:
                 return !isNetAvailable();
 
+            case NETWORK_LONG_OFF:
+                return !isNetAvailable() && reqsStorage.getTimeServerLost() > config.SERVER_LOST_LONG_MS;
+
             case SERVER_OUT:
                 return reqsStorage.getTimeServerLost() != null;
 
@@ -481,7 +547,7 @@ public class AppState {
                 return !isGpsOn();
 
             case SWITCH_TO_GPS:
-                // TODO verify whether this case is correct - check with blueprint while implementing
+                // TODO 9: verify whether this case is correct - check with blueprint while implementing
                 return isTrackingOn() && !isGpsOn();
 
 
@@ -503,40 +569,10 @@ public class AppState {
 
 
     /**
-     * SHOULD SHOW DIALOG
-     */
-    // =============================================================================================
-    public boolean shouldShowDialog(Enum<?> dialogType, boolean currState, boolean forceShow) {
-        //     if currState = true
-        //         dialogStates [dialogType] = true;
-        //     showFragment = false;
-        //     else if oldState = true
-        //         dialogStates [dialogType] = false;
-        //     showFragment = true;
-        //     if showFragment = true || forceShow
-        //         showFragment = false;
-        //     return true;
-        //     return false;
-        throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
-    }
-
-
-    /**
-     * FIREBASE AUTHENTICATION STATUS
-     */
-    // =============================================================================================
-    public boolean isAuthStatusShowing() {
-        //     … is dialog dlgInfoAuthStatus visible;
-        throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
-    }
-
-
-    /**
      * SERVER STATUS
      */
     // =============================================================================================
     public boolean isServerLongOut() {
-        //     return STORAGE.getTimeServerLost > Config.SERVER_LOST_LONG_MS;
         final Long timeServerLost = reqsStorage.getTimeServerLost();
 
         if (timeServerLost == null)
@@ -546,10 +582,9 @@ public class AppState {
     }
 
     public EServerStatus getServerStatus() {
-        return defServerStatus(checkForServer());
-    }
-
-    private EServerStatus defServerStatus(ProblemArr problemArr) {
+        ProblemArr problemArr = checkForServer();
+        if (problemArr == null || problemArr.isEmpty())
+            return HTTP_OK;
         if (problemArr.containsAny(REQUIREMENTS_SERVER_COMMON))
             return OUT;
         else if (problemArr.containsNone(REQUIREMENTS_SERVER_HTTP))
@@ -590,22 +625,12 @@ public class AppState {
     }
 
     public boolean isCurrentOrderVisible(int id) {
-        // TODO add check for id of the visible order - for now only temporarily it is NOT checked
+        // TODO 9: add check for id of the visible order - for now only temporarily it is NOT checked
         return visibilityChecker.isActivityVisible(ActvOrderCurrent.class);
     }
 
     public boolean isWholeOrdVisible() {
         // … say whether the whole order fits on the screen (no part is invisible);
-        throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
-    }
-
-    public boolean hasStatusIcon(int type) {
-        //     … return ANDROID.andrHasStatusIcon (type) …;
-        throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
-    }
-
-    public boolean hasNotification(int type) {
-        //     … return ANDROID.andrHasNotification (type) …;
         throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
     }
 
@@ -615,6 +640,7 @@ public class AppState {
      */
     // =============================================================================================
     public boolean hasNewMsg() {
+        // Check in storage?
         throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
     }
 
@@ -624,6 +650,7 @@ public class AppState {
      */
     // =============================================================================================
     public boolean hasNewOrder() {
+        // Check in storage?
         throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
     }
 
@@ -670,24 +697,39 @@ public class AppState {
     }
 
     public boolean isTrackingOn() {
+        MyLog.d(TAG,"LocStorage hash: " + cleanName(locStorage));
         return locStorage.getTrackingEnabled();
     }
 
     public boolean isFastTracking() {
         return locStorage.getTimeEndFastTracking() > utilsTime.currentTimestamp()
                 || geofStorage.isGeofencClose()
-                || locStorage.isWaitingForFreshLoc();
+                || locStorage.isLocatingFreqFast();
     }
 
-    // DOMINIK ...............................
-    // TODO verify if still needed and where - refactor if not
     public boolean hasFreshLocationRequest() {
         for (PacketToServer packet : locStorage.getPacketsWaitingForPosition())
             if (packet.getEPacketToServer().equals(POSITION_REPORT))
                 return true;
         return false;
     }
-    // DOMINIK ...............................
+
+    // IS LOCATING POSSIBLE
+    // ==============================================================================================
+    public boolean isLocatingAvailableCheck() {
+        return isLocatingAvailable(checkForTracking());
+    }
+    public boolean isLocatingAvailable(@androidx.annotation.Nullable ProblemArr problems) {
+        return problems == null || isGpsLocatingAvailable(problems) || isNetLocatingAvailable(problems);
+    }
+
+    public boolean isGpsLocatingAvailable(@androidx.annotation.Nullable ProblemArr problems) {
+        return problems == null || problems.containsNone(REQUIREMENTS_TRACKING_GPS_ALL);
+    }
+
+    public boolean isNetLocatingAvailable(@androidx.annotation.Nullable ProblemArr problems) {
+        return problems == null || problems.containsNone(REQUIREMENTS_TRACKING_NET_ALL);
+    }
 
 
     /**
@@ -734,7 +776,7 @@ public class AppState {
     }
 
     // DOMINIK .................................
-    // TODO  USE IT wherever net is required (or make sure checking for roaming is NOT required or)
+    // TODO 9:  remove or USE IT wherever net is required (or make sure checking for roaming is NOT required or)
     public boolean isRoamingEnabled(final Context context) {
         try {
             if (Build.VERSION.SDK_INT < 17)
@@ -745,7 +787,7 @@ public class AppState {
         }
     }
 
-    // TODO  USE IT wherever net is required (or make sure checking for roaming is NOT required or)
+    // TODO 9:  remove or USE IT wherever net is required (or make sure checking for roaming is NOT required or)
     public boolean isNetworkConnected() {
         NetworkInfo netInfo = connectivityManager.getActiveNetworkInfo();
         return netInfo != null && netInfo.isConnected();
@@ -758,14 +800,9 @@ public class AppState {
 
 
     /**
-     * DIALOG'S REQUIREMENTS
+     * APP VISIBILITY
      */
     // =============================================================================================
-    public boolean shouldShowReminder() {
-        //     return STORAGE.getTimeForReminder != null& STORAGE.getTimeForReminder <= now();
-        throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
-    }
-
     public FragmentActivity getCurrActivity() {
         return visibilityChecker.getActivity();
     }
@@ -792,7 +829,7 @@ public class AppState {
         return permissions.isPermissionGranted(permission);
     }
 
-    // TODO test hasPermissionsAll
+    // TODO 9: test hasPermissionsAll
     public boolean hasPermissionsAll() {
         return !hasProblem(PERMISSIONS_ANY_OFF);
     }
@@ -837,6 +874,35 @@ public class AppState {
         return googleApiAvailability.isGooglePlayServicesAvailable(main) == ConnectionResult.SUCCESS;
     }
 
+    /**
+     * Reading phone No problems:
+     * - permissions.... requestPermission() is asynchronous - requires onRequestPermissionsResult()
+     * in activity to run once result is obtained - we need to do it synchronously
+     * - returned phone No contains country code - and we have no means to know how many characters
+     * of it there are - we cannot always extract it from the number
+     * Hence for now we will not use this method - it is left here for possible future employment
+     */
+    @SuppressLint("HardwareIds")
+    public String getPhoneNumber() {
+
+        // https://stackoverflow.com/questions/2480288/programmatically-obtain-the-phone-number-of-the-android-phone
+        // https://android-developers.googleblog.com/2017/10/effective-phone-number-verification.html
+
+        boolean hasPhoneNoPermissions = true;
+        final String[] permissionArr = PHONE_NO_PERMISSIONS_ARR;
+
+        for (String permission : permissionArr)
+            hasPhoneNoPermissions &= ActivityCompat.checkSelfPermission(main, permission) == PackageManager.PERMISSION_GRANTED;
+
+        if (!hasPhoneNoPermissions)
+            permissions.grantPermissions(getCurrActivity(), Arrays.asList(permissionArr));
+
+        if (!hasPhoneNoPermissions)
+            return "";
+
+        return ((TelephonyManager) main.getSystemService(Context.TELEPHONY_SERVICE)).getLine1Number();
+    }
+
     public boolean hasPhoneNo() {
         return reqsStorage.getPhoneNo() != null;
     }
@@ -863,20 +929,4 @@ public class AppState {
         long interval = mainStorage.readInterval(makeStorageId_interval(EMainTask.CHECK_REQUIREMENTS), defaultVal);
         return interval < defaultVal;
     }
-
-//
-//    //TOOLS
-//    // ============================================================================================
-//    // public static for tests
-//    public static final Comparator<EProblem> problemSorter = new Comparator<EProblem>() {
-//        @Override
-//        public int compare(EProblem a, EProblem b) {
-//            if (a.getSortOrder() == b.getSortOrder())
-//                throw new RuntimeException(
-//                        "EProblem must have unique sortOrder for every item, now it has: " +
-//                                a.name() + ": " + a.getSortOrder() + ", " + b.name() + ": " + b.getSortOrder()
-//                );
-//            return a.getSortOrder() > b.getSortOrder() ? 1 : -1;
-//        }
-//    };
 }

@@ -9,7 +9,7 @@ import lombok.Setter;
 import smartloc.truckphone.globals.utils.UtilsTime;
 import smartloc.truckphone.main.model.ReqsStorage;
 import smartloc.truckphone.R;
-import smartloc.truckphone.utils.debugTools.DebugSettings;
+import smartloc.truckphone.testTools.DebugSettings;
 
 public class DialogFrag_Problems_ServerStatus extends DialogFrag_Problems {
 
@@ -45,7 +45,7 @@ public class DialogFrag_Problems_ServerStatus extends DialogFrag_Problems {
         if (appState.isServerLongOut() || DebugSettings.SERVER_LONG_OUT > 0) {
             Long timeServerLost = reqsStorage.getTimeServerLost();
 
-            // TODO remove this after tests
+            // TODO 9: remove this after tests
             if (DebugSettings.SERVER_LONG_OUT > 0) timeServerLost = DebugSettings.SERVER_LONG_OUT;
 
             String timeElapsed = utilsTime.stringRoundDaysHrsMinutes(timeServerLost);

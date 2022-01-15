@@ -4,7 +4,7 @@ import lombok.Getter;
 
 public enum EEventReport {
 
-    // TODO create PHP functions in server to process EventReport messages from phone
+    // TODO 9: create PHP functions in server to process EventReport messages from phone
 
     APP_START("ab"),
     APP_STOP("ae"),
