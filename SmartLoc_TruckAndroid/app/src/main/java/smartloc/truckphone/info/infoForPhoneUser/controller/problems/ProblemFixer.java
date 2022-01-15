@@ -53,12 +53,6 @@ public class ProblemFixer {
     // ==============================================================================================
     public void fix(EProblem problem) {
 
-//        // By the time askFixProblems dialog appears (possibly after some waiting in Dialogs.dialogQueue)
-//        // this problem may have been fixed - so we will just skip fixing it again
-//        if (!appState.hasProblem(problem))
-//            return;
-
-
         switch (problem) {
 
             // MESSAGE EVENT
@@ -197,7 +191,6 @@ public class ProblemFixer {
 
 
     // PERMISSIONS
-
     protected void fix_PERMISSIONS_OFF() {
         throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
         //     PERMISSIONS.grantPermissions (null);
@@ -215,7 +208,6 @@ public class ProblemFixer {
 
 
     // APP PERSISTENT DATA STATE
-
     protected void fix_DATA_WIPED() {
         throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
         //     // BaseActv.onResume will open rodo and phone dialogs

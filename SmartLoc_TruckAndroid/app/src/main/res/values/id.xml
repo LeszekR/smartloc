@@ -10,6 +10,7 @@
 
     <item name="action_show_reminders" type="id" />
     <item name="action_turn_on_gps" type="id" />
+    <item name="action_switch_to_gps" type="id" />
     <item name="action_turn_on_tracking" type="id" />
     <item name="action_turn_on_network" type="id" />
 </resources>

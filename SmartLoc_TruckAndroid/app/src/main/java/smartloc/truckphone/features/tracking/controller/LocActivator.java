@@ -11,6 +11,7 @@ import com.google.android.gms.location.LocationSettingsResponse;
 import com.google.android.gms.location.SettingsClient;
 import com.google.android.gms.tasks.Task;
 
+import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Date;
@@ -24,6 +25,7 @@ import smartloc.truckphone.features.tracking.model.LocStorage;
 import smartloc.truckphone.globals.components.model.ProblemArr;
 import smartloc.truckphone.globals.configuration.Config;
 import smartloc.truckphone.globals.utils.UtilsTime;
+import smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTracking;
 import smartloc.truckphone.info.infoForPhoneUser.controller.Info;
 import smartloc.truckphone.info.infoForServer.EEventReport;
 import smartloc.truckphone.info.infoForServer.EventReport;
@@ -143,6 +145,7 @@ public class LocActivator {
         locStorage.setTrackingAutoActivateDate(null);
     }
 
+    // TU PRZERWAŁEM - set message ids for all uses of this method - possibly add some messages to string res
     /**
      * If devices GPS is off will show dialog where the user can turn it on immediately
      * <br><br>
@@ -155,7 +158,10 @@ public class LocActivator {
      * <br>https: *developers.google.com/android/reference/com/google/android/gms/location/LocationSettingsRequest.Builder
      * <br>https: *developers.google.com/android/reference/com/google/android/gms/location/LocationSettingsResult#getLocationSettingsStates()
      */
-    public void askGpsOn() {
+    public void askGpsOn(int messageFixProblemsId,
+                         @Nullable Integer messageAllFixedId,
+                         @NotNull EShowAskTracking eShowProblems) {
+
         final LocationRequest locationRequest = LocationRequest.create();
         locationRequest.setInterval(10000);
         locationRequest.setFastestInterval(5000);
@@ -171,13 +177,14 @@ public class LocActivator {
         final Task<LocationSettingsResponse> task = client.checkLocationSettings(request);
 
         // TODO 0: test this:
-        //  - toggle GPS changes color of ActvMain toggle-tracking button
         //  - with some dialog in dialogQueue the dialog is shown immediately after askGpsOn dialog
+        //  - toggle GPS changes color of ActvMain toggle-tracking button
         task.addOnSuccessListener(
                 actvMain,
                 locationSettingsResponse -> {
-                    info.updateButtonTracking();
-                    showToast(actvMain, actvMain.getString(R.string.toast_gps_on));
+//                    info.updateButtonTracking();
+                    ProblemArr problems = appState.checkForTracking();
+                    info.askTrackingUpdateStatus(messageFixProblemsId, messageAllFixedId, problems, eShowProblems);
                 });
 
         task.addOnFailureListener(actvMain, e -> {

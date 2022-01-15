@@ -453,7 +453,6 @@ public class LocTracker_StartStopSpeed_Test extends InstrTestBase_LocTracker {
         verify(schedulerMailboxSpy, atMost(nFastPositions + 1)).savePosition(any(Position.class));
         reset(schedulerMailboxSpy);
         // ..........
-        // TU PRZERWAŁEM - test fails
         verify(mainLoopSpy, times(1)).slowDownTracking();
         // ..........
         assertFalse(taskMainSlowDownTracking.isActive());

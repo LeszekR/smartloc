@@ -103,6 +103,9 @@ public class ActvMain extends BaseActivity {
         else if (isIntentAction(R.id.action_turn_on_gps))
             locActivator.askGpsOn();
 
+        else if (isIntentAction(R.id.action_switch_to_gps))
+            locActivator.askGpsOn();
+
         else if (isIntentAction(R.id.action_turn_on_tracking))
             info.askLocTrackerStart();
 

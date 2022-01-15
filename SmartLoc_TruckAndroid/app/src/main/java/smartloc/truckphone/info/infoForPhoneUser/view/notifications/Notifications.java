@@ -347,7 +347,7 @@ public class Notifications {
                 R.id.notif_ask_switch_to_gps,
                 ActvMain.class,
                 EProblem.GPS_OFF,
-                R.id.action_turn_on_gps);
+                R.id.action_switch_to_gps);
     }
 
     public void cancelAskSwitchToGps() {

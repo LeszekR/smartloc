@@ -94,8 +94,6 @@ public class LocTracker_OtherMethods_Test extends UnitTestBase_LocTracker {
 
         actualProblems = locTrackerSpy.checkProblems();
 
-        // TU PRZERWAŁEM - fix the test
-
         assertEquals(expectedProblems, actualProblems);
         verify(infoMock, never()).askTrackingUpdateStatus(anyInt(), anyInt(), any(), any());
 
