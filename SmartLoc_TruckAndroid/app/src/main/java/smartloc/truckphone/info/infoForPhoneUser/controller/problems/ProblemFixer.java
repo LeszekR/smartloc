@@ -294,16 +294,16 @@ public class ProblemFixer {
     }
 
     protected void fix_GPS_OFF() {
-        locActivator.askGpsOn();
+        locActivator.askGpsOnNoDialog();
     }
 
     protected void fix_SWITCH_TO_GPS() {
-        locActivator.askGpsOn();
+        locActivator.askGpsOnNoDialog();
     }
 
     protected void fix_NETWORK_OFF() {
 //        throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
-             util.openPhoneSettings (EPhoneSettings.MOBILE_DATA);
+        util.openPhoneSettings(EPhoneSettings.MOBILE_DATA);
     }
 
 

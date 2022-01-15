@@ -39,6 +39,7 @@ import static android.app.Activity.RESULT_OK;
 import static smartloc.truckphone.globals.utils.UtilStatic.showToast;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTracking.DIALOG_IF_HAS_PROBLEMS;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTracking.DIALOG_IF_HAS_PROBLEMS_EXCEPT_TRACKING_OFF;
+import static smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTracking.DIALOG_NEVER;
 
 /**
  * Starts and stops tracking locations and updates TrackingButton accordingly.
@@ -112,7 +113,7 @@ public class LocActivator {
 
         info.askTrackingUpdateStatus(
                 R.string.dialog_enable_tracking_locactivator_disable,
-                R.string.dialog_enable_tracking_all_fixed,
+                R.string.dialog_enable_tracking_will_work_when_starts,
                 appState.checkForTracking(),
                 DIALOG_IF_HAS_PROBLEMS_EXCEPT_TRACKING_OFF);
     }
@@ -145,7 +146,12 @@ public class LocActivator {
         locStorage.setTrackingAutoActivateDate(null);
     }
 
-    // TU PRZERWAŁEM - set message ids for all uses of this method - possibly add some messages to string res
+    // TU PRZERWAŁEM
+    // TODO 0: plan tests for all cases - check:
+    //  - dialogs show when needed
+    //  - with correct messages
+    //  - dialogs show only once
+
     /**
      * If devices GPS is off will show dialog where the user can turn it on immediately
      * <br><br>
@@ -158,6 +164,10 @@ public class LocActivator {
      * <br>https: *developers.google.com/android/reference/com/google/android/gms/location/LocationSettingsRequest.Builder
      * <br>https: *developers.google.com/android/reference/com/google/android/gms/location/LocationSettingsResult#getLocationSettingsStates()
      */
+    public void askGpsOnNoDialog() {
+        askGpsOn(0, null, DIALOG_NEVER);
+    }
+
     public void askGpsOn(int messageFixProblemsId,
                          @Nullable Integer messageAllFixedId,
                          @NotNull EShowAskTracking eShowProblems) {
@@ -182,7 +192,6 @@ public class LocActivator {
         task.addOnSuccessListener(
                 actvMain,
                 locationSettingsResponse -> {
-//                    info.updateButtonTracking();
                     ProblemArr problems = appState.checkForTracking();
                     info.askTrackingUpdateStatus(messageFixProblemsId, messageAllFixedId, problems, eShowProblems);
                 });

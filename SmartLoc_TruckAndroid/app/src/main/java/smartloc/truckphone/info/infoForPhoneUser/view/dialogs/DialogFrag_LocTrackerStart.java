@@ -49,7 +49,8 @@ public class DialogFrag_LocTrackerStart extends DialogFragBaseLocTracker {
 
     private void butStartNowOnClick() {
         if (!appState.isGpsOn())
-            locActivator.askGpsOn();
+            // if has problems the dialog will be shown below in enableTracking(null)
+            locActivator.askGpsOnNoDialog();
 
         locActivator.disableAutoActivation();
         locActivator.enableTracking(null);

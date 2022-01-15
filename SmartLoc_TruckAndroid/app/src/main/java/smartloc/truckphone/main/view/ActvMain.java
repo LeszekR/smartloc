@@ -32,6 +32,8 @@ import smartloc.truckphone.testTools.ActvDebug;
 import smartloc.truckphone.testTools.DebugSettings;
 import smartloc.truckphone.testTools.MyLog;
 
+import static smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTracking.DIALOG_IF_HAS_PROBLEMS;
+
 
 public class ActvMain extends BaseActivity {
 
@@ -101,10 +103,16 @@ public class ActvMain extends BaseActivity {
             info.actionNotifShowReminder();
 
         else if (isIntentAction(R.id.action_turn_on_gps))
-            locActivator.askGpsOn();
+            locActivator.askGpsOn(
+                    R.string.dialog_enable_tracking_loctracker,
+                    R.string.dialog_enable_tracking_all_fixed,
+                    DIALOG_IF_HAS_PROBLEMS);
 
         else if (isIntentAction(R.id.action_switch_to_gps))
-            locActivator.askGpsOn();
+            locActivator.askGpsOn(
+                    R.string.dialog_enable_tracking_gps,
+                    R.string.dialog_enable_tracking_gps_on,
+                    DIALOG_IF_HAS_PROBLEMS);
 
         else if (isIntentAction(R.id.action_turn_on_tracking))
             info.askLocTrackerStart();
