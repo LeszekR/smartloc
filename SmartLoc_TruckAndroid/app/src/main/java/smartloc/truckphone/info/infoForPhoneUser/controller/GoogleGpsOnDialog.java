@@ -1,0 +1,125 @@
+package smartloc.truckphone.info.infoForPhoneUser.controller;
+
+import android.content.Context;
+import android.content.IntentSender;
+
+import com.google.android.gms.common.api.ResolvableApiException;
+import com.google.android.gms.location.LocationRequest;
+import com.google.android.gms.location.LocationServices;
+import com.google.android.gms.location.LocationSettingsRequest;
+import com.google.android.gms.location.LocationSettingsResponse;
+import com.google.android.gms.location.SettingsClient;
+import com.google.android.gms.tasks.Task;
+
+import org.jetbrains.annotations.NotNull;
+
+import javax.inject.Inject;
+import javax.inject.Singleton;
+
+import lombok.Setter;
+import smartloc.truckphone.R;
+import smartloc.truckphone.main.controller.main.AppState;
+import smartloc.truckphone.main.controller.main.VisibilityChecker;
+
+import static android.app.Activity.RESULT_CANCELED;
+import static android.app.Activity.RESULT_OK;
+import static smartloc.truckphone.globals.utils.UtilStatic.showToast;
+
+/**
+ * If devices GPS is off will show dialog where the user can turn it on immediately
+ * <br><br>
+ * Sources:
+ * <br>https: *stackoverflow.com/questions/4721449/how-can-i-enable-or-disable-the-gps-programmatically-on-android
+ * <br>https: *www.youtube.com/watch?v=iz0mnhhcthg
+ * <br>https: *developers.google.com/android/reference/com/google/android/gms/location/LocationRequest
+ * <br>https: *stackoverflow.com/questions/31235564/locationsettingsrequest-dialog-to-enable-gps-onactivityresult-skipped
+ * <br>https: *developers.google.com/android/reference/com/google/android/gms/location/SettingsApi
+ * <br>https: *developers.google.com/android/reference/com/google/android/gms/location/LocationSettingsRequest.Builder
+ * <br>https: *developers.google.com/android/reference/com/google/android/gms/location/LocationSettingsResult#getLocationSettingsStates()
+ */
+@Singleton
+public class GoogleGpsOnDialog {
+
+    public static final int REQUEST_CODE_ASK_GPS = 999;
+
+    private final AppState appState;
+    private final VisibilityChecker visibilityChecker;
+
+    @Setter private Info info;
+
+    private int messageFixProblemsId;
+    private int messageAllFixedId;
+    private EShowAskTracking eShowProblems;
+
+    @Inject
+    public GoogleGpsOnDialog(
+            @NotNull AppState appState,
+            @NotNull VisibilityChecker visibilityChecker) {
+
+        this.appState = appState;
+        this.visibilityChecker = visibilityChecker;
+    }
+
+
+    public void googleAskGpsOn(int messageFixProblemsId,
+                               int messageAllFixedId,
+                               @NotNull EShowAskTracking eShowProblems) {
+
+        this.messageFixProblemsId = messageFixProblemsId;
+        this.messageAllFixedId = messageAllFixedId;
+        this.eShowProblems = eShowProblems;
+
+        final LocationRequest locationRequest = LocationRequest.create();
+        locationRequest.setInterval(10000);
+        locationRequest.setFastestInterval(5000);
+        locationRequest.setPriority(LocationRequest.PRIORITY_HIGH_ACCURACY);
+
+        final SettingsClient client = LocationServices.getSettingsClient(visibilityChecker.getActivity());
+//        final SettingsClient client = LocationServices.getSettingsClient(actvMain);
+
+        final LocationSettingsRequest request = new LocationSettingsRequest.Builder()
+                .addLocationRequest(locationRequest)
+                .setAlwaysShow(true)
+                .build();
+
+        final Task<LocationSettingsResponse> task = client.checkLocationSettings(request);
+
+        // TODO 0: test this:
+        //  - with some dialog in dialogQueue the dialog is shown immediately after googleAskGpsOn dialog
+        //  - toggle GPS changes color of ActvMain toggle-tracking button
+        task.addOnSuccessListener(
+                visibilityChecker.getActivity(),
+                locationSettingsResponse -> showTrackingStatus()
+        );
+
+        task.addOnFailureListener(visibilityChecker.getActivity(), e -> {
+            showTrackingStatus();
+            if (e instanceof ResolvableApiException) {
+                // GPS is off, but this can be fixed by showing the user a dialog.
+                try {
+                    // Show the dialog by calling startResolutionForResult() and check the result
+                    // in BaseActivity.onActivityResult().
+                    ((ResolvableApiException) e).startResolutionForResult(visibilityChecker.getActivity(), REQUEST_CODE_ASK_GPS);
+                } catch (IntentSender.SendIntentException sendEx) {
+                    // Ignore the error.
+                }
+            }
+        });
+    }
+
+    public void onGpsRequestResult(@NotNull Context context, int resultCode) {
+        showTrackingStatus();
+        if (resultCode == RESULT_OK)
+            showToast(context, R.string.toast_gps_on);
+        else if (resultCode == RESULT_CANCELED)
+            showToast(context, R.string.toast_gps_refused);
+    }
+
+    private void showTrackingStatus() {
+        info.askTrackingUpdateStatus(
+                messageFixProblemsId,
+                messageAllFixedId,
+                appState.checkForTracking(),
+                eShowProblems);
+    }
+}

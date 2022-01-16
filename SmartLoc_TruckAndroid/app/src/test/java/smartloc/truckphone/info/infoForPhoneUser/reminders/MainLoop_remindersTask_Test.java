@@ -88,7 +88,7 @@ public class MainLoop_remindersTask_Test {
         remindersSpy = spy(new Reminders(appStateMock, dialogsSpy, reqsStorage));
         notificationsSpy = spy(new Notifications(main));
         soundSpy = spy(new Sound(main));
-        infoSpy = spy(new Info(appStateMock, dialogsSpy, notificationsSpy, remindersSpy, soundSpy, util));
+        infoSpy = spy(new Info(appStateMock, dialogsSpy, googleGpsOnDialog, notificationsSpy, remindersSpy, soundSpy, util));
         mainLoopSpy = spy(new UnitTestMainLoop(config, utilsTimeMock, appStateMock, mainStorage,
                 mainLoopEngineMock, locTrackerMock, locActivatorMock, infoSpy, remindersSpy,
                 waitingRoomMock, senderMock, util));

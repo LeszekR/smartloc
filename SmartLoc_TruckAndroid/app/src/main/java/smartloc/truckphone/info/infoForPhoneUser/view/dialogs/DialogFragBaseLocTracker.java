@@ -6,8 +6,9 @@ import android.widget.NumberPicker;
 
 import org.jetbrains.annotations.NotNull;
 
-import smartloc.truckphone.features.tracking.controller.LocActivator;
 import smartloc.truckphone.R;
+import smartloc.truckphone.features.tracking.controller.LocActivator;
+import smartloc.truckphone.info.infoForPhoneUser.controller.Info;
 
 public abstract class DialogFragBaseLocTracker extends DialogFragBase {
 
@@ -18,6 +19,7 @@ public abstract class DialogFragBaseLocTracker extends DialogFragBase {
      */
     abstract protected DialogParams finishDialogParams(DialogParams.DialogParamsBuilder builder);
 
+    protected Info info;
     protected LocActivator locActivator;
     protected int layoutId;
 
@@ -31,6 +33,7 @@ public abstract class DialogFragBaseLocTracker extends DialogFragBase {
 
 
     protected DialogFragBaseLocTracker() {
+        info = main.appGraph.info();
         locActivator = main.appGraph.locActivator();
     }
 

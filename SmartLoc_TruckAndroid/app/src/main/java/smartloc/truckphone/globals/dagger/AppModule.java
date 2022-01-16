@@ -31,6 +31,7 @@ import smartloc.truckphone.features.tracking.model.PositionFactory;
 import smartloc.truckphone.globals.configuration.Config;
 import smartloc.truckphone.globals.utils.Util;
 import smartloc.truckphone.globals.utils.UtilsTime;
+import smartloc.truckphone.info.infoForPhoneUser.controller.GoogleGpsOnDialog;
 import smartloc.truckphone.info.infoForPhoneUser.controller.Info;
 import smartloc.truckphone.info.infoForPhoneUser.controller.Reminders;
 import smartloc.truckphone.info.infoForPhoneUser.controller.problems.ProblemFixer;
@@ -279,11 +280,12 @@ public class AppModule {
     public Info provideInfo(
             @NotNull AppState appState,
             @NotNull Dialogs dialogs,
+            @NotNull GoogleGpsOnDialog googleGpsOnDialog,
             @NotNull Notifications notifications,
             @NotNull Reminders reminders,
             @NotNull Sound sound,
             @NotNull Util util) {
-        return new Info(appState, dialogs, notifications, reminders, sound, util);
+        return new Info(appState, dialogs, googleGpsOnDialog, notifications, reminders, sound, util);
     }
 
     @Singleton

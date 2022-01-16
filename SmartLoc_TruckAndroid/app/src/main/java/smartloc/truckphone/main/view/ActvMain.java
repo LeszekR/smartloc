@@ -103,13 +103,13 @@ public class ActvMain extends BaseActivity {
             info.actionNotifShowReminder();
 
         else if (isIntentAction(R.id.action_turn_on_gps))
-            locActivator.askGpsOn(
+            info.askGpsOn(
                     R.string.dialog_enable_tracking_loctracker,
                     R.string.dialog_enable_tracking_all_fixed,
                     DIALOG_IF_HAS_PROBLEMS);
 
         else if (isIntentAction(R.id.action_switch_to_gps))
-            locActivator.askGpsOn(
+            info.askGpsOn(
                     R.string.dialog_enable_tracking_gps,
                     R.string.dialog_enable_tracking_gps_on,
                     DIALOG_IF_HAS_PROBLEMS);
@@ -125,15 +125,6 @@ public class ActvMain extends BaseActivity {
 
     private boolean isIntentAction(int actionId) {
         return intent.getIntExtra(String.valueOf(actionId), -1) > 0;
-    }
-
-    /**
-     * Part of solution showing "enable GPS" Google dialog to the user
-     */
-    @Override
-    protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
-        super.onActivityResult(requestCode, resultCode, data);
-        locActivator.onGpsRequestResult(requestCode, resultCode, data);
     }
 
     // LANGUAGE BUTTONS ONCLICK

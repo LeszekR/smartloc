@@ -197,7 +197,7 @@ public class LocTracker_ReleaseWaitingPackets_Test extends InstrTestBase_LocTrac
         // .......
         joinWaitingThread(waitingThread_B);
         // .......
-        locActivatorSpy.disableTracking();
+        locActivatorSpy.disableTracking(true);
 
 
         // THEN
@@ -282,7 +282,7 @@ public class LocTracker_ReleaseWaitingPackets_Test extends InstrTestBase_LocTrac
         // .......
         joinWaitingThread(waitingThread_B);
         // .......
-        locActivatorSpy.disableTracking();
+        locActivatorSpy.disableTracking(true);
         // .......
         assertNotNull(locReceiverSpy.getLastGoodLocation());
 

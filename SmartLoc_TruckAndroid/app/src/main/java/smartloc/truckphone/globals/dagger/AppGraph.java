@@ -27,6 +27,7 @@ import smartloc.truckphone.globals.configuration.Config;
 import smartloc.truckphone.globals.utils.GlobalJavascriptInterface;
 import smartloc.truckphone.globals.utils.Util;
 import smartloc.truckphone.globals.utils.UtilsTime;
+import smartloc.truckphone.info.infoForPhoneUser.controller.GoogleGpsOnDialog;
 import smartloc.truckphone.info.infoForPhoneUser.controller.Info;
 import smartloc.truckphone.info.infoForPhoneUser.controller.Reminders;
 import smartloc.truckphone.info.infoForPhoneUser.controller.problems.ProblemFixer;
@@ -94,6 +95,7 @@ public interface AppGraph {
 
     Info info();
     Dialogs dialogs();
+    GoogleGpsOnDialog googleGpsOnDialog();
     Reminders reminders();
     Notifications notifications();
     Sound sound();

@@ -14,9 +14,12 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.app.ActivityCompat;
 import smartloc.truckphone.globals.configuration.Config;
 import smartloc.truckphone.globals.configuration.StringConstants;
+import smartloc.truckphone.globals.utils.Util;
+import smartloc.truckphone.info.infoForPhoneUser.controller.GoogleGpsOnDialog;
 import smartloc.truckphone.main.controller.main.Main;
 import smartloc.truckphone.main.model.ReqsStorage;
-import smartloc.truckphone.globals.utils.Util;
+
+import static smartloc.truckphone.info.infoForPhoneUser.controller.GoogleGpsOnDialog.REQUEST_CODE_ASK_GPS;
 
 
 public abstract class BaseActivity
@@ -26,6 +29,7 @@ public abstract class BaseActivity
     @Inject protected Config config;
     @Inject protected Main main;
     @Inject protected Util util;
+    @Inject protected GoogleGpsOnDialog googleGpsOnDialog;
     @Inject protected ReqsStorage reqsStorage;
 
     @Nullable
@@ -141,7 +145,12 @@ public abstract class BaseActivity
     protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
 
-        if (requestCode == StringConstants.RODO_AGREEMENT_REQUEST_CODE) {
+        // Part of solution showing "enable GPS" Google dialog to the user
+        if (requestCode == REQUEST_CODE_ASK_GPS)
+            googleGpsOnDialog.onGpsRequestResult(this, resultCode);
+
+        // TODO 1: replace with new solution - observe exitWithLocationSave etc
+        else if (requestCode == StringConstants.RODO_AGREEMENT_REQUEST_CODE) {
             if (data != null) {
                 boolean isRodoAccepted = data.getBooleanExtra(StringConstants.RODO_RESPONSE, false);
                 reqsStorage.setRodoAccepted(isRodoAccepted);
@@ -157,7 +166,6 @@ public abstract class BaseActivity
             }
         }
     }
-
 
     // PUBLIC
     //==============================================================================================

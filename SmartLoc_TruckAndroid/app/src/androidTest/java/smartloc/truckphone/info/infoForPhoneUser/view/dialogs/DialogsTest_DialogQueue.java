@@ -259,7 +259,7 @@ public class DialogsTest_DialogQueue extends InstrTestBase {
         viewWithTextId(R.string.dialog_problems_server_ok).check(doesNotExist());
     }
 
-    @Test  // TODO 1: fix test
+    @Test  // TODO 0: fix test
     public void whenOneProblemFound__showsTheProblem__andWhenProblemFixed__shows_noProblemsVersion_immediately() {
         appStateSpy.prepProblems(makeProblemArr(
                 NETWORK_LONG_OFF

@@ -4,6 +4,7 @@ import org.jetbrains.annotations.Nullable;
 
 import smartloc.truckphone.features.tracking.controller.LocActivator;
 import smartloc.truckphone.features.tracking.controller.locReceiver.LocReceiver;
+import smartloc.truckphone.info.infoForPhoneUser.controller.GoogleGpsOnDialog;
 import smartloc.truckphone.info.infoForPhoneUser.controller.Info;
 import smartloc.truckphone.info.infoForPhoneUser.controller.Reminders;
 import smartloc.truckphone.toolsForUnitTests.unitTestImplementations.unitTestOverrideClasses.UnitTestLocTracker;
@@ -29,7 +30,8 @@ public class UnitTestDependenciesSetter {
             @Nullable UnitTestMainLoopEngine mainLoopEngine,
             @Nullable LocActivator locActivator,
             @Nullable Info info,
-            @Nullable Reminders reminders) {
+            @Nullable Reminders reminders,
+            @Nullable GoogleGpsOnDialog googleGpsOnDialog) {
 
         if (locTracker != null) {
             assert mainLoop != null;
@@ -39,5 +41,8 @@ public class UnitTestDependenciesSetter {
 
         if (mainLoop != null)
             mainLoop.reCreateSpyDependencies(mainLoopEngine, locTracker, locActivator, info, reminders);
+
+        if (googleGpsOnDialog != null)
+            googleGpsOnDialog.setInfo(info);
     }
 }

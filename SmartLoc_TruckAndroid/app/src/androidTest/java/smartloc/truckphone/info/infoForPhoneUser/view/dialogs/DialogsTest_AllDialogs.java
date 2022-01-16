@@ -139,7 +139,7 @@ public class DialogsTest_AllDialogs extends InstrTestBase {
         viewWithId(R.layout.dialog_auth_progres).check(doesNotExist());
     }
 
-    @Test  // TODO 1: fix test
+    @Test  // TODO 0: fix test
     public void askReminders() {
         doNothing().when(mainLoopSpy).enableTaskRepsUnlimited(eq(EMainTask.REMINDERS), anyBoolean(), anyBoolean());
         doNothing().when(mainLoopSpy).runAllTasks(isNull());
@@ -186,7 +186,7 @@ public class DialogsTest_AllDialogs extends InstrTestBase {
         viewWithTextId(R.string.dialog_reminders_ok).check(isShowing());
     }
 
-    @Test  // TODO 1: fix test
+    @Test  // TODO 0: fix test
     public void infoServerStatus_allProblems() {
         appStateSpy.prepProblems(makeProblemArr(
                 RODO_DENIED,
@@ -227,7 +227,7 @@ public class DialogsTest_AllDialogs extends InstrTestBase {
         onView(withText(R.string.dialog_button_ok)).perform(click());
     }
 
-    @Test  // TODO 1: fix test
+    @Test  // TODO 0: fix test
     public void infoServerStatus_fewProblems() {
         appStateSpy.prepProblems(makeProblemArr(
                 SIGNAL_LOST,
@@ -262,7 +262,7 @@ public class DialogsTest_AllDialogs extends InstrTestBase {
         viewWithId(R.layout.dialog_problem_multi_fix).check(doesNotExist());
     }
 
-    @Test  // TODO 1: fix test
+    @Test  // TODO 0: fix test
     public void locTrackerStart() {
         ProblemArr problems = makeProblemArr(TRACKING_OFF);
         appStateSpy.prepProblems(problems);
@@ -359,7 +359,7 @@ public class DialogsTest_AllDialogs extends InstrTestBase {
         viewWithId(R.id.button_tracking).check(matches(matchesBackgroundColor(R.color.background_button_main_ok)));
     }
 
-    @Test  // TODO 1: fix test
+    @Test  // TODO 0: fix test
     public void locTrackerStop() {
         appStateSpy.killProblemsAll();
         doReturn(true).when(appStateSpy).isGpsOn();
@@ -412,7 +412,7 @@ public class DialogsTest_AllDialogs extends InstrTestBase {
         viewWithTextId(R.string.dialog_tracking_stop_button_stop).check(doesNotExist());
 
         // resulting method calls
-        verify(locActivatorSpy, times(1)).disableTracking();
+        verify(locActivatorSpy, times(1)).disableTracking(true);
         verify(locActivatorSpy, times(1)).activateAfter(acInt.capture(), acInt.capture(), acInt.capture());
         List<Integer> ints = acInt.getAllValues();
         int days = ints.get(0);
@@ -431,7 +431,7 @@ public class DialogsTest_AllDialogs extends InstrTestBase {
         viewWithId(R.id.button_tracking).check(matches(matchesBackgroundColor(R.color.background_button_main_alarm)));
     }
 
-    @Test  // TODO 1: fix test
+    @Test  // TODO 0: fix test
     public void askEnableTracking() {
         ProblemArr problemArr = makeProblemArr(
                 PERMISSION_LOC_OFF,

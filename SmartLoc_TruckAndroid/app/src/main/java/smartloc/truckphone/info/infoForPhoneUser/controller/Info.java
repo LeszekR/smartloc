@@ -17,6 +17,8 @@ import smartloc.truckphone.main.controller.main.AppState;
 import smartloc.truckphone.main.controller.main.mainLoop.MainLoop;
 import smartloc.truckphone.main.view.ActvMain;
 
+import static smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTracking.DIALOG_NEVER;
+
 @Singleton
 public class Info {
 
@@ -24,6 +26,7 @@ public class Info {
 
     private final AppState appState;
     private final Dialogs dialogs;
+    private final GoogleGpsOnDialog googleGpsOnDialog;
     private final Notifications notifications;
     private final Reminders reminders;
     private final Sound sound;
@@ -35,6 +38,7 @@ public class Info {
     public Info(
             @NotNull AppState appState,
             @NotNull Dialogs dialogs,
+            @NotNull GoogleGpsOnDialog googleGpsOnDialog,
             @NotNull Notifications notifications,
             @NotNull Reminders reminders,
             @NotNull Sound sound,
@@ -42,10 +46,13 @@ public class Info {
 
         this.appState = appState;
         this.dialogs = dialogs;
+        this.googleGpsOnDialog = googleGpsOnDialog;
         this.notifications = notifications;
         this.reminders = reminders;
         this.sound = sound;
         this.util = util;
+
+        googleGpsOnDialog.setInfo(this);
     }
 
     // TODO 1: replace all calls to Info with external-thread subscription to Observer
@@ -291,6 +298,7 @@ public class Info {
     //  (follow "track_status" sheet in SmartLoc_project_01.xls)
 
     // TODO 2: probably introduce "synchronized" to many methods - analyze it
+
     /**
      * Updates tracking status for the user:
      * <ul>
@@ -299,9 +307,10 @@ public class Info {
      *     <li>in some cases (depending on relation between <tt>problems</tt> and
      *     <tt>eShowProblems</tt>) shows dialog that asks the user to fix the problems</li>
      * </ul>
-     * @param problems {@link EProblem}s preventing locating
+     *
+     * @param problems      {@link EProblem}s preventing locating
      * @param eShowProblems controls when to show the ask-fix-problems dialog
-     * <br><br>
+     *                      <br><br>
      */
     public synchronized void askTrackingUpdateStatus(int messageFixProblemsId,
                                                      @Nullable Integer messageAllFixedId,
@@ -361,6 +370,16 @@ public class Info {
     public void updateButtonTracking() {
         if (appState.isMainActvVisible())
             ((ActvMain) appState.getCurrActivity()).updateButtonTracking();
+    }
+
+    public void askGpsOn(int messageFixProblemsId,
+                         int messageAllFixedId,
+                         @NotNull EShowAskTracking eShowProblems) {
+        googleGpsOnDialog.googleAskGpsOn(messageFixProblemsId, messageAllFixedId, eShowProblems);
+    }
+
+    public void askGpsOnNoDialog() {
+        googleGpsOnDialog.googleAskGpsOn(0,0, DIALOG_NEVER);
     }
 
 

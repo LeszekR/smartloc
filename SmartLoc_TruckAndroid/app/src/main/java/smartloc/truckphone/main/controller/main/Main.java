@@ -478,7 +478,7 @@ public class Main extends Application implements Application.ActivityLifecycleCa
         //  packets are not delivered then they will NOT return to packets-to-send in storage and
         //  will be lost
 
-        locActivator.disableTracking();
+        locActivator.disableTracking(false);
 
         // Clean up dialog queue and last seen dialog - they are kept in storage for the app to
         // restore them whey OS kills the app (or the user closes it from recent - what does not

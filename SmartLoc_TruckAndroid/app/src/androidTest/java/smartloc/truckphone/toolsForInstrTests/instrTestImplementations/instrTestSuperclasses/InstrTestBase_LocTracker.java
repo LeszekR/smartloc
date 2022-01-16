@@ -195,7 +195,7 @@ public class InstrTestBase_LocTracker extends InstrTestBase {
 
         new InstrTestDependenciesSetter().reCreateAllDependencies(
                 locTrackerSpy, locReceiverSpy,
-                mainLoopSpy, mainLoopEngineSpy, locActivatorSpy, infoSpy, remindersSpy);
+                mainLoopSpy, mainLoopEngineSpy, locActivatorSpy, infoSpy, remindersSpy, null);
 
         setTasks();
 

@@ -294,11 +294,11 @@ public class ProblemFixer {
     }
 
     protected void fix_GPS_OFF() {
-        locActivator.askGpsOnNoDialog();
+        info.askGpsOnNoDialog();
     }
 
     protected void fix_SWITCH_TO_GPS() {
-        locActivator.askGpsOnNoDialog();
+        info.askGpsOnNoDialog();
     }
 
     protected void fix_NETWORK_OFF() {
