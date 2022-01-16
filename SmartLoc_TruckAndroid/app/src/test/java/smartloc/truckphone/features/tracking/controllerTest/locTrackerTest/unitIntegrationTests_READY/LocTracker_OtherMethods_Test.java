@@ -78,7 +78,7 @@ public class LocTracker_OtherMethods_Test extends UnitTestBase_LocTracker {
         actualProblems = locTrackerSpy.checkProblems();
 
         assertEquals(expectedProblems, actualProblems);
-//        verify(infoMock, times(1)).askTrackingUpdateStatus(
+//        verify(infoMock, times(1)).trackingAskUpdateStatus(
 //                eq(R.string.dialog_enable_tracking_loctracker),
 //                eq(R.string.dialog_enable_tracking_all_fixed),
 //                eq(expectedProblems),
@@ -95,7 +95,7 @@ public class LocTracker_OtherMethods_Test extends UnitTestBase_LocTracker {
         actualProblems = locTrackerSpy.checkProblems();
 
         assertEquals(expectedProblems, actualProblems);
-        verify(infoMock, never()).askTrackingUpdateStatus(anyInt(), anyInt(), any(), any());
+        verify(infoMock, never()).trackingAskUpdateStatus(anyInt(), anyInt(), any(), any());
 
 
         // no problems with dialog
@@ -108,7 +108,7 @@ public class LocTracker_OtherMethods_Test extends UnitTestBase_LocTracker {
         actualProblems = locTrackerSpy.checkProblems();
 
         assertEquals(expectedProblems, actualProblems);
-        verify(infoMock, never()).askTrackingUpdateStatus(anyInt(), anyInt(), any(), any());
+        verify(infoMock, never()).trackingAskUpdateStatus(anyInt(), anyInt(), any(), any());
 
 
         // has problems with dialog
@@ -124,7 +124,7 @@ public class LocTracker_OtherMethods_Test extends UnitTestBase_LocTracker {
         actualProblems = locTrackerSpy.checkProblems();
 
         assertEquals(expectedProblems, actualProblems);
-//        verify(infoMock, times(1)).askTrackingUpdateStatus(
+//        verify(infoMock, times(1)).trackingAskUpdateStatus(
 //                eq(R.string.dialog_enable_tracking_loctracker),
 //                eq(R.string.dialog_enable_tracking_all_fixed),
 //                eq(expectedProblems),

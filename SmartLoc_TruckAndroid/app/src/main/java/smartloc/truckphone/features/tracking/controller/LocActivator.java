@@ -5,6 +5,7 @@ import java.util.Date;
 import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import lombok.Setter;
 import smartloc.truckphone.R;
 import smartloc.truckphone.features.tracking.model.LocStorage;
@@ -70,7 +71,7 @@ public class LocActivator {
         // Info will not show dialog if
         // - problems == null
         // - app is not visible
-        info.askTrackingUpdateStatus(
+        info.trackingAskUpdateStatus(
                 R.string.dialog_enable_tracking_locactivator_enable,
                 R.string.dialog_enable_tracking_all_fixed,
                 problems,
@@ -93,7 +94,7 @@ public class LocActivator {
         mainLoop.enableTaskSingleRun(EMainTask.AUTOSTART_TRACKING, false, false);
 
         if (showDialogIfProblems)
-            info.askTrackingUpdateStatus(
+            info.trackingAskUpdateStatus(
                     R.string.dialog_enable_tracking_locactivator_disable,
                     R.string.dialog_enable_tracking_will_work_when_starts,
                     appState.checkForTracking(),
@@ -116,9 +117,9 @@ public class LocActivator {
         locStorage.setTrackingAutoActivateDate(activateDate);
     }
 
-    public void tryActivateTracking() {
+    public void tryActivateTracking(@Nullable ProblemArr problems) {
         if (locStorage.getTrackingAutoActivateDate() <= utilsTime.nowMillis())
-            enableTracking(null);
+            enableTracking(problems);
     }
 
     /**

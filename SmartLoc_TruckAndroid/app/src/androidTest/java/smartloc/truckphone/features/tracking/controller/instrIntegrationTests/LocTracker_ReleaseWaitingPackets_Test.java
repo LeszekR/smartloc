@@ -473,7 +473,7 @@ public class LocTracker_ReleaseWaitingPackets_Test extends InstrTestBase_LocTrac
         assertTrue(0 < locStorage.readTimeNextRun(makeStorageId_timeNextRun(RELEASE_PACKETS_WITH_LOCATION)));
 
         // BEFORE LocTracker.stop()
-        // - Info askTrackingUpdateStatus was called once
+        // - Info trackingAskUpdateStatus was called once
         // - Dialog AskTracking was never shown
         // - RELEASE_PACKETS task is enabled
         // - MainLoop task RELEASE_LOCATION_PACKETS_ON_TIMEOUT is enabled
@@ -483,7 +483,7 @@ public class LocTracker_ReleaseWaitingPackets_Test extends InstrTestBase_LocTrac
         // .......
         joinWaitingThread(waitingThread_A);
         // .......
-        verify(infoSpy, times(nPackets)).askTrackingUpdateStatus(anyInt(), isNull(), any(), any());
+        verify(infoSpy, times(nPackets)).trackingAskUpdateStatus(anyInt(), isNull(), any(), any());
         verify(dialogsSpy, never()).askEnableTracking(anyBoolean(), anyInt(), isNull());
         reset(infoSpy, dialogsSpy);
         // .......
@@ -519,7 +519,7 @@ public class LocTracker_ReleaseWaitingPackets_Test extends InstrTestBase_LocTrac
         // .......
         joinWaitingThread(waitingThread_B);
         // .......
-        verify(infoSpy, never()).askTrackingUpdateStatus(anyInt(), isNull(), any(), any());
+        verify(infoSpy, never()).trackingAskUpdateStatus(anyInt(), isNull(), any(), any());
         verify(dialogsSpy, never()).askEnableTracking(anyBoolean(), anyInt(), isNull());
         // .......
         assertFalse(taskReleasePackets.isActive());

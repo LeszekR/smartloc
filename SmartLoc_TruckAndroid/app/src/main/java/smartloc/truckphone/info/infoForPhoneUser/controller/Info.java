@@ -17,6 +17,8 @@ import smartloc.truckphone.main.controller.main.AppState;
 import smartloc.truckphone.main.controller.main.mainLoop.MainLoop;
 import smartloc.truckphone.main.view.ActvMain;
 
+import static smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTracking.DIALOG_ALWAYS;
+import static smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTracking.DIALOG_IF_HAS_PROBLEMS;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTracking.DIALOG_NEVER;
 
 @Singleton
@@ -312,10 +314,16 @@ public class Info {
      * @param eShowProblems controls when to show the ask-fix-problems dialog
      *                      <br><br>
      */
-    public synchronized void askTrackingUpdateStatus(int messageFixProblemsId,
-                                                     @Nullable Integer messageAllFixedId,
-                                                     @Nullable ProblemArr problems,
-                                                     @NotNull EShowAskTracking eShowProblems) {
+    private synchronized void trackingAskUpdateStatus(int messageFixProblemsId,
+                                                      @Nullable Integer messageAllFixedId,
+                                                      @Nullable ProblemArr problems,
+                                                      @NotNull EShowAskTracking eShowProblems) {
+
+        // TU PRZERWAŁEM
+        // TODO 0:
+        //  - finish analysis when to ask gps, tracking, check problems etc - in SmartLoc_docs.xls
+        //  - then implement Info methods with composition of the above calls
+        //  - then use the methods in all places where needed
 
         if (util.isArrayEmpty(problems)) {
             notifications.cancelAskTracking();
@@ -330,6 +338,47 @@ public class Info {
             if (shouldShowAskEnableTracking(problems, eShowProblems))
                 dialogs.askEnableTracking(true, messageFixProblemsId, messageAllFixedId);
         }
+    }
+
+    public void askGpsFromNotification(int messageFixProblemsId, int messageAllFixedId) {
+        askGps(messageFixProblemsId, messageAllFixedId, DIALOG_ALWAYS);
+    }
+
+    public void askGpsFromDialogStart(int messageFixProblemsId, int messageAllFixedId) {
+        askGps(messageFixProblemsId, messageAllFixedId, DIALOG_IF_HAS_PROBLEMS);
+    }
+
+    public void askGpsNoDialog() {
+        googleGpsOnDialog.googleAskGpsOn(0, 0, DIALOG_NEVER);
+    }
+
+    public void askGpsOn(int messageFixProblemsId,
+                         int messageAllFixedId,
+                         @NotNull EShowAskTracking eShowProblems) {
+        askGps(messageFixProblemsId, messageAllFixedId, eShowProblems);
+    }
+
+
+    private void askGps(int messageFixProblemsId,
+                        int messageAllFixedId,
+                        @NotNull EShowAskTracking eShowProblems) {
+
+        // googleGpsOnDialog.googleAskGpsOn() will ASYNCHRONOUSLY call trackingAskUpdateStatus()
+        if (!appState.isGpsOn())
+            googleGpsOnDialog.googleAskGpsOn(
+                    messageFixProblemsId,
+                    messageAllFixedId,
+                    eShowProblems);
+        else
+            trackingAskUpdateStatus(
+                    messageFixProblemsId,
+                    messageAllFixedId,
+                    appState.checkForTracking(),
+                    eShowProblems);
+    }
+
+    public void askGpsOnNoDialog() {
+        googleGpsOnDialog.googleAskGpsOn(0, 0, DIALOG_NEVER);
     }
 
     private boolean shouldShowAskEnableTracking(@Nullable ProblemArr problems, @NotNull EShowAskTracking eShowAskTracking) {
@@ -370,16 +419,6 @@ public class Info {
     public void updateButtonTracking() {
         if (appState.isMainActvVisible())
             ((ActvMain) appState.getCurrActivity()).updateButtonTracking();
-    }
-
-    public void askGpsOn(int messageFixProblemsId,
-                         int messageAllFixedId,
-                         @NotNull EShowAskTracking eShowProblems) {
-        googleGpsOnDialog.googleAskGpsOn(messageFixProblemsId, messageAllFixedId, eShowProblems);
-    }
-
-    public void askGpsOnNoDialog() {
-        googleGpsOnDialog.googleAskGpsOn(0,0, DIALOG_NEVER);
     }
 
 

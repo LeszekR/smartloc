@@ -7,11 +7,13 @@ import org.jetbrains.annotations.NotNull;
 import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
+import lombok.Setter;
 import smartloc.truckphone.exceptions.EProdException;
 import smartloc.truckphone.exceptions.MException;
 import smartloc.truckphone.features.messages.view.ActvMessages;
 import smartloc.truckphone.features.orders.view.ActvOrdersAll;
 import smartloc.truckphone.features.tracking.controller.LocActivator;
+import smartloc.truckphone.globals.components.model.ProblemArr;
 import smartloc.truckphone.globals.utils.EPhoneSettings;
 import smartloc.truckphone.globals.utils.Util;
 import smartloc.truckphone.info.infoForPhoneUser.controller.Info;
@@ -35,6 +37,8 @@ public class ProblemFixer {
     protected final LocActivator locActivator;
     protected final Util util;
 //    @Setter protected Info info;
+
+    @Setter private ProblemArr problems;
 
 
     public ProblemFixer(
@@ -287,7 +291,7 @@ public class ProblemFixer {
     // TRACKING
     protected void fix_TRACKING_OFF() {
         info.askLocTrackerStart();
-//        info.askTrackingUpdateStatus("", null);
+//        info.trackingAskUpdateStatus("", null);
 
         //     ... if not APP_ST.isAppVisible  => open app
         //     ... show MainActivity;

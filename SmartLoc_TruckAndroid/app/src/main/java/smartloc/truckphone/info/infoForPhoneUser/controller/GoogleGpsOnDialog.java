@@ -1,6 +1,7 @@
 package smartloc.truckphone.info.infoForPhoneUser.controller;
 
 import android.content.Context;
+import android.content.Intent;
 import android.content.IntentSender;
 
 import com.google.android.gms.common.api.ResolvableApiException;
@@ -18,6 +19,7 @@ import javax.inject.Singleton;
 
 import lombok.Setter;
 import smartloc.truckphone.R;
+import smartloc.truckphone.globals.components.activityComponents.BaseActivity;
 import smartloc.truckphone.main.controller.main.AppState;
 import smartloc.truckphone.main.controller.main.VisibilityChecker;
 
@@ -89,17 +91,18 @@ public class GoogleGpsOnDialog {
         //  - toggle GPS changes color of ActvMain toggle-tracking button
         task.addOnSuccessListener(
                 visibilityChecker.getActivity(),
-                locationSettingsResponse -> showTrackingStatus()
+                locationSettingsResponse -> infoShowTrackingStatus()
         );
 
         task.addOnFailureListener(visibilityChecker.getActivity(), e -> {
-            showTrackingStatus();
             if (e instanceof ResolvableApiException) {
                 // GPS is off, but this can be fixed by showing the user a dialog.
                 try {
                     // Show the dialog by calling startResolutionForResult() and check the result
                     // in BaseActivity.onActivityResult().
-                    ((ResolvableApiException) e).startResolutionForResult(visibilityChecker.getActivity(), REQUEST_CODE_ASK_GPS);
+                    ((ResolvableApiException) e).startResolutionForResult(
+                            visibilityChecker.getActivity(),
+                            REQUEST_CODE_ASK_GPS);
                 } catch (IntentSender.SendIntentException sendEx) {
                     // Ignore the error.
                 }
@@ -107,16 +110,19 @@ public class GoogleGpsOnDialog {
         });
     }
 
+    /**
+     * Only to be used in {@link BaseActivity#onActivityResult(int, int, Intent)}
+     */
     public void onGpsRequestResult(@NotNull Context context, int resultCode) {
-        showTrackingStatus();
+        infoShowTrackingStatus();
         if (resultCode == RESULT_OK)
             showToast(context, R.string.toast_gps_on);
         else if (resultCode == RESULT_CANCELED)
             showToast(context, R.string.toast_gps_refused);
     }
 
-    private void showTrackingStatus() {
-        info.askTrackingUpdateStatus(
+    private void infoShowTrackingStatus() {
+        info.trackingAskUpdateStatus(
                 messageFixProblemsId,
                 messageAllFixedId,
                 appState.checkForTracking(),

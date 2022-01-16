@@ -409,7 +409,7 @@ public class MainLoop extends TaskRunner<Void> {
     }
 
     protected void autoStartTracking() {
-        locActivator.tryActivateTracking();
+        locActivator.tryActivateTracking(trackProblems);
     }
 
     protected void slowDownTracking() {

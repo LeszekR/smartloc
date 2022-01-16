@@ -289,7 +289,7 @@ public class LocTracker extends TaskRunner<Location> {
         // We update tracking status for the user
         // - always - show current status by showing/dismissing notification and setting tracking-button color
         // - if tracking on but locating not available show dialog asking to fix the problems
-        info.askTrackingUpdateStatus(
+        info.trackingAskUpdateStatus(
                 R.string.dialog_enable_tracking_loctracker,
                 null,
                 problems,

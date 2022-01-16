@@ -54,6 +54,7 @@ public class DialogFrag_LocTrackerStart extends DialogFragBaseLocTracker {
 
         locActivator.disableAutoActivation();
         locActivator.enableTracking(null);
+        info.askGpsOn();
     }
 
     private void butStartLaterOnClick() {

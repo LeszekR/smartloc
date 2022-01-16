@@ -270,7 +270,7 @@ public class DialogsTest_AllDialogs extends InstrTestBase {
 
         // prepare app with tracking disabled
         locStorage.setTrackingEnabled(false);
-        mainThread(() -> appGraph.info().askTrackingUpdateStatus(
+        mainThread(() -> appGraph.info().trackingAskUpdateStatus(
                 R.string.dialog_enable_tracking_loctracker,
                 R.string.dialog_enable_tracking_all_fixed,
                 problems, DIALOG_NEVER));
@@ -367,7 +367,7 @@ public class DialogsTest_AllDialogs extends InstrTestBase {
 
         // prepare app with tracking disabled
         locStorage.setTrackingEnabled(true);
-        mainThread(() -> appGraph.info().askTrackingUpdateStatus(
+        mainThread(() -> appGraph.info().trackingAskUpdateStatus(
                 R.string.dialog_enable_tracking_loctracker,
                 R.string.dialog_enable_tracking_all_fixed,
                 null, DIALOG_NEVER));

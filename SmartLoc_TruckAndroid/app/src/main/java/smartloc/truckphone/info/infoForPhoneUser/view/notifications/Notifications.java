@@ -346,7 +346,7 @@ public class Notifications {
                 NotificationCompat.PRIORITY_DEFAULT,
                 R.id.notif_ask_switch_to_gps,
                 ActvMain.class,
-                EProblem.GPS_OFF,
+                EProblem.SWITCH_TO_GPS,
                 R.id.action_switch_to_gps);
     }
 
