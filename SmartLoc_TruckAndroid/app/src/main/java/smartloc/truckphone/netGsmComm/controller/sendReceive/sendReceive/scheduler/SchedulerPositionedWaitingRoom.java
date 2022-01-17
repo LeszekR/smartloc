@@ -16,6 +16,7 @@ import smartloc.truckphone.globals.components.taskRunner.ILoopTaskSuccessChecker
 import smartloc.truckphone.globals.configuration.Config;
 import smartloc.truckphone.globals.utils.UtilStatic;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.Sender;
+import smartloc.truckphone.netGsmComm.model.packet.EPacketToServer;
 import smartloc.truckphone.netGsmComm.model.packet.PacketToServer;
 import smartloc.truckphone.netGsmComm.model.packet.PacketToServerUtil;
 
@@ -80,6 +81,13 @@ public class SchedulerPositionedWaitingRoom implements ILoopTaskSuccessChecker {
         return locStorage.getPacketsWaitingForPosition().isEmpty();
     }
 
+    public boolean hasMessageWaiting() {
+        for (PacketToServer packet : locStorage.getPacketsWaitingForPosition())
+            if (packet.getEPacketToServer().equals(EPacketToServer.MESSAGE))
+                return true;
+        return false;
+    }
+
     /**
      * 1. Adds <tt>Position</tt> to each of waiting <tt>Packets</tt>.
      * <br>
@@ -97,6 +105,7 @@ public class SchedulerPositionedWaitingRoom implements ILoopTaskSuccessChecker {
      * is to prevent sending packets telling phone events with locations far from where given event
      * actually took place. It is better to send such <tt>Packet</tt> with no coordinates then
      * although they will still have the event's timestamp.
+     *
      * @param location fresh <tt>Location</tt> just arrived from <tt>LocReceiver</tt> implementation.
      */
     public void sendAllPackets(@Nullable Location location) {

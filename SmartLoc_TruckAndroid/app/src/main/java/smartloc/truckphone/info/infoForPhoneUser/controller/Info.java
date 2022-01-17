@@ -6,6 +6,8 @@ import org.jetbrains.annotations.Nullable;
 import javax.inject.Singleton;
 
 import lombok.Setter;
+import smartloc.truckphone.exceptions.EProdException;
+import smartloc.truckphone.exceptions.MException;
 import smartloc.truckphone.globals.components.model.ProblemArr;
 import smartloc.truckphone.globals.utils.Util;
 import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
@@ -17,8 +19,6 @@ import smartloc.truckphone.main.controller.main.AppState;
 import smartloc.truckphone.main.controller.main.mainLoop.MainLoop;
 import smartloc.truckphone.main.view.ActvMain;
 
-import static smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTracking.DIALOG_ALWAYS;
-import static smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTracking.DIALOG_IF_HAS_PROBLEMS;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTracking.DIALOG_NEVER;
 
 @Singleton
@@ -296,7 +296,6 @@ public class Info {
     // TODO 9: - if:
     //  - tracking is off while should be on (order under way) - ask user for turning on and solving problems.
     //  - tracking is off while does not have to be on - do NOT ask the user for tracking and solving
-    //  - tracking is on but problems stop it - ask user to solve the problems
     //  (follow "track_status" sheet in SmartLoc_project_01.xls)
 
     // TODO 2: probably introduce "synchronized" to many methods - analyze it
@@ -314,16 +313,10 @@ public class Info {
      * @param eShowProblems controls when to show the ask-fix-problems dialog
      *                      <br><br>
      */
-    private synchronized void trackingAskUpdateStatus(int messageFixProblemsId,
+    public synchronized void trackingAskUpdateStatus(int messageFixProblemsId,
                                                       @Nullable Integer messageAllFixedId,
                                                       @Nullable ProblemArr problems,
                                                       @NotNull EShowAskTracking eShowProblems) {
-
-        // TU PRZERWAŁEM
-        // TODO 0:
-        //  - finish analysis when to ask gps, tracking, check problems etc - in SmartLoc_docs.xls
-        //  - then implement Info methods with composition of the above calls
-        //  - then use the methods in all places where needed
 
         if (util.isArrayEmpty(problems)) {
             notifications.cancelAskTracking();
@@ -340,28 +333,9 @@ public class Info {
         }
     }
 
-    public void askGpsFromNotification(int messageFixProblemsId, int messageAllFixedId) {
-        askGps(messageFixProblemsId, messageAllFixedId, DIALOG_ALWAYS);
-    }
-
-    public void askGpsFromDialogStart(int messageFixProblemsId, int messageAllFixedId) {
-        askGps(messageFixProblemsId, messageAllFixedId, DIALOG_IF_HAS_PROBLEMS);
-    }
-
-    public void askGpsNoDialog() {
-        googleGpsOnDialog.googleAskGpsOn(0, 0, DIALOG_NEVER);
-    }
-
-    public void askGpsOn(int messageFixProblemsId,
-                         int messageAllFixedId,
-                         @NotNull EShowAskTracking eShowProblems) {
-        askGps(messageFixProblemsId, messageAllFixedId, eShowProblems);
-    }
-
-
-    private void askGps(int messageFixProblemsId,
-                        int messageAllFixedId,
-                        @NotNull EShowAskTracking eShowProblems) {
+    public void askGpsAndProblemsFix(int messageFixProblemsId,
+                                      int messageAllFixedId,
+                                      @NotNull EShowAskTracking eShowProblems) {
 
         // googleGpsOnDialog.googleAskGpsOn() will ASYNCHRONOUSLY call trackingAskUpdateStatus()
         if (!appState.isGpsOn())
@@ -377,7 +351,7 @@ public class Info {
                     eShowProblems);
     }
 
-    public void askGpsOnNoDialog() {
+    public void askGpsNoDialog() {
         googleGpsOnDialog.googleAskGpsOn(0, 0, DIALOG_NEVER);
     }
 
@@ -390,21 +364,23 @@ public class Info {
             case DIALOG_IF_HAS_PROBLEMS:
                 return !util.isArrayEmpty(problems);
             case DIALOG_IF_HAS_PROBLEMS_EXCEPT_TRACKING_OFF: {
-                if (util.isArrayEmpty(problems))
+                if (problems == null)
                     return false;
-                // null problems is checked in isArrayEmpty()
+                if (problems.size() == 0)
+                    return false;
                 return problems.size() != 1 || !problems.contains(EProblem.TRACKING_OFF);
             }
             case DIALOG_IF_TRACKING_ON_BUT_HAS_PROBLEMS: {
-                if (util.isArrayEmpty(problems))
+                if (problems == null)
+                    return false;
+                if (problems.size() == 0)
                     return false;
                 if (!appState.isTrackingOn())
                     return appState.hasFreshLocationRequest();
-                // null problems is checked in isArrayEmpty()
                 return problems.size() != 1 || !problems.contains(EProblem.TRACKING_OFF);
             }
             default:
-                return true;
+                throw MException.get(EProdException.SWITCH_MISSING_CASE, "shouldShowAskEnableTracking(...)");
         }
     }
 

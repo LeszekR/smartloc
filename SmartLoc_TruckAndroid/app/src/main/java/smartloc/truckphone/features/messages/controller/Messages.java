@@ -12,16 +12,18 @@ import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import smartloc.truckphone.R;
 import smartloc.truckphone.features.messages.model.MessagesStorage;
 import smartloc.truckphone.features.messages.model.TextMessage;
 import smartloc.truckphone.features.messages.view.ActvMessages;
 import smartloc.truckphone.features.orders.view.ActvWebView;
-import smartloc.truckphone.globals.utils.UtilsTime;
-import smartloc.truckphone.R;
 import smartloc.truckphone.globals.components.activityComponents.BaseActivity;
+import smartloc.truckphone.globals.utils.Util;
+import smartloc.truckphone.globals.utils.UtilsTime;
+import smartloc.truckphone.info.infoForPhoneUser.controller.Info;
+import smartloc.truckphone.main.controller.main.AppState;
 import smartloc.truckphone.main.model.ReqsStorage;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerPositioned;
-import smartloc.truckphone.globals.utils.Util;
 import smartloc.truckphone.testTools.MyLog;
 
 @Singleton
@@ -29,6 +31,8 @@ public class Messages {
 
     private final String TAG = getClass().getSimpleName() + "@" + this.hashCode();
 
+    private final AppState appState;
+    private final Info info;
     private final MessagesStorage messagesStorage;
     private final ReqsStorage reqsStorage;
     private final SchedulerPositioned schedulerPositioned;
@@ -40,12 +44,16 @@ public class Messages {
     // ==============================================================================================
     @Inject
     public Messages(
+            @NonNull AppState appState,
+            @NonNull Info info,
             @NonNull MessagesStorage messagesStorage,
             @NonNull ReqsStorage reqsStorage,
             @NonNull SchedulerPositioned schedulerPositioned,
             @NonNull Util util,
             @NonNull UtilsTime utilsTime) {
 
+        this.appState = appState;
+        this.info = info;
         this.messagesStorage = messagesStorage;
         this.reqsStorage = reqsStorage;
         this.schedulerPositioned = schedulerPositioned;
@@ -92,6 +100,9 @@ public class Messages {
             MyLog.i(TAG, "Not sending text message because we don't have a password, so our next text message ID could be outdated anyway.");
             return;
         }
+
+        if (!appState.isGpsOn())
+            info.askGpsNoDialog();
 
         schedulerPositioned.scheduleMessage(message, photo, textMessageID);
         saveMessageInStorage(message, photo, textMessageID);

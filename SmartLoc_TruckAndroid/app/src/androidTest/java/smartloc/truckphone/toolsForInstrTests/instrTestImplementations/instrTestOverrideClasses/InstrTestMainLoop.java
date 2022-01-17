@@ -198,7 +198,7 @@ public class InstrTestMainLoop extends MainLoop {
 
     @Override
     public void autoStartTracking() {
-        MyLog.d(TAG, "\t==> tryActivateTracking()");
+        MyLog.d(TAG, "\t==> tryEnableTracking()");
         super.autoStartTracking();
     }
 

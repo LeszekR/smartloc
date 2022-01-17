@@ -184,7 +184,7 @@ public class InstrTestBase_LocTracker extends InstrTestBase {
                 config, utilsTimeSpy, appStateSpy, locStorage, locReceiverSpy, positionFactory,
                 schedulerMailboxSpy, waitingRoomSpy, infoSpy));
 
-        locActivatorSpy = new LocActivator(config, appStateSpy, utilsTimeSpy, locTrackerSpy, eventReportSpy, locStorage, infoSpy);
+        locActivatorSpy = new LocActivator(config, utilsTimeSpy, locTrackerSpy, eventReportSpy, locStorage);
 
         Util util = new Util(mainSpy);
         mainLoopEngineSpy = new InstrTestMainLoopEngine(config);

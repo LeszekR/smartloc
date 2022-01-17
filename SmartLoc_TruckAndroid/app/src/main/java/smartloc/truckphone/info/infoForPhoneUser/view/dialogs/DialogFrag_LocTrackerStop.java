@@ -4,6 +4,7 @@ import org.jetbrains.annotations.NotNull;
 
 import smartloc.truckphone.R;
 
+import static smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTracking.DIALOG_IF_HAS_PROBLEMS_EXCEPT_TRACKING_OFF;
 import static smartloc.truckphone.info.infoForPhoneUser.view.dialogs.DialogParams.addButton;
 
 public class DialogFrag_LocTrackerStop extends DialogFragBaseLocTracker {
@@ -50,10 +51,19 @@ public class DialogFrag_LocTrackerStop extends DialogFragBaseLocTracker {
         int hours = hoursPicker.getValue();
         int minutes = minutesPicker.getValue();
 
-        locActivator.activateAfter(days, hours, minutes);
-        locActivator.disableTracking(true);
+        locActivator.enableTrackingAfter(days, hours, minutes);
+        locActivator.disableTracking();
 
         hoursPicker.setValue(0);
         minutesPicker.setValue(0);
+
+        // Dialog will only show if at the time it should show on the screen it gets any problems
+        // from AppState. If no problems are found the dialog will not show. We cannot determine
+        // here whether it should show since dialogs are shown asynchronously, what means that
+        // by the time the dialog prepares to show tracking problems may have changed.
+        info.askGpsAndProblemsFix(
+                R.string.dialog_enable_tracking_locactivator_disable,
+                R.string.dialog_enable_tracking_will_work_when_starts,
+                DIALOG_IF_HAS_PROBLEMS_EXCEPT_TRACKING_OFF);
     }
 }

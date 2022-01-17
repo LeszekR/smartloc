@@ -174,7 +174,7 @@ public class InstrTestAppModule extends AppModule {
                                                @NonNull EventReport eventReport,
                                                @NonNull LocStorage locStorage,
                                                @NonNull Info info) {
-        return spy(new LocActivator(config, appState, utilsTime, locTracker, eventReport, locStorage, info));
+        return spy(new LocActivator(config, utilsTime, locTracker, eventReport, locStorage));
     }
 
     @Override

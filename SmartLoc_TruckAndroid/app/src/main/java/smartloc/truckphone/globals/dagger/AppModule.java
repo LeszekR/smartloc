@@ -181,7 +181,7 @@ public class AppModule {
             @NonNull EventReport eventReport,
             @NonNull LocStorage locStorage,
             @NonNull Info info) {
-        return new LocActivator(config, appState, utilsTime, locTracker, eventReport, locStorage, info);
+        return new LocActivator(config, utilsTime, locTracker, eventReport, locStorage);
     }
 
     @Singleton

@@ -103,13 +103,13 @@ public class ActvMain extends BaseActivity {
             info.actionNotifShowReminder();
 
         else if (isIntentAction(R.id.action_turn_on_gps))
-            info.askGpsOn(
+            info.askGpsAndProblemsFix(
                     R.string.dialog_enable_tracking_loctracker,
                     R.string.dialog_enable_tracking_all_fixed,
                     DIALOG_IF_HAS_PROBLEMS);
 
         else if (isIntentAction(R.id.action_switch_to_gps))
-            info.askGpsOn(
+            info.askGpsAndProblemsFix(
                     R.string.dialog_enable_tracking_gps,
                     R.string.dialog_enable_tracking_gps_on,
                     DIALOG_IF_HAS_PROBLEMS);

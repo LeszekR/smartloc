@@ -14,6 +14,7 @@ import smartloc.truckphone.globals.components.taskRunner.TaskRunner;
 import smartloc.truckphone.globals.configuration.Config;
 import smartloc.truckphone.globals.utils.Util;
 import smartloc.truckphone.globals.utils.UtilsTime;
+import smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTracking;
 import smartloc.truckphone.info.infoForPhoneUser.controller.Info;
 import smartloc.truckphone.info.infoForPhoneUser.controller.Reminders;
 import smartloc.truckphone.main.controller.main.AppState;
@@ -273,7 +274,7 @@ public class MainLoop extends TaskRunner<Void> {
                 this::deleteOldMsgs);
     }
 
-    public void setSlowDownTrackingTimeout(long timeout){
+    public void setSlowDownTrackingTimeout(long timeout) {
         getTask(SLOW_DOWN_TRACKING).setInterval(timeout);
     }
 
@@ -409,7 +410,20 @@ public class MainLoop extends TaskRunner<Void> {
     }
 
     protected void autoStartTracking() {
-        locActivator.tryActivateTracking(trackProblems);
+        locActivator.tryEnableTracking(trackProblems);
+
+        // TODO 0: design and code
+        //  - separate from button ServerStatus (app can work and gather data in the absence of server conn)
+        //  - new button AppStatus
+        //  - GREEN if no problems, RED if app has problems, YELLOW if the only problem is GPS off
+        //  - the user clicks and gets Reminders dialog to see and fix all app's problems
+        //  - Reminders remember the time and will not show in another hour
+        //  - (this will allow also to see and fix tracking problems)
+        //  - (this will make it possible to see Reminders anytime, not waiting another hour for them to show)
+
+        // If tracking has problems they will trigger Reminders. There the user will be
+        // reminded about them and get buttons to fix them
+        info.trackingAskUpdateStatus(0, 0, trackProblems, EShowAskTracking.DIALOG_NEVER);
     }
 
     protected void slowDownTracking() {

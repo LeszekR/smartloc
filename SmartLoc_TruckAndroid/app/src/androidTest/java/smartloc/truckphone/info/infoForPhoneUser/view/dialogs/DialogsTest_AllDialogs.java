@@ -288,7 +288,7 @@ public class DialogsTest_AllDialogs extends InstrTestBase {
         // resulting method calls
         verify(locActivatorSpy, never()).disableAutoActivation();
         verify(locActivatorSpy, never()).enableTracking(isNull());
-        verify(locActivatorSpy, never()).activateAfter(acInt.capture(), acInt.capture(), acInt.capture());
+        verify(locActivatorSpy, never()).enableTrackingAfter(acInt.capture(), acInt.capture(), acInt.capture());
 
         // app state after cancel
         assertFalse(appStateSpy.isTrackingOn());
@@ -314,7 +314,7 @@ public class DialogsTest_AllDialogs extends InstrTestBase {
         // resulting method calls
         verify(locActivatorSpy, never()).disableAutoActivation();
         verify(locActivatorSpy, never()).enableTracking(isNull());
-        verify(locActivatorSpy, times(1)).activateAfter(acInt.capture(), acInt.capture(), acInt.capture());
+        verify(locActivatorSpy, times(1)).enableTrackingAfter(acInt.capture(), acInt.capture(), acInt.capture());
         List<Integer> ints = acInt.getAllValues();
         int days = ints.get(0);
         int hours = ints.get(1);
@@ -349,7 +349,7 @@ public class DialogsTest_AllDialogs extends InstrTestBase {
         verify(locActivatorSpy, times(1)).disableAutoActivation();
         verify(locActivatorSpy, times(1)).enableTracking(isNull());
         // n times remains unchanged here (1 call was made in previous section)
-        verify(locActivatorSpy, times(1)).activateAfter(acInt.capture(), acInt.capture(), acInt.capture());
+        verify(locActivatorSpy, times(1)).enableTrackingAfter(acInt.capture(), acInt.capture(), acInt.capture());
 
         // app state after start
         assertTrue(appStateSpy.isTrackingOn());
@@ -363,7 +363,7 @@ public class DialogsTest_AllDialogs extends InstrTestBase {
     public void locTrackerStop() {
         appStateSpy.killProblemsAll();
         doReturn(true).when(appStateSpy).isGpsOn();
-        doNothing().when(locActivatorSpy).activateAfter(anyInt(), anyInt(), anyInt());
+        doNothing().when(locActivatorSpy).enableTrackingAfter(anyInt(), anyInt(), anyInt());
 
         // prepare app with tracking disabled
         locStorage.setTrackingEnabled(true);
@@ -383,7 +383,7 @@ public class DialogsTest_AllDialogs extends InstrTestBase {
         viewWithTextId(R.string.dialog_tracking_stop_button_dont_stop).check(doesNotExist());
         verify(locActivatorSpy, never()).disableAutoActivation();
         verify(locActivatorSpy, never()).enableTracking(isNull());
-        verify(locActivatorSpy, never()).activateAfter(acInt.capture(), acInt.capture(), acInt.capture());
+        verify(locActivatorSpy, never()).enableTrackingAfter(acInt.capture(), acInt.capture(), acInt.capture());
 
         // app state after cancel
         assertTrue(appStateSpy.isTrackingOn());
@@ -412,8 +412,8 @@ public class DialogsTest_AllDialogs extends InstrTestBase {
         viewWithTextId(R.string.dialog_tracking_stop_button_stop).check(doesNotExist());
 
         // resulting method calls
-        verify(locActivatorSpy, times(1)).disableTracking(true);
-        verify(locActivatorSpy, times(1)).activateAfter(acInt.capture(), acInt.capture(), acInt.capture());
+        verify(locActivatorSpy, times(1)).disableTracking();
+        verify(locActivatorSpy, times(1)).enableTrackingAfter(acInt.capture(), acInt.capture(), acInt.capture());
         List<Integer> ints = acInt.getAllValues();
         int days = ints.get(0);
         int hours = ints.get(1);

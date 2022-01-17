@@ -298,11 +298,11 @@ public class ProblemFixer {
     }
 
     protected void fix_GPS_OFF() {
-        info.askGpsOnNoDialog();
+        info.askGpsNoDialog();
     }
 
     protected void fix_SWITCH_TO_GPS() {
-        info.askGpsOnNoDialog();
+        info.askGpsNoDialog();
     }
 
     protected void fix_NETWORK_OFF() {

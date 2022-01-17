@@ -107,6 +107,17 @@ public class Dialogs {
     private Integer messageFixProblemsId;
     private Integer messageAllFixedId;
 
+    // TODO 0: test correct sequence of dialogs:
+    //  - with gps off and other tracking problems
+    //  -> show Reminders with tracking off
+    //  -> click fix tracking -> dialog start tracking should show
+    //  -> click start
+    //  -> click turn GPS on -> dialog Google GPS on should show
+    //  -> click ok
+    //  -> dialog tracking problems should return
+    //  -> click fix problem
+    //  -> all problems fixed -> reminders should return
+
     // TODO 1: Wątki
     //        -	główny (dialogi)
     //        -	serwis

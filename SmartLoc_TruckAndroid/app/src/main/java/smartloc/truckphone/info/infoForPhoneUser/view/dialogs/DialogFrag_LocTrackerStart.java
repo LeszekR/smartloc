@@ -3,7 +3,9 @@ package smartloc.truckphone.info.infoForPhoneUser.view.dialogs;
 import org.jetbrains.annotations.NotNull;
 
 import smartloc.truckphone.R;
+import smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTracking;
 
+import static smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTracking.DIALOG_IF_HAS_PROBLEMS_EXCEPT_TRACKING_OFF;
 import static smartloc.truckphone.info.infoForPhoneUser.view.dialogs.DialogParams.addButton;
 
 public class DialogFrag_LocTrackerStart extends DialogFragBaseLocTracker {
@@ -48,13 +50,17 @@ public class DialogFrag_LocTrackerStart extends DialogFragBaseLocTracker {
     }
 
     private void butStartNowOnClick() {
-        if (!appState.isGpsOn())
-            // if has problems the dialog will be shown below in locActivator.enableTracking(null)
-            info.askGpsOnNoDialog();
-
         locActivator.disableAutoActivation();
-        locActivator.enableTracking(null);
-        info.askGpsOn();
+        locActivator.enableTracking(appState.checkForTracking());
+
+        // Dialog will only show if at the time it should show on the screen it gets any problems
+        // from AppState. If no problems are found the dialog will not show. We cannot determine
+        // here whether it should show since dialogs are shown asynchronously, what means that
+        // by the time the dialog prepares to show tracking problems may have changed.
+        info.askGpsAndProblemsFix(
+                R.string.dialog_enable_tracking_loctracker,
+                R.string.dialog_enable_tracking_all_fixed,
+                EShowAskTracking.DIALOG_IF_HAS_PROBLEMS);
     }
 
     private void butStartLaterOnClick() {
@@ -62,10 +68,19 @@ public class DialogFrag_LocTrackerStart extends DialogFragBaseLocTracker {
         int hours = hoursPicker.getValue();
         int minutes = minutesPicker.getValue();
 
-        locActivator.activateAfter(days, hours, minutes);
+        locActivator.enableTrackingAfter(days, hours, minutes);
 
         daysPicker.setValue(0);
         hoursPicker.setValue(0);
         minutesPicker.setValue(0);
+
+        // Dialog will only show if at the time it should show on the screen it gets any problems
+        // from AppState. If no problems are found the dialog will not show. We cannot determine
+        // here whether it should show since dialogs are shown asynchronously, what means that
+        // by the time the dialog prepares to show tracking problems may have changed.
+        info.askGpsAndProblemsFix(
+                R.string.dialog_enable_tracking_locactivator_disable,
+                R.string.dialog_enable_tracking_will_work_when_starts,
+                DIALOG_IF_HAS_PROBLEMS_EXCEPT_TRACKING_OFF);
     }
 }

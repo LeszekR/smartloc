@@ -98,8 +98,10 @@ public class GoogleGpsOnDialog {
             if (e instanceof ResolvableApiException) {
                 // GPS is off, but this can be fixed by showing the user a dialog.
                 try {
-                    // Show the dialog by calling startResolutionForResult() and check the result
-                    // in BaseActivity.onActivityResult().
+                    // 1. shows the dialog by calling startResolutionForResult()
+                    // 2. async gets the result in BaseActivity.onActivityResult() where calls
+                    //    onGpsRequestResult() here to update tracking status and show
+                    //    tracking-problems-dialog if should
                     ((ResolvableApiException) e).startResolutionForResult(
                             visibilityChecker.getActivity(),
                             REQUEST_CODE_ASK_GPS);
@@ -114,11 +116,13 @@ public class GoogleGpsOnDialog {
      * Only to be used in {@link BaseActivity#onActivityResult(int, int, Intent)}
      */
     public void onGpsRequestResult(@NotNull Context context, int resultCode) {
-        infoShowTrackingStatus();
+
         if (resultCode == RESULT_OK)
             showToast(context, R.string.toast_gps_on);
         else if (resultCode == RESULT_CANCELED)
             showToast(context, R.string.toast_gps_refused);
+
+        infoShowTrackingStatus();
     }
 
     private void infoShowTrackingStatus() {
