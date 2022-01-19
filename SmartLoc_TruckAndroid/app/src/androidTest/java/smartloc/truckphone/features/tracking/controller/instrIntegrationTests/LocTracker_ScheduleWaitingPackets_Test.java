@@ -54,8 +54,8 @@ public class LocTracker_ScheduleWaitingPackets_Test extends InstrTestBase_LocTra
     /**
      * SCHEDULING PACKET WITH TRACKING OFF
      */
-    @Test  // FIXME 0: fix test
-    public void lt12_with_trackingOff_locatingAvailable__whenSchedule__releases_immediately_withNullLocation_noDialogFixProblems() {
+    @Test  // READY
+    public void lt12_with_trackingOff_locatingAvailable__whenSchedule__releases_immediately_withNullLocation() {
 
         // WITH
         // - tracking off
@@ -100,8 +100,8 @@ public class LocTracker_ScheduleWaitingPackets_Test extends InstrTestBase_LocTra
         assertNull(acLocation.getValue());
     }
 
-    @Test  // FIXME 0: fix test
-    public void lt14_with_trackingOff_locatingNotAvailable_hasLastLocation___whenSchedule__releases_immediately_withNullLocation_noDialogFixProblems() {
+    @Test  // READY
+    public void lt14_with_trackingOff_locatingNotAvailable_hasLastLocation___whenSchedule__releases_immediately_withNullLocation() {
 
         // WITH
         // - tracking off
@@ -147,8 +147,8 @@ public class LocTracker_ScheduleWaitingPackets_Test extends InstrTestBase_LocTra
         assertNull(acLocation.getValue());
     }
 
-    @Test  // FIXME 0: fix test
-    public void lt16_with_trackingOff_locatingNotAvailable_noLastLocation___whenSchedule__releases_immediately_withNullLocation_noDialogFixProblems() {
+    @Test  // READY
+    public void lt16_with_trackingOff_locatingNotAvailable_noLastLocation___whenSchedule__releases_immediately_withNullLocation() {
 
         // WITH
         // - tracking off
@@ -193,8 +193,8 @@ public class LocTracker_ScheduleWaitingPackets_Test extends InstrTestBase_LocTra
         assertNull(acLocation.getValue());
     }
 
-    @Test  // FIXME 0: fix test
-    public void lt18_with_trackingOff_freshLocationRequest__whenSchedule__releases_immediately_withNullLocation_withDialogFixProblems() {
+    @Test  // READY
+    public void lt18_with_trackingOff_freshLocationRequest__whenSchedule__releases_immediately_withNullLocation() {
 
         // WITH
         // - tracking off
@@ -238,7 +238,7 @@ public class LocTracker_ScheduleWaitingPackets_Test extends InstrTestBase_LocTra
     /**
      * SCHEDULING PACKET WITH TRACKING ON BUT LOCATING NOT AVAILABLE
      */
-    @Test  // FIXME 0: fix test
+    @Test  // READY
     public void lt20_with_trackingOn_locatingNotAvailable_hasLastLocation__releases_immediately_withLastLocation() {
 
         // WITH
@@ -281,8 +281,8 @@ public class LocTracker_ScheduleWaitingPackets_Test extends InstrTestBase_LocTra
         assertEquals(expected, locationToString(acLocation.getValue()));
     }
 
-    @Test  // FIXME 0: fix test
-    public void lt22_with_trackingOn_locatingNotAvailable_noLastLocation__doesntRelease_showsDialogOnce_startsWaitingForProblemsFix() {
+    @Test  // READY
+    public void lt22_with_trackingOn_locatingNotAvailable_noLastLocation__doesntRelease_startsWaitingForProblemsFix() {
 
         // WITH
         // - tracking ON
@@ -330,7 +330,7 @@ public class LocTracker_ScheduleWaitingPackets_Test extends InstrTestBase_LocTra
         assertTrue(taskMainReleaseOnRestored.isActive());
     }
 
-    @Test  // FIXME 0: fix test
+    @Test  // READY
     public void lt24_with_trackingOn_locatingNotAvailable_noLastLocation__whenLocatingRestored__releases_withFreshLocation() {
 
         // ...........................................................
@@ -471,7 +471,7 @@ public class LocTracker_ScheduleWaitingPackets_Test extends InstrTestBase_LocTra
         assertEquals(0, locStorage.getPacketsWaitingForPosition().size());
     }
 
-    @Test  // FIXME 0: fix test
+    @Test  // READY
     public void lt26_with_trackingOn_locatingNotAvailable_noLastLocation__whenTimeout__releases_withNullLocation() {
 
 
@@ -579,7 +579,7 @@ public class LocTracker_ScheduleWaitingPackets_Test extends InstrTestBase_LocTra
     /**
      * SCHEDULING PACKET WITH TRACKING ON AND LOCATIING AVAILABLE
      */
-    @Test  // FIXME 0: fix test
+    @Test  // READY
     public void lt28_with_trackingOn_locatingAvailable_noAccuracy__releases_after5Reps_withTheLocation() {
 
         // ...........................................................
@@ -683,7 +683,7 @@ public class LocTracker_ScheduleWaitingPackets_Test extends InstrTestBase_LocTra
         assertFalse(locReceiverSpy.isRunning());
     }
 
-    @Test  // FIXME 0: fix test
+    @Test  // READY
     public void lt30_with_trackingOn_locatingAvailable_accuracyTooLow__whenNotImproved___releases_after5Reps_withTheLocation() {
 
         // ...........................................................
@@ -781,7 +781,7 @@ public class LocTracker_ScheduleWaitingPackets_Test extends InstrTestBase_LocTra
         assertFalse(locReceiverSpy.isRunning());
     }
 
-    @Test  // FIXME 0: fix test
+    @Test  // READY
     public void lt32_with_trackingOn_locatingAvailable_accuracyTooLow__whenImproved___releases_inMidRep_withNewLocation() {
 
         // ...........................................................
@@ -975,7 +975,7 @@ public class LocTracker_ScheduleWaitingPackets_Test extends InstrTestBase_LocTra
         assertFalse(locReceiverSpy.isRunning());
     }
 
-    @Test  // FIXME 0: fix test
+    @Test  // READY
     public void lt36_with_trackingOn_locatingAvailable__whenOnLocationChangedNeverCalled___releases_afterTimeout_withLastLocation() {
 
         // CASE 1: LOCATION MANAGER NEVER STARTS
@@ -1085,7 +1085,7 @@ public class LocTracker_ScheduleWaitingPackets_Test extends InstrTestBase_LocTra
         assertFalse(locReceiverSpy.isRunning());
     }
 
-    @Test  // FIXME 0: fix test
+    @Test  // READY
     public void lt38_with_trackingOn_locatingAvailable__whenLocationManagerStopped___releases_afterTimeout_withLastLocation() {
 
         // MainLoop engine  --X--\--\--------\-------

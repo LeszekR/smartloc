@@ -99,7 +99,7 @@ public class AppState {
 
     private final String TAG = getClass().getSimpleName() + "@" + this.hashCode();
 
-    private final ILocationManagerWrapper locationManager;
+    private final ILocationManagerWrapper locationManagerWrapper;
     private final TelephonyManager telephonyManager;
     private final WifiManager wifiManager;
     private final ConnectivityManager connectivityManager;
@@ -129,7 +129,7 @@ public class AppState {
 //    @Inject
     public AppState(
             @NotNull TelephonyManager telephonyManager,
-            @NotNull ILocationManagerWrapper locationManager,
+            @NotNull ILocationManagerWrapper locationManagerWrapper,
             @NotNull WifiManager wifiManager,
             @NotNull ConnectivityManager connectivityManager,
             @NotNull GoogleApiAvailability googleApiAvailability,
@@ -150,7 +150,7 @@ public class AppState {
             @NotNull VisibilityChecker visibilityChecker,
             @NotNull DebugSettings debugSettings) {
 
-        this.locationManager = locationManager;
+        this.locationManagerWrapper = locationManagerWrapper;
         this.telephonyManager = telephonyManager;
         this.wifiManager = wifiManager;
         this.connectivityManager = connectivityManager;
@@ -693,7 +693,7 @@ public class AppState {
      */
     // =============================================================================================
     public boolean isGpsOn() {
-        return locationManager.isProviderEnabled(LocationManager.GPS_PROVIDER);
+        return locationManagerWrapper.isProviderEnabled(LocationManager.GPS_PROVIDER);
     }
 
     public boolean isTrackingOn() {

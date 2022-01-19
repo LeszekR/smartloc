@@ -32,8 +32,6 @@ public class LocActivator {
     @Setter private MainLoop mainLoop;
     @Setter private ActvMain actvMain;
 
-    // TU PRZERWAŁEM - plan and implement tests
-
 
     public LocActivator(
             @NonNull Config config,

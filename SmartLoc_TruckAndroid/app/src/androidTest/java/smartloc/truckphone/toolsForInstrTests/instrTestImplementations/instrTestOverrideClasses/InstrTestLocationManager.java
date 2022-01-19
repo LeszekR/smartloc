@@ -1,5 +1,6 @@
 package smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestOverrideClasses;
 
+import android.content.Context;
 import android.location.Location;
 import android.location.LocationListener;
 import android.location.LocationManager;
@@ -19,6 +20,7 @@ import smartloc.truckphone.exceptions.EProdException;
 import smartloc.truckphone.exceptions.MException;
 import smartloc.truckphone.features.tracking.controller.ILocationManagerWrapper;
 import smartloc.truckphone.features.tracking.controller.locReceiver.LocReceiverGps;
+import smartloc.truckphone.features.tracking.controller.locReceiver.LocReceiverNet;
 import smartloc.truckphone.globals.configuration.Config;
 import smartloc.truckphone.testTools.MyLog;
 import smartloc.truckphone.toolsForInstrTests.instrTestUtils.EInstrTestException;
@@ -61,6 +63,8 @@ public class InstrTestLocationManager implements ILocationManagerWrapper {
 
     private final ArrayList<LocationListener> listenerArr = new ArrayList<>();
     private volatile ConcurrentLinkedQueue<Location> locationQueue = null;
+
+    private LocationManager realLocationManager = null;
 
     public final double mockLat = 52.0;
     public final double mockLon = 18.0;
@@ -292,11 +296,21 @@ public class InstrTestLocationManager implements ILocationManagerWrapper {
 
     @Override
     public boolean isProviderEnabled(String provider) {
+        if (realLocationManager != null)
+            return realLocationManager.isProviderEnabled(provider);
+
         for (LocationListener listener : listenerArr)
             if (provider.equals(LocationManager.GPS_PROVIDER) && listener instanceof LocReceiverGps)
                 return true;
-            else if (provider.equals(LocationManager.NETWORK_PROVIDER) && listener instanceof LocReceiverGps)
+            else if (provider.equals(LocationManager.NETWORK_PROVIDER) && listener instanceof LocReceiverNet)
                 return true;
         return false;
+    }
+
+    /**
+     * Necessary for AppState test to check real response to GPS on / off
+     */
+    public void useRealLocationManager(@NotNull Context context) {
+        realLocationManager = (LocationManager) context.getSystemService(Context.LOCATION_SERVICE);
     }
 }

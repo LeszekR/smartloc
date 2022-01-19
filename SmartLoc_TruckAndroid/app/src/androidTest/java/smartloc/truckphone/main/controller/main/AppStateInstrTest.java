@@ -3,8 +3,9 @@ package smartloc.truckphone.main.controller.main;
 import org.junit.Ignore;
 import org.junit.Test;
 
-import smartloc.truckphone.toolsForInstrTests.instrTestUtils.SwitchState;
+import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestLocationManager;
 import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestSuperclasses.InstrTestBaseUiAuto_AppLaunched;
+import smartloc.truckphone.toolsForInstrTests.instrTestUtils.SwitchState;
 
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
@@ -14,12 +15,14 @@ public class AppStateInstrTest extends InstrTestBaseUiAuto_AppLaunched {
 
     @Test
     public void gpsOnTest() {
+        ((InstrTestLocationManager) appGraph.locationManager()).useRealLocationManager(mainSpy);
         gpsSwitch(SwitchState.ON);
         assertTrue(appStateSpy.isGpsOn());
     }
 
     @Test
     public void gpsOffTest() {
+        ((InstrTestLocationManager) appGraph.locationManager()).useRealLocationManager(mainSpy);
         gpsSwitch(SwitchState.OFF);
         assertFalse(appStateSpy.isGpsOn());
     }

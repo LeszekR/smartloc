@@ -29,17 +29,18 @@ import smartloc.truckphone.info.infoForPhoneUser.controller.Reminders;
 import smartloc.truckphone.info.infoForPhoneUser.view.notifications.Notifications;
 import smartloc.truckphone.main.controller.main.Main;
 import smartloc.truckphone.main.controller.main.mainLoop.MainLoopEngine;
-import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestMain;
-import smartloc.truckphone.toolsForInstrTests.instrTestUtils.SwitchState;
 import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestAppState;
 import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestDialogs;
+import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestMain;
 import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestMainLoop;
 import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestProblemFixer;
 import smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils;
+import smartloc.truckphone.toolsForInstrTests.instrTestUtils.SwitchState;
 
 import static androidx.test.platform.app.InstrumentationRegistry.getInstrumentation;
 import static org.junit.Assert.assertTrue;
 import static org.mockito.Mockito.reset;
+import static smartloc.truckphone.globals.utils.UtilStatic.isVersionExactly;
 import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.PACKAGE_NAME;
 import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.returnToApplicationFromRecent;
 import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.waitTime;
@@ -280,43 +281,17 @@ public class InstrTestBaseUiAuto {
         Intent intent = new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         context.startActivity(intent);
 
-        device.wait(Until.hasObject(By.clazz("android.widget.Switch")), waitTime());
-        UiObject button = device.findObject(new UiSelector().className("android.widget.Switch"));
+        UiObject switchGPS = device.findObject(new UiSelector().className("android.widget.Switch"));
 
         try {
             switch (switchState) {
                 case ON:
-                    if (button.getText().equals("OFF"))
-                        button.click();
+                    if (switchGPS.getText().equals("OFF") || !switchGPS.isChecked())
+                        switchGPS.click();
                     break;
                 case OFF:
-                    if (button.getText().equals("ON"))
-                        button.click();
-            }
-        } catch (UiObjectNotFoundException e) {
-            e.printStackTrace();
-        }
-
-        device.pressBack();
-        device.wait(Until.hasObject(By.res("smartloc.truckphone:id/button_current_order")), waitTime());
-    }
-
-    protected void wifiSwitch(SwitchState switchState) {
-        Intent intent = new Intent(Settings.ACTION_WIFI_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-        context.startActivity(intent);
-        device.wait(Until.hasObject(By.clazz("android.widget.Switch")), waitTime());
-        UiObject button = device.findObject(new UiSelector().className("android.widget.Switch"));
-
-        try {
-            switch (switchState) {
-                case ON:
-                    if (button.getText().equals("OFF"))
-                        button.click();
-                    break;
-                case OFF:
-                    if (button.getText().equals("ON"))
-                        button.click();
-                    break;
+                    if (switchGPS.getText().equals("ON") || switchGPS.isChecked())
+                        switchGPS.click();
             }
         } catch (UiObjectNotFoundException e) {
             e.printStackTrace();
@@ -329,33 +304,66 @@ public class InstrTestBaseUiAuto {
     protected void gsmDataSwitch(SwitchState switchState) {
         Intent intent = new Intent(Settings.ACTION_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         context.startActivity(intent);
+        int nPressBack = 1;
 
-        boolean hasMenu = click_byText("Data usage", false, true);
-
-        device.wait(Until.hasObject(By.res("com.android.settings:id/switchWidget")), waitTime());
         List<UiObject2> switchList;
+        UiObject2 switchGSM;
+
+        if (isVersionExactly(28)) {
+            click_byText("Network & internet", false, true);
+            click_byText("Mobile network", false, true);
+            nPressBack += 2;
+        } else {
+            nPressBack += click_byText("Data usage", false, true) ? 1 : 0;
+        }
+
         switchList = device.findObjects(By.clazz("android.widget.Switch"));
         if (switchList.size() == 0)
             switchList = device.findObjects(By.res("com.android.settings:id/switchWidget"));
-
-        UiObject2 switchWidg = switchList.get(0);
+        switchGSM = switchList.get(0);
 
         switch (switchState) {
             case ON:
-                if (switchWidg.getText().equals("OFF") || !switchWidg.isChecked())
-                    switchWidg.click();
+                if (switchGSM.getText().equals("OFF") || !switchGSM.isChecked())
+                    switchGSM.click();
                 break;
             case OFF:
-                if (switchWidg.getText().equals("ON") || switchWidg.isChecked())
-                    switchWidg.click();
+                if (switchGSM.getText().equals("ON") || switchGSM.isChecked())
+                    switchGSM.click();
                 break;
         }
 
-        click_byText("OK", false, true);
+        if (!isVersionExactly(28))
+            click_byText("OK", false, true);
+
+        for (int i = 0; i < nPressBack; i++)
+            device.pressBack();
+
+        device.wait(Until.hasObject(By.res("smartloc.truckphone:id/button_current_order")), waitTime());
+    }
+
+    protected void wifiSwitch(SwitchState switchState) {
+        Intent intent = new Intent(Settings.ACTION_WIFI_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        context.startActivity(intent);
+        device.wait(Until.hasObject(By.clazz("android.widget.Switch")), waitTime());
+        UiObject switchWIFI = device.findObject(new UiSelector().className("android.widget.Switch"));
+
+        try {
+            switch (switchState) {
+                case ON:
+                    if (switchWIFI.getText().equals("OFF"))
+                        switchWIFI.click();
+                    break;
+                case OFF:
+                    if (switchWIFI.getText().equals("ON"))
+                        switchWIFI.click();
+                    break;
+            }
+        } catch (UiObjectNotFoundException e) {
+            e.printStackTrace();
+        }
 
         device.pressBack();
-        if (hasMenu) device.pressBack();
-
         device.wait(Until.hasObject(By.res("smartloc.truckphone:id/button_current_order")), waitTime());
     }
 }
