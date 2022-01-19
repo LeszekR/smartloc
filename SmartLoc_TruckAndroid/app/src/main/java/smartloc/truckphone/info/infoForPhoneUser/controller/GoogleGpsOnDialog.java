@@ -20,6 +20,8 @@ import javax.inject.Singleton;
 import lombok.Setter;
 import smartloc.truckphone.R;
 import smartloc.truckphone.globals.components.activityComponents.BaseActivity;
+import smartloc.truckphone.globals.components.model.ProblemArr;
+import smartloc.truckphone.info.infoForPhoneUser.view.dialogs.Dialogs;
 import smartloc.truckphone.main.controller.main.AppState;
 import smartloc.truckphone.main.controller.main.VisibilityChecker;
 
@@ -53,6 +55,7 @@ public class GoogleGpsOnDialog {
     private int messageAllFixedId;
     private EShowAskTracking eShowProblems;
 
+
     @Inject
     public GoogleGpsOnDialog(
             @NotNull AppState appState,
@@ -62,7 +65,18 @@ public class GoogleGpsOnDialog {
         this.visibilityChecker = visibilityChecker;
     }
 
-
+    /**
+     * It runs one or the other or both actions listed below, depending on problems preventing
+     * tracking at the moment:
+     * <ul>
+     *     <li>if GPS is off - shows Google "Turn on GPS" dialog, giving the user button which will
+     *     turn it on without going to phone Settings,</li>
+     *     <li>once the dialog returned the result (asynchronously) it calls
+     *     {@link Info#trackingAskUpdateStatus(int, Integer, ProblemArr, EShowAskTracking)}</li>
+     *     <li>that dialog, while preparing to show, calls {@link AppState#checkForTracking()} and
+     *     if any tracking problems are found - shows the {@link Dialogs#askEnableTracking(boolean, int, Integer)}</li>
+     * </ul>
+     */
     public void googleAskGpsOn(int messageFixProblemsId,
                                int messageAllFixedId,
                                @NotNull EShowAskTracking eShowProblems) {

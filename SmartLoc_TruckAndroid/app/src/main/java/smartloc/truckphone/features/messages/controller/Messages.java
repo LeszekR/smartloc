@@ -101,9 +101,6 @@ public class Messages {
             return;
         }
 
-        if (!appState.isGpsOn())
-            info.askGpsNoDialog();
-
         schedulerPositioned.scheduleMessage(message, photo, textMessageID);
         saveMessageInStorage(message, photo, textMessageID);
         ActvWebView.rebuildWebViewInCurrentActivity(ActvMessages.class);

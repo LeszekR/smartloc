@@ -14,7 +14,6 @@ import smartloc.truckphone.globals.components.taskRunner.TaskRunner;
 import smartloc.truckphone.globals.configuration.Config;
 import smartloc.truckphone.globals.utils.Util;
 import smartloc.truckphone.globals.utils.UtilsTime;
-import smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTracking;
 import smartloc.truckphone.info.infoForPhoneUser.controller.Info;
 import smartloc.truckphone.info.infoForPhoneUser.controller.Reminders;
 import smartloc.truckphone.main.controller.main.AppState;
@@ -301,6 +300,11 @@ public class MainLoop extends TaskRunner<Void> {
         boolean runOnStart = info.shouldRunRemindersOnStart(reminderProblems);
         remindersToggle(runOnStart);
 
+        // TODO 1: make sure that if tracking is on but gps off - EProblem switch-to-gps is used
+        // If tracking has problems they will trigger Reminders. There the user will be
+        // reminded about them and get buttons to fix them
+        info.trackingAskUpdateStatusNoDialog(trackProblems);
+
         // TODO 1:
         //  przestawić rodo na koniec sprawdzania - żeby można było wysłac na serwer odmowę rodo
         //  wymagania
@@ -420,10 +424,6 @@ public class MainLoop extends TaskRunner<Void> {
         //  - Reminders remember the time and will not show in another hour
         //  - (this will allow also to see and fix tracking problems)
         //  - (this will make it possible to see Reminders anytime, not waiting another hour for them to show)
-
-        // If tracking has problems they will trigger Reminders. There the user will be
-        // reminded about them and get buttons to fix them
-        info.trackingAskUpdateStatus(0, 0, trackProblems, EShowAskTracking.DIALOG_NEVER);
     }
 
     protected void slowDownTracking() {
@@ -445,7 +445,7 @@ public class MainLoop extends TaskRunner<Void> {
      * to fix them. During the time will try to release packets every {@link Config#INTERVAL_RELEASE_PACKETS_ON_RESTORED_LOCATION}.
      * <br><br>Then
      * <ul>
-     *     <li>if locating is restored - calls {@link LocTracker#releasePacketsWaitingForLocation()}
+     *     <li>if locating is restored - calls {@link LocTracker#releasePacketsWaitingForLocation(ProblemArr)}
      *     for it to try get fresh location,</li>
      *     <li>else - releases the packets with any location we can get from {@link LocReceiver#getLastGoodLocation()}</li>.
      * </ul>
@@ -454,7 +454,9 @@ public class MainLoop extends TaskRunner<Void> {
     protected void releasePacketsOnRestoredLocation() {
         if (appState.isLocatingAvailableCheck())
             // the task will be disabled when its successChecker - waitingRoom - says no more waiting packets
-            locTracker.releasePacketsWaitingForLocation();
+            locTracker.releasePacketsWaitingForLocation(trackProblems);
+
+            // if this is the last try then we do not wait any longer for fresh location
         else if (getTask(RELEASE_PACKETS_ON_RESTORED_LOCATION).getNReps() == 1)
             locTracker.releaseWaitingPacketsNow();
     }

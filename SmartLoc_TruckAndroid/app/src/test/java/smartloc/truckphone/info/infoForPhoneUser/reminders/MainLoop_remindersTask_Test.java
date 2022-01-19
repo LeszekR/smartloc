@@ -16,12 +16,14 @@ import smartloc.truckphone.globals.configuration.Config;
 import smartloc.truckphone.globals.dagger.AppGraph;
 import smartloc.truckphone.globals.utils.Util;
 import smartloc.truckphone.globals.utils.UtilsTime;
+import smartloc.truckphone.info.infoForPhoneUser.controller.GoogleGpsOnDialog;
 import smartloc.truckphone.info.infoForPhoneUser.controller.Info;
 import smartloc.truckphone.info.infoForPhoneUser.controller.Reminders;
 import smartloc.truckphone.info.infoForPhoneUser.view.notifications.Notifications;
 import smartloc.truckphone.info.infoForPhoneUser.view.sounds.Sound;
 import smartloc.truckphone.main.controller.main.AppState;
 import smartloc.truckphone.main.controller.main.Main;
+import smartloc.truckphone.main.controller.main.VisibilityChecker;
 import smartloc.truckphone.main.controller.main.mainLoop.EMainTask;
 import smartloc.truckphone.main.controller.main.mainLoop.MainLoopEngine;
 import smartloc.truckphone.main.model.MainStorage;
@@ -60,9 +62,11 @@ public class MainLoop_remindersTask_Test {
     private Notifications notificationsSpy;
     private Sound soundSpy;
     private Info infoSpy;
+    private GoogleGpsOnDialog googleGpsOnDialogSpy;
 
     @Mock private UtilsTime utilsTimeMock;
     @Mock private AppState appStateMock;
+    @Mock private VisibilityChecker visibilityCheckerMock;
     @Mock private MainLoopEngine mainLoopEngineMock;
     @Mock private LocTracker locTrackerMock;
     @Mock private LocActivator locActivatorMock;
@@ -88,7 +92,8 @@ public class MainLoop_remindersTask_Test {
         remindersSpy = spy(new Reminders(appStateMock, dialogsSpy, reqsStorage));
         notificationsSpy = spy(new Notifications(main));
         soundSpy = spy(new Sound(main));
-        infoSpy = spy(new Info(appStateMock, dialogsSpy, googleGpsOnDialog, notificationsSpy, remindersSpy, soundSpy, util));
+        googleGpsOnDialogSpy = spy(new GoogleGpsOnDialog(appStateMock, visibilityCheckerMock));
+        infoSpy = spy(new Info(appStateMock, dialogsSpy, googleGpsOnDialogSpy, notificationsSpy, remindersSpy, soundSpy, util));
         mainLoopSpy = spy(new UnitTestMainLoop(config, utilsTimeMock, appStateMock, mainStorage,
                 mainLoopEngineMock, locTrackerMock, locActivatorMock, infoSpy, remindersSpy,
                 waitingRoomMock, senderMock, util));
@@ -449,8 +454,7 @@ public class MainLoop_remindersTask_Test {
                 false, 0, 1);
 
 
-
-        // NO PROBLEMS - visible => NOT visible 
+        // NO PROBLEMS - visible => NOT visible
         // - reminders-task stays ENABLED
         // - reminders-task keeps LONG interval
         // - reminders timeNextRun is delayed to timeNow + reminders-long-interval

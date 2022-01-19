@@ -81,7 +81,7 @@ public class LocTracker_ReleaseWaitingPackets_Test extends InstrTestBase_LocTrac
 
         // WHEN - LocTracker task RELEASE_PACKETS_WAITING_FOR_POSITION enabled
         waitingThread_A = justStartWaiting(timeoutMs_A, waitInterval);
-        locTrackerSpy.releasePacketsWaitingForLocation();
+        locTrackerSpy.releasePacketsWaitingForLocation(appStateSpy.checkForTracking());
 
         // THEN - LocTracker task RELEASE_PACKETS_WAITING_FOR_POSITION
         // - MainLoop is not involved in keeping timeout
@@ -130,7 +130,7 @@ public class LocTracker_ReleaseWaitingPackets_Test extends InstrTestBase_LocTrac
 
         // WHEN - LocTracker task RELEASE_PACKETS_WAITING_FOR_POSITION runs
         waitingThread_A = justStartWaiting(timeoutMs_A, waitInterval);
-        locTrackerSpy.releasePacketsWaitingForLocation();
+        locTrackerSpy.releasePacketsWaitingForLocation(appStateSpy.checkForTracking());
 
         // THEN - LocTracker task RELEASE_PACKETS_WAITING_FOR_POSITION
         // - runs once
@@ -358,7 +358,7 @@ public class LocTracker_ReleaseWaitingPackets_Test extends InstrTestBase_LocTrac
         schedulerPositionedSpy.scheduleConfirmMessageReceived(5);
         schedulerPositionedSpy.scheduleEventReportId(EEventReport.MESSAGE_READ, 555);
         schedulerPositionedSpy.scheduleCurrentPositionReport();
-        verify(locTrackerSpy, times(3)).releasePacketsWaitingForLocation();
+        verify(locTrackerSpy, times(3)).releasePacketsWaitingForLocation(appStateSpy.checkForTracking());
         // ........
         assertEquals(nPackets, locStorage.getPacketsWaitingForPosition().size());
         assertTrue(locStorage.readActive(makeStorageId_active(RELEASE_PACKETS_WITH_LOCATION), false));
@@ -465,7 +465,7 @@ public class LocTracker_ReleaseWaitingPackets_Test extends InstrTestBase_LocTrac
         schedulerPositionedSpy.scheduleConfirmMessageReceived(5);
         schedulerPositionedSpy.scheduleEventReportId(EEventReport.MESSAGE_READ, 555);
         schedulerPositionedSpy.scheduleCurrentPositionReport();
-        verify(locTrackerSpy, times(3)).releasePacketsWaitingForLocation();
+        verify(locTrackerSpy, times(3)).releasePacketsWaitingForLocation(appStateSpy.checkForTracking());
         // ........
         assertEquals(nPackets, locStorage.getPacketsWaitingForPosition().size());
         assertTrue(locStorage.readActive(makeStorageId_active(RELEASE_PACKETS_WITH_LOCATION), false));
@@ -483,7 +483,7 @@ public class LocTracker_ReleaseWaitingPackets_Test extends InstrTestBase_LocTrac
         // .......
         joinWaitingThread(waitingThread_A);
         // .......
-        verify(infoSpy, times(nPackets)).trackingAskUpdateStatus(anyInt(), isNull(), any(), any());
+        verify(infoSpy, times(nPackets - 1)).trackingAskUpdateStatusNoDialog(any());
         verify(dialogsSpy, never()).askEnableTracking(anyBoolean(), anyInt(), isNull());
         reset(infoSpy, dialogsSpy);
         // .......
@@ -509,7 +509,6 @@ public class LocTracker_ReleaseWaitingPackets_Test extends InstrTestBase_LocTrac
 
 
         // THEN
-        // - Dialog AskTracking was never shown
         // - RELEASE_PACKETS task is disabled
         // - MainLoop task RELEASE_LOCATION_PACKETS_ON_TIMEOUT is disabled
         // - RELEASE_PACKETS run exactly 1 time
@@ -518,9 +517,6 @@ public class LocTracker_ReleaseWaitingPackets_Test extends InstrTestBase_LocTrac
         // - LocationManager is stopped
         // .......
         joinWaitingThread(waitingThread_B);
-        // .......
-        verify(infoSpy, never()).trackingAskUpdateStatus(anyInt(), isNull(), any(), any());
-        verify(dialogsSpy, never()).askEnableTracking(anyBoolean(), anyInt(), isNull());
         // .......
         assertFalse(taskReleasePackets.isActive());
         // .......

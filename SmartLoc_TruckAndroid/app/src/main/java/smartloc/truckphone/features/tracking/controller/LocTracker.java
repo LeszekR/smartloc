@@ -10,7 +10,6 @@ import javax.inject.Singleton;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import lombok.Setter;
-import smartloc.truckphone.R;
 import smartloc.truckphone.features.tracking.controller.locReceiver.LocReceiver;
 import smartloc.truckphone.features.tracking.model.LocStorage;
 import smartloc.truckphone.features.tracking.model.Position;
@@ -21,7 +20,6 @@ import smartloc.truckphone.globals.components.taskRunner.TaskRunner;
 import smartloc.truckphone.globals.configuration.Config;
 import smartloc.truckphone.globals.utils.UtilsTime;
 import smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTracking;
-import smartloc.truckphone.info.infoForPhoneUser.controller.Info;
 import smartloc.truckphone.main.controller.main.AppState;
 import smartloc.truckphone.main.controller.main.mainLoop.EMainTask;
 import smartloc.truckphone.main.controller.main.mainLoop.MainLoop;
@@ -33,7 +31,6 @@ import smartloc.truckphone.testTools.MyLog;
 
 import static smartloc.truckphone.features.tracking.controller.ELocTask.RELEASE_PACKETS_WITH_LOCATION;
 import static smartloc.truckphone.features.tracking.controller.ELocTask.SAVE_POSITION;
-import static smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTracking.DIALOG_IF_TRACKING_ON_BUT_HAS_PROBLEMS;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTracking.DIALOG_NEVER;
 import static smartloc.truckphone.main.controller.main.mainLoop.EMainTask.RELEASE_LOCATION_PACKETS_WAITING_ACCURACY;
 import static smartloc.truckphone.main.controller.main.mainLoop.EMainTask.RELEASE_PACKETS_ON_RESTORED_LOCATION;
@@ -68,7 +65,6 @@ public class LocTracker extends TaskRunner<Location> {
     private final PositionFactory positionFactory;
     private final SchedulerMailbox schedulerMailbox;
     private final SchedulerPositionedWaitingRoom waitingRoom;
-    private final Info info;
 
     @Setter
     private MainLoop mainLoop;
@@ -93,8 +89,7 @@ public class LocTracker extends TaskRunner<Location> {
             @NonNull LocReceiver locReceiver,
             @NonNull PositionFactory positionFactory,
             @NonNull SchedulerMailbox schedulerMailbox,
-            @NonNull SchedulerPositionedWaitingRoom waitingRoom,
-            @NonNull Info info) {
+            @NonNull SchedulerPositionedWaitingRoom waitingRoom) {
 
         super(config, locStorage, utilsTime, locReceiver, waitingRoom);
 
@@ -104,7 +99,6 @@ public class LocTracker extends TaskRunner<Location> {
         this.schedulerMailbox = schedulerMailbox;
         this.positionFactory = positionFactory;
         this.waitingRoom = waitingRoom;
-        this.info = info;
 
         isInputNullable = true;
     }
@@ -281,27 +275,15 @@ public class LocTracker extends TaskRunner<Location> {
      * <br>This is a safety-valve for cases when <tt>LocReceiver</tt>, who should call
      * {@link LocTracker#releaseWaitingPacketsTaskCallback()} fails to do so for any reason - possibly
      * because independent from us {@link LocationManager} fails to provide location.
+     * @param problems
      */
-    public void releasePacketsWaitingForLocation() {
-
-        final ProblemArr problems = checkProblems();
-
-        // We update tracking status for the user
-        // - always - show current status by showing/dismissing notification and setting tracking-button color
-        // - if tracking on but locating not available show dialog asking to fix the problems
-        info.trackingAskUpdateStatus(
-                R.string.dialog_enable_tracking_loctracker,
-                null,
-                problems,
-                DIALOG_IF_TRACKING_ON_BUT_HAS_PROBLEMS);
+    public void releasePacketsWaitingForLocation(@Nullable ProblemArr problems) {
 
         // Tracking is off - the user does not want to send any locations now
         // - we release the packets with null location
         // - and turn off all tasks started to get new location
-        if (!appState.isTrackingOn()) {
+        if (!appState.isTrackingOn())
             releaseWaitingPacketsNow();
-            return;
-        }
 
         // Tracking is on, we can get fresh location. We:
         // - activate task RELEASE_PACKETS_WAITING_FOR_POSITION
@@ -314,7 +296,7 @@ public class LocTracker extends TaskRunner<Location> {
         //   we guarantee MainLoop will repeat call to releasePacketsWaitingForLocation after timeout.
         //   If location comes before timeout then MainLoop.RELEASE_LOCATION_PACKETS_ON_TIMEOUT
         //   will be turned off in repeatReleaseIfTimeout(false) - see the following code.
-        if (appState.isLocatingAvailable(problems)) {
+        else if (appState.isLocatingAvailable(problems)) {
 
             // We
             // - start counting attempts to get location with desired accuracy
@@ -329,11 +311,8 @@ public class LocTracker extends TaskRunner<Location> {
         // Tracking is on, locating is unavailable but we have fresh location. We:
         // - use it and do not restart or speed-up LocTracker (to save resources).
         // - turn off MainLoop.RELEASE_LOCATION_PACKETS_ON_TIMEOUT()
-        else if (locReceiver.getLastGoodLocation() != null) {
+        else if (locReceiver.getLastGoodLocation() != null)
             releaseWaitingPacketsNow();
-//            runTask(RELEASE_PACKETS_WITH_LOCATION, locReceiver.getLastGoodLocation());
-//            disableMainLoopLocWaitingTasks();
-        }
 
         // Tracking is on but no fresh location, can't get one at the moment, we need the user to
         // Tracking is on but no fresh location, can't get one at the moment, we need the user to

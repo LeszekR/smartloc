@@ -235,7 +235,7 @@ public class AppModule {
 
         return new LocTracker(
                 config, utilsTime, appState, locStorage, locReceiver,
-                positionFactory, schedulerMailbox, waitingRoom, info);
+                positionFactory, schedulerMailbox, waitingRoom);
     }
 
     @Singleton
@@ -300,12 +300,14 @@ public class AppModule {
     @Singleton
     @Provides
     public SchedulerPositioned provideSchedulerPositioned(
+            @NonNull AppState appState,
+            @NonNull Info info,
             @NonNull LocTracker locTracker,
             @NonNull SchedulerPositionedWaitingRoom waitingRoom,
             @NonNull PacketToServerHandlerBox packetToServerHandlerBox,
             @NonNull PacketFromServerHandlerBox packetFromServerHandlerBox,
             @NonNull ServerCommandExecutor serverCommandExecutor) {
-        return new SchedulerPositioned(locTracker, waitingRoom, packetToServerHandlerBox, packetFromServerHandlerBox, serverCommandExecutor);
+        return new SchedulerPositioned(appState, info, locTracker, waitingRoom, packetToServerHandlerBox, packetFromServerHandlerBox, serverCommandExecutor);
     }
 
     @Singleton

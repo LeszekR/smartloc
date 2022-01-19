@@ -43,7 +43,7 @@ public class InstrTestLocTracker extends LocTracker {
                                @NonNull SchedulerMailbox schedulerMailbox,
                                @NonNull SchedulerPositionedWaitingRoom waitingRoom,
                                @NonNull Info info) {
-        super(config, utilsTime, appState, locStorage, locReceiver, positionFactory, schedulerMailbox, waitingRoom, info);
+        super(config, utilsTime, appState, locStorage, locReceiver, positionFactory, schedulerMailbox, waitingRoom);
     }
 
     /**

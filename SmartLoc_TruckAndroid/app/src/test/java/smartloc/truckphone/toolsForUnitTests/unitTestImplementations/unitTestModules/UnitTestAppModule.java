@@ -321,13 +321,15 @@ public class UnitTestAppModule extends AppModule {
     @Singleton
     @Provides
     public SchedulerPositioned provideSchedulerPositioned(
+            @NonNull AppState appState,
+            @NonNull Info info,
             @NonNull LocTracker locTracker,
             @NonNull SchedulerPositionedWaitingRoom waitingRoom,
             @NonNull PacketToServerHandlerBox packetToServerHandlerBox,
             @NonNull PacketFromServerHandlerBox packetFromServerHandlerBox,
             @NonNull ServerCommandExecutor serverCommandExecutor) {
 
-        final SchedulerPositioned schedulerPositionedSpy = spy(new SchedulerPositioned(locTracker, waitingRoom, packetToServerHandlerBox, packetFromServerHandlerBox, serverCommandExecutor));
+        final SchedulerPositioned schedulerPositionedSpy = spy(new SchedulerPositioned(appState, info, locTracker, waitingRoom, packetToServerHandlerBox, packetFromServerHandlerBox, serverCommandExecutor));
 
         // circular dependencies
         ((PacketFromServerHandler_Message) packetFromServerHandlerBox

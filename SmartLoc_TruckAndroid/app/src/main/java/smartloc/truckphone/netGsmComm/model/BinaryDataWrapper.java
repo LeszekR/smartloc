@@ -1,23 +1,14 @@
 package smartloc.truckphone.netGsmComm.model;
 
 
+import org.jetbrains.annotations.NotNull;
+
+import lombok.AllArgsConstructor;
 import lombok.Getter;
-import lombok.Setter;
 
+@AllArgsConstructor
 public class BinaryDataWrapper {
-
-    @Setter
-    @Getter
-    private String name;
-    @Setter
-    @Getter
-    private byte[] data;
-    @Getter
-    private final String filename;
-
-    public BinaryDataWrapper(String name, String filename, byte[] data) {
-        this.name = name;
-        this.filename = filename;
-        this.data = data;
-    }
+    @Getter @NotNull private final String name;
+    @Getter @NotNull private final String filename;
+    @Getter @NotNull private final byte[] data;
 }

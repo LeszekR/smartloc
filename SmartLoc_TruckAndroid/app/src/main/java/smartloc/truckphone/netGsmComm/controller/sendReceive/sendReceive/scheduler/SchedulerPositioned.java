@@ -2,6 +2,8 @@ package smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.schedu
 
 import android.graphics.Bitmap;
 
+import org.jetbrains.annotations.NotNull;
+
 import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
@@ -11,9 +13,13 @@ import smartloc.truckphone.features.miscServerRequests.controller.ServerCommandE
 import smartloc.truckphone.features.tracking.controller.LocTracker;
 import smartloc.truckphone.features.tracking.model.LocStorage;
 import smartloc.truckphone.features.tracking.model.Position;
+import smartloc.truckphone.globals.components.model.ProblemArr;
 import smartloc.truckphone.globals.configuration.Config;
+import smartloc.truckphone.info.infoForPhoneUser.controller.Info;
+import smartloc.truckphone.info.infoForPhoneUser.controller.Reminders;
 import smartloc.truckphone.info.infoForServer.EEventReport;
 import smartloc.truckphone.info.infoForServer.EventReport;
+import smartloc.truckphone.main.controller.main.AppState;
 import smartloc.truckphone.main.controller.main.mainLoop.MainLoop;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.Receiver;
 import smartloc.truckphone.netGsmComm.model.packet.EPacketFromServer;
@@ -69,6 +75,8 @@ public class SchedulerPositioned {
 
     private final String TAG = getClass().getSimpleName() + "@" + this.hashCode();
 
+    private final AppState appState;
+    private final Info info;
     private final LocTracker locTracker;
     private final SchedulerPositionedWaitingRoom waitingRoom;
     private final PacketToServerHandler_ConfirmMessageReception packetToServerHandler_ConfirmMessageReception;
@@ -83,12 +91,16 @@ public class SchedulerPositioned {
     // CONSTRUCTOR
     // ==============================================================================================
     public SchedulerPositioned(
+            @NonNull AppState appState,
+            @NonNull Info info,
             @NonNull LocTracker locTracker,
             @NonNull SchedulerPositionedWaitingRoom waitingRoom,
             @NonNull PacketToServerHandlerBox packetToServerHandlerBox,
             @NonNull PacketFromServerHandlerBox packetFromServerHandlerBox,
             @NonNull ServerCommandExecutor serverCommandExecutor) {
 
+        this.appState = appState;
+        this.info = info;
         this.locTracker = locTracker;
         this.waitingRoom = waitingRoom;
         this.packetToServerHandler_ConfirmMessageReception =
@@ -128,11 +140,21 @@ public class SchedulerPositioned {
 
     // MAILBOX - FOR PACKETS WAITING FOR FRESH POSITION
     // ==============================================================================================
+    /**
+     * Will update tracking status in UI but will NOT ask the user to fix possible tracking problems.
+     * It must be done before calling <tt>scheduleCurrentPositionReport()</tt>.
+     * @see SchedulerPositioned#scheduleWithPosition(PacketToServer)
+     */
     public void scheduleEventReport(@NonNull EEventReport report) {
         PacketToServer packet = packetToServerHandler_EventReport.build(report.getSymbol());
         scheduleWithPosition(packet);
     }
 
+    /**
+     * Will update tracking status in UI but will NOT ask the user to fix possible tracking problems.
+     * It must be done before calling <tt>scheduleCurrentPositionReport()</tt>.
+     * @see SchedulerPositioned#scheduleWithPosition(PacketToServer)
+     */
     public void scheduleEventReportId(@NonNull EEventReport report, long id) {
         PacketToServer packet = packetToServerHandler_EventReport.build(
                 report.getSymbol(),
@@ -140,12 +162,14 @@ public class SchedulerPositioned {
         scheduleWithPosition(packet);
     }
 
-    // TODO 9: now if problems prevent getting current position - new message will not be sent
-    //  immediately because the app will wait Config.TRACK_WAIT_FOR_FRESH_LOC_TIMEOUT for the user
-    //  to fix the problems. Only when the problems are fixed or timeout expired the message will be
-    //  sent. If this causes unwelcome delays in sending messages (some of them should be sent
-    //  asap while the timeout is several minutes) then add code sending messages immediately with
-    //  null position if fresh one is not available.
+    // TODO 1: check and probably replace packetToServerHandler_Message with
+    //  packetToServerHandler_MessageWithImage, and remove packetToServerHandler_MessageWithImage
+    //  as redundant - or make Bitmap photo @NotNull and keep both
+    /**
+     * Will update tracking status in UI but will NOT ask the user to fix possible tracking problems.
+     * It must be done before calling <tt>scheduleCurrentPositionReport()</tt>.
+     * @see SchedulerPositioned#scheduleWithPosition(PacketToServer)
+     */
     public void scheduleMessage(@NonNull String text, @Nullable Bitmap photo, int textMessageID) {
         PacketToServer packet = packetToServerHandler_MessageWithImage.build(text, photo, textMessageID);
         scheduleWithPosition(packet);
@@ -156,16 +180,29 @@ public class SchedulerPositioned {
 //        scheduleWithPosition(packet);
 //    }
 
+    /**
+     * Will update tracking status in UI but will NOT ask the user to fix possible tracking problems.
+     * @see SchedulerPositioned#scheduleWithPosition(PacketToServer)
+     */
     public void scheduleConfirmMessageReceived(int textMessageID) {
         PacketToServer packet = packetToServerHandler_ConfirmMessageReception.build(textMessageID);
         scheduleWithPosition(packet);
     }
 
+    /**
+     * Will update tracking status in UI but will NOT ask the user to fix possible tracking problems.
+     * @see SchedulerPositioned#scheduleWithPosition(PacketToServer)
+     */
     public void scheduleConfirmMessageViewed(int textMessageID) {
         PacketToServer packet = packetToServerHandler_ConfirmMessageView.build(textMessageID);
         scheduleWithPosition(packet);
     }
 
+    /**
+     * Will update tracking status in UI but will NOT ask the user to fix possible tracking problems.
+     * It must be done before calling <tt>scheduleCurrentPositionReport()</tt>.
+     * @see SchedulerPositioned#scheduleWithPosition(PacketToServer)
+     */
     public void scheduleCurrentPositionReport() {
         PacketToServer packet = packetToServerHandler_PositionReport.buildEmpty();
         scheduleWithPosition(packet);
@@ -174,8 +211,27 @@ public class SchedulerPositioned {
 
     // PRIVATE
     // ==============================================================================================
+    /**
+     * After scheduling the <tt>Packet</tt> will also update tracking status in UI.
+     * <br><br>
+     * Apart from calls from {@link EventReport#sendEventPosition(EEventReport)}
+     * it will not harass the user with the dialog asking to fix possible tracking problems here.
+     * The user will be asked to fix them independently in {@link Reminders} called regularly
+     * from {@link MainLoop}.
+     * <br><br>
+     * Only{@link EventReport#sendEventPosition(EEventReport)} will show the user dialog calling to
+     * fix the problems before scheduling its {@link PacketToServer} as this request clearly
+     * communicates to the user the wish from its superiors to provide current location.
+    */
     private void scheduleWithPosition(PacketToServer packet) {
         waitingRoom.addPacket(packet);
-        locTracker.releasePacketsWaitingForLocation();
+        final ProblemArr problems = appState.checkForTracking();
+        locTracker.releasePacketsWaitingForLocation(problems);
+        if (!isPositionRequest(packet))
+            info.trackingAskUpdateStatusNoDialog(problems);
+    }
+
+    private boolean isPositionRequest(@NotNull PacketToServer packet) {
+        return packet.getEPacketToServer().equals(EPacketToServer.POSITION_REPORT);
     }
 }

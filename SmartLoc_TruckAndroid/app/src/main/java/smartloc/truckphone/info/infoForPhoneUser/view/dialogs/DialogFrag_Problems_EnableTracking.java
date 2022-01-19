@@ -18,7 +18,7 @@ public class DialogFrag_Problems_EnableTracking extends DialogFrag_Problems {
     }
 
     /**
-     * Since {@link LocTracker#releasePacketsWaitingForLocation()} can be called multiple times
+     * Since {@link LocTracker#releasePacketsWaitingForLocation(smartloc.truckphone.globals.components.model.ProblemArr)} can be called multiple times
      * in a row we do not want it to torture the user with repeating dialog asking them to fix
      * location problems.
      * @return

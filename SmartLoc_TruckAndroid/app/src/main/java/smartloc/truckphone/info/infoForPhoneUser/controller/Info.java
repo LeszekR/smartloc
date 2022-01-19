@@ -300,6 +300,10 @@ public class Info {
 
     // TODO 2: probably introduce "synchronized" to many methods - analyze it
 
+    // TODO 0: instr test all scenarios of showing GPS-on and askTracking dialogs +
+    //  update-tracking-status in UI - test by calling from top: MainLoop, Messages, Orders,
+    //  LocActivator, HttpReceiver - etc
+    // TODO 0: test - or check/refactor existing test: trackingAskUpdateStatus()
     /**
      * Updates tracking status for the user:
      * <ul>
@@ -314,9 +318,9 @@ public class Info {
      *                      <br><br>
      */
     public synchronized void trackingAskUpdateStatus(int messageFixProblemsId,
-                                                      @Nullable Integer messageAllFixedId,
-                                                      @Nullable ProblemArr problems,
-                                                      @NotNull EShowAskTracking eShowProblems) {
+                                                     @Nullable Integer messageAllFixedId,
+                                                     @Nullable ProblemArr problems,
+                                                     @NotNull EShowAskTracking eShowProblems) {
 
         if (util.isArrayEmpty(problems)) {
             notifications.cancelAskTracking();
@@ -333,9 +337,21 @@ public class Info {
         }
     }
 
+    public synchronized void trackingAskUpdateStatusNoDialog(@Nullable ProblemArr problems) {
+        trackingAskUpdateStatus(0, 0, problems, DIALOG_NEVER);
+    }
+
+    /**
+     * If GPS is off - calls {@link GoogleGpsOnDialog#googleAskGpsOn(int, int, EShowAskTracking)}.
+     * In case any problems other than gps-off are found also <tt>trackingAskUpdateStatus(...)</tt>
+     * will be called there.
+     * <br><br>
+     * Else calls {@link Info#trackingAskUpdateStatus(int, Integer, ProblemArr, EShowAskTracking)}
+     */
+    // TODO 0: test askGpsAndProblemsFix()
     public void askGpsAndProblemsFix(int messageFixProblemsId,
-                                      int messageAllFixedId,
-                                      @NotNull EShowAskTracking eShowProblems) {
+                                     int messageAllFixedId,
+                                     @NotNull EShowAskTracking eShowProblems) {
 
         // googleGpsOnDialog.googleAskGpsOn() will ASYNCHRONOUSLY call trackingAskUpdateStatus()
         if (!appState.isGpsOn())
@@ -351,6 +367,15 @@ public class Info {
                     eShowProblems);
     }
 
+    // TODO 0: test askGpsNoDialog()
+
+    /**
+     * 1. Shows Google "Turn on GPS" dialog
+     * <br>
+     * 2. Then on async result calls
+     * {@link Info#trackingAskUpdateStatus(int, Integer, ProblemArr, EShowAskTracking)} which
+     * updates tracking status in whole app (notification, tracking button).
+     */
     public void askGpsNoDialog() {
         googleGpsOnDialog.googleAskGpsOn(0, 0, DIALOG_NEVER);
     }
