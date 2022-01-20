@@ -187,12 +187,12 @@ public class InstrTestBaseUiAuto {
         return By.textContains(text);
     }
 
-    protected void click_textIdContains(int textId) {
+    protected void clickUiAuto_textIdContains(int textId) {
         assertTrue(device.wait(untilHasByTextContainsId(textId), waitTime()));
         device.findObject(getByTextIdContains(textId)).click();
     }
 
-    protected boolean click_byText(@NotNull String text, boolean mustFindIt, boolean waitTillGone) {
+    protected boolean clickUiAuto_byText(@NotNull String text, boolean mustFindIt, boolean waitTillGone) {
         boolean hasIt = device.wait(Until.hasObject(By.text(text)), waitTime());
         if (mustFindIt)
             assertTrue(hasIt);
@@ -313,7 +313,7 @@ public class InstrTestBaseUiAuto {
                                         int notifTextId,
                                         @NotNull String... resultTexts) {
         showNotif.run();
-        clickNotification(notifTextId);
+        clickUiAuto_Notification(notifTextId);
 
         boolean hasText = false;
         for (String tx : resultTexts)
@@ -324,7 +324,7 @@ public class InstrTestBaseUiAuto {
         assertTrue(hasText);
     }
 
-    protected void clickNotification(int notifTextId) {
+    protected void clickUiAuto_Notification(int notifTextId) {
         device.openNotification();
         assertTrue(device.wait(untilHasByTextContainsId(notifTextId), waitTime()));
         device.findObject(getByTextIdContains(notifTextId)).click();
@@ -377,11 +377,11 @@ public class InstrTestBaseUiAuto {
         UiObject2 switchGSM;
 
         if (isVersionExactly(28)) {
-            click_byText("Network & internet", false, true);
-            click_byText("Mobile network", false, true);
+            clickUiAuto_byText("Network & internet", false, true);
+            clickUiAuto_byText("Mobile network", false, true);
             nPressBack += 2;
         } else {
-            nPressBack += click_byText("Data usage", false, true) ? 1 : 0;
+            nPressBack += clickUiAuto_byText("Data usage", false, true) ? 1 : 0;
         }
 
         switchList = device.findObjects(By.clazz("android.widget.Switch"));
@@ -401,7 +401,7 @@ public class InstrTestBaseUiAuto {
         }
 
         if (!isVersionExactly(28))
-            click_byText("OK", false, true);
+            clickUiAuto_byText("OK", false, true);
 
         for (int i = 0; i < nPressBack; i++)
             device.pressBack();

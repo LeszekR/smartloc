@@ -350,7 +350,7 @@ public class Reminders_Test extends InstrTestBaseUiAuto {
 
         // TEST ACTION - tap notification
         notifications.showAskReminders();
-        clickNotification(R.string.notif_reminders_title);
+        clickUiAuto_Notification(R.string.notif_reminders_title);
 
         // ASSERT reminders dialog is showing, and contains required text
         assertTrue(device.wait(untilHasByTextContainsId(textIdWithProblems), waitTime()));

@@ -115,11 +115,11 @@ public class DialogsTest_AllDialogs_UiAuto extends InstrTestBaseUiAuto {
         // check if dialogs scheduled in background start to show
 //        device.findObject(byTextId(R.string.dialog_info_cant_copy_unread_order));
         waitForTextId(R.string.dialog_info_cant_copy_unread_order);
-        click_textIdContains(R.string.dialog_button_ok);
+        clickUiAuto_textIdContains(R.string.dialog_button_ok);
 
         // check if remaining dialogs show properly
-        click_textIdContains(NETWORK_LONG_OFF.problemListTxt);
-        click_textIdContains(PERMISSION_FILES_OFF.problemListTxt);
+        clickUiAuto_textIdContains(NETWORK_LONG_OFF.problemListTxt);
+        clickUiAuto_textIdContains(PERMISSION_FILES_OFF.problemListTxt);
     }
 
     @Ignore("Can't kill app in mid-test - test framework crashes then")

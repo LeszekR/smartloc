@@ -39,6 +39,7 @@ import androidx.test.uiautomator.UiObject2;
 import androidx.test.uiautomator.UiObjectNotFoundException;
 import androidx.test.uiautomator.UiSelector;
 import androidx.test.uiautomator.Until;
+import smartloc.truckphone.R;
 import smartloc.truckphone.exceptions.EProdException;
 import smartloc.truckphone.exceptions.MException;
 import smartloc.truckphone.globals.components.model.ProblemArr;
@@ -54,6 +55,7 @@ import static androidx.core.content.ContextCompat.getSystemService;
 import static androidx.test.espresso.Espresso.onData;
 import static androidx.test.espresso.Espresso.onView;
 import static androidx.test.espresso.action.ViewActions.click;
+import static androidx.test.espresso.assertion.ViewAssertions.doesNotExist;
 import static androidx.test.espresso.assertion.ViewAssertions.matches;
 import static androidx.test.espresso.matcher.RootMatchers.isPlatformPopup;
 import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
@@ -111,24 +113,26 @@ public class InstrTestUtils {
     }
 
 
-    /** CLICK VIEW */
+    /**
+     * CLICK VIEW
+     */
     public static void clickEspresso_TextId(int textId) {
-        viewWithTextId(textId).check(isShowing());
+//        viewWithTextId(textId).check(isShowing());
         viewWithTextId(textId).perform(click());
     }
 
     public static void clickEspresso_Text(@NotNull String text) {
-        viewWithText(text).check(isShowing());
+//        viewWithText(text).check(isShowing());
         viewWithText(text).perform(click());
     }
 
     public static void clickEspresso_ViewId(int viewId) {
-        viewWithId(viewId).check(isShowing());
+//        viewWithId(viewId).check(isShowing());
         viewWithId(viewId).perform(click());
     }
 
-    public static void clickEspresso_Problem(@NotNull EProblem problem){
-        viewWithProblem(problem).check(isShowing());
+    public static void clickEspresso_Problem(@NotNull EProblem problem) {
+//        viewWithProblem(problem).check(isShowing());
         viewWithProblem(problem).perform(click());
     }
 
@@ -265,8 +269,13 @@ public class InstrTestUtils {
         return onView(withId(viewId));
     }
 
-    public static ViewInteraction viewWithText(String message) {
-        return onView(withText(message));
+    public static ViewInteraction viewWithText(@NotNull String... textOptions) {
+        ViewInteraction viewInteraction = null;
+        for (String tx : textOptions) {
+            viewInteraction = onView(withText(tx));
+            if (viewInteraction != null) break;
+        }
+        return viewInteraction;
     }
 
     public static boolean isNotifShowing(Integer notifId) {
@@ -315,7 +324,7 @@ public class InstrTestUtils {
         location.setLongitude(lon);
         location.setTime(time);
         if (accuracy != null)
-        location.setAccuracy(accuracy);
+            location.setAccuracy(accuracy);
 
 //        location.setAltitude(0.0);
 //        location.setSpeed(50.0f);
@@ -333,7 +342,7 @@ public class InstrTestUtils {
         if (location == null)
             return "NULL LOCATION";
 
-        String locString =  location.getLatitude() + "-" + location.getLongitude() + " " + location.getTime();
+        String locString = location.getLatitude() + "-" + location.getLongitude() + " " + location.getTime();
         if (location.hasAccuracy())
             locString += " " + location.getAccuracy();
         return locString;
@@ -344,12 +353,82 @@ public class InstrTestUtils {
         if (location == null)
             return "NULL LOCATION";
 
-        String locString =  location.getLatitude() + "-" + location.getLongitude();
+        String locString = location.getLatitude() + "-" + location.getLongitude();
         if (location.hasAccuracy())
             locString += " " + location.getAccuracy();
         return locString;
     }
 
+
+    /**
+     * DIALOG GOOGLE GPS START
+     */
+    final static String[] GOOGLE_GPS_CANCEL_TEXTS = {"Thanks", "THANKS"};
+    final static String[] GOOGLE_GPS_OK_TEXTS = {"Ok", "OK"};
+
+    public static void assertGoogleGpsShow() {
+        viewWithText(GOOGLE_GPS_CANCEL_TEXTS).check(isShowing());
+    }
+
+    public static void assertGoogleGpsNoShow() {
+        isEspresso_NotShowing_ByText(GOOGLE_GPS_CANCEL_TEXTS);
+    }
+
+    public static void clickGoogleGpsCancel() {
+        clickDialog_checkNotDisplayed_ByTexts(GOOGLE_GPS_CANCEL_TEXTS);
+    }
+
+    public static void clickGoogleGpsOk() {
+        clickDialog_checkNotDisplayed_ByTexts(GOOGLE_GPS_OK_TEXTS);
+    }
+
+    public static void assertTrackingStartShow() {
+        viewWithTextId(R.string.dialog_tracking_start_button_start_now).check(isShowing());
+    }
+
+    /**
+     * DIALOG START TRACKING
+     */
+    public static void assertTrackingStartNoShow() {
+        isEspresso_NotShowing_ByTextId(R.string.dialog_tracking_start_button_start_now);
+    }
+
+    public static void clickTrackingStartCancel() {
+        clickDialog_checkNotDisplayed_ByTextIds(R.string.dialog_button_cancel);
+    }
+
+    public static void clickTrackingStartNow() {
+        clickDialog_checkNotDisplayed_ByTextIds(R.string.dialog_tracking_start_button_start_now);
+    }
+
+    public static void clickTrackingStartDelayed() {
+        clickDialog_checkNotDisplayed_ByTextIds(R.string.dialog_tracking_start_button_start_delayed);
+    }
+
+
+    /**
+     * MAIN ACTIVITY TRACKING BUTTON
+     */
+    public static void assertTrackingButtonColorAlarm() {
+        assertTrackingButtonColor(R.color.background_button_main_alarm);
+    }
+
+    public static void assertTrackingButtonColorWarning() {
+        assertTrackingButtonColor(R.color.background_button_main_warning);
+    }
+
+    public static void assertTrackingButtonColorOk() {
+        assertTrackingButtonColor(R.color.background_button_main_ok);
+    }
+
+    private static void assertTrackingButtonColor(int colorId) {
+        viewWithId(R.id.button_tracking)
+                .check(matches(ColorMatcherBackground.matchesBackgroundColor(colorId)));
+    }
+
+    /**
+     * VIEW FINDING
+     */
     public enum ProblemTextType {DIALOG, PROBLEM_LIST, NOTIF}
 
     @NotNull
@@ -366,16 +445,16 @@ public class InstrTestUtils {
     }
 
     @NotNull
-    private static String stringRes(Integer dialogTxt) {
-        return Main.getMainContext().getString(Objects.requireNonNull(dialogTxt));
+    private static String stringRes(int dialogTxt) {
+        return Main.getMainContext().getString(dialogTxt);
+//        return Main.getMainContext().getString(Objects.requireNonNull(dialogTxt));
     }
 
-    public static ViewInteraction viewWithTextId(Integer stringId) {
-        assert stringId != null;
+    public static ViewInteraction viewWithTextId(int stringId) {
         return onView(withText(stringId));
     }
 
-    public static ViewInteraction viewWithProblem(EProblem problem) {
+    public static ViewInteraction viewWithProblem(@NotNull EProblem problem) {
         return viewWithTextId(Objects.requireNonNull(problem.problemListTxt));
     }
 
@@ -386,11 +465,48 @@ public class InstrTestUtils {
 
     @NotNull
     public static ViewAssertion isNotShowing() {
-//        try {
-            return matches(not(isDisplayed()));
-//        } catch (Exception e) {
-//            return doesNotExist();
-//        }
+        return matches(not(isDisplayed()));
+    }
+
+    public static void isEspresso_NotShowing_ByText(@NotNull String... texts) {
+        assert texts.length > 0;
+        ViewInteraction viewInteraction = viewWithText(texts);
+        try {
+            viewInteraction.check(isNotShowing());
+        } catch (Exception e) {
+            viewInteraction.check(doesNotExist());
+        }
+    }
+
+    public static void isEspresso_NotShowing_ByTextId(int textId) {
+        ViewInteraction viewInteraction = viewWithTextId(textId);
+        try {
+            viewInteraction.check(isNotShowing());
+        } catch (Exception e) {
+            viewInteraction.check(doesNotExist());
+        }
+    }
+
+    public static void clickDialog_checkNotDisplayed_ByTexts(@NotNull String... texts) {
+        assert texts.length > 0;
+        final ViewInteraction viewInteraction = viewWithText(texts);
+        viewInteraction.perform(click());
+        viewInteraction.check(isNotShowing());
+    }
+
+    public static void clickDialog_checkNotDisplayed_ByTextIds(int... textIds) {
+        boolean found = false;
+        for (int id : textIds) {
+            final ViewInteraction viewInteraction = null;
+            try {
+                viewInteraction.check(isShowing());
+                viewInteraction.perform(click());
+                viewInteraction.check(isNotShowing());
+                break;
+            } catch (Exception e) {
+                // no op
+            }
+        }
     }
 
     public static void selectSpinnerInDialog(int spinnerId, String selectText) {
@@ -720,4 +836,11 @@ public class InstrTestUtils {
     public static void printCaseSeparator(int caseNo) {
         System.out.println("\n\n\t== case " + caseNo + " ==============================\n");
     }
+
+    // METHOD_THEN_UI - UI elements influenced
+    // - Google dialog turn-on-GPS
+    // - dialog fix-tracking-problems
+    // - UI tracking button color (GREEN, YELLOW, RED)
+    // - notification show-cancel
+    private enum EDialogAction {IS_SHOWING, NOT_SHOWING, CLICK_OK, CLICK_CANCEL}
 }
