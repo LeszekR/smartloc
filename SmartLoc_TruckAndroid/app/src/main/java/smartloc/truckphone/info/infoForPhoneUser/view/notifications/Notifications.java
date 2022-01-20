@@ -180,8 +180,11 @@ public class Notifications {
                 pendingIntent);
     }
 
+    // TU PRZERWAŁEM - make makeIntentForActivity() public for tests - possibly via InstrTestNotifications
+    //  use it in LocActivatorTest.notificationClick()
+
     @NotNull
-    private Intent makeIntentForActivity(@NotNull Class<? extends BaseActivity> activityClass,
+    protected Intent makeIntentForActivity(@NotNull Class<? extends BaseActivity> activityClass,
                                          @Nullable Integer actionId) {
 
         final Intent intent = new Intent(context, activityClass);

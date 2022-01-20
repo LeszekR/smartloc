@@ -83,6 +83,7 @@ public class ActvMain extends BaseActivity {
 
     /**
      * When it is called:
+     * <br>
      * https://developer.android.com/guide/components/activities/tasks-and-back-stack#IntentFlagsForTasks
      */
     @Override

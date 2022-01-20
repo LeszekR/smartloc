@@ -110,6 +110,29 @@ public class InstrTestUtils {
         InstrumentationRegistry.getInstrumentation().runOnMainSync(runnable);
     }
 
+
+    /** CLICK VIEW */
+    public static void clickEspresso_TextId(int textId) {
+        viewWithTextId(textId).check(isShowing());
+        viewWithTextId(textId).perform(click());
+    }
+
+    public static void clickEspresso_Text(@NotNull String text) {
+        viewWithText(text).check(isShowing());
+        viewWithText(text).perform(click());
+    }
+
+    public static void clickEspresso_ViewId(int viewId) {
+        viewWithId(viewId).check(isShowing());
+        viewWithId(viewId).perform(click());
+    }
+
+    public static void clickEspresso_Problem(@NotNull EProblem problem){
+        viewWithProblem(problem).check(isShowing());
+        viewWithProblem(problem).perform(click());
+    }
+
+
     /**
      * WARNING: This <tt>ViewAction</tt> does NOT fire value change listeners
      * <br>source:
@@ -204,6 +227,7 @@ public class InstrTestUtils {
 
         return perm;
     }
+
 
     /**
      * Method that allows returning to the application from Recent Apps
@@ -326,7 +350,6 @@ public class InstrTestUtils {
         return locString;
     }
 
-
     public enum ProblemTextType {DIALOG, PROBLEM_LIST, NOTIF}
 
     @NotNull
@@ -435,6 +458,7 @@ public class InstrTestUtils {
         adbExec(new String[]{command});
     }
 
+
     /**
      * KILL THE APP FOR TESTS
      */
@@ -527,6 +551,7 @@ public class InstrTestUtils {
         }
         throw MException.get(EInstrTestException.FAILED_ADB_GETSTRING_COMMAND, command, TAG);
     }
+
 
     /**
      * THIS DOES NOT WORK FOR FINAL FIELDS HERE - TESTED ON CONFIG - field.value remains unchanged
@@ -652,6 +677,9 @@ public class InstrTestUtils {
 ////        doReturn(instant.toEpochMilli()).when(timeNowMillis());
 //    }
 
+    /**
+     * PREPARE TASK_RUNNER TASKS
+     */
     public static void prepTask(@NotNull InstrTestConfig fConfig, boolean active, @org.jetbrains.annotations.Nullable Integer nReps, long timeNextRun, LoopTask task) {
         prepTaskWithInterval(fConfig, active, nReps, timeNextRun, task.getInterval(), task);
     }

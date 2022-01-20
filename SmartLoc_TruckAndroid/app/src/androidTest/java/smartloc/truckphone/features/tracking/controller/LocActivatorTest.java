@@ -1,13 +1,20 @@
 package smartloc.truckphone.features.tracking.controller;
 
+import org.jetbrains.annotations.NotNull;
 import org.junit.Test;
 
+import smartloc.truckphone.R;
 import smartloc.truckphone.globals.components.model.ProblemArr;
 import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
+import smartloc.truckphone.main.view.ActvMain;
 import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestSuperclasses.InstrTestBase;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
 import static org.mockito.Mockito.doReturn;
+import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.clickEspresso_Problem;
+import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.clickEspresso_TextId;
+import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.clickEspresso_ViewId;
 import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.makeProblemArr;
 
 public class LocActivatorTest extends InstrTestBase {
@@ -55,30 +62,30 @@ public class LocActivatorTest extends InstrTestBase {
 
     @Test
     public void setApplicationState_Test() {
-        setApplicationState(true, true, true, true);
-        setApplicationState(true, true, true, false);
-        setApplicationState(true, true, false, true);
-        setApplicationState(true, true, false, false);
+        with(true, true, true, true);
+        with(true, true, true, false);
+        with(true, true, false, true);
+        with(true, true, false, false);
 
-        setApplicationState(true, false, true, true);
-        setApplicationState(true, false, true, false);
-        setApplicationState(true, false, false, true);
-        setApplicationState(true, false, false, false);
+        with(true, false, true, true);
+        with(true, false, true, false);
+        with(true, false, false, true);
+        with(true, false, false, false);
 
-        setApplicationState(false, true, true, true);
-        setApplicationState(false, true, true, false);
-        setApplicationState(false, true, false, true);
-        setApplicationState(false, true, false, false);
+        with(false, true, true, true);
+        with(false, true, true, false);
+        with(false, true, false, true);
+        with(false, true, false, false);
 
-        setApplicationState(false, false, true, true);
-        setApplicationState(false, false, true, false);
-        setApplicationState(false, false, false, true);
-        setApplicationState(false, false, false, false);
+        with(false, false, true, true);
+        with(false, false, true, false);
+        with(false, false, false, true);
+        with(false, false, false, false);
     }
 
 
     // =============================================================================================
-    private void setApplicationState(boolean trackingOn, boolean gpsOn, boolean locAvailableOtherwise, boolean appVisible) {
+    private void with(boolean trackingOn, boolean gpsOn, boolean locAvailableOtherwise, boolean appVisible) {
         appStateSpy.killProblemsAllExceptLeaveReal(EProblem.TRACKING_OFF);
 
         // TRACKING
@@ -118,5 +125,51 @@ public class LocActivatorTest extends InstrTestBase {
         assertEquals(!locAvailableOtherwise, appStateSpy.hasProblem(EProblem.PERMISSION_LOC_OFF));
         // .....................................................................
         assertEquals(appVisible, appStateSpy.isAppVisible());
+    }
+
+    private void when() {
+        // - click button "Tracking" -> enable now
+        // - click button "Tracking" -> enable later
+        // - click button "Tracking" -> disable and start later
+        // - MainLoop tracking-auto-activation
+        // - Reminders / DialogFragProblems_EnableTracking fix tracking off
+        // - Notifications turn tracking on
+    }
+
+    private void clickButtonTracking() {
+        clickEspresso_ViewId(R.id.button_tracking);
+    }
+
+    private void clickEnableTrackingNow() {
+        clickEspresso_TextId(R.string.dialog_tracking_start_button_start_now);
+    }
+
+    private void clickEnableTrackingLater() {
+        clickEspresso_TextId(R.string.dialog_tracking_start_button_start_delayed);
+    }
+
+    private void clickEnableTrackingCancel() {
+        clickEspresso_TextId(R.string.dialog_button_cancel);
+    }
+
+    private void clickDisableTrackingStop() {
+        clickEspresso_TextId(R.string.dialog_tracking_stop_button_stop);
+    }
+
+    private void clickDisableTrackingStopCancel() {
+        clickEspresso_TextId(R.string.dialog_tracking_stop_button_dont_stop);
+    }
+
+    private void mainLoopTrackingActivate() {
+        mainLoopSpy.autoStartTracking();
+    }
+
+    private void remindersFixProblem(@NotNull EProblem problem){
+        clickEspresso_Problem(problem);
+    }
+
+    private void notificationClick() {
+        assertTrue(visibilityChecker.isActivityVisible(ActvMain.class));
+        ((ActvMain)visibilityChecker.getActivity()).onNewIntent();
     }
 }

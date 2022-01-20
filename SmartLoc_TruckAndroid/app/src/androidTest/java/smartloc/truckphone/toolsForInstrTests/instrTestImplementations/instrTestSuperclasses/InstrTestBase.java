@@ -19,6 +19,7 @@ import smartloc.truckphone.info.infoForPhoneUser.view.dialogs.Dialogs;
 import smartloc.truckphone.info.infoForPhoneUser.view.notifications.Notifications;
 import smartloc.truckphone.info.infoForServer.EventReport;
 import smartloc.truckphone.main.controller.main.Main;
+import smartloc.truckphone.main.controller.main.VisibilityChecker;
 import smartloc.truckphone.main.controller.requirements.Permissions;
 import smartloc.truckphone.main.model.MainStorage;
 import smartloc.truckphone.main.model.ReqsStorage;
@@ -52,6 +53,7 @@ public class InstrTestBase {
     protected InstrTestMainLoop mainLoopSpy;
     protected Reminders remindersSpy;
 
+    protected VisibilityChecker visibilityChecker;
     protected MainStorage mainStorage;
     protected ReqsStorage reqsStorage;
     protected LocStorage locStorage;
@@ -112,6 +114,7 @@ public class InstrTestBase {
         mainStorage = appGraph.mainStorage();
         reqsStorage = appGraph.reqsStorage();
         locStorage = appGraph.locStorage();
+        visibilityChecker = appGraph.visibilityChecker();
 
         // Mocks, Spies
         reset(mainSpy, /*appStateSpy,*/ problemFixerSpy, eventReportSpy, locActivatorSpy,
