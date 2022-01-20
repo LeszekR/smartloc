@@ -21,18 +21,13 @@ import smartloc.truckphone.features.orders.view.ActvOrderCurrent;
 import smartloc.truckphone.features.orders.view.ActvOrdersAll;
 import smartloc.truckphone.features.tracking.controller.LocActivator;
 import smartloc.truckphone.globals.components.activityComponents.BaseActivity;
-import smartloc.truckphone.globals.utils.EPhoneSettings;
 import smartloc.truckphone.globals.utils.Util;
-import smartloc.truckphone.info.infoForPhoneUser.controller.Info;
 import smartloc.truckphone.main.controller.language.LanguageCodes;
 import smartloc.truckphone.main.controller.main.AppState;
 import smartloc.truckphone.main.controller.main.Main;
 import smartloc.truckphone.main.controller.main.mainLoop.MainLoop;
 import smartloc.truckphone.testTools.ActvDebug;
 import smartloc.truckphone.testTools.DebugSettings;
-import smartloc.truckphone.testTools.MyLog;
-
-import static smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTracking.DIALOG_IF_HAS_PROBLEMS;
 
 
 public class ActvMain extends BaseActivity {
@@ -51,7 +46,6 @@ public class ActvMain extends BaseActivity {
     @Inject protected AppState appState;
     @Inject protected MainLoop mainLoop;
     @Inject protected LocActivator locActivator;
-    @Inject protected Info info;
     @Inject protected MessageUIUtility messageUIUtility;
     @Inject protected Util util;
     @Inject protected DebugSettings debugSettings;
@@ -67,65 +61,16 @@ public class ActvMain extends BaseActivity {
         super.onCreate(savedInstanceState);
         locActivator.setActvMain(this);
         addDebugButton();
-        intent = getIntent();
     }
 
     @Override
     public void onResume() {
         super.onResume();
-        runIntentAction();
         updateButtonTracking();
         updateButtonServer(false);
         // TODO 1: uncomment when appState hasNewMessage() and hasNewOrder() are implemented
 //        updateButtonMessages();
 //        updateButtonOrdersAll();
-    }
-
-    /**
-     * When it is called:
-     * <br>
-     * https://developer.android.com/guide/components/activities/tasks-and-back-stack#IntentFlagsForTasks
-     */
-    @Override
-    public void onNewIntent(Intent intent) {
-        super.onNewIntent(intent);
-        this.intent = intent;
-    }
-
-    private void runIntentAction() {
-        if (intent == null || intent.getExtras() == null) {
-            MyLog.v(LOG_TAG,
-                    "....>> runIntentAction(): intent = " + (intent == null ? "NULL" : "NOT NULL")
-                            + (intent == null ? "" : ", getExtras() = " + (intent.getExtras() == null ? "NULL" : "NOT NULL")));
-            return;
-        }
-
-        if (isIntentAction(R.id.action_show_reminders))
-            info.actionNotifShowReminder();
-
-        else if (isIntentAction(R.id.action_turn_on_gps))
-            info.askGpsAndProblemsFix(
-                    R.string.dialog_enable_tracking_loctracker,
-                    R.string.dialog_enable_tracking_all_fixed,
-                    DIALOG_IF_HAS_PROBLEMS);
-
-        else if (isIntentAction(R.id.action_switch_to_gps))
-            info.askGpsAndProblemsFix(
-                    R.string.dialog_enable_tracking_gps,
-                    R.string.dialog_enable_tracking_gps_on,
-                    DIALOG_IF_HAS_PROBLEMS);
-
-        else if (isIntentAction(R.id.action_turn_on_tracking))
-            info.askLocTrackerStart();
-
-        else if (isIntentAction(R.id.action_turn_on_network))
-            util.openPhoneSettings(EPhoneSettings.MOBILE_DATA);
-
-        intent = null;
-    }
-
-    private boolean isIntentAction(int actionId) {
-        return intent.getIntExtra(String.valueOf(actionId), -1) > 0;
     }
 
     // LANGUAGE BUTTONS ONCLICK

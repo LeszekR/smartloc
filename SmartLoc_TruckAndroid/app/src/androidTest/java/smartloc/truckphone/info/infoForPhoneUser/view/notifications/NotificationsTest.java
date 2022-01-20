@@ -5,8 +5,8 @@ import org.junit.Test;
 
 import smartloc.truckphone.R;
 import smartloc.truckphone.globals.components.model.ProblemArr;
-import smartloc.truckphone.toolsForInstrTests.instrTestUtils.SwitchState;
 import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestSuperclasses.InstrTestBaseUiAuto;
+import smartloc.truckphone.toolsForInstrTests.instrTestUtils.SwitchState;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyLong;
@@ -27,7 +27,6 @@ public class NotificationsTest extends InstrTestBaseUiAuto {
         doNothing().when(mainLoopEngineSpy).startLoop(isNull(), anyLong());
         doNothing().when(mainLoopEngineSpy).startLoop(any(ProblemArr.class), anyLong());
 
-        gpsSwitch(SwitchState.OFF);
 //        System.out.println("====> TURN PHONE GPS OFF manually - otherwise some tests will fail here.");
     }
 
@@ -99,42 +98,42 @@ public class NotificationsTest extends InstrTestBaseUiAuto {
 
     @Test
     public void showAskGps() {
-        // IMPORTANT: the test will fail if emulator GPS is ON - turn it OFF first
+        gpsSwitch(SwitchState.OFF);
         checkTapNotification(
                 () -> notifications.showAskGps(),
                 R.string.problem_gps_off_notif_title,
-                "thanks");
+                "thanks", "THANKS");
     }
 
     @Test
     public void showAskSwitchToGps() {
-        // IMPORTANT: the test will fail if emulator GPS is ON - turn it OFF first
+        gpsSwitch(SwitchState.OFF);
         checkTapNotification(
                 () -> notifications.showAskSwitchToGps(),
                 R.string.problem_switch_to_gps_notif_title,
-                "thanks");
+                "thanks", "THANKS");
     }
 
-    @Test
+    @Test  // FIXME 0: fix test
     public void showTapMultipleNotifications() {
 
         // FIXME 1: test fails if run among others, passes when run as single test
+
+        gpsSwitch(SwitchState.OFF);
 
         notifications.showAskTracking();
         notifications.showNewOrder();
         notifications.showAskSwitchToGps();
         notifications.showNewMessage();
         notifications.showAskReminders();
-
-        // IMPORTANT: the test will fail if emulator GPS is ON - turn it OFF first
-        notifications.showAskGps();
+            notifications.showAskGps();
 
 
         checkTapNotifAndDialog(ORDER_NEW.notifTitle, R.string.activity_orders_all_title, false);
         checkTapNotifAndDialog(TRACKING_OFF.notifTitle, R.string.dialog_button_cancel, true);
-        checkTapNotifAndDialog(GPS_OFF.notifTitle, "thanks", true);
+        checkTapNotifAndDialog(GPS_OFF.notifTitle, true, "thanks");
         checkTapNotifAndDialog(R.string.notif_reminders_title, R.string.dialog_button_cancel, true);
         checkTapNotifAndDialog(MESSAGE_NEW.notifTxt, R.string.activity_messages_title, false);
-        checkTapNotifAndDialog(SWITCH_TO_GPS.notifTitle, "thanks", true);
+        checkTapNotifAndDialog(SWITCH_TO_GPS.notifTitle, true, "thanks");
     }
 }

@@ -90,6 +90,7 @@ import static smartloc.truckphone.main.controller.requirements.EServerErr.ERR_SE
 import static smartloc.truckphone.main.controller.requirements.EServerErr.ERR_SERV_PASSWORD_REJECT;
 import static smartloc.truckphone.main.controller.requirements.EServerErr.ERR_SERV_PHONE_UNKNOWN;
 import static smartloc.truckphone.main.controller.requirements.Permissions.PHONE_NO_PERMISSIONS_ARR;
+import static smartloc.truckphone.main.model.ReqsStorage.SERVER_AVAILABLE;
 import static smartloc.truckphone.netGsmComm.model.packet.EPacketToServer.POSITION_REPORT;
 import static smartloc.truckphone.testTools.MyLog.cleanName;
 
@@ -508,10 +509,10 @@ public class AppState {
                 return !isNetAvailable();
 
             case NETWORK_LONG_OFF:
-                return !isNetAvailable() && reqsStorage.getTimeServerLost() > config.SERVER_LOST_LONG_MS;
+                return !isNetAvailable() && isServerLongOut();
 
             case SERVER_OUT:
-                return reqsStorage.getTimeServerLost() != null;
+                return reqsStorage.getTimeServerLost() < SERVER_AVAILABLE;
 
             case SERVER_SMS_ONLY:
                 return hasProblem(SERVER_OUT) && reqsStorage.isServerSmsGood();
@@ -573,12 +574,7 @@ public class AppState {
      */
     // =============================================================================================
     public boolean isServerLongOut() {
-        final Long timeServerLost = reqsStorage.getTimeServerLost();
-
-        if (timeServerLost == null)
-            return false;
-
-        return utilsTime.nowMillis() - timeServerLost > config.SERVER_LOST_LONG_MS;
+        return utilsTime.nowMillis() - reqsStorage.getTimeServerLost() > config.SERVER_LOST_LONG_MS;
     }
 
     public EServerStatus getServerStatus() {

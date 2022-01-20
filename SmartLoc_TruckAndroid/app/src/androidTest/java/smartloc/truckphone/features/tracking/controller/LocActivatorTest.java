@@ -1,16 +1,18 @@
 package smartloc.truckphone.features.tracking.controller;
 
+import android.content.Intent;
+
 import org.jetbrains.annotations.NotNull;
 import org.junit.Test;
 
 import smartloc.truckphone.R;
+import smartloc.truckphone.globals.components.activityComponents.BaseActivity;
 import smartloc.truckphone.globals.components.model.ProblemArr;
 import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.truckphone.main.view.ActvMain;
 import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestSuperclasses.InstrTestBase;
 
 import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertTrue;
 import static org.mockito.Mockito.doReturn;
 import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.clickEspresso_Problem;
 import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.clickEspresso_TextId;
@@ -18,10 +20,6 @@ import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUti
 import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.makeProblemArr;
 
 public class LocActivatorTest extends InstrTestBase {
-
-    // TU PRZERWAŁEM - make tests
-    // TODO 0: create generic methods for each part, make tests by filling matrix with
-    //  appropriate calls to generic methods setting, acting, checking state.
 
     // DO IT IN ESPRESSO - but then you must
     // - mock gps-on / off
@@ -42,6 +40,11 @@ public class LocActivatorTest extends InstrTestBase {
     // - MainLoop tracking-auto-activation
     // - Reminders / DialogFragProblems_EnableTracking fix tracking off
     // - Notifications turn tracking on
+    // - Notifications turn GPS on
+
+    // TU PRZERWAŁEM - make tests
+    // TODO 0: create generic methods for each part, make tests by filling matrix with
+    //  appropriate calls to generic methods setting, acting, checking state.
 
     // METHOD_THEN_UI - UI elements influenced
     // - Google dialog turn-on-GPS
@@ -127,15 +130,6 @@ public class LocActivatorTest extends InstrTestBase {
         assertEquals(appVisible, appStateSpy.isAppVisible());
     }
 
-    private void when() {
-        // - click button "Tracking" -> enable now
-        // - click button "Tracking" -> enable later
-        // - click button "Tracking" -> disable and start later
-        // - MainLoop tracking-auto-activation
-        // - Reminders / DialogFragProblems_EnableTracking fix tracking off
-        // - Notifications turn tracking on
-    }
-
     private void clickButtonTracking() {
         clickEspresso_ViewId(R.id.button_tracking);
     }
@@ -164,12 +158,19 @@ public class LocActivatorTest extends InstrTestBase {
         mainLoopSpy.autoStartTracking();
     }
 
-    private void remindersFixProblem(@NotNull EProblem problem){
+    private void remindersFixProblem(@NotNull EProblem problem) {
         clickEspresso_Problem(problem);
     }
 
-    private void notificationClick() {
-        assertTrue(visibilityChecker.isActivityVisible(ActvMain.class));
-        ((ActvMain)visibilityChecker.getActivity()).onNewIntent();
+    private void notifAskTrackingClick() {
+        final Intent intent = new Intent(mainSpy, ActvMain.class);
+        intent.putExtra(String.valueOf(R.id.action_turn_on_tracking), R.id.action_turn_on_tracking);
+        ((BaseActivity)visibilityChecker.getActivity()).onNewIntent(intent);
+    }
+
+    private void notifAskGpsClick() {
+        final Intent intent = new Intent(mainSpy, ActvMain.class);
+        intent.putExtra(String.valueOf(R.id.action_turn_on_gps), R.id.action_turn_on_gps);
+        ((BaseActivity)visibilityChecker.getActivity()).onNewIntent(intent);
     }
 }

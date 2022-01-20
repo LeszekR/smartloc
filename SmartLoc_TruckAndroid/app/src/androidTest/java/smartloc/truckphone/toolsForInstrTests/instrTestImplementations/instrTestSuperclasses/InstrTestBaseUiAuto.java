@@ -3,8 +3,12 @@ package smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTes
 import android.Manifest;
 import android.content.Context;
 import android.content.Intent;
+import android.location.LocationManager;
+import android.net.wifi.WifiManager;
+import android.os.Build;
 import android.os.RemoteException;
 import android.provider.Settings;
+import android.telephony.TelephonyManager;
 
 import org.jetbrains.annotations.NotNull;
 import org.junit.Before;
@@ -44,6 +48,7 @@ import static smartloc.truckphone.globals.utils.UtilStatic.isVersionExactly;
 import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.PACKAGE_NAME;
 import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.returnToApplicationFromRecent;
 import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.waitTime;
+import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.SwitchState.ON;
 
 
 @SdkSuppress(minSdkVersion = 18)
@@ -228,21 +233,62 @@ public class InstrTestBaseUiAuto {
     }
 
     protected void checkTapNotifAndDialog(int notifTextId, int buttonTextId, boolean closeDialog) {
-        checkTapNotifAndDialog(notifTextId, context.getString(buttonTextId), closeDialog);
+        checkTapNotifAndDialog(notifTextId, closeDialog, context.getString(buttonTextId));
     }
 
-    protected void checkTapNotifAndDialog(int notifTextId, @NotNull String buttonText, boolean closeDialog) {
+    protected void checkTapNotifAndDialog(int notifTextId,
+                                          boolean closeDialog,
+                                          @NotNull String... buttonTexts) {
         device.openNotification();
 
-        assertTrue(device.wait(untilHasByTextContainsId(notifTextId), waitTime()));
+        boolean found = device.wait(untilHasByTextContainsId(notifTextId), waitTime());
+
+        if (!found && isVersionExactly(28)) {
+            List<UiObject2> objects = device.findObjects(By.text("SmartLoc"));
+            for (UiObject2 o : objects) {
+                o.click();
+                found = device.wait(untilHasByTextContainsId(notifTextId), waitTime());
+                if (found) break;
+            }
+        }
+        assertTrue(found);
+
         device.findObject(getByTextIdContains(notifTextId)).click();
 
-        assertTrue(device.wait(untilHasByTextContains(buttonText), waitTime()));
+        assertTrue(waitUntilHasByText(buttonTexts));
 
         if (closeDialog) {
-            device.findObject(getByTextContains(buttonText)).click();
-            assertTrue(device.wait(untilGoneByTextContains(buttonText), waitTime()));
+            getByTextsContained(buttonTexts).click();
+            assertTrue(waitUntilGoneByTextContains(buttonTexts));
         }
+    }
+
+    private UiObject2 getByTextsContained(@NotNull String... buttonTexts) {
+        UiObject2 found = null;
+        for (String tx : buttonTexts) {
+            found = device.findObject(getByTextContains(tx));
+            if (found != null)
+                break;
+        }
+        return found;
+    }
+
+    private Boolean waitUntilGoneByTextContains(@NotNull String... buttonTexts) {
+//        Boolean gone = null;
+        for (String tx : buttonTexts)
+            return device.wait(untilGoneByTextContains(tx), waitTime()) != null;
+//            gone &= device.wait(untilGoneByTextContains(tx), waitTime());
+//        return gone;
+        return false;
+    }
+
+    private boolean waitUntilHasByText(@NotNull String... buttonTexts) {
+        boolean found = false;
+        for (String tx : buttonTexts) {
+            if (device.wait(untilHasByTextContains(tx), waitTime()))
+                return true;
+        }
+        return false;
     }
 
     protected void checkShowCancelNotification(int textId,
@@ -265,10 +311,17 @@ public class InstrTestBaseUiAuto {
 
     protected void checkTapNotification(@NotNull Runnable showNotif,
                                         int notifTextId,
-                                        @NotNull String resultText) {
+                                        @NotNull String... resultTexts) {
         showNotif.run();
         clickNotification(notifTextId);
-        assertTrue(device.wait(Until.hasObject(By.textContains(resultText)), waitTime()));
+
+        boolean hasText = false;
+        for (String tx : resultTexts)
+            if (device.wait(Until.hasObject(By.textContains(tx)), waitTime())) {
+                hasText = true;
+                break;
+            }
+        assertTrue(hasText);
     }
 
     protected void clickNotification(int notifTextId) {
@@ -278,6 +331,10 @@ public class InstrTestBaseUiAuto {
     }
 
     protected void gpsSwitch(SwitchState switchState) {
+        boolean isOn = ((LocationManager) mainSpy.getSystemService(Context.LOCATION_SERVICE)).isProviderEnabled(LocationManager.GPS_PROVIDER);
+        if (isOn == switchState.equals(ON))
+            return;
+
         Intent intent = new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         context.startActivity(intent);
 
@@ -302,6 +359,16 @@ public class InstrTestBaseUiAuto {
     }
 
     protected void gsmDataSwitch(SwitchState switchState) {
+        TelephonyManager telephonyManager = ((TelephonyManager) mainSpy.getSystemService(Context.TELEPHONY_SERVICE));
+        boolean isOn;
+        if (Build.VERSION.SDK_INT < 26)
+            isOn = (telephonyManager.getSimState() == TelephonyManager.SIM_STATE_READY)
+                    && (telephonyManager.getDataState() != TelephonyManager.DATA_DISCONNECTED);
+        else
+            isOn = telephonyManager.isDataEnabled();
+        if (isOn == switchState.equals(ON))
+            return;
+
         Intent intent = new Intent(Settings.ACTION_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         context.startActivity(intent);
         int nPressBack = 1;
@@ -343,6 +410,10 @@ public class InstrTestBaseUiAuto {
     }
 
     protected void wifiSwitch(SwitchState switchState) {
+        boolean isOn = ((WifiManager) mainSpy.getSystemService(Context.WIFI_SERVICE)).isWifiEnabled();
+        if (isOn == switchState.equals(ON))
+            return;
+
         Intent intent = new Intent(Settings.ACTION_WIFI_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         context.startActivity(intent);
         device.wait(Until.hasObject(By.clazz("android.widget.Switch")), waitTime());

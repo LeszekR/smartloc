@@ -69,7 +69,7 @@ public class ReqsStorage extends StorageBase {
      * SERVER ACCESS
      */
     // =============================================================================================
-    private final long SERVER_AVAILABLE = Long.MAX_VALUE;
+    public static final long SERVER_AVAILABLE = Long.MAX_VALUE;
 
     public void setTimeServerLost(@Nullable Long timeLost) {
         commitLong(EReqsStorage.TIME_SERVER_LOST, timeLost == null ? SERVER_AVAILABLE : timeLost);
@@ -77,8 +77,7 @@ public class ReqsStorage extends StorageBase {
 
     @Nullable
     public Long getTimeServerLost() {
-        long timeLost = readLong(EReqsStorage.TIME_SERVER_LOST, SERVER_AVAILABLE);
-        return timeLost == SERVER_AVAILABLE ? null : timeLost;
+        return readLong(EReqsStorage.TIME_SERVER_LOST, SERVER_AVAILABLE);
     }
 
     public void setServerSmsGood(boolean smsGood) {

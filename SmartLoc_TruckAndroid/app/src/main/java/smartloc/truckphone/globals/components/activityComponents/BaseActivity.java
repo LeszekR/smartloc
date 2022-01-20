@@ -4,7 +4,6 @@ import android.content.Intent;
 import android.content.pm.ActivityInfo;
 import android.content.pm.PackageManager;
 import android.os.Bundle;
-import android.util.Log;
 
 import javax.inject.Inject;
 
@@ -12,13 +11,18 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.app.ActivityCompat;
+import smartloc.truckphone.R;
 import smartloc.truckphone.globals.configuration.Config;
 import smartloc.truckphone.globals.configuration.StringConstants;
+import smartloc.truckphone.globals.utils.EPhoneSettings;
 import smartloc.truckphone.globals.utils.Util;
 import smartloc.truckphone.info.infoForPhoneUser.controller.GoogleGpsOnDialog;
+import smartloc.truckphone.info.infoForPhoneUser.controller.Info;
 import smartloc.truckphone.main.controller.main.Main;
 import smartloc.truckphone.main.model.ReqsStorage;
+import smartloc.truckphone.testTools.MyLog;
 
+import static smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTracking.DIALOG_IF_HAS_PROBLEMS;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.GoogleGpsOnDialog.REQUEST_CODE_ASK_GPS;
 
 
@@ -29,8 +33,11 @@ public abstract class BaseActivity
     @Inject protected Config config;
     @Inject protected Main main;
     @Inject protected Util util;
+    @Inject protected Info info;
     @Inject protected GoogleGpsOnDialog googleGpsOnDialog;
     @Inject protected ReqsStorage reqsStorage;
+
+    private Intent intent;
 
     @Nullable
     private static BaseActivity currentActivity;
@@ -52,6 +59,7 @@ public abstract class BaseActivity
         setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
         setContentView(getLayoutID());
         main.onActivityCreated(this, savedInstanceState);
+        intent = getIntent();
     }
 
     @Override
@@ -65,6 +73,7 @@ public abstract class BaseActivity
         super.onResume();
         currentActivity = this;
         main.onActivityResumed(this);
+        runIntentAction();
     }
 
     @Override
@@ -156,9 +165,9 @@ public abstract class BaseActivity
                 reqsStorage.setRodoAccepted(isRodoAccepted);
 
                 if (isRodoAccepted) {
-                    Log.d(LOG_TAG, "Rodo zaakceptowane");
+                    MyLog.d(LOG_TAG, "Rodo zaakceptowane");
                 } else {
-                    Log.d(LOG_TAG, "Rodo niezaakceptowane");
+                    MyLog.d(LOG_TAG, "Rodo niezaakceptowane");
 //                    this.finish();
                     main.exitWithLocationSave();
 //                    util.exitWithLocationSave(this);
@@ -167,12 +176,52 @@ public abstract class BaseActivity
         }
     }
 
-    // PUBLIC
-    //==============================================================================================
-//    public void startRodoActivity() {
-//        Intent intent = new Intent(this, DlgAskRodoActv.class);
-//        startActivityForResult(intent, StringConstants.RODO_AGREEMENT_REQUEST_CODE);
-//    }
+    /**
+     * When it is called:
+     * <br>
+     * https://developer.android.com/guide/components/activities/tasks-and-back-stack#IntentFlagsForTasks
+     */
+    @Override
+    public void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        this.intent = intent;
+    }
+
+    private void runIntentAction() {
+        if (intent == null || intent.getExtras() == null) {
+            MyLog.v(LOG_TAG,
+                    "....>> runIntentAction(): intent = " + (intent == null ? "NULL" : "NOT NULL")
+                            + (intent == null ? "" : ", getExtras() = " + (intent.getExtras() == null ? "NULL" : "NOT NULL")));
+            return;
+        }
+
+        if (isIntentAction(R.id.action_show_reminders))
+            info.actionNotifShowReminder();
+
+        else if (isIntentAction(R.id.action_turn_on_gps))
+            info.askGpsAndProblemsFix(
+                    R.string.dialog_enable_tracking_loctracker,
+                    R.string.dialog_enable_tracking_all_fixed,
+                    DIALOG_IF_HAS_PROBLEMS);
+
+        else if (isIntentAction(R.id.action_switch_to_gps))
+            info.askGpsAndProblemsFix(
+                    R.string.dialog_enable_tracking_gps,
+                    R.string.dialog_enable_tracking_gps_on,
+                    DIALOG_IF_HAS_PROBLEMS);
+
+        else if (isIntentAction(R.id.action_turn_on_tracking))
+            info.askLocTrackerStart();
+
+        else if (isIntentAction(R.id.action_turn_on_network))
+            util.openPhoneSettings(EPhoneSettings.MOBILE_DATA);
+
+        intent = null;
+    }
+
+    private boolean isIntentAction(int actionId) {
+        return intent.getIntExtra(String.valueOf(actionId), -1) > 0;
+    }
 
 
     // PROTECTED
