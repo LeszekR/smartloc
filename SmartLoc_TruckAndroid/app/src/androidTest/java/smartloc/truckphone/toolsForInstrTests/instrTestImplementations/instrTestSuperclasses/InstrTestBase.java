@@ -114,7 +114,7 @@ public class InstrTestBase {
         locStorage = appGraph.locStorage();
 
         // Mocks, Spies
-        reset(mainSpy, appStateSpy, problemFixerSpy, eventReportSpy, locActivatorSpy,
+        reset(mainSpy, /*appStateSpy,*/ problemFixerSpy, eventReportSpy, locActivatorSpy,
                 dialogsSpy, notificationsSpy, locTrackerSpy, mainLoopSpy, remindersSpy);
 
         // Initialize clean app

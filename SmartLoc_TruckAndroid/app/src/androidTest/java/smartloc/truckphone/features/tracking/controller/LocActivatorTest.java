@@ -2,9 +2,13 @@ package smartloc.truckphone.features.tracking.controller;
 
 import org.junit.Test;
 
-import smartloc.truckphone.exceptions.MException;
+import smartloc.truckphone.globals.components.model.ProblemArr;
+import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestSuperclasses.InstrTestBase;
-import smartloc.truckphone.toolsForInstrTests.instrTestUtils.EInstrTestException;
+
+import static org.junit.Assert.assertEquals;
+import static org.mockito.Mockito.doReturn;
+import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.makeProblemArr;
 
 public class LocActivatorTest extends InstrTestBase {
 
@@ -49,13 +53,70 @@ public class LocActivatorTest extends InstrTestBase {
     // - EventReport TRACKING_ON
     // - EventReport TRACKING_OFF
 
-    /**
-     * ENABLE TRACKING NOW
-     */
     @Test
-    public void la01_trackingOff_gpsOff_locatingUnavailable__when_clickButtonTracking_now__trackingIsEnabled_notRunning_showsBothFixDialogs() {
-        throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
+    public void setApplicationState_Test() {
+        setApplicationState(true, true, true, true);
+        setApplicationState(true, true, true, false);
+        setApplicationState(true, true, false, true);
+        setApplicationState(true, true, false, false);
+
+        setApplicationState(true, false, true, true);
+        setApplicationState(true, false, true, false);
+        setApplicationState(true, false, false, true);
+        setApplicationState(true, false, false, false);
+
+        setApplicationState(false, true, true, true);
+        setApplicationState(false, true, true, false);
+        setApplicationState(false, true, false, true);
+        setApplicationState(false, true, false, false);
+
+        setApplicationState(false, false, true, true);
+        setApplicationState(false, false, true, false);
+        setApplicationState(false, false, false, true);
+        setApplicationState(false, false, false, false);
     }
 
 
+    // =============================================================================================
+    private void setApplicationState(boolean trackingOn, boolean gpsOn, boolean locAvailableOtherwise, boolean appVisible) {
+        appStateSpy.killProblemsAllExceptLeaveReal(EProblem.TRACKING_OFF);
+
+        // TRACKING
+        locStorage.setTrackingEnabled(trackingOn);
+        assertEquals(trackingOn, appStateSpy.isTrackingOn());
+
+        // GPS
+        if (!gpsOn) appStateSpy.makeProblem(EProblem.GPS_OFF);
+
+        // OTHER PROBLEMS OF LOCATING
+        if (!locAvailableOtherwise)
+            appStateSpy.prepProblemsLeaveOthers(makeProblemArr(EProblem.PERMISSION_LOC_OFF));
+
+        // APP VISIBILITY
+        if (!appVisible) doReturn(false).when(appStateSpy).isAppVisible();
+
+
+        // CHECK EVERYTHING IS SET PROPERLY
+        assertEquals(trackingOn, appStateSpy.isTrackingOn());
+        assertEquals(!trackingOn, appStateSpy.hasProblem(EProblem.TRACKING_OFF));
+        // .....................................................................
+        assertEquals(gpsOn, appStateSpy.isGpsOn());
+        assertEquals(!gpsOn, appStateSpy.hasProblem(EProblem.GPS_OFF));
+        // .....................................................................
+        boolean locatingPossibleStill;
+        final ProblemArr trackProblems = appStateSpy.checkForTracking();
+        if (trackProblems == null)
+            locatingPossibleStill = true;
+        else {
+            ProblemArr exceptProblems = makeProblemArr();
+            if (!trackingOn) exceptProblems.add(EProblem.TRACKING_OFF);
+            if (!gpsOn) exceptProblems.add(EProblem.GPS_OFF);
+            locatingPossibleStill = trackProblems.size() == exceptProblems.size()
+                    && trackProblems.containsAll(exceptProblems);
+        }
+        assertEquals(locAvailableOtherwise, locatingPossibleStill);
+        assertEquals(!locAvailableOtherwise, appStateSpy.hasProblem(EProblem.PERMISSION_LOC_OFF));
+        // .....................................................................
+        assertEquals(appVisible, appStateSpy.isAppVisible());
+    }
 }

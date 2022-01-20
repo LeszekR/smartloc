@@ -70,13 +70,11 @@ public class InstrTestAppState extends AppState {
     public void killProblemsAll() {
         for (EProblem problem : PROBLEM_FIXER_PROBLEMS)
             killProblem(problem);
+    }
 
-//        doReturn(true).when(this).isGpsOn();
-//        doReturn(true).when(this).isTrackingOn();
-//        doReturn(true).when(this).isNetAvailable();
-//        doReturn(true).when(this).isRodoAccepted();
-//        doReturn(true).when(this).isGoogleInstalled();
-//        doReturn(true).when(this).isGoogleOn();
+    public void realMethodsProblemsAll() {
+        for (EProblem problem : PROBLEM_FIXER_PROBLEMS)
+            realCheckProblem(problem);
     }
 
     /**
@@ -87,28 +85,71 @@ public class InstrTestAppState extends AppState {
         reset(this);
         ArrayList<EProblem> problemsArr = new ArrayList<>(Arrays.asList(problemsCheckReal));
         for (EProblem problem : PROBLEM_FIXER_PROBLEMS)
-            if (!problemsArr.contains(problem))
+            if (problemsArr.contains(problem))
+                realCheckProblem(problem);
+            else
                 killProblem(problem);
     }
 
     public void prepProblems(@NotNull ProblemArr problemArr) {
         killProblemsAll();
+        prepProblemsLeaveOthers(problemArr);
+    }
+
+    public void prepProblemsLeaveOthers(@NotNull ProblemArr problemArr) {
         for (EProblem problem : problemArr)
             makeProblem(problem);
     }
 
     public void killProblem(@NotNull EProblem problem) {
         doReturn(false).when(this).hasProblem(problem);
+        mockHasProblem(problem, false);
     }
 
     public void makeProblem(@NotNull EProblem problem) {
         doReturn(true).when(this).hasProblem(problem);
+        mockHasProblem(problem, true);
+    }
+
+    private void mockHasProblem(@NotNull EProblem problem, boolean hasProblem) {
+        if (problem.equals(EProblem.GPS_OFF))
+            doReturn(!hasProblem).when(this).isGpsOn();
+        else if (problem.equals(EProblem.TRACKING_OFF))
+            doReturn(!hasProblem).when(this).isTrackingOn();
+        else if (problem.equals(EProblem.ORDER_ON_TRACKING_OFF))
+            doReturn(!hasProblem).when(this).isTrackingOn();
+        else if (problem.equals(EProblem.NETWORK_OFF))
+            doReturn(!hasProblem).when(this).isNetAvailable();
+        else if (problem.equals(EProblem.RODO_DENIED))
+            doReturn(!hasProblem).when(this).isRodoAccepted();
+        else if (problem.equals(EProblem.RODO_MISSING))
+            doReturn(!hasProblem).when(this).isRodoAccepted();
+        else if (problem.equals(EProblem.GOOGLE_MISSING))
+            doReturn(!hasProblem).when(this).isGoogleInstalled();
+        else if (problem.equals(EProblem.GOOGLE_OFF))
+            doReturn(!hasProblem).when(this).isGoogleOn();
     }
 
     public void realCheckProblem(@NotNull EProblem problem) {
         when(this.hasProblem(problem)).thenCallRealMethod();
-    }
 
+        if (problem.equals(EProblem.GPS_OFF))
+            when(this.isGpsOn()).thenCallRealMethod();
+        else if (problem.equals(EProblem.TRACKING_OFF))
+            when(this.isTrackingOn()).thenCallRealMethod();
+        else if (problem.equals(EProblem.ORDER_ON_TRACKING_OFF))
+            when(this.isTrackingOn()).thenCallRealMethod();
+        else if (problem.equals(EProblem.NETWORK_OFF))
+            when(this.isNetAvailable()).thenCallRealMethod();
+        else if (problem.equals(EProblem.RODO_DENIED))
+            when(this.isRodoAccepted()).thenCallRealMethod();
+        else if (problem.equals(EProblem.RODO_MISSING))
+            when(this.isRodoAccepted()).thenCallRealMethod();
+        else if (problem.equals(EProblem.GOOGLE_MISSING))
+            when(this.isGoogleInstalled()).thenCallRealMethod();
+        else if (problem.equals(EProblem.GOOGLE_OFF))
+            when(this.isGoogleOn()).thenCallRealMethod();
+    }
 
     private final EProblem[] PROBLEM_FIXER_PROBLEMS = new EProblem[]{
             EProblem.MESSAGE_NEW,
@@ -126,6 +167,7 @@ public class InstrTestAppState extends AppState {
             EProblem.PHONE_MISSING,
             EProblem.PASSWORD_MISSING,
             EProblem.FIREBASE_MISSING,
+            EProblem.NETWORK_OFF,
             EProblem.NETWORK_LONG_OFF,
             EProblem.SERVER_OUT,
             EProblem.SERVER_SMS_ONLY,
