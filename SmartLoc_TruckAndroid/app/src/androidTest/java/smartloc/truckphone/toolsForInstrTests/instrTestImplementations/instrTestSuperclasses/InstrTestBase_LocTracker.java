@@ -11,21 +11,16 @@ import smartloc.truckphone.features.tracking.controller.LocActivator;
 import smartloc.truckphone.features.tracking.controller.locReceiver.LocReceiver;
 import smartloc.truckphone.features.tracking.controller.locReceiver.LocReceiverGps;
 import smartloc.truckphone.features.tracking.controller.locReceiver.LocReceiverNet;
-import smartloc.truckphone.features.tracking.model.LocStorage;
 import smartloc.truckphone.features.tracking.model.PositionFactory;
 import smartloc.truckphone.globals.components.taskRunner.LoopTask;
 import smartloc.truckphone.globals.utils.Util;
 import smartloc.truckphone.main.controller.main.mainLoop.EMainTask;
-import smartloc.truckphone.main.model.MainStorage;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.Sender;
-import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerMailbox;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerOutbox;
-import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerPositioned;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerPositionedWaitingRoom;
 import smartloc.truckphone.netGsmComm.model.packet.PacketToServerFactory;
 import smartloc.truckphone.netGsmComm.model.packet.PacketToServerUtil;
 import smartloc.truckphone.netGsmComm.model.packetToServerHandlers.PacketToServerHandlerBox;
-import smartloc.truckphone.test_helpers.waiting_counters.WaitingThread;
 import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestModules.InstrTestDependenciesSetter;
 import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestLocTracker;
 import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestLocationManager;
@@ -69,14 +64,8 @@ public class InstrTestBase_LocTracker extends InstrTestBase {
     protected InstrTestLocationManager instrTestLocationManagerSpy;
 
     protected LocReceiver locReceiverSpy;
-    protected InstrTestLocTracker locTrackerSpy;
-    protected InstrTestMainLoopEngine mainLoopEngineSpy;
-    protected InstrTestMainLoop mainLoopSpy;
     protected LocReceiverNet locReceiverNetSpy;
     protected LocReceiverGps locReceiverGpsSpy;
-    protected SchedulerMailbox schedulerMailboxSpy;
-    protected SchedulerPositioned schedulerPositionedSpy;
-    protected SchedulerPositionedWaitingRoom waitingRoomSpy;
 
     protected LoopTask taskSavePositions;
     protected LoopTask taskReleasePackets;
@@ -89,9 +78,6 @@ public class InstrTestBase_LocTracker extends InstrTestBase {
     protected int timeoutReleasePack, timeoutRestoreLocating;
     protected int timeRestartMainLoop, timeRestartLocManager, timeRunTasks;
     protected int nRepsRelease;
-
-    protected WaitingThread waitingThread_A, waitingThread_B, waitingThread_C, waitingThread_D, waitingThread_E;
-    protected int timeoutMs_A, timeoutMs_B, timeoutMs_C, timeoutMs_D, timeoutMs_E, waitInterval;
 
     protected int nSavePos, nRelease;
 
@@ -108,15 +94,9 @@ public class InstrTestBase_LocTracker extends InstrTestBase {
         locationManagerSpy = appGraph.locationManager();
         instrTestLocationManagerSpy = InstrTestLocationManager.getSpyInstance();
 
-        mainLoopEngineSpy = (InstrTestMainLoopEngine) appGraph.mainLoopEngine();
-        mainLoopSpy = (InstrTestMainLoop) appGraph.mainLoop();
-        locTrackerSpy = (InstrTestLocTracker) appGraph.locTracker();
         locReceiverSpy = appGraph.locReceiver();
         locReceiverGpsSpy = appGraph.locReceiverGps();
         locReceiverNetSpy = appGraph.locReceiverNet();
-        schedulerMailboxSpy = appGraph.schedulerMailbox();
-        schedulerPositionedSpy = appGraph.schedulerPositioned();
-        waitingRoomSpy = appGraph.schedulerPositionWaitingRoom();
         positionFactory = appGraph.positionFactory();
 
         setTasks();
@@ -174,8 +154,9 @@ public class InstrTestBase_LocTracker extends InstrTestBase {
         final int oldHashMainLoopEngine = mainLoopEngineSpy.hashCode();
         final int oldHashMainLoop = mainLoopSpy.hashCode();
 
-        locStorage = new LocStorage(mainSpy);
-        mainStorage = new MainStorage(mainSpy);
+//        mainStorage = new MainStorage(mainSpy);
+//        reqsStorage = appGraph.reqsStorage();
+//        locStorage = new LocStorage(mainSpy);
 
         waitingRoomSpy = spy(new SchedulerPositionedWaitingRoom(
                 locStorage, mock(SchedulerOutbox.class), mock(Sender.class), mock(PacketToServerUtil.class)));

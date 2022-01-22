@@ -9,7 +9,6 @@ import org.mockito.ArgumentCaptor;
 import androidx.test.rule.ActivityTestRule;
 import androidx.test.rule.GrantPermissionRule;
 import smartloc.truckphone.features.tracking.controller.LocActivator;
-import smartloc.truckphone.features.tracking.controller.LocTracker;
 import smartloc.truckphone.features.tracking.model.LocStorage;
 import smartloc.truckphone.globals.dagger.AppGraph;
 import smartloc.truckphone.globals.utils.UtilsTime;
@@ -24,10 +23,16 @@ import smartloc.truckphone.main.controller.requirements.Permissions;
 import smartloc.truckphone.main.model.MainStorage;
 import smartloc.truckphone.main.model.ReqsStorage;
 import smartloc.truckphone.main.view.ActvMain;
+import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerMailbox;
+import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerPositioned;
+import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerPositionedWaitingRoom;
+import smartloc.truckphone.test_helpers.waiting_counters.WaitingThread;
 import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestAppState;
 import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestConfig;
+import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestLocTracker;
 import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestMain;
 import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestMainLoop;
+import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestMainLoopEngine;
 import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestProblemFixer;
 
 import static org.mockito.Mockito.reset;
@@ -49,37 +54,26 @@ public class InstrTestBase {
     protected Notifications notificationsSpy;
     protected EventReport eventReportSpy;
     protected LocActivator locActivatorSpy;
-    protected LocTracker locTrackerSpy;
+    protected InstrTestLocTracker locTrackerSpy;
+    protected InstrTestMainLoopEngine mainLoopEngineSpy;
     protected InstrTestMainLoop mainLoopSpy;
     protected Reminders remindersSpy;
+    protected SchedulerMailbox schedulerMailboxSpy;
+    protected SchedulerPositioned schedulerPositionedSpy;
+    protected SchedulerPositionedWaitingRoom waitingRoomSpy;
 
     protected VisibilityChecker visibilityChecker;
     protected MainStorage mainStorage;
     protected ReqsStorage reqsStorage;
     protected LocStorage locStorage;
 
+    protected WaitingThread waitingThread_A, waitingThread_B, waitingThread_C, waitingThread_D, waitingThread_E;
+    protected int timeoutMs_A, timeoutMs_B, timeoutMs_C, timeoutMs_D, timeoutMs_E, waitInterval;
+
     protected ArgumentCaptor<Integer> acInt = ArgumentCaptor.forClass(Integer.class);
 
     @Rule
     public GrantPermissionRule runtimePermissionsRule = GrantPermissionRule.grant(Permissions.TEST_PERMISSIONS_ALL);
-//    public GrantPermissionRule runtimePermissionsRule = GrantPermissionRule.grant(
-//            Manifest.permission.READ_PHONE_STATE,
-//            Manifest.permission.WRITE_EXTERNAL_STORAGE,
-//            Manifest.permission.INTERNET,
-//            Manifest.permission.ACCESS_NETWORK_STATE,
-//            Manifest.permission.ACCESS_FINE_LOCATION,
-//            Manifest.permission.ACCESS_COARSE_LOCATION,
-//            Manifest.permission.READ_SMS,
-//            Manifest.permission.SEND_SMS,
-//            Manifest.permission.INTERNET,
-//            Manifest.permission.ACCESS_NETWORK_STATE,
-//            Manifest.permission.READ_PHONE_STATE,
-//            Manifest.permission.READ_SMS,
-//            Manifest.permission.READ_SMS,
-//            Manifest.permission.SEND_SMS,
-//            Manifest.permission.ACCESS_FINE_LOCATION,
-//            Manifest.permission.ACCESS_COARSE_LOCATION
-//    );
 
     @Rule
     public ActivityTestRule<ActvMain> activityTestRule = new ActivityTestRule<ActvMain>(ActvMain.class, false, true) {
@@ -100,6 +94,7 @@ public class InstrTestBase {
         mainSpy = (InstrTestMain) appGraph.main();
         mainLoopSpy = (InstrTestMainLoop) appGraph.mainLoop();
         appStateSpy = (InstrTestAppState) appGraph.appState();
+        locTrackerSpy = (InstrTestLocTracker) appGraph.locTracker();
         utilsTimeSpy = appGraph.utilsTime();
         problemFixerSpy = (InstrTestProblemFixer) appGraph.problemFixer();
         eventReportSpy = appGraph.eventReport();
@@ -107,8 +102,11 @@ public class InstrTestBase {
         dialogsSpy = appGraph.dialogs();
         infoSpy = appGraph.info();
         notificationsSpy = appGraph.notifications();
-        locTrackerSpy = appGraph.locTracker();
         remindersSpy = appGraph.reminders();
+        schedulerMailboxSpy = appGraph.schedulerMailbox();
+        schedulerPositionedSpy = appGraph.schedulerPositioned();
+        waitingRoomSpy = appGraph.schedulerPositionWaitingRoom();
+        mainLoopEngineSpy = (InstrTestMainLoopEngine) appGraph.mainLoopEngine();
 
         // real objects
         mainStorage = appGraph.mainStorage();
