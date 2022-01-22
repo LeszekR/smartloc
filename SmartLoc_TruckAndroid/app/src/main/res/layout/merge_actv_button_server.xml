@@ -1,26 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
-<merge
-    xmlns:android="http://schemas.android.com/apk/res/android" >
+<merge xmlns:android="http://schemas.android.com/apk/res/android">
 
-<!--    android:layout_width="@dimen/offset_big_05"-->
+    <!--    android:layout_width="@dimen/offset_big_05"-->
 
     <ImageButton
         android:id="@+id/but_server"
         android:layout_width="@dimen/offset_big_05"
         android:layout_height="@dimen/offset_big_05"
         android:background="@drawable/button_nav_background"
-        android:src="@drawable/icons8_offline_48"
         android:foregroundGravity="center"
-    android:paddingStart="@dimen/main_button_server_padding"
-    android:paddingLeft="@dimen/main_button_server_padding"
-    android:paddingRight="@dimen/main_button_server_padding"
-    android:paddingEnd="@dimen/main_button_server_padding"
-    android:paddingTop="@dimen/main_button_server_padding"
-    android:paddingBottom="@dimen/main_button_server_padding"
-        android:onClick="buttonServerOnClick" />
+        android:onClick="buttonServerOnClick"
+        android:paddingStart="@dimen/main_button_server_padding"
+        android:paddingLeft="@dimen/main_button_server_padding"
+        android:paddingTop="@dimen/main_button_server_padding"
+        android:paddingEnd="@dimen/main_button_server_padding"
+        android:paddingRight="@dimen/main_button_server_padding"
+        android:paddingBottom="@dimen/main_button_server_padding"
+        android:src="@drawable/icons8_offline_48" />
 
-</merge>
-<!--        android:drawablePadding="50dp"-->
-<!--    android:drawablePadding="@dimen/main_button_server_padding"-->
+</merge><!--        android:drawablePadding="50dp"-->
+    <!--    android:drawablePadding="@dimen/main_button_server_padding"-->
 
-<!--    android:gravity="start|center_vertical"-->
+    <!--    android:gravity="start|center_vertical"-->

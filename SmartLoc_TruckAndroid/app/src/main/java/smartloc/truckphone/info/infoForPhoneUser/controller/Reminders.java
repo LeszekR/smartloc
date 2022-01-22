@@ -105,13 +105,15 @@ public class Reminders implements ILoopTaskSuccessChecker {
      * @param newProblems Problems passed here WILL NOT REPLACE but WILL BE ADDED to problems saved
      *                    before - this way any class can ask reminders only with problems
      *                    important to it, while not affecting other problems found in other parts
-     *                    of the app. E.g. {@link Info#showServerStatus(ProblemArr)} erverBad()}
+     *                    of the app. E.g. {@link Info#showServerStatus(ProblemArr)}
      *                    triggered by server-status button in {@link ActvMain} will add
      *                    server-problems if they arose after the last run of
      *                    {@link MainLoop#runAllTasks()} <br><br>
-     *
-     * @param immediately will show reminders dialog immediately - not waiting for other
-     *                    dialogs in {@link Dialogs#dialogQueue}
+     * @param immediately <ul>
+     *                    <li> <tt>true</tt>: will show reminders dialog immediately - not waiting
+     *                    for other dialogs in {@link Dialogs#dialogQueue}, </li>
+     *                    <li> <br><tt>false</tt>: will schedule the dialog at the end of {@link Dialogs#dialogQueue} </li>
+     *                    </ul>
      */
     public void showReminders(@Nullable ProblemArr newProblems, boolean immediately) {
 

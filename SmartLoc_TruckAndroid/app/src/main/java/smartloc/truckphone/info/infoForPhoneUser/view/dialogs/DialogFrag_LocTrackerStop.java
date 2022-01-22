@@ -64,8 +64,8 @@ public class DialogFrag_LocTrackerStop extends DialogFragBaseLocTracker {
         // here whether it should show since dialogs are shown asynchronously, what means that
         // by the time the dialog prepares to show tracking problems may have changed.
         info.askGpsAndProblemsFix(
-                R.string.dialog_enable_tracking_locactivator_disable,
-                R.string.dialog_enable_tracking_will_work_when_starts,
+                R.string.dialog_enable_tracking_later,
+                R.string.dialog_enable_tracking_later_fixed,
                 DIALOG_IF_HAS_PROBLEMS_EXCEPT_TRACKING_OFF);
     }
 }

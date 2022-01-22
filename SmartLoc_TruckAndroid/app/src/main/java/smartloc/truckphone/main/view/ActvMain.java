@@ -238,7 +238,7 @@ public class ActvMain extends BaseActivity {
         util.refreshActivity(this, R.id.main_content, R.layout.activity_main);
     }
 
-    private void toggleTracking() {
+    private void    toggleTracking() {
         if (appState.isTrackingOn())
             info.askLocTrackerStop();
         else

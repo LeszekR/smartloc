@@ -430,11 +430,11 @@ public class DialogsTest_DialogQueue extends InstrTestBase {
 
         dialogsSpy.askEnableTracking(
                 false,
-                R.string.dialog_enable_tracking_order_current,
-                R.string.dialog_enable_tracking_all_fixed
+                R.string.dialog_enable_tracking_during_order,
+                R.string.dialog_enable_tracking_now_fixed
         );
 
-        viewWithTextId(R.string.dialog_enable_tracking_order_current).check(isShowing());
+        viewWithTextId(R.string.dialog_enable_tracking_during_order).check(isShowing());
         viewWithProblem(PERMISSIONS_ANY_OFF).check(isShowing());
 
         // Other thread fixes the problem

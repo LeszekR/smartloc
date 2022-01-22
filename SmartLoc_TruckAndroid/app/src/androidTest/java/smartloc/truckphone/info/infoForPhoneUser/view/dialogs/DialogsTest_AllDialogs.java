@@ -271,8 +271,8 @@ public class DialogsTest_AllDialogs extends InstrTestBase {
         // prepare app with tracking disabled
         locStorage.setTrackingEnabled(false);
         mainThread(() -> appGraph.info().trackingAskUpdateStatus(
-                R.string.dialog_enable_tracking_loctracker,
-                R.string.dialog_enable_tracking_all_fixed,
+                R.string.dialog_enable_tracking_general,
+                R.string.dialog_enable_tracking_now_fixed,
                 problems, DIALOG_NEVER));
         assertFalse(appStateSpy.isTrackingOn());
         assertTrue(isNotifShowing(R.id.notif_ask_tracking));
@@ -368,8 +368,8 @@ public class DialogsTest_AllDialogs extends InstrTestBase {
         // prepare app with tracking disabled
         locStorage.setTrackingEnabled(true);
         mainThread(() -> appGraph.info().trackingAskUpdateStatus(
-                R.string.dialog_enable_tracking_loctracker,
-                R.string.dialog_enable_tracking_all_fixed,
+                R.string.dialog_enable_tracking_general,
+                R.string.dialog_enable_tracking_now_fixed,
                 null, DIALOG_NEVER));
         assertTrue(appStateSpy.isTrackingOn());
         assertFalse(isNotifShowing(R.id.notif_ask_tracking));
@@ -449,25 +449,25 @@ public class DialogsTest_AllDialogs extends InstrTestBase {
         // ...........................................................
         appStateSpy.prepProblems(problemArr);
         dialogsSpy.askEnableTracking(
-                false, R.string.dialog_enable_tracking_loctracker,
-                R.string.dialog_enable_tracking_all_fixed
+                false, R.string.dialog_enable_tracking_general,
+                R.string.dialog_enable_tracking_now_fixed
         );
 
-        viewWithTextId(R.string.dialog_enable_tracking_loctracker).check(isShowing());
-        viewWithTextId(R.string.dialog_enable_tracking_all_fixed).check(doesNotExist());
+        viewWithTextId(R.string.dialog_enable_tracking_general).check(isShowing());
+        viewWithTextId(R.string.dialog_enable_tracking_now_fixed).check(doesNotExist());
         viewWithTextId(R.string.dialog_button_cancel).perform(click());
-        viewWithTextId(R.string.dialog_enable_tracking_loctracker).check(doesNotExist());
+        viewWithTextId(R.string.dialog_enable_tracking_general).check(doesNotExist());
 
 
         // with problems, clicked each PROBLEM one-by-one
         // ...........................................................
         appStateSpy.prepProblems(problemArr);
         dialogsSpy.askEnableTracking(
-                false, R.string.dialog_enable_tracking_loctracker,
-                R.string.dialog_enable_tracking_all_fixed
+                false, R.string.dialog_enable_tracking_general,
+                R.string.dialog_enable_tracking_now_fixed
         );
 
-        viewWithTextId(R.string.dialog_enable_tracking_loctracker).check(isShowing());
+        viewWithTextId(R.string.dialog_enable_tracking_general).check(isShowing());
 
         tapFixProblem(RODO_DENIED);
         tapFixProblem(PERMISSIONS_ANY_OFF);
@@ -480,11 +480,11 @@ public class DialogsTest_AllDialogs extends InstrTestBase {
 
         // ...with NO problems
         // ...........................................................
-        viewWithTextId(R.string.dialog_enable_tracking_loctracker).check(doesNotExist());
-        viewWithTextId(R.string.dialog_enable_tracking_all_fixed).check(isShowing());
+        viewWithTextId(R.string.dialog_enable_tracking_general).check(doesNotExist());
+        viewWithTextId(R.string.dialog_enable_tracking_now_fixed).check(isShowing());
         viewWithTextId(R.string.dialog_button_ok).perform(click());
-        viewWithTextId(R.string.dialog_enable_tracking_loctracker).check(doesNotExist());
-        viewWithTextId(R.string.dialog_enable_tracking_all_fixed).check(doesNotExist());
+        viewWithTextId(R.string.dialog_enable_tracking_general).check(doesNotExist());
+        viewWithTextId(R.string.dialog_enable_tracking_now_fixed).check(doesNotExist());
     }
 
     @Test

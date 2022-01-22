@@ -409,16 +409,16 @@ public class InstrTestUtils {
     /**
      * MAIN ACTIVITY TRACKING BUTTON
      */
-    public static void assertTrackingButtonColorAlarm() {
-        assertTrackingButtonColor(R.color.background_button_main_alarm);
+    public static void assertTrackingButtonColorOk() {
+        assertTrackingButtonColor(R.color.background_button_main_ok);
     }
 
     public static void assertTrackingButtonColorWarning() {
         assertTrackingButtonColor(R.color.background_button_main_warning);
     }
 
-    public static void assertTrackingButtonColorOk() {
-        assertTrackingButtonColor(R.color.background_button_main_ok);
+    public static void assertTrackingButtonColorAlarm() {
+        assertTrackingButtonColor(R.color.background_button_main_alarm);
     }
 
     private static void assertTrackingButtonColor(int colorId) {

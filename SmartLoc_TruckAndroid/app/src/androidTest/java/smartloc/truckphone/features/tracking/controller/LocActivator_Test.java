@@ -40,7 +40,7 @@ public class LocActivator_Test extends InstrTestBase_LocActivator {
         with(true, true, true, true);
 
         // WHEN
-        notifAskGpsClick();
+        clickNotifAskGps();
 
         // THEN UI - UI elements influenced
         // - Google dialog turn-on-GPS
@@ -50,7 +50,7 @@ public class LocActivator_Test extends InstrTestBase_LocActivator {
         assertGoogleGpsNoShow();
         assertTrackingStartNoShow();
         assertTrackingButtonColorOk();
-        assertNotifAskGpsCancelledTimes(0);
+        assertNotifAskGps_CancelledTimes(0);
 
         // THEN APP_STATE - app state elements influenced
         // - start / stop saving positions in LocStorage
@@ -58,10 +58,22 @@ public class LocActivator_Test extends InstrTestBase_LocActivator {
         // - save tracking-activation time in LocStorage
         // - MainLoop tracking-auto-activation on / off
         // - MainLoop tracking-auto-activation on time
-
-
-        // THEN HTTP - resulting http actions
-        // - EventReport TRACKING_ON
-        // - EventReport TRACKING_OFF
+        assertStateChanges(
+                AssertLocTracker.builder()
+                        .locTrackerStart(0)
+                        .locTrackerStop(0)
+                        .build(),
+                AssertMainLoop.builder()
+                        .mainLoopTrackAutoActivation_Enable(0)
+                        .mainLoopTrackAutoActivation_Disable(0)
+                        .build(),
+                AssertLocActivator.builder()
+                        .saveTrackingAutoActivation_Time(0)
+                        .build(),
+                AssertSchedulerPositioned.builder()
+                        .scheduleEventReport_TRACKING_ON(0)
+                        .scheduleEventReport_TRACKING_OFF(0)
+                        .build()
+        );
     }
 }

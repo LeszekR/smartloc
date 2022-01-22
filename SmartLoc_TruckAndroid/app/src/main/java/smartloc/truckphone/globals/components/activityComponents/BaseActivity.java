@@ -200,14 +200,14 @@ public abstract class BaseActivity
 
         else if (isIntentAction(R.id.action_turn_on_gps))
             info.askGpsAndProblemsFix(
-                    R.string.dialog_enable_tracking_loctracker,
-                    R.string.dialog_enable_tracking_all_fixed,
+                    R.string.dialog_enable_tracking_general,
+                    R.string.dialog_enable_tracking_now_fixed,
                     DIALOG_IF_HAS_PROBLEMS);
 
         else if (isIntentAction(R.id.action_switch_to_gps))
             info.askGpsAndProblemsFix(
-                    R.string.dialog_enable_tracking_gps,
-                    R.string.dialog_enable_tracking_gps_on,
+                    R.string.dialog_enable_tracking_general,
+                    R.string.dialog_enable_tracking_now_fixed,
                     DIALOG_IF_HAS_PROBLEMS);
 
         else if (isIntentAction(R.id.action_turn_on_tracking))

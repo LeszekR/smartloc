@@ -45,12 +45,16 @@ public class ServerCommandExecutor {
 
         if (!appState.isLocatingAvailableCheck())
             info.askGpsAndProblemsFix(
-                    R.string.dialog_enable_tracking_loctracker,
-                    R.string.dialog_enable_tracking_all_fixed,
+                    R.string.dialog_enable_tracking_general,
+                    R.string.dialog_enable_tracking_now_fixed,
                     DIALOG_IF_TRACKING_ON_BUT_HAS_PROBLEMS);
     }
 
     public void speedUpTracking(long fastTrackingSeconds) {
         locTracker.speedUpTracking(fastTrackingSeconds);
+    }
+
+    public void showServerStatus() {
+        info.showServerStatus(appState.checkForServer());
     }
 }
