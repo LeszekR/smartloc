@@ -354,7 +354,7 @@ public class Info {
                                      @NotNull EShowAskTracking eShowProblems) {
 
         // googleGpsOnDialog.googleAskGpsOn() will ASYNCHRONOUSLY call trackingAskUpdateStatus()
-        if (!appState.isGpsOn())
+        if (appState.isAppVisible() && !appState.isGpsOn())
             googleGpsOnDialog.googleAskGpsOn(
                     messageFixProblemsId,
                     messageAllFixedId,
@@ -363,12 +363,11 @@ public class Info {
             trackingAskUpdateStatus(
                     messageFixProblemsId,
                     messageAllFixedId,
-                    appState.checkForTracking(),
+                    appState.checkForTrackingNow(),
                     eShowProblems);
     }
 
     // TODO 0: test askGpsNoDialog()
-
     /**
      * 1. Shows Google "Turn on GPS" dialog
      * <br>

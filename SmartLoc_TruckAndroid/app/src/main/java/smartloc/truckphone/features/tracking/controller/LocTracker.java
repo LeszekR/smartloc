@@ -129,13 +129,13 @@ public class LocTracker extends TaskRunner<Location> {
     @Override
     @Nullable
     protected ProblemArr checkProblems() {
-        return appState.checkForTracking();
+        return appState.checkForTrackingNow();
     }
 
     @Override
     public final void startTaskLoop(@Nullable ProblemArr problems) {
         if (problems == null)
-            problems = appState.checkForTracking();
+            problems = checkProblems();
 
         if (appState.isLocatingAvailable(problems))
             super.startTaskLoop(problems);

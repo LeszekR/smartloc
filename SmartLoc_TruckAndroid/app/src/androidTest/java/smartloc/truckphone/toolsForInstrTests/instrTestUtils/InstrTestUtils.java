@@ -371,7 +371,7 @@ public class InstrTestUtils {
     }
 
     public static void assertGoogleGpsNoShow() {
-        isEspresso_NotShowing_ByText(GOOGLE_GPS_CANCEL_TEXTS);
+        checkEspresso_NotShowing_ByText(GOOGLE_GPS_CANCEL_TEXTS);
     }
 
     public static void clickGoogleGpsCancel() {
@@ -390,7 +390,7 @@ public class InstrTestUtils {
      * DIALOG START TRACKING
      */
     public static void assertTrackingStartNoShow() {
-        isEspresso_NotShowing_ByTextId(R.string.dialog_tracking_start_button_start_now);
+        checkEspresso_NotShowing_ByTextId(R.string.dialog_tracking_start_button_start_now);
     }
 
     public static void clickTrackingStartCancel() {
@@ -468,22 +468,24 @@ public class InstrTestUtils {
         return matches(not(isDisplayed()));
     }
 
-    public static void isEspresso_NotShowing_ByText(@NotNull String... texts) {
+    /** Make sure it works ! */
+    public static void checkEspresso_NotShowing_ByText(@NotNull String... texts) {
         assert texts.length > 0;
         ViewInteraction viewInteraction = viewWithText(texts);
         try {
-            viewInteraction.check(isNotShowing());
-        } catch (Exception e) {
             viewInteraction.check(doesNotExist());
+        } catch (Exception e) {
+            viewInteraction.check(isNotShowing());
         }
     }
 
-    public static void isEspresso_NotShowing_ByTextId(int textId) {
+    /** Make sure it works ! */
+    public static void checkEspresso_NotShowing_ByTextId(int textId) {
         ViewInteraction viewInteraction = viewWithTextId(textId);
         try {
-            viewInteraction.check(isNotShowing());
-        } catch (Exception e) {
             viewInteraction.check(doesNotExist());
+        } catch (Exception e) {
+            viewInteraction.check(isNotShowing());
         }
     }
 

@@ -345,7 +345,7 @@ public class DialogsTest_AllDialogs extends InstrTestBase {
         viewWithTextId(R.string.dialog_tracking_start_button_start_now).check(doesNotExist());
 
         // resulting method calls
-        verify(appStateSpy, times(1)).checkForTracking();
+        verify(appStateSpy, times(1)).checkForTrackingNow();
         verify(locActivatorSpy, times(1)).disableAutoActivation();
         verify(locActivatorSpy, times(1)).enableTracking(isNull());
         // n times remains unchanged here (1 call was made in previous section)

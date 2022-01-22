@@ -73,7 +73,7 @@ public class GoogleGpsOnDialog {
      *     turn it on without going to phone Settings,</li>
      *     <li>once the dialog returned the result (asynchronously) it calls
      *     {@link Info#trackingAskUpdateStatus(int, Integer, ProblemArr, EShowAskTracking)}</li>
-     *     <li>that dialog, while preparing to show, calls {@link AppState#checkForTracking()} and
+     *     <li>that dialog, while preparing to show, calls {@link AppState#checkForTrackingNow()} and
      *     if any tracking problems are found - shows the {@link Dialogs#askEnableTracking(boolean, int, Integer)}</li>
      * </ul>
      */
@@ -103,10 +103,10 @@ public class GoogleGpsOnDialog {
         // TODO 0: test this:
         //  - with some dialog in dialogQueue the dialog is shown immediately after googleAskGpsOn dialog
         //  - toggle GPS changes color of ActvMain toggle-tracking button
-        task.addOnSuccessListener(
-                visibilityChecker.getActivity(),
-                locationSettingsResponse -> infoShowTrackingStatus()
-        );
+//        task.addOnSuccessListener(
+//                visibilityChecker.getActivity(),
+//                locationSettingsResponse -> infoShowTrackingStatus()
+//        );
 
         task.addOnFailureListener(visibilityChecker.getActivity(), e -> {
             if (e instanceof ResolvableApiException) {
@@ -136,14 +136,18 @@ public class GoogleGpsOnDialog {
         else if (resultCode == RESULT_CANCELED)
             showToast(context, R.string.toast_gps_refused);
 
-        infoShowTrackingStatus();
-    }
-
-    private void infoShowTrackingStatus() {
         info.trackingAskUpdateStatus(
                 messageFixProblemsId,
                 messageAllFixedId,
-                appState.checkForTracking(),
+                appState.checkForTrackingNow(),
                 eShowProblems);
     }
+
+//    private void infoShowTrackingStatus() {
+//        info.trackingAskUpdateStatus(
+//                messageFixProblemsId,
+//                messageAllFixedId,
+//                appState.checkForTrackingNow(),
+//                eShowProblems);
+//    }
 }

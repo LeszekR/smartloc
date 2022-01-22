@@ -73,7 +73,7 @@ public class LocTracker_OtherMethods_Test extends UnitTestBase_LocTracker {
                 RODO_DENIED,
                 NETWORK_LONG_OFF,
                 TRACKING_OFF);
-        when(appStateMock.checkForTracking()).thenReturn(expectedProblems);
+        when(appStateMock.checkForTrackingNow()).thenReturn(expectedProblems);
 
         actualProblems = locTrackerSpy.checkProblems();
 
@@ -90,7 +90,7 @@ public class LocTracker_OtherMethods_Test extends UnitTestBase_LocTracker {
         reset(infoMock);
         locTrackerSpy.setShowProblemDialog(EShowAskTracking.DIALOG_NEVER);
         expectedProblems = null;
-        when(appStateMock.checkForTracking()).thenReturn(expectedProblems);
+        when(appStateMock.checkForTrackingNow()).thenReturn(expectedProblems);
 
         actualProblems = locTrackerSpy.checkProblems();
 
@@ -103,7 +103,7 @@ public class LocTracker_OtherMethods_Test extends UnitTestBase_LocTracker {
         reset(infoMock);
         locTrackerSpy.setShowProblemDialog(EShowAskTracking.DIALOG_ALWAYS);
         expectedProblems = null;
-        when(appStateMock.checkForTracking()).thenReturn(expectedProblems);
+        when(appStateMock.checkForTrackingNow()).thenReturn(expectedProblems);
 
         actualProblems = locTrackerSpy.checkProblems();
 
@@ -119,7 +119,7 @@ public class LocTracker_OtherMethods_Test extends UnitTestBase_LocTracker {
                 PERMISSION_LOC_OFF,
                 RODO_DENIED,
                 TRACKING_OFF);
-        when(appStateMock.checkForTracking()).thenReturn(expectedProblems);
+        when(appStateMock.checkForTrackingNow()).thenReturn(expectedProblems);
 
         actualProblems = locTrackerSpy.checkProblems();
 

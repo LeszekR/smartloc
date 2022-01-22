@@ -9,7 +9,14 @@ public class DialogFrag_Problems_EnableTracking extends DialogFrag_Problems {
     public DialogFrag_Problems_EnableTracking() {
         super();
         setParentDialogCall(dialogs::repeatAskEnableTracking);
-        setCheckProblemArrCall(appState::checkForTracking);
+
+        // we exclude TRACKING_OFF from the problems because this dialog is shown:
+        // - either after tracking was just turned on - thn the problem does not exist now
+        // - or just after setting future tracking auto-start - then tracking is off but we ignore
+        //   the problem, because tracking will be turned on by LocActivator - here we only inform
+        //   the user in advance that once LocActivator fires tracking will not work unless the user
+        //   fixed the problems shown in this dialog now
+        setCheckProblemArrCall(appState::checkForTrackingLater);
     }
 
     @Override

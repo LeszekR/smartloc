@@ -53,9 +53,9 @@ public class LocActivator {
             enableTracking(problems);
     }
 
-    public void enableTracking(@Nullable ProblemArr problems) {
+    public void enableTracking(@Nullable ProblemArr problemsExceptTrackingOff) {
         locStorage.setTrackingEnabled(true);
-        locTracker.startTaskLoop(problems);
+        locTracker.startTaskLoop(problemsExceptTrackingOff);
         eventReport.sendEventPosition(EEventReport.TRACKING_ON);
     }
 

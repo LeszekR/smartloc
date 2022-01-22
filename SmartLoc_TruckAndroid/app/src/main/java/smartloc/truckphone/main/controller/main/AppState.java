@@ -184,15 +184,18 @@ public class AppState {
                 REQUIREMENTS_TRACKING_ANY,
                 REQUIREMENTS_TRACKING_GPS,
                 REQUIREMENTS_TRACKING_NET,
+                REQUIREMENTS_TRACKING_ITSELF,
                 REQUIREMENTS_SENDING);
 
         REQUIREMENTS_TRACKING_GPS_ALL = joinReqsArrays(
                 REQUIREMENTS_TRACKING_ANY,
-                REQUIREMENTS_TRACKING_GPS);
+                REQUIREMENTS_TRACKING_GPS,
+                REQUIREMENTS_TRACKING_ITSELF);
 
         REQUIREMENTS_TRACKING_NET_ALL = joinReqsArrays(
                 REQUIREMENTS_TRACKING_ANY,
-                REQUIREMENTS_TRACKING_NET);
+                REQUIREMENTS_TRACKING_NET,
+                REQUIREMENTS_TRACKING_ITSELF);
     }
 
     private EProblem[] joinReqsArrays(@NotNull EProblem[]... problemCheckLists) {
@@ -276,13 +279,32 @@ public class AppState {
      * Check problems that block tracking
      */
     // ---------------------------------------------------------------------------------------------
+
+    /**
+     * Returns all currently found problems preventing locating BUT IGNORES tracking-on / off.
+     */
     @Nullable
-    public ProblemArr checkForTracking() {
+    public ProblemArr checkForTrackingNow() {
+        return checkForTracking(false);
+    }
+
+    /**
+     * Returns all currently found problems preventing locating INCLUDING tracking-on / off.
+     */
+    @Nullable
+    public ProblemArr checkForTrackingLater() {
+        return checkForTracking(true);
+    }
+
+    private ProblemArr checkForTracking(boolean ignoreTrackingOn) {
+        ProblemArr problemsTrackingItself = new ProblemArr();
+        if (!ignoreTrackingOn) problemsTrackingItself = checkForFeature(REQUIREMENTS_TRACKING_ITSELF);
         ProblemArr problemsTrackingAny = checkForFeature(REQUIREMENTS_TRACKING_ANY);
         ProblemArr problemsTrackingGps = checkForFeature(REQUIREMENTS_TRACKING_GPS);
         ProblemArr problemsTrackingNet = checkForFeature(REQUIREMENTS_TRACKING_NET);
 
         ProblemArr problems = new ProblemArr().prepForProblemList();
+        problems.addAllElementsUnique(problemsTrackingItself);
         problems.addAllElementsUnique(problemsTrackingAny);
         problems.addAllElementsUnique(problemsTrackingGps);
         problems.addAllElementsUnique(problemsTrackingNet);
@@ -301,7 +323,7 @@ public class AppState {
     private final EProblem[] REQUIREMENTS_TRACKING_ANY = {
             PERMISSION_LOC_OFF,
             RODO_DENIED,
-            TRACKING_OFF,
+//            TRACKING_OFF,
             GOOGLE_MISSING,
             GOOGLE_OFF
 //            ORDER_ON_TRACKING_OFF,
@@ -314,6 +336,9 @@ public class AppState {
             PERMISSION_NET_OFF,
             NETWORK_OFF,
             SIGNAL_LOST
+    };
+    private final EProblem[] REQUIREMENTS_TRACKING_ITSELF = {
+            TRACKING_OFF
     };
 
 
@@ -693,7 +718,7 @@ public class AppState {
     }
 
     public boolean isTrackingOn() {
-        MyLog.d(TAG,"LocStorage hash: " + cleanName(locStorage));
+        MyLog.d(TAG, "LocStorage hash: " + cleanName(locStorage));
         return locStorage.getTrackingEnabled();
     }
 
@@ -713,8 +738,9 @@ public class AppState {
     // IS LOCATING POSSIBLE
     // ==============================================================================================
     public boolean isLocatingAvailableCheck() {
-        return isLocatingAvailable(checkForTracking());
+        return isLocatingAvailable(checkForTrackingNow());
     }
+
     public boolean isLocatingAvailable(@androidx.annotation.Nullable ProblemArr problems) {
         return problems == null || isGpsLocatingAvailable(problems) || isNetLocatingAvailable(problems);
     }

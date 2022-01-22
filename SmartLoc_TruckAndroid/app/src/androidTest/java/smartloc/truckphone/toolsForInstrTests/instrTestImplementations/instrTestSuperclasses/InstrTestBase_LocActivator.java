@@ -20,16 +20,20 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyBoolean;
 import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.ArgumentMatchers.anyString;
-import static org.mockito.ArgumentMatchers.isNull;
 import static org.mockito.ArgumentMatchers.nullable;
 import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static smartloc.truckphone.main.controller.main.mainLoop.EMainTask.AUTOSTART_TRACKING;
+import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.checkEspresso_NotShowing_ByTextId;
 import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.clickEspresso_Problem;
 import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.clickEspresso_TextId;
 import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.clickEspresso_ViewId;
+import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.checkEspresso_NotShowing_ByText;
+import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.isShowing;
 import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.makeProblemArr;
+import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.viewWithText;
+import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.viewWithTextId;
 
 public class InstrTestBase_LocActivator extends InstrTestBase {
 
@@ -60,17 +64,16 @@ public class InstrTestBase_LocActivator extends InstrTestBase {
     // - UI tracking button color (GREEN, YELLOW, RED)
     // - notification show-cancel
 
-
-    // TU PRZERWAŁEM - make tests
-    // TODO 0: create generic methods for each part, make tests by filling matrix with
-    //  appropriate calls to generic methods setting, acting, checking state.
-
     // METHOD_THEN_APPSTATE - app state elements influenced
     // - start / stop saving positions in LocStorage
     // - scheduleSendWithLocation / sendNowNoLocation EventReport packet
     // - save tracking-activation time in LocStorage
     // - MainLoop tracking-auto-activation on / off
     // - MainLoop tracking-auto-activation on time
+
+    // TU PRZERWAŁEM - make tests
+    // TODO 0: create generic methods for each part, make tests by filling matrix with
+    //  appropriate calls to generic methods setting, acting, checking state.
 
     // METHOD_THEN_HTTP - resulting http actions
     // - EventReport TRACKING_ON
@@ -96,6 +99,9 @@ public class InstrTestBase_LocActivator extends InstrTestBase {
     }
 
 
+    /**
+     * WITH method
+     */
     // =============================================================================================
     protected void with(boolean trackingOn, boolean gpsOn, boolean locAvailableOtherwise, boolean appVisible) {
         appStateSpy.killProblemsAllExceptLeaveReal(EProblem.TRACKING_OFF);
@@ -126,7 +132,7 @@ public class InstrTestBase_LocActivator extends InstrTestBase {
         assertEquals(!gpsOn, appStateSpy.hasProblem(EProblem.GPS_OFF));
         // .....................................................................
         boolean locatingPossibleStill;
-        final ProblemArr trackProblems = appStateSpy.checkForTracking();
+        final ProblemArr trackProblems = appStateSpy.checkForTrackingNow();
         if (trackProblems == null)
             locatingPossibleStill = true;
         else {
@@ -142,6 +148,11 @@ public class InstrTestBase_LocActivator extends InstrTestBase {
         assertEquals(appVisible, appStateSpy.isAppVisible());
     }
 
+
+    /**
+     * WHEN methods - actions
+     */
+    // =============================================================================================
     protected void clickButtonTracking() {
         clickEspresso_ViewId(R.id.button_tracking);
     }
@@ -186,27 +197,58 @@ public class InstrTestBase_LocActivator extends InstrTestBase {
         ((BaseActivity) visibilityChecker.getActivity()).onNewIntent(intent);
     }
 
-    protected void assertNotifAskGpsCancelledTimes(int n) {
-        verify(notificationsSpy, times(n)).cancelAskGps();
+    protected void assertNotifAskGpsCancelledTimes(int nTimes) {
+        verify(notificationsSpy, times(nTimes)).cancelAskGps();
     }
 
-    protected void assertNotifAskTrackingCancelledTimes(int n) {
-        verify(notificationsSpy, times(n)).cancelAskGps();
+    protected void assertNotifAskTrackingCancelledTimes(int nTimes) {
+        verify(notificationsSpy, times(nTimes)).cancelAskGps();
     }
+
 
     /**
-     * METHOD_THEN_APPSTATE - app state elements influenced
+     * THEN UI - UI elements changes assertions
      */
-    // - start / stop saving positions in LocStorage
-    protected void assertSavingPositionsEnabled(boolean enabled, boolean hasProblems) {
-        if (enabled) nLocTrackerStart++;
-        else nLocTrackerStop++;
-        if (hasProblems)
-            verify(locTrackerSpy, times(nLocTrackerStart)).startTaskLoop(any());
-        else
-            verify(locTrackerSpy, times(nLocTrackerStart)).startTaskLoop(isNull());
+    // =============================================================================================
+    protected void assertGoogleGpsOnDialog_Shows() {
+        viewWithText("thanks", "THANKS").check(isShowing());
     }
 
+    protected void assertGoogleGpsOnDialog_NotShows() {
+        checkEspresso_NotShowing_ByText("thanks", "THANKS");
+    }
+
+    // Dialog start-tracking
+    // ...........................................................
+    protected void assertLocTrackerStartDialog_Shows() {
+        viewWithTextId(R.string.dialog_tracking_start_button_start_delayed).check(isShowing());
+    }
+
+    protected void assertLocTrackerStartDialog_NotShows() {
+        checkEspresso_NotShowing_ByTextId(R.string.dialog_tracking_start_button_start_delayed);
+    }
+
+    // Dialog stop-tracking
+    // ...........................................................
+    protected void assertLocTrackerStopDialog_Shows() {
+        viewWithTextId(R.string.dialog_tracking_stop_message).check(isShowing());
+    }
+
+    protected void assertLocTrackerStopDialog_NotShows() {
+        checkEspresso_NotShowing_ByTextId(R.string.dialog_tracking_stop_message);
+    }
+
+    // - dialog fix-tracking-problems
+
+    
+    // - UI tracking button color (GREEN, YELLOW, RED)
+    // - notification show-cancel
+
+
+    /**
+     * THEN BACKEND - backend calls assertions
+     */
+    // =============================================================================================
     protected void assertStateChanges(
             int locTrackerStart, int locTrackerStop,
             int saveTrackingAutoActivation_Time,
@@ -215,7 +257,7 @@ public class InstrTestBase_LocActivator extends InstrTestBase {
             int scheduleMessage, int scheduleMessageReceived, int scheduleMessageViewed,
             int schedulePositionReport, int scheduleEventReport, int scheduleEventReportId) {
 
-        
+
         // - start / stop saving positions in LocStorage
         // ...........................................................
         nLocTrackerStart += locTrackerStart;
@@ -224,7 +266,7 @@ public class InstrTestBase_LocActivator extends InstrTestBase {
         nLocTrackerStop += locTrackerStop;
         verify(locTrackerSpy, times(nLocTrackerStop)).stop();
 
-        
+
         // - scheduleSendWithLocation / sendNowNoLocation EventReport packet
         // ...........................................................
         nReleasePacketsNow += releasePacketsNow;
@@ -248,13 +290,13 @@ public class InstrTestBase_LocActivator extends InstrTestBase {
         nScheduleEventReportId += scheduleEventReportId;
         verify(schedulerPositionedSpy, times(nScheduleEventReportId)).scheduleEventReportId(any(EEventReport.class), anyInt());
 
-        
+
         // - save tracking-activation time in LocStorage
         // ...........................................................
         nSaveTrackingAutoActivation_Time += saveTrackingAutoActivation_Time;
         verify(locStorage, times(nSaveTrackingAutoActivation_Time)).setTrackingAutoActivateDate(any(Date.class));
 
-        
+
         // - MainLoop tracking-auto-activation on / off
         // ...........................................................
         nMainLoopTrackAutoActivation_Enable += mainLoopTrackAutoActivation_Enable;
@@ -263,9 +305,17 @@ public class InstrTestBase_LocActivator extends InstrTestBase {
         nMainLoopTrackAutoActivation_Disable += mainLoopTrackAutoActivation_Disable;
         verify(mainLoopSpy, times(nMainLoopTrackAutoActivation_Disable)).disableTask(AUTOSTART_TRACKING);
 
-        
+
         // - MainLoop tracking-auto-activation on time
         // ...........................................................
 
     }
+
+
+    /**  THEN HTTP - HTTP calls assertions */
+    // =============================================================================================
+    // METHOD_THEN_HTTP - resulting http actions
+    // - EventReport TRACKING_ON
+    // - EventReport TRACKING_OFF
+
 }
