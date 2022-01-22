@@ -1,5 +1,6 @@
 package smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestSuperclasses;
 
+import org.jetbrains.annotations.NotNull;
 import org.junit.Before;
 import org.junit.FixMethodOrder;
 import org.junit.Rule;
@@ -9,6 +10,9 @@ import org.mockito.ArgumentCaptor;
 import androidx.test.rule.ActivityTestRule;
 import androidx.test.rule.GrantPermissionRule;
 import smartloc.truckphone.features.tracking.controller.LocActivator;
+import smartloc.truckphone.features.tracking.controller.locReceiver.LocReceiver;
+import smartloc.truckphone.features.tracking.controller.locReceiver.LocReceiverGps;
+import smartloc.truckphone.features.tracking.controller.locReceiver.LocReceiverNet;
 import smartloc.truckphone.features.tracking.model.LocStorage;
 import smartloc.truckphone.globals.dagger.AppGraph;
 import smartloc.truckphone.globals.utils.UtilsTime;
@@ -16,6 +20,7 @@ import smartloc.truckphone.info.infoForPhoneUser.controller.Info;
 import smartloc.truckphone.info.infoForPhoneUser.controller.Reminders;
 import smartloc.truckphone.info.infoForPhoneUser.view.dialogs.Dialogs;
 import smartloc.truckphone.info.infoForPhoneUser.view.notifications.Notifications;
+import smartloc.truckphone.info.infoForServer.EEventReport;
 import smartloc.truckphone.info.infoForServer.EventReport;
 import smartloc.truckphone.main.controller.main.Main;
 import smartloc.truckphone.main.controller.main.VisibilityChecker;
@@ -26,6 +31,8 @@ import smartloc.truckphone.main.view.ActvMain;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerMailbox;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerPositioned;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerPositionedWaitingRoom;
+import smartloc.truckphone.netGsmComm.model.packet.EPacketToServer;
+import smartloc.truckphone.netGsmComm.model.packet.PacketToServer;
 import smartloc.truckphone.test_helpers.waiting_counters.WaitingThread;
 import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestAppState;
 import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestConfig;
@@ -61,6 +68,9 @@ public class InstrTestBase {
     protected SchedulerMailbox schedulerMailboxSpy;
     protected SchedulerPositioned schedulerPositionedSpy;
     protected SchedulerPositionedWaitingRoom waitingRoomSpy;
+    protected LocReceiver locReceiverSpy;
+    protected LocReceiverNet locReceiverNetSpy;
+    protected LocReceiverGps locReceiverGpsSpy;
 
     protected VisibilityChecker visibilityChecker;
     protected MainStorage mainStorage;
@@ -94,6 +104,9 @@ public class InstrTestBase {
         mainSpy = (InstrTestMain) appGraph.main();
         mainLoopSpy = (InstrTestMainLoop) appGraph.mainLoop();
         appStateSpy = (InstrTestAppState) appGraph.appState();
+        locReceiverSpy = appGraph.locReceiver();
+        locReceiverGpsSpy = appGraph.locReceiverGps();
+        locReceiverNetSpy = appGraph.locReceiverNet();
         locTrackerSpy = (InstrTestLocTracker) appGraph.locTracker();
         utilsTimeSpy = appGraph.utilsTime();
         problemFixerSpy = (InstrTestProblemFixer) appGraph.problemFixer();
@@ -131,5 +144,17 @@ public class InstrTestBase {
 
     protected String stringRes(int stringId) {
         return mainSpy.getString(stringId);
+    }
+
+
+    public int nEventsScheduled(@NotNull EEventReport eEventReport) {
+        int n = 0;
+        for (PacketToServer packet : locStorage.getPacketsWaitingForPosition()) {
+            final EPacketToServer ePacketToServer = packet.getEPacketToServer();
+            if (ePacketToServer.getSymbol() == 'e')
+                if (packet.getVars().get(0).equals(eEventReport.getSymbol()))
+                    n++;
+        }
+        return n;
     }
 }

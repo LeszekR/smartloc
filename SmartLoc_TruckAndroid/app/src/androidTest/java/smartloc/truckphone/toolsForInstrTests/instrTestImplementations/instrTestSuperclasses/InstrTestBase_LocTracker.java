@@ -8,9 +8,6 @@ import org.mockito.ArgumentCaptor;
 import smartloc.truckphone.features.tracking.controller.ELocTask;
 import smartloc.truckphone.features.tracking.controller.ILocationManagerWrapper;
 import smartloc.truckphone.features.tracking.controller.LocActivator;
-import smartloc.truckphone.features.tracking.controller.locReceiver.LocReceiver;
-import smartloc.truckphone.features.tracking.controller.locReceiver.LocReceiverGps;
-import smartloc.truckphone.features.tracking.controller.locReceiver.LocReceiverNet;
 import smartloc.truckphone.features.tracking.model.PositionFactory;
 import smartloc.truckphone.globals.components.taskRunner.LoopTask;
 import smartloc.truckphone.globals.utils.Util;
@@ -63,10 +60,6 @@ public class InstrTestBase_LocTracker extends InstrTestBase {
     protected ILocationManagerWrapper locationManagerSpy;
     protected InstrTestLocationManager instrTestLocationManagerSpy;
 
-    protected LocReceiver locReceiverSpy;
-    protected LocReceiverNet locReceiverNetSpy;
-    protected LocReceiverGps locReceiverGpsSpy;
-
     protected LoopTask taskSavePositions;
     protected LoopTask taskReleasePackets;
     protected LoopTask taskMainReleaseOnTimeout;
@@ -94,9 +87,6 @@ public class InstrTestBase_LocTracker extends InstrTestBase {
         locationManagerSpy = appGraph.locationManager();
         instrTestLocationManagerSpy = InstrTestLocationManager.getSpyInstance();
 
-        locReceiverSpy = appGraph.locReceiver();
-        locReceiverGpsSpy = appGraph.locReceiverGps();
-        locReceiverNetSpy = appGraph.locReceiverNet();
         positionFactory = appGraph.positionFactory();
 
         setTasks();

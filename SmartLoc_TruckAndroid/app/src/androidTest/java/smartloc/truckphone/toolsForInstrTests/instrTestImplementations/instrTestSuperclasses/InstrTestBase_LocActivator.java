@@ -12,17 +12,23 @@ import smartloc.truckphone.R;
 import smartloc.truckphone.globals.components.activityComponents.BaseActivity;
 import smartloc.truckphone.globals.components.model.ProblemArr;
 import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
-import smartloc.truckphone.info.infoForServer.EEventReport;
 import smartloc.truckphone.main.view.ActvMain;
 
 import static org.junit.Assert.assertEquals;
-import static org.mockito.ArgumentMatchers.any;
+import static org.junit.Assert.assertNotNull;
 import static org.mockito.ArgumentMatchers.anyBoolean;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.ArgumentMatchers.nullable;
 import static org.mockito.Mockito.doReturn;
+import static org.mockito.Mockito.reset;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
+import static smartloc.truckphone.info.infoForServer.EEventReport.TRACKING_OFF;
+import static smartloc.truckphone.info.infoForServer.EEventReport.TRACKING_ON;
 import static smartloc.truckphone.main.controller.main.mainLoop.EMainTask.AUTOSTART_TRACKING;
+import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.assertTrackingButtonColorAlarm;
+import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.assertTrackingButtonColorOk;
+import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.assertTrackingButtonColorWarning;
 import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.checkEspresso_NotShowing_ByText;
 import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.checkEspresso_NotShowing_ByTextId;
 import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.clickEspresso_Problem;
@@ -69,16 +75,11 @@ public class InstrTestBase_LocActivator extends InstrTestBase {
     // - MainLoop tracking-auto-activation on / off
     // - MainLoop tracking-auto-activation on time
 
-    // TU PRZERWAŁEM - make tests
-    // TODO 0: create generic methods for each part, make tests by filling matrix with
-    //  appropriate calls to generic methods setting, acting, checking state.
-
     // METHOD_THEN_HTTP - resulting http actions
     // - EventReport TRACKING_ON
     // - EventReport TRACKING_OFF
 
     private int nLocTrackerStart, nLocTrackerStop;
-    private int nSaveTrackingAutoActivation_Time;
     private int nMainLoopTrackAutoActivation_Enable, nMainLoopTrackAutoActivation_Disable;
     private int nScheduleEventReport_TRACKING_ON, nScheduleEventReport_TRACKING_OFF;
 
@@ -86,8 +87,13 @@ public class InstrTestBase_LocActivator extends InstrTestBase {
     @Before
     public void setUp() {
         super.setUp();
+
+        mainLoopSpy.startTaskLoop(null);
+        locTrackerSpy.startTaskLoop(null);
+
+        reset(mainLoopSpy,locTrackerSpy);
+
         nLocTrackerStart = nLocTrackerStop = 0;
-        nSaveTrackingAutoActivation_Time = 0;
         nMainLoopTrackAutoActivation_Enable = nMainLoopTrackAutoActivation_Disable = 0;
         nScheduleEventReport_TRACKING_ON = nScheduleEventReport_TRACKING_OFF = 0;
     }
@@ -203,25 +209,41 @@ public class InstrTestBase_LocActivator extends InstrTestBase {
      * THEN UI - UI elements changes assertions
      */
     // =============================================================================================
+        protected void assertUiChanges(
+                @NotNull AssertNotifications assertNotifications,
+                @NotNull AssertDialogs assertDialogs){
+
+            assertNotifications.verifyMe();
+            assertDialogs.verifyMe();
+
+            // TU PRZERWAŁEM - finish this method and make first full test
+
+        }
+
     // NOTIFICATIONS
     // ...........................................................
-    protected void assertNotifAskGps_CancelledTimes(int nTimes) {
-        verify(notificationsSpy, times(nTimes)).cancelAskGps();
-    }
+    @Builder
+    public static class AssertNotifications {
+        @Builder.Default final Integer assertNotifAskGps_ShownTimes = null;
+        @Builder.Default final Integer assertNotifAskGps_CancelledTimes = null;
+        @Builder.Default final Integer assertNotifAskTracking_ShownTimes = null;
+        @Builder.Default final Integer assertNotifAskTracking_CancelledTimes = null;
+        @Builder.Default final Integer assertNotifSwitchToGps_ShownTimes = null;
+        @Builder.Default final Integer assertNotifSwitchToGps_CancelledTimes = null;
 
-    protected void assertNotifAskTracking_CancelledTimes(int nTimes) {
-        verify(notificationsSpy, times(nTimes)).cancelAskGps();
-    }
-
-
-    protected void assertNotifSwitchToGps_CancelledTimes(int nTimes) {
-        verify(notificationsSpy, times(nTimes)).cancelAskSwitchToGps();
+        public void verifyMe() {
+            assert assertNotifAskGps_ShownTimes != null;
+            assert assertNotifAskGps_CancelledTimes != null;
+            assert assertNotifAskTracking_ShownTimes != null;
+            assert assertNotifAskTracking_CancelledTimes != null;
+            assert assertNotifSwitchToGps_ShownTimes != null;
+            assert assertNotifSwitchToGps_CancelledTimes != null;
+        }
     }
 
     protected void assertNotifAskGps_ShownTimes(int nTimes) {
         verify(notificationsSpy, times(nTimes)).showAskGps();
     }
-
 
     protected void assertNotifAskTracking_ShownTimes(int nTimes) {
         verify(notificationsSpy, times(nTimes)).showAskGps();
@@ -232,8 +254,42 @@ public class InstrTestBase_LocActivator extends InstrTestBase {
     }
 
 
+    protected void assertNotifAskGps_CancelledTimes(int nTimes) {
+        verify(notificationsSpy, times(nTimes)).cancelAskGps();
+    }
+
+    protected void assertNotifAskTracking_CancelledTimes(int nTimes) {
+        verify(notificationsSpy, times(nTimes)).cancelAskGps();
+    }
+
+    protected void assertNotifSwitchToGps_CancelledTimes(int nTimes) {
+        verify(notificationsSpy, times(nTimes)).cancelAskSwitchToGps();
+    }
+
+
     // Dialog Google Gps on
     // ...........................................................
+    @Builder
+    public static class AssertDialogs {
+        @Builder.Default final Integer nGoogleGpsOn = null;
+        @Builder.Default final Integer nLocTrackerStart = null;
+        @Builder.Default final Integer nLocTrackerStop = null;
+        @Builder.Default final Integer nAskFixTrackingGeneral = null;
+        @Builder.Default final Integer nAskFixTrackingDuringOrder = null;
+        @Builder.Default final Integer nAskFixTrackingLater = null;
+        @Builder.Default final Integer nAskFixTrackingFixOtherProblems = null;
+ 
+        public void verifyMe() {
+            assert nGoogleGpsOn != null;
+            assert nLocTrackerStart != null;
+            assert nLocTrackerStop != null;
+            assert nAskFixTrackingGeneral != null;
+            assert nAskFixTrackingDuringOrder != null;
+            assert nAskFixTrackingLater != null;
+            assert nAskFixTrackingFixOtherProblems != null;
+        }
+    }
+
     protected void assertGoogleGpsOnDialog_Showing() {
         viewWithText("thanks", "THANKS").check(isShowing());
     }
@@ -283,23 +339,6 @@ public class InstrTestBase_LocActivator extends InstrTestBase {
         viewWithTextId(R.string.dialog_enable_tracking_fix_other_problems).check(isShowing());
     }
 
-    // ...........................................................
-//    protected void assertAskFixTracking_General_NotShowing() {
-//        checkEspresso_NotShowing_ByTextId(R.string.dialog_enable_tracking_general);
-//    }
-//
-//    protected void assertAskFixTracking_DuringOrder_NotShowing() {
-//        checkEspresso_NotShowing_ByTextId(R.string.dialog_enable_tracking_during_order);
-//    }
-//
-//    protected void assertAskFixTracking_Later_NotShowing() {
-//        checkEspresso_NotShowing_ByTextId(R.string.dialog_enable_tracking_later);
-//    }
-//
-//    protected void assertAskFixTracking_FixOtherProblems_NotShowing() {
-//        checkEspresso_NotShowing_ByTextId(R.string.dialog_enable_tracking_fix_other_problems);
-//    }
-
     protected void assertAskFixTracking_NotShowing() {
         checkEspresso_NotShowing_ByTextId(R.string.dialog_enable_tracking_general);
         checkEspresso_NotShowing_ByTextId(R.string.dialog_enable_tracking_during_order);
@@ -315,18 +354,6 @@ public class InstrTestBase_LocActivator extends InstrTestBase {
     // - assertTrackingButtonColorWarning
     // - assertTrackingButtonColorAlarm
 
-//    protected void assertToggleTrackingButton_Green() {
-//        viewWithTextId(R.string.button_main_tracking_enable).check(matches(withTextColor(R.color.background_button_main_ok)));
-//    }
-//
-//    protected void assertToggleTrackingButton_Yellow() {
-//        viewWithTextId(R.string.button_main_tracking_enable).check(matches(withTextColor(R.color.background_button_main_warning)));
-//    }
-//
-//    protected void assertToggleTrackingButton_Red() {
-//        viewWithTextId(R.string.button_main_tracking_enable).check(matches(withTextColor(R.color.background_button_main_alarm)));
-//    }
-
 
     /**
      * THEN BACKEND - backend calls assertions
@@ -334,9 +361,14 @@ public class InstrTestBase_LocActivator extends InstrTestBase {
     // =============================================================================================
     protected void assertStateChanges(
             @NotNull AssertLocTracker assertLocTracker,
-            @NotNull AssertMainLoop assertMainLoop, @NotNull AssertLocActivator assertLocActivator,
+            @NotNull AssertMainLoop assertMainLoop,
+            @NotNull AssertLocActivator assertLocActivator,
             @NotNull AssertSchedulerPositioned assertSchedulerPositioned) {
 
+        assertLocTracker.verifyMe();
+        assertMainLoop.verifyMe();
+        assertLocActivator.verifyMe();
+        assertSchedulerPositioned.verifyMe();
 
         // - start / stop saving positions in LocStorage
         // ...........................................................
@@ -350,43 +382,21 @@ public class InstrTestBase_LocActivator extends InstrTestBase {
         // - scheduleSendWithLocation / sendNowNoLocation EventReport packet
         // ...........................................................
         nScheduleEventReport_TRACKING_ON += assertSchedulerPositioned.scheduleEventReport_TRACKING_ON;
-        verify(schedulerPositionedSpy, times(nScheduleEventReport_TRACKING_ON)).scheduleEventReport(EEventReport.TRACKING_ON);
+        verify(schedulerPositionedSpy, times(nScheduleEventReport_TRACKING_ON)).scheduleEventReport(TRACKING_ON);
 
         nScheduleEventReport_TRACKING_OFF += assertSchedulerPositioned.scheduleEventReport_TRACKING_OFF;
-        verify(schedulerPositionedSpy, times(nScheduleEventReport_TRACKING_OFF)).scheduleEventReport(EEventReport.TRACKING_OFF);
-
-//        nReleasePacketsNow += assertSchedulerPositioned.releasePacketsNow;
-//        verify(locTrackerSpy, times(nReleasePacketsNow)).releaseWaitingPacketsNow();
-//
-//        nScheduleMessage += assertSchedulerPositioned.scheduleMessage;
-//        verify(schedulerPositionedSpy, times(nScheduleMessage)).scheduleMessage(anyString(), nullable(Bitmap.class), anyInt());
-//
-//        nScheduleMessageReceived += assertSchedulerPositioned.scheduleMessageReceived;
-//        verify(schedulerPositionedSpy, times(nScheduleMessageReceived)).scheduleConfirmMessageReceived(anyInt());
-//
-//        nScheduleMessageViewed += assertSchedulerPositioned.scheduleMessageViewed;
-//        verify(schedulerPositionedSpy, times(nScheduleMessageViewed)).scheduleConfirmMessageViewed(anyInt());
-//
-//        nSchedulePositionReport += assertSchedulerPositioned.schedulePositionReport;
-//        verify(schedulerPositionedSpy, times(nSchedulePositionReport)).scheduleCurrentPositionReport();
-//
-//        nScheduleEventReport += assertSchedulerPositioned.scheduleEventReport;
-//        verify(schedulerPositionedSpy, times(nScheduleEventReport)).scheduleEventReport(any(EEventReport.class));
-//
-//        nScheduleEventReportId += assertSchedulerPositioned.scheduleEventReportId;
-//        verify(schedulerPositionedSpy, times(nScheduleEventReportId)).scheduleEventReportId(any(EEventReport.class), anyInt());
+        verify(schedulerPositionedSpy, times(nScheduleEventReport_TRACKING_OFF)).scheduleEventReport(TRACKING_OFF);
 
 
         // - save tracking-activation time in LocStorage
         // ...........................................................
-        nSaveTrackingAutoActivation_Time += assertLocActivator.saveTrackingAutoActivation_Time;
-        verify(locStorage, times(nSaveTrackingAutoActivation_Time)).setTrackingAutoActivateDate(any(Date.class));
+        assertEquals(assertLocActivator.hasSavedTrackingAutoActivation, locStorage.getTrackingAutoActivateDate() > 0);
 
 
         // - MainLoop tracking-auto-activation on / off
         // ...........................................................
         nMainLoopTrackAutoActivation_Enable += assertMainLoop.mainLoopTrackAutoActivation_Enable;
-        verify(mainLoopSpy, times(nMainLoopTrackAutoActivation_Enable)).enableTaskSingleRun(AUTOSTART_TRACKING, anyBoolean(), anyBoolean());
+        verify(mainLoopSpy, times(nMainLoopTrackAutoActivation_Enable)).enableTaskSingleRun(eq(AUTOSTART_TRACKING), anyBoolean(), anyBoolean());
 
         nMainLoopTrackAutoActivation_Disable += assertMainLoop.mainLoopTrackAutoActivation_Disable;
         verify(mainLoopSpy, times(nMainLoopTrackAutoActivation_Disable)).disableTask(AUTOSTART_TRACKING);
@@ -394,24 +404,99 @@ public class InstrTestBase_LocActivator extends InstrTestBase {
 
     @Builder
     public static class AssertLocTracker {
-        public final int locTrackerStart;
-        public final int locTrackerStop;
+        @Builder.Default public final Integer locTrackerStart = null;
+        @Builder.Default public final Integer locTrackerStop = null;
+
+        public void verifyMe() {
+            assert locTrackerStart != null;;
+            assert locTrackerStop != null;;
+        }
     }
 
     @Builder
     public static class AssertLocActivator {
-        public final long saveTrackingAutoActivation_Time;
+        @Builder.Default public final Boolean hasSavedTrackingAutoActivation = null;
+
+        public void verifyMe() {
+            assert hasSavedTrackingAutoActivation != null;;
+        }
     }
 
     @Builder
     public static class AssertMainLoop {
-        public final int mainLoopTrackAutoActivation_Enable;
-        public final int mainLoopTrackAutoActivation_Disable;
+        @Builder.Default public final Integer mainLoopTrackAutoActivation_Enable = null;
+        @Builder.Default public final Integer mainLoopTrackAutoActivation_Disable = null;
+
+        public void verifyMe() {
+            assert mainLoopTrackAutoActivation_Enable != null;;
+            assert mainLoopTrackAutoActivation_Disable != null;;
+        }
     }
 
     @Builder
     public static class AssertSchedulerPositioned {
-        public final int scheduleEventReport_TRACKING_ON;
-        public final int scheduleEventReport_TRACKING_OFF;
+        public final Integer scheduleEventReport_TRACKING_ON;
+        public final Integer scheduleEventReport_TRACKING_OFF;
+
+        public void verifyMe() {
+            assertNotNull(scheduleEventReport_TRACKING_ON);
+            assertNotNull(scheduleEventReport_TRACKING_OFF);
+        }
+    }
+
+    /**
+     * THEN FINAL APPLICATION STATE - left after the actions
+     */
+    // =============================================================================================
+    protected void assertFinalApplicationState(@NotNull AssertFinalAppState assertFinalAppState) {
+        assertFinalAppState.verifyMe();
+
+        assertEquals(assertFinalAppState.isGpsOn, appStateSpy.isGpsOn());
+        assertEquals(assertFinalAppState.isTrackingOn, appStateSpy.isTrackingOn());
+        assertEquals(assertFinalAppState.isProblemsTrackingFixed, appStateSpy.checkForTrackingNow() == null);
+        assertEquals(assertFinalAppState.isLocTrackerRunning, locReceiverSpy.isRunning());
+
+        switch (assertFinalAppState.colorToggleTrackingButton) {
+            case GREEN:
+                assertTrackingButtonColorOk();
+                break;
+            case YELLOW:
+                assertTrackingButtonColorWarning();
+                break;
+            case RED:
+                assertTrackingButtonColorAlarm();
+                break;
+        }
+
+        assertEquals(locStorage.getTrackingAutoActivateDate() > 0, assertFinalAppState.isSetAutoStartLocActivator);
+
+        assertEquals(assertFinalAppState.nEventTrackingOnScheduled.intValue(), nEventsScheduled(TRACKING_ON));
+        assertEquals(assertFinalAppState.nEventTrackingOffScheduled.intValue(), nEventsScheduled(TRACKING_OFF));
+    }
+
+    protected enum EColorTrackingButton {GREEN, YELLOW, RED}
+
+    @Builder
+    public static class AssertFinalAppState {
+        @Builder.Default public final Boolean isGpsOn = null;
+        @Builder.Default public final Boolean isTrackingOn = null;
+        @Builder.Default public final Boolean isProblemsTrackingFixed = null;
+        @Builder.Default public final Boolean isLocTrackerRunning = null;
+        @Builder.Default public final EColorTrackingButton colorToggleTrackingButton = null;
+        @Builder.Default public final Boolean isSetAutoStartLocActivator = null;
+        @Builder.Default public final Integer nEventTrackingOnScheduled = null;
+        @Builder.Default public final Integer nEventTrackingOffScheduled = null;
+
+        public void verifyMe() {
+            assert isGpsOn != null;
+            assert isGpsOn != null;
+            assert isTrackingOn != null;
+            assert isProblemsTrackingFixed != null;
+            assert isLocTrackerRunning != null;
+            assert colorToggleTrackingButton != null;
+            assert isSetAutoStartLocActivator != null;
+            assert nEventTrackingOnScheduled != null;
+            assert nEventTrackingOffScheduled != null;
+        }
     }
 }

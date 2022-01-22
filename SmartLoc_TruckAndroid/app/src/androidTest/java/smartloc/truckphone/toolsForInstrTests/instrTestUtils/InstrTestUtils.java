@@ -370,7 +370,7 @@ public class InstrTestUtils {
         viewWithText(GOOGLE_GPS_CANCEL_TEXTS).check(isShowing());
     }
 
-    public static void assertGoogleGpsNoShow() {
+    public static void assertGoogleGpsNotShowing() {
         checkEspresso_NotShowing_ByText(GOOGLE_GPS_CANCEL_TEXTS);
     }
 
@@ -389,7 +389,7 @@ public class InstrTestUtils {
     /**
      * DIALOG START TRACKING
      */
-    public static void assertTrackingStartNoShow() {
+    public static void assertTrackingStartNotShowing() {
         checkEspresso_NotShowing_ByTextId(R.string.dialog_tracking_start_button_start_now);
     }
 

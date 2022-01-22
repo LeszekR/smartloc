@@ -4,11 +4,11 @@ import org.junit.Test;
 
 import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestSuperclasses.InstrTestBase_LocActivator;
 
-import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.assertGoogleGpsNoShow;
+import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.assertGoogleGpsNotShowing;
 import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.assertTrackingButtonColorOk;
-import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.assertTrackingStartNoShow;
+import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.assertTrackingStartNotShowing;
 
-public class LocActivator_Test extends InstrTestBase_LocActivator {
+public class LocActivator_NotifAskGps_Test extends InstrTestBase_LocActivator {
 
 
     @Test
@@ -35,7 +35,7 @@ public class LocActivator_Test extends InstrTestBase_LocActivator {
     }
 
     @Test
-    public void b01_notificationClick_Test() {
+    public void b01_gpsOn_trackingOn_locatingAvailable_appVisible() {
         //  WITH everything on
         with(true, true, true, true);
 
@@ -47,10 +47,32 @@ public class LocActivator_Test extends InstrTestBase_LocActivator {
         // - dialog fix-tracking-problems
         // - UI tracking button color (GREEN, YELLOW, RED)
         // - notification show-cancel
-        assertGoogleGpsNoShow();
-        assertTrackingStartNoShow();
+        assertGoogleGpsNotShowing();
+        assertTrackingStartNotShowing();
         assertTrackingButtonColorOk();
         assertNotifAskGps_CancelledTimes(0);
+        assertNotifSwitchToGps_CancelledTimes(0);
+        assertAskFixTracking_NotShowing();
+
+        assertUiChanges(
+                AssertNotifications.builder()
+                        .assertNotifAskGps_ShownTimes(0)
+                        .assertNotifAskGps_CancelledTimes(0)
+                        .assertNotifSwitchToGps_ShownTimes(0)
+                        .assertNotifSwitchToGps_CancelledTimes(0)
+                        .assertNotifAskTracking_ShownTimes(0)
+                        .assertNotifAskTracking_CancelledTimes(0)
+                        .build(),
+                AssertDialogs.builder()
+                        .nGoogleGpsOn(0)
+                        .nLocTrackerStart(0)
+                        .nLocTrackerStop(0)
+                        .nAskFixTrackingDuringOrder(0)
+                        .nAskFixTrackingFixOtherProblems(0)
+                        .nAskFixTrackingGeneral(0)
+                        .nAskFixTrackingLater(0)
+                        .build()
+        );
 
         // THEN APP_STATE - app state elements influenced
         // - start / stop saving positions in LocStorage
@@ -68,11 +90,24 @@ public class LocActivator_Test extends InstrTestBase_LocActivator {
                         .mainLoopTrackAutoActivation_Disable(0)
                         .build(),
                 AssertLocActivator.builder()
-                        .saveTrackingAutoActivation_Time(0)
+                        .hasSavedTrackingAutoActivation(false)
                         .build(),
                 AssertSchedulerPositioned.builder()
                         .scheduleEventReport_TRACKING_ON(0)
                         .scheduleEventReport_TRACKING_OFF(0)
+                        .build()
+        );
+
+        assertFinalApplicationState(
+                AssertFinalAppState.builder()
+                        .isGpsOn(true)
+                        .isTrackingOn(true)
+                        .isLocTrackerRunning(true)
+                        .isProblemsTrackingFixed(true)
+                        .isSetAutoStartLocActivator(false)
+                        .colorToggleTrackingButton(EColorTrackingButton.GREEN)
+                        .nEventTrackingOnScheduled(0)
+                        .nEventTrackingOffScheduled(0)
                         .build()
         );
     }

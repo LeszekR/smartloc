@@ -133,7 +133,7 @@ public class LocTracker extends TaskRunner<Location> {
     }
 
     @Override
-    public final void startTaskLoop(@Nullable ProblemArr problems) {
+    public /*final*/ void startTaskLoop(@Nullable ProblemArr problems) {
         if (problems == null)
             problems = checkProblems();
 
@@ -145,7 +145,7 @@ public class LocTracker extends TaskRunner<Location> {
     }
 
     @Override
-    public final void stop() {
+    public /*final*/ void stop() {
         super.stop();
         releaseWaitingPacketsNow();
     }
