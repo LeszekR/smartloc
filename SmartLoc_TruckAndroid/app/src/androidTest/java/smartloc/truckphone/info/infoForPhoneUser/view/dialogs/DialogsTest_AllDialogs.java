@@ -76,7 +76,7 @@ import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUti
 import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.setNumber;
 import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.viewWithId;
 import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.viewWithProblem;
-import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.viewWithText;
+import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.viewWithText_checkedIsShowing;
 import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.viewWithTextId;
 
 public class DialogsTest_AllDialogs extends InstrTestBase {
@@ -101,9 +101,9 @@ public class DialogsTest_AllDialogs extends InstrTestBase {
 
         dialogsSpy.dlgCantCopyFromUnreadOrd();
 
-        viewWithText(message).check(isShowing());
-        viewWithText(buttonText).check(isShowing()).perform(click());
-        viewWithText(message).check(doesNotExist());
+        viewWithText_checkedIsShowing(message).check(isShowing());
+        viewWithText_checkedIsShowing(buttonText).check(isShowing()).perform(click());
+        viewWithText_checkedIsShowing(message).check(doesNotExist());
     }
 
     @Test
@@ -113,9 +113,9 @@ public class DialogsTest_AllDialogs extends InstrTestBase {
 
         dialogsSpy.infoZeroCurrOrders();
 
-        viewWithText(message).check(isShowing());
-        viewWithText(buttonText).check(isShowing()).perform(click());
-        viewWithText(message).check(doesNotExist());
+        viewWithText_checkedIsShowing(message).check(isShowing());
+        viewWithText_checkedIsShowing(buttonText).check(isShowing()).perform(click());
+        viewWithText_checkedIsShowing(message).check(doesNotExist());
     }
 
     @Test
@@ -124,14 +124,14 @@ public class DialogsTest_AllDialogs extends InstrTestBase {
 
         dialogsSpy.dlgShowAuthProgres();
 
-        // Espresso hangs on ProgressBars - we must replace animated drawable with static one
+        // Espresso hangs on ProgressBars - we must replace animated drawable withSimple static one
         stopPasswordProgressAnimation();
 
         viewWithTextId(R.string.dialog_info_auth_in_progres).check(isShowing());
         viewWithTextId(R.string.dialog_auth_firebase_id).check(isShowing());
         viewWithTextId(R.string.dialog_auth_password).check(isShowing());
 
-        // TODO 9: adjust when icons and progressbars get bound with actual state of auth
+        // TODO 9: adjust when icons and progressbars get bound withSimple actual state of auth
         viewWithId(R.id.auth_firebase_icon).check(isShowing());
         viewWithId(R.id.auth_password_progressbar).check(isShowing());
 
@@ -242,7 +242,7 @@ public class DialogsTest_AllDialogs extends InstrTestBase {
         viewWithTextId(R.string.dialog_problems_server_out).check(isShowing());
         viewWithTextId(R.string.dialog_button_cancel).check(isShowing());
 
-        // should have been replaced with umbrella: PERMISSIONS_ANY_OFF
+        // should have been replaced withSimple umbrella: PERMISSIONS_ANY_OFF
         viewWithProblem(PERMISSION_NET_OFF).check(doesNotExist());
         viewWithProblem(PERMISSION_SMS_OFF).check(doesNotExist());
         // should be shown as umbrella for any permission-off, here: replacing PERMISSION_NET_OFF, PERMISSION_SMS_OFF
@@ -268,7 +268,7 @@ public class DialogsTest_AllDialogs extends InstrTestBase {
         appStateSpy.prepProblems(problems);
         doReturn(true).when(appStateSpy).isGpsOn();
 
-        // prepare app with tracking disabled
+        // prepare app withSimple tracking disabled
         locStorage.setTrackingEnabled(false);
         mainThread(() -> appGraph.info().trackingAskUpdateStatus(
                 R.string.dialog_enable_tracking_general,
@@ -365,7 +365,7 @@ public class DialogsTest_AllDialogs extends InstrTestBase {
         doReturn(true).when(appStateSpy).isGpsOn();
         doNothing().when(locActivatorSpy).enableTrackingAfter(anyInt(), anyInt(), anyInt());
 
-        // prepare app with tracking disabled
+        // prepare app withSimple tracking disabled
         locStorage.setTrackingEnabled(true);
         mainThread(() -> appGraph.info().trackingAskUpdateStatus(
                 R.string.dialog_enable_tracking_general,
@@ -445,7 +445,7 @@ public class DialogsTest_AllDialogs extends InstrTestBase {
         );
 
 
-        // with problems, clicked CANCEL
+        // withSimple problems, clicked CANCEL
         // ...........................................................
         appStateSpy.prepProblems(problemArr);
         dialogsSpy.askEnableTracking(
@@ -459,7 +459,7 @@ public class DialogsTest_AllDialogs extends InstrTestBase {
         viewWithTextId(R.string.dialog_enable_tracking_general).check(doesNotExist());
 
 
-        // with problems, clicked each PROBLEM one-by-one
+        // withSimple problems, clicked each PROBLEM one-by-one
         // ...........................................................
         appStateSpy.prepProblems(problemArr);
         dialogsSpy.askEnableTracking(
@@ -478,7 +478,7 @@ public class DialogsTest_AllDialogs extends InstrTestBase {
         // ...now all problems should have been fixed...
 
 
-        // ...with NO problems
+        // ...withSimple NO problems
         // ...........................................................
         viewWithTextId(R.string.dialog_enable_tracking_general).check(doesNotExist());
         viewWithTextId(R.string.dialog_enable_tracking_now_fixed).check(isShowing());
@@ -868,7 +868,7 @@ public class DialogsTest_AllDialogs extends InstrTestBase {
     }
 
     /**
-     * Tricky bit = Espresso hangs on ProgressBars - we must replace animated drawable with static one
+     * Tricky bit = Espresso hangs on ProgressBars - we must replace animated drawable withSimple static one
      * source:
      * https://stackoverflow.com/questions/35186902/testing-progress-bar-on-android-with-espresso
      * others:

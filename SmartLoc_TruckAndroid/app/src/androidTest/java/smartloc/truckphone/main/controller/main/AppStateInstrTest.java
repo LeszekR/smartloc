@@ -49,13 +49,13 @@ public class AppStateInstrTest extends InstrTestBaseUiAuto_AppLaunched {
         assertTrue(appStateSpy.isWifiOn());
     }
 
-    @Ignore("Only use with breakpoint to manually set the phone")
+    @Ignore("Only use withSimple breakpoint to manually set the phone")
     @Test
     public void wifiOnButNotConnectedTest() {
         assertFalse(appStateSpy.hasWifiSignal());
     }
 
-    @Ignore("Only use with breakpoint to manually set the phone")
+    @Ignore("Only use withSimple breakpoint to manually set the phone")
     @Test
     public void wifiOnAndConnectedToNetworkTest() {
         assertTrue(appStateSpy.hasWifiSignal());

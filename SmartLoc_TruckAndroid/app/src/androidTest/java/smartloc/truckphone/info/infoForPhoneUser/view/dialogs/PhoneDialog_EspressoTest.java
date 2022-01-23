@@ -29,7 +29,7 @@
 //
 //
 ///**
-// * This class contains methods that are used for testing user interaction with DlgAskPhoneFrag
+// * This class contains methods that are used for testing user interaction withSimple DlgAskPhoneFrag
 // *
 // * @author Dominik Kreński
 // * @version 1.0

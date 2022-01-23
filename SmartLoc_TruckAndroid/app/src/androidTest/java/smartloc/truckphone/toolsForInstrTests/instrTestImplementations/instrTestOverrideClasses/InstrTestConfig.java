@@ -6,7 +6,7 @@ public class InstrTestConfig extends Config {
 
     // Do NOT go below 200 ms - timer granularity is not small enough and estimated time
     // of new TimerTask() is not precise enough, and Timer, TimerTask creation, runAllTasks() - all
-    // take too big part of shorter UNIT - tests may fail not because code is bad but because with
+    // take too big part of shorter UNIT - tests may fail not because code is bad but because withSimple
     // such short UNIT time margins get mixed.
     private static final long UNIT_1 = 200;
 

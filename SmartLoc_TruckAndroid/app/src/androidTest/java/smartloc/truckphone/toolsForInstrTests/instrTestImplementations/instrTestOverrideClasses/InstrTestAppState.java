@@ -34,7 +34,7 @@ import static org.mockito.Mockito.reset;
 import static org.mockito.Mockito.when;
 
 /**
- * Extension of {@link AppState} with sole purpose of making {@link AppState#hasProblem} public for tests.
+ * Extension of {@link AppState} withSimple sole purpose of making {@link AppState#hasProblem} public for tests.
  */
 public class InstrTestAppState extends AppState {
 
@@ -102,6 +102,7 @@ public class InstrTestAppState extends AppState {
     }
 
     public void killProblem(@NotNull EProblem problem) {
+//        when(this.hasProblem(problem)).thenReturn(false);
         doReturn(false).when(this).hasProblem(problem);
         mockHasProblem(problem, false);
     }

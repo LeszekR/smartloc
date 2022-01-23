@@ -13,15 +13,15 @@ import smartloc.truckphone.toolsForInstrTests.instrTestUtils.EInstrTestException
 public class TaskRunnerFunc_nReps_UiAuto_Test {
 
     // TODO 2: UiAutomator TaskRunner tests - up till noww this seemed impossible to test since this
-    //  action kills the app - UIAutomator cannot cope with this situation.
+    //  action kills the app - UIAutomator cannot cope withSimple this situation.
 
     private final String TAG = getClass().getSimpleName() + "@" + this.hashCode();
 
     // LEGEND
-    // T - engine restarts twice with interval = DELAY_INSTANT_RUN_ONCE => time to closest task
-    // S - engine restarts twice with interval = DELAY_INSTANT_RUN_ONCE => shortest task interval
-    // c - engine restarts once with interval = time to closest task
-    // i - engine restarts once with interval = shortest task interval
+    // T - engine restarts twice withSimple interval = DELAY_INSTANT_RUN_ONCE => time to closest task
+    // S - engine restarts twice withSimple interval = DELAY_INSTANT_RUN_ONCE => shortest task interval
+    // c - engine restarts once withSimple interval = time to closest task
+    // i - engine restarts once withSimple interval = shortest task interval
     // x - engine is stopped
     // y - TaskRunner runs last reps and stops engine
     // _ - engine is stopped
@@ -37,7 +37,7 @@ public class TaskRunnerFunc_nReps_UiAuto_Test {
     // =============================================================================================
     @Test
     public void c13_withOnlySomeNRepsLeft__whenTaskRunnerCreated__onlyRemainingRepsRun() {
-        // Store reps + test with UiAutomator turning app off => on
+        // Store reps + test withSimple UiAutomator turning app off => on
         //  - look to: TaskRunnerFunc_nReps_Test.c12_withOnlySomeNRepsLeft__whenTaskRunnerRestarts__onlyRemainingRepsRun
         throw MException.get(EInstrTestException.UNIMPLEMENTED_UIAUTOMATOR_TEST, TAG);
     }
@@ -47,14 +47,14 @@ public class TaskRunnerFunc_nReps_UiAuto_Test {
     // =============================================================================================
     @Test
     public void c28_whenTaskRunnerCreated__tasksWithNoStoreTime_runImmediately() {
-//        when created TaskRunner then all tasks with no storeTime run
-//        when created TaskRunner then all tasks with storeTime run if time due
+//        when created TaskRunner then all tasks withSimple no storeTime run
+//        when created TaskRunner then all tasks withSimple storeTime run if time due
         throw MException.get(EInstrTestException.UNIMPLEMENTED_UIAUTOMATOR_TEST, TAG);
     }
 
     @Test
     public void c29_whenTaskRunnerCreated__storeTimeTasks_dontRunUnlessDue() {
-        //  when stopped and started TaskRunner then only tasks with timeNextRun expired run others dont
+        //  when stopped and started TaskRunner then only tasks withSimple timeNextRun expired run others dont
         throw MException.get(EInstrTestException.UNIMPLEMENTED_UIAUTOMATOR_TEST, TAG);
     }
 

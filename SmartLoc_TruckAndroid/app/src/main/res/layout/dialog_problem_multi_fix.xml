@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/dialog_info_view"
+    android:id="@+id/dialog_problem_multi_fix"
     style="@style/dialog_window"
     android:layout_height="wrap_content"
     android:orientation="vertical">

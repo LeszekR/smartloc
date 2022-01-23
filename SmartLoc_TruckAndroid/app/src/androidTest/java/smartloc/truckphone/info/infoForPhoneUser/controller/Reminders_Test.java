@@ -91,7 +91,7 @@ public class Reminders_Test extends InstrTestBaseUiAuto {
         launchApp();
 
         // ...........................................................
-        //  with app visible + problems == NULL
+        //  withSimple app visible + problems == NULL
         //      + shows ok message
         //      + hasSuccess() returns true
         //      + saves newProblems == null
@@ -109,7 +109,7 @@ public class Reminders_Test extends InstrTestBaseUiAuto {
 
 
         // ...........................................................
-        //  with app visible + problems != null
+        //  withSimple app visible + problems != null
         //      + shows 
         //      + hasSuccess() returns true 
         //      + saves newProblems != null
@@ -131,7 +131,7 @@ public class Reminders_Test extends InstrTestBaseUiAuto {
         device.pressHome();
 
         // ...........................................................
-        //  with app NOT visible + problems!=null
+        //  withSimple app NOT visible + problems!=null
         //      + doesn't show
         //      + hasSuccess() returns false
         //      + does not save problems NOT NULL
@@ -150,7 +150,7 @@ public class Reminders_Test extends InstrTestBaseUiAuto {
 
 
         // ...........................................................
-        //  with app NOT visible + problems==null
+        //  withSimple app NOT visible + problems==null
         //      + doesn't show
         //      + hasSuccess() returns false
         //      + does not save problems NULL
@@ -197,7 +197,7 @@ public class Reminders_Test extends InstrTestBaseUiAuto {
         // close dialog on top
         viewWithTextId(R.string.dialog_button_dont_quit).perform(click());
 
-        // last scheduled should show - with latest list of problems
+        // last scheduled should show - withSimple latest list of problems
         viewWithTextId(R.string.dialog_reminders_with_problems).check(isShowing());
         viewWithProblem(RODO_DENIED).check(isShowing());
         viewWithTextId(R.string.dialog_button_cancel).perform(click());
@@ -221,7 +221,7 @@ public class Reminders_Test extends InstrTestBaseUiAuto {
         appStateSpy.prepProblems(makeProblemArr(NETWORK_LONG_OFF, PERMISSION_LOC_OFF));
 
 
-        //  SCENARIO - some dialog on top - with problems
+        //  SCENARIO - some dialog on top - withSimple problems
         //  - opening dialog from notification when other dialog is in foreground - new dialog
         //    should appear immediately after closing the visible one
         //  - reminders show problems
@@ -245,7 +245,7 @@ public class Reminders_Test extends InstrTestBaseUiAuto {
                 true, R.string.dialog_reminders_with_problems, R.string.dialog_button_cancel);
 
 
-        //  SCENARIO - app visible - NO dialog on top - with problems
+        //  SCENARIO - app visible - NO dialog on top - withSimple problems
         //  - reminders show problems
         //  - MainLoop task[REMINDERS] timeNextRun is set as now + successInterval
         //  - previously scheduled Dialogs.askReminders() dialog is dropped after showing reminders from notification
@@ -276,7 +276,7 @@ public class Reminders_Test extends InstrTestBaseUiAuto {
         appStateSpy.killProblemsAll();
 
 
-        //  SCENARIO - with dialog on top - NO problems
+        //  SCENARIO - withSimple dialog on top - NO problems
         //  - reminders show ok-message
         //  - MainLoop task[REMINDERS] is disabled
         //  - previously scheduled Dialogs.askReminders() dialog is dropped
@@ -298,7 +298,7 @@ public class Reminders_Test extends InstrTestBaseUiAuto {
                 false, R.string.dialog_reminders_ok, R.string.dialog_button_ok);
 
 
-        //  SCENARIO - with NO dialog on top - NO problems
+        //  SCENARIO - withSimple NO dialog on top - NO problems
         //  - reminders show ok-message
         //  - MainLoop task[REMINDERS] is disabled
         //  - previously scheduled Dialogs.askReminders() dialog is dropped

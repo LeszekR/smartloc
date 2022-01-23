@@ -79,7 +79,7 @@ public class PhoneNoDialog_AutomatorTest extends InstrTestBaseUiAuto {
 
         // Choosing COUNTRY_SYMBOL in country-code spinner should return COUNTRY_SYMBOL
         // ..........................................................................
-        // Find spinner element with text PL and click
+        // Find spinner element withSimple text PL and click
         spinner = new UiScrollable(new UiSelector().scrollable(true));
         spinner.clickAndWaitForNewWindow();
         spinner.scrollIntoView(new UiSelector().text(COUNTRY_SYMBOL));
@@ -175,7 +175,7 @@ public class PhoneNoDialog_AutomatorTest extends InstrTestBaseUiAuto {
         try {
             // After confirming phone No dialog phone-No should dissapear
             // ..........................................................................
-            // Find spinner element with text PL and click
+            // Find spinner element withSimple text PL and click
             spinner = new UiScrollable(new UiSelector().scrollable(true));
             spinner.clickAndWaitForNewWindow();
             spinner.scrollIntoView(new UiSelector().text(COUNTRY_SYMBOL));

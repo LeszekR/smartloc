@@ -235,7 +235,7 @@ public class ActvMain extends BaseActivity {
             return;
 
         util.setLocale(lang);
-        util.refreshActivity(this, R.id.main_content, R.layout.activity_main);
+        util.refreshActivity(this, R.id.activity_main, R.layout.activity_main);
     }
 
     private void    toggleTracking() {

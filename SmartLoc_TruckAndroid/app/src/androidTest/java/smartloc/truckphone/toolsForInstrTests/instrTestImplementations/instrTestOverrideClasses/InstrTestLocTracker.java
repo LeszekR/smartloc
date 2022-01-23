@@ -73,7 +73,7 @@ public class InstrTestLocTracker extends LocTracker {
 
     /**
      * UnitTestLocTracker does not descend directly from TaskRunner - hence we must override here
-     * with passing additional layer of class inheritance.
+     * withSimple passing additional layer of class inheritance.
      */
     @Override
     protected Class<Location> getParameterClass() {

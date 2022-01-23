@@ -43,7 +43,7 @@ public class PermissionsTest {
 
     Context context = getInstrumentation().getContext();
 
-    // TODO 9: for testing all scenarions of permissions granted / denied / don't ask again with Espresso
+    // TODO 9: for testing all scenarions of permissions granted / denied / don't ask again withSimple Espresso
     //  and UiAutomator you may want to use this approach or make sure the one used already is as good as that:
     //  source: https://blog.egorand.me/testing-runtime-permissions-lessons-learned/
 
@@ -99,7 +99,7 @@ public class PermissionsTest {
             // With RODO accepted => permission demands should appear
             // With no "don't ask again" checked => no rationale-window should appear
             // ..........................................................................
-            // Five dialogs with permissions should be displayed (one after another)
+            // Five dialogs withSimple permissions should be displayed (one after another)
             // 0. Location -> deny
             // 1. Phone calls -> grant
             // 2. SMS -> deny
@@ -148,7 +148,7 @@ public class PermissionsTest {
             device.findObject(new UiSelector().text(context.getString(R.string.permissions_explanation_dialog_positive_button_text)).className("android.widget.Button")).click();
             device.wait(Until.hasObject(By.res("com.android.packageinstaller:id/permission_message")), waitTime());
 
-            // Four dialogs about permissions should be displayed with Don't ask again option (one after another)
+            // Four dialogs about permissions should be displayed withSimple Don't ask again option (one after another)
             // 0. Location -> deny
             // 1. SMS -> don't ask again
             // 2. Pictures and Camera -> allow
@@ -193,7 +193,7 @@ public class PermissionsTest {
             // With 2 permissions accepted and a "Don't ask again" checked => dialog "quit-go settings" shoud apopear
             // With 5 dangerous permissions required by app => Settings should show 5 switches
             // ..........................................................................
-            // Wait for dialog_window with Settings message
+            // Wait for dialog_window withSimple Settings message
             device.wait(Until.hasObject(By.text(context.getString(R.string.disabled_permission_dialog_message))), waitTime());
 
             // Click Settings state_list_button_main
@@ -208,7 +208,7 @@ public class PermissionsTest {
             // Now we have three non granted permissions at indexes 1, 2, 3 and we check indexes 1 and 3
             device.wait(Until.hasObject(By.text("SmartLoc")), waitTime());
 
-            // Get all elements with resource-id: com.android.packageinstaller:id/switchWidget
+            // Get all elements withSimple resource-id: com.android.packageinstaller:id/switchWidget
             objectList = device.findObjects(By.res("com.android.packageinstaller:id/switchWidget"));
 
             // Check if list contains exactly 5 elements

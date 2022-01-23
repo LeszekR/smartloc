@@ -202,7 +202,7 @@ public class LocTracker_ReleaseWaitingPackets_Test extends InstrTestBase_LocTrac
 
         // THEN
         // - packets have been released
-        // - with last good not-null location
+        // - withSimple last good not-null location
         // - LocTracker is stopped
         // .......
         assertNotNull(locReceiverSpy.getLastGoodLocation());
@@ -261,7 +261,7 @@ public class LocTracker_ReleaseWaitingPackets_Test extends InstrTestBase_LocTrac
         // .......
         waitingThread_A = justStartWaiting(timeoutMs_A);
         waitingThread_B = justStartWaiting(timeoutMs_B);
-        // check - with locating unavailable LocTracker should have not started
+        // check - withSimple locating unavailable LocTracker should have not started
         locTrackerSpy.startTaskLoop(null);
         assertTrue(locReceiverSpy.isRunning());
         assertTrue(taskSavePositions.isActive());
@@ -291,7 +291,7 @@ public class LocTracker_ReleaseWaitingPackets_Test extends InstrTestBase_LocTrac
         // - RELEASE_PACKETS callback tried 3 times
         // - RELEASE_PACKETS callback tried 3 times
         // - packets have been released
-        // - with last good not-null location
+        // - withSimple last good not-null location
         // - LocTracker is stopped
         // .......
         verify(locTrackerSpy, times(3)).releaseWaitingPacketsTaskCallback();
@@ -400,7 +400,7 @@ public class LocTracker_ReleaseWaitingPackets_Test extends InstrTestBase_LocTrac
         // - MainLoop task RELEASE_LOCATION_PACKETS_ON_TIMEOUT is disabled
         // - RELEASE_PACKETS run exactly 1 time
         // - LocTracker has released the packets
-        // - with last good location
+        // - withSimple last good location
         // - LocationManager is stopped
         // .......
         joinWaitingThread(waitingThread_B);
@@ -513,7 +513,7 @@ public class LocTracker_ReleaseWaitingPackets_Test extends InstrTestBase_LocTrac
         // - MainLoop task RELEASE_LOCATION_PACKETS_ON_TIMEOUT is disabled
         // - RELEASE_PACKETS run exactly 1 time
         // - LocTracker has released the packets
-        // - with last good location
+        // - withSimple last good location
         // - LocationManager is stopped
         // .......
         joinWaitingThread(waitingThread_B);
@@ -562,7 +562,7 @@ public class LocTracker_ReleaseWaitingPackets_Test extends InstrTestBase_LocTrac
         // WITH
         // - tracking is ON
         // - locating is available
-        // - SchedulerPositioned has scheduled packets to be sent immediately with fresh location
+        // - SchedulerPositioned has scheduled packets to be sent immediately withSimple fresh location
         // - the app (and LocTracker) was KILLED before releasing the packets
         // - tracking is turned OFF during app kill
         // - locating is available - except tracking off
@@ -620,7 +620,7 @@ public class LocTracker_ReleaseWaitingPackets_Test extends InstrTestBase_LocTrac
         // - RELEASE_PACKETS task is disabled
         // - both RELEASE tasks in MainLoop are disabled
         // - the waiting packets have been released immediately
-        // - with the NULL location
+        // - withSimple the NULL location
         // .......
         joinWaitingThread(waitingThread_B);
         // .......
@@ -664,7 +664,7 @@ public class LocTracker_ReleaseWaitingPackets_Test extends InstrTestBase_LocTrac
         // WITH
         // - tracking is ON
         // - locating is available
-        // - SchedulerPositioned has scheduled packets to be sent immediately with fresh location
+        // - SchedulerPositioned has scheduled packets to be sent immediately withSimple fresh location
         // - but the app (and LocTracker) was KILLED before releasing the packets
         // ........
         doReturn(true).when(appStateSpy).isTrackingOn();
@@ -707,7 +707,7 @@ public class LocTracker_ReleaseWaitingPackets_Test extends InstrTestBase_LocTrac
 
         // THEN
         // - the waiting packets are released immediately
-        // - with the last good location
+        // - withSimple the last good location
         // .......
         joinWaitingThread(waitingThread_B);
         // .......
@@ -752,7 +752,7 @@ public class LocTracker_ReleaseWaitingPackets_Test extends InstrTestBase_LocTrac
         // ...........................................................
         // WITH
         // - locating is available before kill
-        // - SchedulerPositioned has scheduled packets to be sent immediately with fresh location
+        // - SchedulerPositioned has scheduled packets to be sent immediately withSimple fresh location
         // - but the app (and LocTracker) was KILLED before releasing the packets
         // - locating become NOT available while app was dead
         // - but tracking is still ON
@@ -798,7 +798,7 @@ public class LocTracker_ReleaseWaitingPackets_Test extends InstrTestBase_LocTrac
 
         // THEN
         // - the waiting packets are released immediately
-        // - with the last good location
+        // - withSimple the last good location
         // - LocationManager never starts
         // .......
         nRelease = 1;
@@ -844,7 +844,7 @@ public class LocTracker_ReleaseWaitingPackets_Test extends InstrTestBase_LocTrac
         // ...........................................................
         // WITH
         // - locating is available before kill
-        // - SchedulerPositioned has scheduled packets to be sent immediately with fresh location
+        // - SchedulerPositioned has scheduled packets to be sent immediately withSimple fresh location
         // - but the app (and LocTracker) was KILLED before releasing the packets
         // - locating become NOT available while app was dead
         // - but tracking is still ON
@@ -890,7 +890,7 @@ public class LocTracker_ReleaseWaitingPackets_Test extends InstrTestBase_LocTrac
 
         // THEN
         // - the waiting packets are released immediately
-        // - with the last good location
+        // - withSimple the last good location
         // - LocationManager never starts
         // .......
         verify(locTrackerSpy, never()).releaseWaitingPacketsTaskCallback();

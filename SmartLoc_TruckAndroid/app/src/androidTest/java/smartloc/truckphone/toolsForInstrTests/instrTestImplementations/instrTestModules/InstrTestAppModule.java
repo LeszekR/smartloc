@@ -240,7 +240,7 @@ public class InstrTestAppModule extends AppModule {
 
         LocReceiver locReceiverSpy = spy(new LocReceiver(config, appState, locReceiverGps, locReceiverNet, utilsTime));
 
-        // we must set locReceiver to replace true object with just created spy
+        // we must set locReceiver to replace true object withSimple just created spy
         locReceiverGps.setLocReceiver(locReceiverSpy);
         locReceiverNet.setLocReceiver(locReceiverSpy);
 

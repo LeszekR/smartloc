@@ -142,7 +142,7 @@ public class RodoDialog_AutomatorTest {
 
     //    // ###################################################################################
 //    // This seems impossible to test since this action kills the app - UIAutomator cannot
-//    // cope with this situation.
+//    // cope withSimple this situation.
 //    //
 //    @Test
 //    public void shouldExitOnRodoMustBeDialogQuitButton() {

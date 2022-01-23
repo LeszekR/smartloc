@@ -67,6 +67,7 @@ import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.instanceOf;
 import static org.hamcrest.Matchers.is;
 import static org.hamcrest.Matchers.not;
+import static org.junit.Assert.assertTrue;
 import static smartloc.truckphone.globals.utils.UtilStatic.minVersion_JELLY_BEAN;
 import static smartloc.truckphone.globals.utils.UtilStatic.minVersion_M;
 
@@ -121,9 +122,9 @@ public class InstrTestUtils {
         viewWithTextId(textId).perform(click());
     }
 
-    public static void clickEspresso_Text(@NotNull String text) {
-//        viewWithText(text).check(isShowing());
-        viewWithText(text).perform(click());
+    public static void clickEspresso_Text(@NotNull String... texts) {
+//        viewWithText_checkedIsShowing(text).check(isShowing());
+        viewWithText_checkedIsShowing(texts).perform(click());
     }
 
     public static void clickEspresso_ViewId(int viewId) {
@@ -198,7 +199,7 @@ public class InstrTestUtils {
 
         UiObject2 app = null;
 
-        // Iterate over above collection to find element with TextView containing text SmartLoc
+        // Iterate over above collection to find element withSimple TextView containing text SmartLoc
         for (UiObject2 object : clickableLayouts) {
             if (object.findObject(By.text(appName)) != null) {
                 app = object;
@@ -256,7 +257,7 @@ public class InstrTestUtils {
                 .className("android.widget.Button"));
 
         if (button == null)
-            throw new UiObjectNotFoundException("Cannot find state_list_button_main with given resource id");
+            throw new UiObjectNotFoundException("Cannot find state_list_button_main withSimple given resource id");
 
         return button;
     }
@@ -269,12 +270,19 @@ public class InstrTestUtils {
         return onView(withId(viewId));
     }
 
-    public static ViewInteraction viewWithText(@NotNull String... textOptions) {
+    public static ViewInteraction viewWithText_checkedIsShowing(@NotNull String... textOptions) {
+        boolean found = false;
         ViewInteraction viewInteraction = null;
         for (String tx : textOptions) {
-            viewInteraction = onView(withText(tx));
-            if (viewInteraction != null) break;
+            try {
+                viewInteraction = onView(withText(tx));
+                viewInteraction.check(isShowing());
+                found = true;
+            } catch (Exception e) {
+                // no op
+            }
         }
+        assertTrue(found);
         return viewInteraction;
     }
 
@@ -367,7 +375,7 @@ public class InstrTestUtils {
     final static String[] GOOGLE_GPS_OK_TEXTS = {"Ok", "OK"};
 
     public static void assertGoogleGpsShow() {
-        viewWithText(GOOGLE_GPS_CANCEL_TEXTS).check(isShowing());
+        viewWithText_checkedIsShowing(GOOGLE_GPS_CANCEL_TEXTS).check(isShowing());
     }
 
     public static void assertGoogleGpsNotShowing() {
@@ -375,11 +383,11 @@ public class InstrTestUtils {
     }
 
     public static void clickGoogleGpsCancel() {
-        clickDialog_checkNotDisplayed_ByTexts(GOOGLE_GPS_CANCEL_TEXTS);
+        clickEspresso_checkNotShowing_ByTexts(GOOGLE_GPS_CANCEL_TEXTS);
     }
 
     public static void clickGoogleGpsOk() {
-        clickDialog_checkNotDisplayed_ByTexts(GOOGLE_GPS_OK_TEXTS);
+        clickEspresso_checkNotShowing_ByTexts(GOOGLE_GPS_OK_TEXTS);
     }
 
     public static void assertTrackingStartShow() {
@@ -390,19 +398,20 @@ public class InstrTestUtils {
      * DIALOG START TRACKING
      */
     public static void assertTrackingStartNotShowing() {
-        checkEspresso_NotShowing_ByTextId(R.string.dialog_tracking_start_button_start_now);
+//        checkEspresso_NotShowing_ByTextId(R.string.dialog_tracking_start_button_start_now);
+        viewWithId(R.id.dialog_tracking_start).check(doesNotExist());
     }
 
     public static void clickTrackingStartCancel() {
-        clickDialog_checkNotDisplayed_ByTextIds(R.string.dialog_button_cancel);
+        clickEspresso_checkNotShowing_ByTextIds(R.string.dialog_button_cancel);
     }
 
     public static void clickTrackingStartNow() {
-        clickDialog_checkNotDisplayed_ByTextIds(R.string.dialog_tracking_start_button_start_now);
+        clickEspresso_checkNotShowing_ByTextIds(R.string.dialog_tracking_start_button_start_now);
     }
 
     public static void clickTrackingStartDelayed() {
-        clickDialog_checkNotDisplayed_ByTextIds(R.string.dialog_tracking_start_button_start_delayed);
+        clickEspresso_checkNotShowing_ByTextIds(R.string.dialog_tracking_start_button_start_delayed);
     }
 
 
@@ -468,18 +477,24 @@ public class InstrTestUtils {
         return matches(not(isDisplayed()));
     }
 
-    /** Make sure it works ! */
+    /**
+     * Make sure it works !
+     */
     public static void checkEspresso_NotShowing_ByText(@NotNull String... texts) {
         assert texts.length > 0;
-        ViewInteraction viewInteraction = viewWithText(texts);
-        try {
-            viewInteraction.check(doesNotExist());
-        } catch (Exception e) {
-            viewInteraction.check(isNotShowing());
+        for (String text : texts) {
+            final ViewInteraction viewInteraction = viewWithText_checkedIsShowing(text);
+            try {
+                viewInteraction.check(doesNotExist());
+            } catch (Exception e) {
+                viewInteraction.check(isNotShowing());
+            }
         }
     }
 
-    /** Make sure it works ! */
+    /**
+     * Make sure it works !
+     */
     public static void checkEspresso_NotShowing_ByTextId(int textId) {
         ViewInteraction viewInteraction = viewWithTextId(textId);
         try {
@@ -489,26 +504,50 @@ public class InstrTestUtils {
         }
     }
 
-    public static void clickDialog_checkNotDisplayed_ByTexts(@NotNull String... texts) {
-        assert texts.length > 0;
-        final ViewInteraction viewInteraction = viewWithText(texts);
-        viewInteraction.perform(click());
-        viewInteraction.check(isNotShowing());
+    /**
+     * Make sure it works !
+     */
+    public static void checkEspresso_NotShowing_ById(int viewId) {
+        ViewInteraction viewInteraction = viewWithId(viewId);
+        try {
+            viewInteraction.check(doesNotExist());
+        } catch (Exception e) {
+            viewInteraction.check(isNotShowing());
+        }
     }
 
-    public static void clickDialog_checkNotDisplayed_ByTextIds(int... textIds) {
+    public static void clickEspresso_checkNotShowing_ByTexts(@NotNull String... texts) {
+        assert texts.length > 0;
+        boolean found = false;
+        for (String text : texts) {
+            final ViewInteraction viewInteraction = viewWithText_checkedIsShowing(texts);
+            try {
+                viewInteraction.perform(click());
+                checkEspresso_NotShowing_ByText(text);
+                found = true;
+            } catch (Exception e) {
+                // no op
+            }
+        }
+        assertTrue(found);
+    }
+
+    public static void clickEspresso_checkNotShowing_ByTextIds(int... textIds) {
+        assert textIds.length > 0;
         boolean found = false;
         for (int id : textIds) {
-            final ViewInteraction viewInteraction = null;
+            final ViewInteraction viewInteraction = viewWithTextId(id);
             try {
                 viewInteraction.check(isShowing());
                 viewInteraction.perform(click());
-                viewInteraction.check(isNotShowing());
+                checkEspresso_NotShowing_ByTextId(id);
+                found = true;
                 break;
             } catch (Exception e) {
                 // no op
             }
         }
+        assertTrue(found);
     }
 
     public static void selectSpinnerInDialog(int spinnerId, String selectText) {

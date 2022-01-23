@@ -36,12 +36,12 @@ public class ColorMatcherText extends BoundedMatcher<View, TextView> {
 
     @Override
     public void describeMismatch(Object item, Description mismatchDescription) {
-        mismatchDescription.appendText("TextView with text color: " +
+        mismatchDescription.appendText("TextView withSimple text color: " +
                 ((TextView) item).getCurrentTextColor() + ", expected: ");
     }
 
     @Override
     public void describeTo(Description description) {
-        description.appendText("with text color ");
+        description.appendText("withSimple text color ");
     }
 }

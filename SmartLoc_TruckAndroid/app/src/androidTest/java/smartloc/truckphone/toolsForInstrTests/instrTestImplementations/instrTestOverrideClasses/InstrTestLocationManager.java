@@ -43,7 +43,7 @@ import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUti
  * computer. Problem discussed broadly on dev forums - some devs get it working, some do not.
  * <br><br>
  * This mock-class imitates {@link LocationManager} functionality - it calls its {@link LocationListener#onLocationChanged(Location)}
- * at regular intervals with new {@link Location}.
+ * at regular intervals withSimple new {@link Location}.
  * <br><br>
  * In an attempt to make tests more readable two core methods of <tt>LocationManager</tt>  here
  * have been named similarly, although trimmed from redundant args:
@@ -133,7 +133,7 @@ public class InstrTestLocationManager implements ILocationManagerWrapper {
     /**
      * Simulated Locations will have:
      * <ul>
-     *     <li>coordinates: starting and incrementing with each simulation according to args passed
+     *     <li>coordinates: starting and incrementing withSimple each simulation according to args passed
      *     here,</li>
      *     <li>time: true {@link System#currentTimeMillis()},</li>
      *     <li>accuracy: {@link InstrTestLocationManager#mockAccuracy}.</tt></li>
@@ -152,7 +152,7 @@ public class InstrTestLocationManager implements ILocationManagerWrapper {
     /**
      * Simulated Locations will have:
      * <ul>
-     *     <li>coordinates: starting and incrementing with each simulation according to args passed
+     *     <li>coordinates: starting and incrementing withSimple each simulation according to args passed
      *     here,</li>
      *     <li>time: true {@link System#currentTimeMillis()},</li>
      *     <li>accuracy: {@link InstrTestLocationManager#mockAccuracy}.</tt></li>
@@ -270,13 +270,13 @@ public class InstrTestLocationManager implements ILocationManagerWrapper {
 
         MyLog.d(TAG, "*** LOCATING MOCK_LOCATION: " + locationToString(location) + " ***");
 
-        // run tasks with the location
+        // run tasks withSimple the location
         for (LocationListener listener : listenerArr)
             listener.onLocationChanged(location);
 
         // HANDLER version ...........................
         // if - just called - listener.onLocationChanged() fired restart of the timer then here
-        // hasRunnable = true, meaning next run has already been posted (possibly with new interval)
+        // hasRunnable = true, meaning next run has already been posted (possibly withSimple new interval)
         // so we do not schedule it again.
         if (!hasRunnable) MyLog.d(TAG, "*** LOCATING_POST_RUNNABLE ***");
         postRunnable(interval);

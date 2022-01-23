@@ -391,7 +391,7 @@ public class LocTracker_StartStopSpeed_Test extends InstrTestBase_LocTracker {
 
         // WITH
         // - fast tracking timeout set for longer than Config.TIMEOUT_SLOW_DOWN_TRACKING
-        // - tracking fast started with the timeout
+        // - tracking fast started withSimple the timeout
         // - (check MainLoop.SLOW_DOWN_TRACKING is active)
         // - (check SAVE_POSITION run 2 times)
         // ..........

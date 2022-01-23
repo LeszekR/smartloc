@@ -43,7 +43,7 @@ import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUti
 
 public class LocTracker_ScheduleWaitingPackets_Test extends InstrTestBase_LocTracker {
 
-    // TODO 0: PRIORITY learn about threading, locationRequest with PendingIntent (for release_packets_wating)
+    // TODO 0: PRIORITY learn about threading, locationRequest withSimple PendingIntent (for release_packets_wating)
     //  now we get warnign in logs: "Accessibility content change on non-UI thread. Future Android versions will throw an exception."
     //  https://stackoverflow.com/questions/11123621/running-code-in-main-thread-from-another-thread
     //  https://developer.android.com/guide/components/services.html#Notifications
@@ -71,7 +71,7 @@ public class LocTracker_ScheduleWaitingPackets_Test extends InstrTestBase_LocTra
 
 
         // WHEN
-        // - SchedulerPositioned scheduled packet to be sent immediately with fresh location
+        // - SchedulerPositioned scheduled packet to be sent immediately withSimple fresh location
         schedulerPositionedSpy.scheduleConfirmMessageReceived(5);
 
 
@@ -82,7 +82,7 @@ public class LocTracker_ScheduleWaitingPackets_Test extends InstrTestBase_LocTra
         // - RELEASE_PACKETS task is NOT enabled
         // - MainLoop RELEASE_PACKETS_IF_TIMEOUT task is NOT enabled
         // - the waiting packets are released immediately
-        // - with the NULL good location (because tracking is off)
+        // - withSimple the NULL good location (because tracking is off)
         // .......
         nRelease = 1;
         verify(locTrackerSpy, times(nRelease)).releasePacketsWaitingForLocation(appStateSpy.checkForTrackingNow());
@@ -118,7 +118,7 @@ public class LocTracker_ScheduleWaitingPackets_Test extends InstrTestBase_LocTra
 
 
         // WHEN
-        // - SchedulerPositioned scheduled packet to be sent immediately with fresh location
+        // - SchedulerPositioned scheduled packet to be sent immediately withSimple fresh location
         schedulerPositionedSpy.scheduleConfirmMessageReceived(5);
 
 
@@ -129,7 +129,7 @@ public class LocTracker_ScheduleWaitingPackets_Test extends InstrTestBase_LocTra
         // - RELEASE_PACKETS task is NOT enabled
         // - MainLoop RELEASE_PACKETS_IF_TIMEOUT task is NOT enabled
         // - the waiting packets are released immediately
-        // - with the NULL good location (because tracking is off)
+        // - withSimple the NULL good location (because tracking is off)
         // .......
         nRelease = 1;
         verify(locTrackerSpy, times(nRelease)).releasePacketsWaitingForLocation(appStateSpy.checkForTrackingNow());
@@ -164,7 +164,7 @@ public class LocTracker_ScheduleWaitingPackets_Test extends InstrTestBase_LocTra
 
 
         // WHEN
-        // - SchedulerPositioned scheduled packet to be sent immediately with fresh location
+        // - SchedulerPositioned scheduled packet to be sent immediately withSimple fresh location
         schedulerPositionedSpy.scheduleConfirmMessageReceived(5);
 
 
@@ -175,7 +175,7 @@ public class LocTracker_ScheduleWaitingPackets_Test extends InstrTestBase_LocTra
         // - RELEASE_PACKETS task is NOT enabled
         // - MainLoop RELEASE_PACKETS_IF_TIMEOUT task is NOT enabled
         // - the waiting packets are released immediately
-        // - with the NULL good location (because tracking is off)
+        // - withSimple the NULL good location (because tracking is off)
         // .......
         nRelease = 1;
         verify(locTrackerSpy, times(nRelease)).releasePacketsWaitingForLocation(appStateSpy.checkForTrackingNow());
@@ -219,7 +219,7 @@ public class LocTracker_ScheduleWaitingPackets_Test extends InstrTestBase_LocTra
         // - RELEASE_PACKETS task is NOT enabled
         // - MainLoop RELEASE_PACKETS_IF_TIMEOUT task is NOT enabled
         // - the waiting packets are released immediately
-        // - with the NULL good location (because tracking is off)
+        // - withSimple the NULL good location (because tracking is off)
         // .......
         nRelease = 1;
         verify(locTrackerSpy, times(nRelease)).releasePacketsWaitingForLocation(appStateSpy.checkForTrackingNow());
@@ -257,7 +257,7 @@ public class LocTracker_ScheduleWaitingPackets_Test extends InstrTestBase_LocTra
 
 
         // WHEN
-        // - SchedulerPositioned scheduled packet to be sent immediately with fresh location
+        // - SchedulerPositioned scheduled packet to be sent immediately withSimple fresh location
         schedulerPositionedSpy.scheduleConfirmMessageReceived(5);
 
 
@@ -266,7 +266,7 @@ public class LocTracker_ScheduleWaitingPackets_Test extends InstrTestBase_LocTra
         // - RELEASE_PACKETS task is NOT enabled
         // - MainLoop RELEASE_PACKETS_IF_TIMEOUT task is NOT enabled
         // - the waiting packets are released immediately
-        // - with the last good location
+        // - withSimple the last good location
         // .......
         nRelease = 1;
         verify(locTrackerSpy, times(nRelease)).releasePacketsWaitingForLocation(appStateSpy.checkForTrackingNow());
@@ -302,7 +302,7 @@ public class LocTracker_ScheduleWaitingPackets_Test extends InstrTestBase_LocTra
 
 
         // WHEN
-        // - SchedulerPositioned scheduled packet to be sent immediately with fresh location
+        // - SchedulerPositioned scheduled packet to be sent immediately withSimple fresh location
         schedulerPositionedSpy.scheduleMessage("Titi", null, 5);
         schedulerPositionedSpy.scheduleConfirmMessageReceived(5); // now we schedule - the packet will land in storage
         schedulerPositionedSpy.scheduleCurrentPositionReport();
@@ -422,7 +422,7 @@ public class LocTracker_ScheduleWaitingPackets_Test extends InstrTestBase_LocTra
         // - LocTracker task RELEASE_PACKETS_WITH_LOCATION is NOT active
         // - LocTracker task SAVE_POSITION has run 3 times
         // - packets are RELEASED
-        // - with new location
+        // - withSimple new location
         // ........
         joinWaitingThread(waitingThread_B);
         // ........
@@ -550,12 +550,12 @@ public class LocTracker_ScheduleWaitingPackets_Test extends InstrTestBase_LocTra
 
         // THEN
         // - MainLoop task RELEASE_PACKETS_ON_RESTORED_LOCATION is NOT active
-        // - MainLoop task RELEASE_PACKETS_ON_RESTORED_LOCATION run 4 times (with test-config, prod-config makes it longer)
+        // - MainLoop task RELEASE_PACKETS_ON_RESTORED_LOCATION run 4 times (withSimple test-config, prod-config makes it longer)
         // - LocationManager is NOT started
         // - LocTracker task RELEASE_PACKETS_WITH_LOCATION is NOT active
         // - LocTracker task SAVE_POSITION has NEVER run
         // - packets are RELEASED
-        // - with NULL location
+        // - withSimple NULL location
         // ........
         verify(mainLoopSpy, times(4)).releasePacketsOnRestoredLocation();
         // ........
@@ -665,7 +665,7 @@ public class LocTracker_ScheduleWaitingPackets_Test extends InstrTestBase_LocTra
         // - MainLoop RELEASE_PACKETS_IF_TIMEOUT task is disabled
         // - RELEASE_PACKETS run exactly 1 times
         // - LocTracker has released the packets
-        // - with location having no accuracy
+        // - withSimple location having no accuracy
         // .......
         joinWaitingThread(waitingThread_B);
         // ........
@@ -763,7 +763,7 @@ public class LocTracker_ScheduleWaitingPackets_Test extends InstrTestBase_LocTra
         // - MainLoop RELEASE_PACKETS_IF_TIMEOUT task is disabled
         // - RELEASE_PACKETS run exactly 1 times
         // - LocTracker has released the packets
-        // - with location having no accuracy
+        // - withSimple location having no accuracy
         // .......
         joinWaitingThread(waitingThread_B);
         // .......
@@ -863,7 +863,7 @@ public class LocTracker_ScheduleWaitingPackets_Test extends InstrTestBase_LocTra
         // - MainLoop RELEASE_PACKETS_IF_TIMEOUT task is disabled
         // - RELEASE_PACKETS run exactly 3 times
         // - LocTracker has released the packets
-        // - with location having no accuracy
+        // - withSimple location having no accuracy
         // .......
         joinWaitingThread(waitingThread_B);
         // .......
@@ -899,7 +899,7 @@ public class LocTracker_ScheduleWaitingPackets_Test extends InstrTestBase_LocTra
 
         // WITH
         // - locating available
-        // - Location with good accuracy supplied instantly
+        // - Location withSimple good accuracy supplied instantly
         // .......
         doReturn(true).when(appStateSpy).isTrackingOn();
         assertTrue(appStateSpy.isTrackingOn());
@@ -1064,7 +1064,7 @@ public class LocTracker_ScheduleWaitingPackets_Test extends InstrTestBase_LocTra
         // - MainLoop task RELEASE_LOCATION_PACKETS_ON_TIMEOUT is disabled
         // - RELEASE_PACKETS run exactly 1 times
         // - LocTracker has released the packets
-        // - with last good location
+        // - withSimple last good location
         // - LocationManager is stopped
         // .......
         joinWaitingThread(waitingThread_B);
@@ -1176,7 +1176,7 @@ public class LocTracker_ScheduleWaitingPackets_Test extends InstrTestBase_LocTra
         // - MainLoop task RELEASE_LOCATION_PACKETS_ON_TIMEOUT is disabled
         // - RELEASE_PACKETS run exactly 1 times
         // - LocTracker has released the packets
-        // - with last good location
+        // - withSimple last good location
         // - LocationManager is stopped
         // .......
         joinWaitingThread(waitingThread_B);

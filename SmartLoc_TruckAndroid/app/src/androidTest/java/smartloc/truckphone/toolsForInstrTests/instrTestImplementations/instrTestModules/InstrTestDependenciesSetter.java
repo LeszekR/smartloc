@@ -15,7 +15,7 @@ public class InstrTestDependenciesSetter {
 
     /**
      * Must be done BEFORE getting tasks references for the test - because here <tt>LoopTasks</tt>
-     * are replaced with new ones, while old ones will point to objects later used as <tt>spies'</tt>
+     * are replaced withSimple new ones, while old ones will point to objects later used as <tt>spies'</tt>
      * blueprints, those objects will NOT be called in tests (<tt>spies</tt> will be).
      * <br><br>
      * Methods <tt>reCreateSpyDependencies(...)</tt> in test implementations must check all
