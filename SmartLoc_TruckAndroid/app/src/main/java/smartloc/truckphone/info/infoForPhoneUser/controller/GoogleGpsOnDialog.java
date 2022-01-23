@@ -14,7 +14,6 @@ import com.google.android.gms.tasks.Task;
 
 import org.jetbrains.annotations.NotNull;
 
-import javax.inject.Inject;
 import javax.inject.Singleton;
 
 import lombok.Setter;
@@ -56,7 +55,6 @@ public class GoogleGpsOnDialog {
     private EShowAskTracking eShowProblems;
 
 
-    @Inject
     public GoogleGpsOnDialog(
             @NotNull AppState appState,
             @NotNull VisibilityChecker visibilityChecker) {

@@ -36,6 +36,7 @@ public class Info {
 
     @Setter MainLoop mainLoop;
 
+    // TODO 0: BEFORE GOING TO TODOs 1 - FIX ALL TESTS, CHECK APP WORKS NO ERRORS
 
     public Info(
             @NotNull AppState appState,
@@ -228,13 +229,14 @@ public class Info {
             checkCancelRemindersNotif();
     }
 
+    // TODO 1: TEST
+    //  - server status showing bad + server now is ok => updates server button to green + shows dialog server ok
+    //  - server status showing ok + server now is ok => shows dialog server ok
+    //  - server status showing bad + server now is ok => updates server button to red + shows dialog server bad
+    //  - server status showing bad + server now is bad => shows dialog server bad
     private void updateMainButtonServer(@Nullable ProblemArr problems) {
-        // TODO 1: TEST
-        //  - server status showing bad + server now is ok => updates server button to green + shows dialog server ok
-        //  - server status showing ok + server now is ok => shows dialog server ok
-        //  - server status showing bad + server now is ok => updates server button to red + shows dialog server bad
-        //  - server status showing bad + server now is bad => shows dialog server bad
-        ((ActvMain) appState.getCurrActivity()).updateButtonServer(util.isArrayEmpty(problems));
+        if (appState.isMainActvVisible())
+            ((ActvMain) appState.getCurrActivity()).updateButtonServer();
     }
 
     // SENDER
@@ -304,6 +306,7 @@ public class Info {
     //  update-tracking-status in UI - test by calling from top: MainLoop, Messages, Orders,
     //  LocActivator, HttpReceiver - etc
     // TODO 0: test - or check/refactor existing test: trackingAskUpdateStatus()
+
     /**
      * Updates tracking status for the user:
      * <ul>
@@ -368,6 +371,7 @@ public class Info {
     }
 
     // TODO 0: test askGpsNoDialog()
+
     /**
      * 1. Shows Google "Turn on GPS" dialog
      * <br>

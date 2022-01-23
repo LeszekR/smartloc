@@ -17,15 +17,20 @@ import static androidx.test.espresso.assertion.ViewAssertions.doesNotExist;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.mockito.ArgumentMatchers.anyBoolean;
+import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.ArgumentMatchers.nullable;
 import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.reset;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
+import static smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTracking.DIALOG_IF_HAS_PROBLEMS;
+import static smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTracking.DIALOG_IF_HAS_PROBLEMS_EXCEPT_TRACKING_OFF;
+import static smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTracking.DIALOG_IF_TRACKING_ON_BUT_HAS_PROBLEMS;
 import static smartloc.truckphone.info.infoForServer.EEventReport.TRACKING_OFF;
 import static smartloc.truckphone.info.infoForServer.EEventReport.TRACKING_ON;
 import static smartloc.truckphone.main.controller.main.mainLoop.EMainTask.AUTOSTART_TRACKING;
+import static smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils.justBlockAndWait;
 import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.assertTrackingButtonColorAlarm;
 import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.assertTrackingButtonColorOk;
 import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.assertTrackingButtonColorWarning;
@@ -84,21 +89,6 @@ public class InstrTestBase_LocActivator extends InstrTestBase {
     private int nLocTrackerStart, nLocTrackerStop;
     private int nMainLoopTrackAutoActivation_Enable, nMainLoopTrackAutoActivation_Disable;
     private int nScheduleEventReport_TRACKING_ON, nScheduleEventReport_TRACKING_OFF;
-
-//    @Override
-//    @Before
-//    public void setUp() {
-//        super.setUp();
-//
-////        mainLoopSpy.startTaskLoop(null);
-////        locTrackerSpy.startTaskLoop(null);
-//
-//        reset(mainLoopSpy, locTrackerSpy);
-//
-//        nLocTrackerStart = nLocTrackerStop = 0;
-//        nMainLoopTrackAutoActivation_Enable = nMainLoopTrackAutoActivation_Disable = 0;
-//        nScheduleEventReport_TRACKING_ON = nScheduleEventReport_TRACKING_OFF = 0;
-//    }
 
 
     /**
@@ -184,7 +174,11 @@ public class InstrTestBase_LocActivator extends InstrTestBase {
         mainLoopSpy.startTaskLoop(null);
         locTrackerSpy.startTaskLoop(null);
 
-        reset(mainLoopSpy, locTrackerSpy);
+        // wait for loops start before resetting them
+        final int delayInstant = (int) config.DELAY_INSTANT_RUN_ONCE;
+        justBlockAndWait(delayInstant * 2, delayInstant);
+
+        reset(mainLoopSpy, locTrackerSpy, notificationsSpy, dialogsSpy, googleGpsOnDialogSpy);
 
         nLocTrackerStart = nLocTrackerStop = 0;
         nMainLoopTrackAutoActivation_Enable = nMainLoopTrackAutoActivation_Disable = 0;
@@ -292,10 +286,42 @@ public class InstrTestBase_LocActivator extends InstrTestBase {
         assertNotifications.verifyMe();
         assertDialogs.verifyMe();
 
-        // TU PRZERWAŁEM - finish this method and make first full test
+        // NOTIFICATIONS
+        verify(notificationsSpy, times(assertNotifications.notifAskGps_ShownTimes)).showAskGps();
+        verify(notificationsSpy, times(assertNotifications.notifAskGps_CancelledTimes)).cancelAskGps();
 
+        verify(notificationsSpy, times(assertNotifications.notifSwitchToGps_ShownTimes)).showAskSwitchToGps();
+        verify(notificationsSpy, times(assertNotifications.notifSwitchToGps_CancelledTimes)).cancelAskSwitchToGps();
+
+        verify(notificationsSpy, times(assertNotifications.notifAskTracking_ShownTimes)).showAskTracking();
+        verify(notificationsSpy, times(assertNotifications.notifAskTracking_CancelledTimes)).cancelAskTracking();
+
+
+        // DIALOGS
+        verify(googleGpsOnDialogSpy, times(assertDialogs.googleGpsOn_GeneralIfTracking_ShownTimes)).googleAskGpsOn(
+                eq(R.string.dialog_enable_tracking_general), anyInt(), eq(DIALOG_IF_TRACKING_ON_BUT_HAS_PROBLEMS));
+        verify(googleGpsOnDialogSpy, times(assertDialogs.googleGpsOn_General_ShownTimes)).googleAskGpsOn(
+                eq(R.string.dialog_enable_tracking_general), anyInt(), eq(DIALOG_IF_HAS_PROBLEMS));
+        verify(googleGpsOnDialogSpy, times(assertDialogs.googleGpsOn_FixOther_ShownTimes)).googleAskGpsOn(
+                eq(R.string.dialog_enable_tracking_fix_other_problems), anyInt(), eq(DIALOG_IF_HAS_PROBLEMS));
+        verify(googleGpsOnDialogSpy, times(assertDialogs.googleGpsOn_LaterExceptTracking_ShownTimes)).googleAskGpsOn(
+                eq(R.string.dialog_enable_tracking_later), anyInt(), eq(DIALOG_IF_HAS_PROBLEMS_EXCEPT_TRACKING_OFF));
+
+        verify(dialogsSpy, times(assertDialogs.askFixTrackingGeneral_ShownTimes))
+                .askEnableTracking(anyBoolean(), eq(R.string.dialog_enable_tracking_general), anyInt());
+        verify(dialogsSpy, times(assertDialogs.askFixTrackingDuringOrder_ShownTimes))
+                .askEnableTracking(anyBoolean(), eq(R.string.dialog_enable_tracking_during_order), anyInt());
+        verify(dialogsSpy, times(assertDialogs.askFixTrackingFixOtherProblems_ShownTimes))
+                .askEnableTracking(anyBoolean(), eq(R.string.dialog_enable_tracking_fix_other_problems), anyInt());
+        verify(dialogsSpy, times(assertDialogs.askFixTrackingLater_ShownTimes))
+                .askEnableTracking(anyBoolean(), eq(R.string.dialog_enable_tracking_later), anyInt());
+
+        verify(dialogsSpy, times(assertDialogs.locTrackerStart_ShownTimes)).dlgLocTrackerStart();
+        verify(dialogsSpy, times(assertDialogs.locTrackerStop_ShownTimes)).dlgLocTrackerStop();
+        verify(dialogsSpy, times(assertDialogs.reminders_ShownTimes)).askReminders();
     }
 
+    
     // NOTIFICATIONS
     @Builder
     public static class AssertNotifications {
@@ -345,7 +371,10 @@ public class InstrTestBase_LocActivator extends InstrTestBase {
     // DIALOGS
     @Builder
     public static class AssertDialogs {
-        @Builder.Default final Integer googleGpsOn_ShownTimes = null;
+        @Builder.Default final Integer googleGpsOn_General_ShownTimes = null;
+        @Builder.Default final Integer googleGpsOn_GeneralIfTracking_ShownTimes = null;
+        @Builder.Default final Integer googleGpsOn_FixOther_ShownTimes = null;
+        @Builder.Default final Integer googleGpsOn_LaterExceptTracking_ShownTimes = null;
         @Builder.Default final Integer locTrackerStart_ShownTimes = null;
         @Builder.Default final Integer locTrackerStop_ShownTimes = null;
         @Builder.Default final Integer askFixTrackingGeneral_ShownTimes = null;
@@ -355,7 +384,10 @@ public class InstrTestBase_LocActivator extends InstrTestBase {
         @Builder.Default final Integer reminders_ShownTimes = null;
 
         public void verifyMe() {
-            assert googleGpsOn_ShownTimes != null;
+            assert googleGpsOn_General_ShownTimes != null;
+            assert googleGpsOn_GeneralIfTracking_ShownTimes != null;
+            assert googleGpsOn_FixOther_ShownTimes != null;
+            assert googleGpsOn_LaterExceptTracking_ShownTimes != null;
             assert locTrackerStart_ShownTimes != null;
             assert locTrackerStop_ShownTimes != null;
             assert askFixTrackingGeneral_ShownTimes != null;

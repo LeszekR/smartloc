@@ -188,6 +188,14 @@ public class InstrTestAppModule extends AppModule {
     @Override
     @Singleton
     @Provides
+    protected GoogleGpsOnDialog provideGoogleGpsOnDialog(@NonNull AppState appState,
+                                     @NotNull VisibilityChecker visibilityChecker) {
+        return Mockito.spy(new GoogleGpsOnDialog(appState, visibilityChecker));
+    }
+
+    @Override
+    @Singleton
+    @Provides
     protected Dialogs provideDialogs(@NonNull AppState appState,
                                      @NotNull ReqsStorage reqsStorage) {
         return Mockito.spy(new InstrTestDialogs(appState, reqsStorage));

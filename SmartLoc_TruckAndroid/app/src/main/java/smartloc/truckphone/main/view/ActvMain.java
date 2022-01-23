@@ -22,6 +22,7 @@ import smartloc.truckphone.features.orders.view.ActvOrdersAll;
 import smartloc.truckphone.features.tracking.controller.LocActivator;
 import smartloc.truckphone.globals.components.activityComponents.BaseActivity;
 import smartloc.truckphone.globals.utils.Util;
+import smartloc.truckphone.info.infoForPhoneUser.model.EServerStatus;
 import smartloc.truckphone.main.controller.language.LanguageCodes;
 import smartloc.truckphone.main.controller.main.AppState;
 import smartloc.truckphone.main.controller.main.Main;
@@ -67,7 +68,7 @@ public class ActvMain extends BaseActivity {
     public void onResume() {
         super.onResume();
         updateButtonTracking();
-        updateButtonServer(false);
+        updateButtonServer();
         // TODO 1: uncomment when appState hasNewMessage() and hasNewOrder() are implemented
 //        updateButtonMessages();
 //        updateButtonOrdersAll();
@@ -94,6 +95,11 @@ public class ActvMain extends BaseActivity {
 
     // MAIN BUTTONS ONCLICK
     //==============================================================================================
+    // TODO 9: - add dialog asking to enable net if server is on sms only
+    public void buttonServerOnClick(View view) {
+        info.showServerStatus(appState.checkForServer());
+    }
+
     public void buttonCurrentOrderOnClick(View view) {
         startActivity(new Intent(this, ActvOrderCurrent.class));
     }
@@ -120,21 +126,6 @@ public class ActvMain extends BaseActivity {
 
     public void buttonExitOnClick(View view) {
         info.askDoExit();
-    }
-
-    // ****************************8
-    // TODO 1: remove after creating test for ActvMain.updateButtonServer()
-    private boolean serverOk;
-    // ****************************
-    public void buttonServerOnClick(View view) {
-        // TODO 1: replace after manual test with call to appState.getServerStatus() and setting
-        //  color of server-button to red-yellow-green
-        serverOk = !serverOk;
-        updateButtonServer(serverOk);
-
-        // TODO 9:
-        //  - set color of server-button to red-yellow-green for : OUT, SMS_ONLY, HTTLP_OK
-        //  - add dialog asking to enable net if server is on sms only
     }
 
 
@@ -187,19 +178,28 @@ public class ActvMain extends BaseActivity {
                     R.color.background_button_main_ok);
     }
 
-    public void updateButtonServer(boolean serverOk) {
-        // TODO 1: TEST updateButtonServer()
+    // TODO 1: TEST updateButtonServer()
+    public void updateButtonServer() {
         final ImageButton serverButton = findViewById(R.id.but_server);
 
-        if (serverOk)
-            setButtonIconAndColor(serverButton,
-                    R.drawable.icons8_online_48,
-                    R.color.background_button_main_ok);
+        EServerStatus serverStatus = appState.getServerStatus();
 
-        else
-            setButtonIconAndColor(serverButton,
-                    R.drawable.icons8_offline_48,
-                    R.color.background_button_main_alarm);
+        switch (serverStatus) {
+            case HTTP_OK:
+                setButtonIconAndColor(serverButton,
+                        R.drawable.icons8_online_48,
+                        R.color.background_button_main_ok);
+                break;
+            case SMS_OK:
+                setButtonIconAndColor(serverButton,
+                        R.drawable.icons8_online_48,
+                        R.color.background_button_main_warning);
+                break;
+            case OUT:
+                setButtonIconAndColor(serverButton,
+                        R.drawable.icons8_offline_48,
+                        R.color.background_button_main_alarm);
+        }
     }
 
     private void setButtonIconAndColor(@NotNull ImageButton button, int iconId, @Nullable Integer colorId) {
@@ -238,7 +238,7 @@ public class ActvMain extends BaseActivity {
         util.refreshActivity(this, R.id.activity_main, R.layout.activity_main);
     }
 
-    private void    toggleTracking() {
+    private void toggleTracking() {
         if (appState.isTrackingOn())
             info.askLocTrackerStop();
         else

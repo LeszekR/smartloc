@@ -3,8 +3,8 @@ package smartloc.truckphone.info.infoForPhoneUser.view.dialogs;
 import org.jetbrains.annotations.NotNull;
 
 import smartloc.truckphone.R;
-import smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTracking;
 
+import static smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTracking.DIALOG_IF_HAS_PROBLEMS;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTracking.DIALOG_IF_HAS_PROBLEMS_EXCEPT_TRACKING_OFF;
 import static smartloc.truckphone.info.infoForPhoneUser.view.dialogs.DialogParams.addButton;
 
@@ -60,7 +60,7 @@ public class DialogFrag_LocTrackerStart extends DialogFragBaseLocTracker {
         info.askGpsAndProblemsFix(
                 R.string.dialog_enable_tracking_fix_other_problems,
                 R.string.dialog_enable_tracking_now_fixed,
-                EShowAskTracking.DIALOG_IF_HAS_PROBLEMS);
+                DIALOG_IF_HAS_PROBLEMS);
     }
 
     private void butStartLaterOnClick() {

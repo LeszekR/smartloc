@@ -16,6 +16,7 @@ import smartloc.truckphone.features.tracking.controller.locReceiver.LocReceiverN
 import smartloc.truckphone.features.tracking.model.LocStorage;
 import smartloc.truckphone.globals.dagger.AppGraph;
 import smartloc.truckphone.globals.utils.UtilsTime;
+import smartloc.truckphone.info.infoForPhoneUser.controller.GoogleGpsOnDialog;
 import smartloc.truckphone.info.infoForPhoneUser.controller.Info;
 import smartloc.truckphone.info.infoForPhoneUser.controller.Reminders;
 import smartloc.truckphone.info.infoForPhoneUser.view.dialogs.Dialogs;
@@ -57,6 +58,7 @@ public class InstrTestBase {
     protected UtilsTime utilsTimeSpy;
     protected InstrTestProblemFixer problemFixerSpy;
     protected Dialogs dialogsSpy;
+    protected GoogleGpsOnDialog googleGpsOnDialogSpy;
     protected Info infoSpy;
     protected Notifications notificationsSpy;
     protected EventReport eventReportSpy;
@@ -113,6 +115,7 @@ public class InstrTestBase {
         eventReportSpy = appGraph.eventReport();
         locActivatorSpy = appGraph.locActivator();
         dialogsSpy = appGraph.dialogs();
+        googleGpsOnDialogSpy = appGraph.googleGpsOnDialog();
         infoSpy = appGraph.info();
         notificationsSpy = appGraph.notifications();
         remindersSpy = appGraph.reminders();

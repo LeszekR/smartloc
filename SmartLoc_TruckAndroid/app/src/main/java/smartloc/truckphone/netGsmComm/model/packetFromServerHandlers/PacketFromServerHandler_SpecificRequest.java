@@ -30,6 +30,9 @@ public class PacketFromServerHandler_SpecificRequest extends PacketFromServerHan
             case "p":
                 serverCommandExecutor.singlePositionRequest();
                 break;
+            case "t":
+                serverCommandExecutor.speedUpTracking(vars.get(1));
+                break;
             default:
                 MyLog.e(LOG_TAG, "Unknown request (SPECIFIC_REQUEST packet type): " + request);
         }
