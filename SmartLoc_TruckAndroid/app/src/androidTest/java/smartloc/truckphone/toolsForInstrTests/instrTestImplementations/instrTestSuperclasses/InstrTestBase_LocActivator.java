@@ -1,17 +1,13 @@
 package smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestSuperclasses;
 
-import android.content.Intent;
-
 import org.jetbrains.annotations.NotNull;
 
 import java.sql.Date;
 
 import lombok.Builder;
 import smartloc.truckphone.R;
-import smartloc.truckphone.globals.components.activityComponents.BaseActivity;
 import smartloc.truckphone.globals.components.model.ProblemArr;
 import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
-import smartloc.truckphone.main.view.ActvMain;
 import smartloc.truckphone.toolsForInstrTests.instrTestUtils.SwitchState;
 
 import static androidx.test.espresso.assertion.ViewAssertions.doesNotExist;
@@ -31,6 +27,7 @@ import static smartloc.truckphone.info.infoForServer.EEventReport.TRACKING_OFF;
 import static smartloc.truckphone.info.infoForServer.EEventReport.TRACKING_ON;
 import static smartloc.truckphone.main.controller.main.mainLoop.EMainTask.AUTOSTART_TRACKING;
 import static smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils.justBlockAndWait;
+import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.mainThread;
 import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.makeProblemArr;
 
 public class InstrTestBase_LocActivator extends InstrTestBaseUiAuto {
@@ -126,9 +123,9 @@ public class InstrTestBase_LocActivator extends InstrTestBaseUiAuto {
 //            appStateSpy.makeProblem(EProblem.GPS_OFF);
 
         if (withState.gpsOn)
-            gpsSwitch(device, mainSpy, SwitchState.ON);
+            uiGpsSwitch(device, mainSpy, SwitchState.ON);
         else
-            gpsSwitch(device, mainSpy, SwitchState.OFF);
+            uiGpsSwitch(device, mainSpy, SwitchState.OFF);
 
         // OTHER PROBLEMS OF LOCATING
         if (!withState.locAvailableOtherwise)
@@ -137,15 +134,15 @@ public class InstrTestBase_LocActivator extends InstrTestBaseUiAuto {
 
         // APP VISIBILITY
 //        if (!withState.appVisible) doReturn(false).when(appStateSpy).isAppVisible();
-        if (withState.appVisible != isUiAppVisibleNow()) {
+        if (withState.appVisible != uiIsAppVisibleNow()) {
             if (withState.appVisible)
-                launchApp();
+                uiLaunchApp();
             else
                 device.pressHome();
         }
 
         // Show the new state in UI
-        infoSpy.trackingAskUpdateStatusNoDialog(null);
+        mainThread(() -> infoSpy.trackingAskUpdateStatusNoDialog(appStateSpy.checkForTrackingNow()));
 
 
         // CHECK EVERYTHING IS SET PROPERLY
@@ -174,8 +171,8 @@ public class InstrTestBase_LocActivator extends InstrTestBaseUiAuto {
 
         // START THE APP
         // .....................................................................
-        mainLoopSpy.startTaskLoop(null);
-        locTrackerSpy.startTaskLoop(null);
+//        mainLoopSpy.startTaskLoop(null);
+//        locTrackerSpy.startTaskLoop(null);
 
         // wait for both loops to start before resetting them
         final int delayInstant = (int) config.DELAY_INSTANT_RUN_ONCE;
@@ -194,23 +191,26 @@ public class InstrTestBase_LocActivator extends InstrTestBaseUiAuto {
      */
     // =============================================================================================
     protected void clickNotifAskGps() {
-        final Intent intent = new Intent(mainSpy, ActvMain.class);
-        intent.putExtra(String.valueOf(R.id.action_turn_on_gps), R.id.action_turn_on_gps);
-        ((BaseActivity) visibilityChecker.getActivity()).onNewIntent(intent);
+        uiClick_Notification(R.string.problem_gps_off_notif_text);
+//        final Intent intent = new Intent(mainSpy, ActvMain.class);
+//        intent.putExtra(String.valueOf(R.id.action_turn_on_gps), R.id.action_turn_on_gps);
+//        ((BaseActivity) visibilityChecker.getActivity()).onNewIntent(intent);
         viewWithId(R.id.activity_main).check(isShowing());
     }
 
     protected void clickNotifAskSwitchToGps() {
-        final Intent intent = new Intent(mainSpy, ActvMain.class);
-        intent.putExtra(String.valueOf(R.id.action_switch_to_gps), R.id.action_switch_to_gps);
-        ((BaseActivity) visibilityChecker.getActivity()).onNewIntent(intent);
+        uiClick_Notification(R.string.problem_switch_to_gps_notif_text);
+//        final Intent intent = new Intent(mainSpy, ActvMain.class);
+//        intent.putExtra(String.valueOf(R.id.action_switch_to_gps), R.id.action_switch_to_gps);
+//        ((BaseActivity) visibilityChecker.getActivity()).onNewIntent(intent);
         viewWithId(R.id.activity_main).check(isShowing());
     }
 
     protected void clickNotifAskTracking() {
-        final Intent intent = new Intent(mainSpy, ActvMain.class);
-        intent.putExtra(String.valueOf(R.id.action_turn_on_tracking), R.id.action_turn_on_tracking);
-        ((BaseActivity) visibilityChecker.getActivity()).onNewIntent(intent);
+        uiClick_Notification(R.string.problem_tracking_off_notif_text);
+//        final Intent intent = new Intent(mainSpy, ActvMain.class);
+//        intent.putExtra(String.valueOf(R.id.action_turn_on_tracking), R.id.action_turn_on_tracking);
+//        ((BaseActivity) visibilityChecker.getActivity()).onNewIntent(intent);
         viewWithId(R.id.activity_main).check(isShowing());
     }
 
@@ -224,12 +224,14 @@ public class InstrTestBase_LocActivator extends InstrTestBaseUiAuto {
 
     // GoogleGpsOn dialog
     protected void clickGoogleGpsOn_TurnOn() {
-        clickEspresso_Text("Ok", "OK");
+        uiClick_byText(true, true, "Ok", "OK");
+//        clickEspresso_Text("Ok", "OK");
     }
 
     protected void clickGoogleGpsOn_Cancel() {
-        assertGoogleGpsOnDialog_Showing();
-        clickEspresso_Text("thanks", "THANKS");
+        uiClick_byText(true, true, "thanks", "THANKS");
+//        assertGoogleGpsOnDialog_Showing();
+//        clickEspresso_Text("thanks", "THANKS");
     }
 
 

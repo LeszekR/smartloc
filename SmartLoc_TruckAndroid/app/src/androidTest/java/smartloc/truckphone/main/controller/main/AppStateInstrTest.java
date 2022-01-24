@@ -16,21 +16,21 @@ public class AppStateInstrTest extends InstrTestBaseUiAuto_AppLaunched {
     @Test
     public void gpsOnTest() {
         ((InstrTestLocationManager) appGraph.locationManager()).useRealLocationManager(mainSpy);
-        gpsSwitch(SwitchState.ON);
+        uiGpsSwitch(SwitchState.ON);
         assertTrue(appStateSpy.isGpsOn());
     }
 
     @Test
     public void gpsOffTest() {
         ((InstrTestLocationManager) appGraph.locationManager()).useRealLocationManager(mainSpy);
-        gpsSwitch(SwitchState.OFF);
+        uiGpsSwitch(SwitchState.OFF);
         assertFalse(appStateSpy.isGpsOn());
     }
 
     // =============================================================================================
     @Test
     public void wifiOffTest() {
-        wifiSwitch(SwitchState.OFF);
+        uiWifiSwitch(SwitchState.OFF);
         assertFalse(appStateSpy.isWifiOn());
     }
 
@@ -43,7 +43,7 @@ public class AppStateInstrTest extends InstrTestBaseUiAuto_AppLaunched {
         // https://stackoverflow.com/questions/50670547/android-studio-android-emulator-wifi-connected-with-no-internet
         // https://cafonsomota.medium.com/android-emulator-when-theres-no-connection-to-the-internet-129e8b63b7ce
         // https://stackoverflow.com/questions/64351341/android-studio-emulator-settings
-        wifiSwitch(SwitchState.ON);
+        uiWifiSwitch(SwitchState.ON);
         System.out.println("WiFi is On, but appState returns incorrect result here possibly because " +
                 "\"No Wi-Fi networks available\" - in such a case the result is correct");
         assertTrue(appStateSpy.isWifiOn());
@@ -64,13 +64,13 @@ public class AppStateInstrTest extends InstrTestBaseUiAuto_AppLaunched {
     // =============================================================================================
     @Test
     public void gsmDataOffTest() {
-        gsmDataSwitch(SwitchState.OFF);
+        uiGsmDataSwitch(SwitchState.OFF);
         assertFalse(appStateSpy.isGsmDataOn());
     }
 
     @Test
     public void gsmDataOnTest() {
-        gsmDataSwitch(SwitchState.ON);
+        uiGsmDataSwitch(SwitchState.ON);
         assertTrue(appStateSpy.isGsmDataOn());
     }
 }

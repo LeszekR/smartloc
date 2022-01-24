@@ -9,7 +9,7 @@ public class InstrTestBaseUiAuto_AppLaunched extends InstrTestBaseUiAuto {
     @Before
     public void setUp() {
         super.setUp();
-        launchApp();
+        uiLaunchApp();
     }
 }
 

@@ -36,7 +36,7 @@ public class DialogsTest_AllDialogs_UiAuto extends InstrTestBaseUiAuto {
     public void setUp() {
         super.setUp();
         dialogsSpy = (InstrTestDialogs) appGraph.dialogs();
-        launchApp();
+        uiLaunchApp();
     }
 
     @Test  // TODO 0: fix test
@@ -54,37 +54,37 @@ public class DialogsTest_AllDialogs_UiAuto extends InstrTestBaseUiAuto {
 
         // check first dialog shows
         // ...........................................................
-        waitForTextId(R.string.dialog_button_dont_quit);
+        uiWaitForTextId(R.string.dialog_button_dont_quit);
 
         // NO-PARAMS DIALOG - does NOT need field injection in Dialogs.inject()
         // check restored dialog shows and close it
         // ...........................................................
-        goToBackground_AndBackToTop();
+        uiGoToBackground_AndBackToTop();
 
         // check next dialog shows
         // ...........................................................
-        device.findObject(byTextId(R.string.dialog_button_dont_quit)).click();
-        waitForTextId(GOOGLE_MISSING.dialogTxt);
+        device.findObject(uiByTextId(R.string.dialog_button_dont_quit)).click();
+        uiWaitForTextId(GOOGLE_MISSING.dialogTxt);
         // for unknown reason Mockito calls inject() on verify - causing it testCrash on null argument
 //        verify(dialogsSpy, times(1)).inject(any(DialogFragBase.class));
 
         // WITH-PARAMS DIALOG - PROBLEM SINGLE-FIX - DOES need field injection in Dialogs.inject()
         // check restored dialog shows
         // ...........................................................
-        goToBackground_AndBackToTop();
-        waitForTextId(GOOGLE_MISSING.dialogTxt);
+        uiGoToBackground_AndBackToTop();
+        uiWaitForTextId(GOOGLE_MISSING.dialogTxt);
 
         // close the dialog and check if next dialog shows
-        device.findObject(byTextId(R.string.dialog_button_fix_problem)).click();
-        waitForTextId(R.string.dialog_enable_tracking_general);
+        device.findObject(uiByTextId(R.string.dialog_button_fix_problem)).click();
+        uiWaitForTextId(R.string.dialog_enable_tracking_general);
         // for unknown reason Mockito calls inject() on verify - causing it testCrash on null argument
 //        verify(dialogsSpy, times(2)).inject(any(DialogFragBase.class));
 
         // WITH-PARAMS DIALOG - PROBLEM-MULTI-FIX - DOES need field injection in Dialogs.inject()
         // check restored dialog shows
         // ...........................................................
-        goToBackground_AndBackToTop();
-        waitForTextId(R.string.dialog_enable_tracking_general);
+        uiGoToBackground_AndBackToTop();
+        uiWaitForTextId(R.string.dialog_enable_tracking_general);
         // for unknown reason Mockito calls inject() on verify - causing it testCrash on null argument
 //        verify(dialogsSpy, times(2)).inject(any(DialogFragBase.class));
     }
@@ -109,16 +109,16 @@ public class DialogsTest_AllDialogs_UiAuto extends InstrTestBaseUiAuto {
         dialogsSpy.dlgCantCopyFromUnreadOrd();         // should show as first - is scheduled LIFO
 
         // come back to top
-        returnToApplicationFromRecent(device);
+        uiReturnToApplicationFromRecent(device);
 
         // check if dialogs scheduled in background start to show
-//        device.findObject(byTextId(R.string.dialog_info_cant_copy_unread_order));
-        waitForTextId(R.string.dialog_info_cant_copy_unread_order);
-        clickUiAuto_textIdContains(R.string.dialog_button_ok);
+//        device.findObject(uiByTextId(R.string.dialog_info_cant_copy_unread_order));
+        uiWaitForTextId(R.string.dialog_info_cant_copy_unread_order);
+        uiClick_textIdContains(R.string.dialog_button_ok);
 
         // check if remaining dialogs show properly
-        clickUiAuto_textIdContains(NETWORK_LONG_OFF.problemListTxt);
-        clickUiAuto_textIdContains(PERMISSION_FILES_OFF.problemListTxt);
+        uiClick_textIdContains(NETWORK_LONG_OFF.problemListTxt);
+        uiClick_textIdContains(PERMISSION_FILES_OFF.problemListTxt);
     }
 
     @Ignore("Can't kill app in mid-test - test framework crashes then")
@@ -138,37 +138,37 @@ public class DialogsTest_AllDialogs_UiAuto extends InstrTestBaseUiAuto {
         // check first dialog shows
         // This is NO-PARAMS DIALOG - DOES NOT need field injection in Dialogs.inject()
         // ...........................................................
-        assertNotNull(device.findObject(byTextId(R.string.dialog_button_dont_quit)));
+        assertNotNull(device.findObject(uiByTextId(R.string.dialog_button_dont_quit)));
 
         // NO-PARAMS DIALOG - DOES need field injection in Dialogs.inject()
         // check restored dialog shows and close it
         // ...........................................................
-        goToBackground_Kill_AndBackToTop();
-        device.findObject(byTextId(R.string.dialog_button_dont_quit)).click();
+        uiGoToBackground_Kill_AndBackToTop();
+        device.findObject(uiByTextId(R.string.dialog_button_dont_quit)).click();
 
         // check next dialog shows
         // ...........................................................
-        assertNotNull(device.findObject(byTextId(GOOGLE_MISSING.dialogTxt)));
+        assertNotNull(device.findObject(uiByTextId(GOOGLE_MISSING.dialogTxt)));
         verify(dialogsSpy, times(1)).inject(any(DialogFragBase.class));
 
         // WITH-PARAMS DIALOG - PROBLEM SINGLE-FIX - DOES need field injection in Dialogs.inject()
         // check restored dialog shows
         // ...........................................................
-        goToBackground_Kill_AndBackToTop();
-        assertNotNull(device.findObject(byTextId(GOOGLE_MISSING.dialogTxt)));
+        uiGoToBackground_Kill_AndBackToTop();
+        assertNotNull(device.findObject(uiByTextId(GOOGLE_MISSING.dialogTxt)));
         verify(dialogsSpy, times(2)).inject(any(DialogFragBase.class));
-        device.findObject(byTextId(R.string.dialog_button_fix_problem)).click();
+        device.findObject(uiByTextId(R.string.dialog_button_fix_problem)).click();
 
         // close the dialog and check if next dialog shows
-        assertNotNull(device.findObject(byTextId(R.string.dialog_enable_tracking_general)));
+        assertNotNull(device.findObject(uiByTextId(R.string.dialog_enable_tracking_general)));
         verify(dialogsSpy, times(3)).inject(any(DialogFragBase.class));
 
 
         // WITH-PARAMS DIALOG - PROBLEM-MULTI-FIX - DOES need field injection in Dialogs.inject()
         // check restored dialog shows
         // ...........................................................
-        goToBackground_Kill_AndBackToTop();
-        assertNotNull(device.findObject(byTextId(R.string.dialog_enable_tracking_general)));
+        uiGoToBackground_Kill_AndBackToTop();
+        assertNotNull(device.findObject(uiByTextId(R.string.dialog_enable_tracking_general)));
         verify(dialogsSpy, times(4)).inject(any(DialogFragBase.class));
     }
 }

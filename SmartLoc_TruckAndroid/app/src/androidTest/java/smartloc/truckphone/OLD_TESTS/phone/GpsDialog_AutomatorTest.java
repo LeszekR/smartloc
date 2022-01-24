@@ -100,7 +100,7 @@ public class GpsDialog_AutomatorTest extends InstrTestBaseUiAuto {
 
         try {
             // Back to application
-            returnToApplicationFromRecent(device);
+            uiReturnToApplicationFromRecent(device);
             device.wait(Until.hasObject(By.text("GPS")), waitTime());
 
             objects = device.findObjects(By.text(InstrumentationRegistry.getTargetContext().getString(R.string.gps_ok_button_text)));

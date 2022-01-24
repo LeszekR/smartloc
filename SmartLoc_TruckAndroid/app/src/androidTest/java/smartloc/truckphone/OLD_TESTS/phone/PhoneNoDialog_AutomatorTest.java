@@ -73,7 +73,7 @@ public class PhoneNoDialog_AutomatorTest extends InstrTestBaseUiAuto {
         UiObject countryCode;
         UiScrollable spinner;
 
-        launchApp();
+        uiLaunchApp();
         dialogsSpy.askPhoneNo();
 
         // Choosing COUNTRY_SYMBOL in country-code spinner should return COUNTRY_SYMBOL
@@ -122,7 +122,7 @@ public class PhoneNoDialog_AutomatorTest extends InstrTestBaseUiAuto {
 //
 //            // Simulate unexpected behavior
 //            device.pressHome();
-//            returnToApplicationFromRecent(device);
+//            uiReturnToApplicationFromRecent(device);
 //            device.wait(Until.hasObject(By.res(PACKAGE_NAME)), waitTime());
 //
 //            // Check if there is only one instance of DlgAskPhoneFrag
@@ -151,7 +151,7 @@ public class PhoneNoDialog_AutomatorTest extends InstrTestBaseUiAuto {
 
             // Simulate unexpected behavior
             device.pressHome();
-            returnToApplicationFromRecent(device);
+            uiReturnToApplicationFromRecent(device);
             device.wait(Until.hasObject(By.res(PACKAGE_NAME)), waitTime());
 
             // Check if phone number is preserved

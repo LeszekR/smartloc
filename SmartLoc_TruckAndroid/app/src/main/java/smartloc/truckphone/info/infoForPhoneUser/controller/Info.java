@@ -326,11 +326,23 @@ public class Info {
                                                      @NotNull EShowAskTracking eShowProblems) {
 
         if (util.isArrayEmpty(problems)) {
+            notifications.cancelAskSwitchToGps();
+            notifications.cancelAskGps();
             notifications.cancelAskTracking();
             checkCancelRemindersNotif();    // in case tracking problems were the only problems left
 
-        } else
-            notifications.showAskTracking();
+        } else {
+            if (!appState.isTrackingOn())
+                notifications.showAskTracking();
+
+            else if (!appState.isGpsOn()) {
+                if (appState.isOrderUnderWay())
+                    notifications.showAskSwitchToGps();
+                else
+                    notifications.showAskGps();
+            } else
+                notifications.showAskReminders();
+        }
 
         if (appState.isAppVisible()) {
             updateButtonTracking();

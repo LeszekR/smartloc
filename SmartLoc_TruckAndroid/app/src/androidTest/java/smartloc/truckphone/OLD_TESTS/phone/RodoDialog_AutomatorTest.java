@@ -130,7 +130,7 @@ public class RodoDialog_AutomatorTest extends InstrTestBaseUiAuto {
         device.pressHome();
 
         // return to the app
-        returnToApplicationFromRecent(device);
+        uiReturnToApplicationFromRecent(device);
         device.wait(Until.hasObject(By.res(PACKAGE_NAME)), waitTime());
 
         // Check if there is only one instance of RodoNotificationDialog class

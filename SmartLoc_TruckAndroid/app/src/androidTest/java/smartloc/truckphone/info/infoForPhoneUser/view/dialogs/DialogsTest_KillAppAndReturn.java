@@ -25,7 +25,7 @@ public class DialogsTest_KillAppAndReturn extends InstrTestBaseUiAuto_AppLaunche
         viewWithTextId(R.string.button_main_all_orders).check(isShowing());
         device.pressHome();
         adbKillApp();
-        returnToApplicationFromRecent(device);
+        uiReturnToApplicationFromRecent(device);
         viewWithTextId(R.string.button_main_all_orders).check(isShowing());
     }
 

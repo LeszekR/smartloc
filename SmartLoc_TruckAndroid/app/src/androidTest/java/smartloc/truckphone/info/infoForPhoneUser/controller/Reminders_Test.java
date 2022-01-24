@@ -85,7 +85,7 @@ public class Reminders_Test extends InstrTestBaseUiAuto {
     @Test
     public void whenAppVisible_notVisible__showReminders__doesOrNot_ShowSuccessSave() {
         // APP VISIBLE
-        launchApp();
+        uiLaunchApp();
 
         // ...........................................................
         //  withSimple app visible + problems == NULL
@@ -164,7 +164,7 @@ public class Reminders_Test extends InstrTestBaseUiAuto {
     @Test
     public void dropReminders() {
         Reminders reminders = appGraph.reminders();
-        launchApp();
+        uiLaunchApp();
 
         // first we show any other dialog to prevent first-scheduled reminders from
         // showing and purging Dialogs.dialogQueue from its brothers
@@ -211,7 +211,7 @@ public class Reminders_Test extends InstrTestBaseUiAuto {
         doNothing().when(mainLoopEngineSpy).startLoop(isNull(), anyLong());
         doNothing().when(mainLoopEngineSpy).startLoop(any(ProblemArr.class), anyLong());
 
-        launchApp();
+        uiLaunchApp();
 
 
         // CREATE SOME PROBLEMS FOR REMINDERS
@@ -266,7 +266,7 @@ public class Reminders_Test extends InstrTestBaseUiAuto {
 
     @Test
     public void notifCheckShowReminders_noProblems() {
-        launchApp();
+        uiLaunchApp();
 
         // ***************************************************************************************
         // NO PROBLEMS FOR REMINDERS
@@ -322,7 +322,7 @@ public class Reminders_Test extends InstrTestBaseUiAuto {
         dialogsSpy.dlgAskDoExit();     // to stop showing first askReminders() but force adding it to dialogQueue
         dialogsSpy.askReminders();  // simulate other reminders waiting to show (just one, Reminders drop others on scheduling new)
         assertEquals(1, dialogsSpy.countBrothers(brothersId));
-        waitForTextId(R.string.dialog_button_dont_quit);
+        uiWaitForTextId(R.string.dialog_button_dont_quit);
     }
 
     private void clearRemindersStorage() {
@@ -347,10 +347,10 @@ public class Reminders_Test extends InstrTestBaseUiAuto {
 
         // TEST ACTION - tap notification
         notifications.showAskReminders();
-        clickUiAuto_Notification(R.string.notif_reminders_title);
+        uiClick_Notification(R.string.notif_reminders_title);
 
         // ASSERT reminders dialog is showing, and contains required text
-        assertTrue(device.wait(untilHasByTextContainsId(textIdWithProblems), waitTime()));
+        assertTrue(device.wait(uiUntilHasByTextContainsId(textIdWithProblems), waitTime()));
 
         // ASSERT MainLoop task[REMINDERS] is enabled|disabled as required
         if (taskShouldBeActive) {
@@ -364,7 +364,7 @@ public class Reminders_Test extends InstrTestBaseUiAuto {
         assertEquals(0, dialogsSpy.countBrothers(brothersId));
 
         // close Reminders dialog
-        device.findObject(getByTextIdContains(closeButtonTextId)).click();
+        device.findObject(uiGetByTextIdContains(closeButtonTextId)).click();
     }
 
 

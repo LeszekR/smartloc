@@ -17,57 +17,57 @@ public class ProblemFixer_Test extends InstrTestBaseUiAuto {
 
     @Test
     public void fix_GPS_OFF() {
-        launchApp();
-        gpsSwitch(SwitchState.OFF);
+        uiLaunchApp();
+        uiGpsSwitch(SwitchState.OFF);
         problemFixerSpy.fix(EProblem.GPS_OFF);
-        waitForTextContains("OK");
+        uiWaitForTextContains("OK");
     }
 
     @Test
     public void fix_SWITCH_TO_GPS() {
-        launchApp();
-        gpsSwitch(SwitchState.OFF);
+        uiLaunchApp();
+        uiGpsSwitch(SwitchState.OFF);
         problemFixerSpy.fix(EProblem.SWITCH_TO_GPS);
-        waitForTextContains("OK");
+        uiWaitForTextContains("OK");
     }
 
     @Test
     public void openMessagesActivity__whenAppVisible() {
-        launchApp();
+        uiLaunchApp();
         problemFixerSpy.fix(EProblem.MESSAGE_NEW);
-        waitForTextId(R.string.activity_messages_title);
+        uiWaitForTextId(R.string.activity_messages_title);
     }
 
     @Test
     public void openMessagesActivity__whenAppNotVisible() {
         problemFixerSpy.fix(EProblem.MESSAGE_NEW);
-        waitForTextId(R.string.activity_messages_title);
+        uiWaitForTextId(R.string.activity_messages_title);
     }
 
     @Test
     public void openAllOrdersActivity__whenAppVisible() {
-        launchApp();
+        uiLaunchApp();
         problemFixerSpy.fix(EProblem.ORDER_NEW);
-        waitForTextId(R.string.activity_orders_all_title);
+        uiWaitForTextId(R.string.activity_orders_all_title);
     }
 
     @Test
     public void openAllOrdersActivity__whenAppNotVisible() {
         problemFixerSpy.fix(EProblem.ORDER_NEW);
-        waitForTextId(R.string.activity_orders_all_title);
+        uiWaitForTextId(R.string.activity_orders_all_title);
     }
 
 //    @Test
 //    public void openMainActivity__whenAppVisible() {
-//        launchApp();
+//        uiLaunchApp();
 //        UiObject button = device.findObject(uiTextId(R.string.activity_order_current_title));
 //
 //        try {
 //            button.click();
-//            waitForTextId(R.string.activity_order_current_title);
+//            uiWaitForTextId(R.string.activity_order_current_title);
 //
 //            problemFixerSpy.fix(EProblem.TRACKING_OFF);
-//            waitForTextId(R.id.button_current_order);
+//            uiWaitForTextId(R.id.button_current_order);
 ////            device.wait(Until.hasObject(By.res("smartloc.truckphone:id/button_current_order")), waitTime());
 ////            UiObject object = device.findObject(new UiSelector().resourceId("smartloc.truckphone:id/button_tracking"));
 ////            assertNotNull(object);
@@ -82,14 +82,14 @@ public class ProblemFixer_Test extends InstrTestBaseUiAuto {
 //
 //        try {
 //            button.click();
-//            waitForTextId(R.id.button_current_order);
+//            uiWaitForTextId(R.id.button_current_order);
 ////            device.wait(Until.hasObject(By.res("smartloc.truckphone:id/curr_order_title")), waitTime());
 //            device.pressHome();
-//            waitForApp();
+//            uiWaitForApp();
 //
 //            problemFixerSpy.fix(EProblem.TRACKING_OFF);
-//            waitForTextId(R.id.button_current_order);
-//            waitForTextId(R.id.button_tracking);
+//            uiWaitForTextId(R.id.button_current_order);
+//            uiWaitForTextId(R.id.button_tracking);
 ////            device.wait(Until.hasObject(By.res("smartloc.truckphone:id/button_current_order")), waitTime());
 ////            UiObject object = device.findObject(new UiSelector().resourceId("smartloc.truckphone:id/button_tracking"));
 ////            assertNotNull(object);

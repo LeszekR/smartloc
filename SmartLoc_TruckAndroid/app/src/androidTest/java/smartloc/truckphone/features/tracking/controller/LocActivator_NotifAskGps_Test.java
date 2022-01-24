@@ -35,19 +35,23 @@ public class LocActivator_NotifAskGps_Test extends InstrTestBase_LocActivator {
 
         with(
                 WithState.builder()
+                        .appVisible(true)
                         .gpsOn(true)
                         .trackingOn(true)
                         .locAvailableOtherwise(true)
-                        .appVisible(true)
                         .build()
         );
 
+
         // WHEN
+        // ...........................................................
         clickNotifAskGps();
 
         // ... here click the dialogs / buttons as they show
 
+
         // THEN
+        // ...........................................................
         assertUiCalls(
                 AssertNotifications.builder()
                         .notifAskGps_ShownTimes(0)
@@ -109,20 +113,26 @@ public class LocActivator_NotifAskGps_Test extends InstrTestBase_LocActivator {
 
         with(
                 WithState.builder()
+                        .appVisible(true)
                         .gpsOn(false)
                         .trackingOn(true)
                         .locAvailableOtherwise(true)
-                        .appVisible(true)
                         .build()
         );
 
+
         // WHEN
+        // ...........................................................
         clickNotifAskGps();
 
         // ... here click the dialogs / buttons as they show
         clickGoogleGpsOn_TurnOn();
 
+        // TU PRZERWAŁEM - test fails - probably due to async call to GoogleGpsOnDialog.onGpsRequestResult()
+        //  where notification ask-google should be cancelled but this is asserted before here
+
         // THEN
+        // ...........................................................
         assertUiCalls(
                 AssertNotifications.builder()
                         .notifAskGps_ShownTimes(0)

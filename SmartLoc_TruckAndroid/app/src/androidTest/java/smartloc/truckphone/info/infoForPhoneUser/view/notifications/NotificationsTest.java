@@ -33,32 +33,32 @@ public class NotificationsTest extends InstrTestBaseUiAuto {
     // ============================================================================================
     @Test
     public void showCancelNotificationsAll() {
-        checkShowCancelNotification(
+        uiCheckShowCancelNotification(
                 R.string.notif_reminders_title,
                 () -> notifications.showAskReminders(),
                 () -> notifications.cancelAskReminders());
 
-        checkShowCancelNotification(
+        uiCheckShowCancelNotification(
                 R.string.problem_msg_new_notif_title,
                 () -> notifications.showNewMessage(),
                 () -> notifications.cancelNewMessage());
 
-        checkShowCancelNotification(
+        uiCheckShowCancelNotification(
                 R.string.problem_order_new_notif_title,
                 () -> notifications.showNewOrder(),
                 () -> notifications.cancelNewOrder());
 
-        checkShowCancelNotification(
+        uiCheckShowCancelNotification(
                 R.string.problem_tracking_off_notif_title,
                 () -> notifications.showAskTracking(),
                 () -> notifications.cancelAskTracking());
 
-        checkShowCancelNotification(
+        uiCheckShowCancelNotification(
                 R.string.problem_gps_off_notif_title,
                 () -> notifications.showAskGps(),
                 () -> notifications.cancelAskGps());
 
-        checkShowCancelNotification(
+        uiCheckShowCancelNotification(
                 R.string.problem_switch_to_gps_notif_title,
                 () -> notifications.showAskSwitchToGps(),
                 () -> notifications.cancelAskSwitchToGps());
@@ -66,7 +66,7 @@ public class NotificationsTest extends InstrTestBaseUiAuto {
 
     @Test
     public void showAskReminders() {
-        checkTapNotification(
+        uiCheckTapNotification(
                 () -> notifications.showAskReminders(),
                 R.string.notif_reminders_title,
                 R.string.dialog_reminders_with_problems);
@@ -74,7 +74,7 @@ public class NotificationsTest extends InstrTestBaseUiAuto {
 
     @Test
     public void showNewMessage() {
-        checkTapNotification(
+        uiCheckTapNotification(
                 () -> notifications.showNewMessage(),
                 R.string.problem_msg_new_notif_title,
                 R.string.activity_messages_title);
@@ -82,7 +82,7 @@ public class NotificationsTest extends InstrTestBaseUiAuto {
 
     @Test
     public void showNewOrder() {
-        checkTapNotification(
+        uiCheckTapNotification(
                 () -> notifications.showNewOrder(),
                 R.string.problem_order_new_notif_title,
                 R.string.activity_orders_all_title);
@@ -90,7 +90,7 @@ public class NotificationsTest extends InstrTestBaseUiAuto {
 
     @Test
     public void showAskTracking() {
-        checkTapNotification(
+        uiCheckTapNotification(
                 () -> notifications.showAskTracking(),
                 R.string.problem_tracking_off_notif_title,
                 R.string.dialog_tracking_start_label_start_later);
@@ -98,8 +98,8 @@ public class NotificationsTest extends InstrTestBaseUiAuto {
 
     @Test
     public void showAskGps() {
-        gpsSwitch(SwitchState.OFF);
-        checkTapNotification(
+        uiGpsSwitch(SwitchState.OFF);
+        uiCheckTapNotification(
                 () -> notifications.showAskGps(),
                 R.string.problem_gps_off_notif_title,
                 "thanks", "THANKS");
@@ -107,8 +107,8 @@ public class NotificationsTest extends InstrTestBaseUiAuto {
 
     @Test
     public void showAskSwitchToGps() {
-        gpsSwitch(SwitchState.OFF);
-        checkTapNotification(
+        uiGpsSwitch(SwitchState.OFF);
+        uiCheckTapNotification(
                 () -> notifications.showAskSwitchToGps(),
                 R.string.problem_switch_to_gps_notif_title,
                 "thanks", "THANKS");
@@ -119,7 +119,7 @@ public class NotificationsTest extends InstrTestBaseUiAuto {
 
         // FIXME 1: test fails if run among others, passes when run as single test
 
-        gpsSwitch(SwitchState.OFF);
+        uiGpsSwitch(SwitchState.OFF);
 
         notifications.showAskTracking();
         notifications.showNewOrder();
@@ -129,11 +129,11 @@ public class NotificationsTest extends InstrTestBaseUiAuto {
             notifications.showAskGps();
 
 
-        checkTapNotifAndDialog(ORDER_NEW.notifTitle, R.string.activity_orders_all_title, false);
-        checkTapNotifAndDialog(TRACKING_OFF.notifTitle, R.string.dialog_button_cancel, true);
-        checkTapNotifAndDialog(GPS_OFF.notifTitle, true, "thanks");
-        checkTapNotifAndDialog(R.string.notif_reminders_title, R.string.dialog_button_cancel, true);
-        checkTapNotifAndDialog(MESSAGE_NEW.notifTxt, R.string.activity_messages_title, false);
-        checkTapNotifAndDialog(SWITCH_TO_GPS.notifTitle, true, "thanks");
+        uiCheckTapNotifAndDialog(ORDER_NEW.notifTitle, R.string.activity_orders_all_title, false);
+        uiCheckTapNotifAndDialog(TRACKING_OFF.notifTitle, R.string.dialog_button_cancel, true);
+        uiCheckTapNotifAndDialog(GPS_OFF.notifTitle, true, "thanks");
+        uiCheckTapNotifAndDialog(R.string.notif_reminders_title, R.string.dialog_button_cancel, true);
+        uiCheckTapNotifAndDialog(MESSAGE_NEW.notifTxt, R.string.activity_messages_title, false);
+        uiCheckTapNotifAndDialog(SWITCH_TO_GPS.notifTitle, true, "thanks");
     }
 }

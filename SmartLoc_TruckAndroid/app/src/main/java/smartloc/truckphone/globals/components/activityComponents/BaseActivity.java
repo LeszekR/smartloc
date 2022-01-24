@@ -211,7 +211,11 @@ public abstract class BaseActivity
                     DIALOG_IF_HAS_PROBLEMS);
 
         else if (isIntentAction(R.id.action_turn_on_tracking))
-            info.askLocTrackerStart();
+//            info.askLocTrackerStart();
+            info.askGpsAndProblemsFix(
+                    R.string.dialog_enable_tracking_general,
+                    R.string.dialog_enable_tracking_now_fixed,
+                    DIALOG_IF_HAS_PROBLEMS);
 
         else if (isIntentAction(R.id.action_turn_on_network))
             util.openPhoneSettings(EPhoneSettings.MOBILE_DATA);

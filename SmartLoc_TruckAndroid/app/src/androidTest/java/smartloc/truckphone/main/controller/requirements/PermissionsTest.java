@@ -104,8 +104,8 @@ public class PermissionsTest extends InstrTestBaseUiAuto {
             // Because we want to simulate situations when activity goes to the background, we don't use "for" loop
 
             for (int i = 0; i < 5; i++) {
-                negativeButton = findButtonByResourceId(device, "com.android.packageinstaller:id/permission_deny_button");
-                positiveButton = findButtonByResourceId(device, "com.android.packageinstaller:id/permission_allow_button");
+                negativeButton = uiFindButtonByResourceId(device, "com.android.packageinstaller:id/permission_deny_button");
+                positiveButton = uiFindButtonByResourceId(device, "com.android.packageinstaller:id/permission_allow_button");
 
                 // Location denied
                 if (i == 0 || i == 2 || i == 3 || i == 4) {
@@ -120,10 +120,10 @@ public class PermissionsTest extends InstrTestBaseUiAuto {
                 // Simulate phone call twice
                 for (int j = 0; j < 2; j++) {
                     device.pressHome();
-                    returnToApplicationFromRecent(device);
+                    uiReturnToApplicationFromRecent(device);
 //                    device.pressRecentApps();
 //                    device.wait(Until.hasObject(By.res("com.android.systemui:id/recent_item")), waitTime());
-//                    findAppInRecentApps(device, APP_NAME).click();
+//                    uiFindAppInRecentApps(device, APP_NAME).click();
                     device.wait(Until.hasObject(By.res("com.android.packageinstaller:id/permission_message")), waitTime());
 
                     // Check if there is no rationale dialog_window instance
@@ -151,8 +151,8 @@ public class PermissionsTest extends InstrTestBaseUiAuto {
             // 3. File access -> don't ask again
 
             for (int i = 0; i < 4; i++) {
-                negativeButton = findButtonByResourceId(device, "com.android.packageinstaller:id/permission_deny_button");
-                positiveButton = findButtonByResourceId(device, "com.android.packageinstaller:id/permission_allow_button");
+                negativeButton = uiFindButtonByResourceId(device, "com.android.packageinstaller:id/permission_deny_button");
+                positiveButton = uiFindButtonByResourceId(device, "com.android.packageinstaller:id/permission_allow_button");
                 checkBox = device.findObject(new UiSelector()
                         .resourceId("com.android.packageinstaller:id/do_not_ask_checkbox")
                         .className("android.widget.CheckBox"));
@@ -173,7 +173,7 @@ public class PermissionsTest extends InstrTestBaseUiAuto {
                 // Pictures and camera -> allow (simulate phone call twice)
                 for (int j = 0; j < 2; j++) {
                     device.pressHome();
-                    returnToApplicationFromRecent(device);
+                    uiReturnToApplicationFromRecent(device);
                     device.wait(Until.hasObject(By.res("com.android.packageinstaller:id/permission_message")), waitTime());
 
                     // Check if there is no rationale dialog_window or settings dialog_window
@@ -199,7 +199,7 @@ public class PermissionsTest extends InstrTestBaseUiAuto {
             device.wait(Until.hasObject(By.pkg("com.android.settings")), waitTime());
 
             // Find and click Permissions Linear Layout (SUCCESS FOR THE VERY FIRST TIME YAYAYAYYAYAAY!!!!!!!!!!!!!!!!!!!!!!!!!)
-            openPermissions(device).click();
+            uiOpenPermissions(device).click();
 
             // Now we have three non granted permissions at indexes 1, 2, 3 and we check indexes 1 and 3
             device.wait(Until.hasObject(By.text("SmartLoc")), waitTime());
@@ -222,7 +222,7 @@ public class PermissionsTest extends InstrTestBaseUiAuto {
             objectList.clear();
 
             // Return to the application
-            returnToApplicationFromRecent(device);
+            uiReturnToApplicationFromRecent(device);
             device.wait(Until.hasObject(By.res("android:id/alertTitle")), waitTime());
 
             // Check if there is only one instance of android:id/alertTitle
@@ -234,14 +234,14 @@ public class PermissionsTest extends InstrTestBaseUiAuto {
             // ..........................................................................
             // Open permissions and wait
             device.findObject(new UiSelector().text(context.getString(R.string.disabled_permission_positive_button_text)).className("android.widget.Button")).click();
-            openPermissions(device).click();
+            uiOpenPermissions(device).click();
             device.wait(Until.hasObject(By.text("SmartLoc")), waitTime());
 
             // Get all switch widgets and enable the last unchecked (at index 2) and return to the activity
             objectList = device.findObjects(By.res("com.android.packageinstaller:id/switchWidget"));
             objectList.get(2).click();
             objectList.clear();
-            returnToApplicationFromRecent(device);
+            uiReturnToApplicationFromRecent(device);
             device.wait(Until.hasObject(By.res("smartloc.truckphone:id/main_content")), waitTime());
 
             // Check if there is no rationale dialog_window or settings dialog_window

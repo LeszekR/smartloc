@@ -38,6 +38,7 @@ import smartloc.truckphone.info.infoForServer.EEventReport;
 import smartloc.truckphone.info.infoForServer.EventReport;
 import smartloc.truckphone.main.controller.main.Main;
 import smartloc.truckphone.main.controller.main.VisibilityChecker;
+import smartloc.truckphone.main.controller.main.mainLoop.EMainTask;
 import smartloc.truckphone.main.controller.requirements.Permissions;
 import smartloc.truckphone.main.model.MainStorage;
 import smartloc.truckphone.main.model.ReqsStorage;
@@ -176,9 +177,16 @@ public class InstrTestBase {
 
         mainLoopSpy.stop();
         mainLoopSpy.doNothingExceptInTasks();
+        locTrackerSpy.stop();
         mainStorage.getSharedPreferences().edit().clear();
         reqsStorage.getSharedPreferences().edit().clear();
         locStorage.getSharedPreferences().edit().clear();
+
+        // stop MainLoop from showing reminders dialog at loop start
+        mainLoopSpy.getTask(EMainTask.REMINDERS).setTimeNextRun(Integer.MAX_VALUE);
+
+        cancelAllNotifications();
+
         reset(mainSpy, mainLoopSpy, appStateSpy, problemFixerSpy, dialogsSpy);
 
         appStateSpy.killProblemsAll();
@@ -200,20 +208,29 @@ public class InstrTestBase {
         return mainSpy.getString(stringId);
     }
 
-    /** ESPRESSO METHODS */
+
+    /** SET APP STATE */
     // =============================================================================================
+    protected void cancelAllNotifications() {
+        notifications.cancelAskReminders();
+        notifications.cancelAskGps();
+        notifications.cancelAskSwitchToGps();
+        notifications.cancelAskTracking();
+        notifications.cancelNewMessage();
+        notifications.cancelNewOrder();
+    }
 
 
     /**
      * CLICK VIEW
      */
+    // =============================================================================================
     public static void clickEspresso_TextId(int textId) {
 //        viewWithTextId(textId).check(isShowing());
         viewWithTextId(textId).perform(click());
     }
 
     public static void clickEspresso_Text(@NotNull String... texts) {
-//        viewWithText_checkedIsShowing(text).check(isShowing());
         viewWithText_checkedIsShowing(texts).perform(click());
     }
 
@@ -228,6 +245,82 @@ public class InstrTestBase {
     }
 
 
+    /**
+     * DIALOG GOOGLE GPS START
+     */
+    // =============================================================================================
+    final static String[] GOOGLE_GPS_CANCEL_TEXTS = {"thanks", "THANKS"};
+    final static String[] GOOGLE_GPS_OK_TEXTS = {"Ok", "OK"};
+
+    public static void assertGoogleGpsShow() {
+        viewWithText_checkedIsShowing(GOOGLE_GPS_CANCEL_TEXTS).check(isShowing());
+    }
+
+    public static void assertGoogleGpsNotShowing() {
+        checkEspresso_NotShowing_ByText(GOOGLE_GPS_CANCEL_TEXTS);
+    }
+
+    public static void clickGoogleGpsCancel() {
+        clickEspresso_checkNotShowing_ByTexts(GOOGLE_GPS_CANCEL_TEXTS);
+    }
+
+    public static void clickGoogleGpsOk() {
+        clickEspresso_checkNotShowing_ByTexts(GOOGLE_GPS_OK_TEXTS);
+    }
+
+    public static void assertTrackingStartShow() {
+        viewWithTextId(R.string.dialog_tracking_start_button_start_now).check(isShowing());
+    }
+
+
+    /**
+     * DIALOG START TRACKING
+     */
+    // =============================================================================================
+    public static void assertTrackingStartNotShowing() {
+//        checkEspresso_NotShowing_ByTextId(R.string.dialog_tracking_start_button_start_now);
+        viewWithId(R.id.dialog_tracking_start).check(doesNotExist());
+    }
+
+    public static void clickTrackingStartCancel() {
+        clickEspresso_checkNotShowing_ByTextIds(R.string.dialog_button_cancel);
+    }
+
+    public static void clickTrackingStartNow() {
+        clickEspresso_checkNotShowing_ByTextIds(R.string.dialog_tracking_start_button_start_now);
+    }
+
+    public static void clickTrackingStartDelayed() {
+        clickEspresso_checkNotShowing_ByTextIds(R.string.dialog_tracking_start_button_start_delayed);
+    }
+
+
+    /**
+     * MAIN ACTIVITY TRACKING BUTTON
+     */
+    // =============================================================================================
+    public static void assertTrackingButtonColorOk() {
+        assertTrackingButtonColor(R.color.background_button_main_ok);
+    }
+
+    public static void assertTrackingButtonColorWarning() {
+        assertTrackingButtonColor(R.color.background_button_main_warning);
+    }
+
+    public static void assertTrackingButtonColorAlarm() {
+        assertTrackingButtonColor(R.color.background_button_main_alarm);
+    }
+
+    private static void assertTrackingButtonColor(int colorId) {
+        viewWithId(R.id.button_tracking)
+                .check(matches(ColorMatcherBackground.matchesBackgroundColor(colorId)));
+    }
+
+
+    /**
+     * VIEW INTERACTIONS
+     */
+    // =============================================================================================
     /**
      * WARNING: This <tt>ViewAction</tt> does NOT fire value change listeners
      * <br>source:
@@ -256,7 +349,6 @@ public class InstrTestBase {
         };
     }
 
-
     public static ViewInteraction viewWithId(int viewId) {
         return onView(withId(viewId));
     }
@@ -277,79 +369,6 @@ public class InstrTestBase {
         return viewInteraction;
     }
 
-
-
-    /**
-     * DIALOG GOOGLE GPS START
-     */
-    final static String[] GOOGLE_GPS_CANCEL_TEXTS = {"thanks", "THANKS"};
-    final static String[] GOOGLE_GPS_OK_TEXTS = {"Ok", "OK"};
-
-    public static void assertGoogleGpsShow() {
-        viewWithText_checkedIsShowing(GOOGLE_GPS_CANCEL_TEXTS).check(isShowing());
-    }
-
-    public static void assertGoogleGpsNotShowing() {
-        checkEspresso_NotShowing_ByText(GOOGLE_GPS_CANCEL_TEXTS);
-    }
-
-    public static void clickGoogleGpsCancel() {
-        clickEspresso_checkNotShowing_ByTexts(GOOGLE_GPS_CANCEL_TEXTS);
-    }
-
-    public static void clickGoogleGpsOk() {
-        clickEspresso_checkNotShowing_ByTexts(GOOGLE_GPS_OK_TEXTS);
-    }
-
-    public static void assertTrackingStartShow() {
-        viewWithTextId(R.string.dialog_tracking_start_button_start_now).check(isShowing());
-    }
-
-    /**
-     * DIALOG START TRACKING
-     */
-    public static void assertTrackingStartNotShowing() {
-//        checkEspresso_NotShowing_ByTextId(R.string.dialog_tracking_start_button_start_now);
-        viewWithId(R.id.dialog_tracking_start).check(doesNotExist());
-    }
-
-    public static void clickTrackingStartCancel() {
-        clickEspresso_checkNotShowing_ByTextIds(R.string.dialog_button_cancel);
-    }
-
-    public static void clickTrackingStartNow() {
-        clickEspresso_checkNotShowing_ByTextIds(R.string.dialog_tracking_start_button_start_now);
-    }
-
-    public static void clickTrackingStartDelayed() {
-        clickEspresso_checkNotShowing_ByTextIds(R.string.dialog_tracking_start_button_start_delayed);
-    }
-
-
-    /**
-     * MAIN ACTIVITY TRACKING BUTTON
-     */
-    public static void assertTrackingButtonColorOk() {
-        assertTrackingButtonColor(R.color.background_button_main_ok);
-    }
-
-    public static void assertTrackingButtonColorWarning() {
-        assertTrackingButtonColor(R.color.background_button_main_warning);
-    }
-
-    public static void assertTrackingButtonColorAlarm() {
-        assertTrackingButtonColor(R.color.background_button_main_alarm);
-    }
-
-    private static void assertTrackingButtonColor(int colorId) {
-        viewWithId(R.id.button_tracking)
-                .check(matches(ColorMatcherBackground.matchesBackgroundColor(colorId)));
-    }
-
-
-    /**
-     * VIEW INTERACTIONS
-     */
     public static ViewInteraction viewWithTextId(int textId) {
         return onView(withText(textId));
     }
