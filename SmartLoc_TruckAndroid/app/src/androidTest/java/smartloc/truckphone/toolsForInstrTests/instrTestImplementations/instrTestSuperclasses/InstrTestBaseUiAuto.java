@@ -28,6 +28,7 @@ import androidx.test.uiautomator.UiObject2;
 import androidx.test.uiautomator.UiObjectNotFoundException;
 import androidx.test.uiautomator.UiSelector;
 import androidx.test.uiautomator.Until;
+import smartloc.truckphone.R;
 import smartloc.truckphone.main.controller.main.Main;
 import smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils;
 import smartloc.truckphone.toolsForInstrTests.instrTestUtils.SwitchState;
@@ -77,9 +78,7 @@ public class InstrTestBaseUiAuto extends InstrTestBase {
                 .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK);
         context.startActivity(intent);
 
-        assertTrue(device.wait(
-                Until.hasObject(By.text("SmartLoc")),
-                waitTime()));
+        assertTrue(isUiAppVisibleWait());
     }
 
     protected void waitForApp() {
@@ -284,12 +283,21 @@ public class InstrTestBaseUiAuto extends InstrTestBase {
     }
 
     protected void waitForTextContains(@NotNull String text) {
-        assertTrue(device.wait(Until.hasObject(By.textContains(text)), waitTime()));
+        assertTrue(waitUiForVisibleText(text));
     }
 
-    protected BySelector byTextId(Integer textId) {
-        assert textId != null;
-        return byText(stringRes(textId));
+    protected Boolean isUiAppVisibleWait() {
+        return  isUiAppVisible(waitTime());
+    }
+
+    protected Boolean isUiAppVisibleNow() {
+        return  isUiAppVisible(20);
+    }
+
+    private Boolean isUiAppVisible(long waitMs) {
+        return device.wait(
+                Until.hasObject(By.text(stringRes(R.string.button_main_current_order))),
+                waitMs);
     }
 
 
@@ -342,6 +350,15 @@ public class InstrTestBaseUiAuto extends InstrTestBase {
                 break;
         }
         return found;
+    }
+
+    protected BySelector byTextId(Integer textId) {
+        assert textId != null;
+        return byText(stringRes(textId));
+    }
+
+    protected Boolean waitUiForVisibleText(@NotNull String text) {
+        return device.wait(Until.hasObject(By.textContains(text)), waitTime());
     }
 
     private Boolean waitUntilGoneByTextContains(@NotNull String... buttonTexts) {
@@ -463,9 +480,15 @@ public class InstrTestBaseUiAuto extends InstrTestBase {
         showNotif.run();
         clickUiAuto_Notification(notifTextId);
 
+//        ArrayList<Matcher> matcherList = new ArrayList();
+//        for (String tx : resultTexts)
+//            matcherList.add(withText(tx));
+//
+//        onView(anyOf(matcherList)).check(isShowing());
+
         boolean hasText = false;
         for (String tx : resultTexts)
-            if (device.wait(Until.hasObject(By.textContains(tx)), waitTime())) {
+            if (waitUiForVisibleText(tx)) {
                 hasText = true;
                 break;
             }

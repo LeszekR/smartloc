@@ -1,6 +1,5 @@
 package smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestSuperclasses;
 
-import android.Manifest;
 import android.content.Intent;
 
 import org.jetbrains.annotations.NotNull;
@@ -13,7 +12,6 @@ import smartloc.truckphone.globals.components.activityComponents.BaseActivity;
 import smartloc.truckphone.globals.components.model.ProblemArr;
 import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.truckphone.main.view.ActvMain;
-import smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils;
 import smartloc.truckphone.toolsForInstrTests.instrTestUtils.SwitchState;
 
 import static androidx.test.espresso.assertion.ViewAssertions.doesNotExist;
@@ -99,7 +97,7 @@ public class InstrTestBase_LocActivator extends InstrTestBaseUiAuto {
         }
     }
 
-    protected void withSimple(boolean gpsOn, boolean trackingOn, boolean locAvailableOtherwise, boolean appVisible) {
+    protected void withSimple(boolean appVisible, boolean gpsOn, boolean trackingOn, boolean locAvailableOtherwise) {
         with(WithState.builder()
                 .gpsOn(gpsOn)
                 .trackingOn(trackingOn)
@@ -109,6 +107,7 @@ public class InstrTestBase_LocActivator extends InstrTestBaseUiAuto {
         );
     }
 
+//    @SuppressWarnings("ConstantConditions")
     protected void with(@NotNull WithState withState) {
         withState.verifyMe();
 
@@ -133,15 +132,17 @@ public class InstrTestBase_LocActivator extends InstrTestBaseUiAuto {
 
         // OTHER PROBLEMS OF LOCATING
         if (!withState.locAvailableOtherwise)
-            InstrTestUtils.adbPermissionRevoke(Manifest.permission.ACCESS_FINE_LOCATION);
+            appStateSpy.makeProblem(EProblem.PERMISSION_LOC_OFF);
+//            InstrTestUtils.adbPermissionRevoke(Manifest.permission.ACCESS_FINE_LOCATION);
 
         // APP VISIBILITY
-        if (withState.appVisible)
-            launchApp();
-        else
-            device.pressHome();
 //        if (!withState.appVisible) doReturn(false).when(appStateSpy).isAppVisible();
-
+        if (withState.appVisible != isUiAppVisibleNow()) {
+            if (withState.appVisible)
+                launchApp();
+            else
+                device.pressHome();
+        }
 
         // Show the new state in UI
         infoSpy.trackingAskUpdateStatusNoDialog(null);
@@ -622,4 +623,4 @@ public class InstrTestBase_LocActivator extends InstrTestBaseUiAuto {
     }
 
     protected enum EColorTrackingButton {GREEN, YELLOW, RED}
- }
+}

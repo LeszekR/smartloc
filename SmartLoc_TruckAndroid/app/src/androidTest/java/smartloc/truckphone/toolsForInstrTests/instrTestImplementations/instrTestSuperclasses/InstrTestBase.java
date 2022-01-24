@@ -347,8 +347,11 @@ public class InstrTestBase {
     }
 
 
-    public static ViewInteraction viewWithTextId(int stringId) {
-        return onView(withText(stringId));
+    /**
+     * VIEW INTERACTIONS
+     */
+    public static ViewInteraction viewWithTextId(int textId) {
+        return onView(withText(textId));
     }
 
     public static ViewInteraction viewWithProblem(@NotNull EProblem problem) {
@@ -472,5 +475,4 @@ public class InstrTestBase {
 
         return false;
     }
-
 }
