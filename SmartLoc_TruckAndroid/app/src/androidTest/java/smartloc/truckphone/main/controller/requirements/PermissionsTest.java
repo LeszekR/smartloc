@@ -1,7 +1,6 @@
 package smartloc.truckphone.main.controller.requirements;
 
 import android.content.Context;
-import android.content.Intent;
 import android.content.SharedPreferences;
 
 import org.junit.Before;
@@ -21,21 +20,18 @@ import androidx.test.uiautomator.UiObjectNotFoundException;
 import androidx.test.uiautomator.UiSelector;
 import androidx.test.uiautomator.Until;
 import smartloc.truckphone.R;
+import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestSuperclasses.InstrTestBaseUiAuto;
 
 import static androidx.test.platform.app.InstrumentationRegistry.getInstrumentation;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.hasSize;
-import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.PACKAGE_NAME;
 import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.PREFERENCES_NAME;
-import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.findButtonByResourceId;
-import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.openPermissions;
-import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.returnToApplicationFromRecent;
 import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.waitTime;
 
 
 @RunWith(AndroidJUnit4ClassRunner.class)
 @SdkSuppress(minSdkVersion = 18)
-public class PermissionsTest {
+public class PermissionsTest extends InstrTestBaseUiAuto {
 
     // TODO 9: TEST: fix, restore or remove OLD TEST
 
@@ -56,26 +52,26 @@ public class PermissionsTest {
 
         preferences.edit().putBoolean("firstRun", true).apply();
         preferences.edit().putBoolean("rodoAgreement", true).apply();
-
-        // Initialize UiDevice instance
-        device = UiDevice.getInstance(getInstrumentation());
-
-        // Start application from Home screen
-        device.pressHome();
-
-        // Wait for the launcher
-        final String launcherPackage = device.getLauncherPackageName();
-        device.wait(Until.hasObject(By.pkg(launcherPackage).depth(0)), waitTime());
-
-        // Launch the application
-        Context context = getInstrumentation().getContext();
-        Intent intent = context.getPackageManager().getLaunchIntentForPackage(PACKAGE_NAME)
-                .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK);
-
-        context.startActivity(intent);
-
-        // Wait for activity to appear
-        device.wait(Until.hasObject(By.pkg(PACKAGE_NAME).depth(0)), waitTime());
+//
+//        // Initialize UiDevice instance
+//        device = UiDevice.getInstance(getInstrumentation());
+//
+//        // Start application from Home screen
+//        device.pressHome();
+//
+//        // Wait for the launcher
+//        final String launcherPackage = device.getLauncherPackageName();
+//        device.wait(Until.hasObject(By.pkg(launcherPackage).depth(0)), waitTime());
+//
+//        // Launch the application
+//        Context context = getInstrumentation().getContext();
+//        Intent intent = context.getPackageManager().getLaunchIntentForPackage(PACKAGE_NAME)
+//                .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK);
+//
+//        context.startActivity(intent);
+//
+//        // Wait for activity to appear
+//        device.wait(Until.hasObject(By.pkg(PACKAGE_NAME).depth(0)), waitTime());
     }
 
 

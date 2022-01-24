@@ -1,6 +1,5 @@
 package smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestSuperclasses;
 
-import android.Manifest;
 import android.content.Context;
 import android.content.Intent;
 import android.location.LocationManager;
@@ -14,6 +13,7 @@ import org.jetbrains.annotations.NotNull;
 import org.junit.Before;
 
 import java.io.IOException;
+import java.util.LinkedList;
 import java.util.List;
 import java.util.Objects;
 
@@ -28,183 +28,64 @@ import androidx.test.uiautomator.UiObject2;
 import androidx.test.uiautomator.UiObjectNotFoundException;
 import androidx.test.uiautomator.UiSelector;
 import androidx.test.uiautomator.Until;
-import smartloc.truckphone.globals.dagger.AppGraph;
-import smartloc.truckphone.info.infoForPhoneUser.controller.Reminders;
-import smartloc.truckphone.info.infoForPhoneUser.view.notifications.Notifications;
 import smartloc.truckphone.main.controller.main.Main;
-import smartloc.truckphone.main.controller.main.mainLoop.MainLoopEngine;
-import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestAppState;
-import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestDialogs;
-import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestMain;
-import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestMainLoop;
-import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestProblemFixer;
 import smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils;
 import smartloc.truckphone.toolsForInstrTests.instrTestUtils.SwitchState;
 
 import static androidx.test.platform.app.InstrumentationRegistry.getInstrumentation;
+import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
-import static org.mockito.Mockito.reset;
 import static smartloc.truckphone.globals.utils.UtilStatic.isVersionExactly;
+import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.APP_NAME;
 import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.PACKAGE_NAME;
-import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.returnToApplicationFromRecent;
 import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.waitTime;
 import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.SwitchState.ON;
 
 
 @SdkSuppress(minSdkVersion = 18)
-public class InstrTestBaseUiAuto {
-
-    protected final String TAG = getClass().getSimpleName();
+public class InstrTestBaseUiAuto extends InstrTestBase {
 
     protected UiDevice device;
     protected Context context;
-    protected AppGraph appGraph;
-    protected InstrTestMain mainSpy;
-    protected MainLoopEngine mainLoopEngineSpy;
-    protected InstrTestMainLoop mainLoopSpy;
-    protected InstrTestAppState appStateSpy;
-    protected InstrTestProblemFixer problemFixerSpy;
-    protected InstrTestDialogs dialogsSpy;
-    protected Reminders reminders;
 
-    protected Notifications notifications;
-
-//    @Rule
-//    public GrantPermissionRule runtimePermissionsRule = GrantPermissionRule.grant(
-//            Manifest.permission.INTERNET,
-//            Manifest.permission.ACCESS_NETWORK_STATE, Manifest.permission.ACCESS_FINE_LOCATION,
-//            Manifest.permission.ACCESS_COARSE_LOCATION, Manifest.permission.READ_PHONE_STATE,
-//            Manifest.permission.READ_SMS, Manifest.permission.SEND_SMS, Manifest.permission.CAMERA,
-//            Manifest.permission.READ_EXTERNAL_STORAGE, Manifest.permission.WRITE_EXTERNAL_STORAGE);
 
     @Before
     public void setUp() {
-        InstrTestUtils.disableAnimationsOnEmulator();
-
-        InstrTestUtils.grantPermissions(
-                Manifest.permission.INTERNET,
-                Manifest.permission.ACCESS_NETWORK_STATE, Manifest.permission.ACCESS_FINE_LOCATION,
-                Manifest.permission.ACCESS_COARSE_LOCATION, Manifest.permission.READ_PHONE_STATE,
-                Manifest.permission.READ_SMS, Manifest.permission.SEND_SMS, Manifest.permission.CAMERA,
-                Manifest.permission.READ_EXTERNAL_STORAGE, Manifest.permission.WRITE_EXTERNAL_STORAGE);
-
+        super.setUp();
         context = ApplicationProvider.getApplicationContext();
-        appGraph = ((Main) context).appGraph;
 
-        // Mocks, Spies
-        mainSpy = (InstrTestMain) appGraph.main();
-        mainLoopSpy = (InstrTestMainLoop) appGraph.mainLoop();
-        mainLoopEngineSpy = appGraph.mainLoopEngine();
-        appStateSpy = (InstrTestAppState) appGraph.appState();
-        problemFixerSpy = (InstrTestProblemFixer) appGraph.problemFixer();
-        dialogsSpy = (InstrTestDialogs) appGraph.dialogs();
-        reset(mainSpy, mainLoopSpy, appStateSpy, problemFixerSpy, dialogsSpy);
-
-        // real objects
-        notifications = appGraph.notifications();
-        reminders = appGraph.reminders();
+        cancelAllNotifications();
 
         // Initialize UiDevice instance
-        mainLoopSpy.stop();
-        appGraph.debugSettings().doDebugInit();
-        cancelAllNotifications();
         device = UiDevice.getInstance(getInstrumentation());
         device.pressHome();
     }
 
 
+    /**
+     * LAUNCH, HIDE, RESTORE THE APP
+     */
+    // =============================================================================================
     protected void launchApp() {
-        // Wait for the launcher
         final String launcherPackage = device.getLauncherPackageName();
-        device.wait(Until.hasObject(By.pkg(launcherPackage).depth(0)), InstrTestUtils.waitTime());
+        device.wait(
+                Until.hasObject(By.pkg(launcherPackage).depth(0)),
+                waitTime());
 
-        // Launch the application
         Intent intent = Objects
-                .requireNonNull(context.getPackageManager().getLaunchIntentForPackage(InstrTestUtils.PACKAGE_NAME))
+                .requireNonNull(context.getPackageManager().getLaunchIntentForPackage(PACKAGE_NAME))
                 .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK);
         context.startActivity(intent);
 
-        // Wait for activity to appear
-        waitForApp();
+        assertTrue(device.wait(
+                Until.hasObject(By.text("SmartLoc")),
+                waitTime()));
     }
 
     protected void waitForApp() {
         assertTrue(device.wait(
                 Until.hasObject(By.pkg(PACKAGE_NAME).depth(0)),
                 waitTime()));
-//        assertTrue(device.wait(
-//                Until.hasObject(By.pkg(device.getLauncherPackageName()).depth(0)),
-//                waitTime()));
-    }
-
-    protected void waitForTextId(int textid) {
-        assertTrue(device.wait(Until.hasObject(byTextId(textid)), waitTime()));
-    }
-
-    protected void waitForTextContains(@NotNull String text) {
-        assertTrue(device.wait(Until.hasObject(By.textContains(text)), waitTime()));
-    }
-
-    protected BySelector byTextId(Integer textId) {
-        assert textId != null;
-        return byText(stringRes(textId));
-    }
-
-    protected UiSelector uiTextId(Integer textId) {
-        assert textId != null;
-        return new UiSelector().text(stringRes(textId));
-    }
-
-    protected BySelector byText(@NotNull String textStr) {
-        return By.text(textStr);
-    }
-
-    @NotNull
-    protected SearchCondition<Boolean> untilGoneByTextContainsId(int textId) {
-        return Until.gone(getByTextIdContains(textId));
-    }
-
-    @NotNull
-    protected SearchCondition<Boolean> untilGoneByTextContains(@NotNull String text) {
-        return Until.gone(getByTextContains(text));
-    }
-
-    @NotNull
-    protected SearchCondition<Boolean> untilHasByTextContainsId(int textId) {
-        return Until.hasObject(getByTextIdContains(textId));
-    }
-
-    @NotNull
-    protected SearchCondition<Boolean> untilHasByTextContains(@NotNull String text) {
-        return Until.hasObject(getByTextContains(text));
-    }
-
-    protected BySelector getByTextIdContains(int textId) {
-        return getByTextContains(stringRes(textId));
-    }
-
-    protected BySelector getByTextContains(@NotNull String text) {
-        return By.textContains(text);
-    }
-
-    protected void clickUiAuto_textIdContains(int textId) {
-        assertTrue(device.wait(untilHasByTextContainsId(textId), waitTime()));
-        device.findObject(getByTextIdContains(textId)).click();
-    }
-
-    protected boolean clickUiAuto_byText(@NotNull String text, boolean mustFindIt, boolean waitTillGone) {
-        boolean hasIt = device.wait(Until.hasObject(By.text(text)), waitTime());
-        if (mustFindIt)
-            assertTrue(hasIt);
-        if (hasIt)
-            device.findObject(By.text(text)).click();
-        if (waitTillGone)
-            device.wait(Until.gone(By.text(text)), waitTime());
-        return hasIt;
-    }
-
-    protected String stringRes(int stringInt) {
-        return context.getString(stringInt);
     }
 
     protected void goToBackground_AndBackToTop() throws UiObjectNotFoundException, RemoteException {
@@ -215,128 +96,67 @@ public class InstrTestBaseUiAuto {
 
     protected void goToBackground_Kill_AndBackToTop() throws UiObjectNotFoundException, RemoteException, IOException {
         device.pressHome();
-        InstrTestUtils.killApp();
+        InstrTestUtils.adbKillApp();
         returnToApplicationFromRecent(device);
         device.wait(Until.hasObject(By.res(PACKAGE_NAME)), waitTime());
         int i = 0;
     }
 
+    public UiObject2 findAppInRecentApps(UiDevice device, String appName) throws UiObjectNotFoundException {
 
+        // Get all instances of android.widget.FrameLayout
+        List<UiObject2> frameLayouts = device.findObjects(By.clazz("android.widget.FrameLayout"));
+
+        // Select only elements that are clickable
+        List<UiObject2> clickableLayouts = new LinkedList<>();
+
+        for (UiObject2 object : frameLayouts) {
+            if (object.isClickable())
+                clickableLayouts.add(object);
+        }
+
+        UiObject2 app = null;
+
+        // Iterate over above collection to find element withSimple TextView containing text SmartLoc
+        for (UiObject2 object : clickableLayouts) {
+            if (object.findObject(By.text(appName)) != null) {
+                app = object;
+                break;
+            }
+        }
+
+        if (app == null)
+            throw new UiObjectNotFoundException("SmartLoc application not found");
+
+        return app;
+    }
+
+    public void returnToApplicationFromRecent(UiDevice device) {
+        try {
+            device.pressRecentApps();
+            device.wait(Until.hasObject(By.res("com.android.systemui:id/recent_item")), waitTime());
+            findAppInRecentApps(device, APP_NAME).click();
+        } catch (RemoteException | UiObjectNotFoundException e) {
+            e.printStackTrace();
+        }
+    }
+
+
+    /**
+     * SET THE PHONE
+     */
     // =============================================================================================
-    protected void cancelAllNotifications() {
-        notifications.cancelAskReminders();
-        notifications.cancelAskGps();
-        notifications.cancelAskSwitchToGps();
-        notifications.cancelAskTracking();
-        notifications.cancelNewMessage();
-        notifications.cancelNewOrder();
-    }
-
-    protected void checkTapNotifAndDialog(int notifTextId, int buttonTextId, boolean closeDialog) {
-        checkTapNotifAndDialog(notifTextId, closeDialog, context.getString(buttonTextId));
-    }
-
-    protected void checkTapNotifAndDialog(int notifTextId,
-                                          boolean closeDialog,
-                                          @NotNull String... buttonTexts) {
-        device.openNotification();
-
-        boolean found = device.wait(untilHasByTextContainsId(notifTextId), waitTime());
-
-        if (!found && isVersionExactly(28)) {
-            List<UiObject2> objects = device.findObjects(By.text("SmartLoc"));
-            for (UiObject2 o : objects) {
-                o.click();
-                found = device.wait(untilHasByTextContainsId(notifTextId), waitTime());
-                if (found) break;
-            }
-        }
-        assertTrue(found);
-
-        device.findObject(getByTextIdContains(notifTextId)).click();
-
-        assertTrue(waitUntilHasByText(buttonTexts));
-
-        if (closeDialog) {
-            getByTextsContained(buttonTexts).click();
-            assertTrue(waitUntilGoneByTextContains(buttonTexts));
-        }
-    }
-
-    private UiObject2 getByTextsContained(@NotNull String... buttonTexts) {
-        UiObject2 found = null;
-        for (String tx : buttonTexts) {
-            found = device.findObject(getByTextContains(tx));
-            if (found != null)
-                break;
-        }
-        return found;
-    }
-
-    private Boolean waitUntilGoneByTextContains(@NotNull String... buttonTexts) {
-//        Boolean gone = null;
-        for (String tx : buttonTexts)
-            return device.wait(untilGoneByTextContains(tx), waitTime()) != null;
-//            gone &= device.wait(untilGoneByTextContains(tx), waitTime());
-//        return gone;
-        return false;
-    }
-
-    private boolean waitUntilHasByText(@NotNull String... buttonTexts) {
-        boolean found = false;
-        for (String tx : buttonTexts) {
-            if (device.wait(untilHasByTextContains(tx), waitTime()))
-                return true;
-        }
-        return false;
-    }
-
-    protected void checkShowCancelNotification(int textId,
-                                               @NotNull Runnable showNotif,
-                                               @NotNull Runnable cancelNotif) {
-        device.openNotification();
-
-        showNotif.run();
-        assertTrue(device.wait(untilHasByTextContainsId(textId), waitTime()));
-
-        cancelNotif.run();
-        assertTrue(device.wait(untilGoneByTextContainsId(textId), waitTime()));
-    }
-
-    protected void checkTapNotification(@NotNull Runnable showNotif,
-                                        int notifTextId,
-                                        int resultTextId) {
-        checkTapNotification(showNotif, notifTextId, stringRes(resultTextId));
-    }
-
-    protected void checkTapNotification(@NotNull Runnable showNotif,
-                                        int notifTextId,
-                                        @NotNull String... resultTexts) {
-        showNotif.run();
-        clickUiAuto_Notification(notifTextId);
-
-        boolean hasText = false;
-        for (String tx : resultTexts)
-            if (device.wait(Until.hasObject(By.textContains(tx)), waitTime())) {
-                hasText = true;
-                break;
-            }
-        assertTrue(hasText);
-    }
-
-    protected void clickUiAuto_Notification(int notifTextId) {
-        device.openNotification();
-        assertTrue(device.wait(untilHasByTextContainsId(notifTextId), waitTime()));
-        device.findObject(getByTextIdContains(notifTextId)).click();
-    }
-
     protected void gpsSwitch(SwitchState switchState) {
-        boolean isOn = ((LocationManager) mainSpy.getSystemService(Context.LOCATION_SERVICE)).isProviderEnabled(LocationManager.GPS_PROVIDER);
+        gpsSwitch(device, mainSpy, switchState);
+    }
+
+    public void gpsSwitch(@NotNull UiDevice device, @NotNull Main main, SwitchState switchState) {
+        boolean isOn = ((LocationManager) main.getSystemService(Context.LOCATION_SERVICE)).isProviderEnabled(LocationManager.GPS_PROVIDER);
         if (isOn == switchState.equals(ON))
             return;
 
         Intent intent = new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-        context.startActivity(intent);
+        main.startActivity(intent);
 
         UiObject switchGPS = device.findObject(new UiSelector().className("android.widget.Switch"));
 
@@ -359,7 +179,12 @@ public class InstrTestBaseUiAuto {
     }
 
     protected void gsmDataSwitch(SwitchState switchState) {
-        TelephonyManager telephonyManager = ((TelephonyManager) mainSpy.getSystemService(Context.TELEPHONY_SERVICE));
+        gsmDataSwitch(device, mainSpy, switchState);
+    }
+
+    // TODO 0: move all UiAutomator utils to class for all tests to see
+    protected void gsmDataSwitch(@NotNull UiDevice device, @NotNull Main main, SwitchState switchState) {
+        TelephonyManager telephonyManager = ((TelephonyManager) main.getSystemService(Context.TELEPHONY_SERVICE));
         boolean isOn;
         if (Build.VERSION.SDK_INT < 26)
             isOn = (telephonyManager.getSimState() == TelephonyManager.SIM_STATE_READY)
@@ -370,7 +195,7 @@ public class InstrTestBaseUiAuto {
             return;
 
         Intent intent = new Intent(Settings.ACTION_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-        context.startActivity(intent);
+        main.startActivity(intent);
         int nPressBack = 1;
 
         List<UiObject2> switchList;
@@ -436,5 +261,222 @@ public class InstrTestBaseUiAuto {
 
         device.pressBack();
         device.wait(Until.hasObject(By.res("smartloc.truckphone:id/button_current_order")), waitTime());
+    }
+
+    public UiObject openPermissions(UiDevice device) throws UiObjectNotFoundException {
+
+        UiObject perm = device.findObject(new UiSelector()
+                .resourceId("android:id/list")).getChild(new UiSelector().index(3));
+
+        if (perm == null)
+            throw new UiObjectNotFoundException("Application cannot be found in Recent Apps");
+
+        return perm;
+    }
+
+
+    /**
+     * WAIT FOR
+     */
+    // =============================================================================================
+    protected void waitForTextId(int textid) {
+        assertTrue(device.wait(Until.hasObject(byTextId(textid)), waitTime()));
+    }
+
+    protected void waitForTextContains(@NotNull String text) {
+        assertTrue(device.wait(Until.hasObject(By.textContains(text)), waitTime()));
+    }
+
+    protected BySelector byTextId(Integer textId) {
+        assert textId != null;
+        return byText(stringRes(textId));
+    }
+
+
+    /**
+     * SELECTORS
+     */
+    // =============================================================================================
+    protected UiSelector uiTextId(Integer textId) {
+        assert textId != null;
+        return new UiSelector().text(stringRes(textId));
+    }
+
+    protected BySelector byText(@NotNull String textStr) {
+        return By.text(textStr);
+    }
+
+    @NotNull
+    protected SearchCondition<Boolean> untilGoneByTextContainsId(int textId) {
+        return Until.gone(getByTextIdContains(textId));
+    }
+
+    @NotNull
+    protected SearchCondition<Boolean> untilGoneByTextContains(@NotNull String text) {
+        return Until.gone(getByTextContains(text));
+    }
+
+    @NotNull
+    protected SearchCondition<Boolean> untilHasByTextContainsId(int textId) {
+        return Until.hasObject(getByTextIdContains(textId));
+    }
+
+    @NotNull
+    protected SearchCondition<Boolean> untilHasByTextContains(@NotNull String text) {
+        return Until.hasObject(getByTextContains(text));
+    }
+
+    protected BySelector getByTextIdContains(int textId) {
+        return getByTextContains(stringRes(textId));
+    }
+
+    protected BySelector getByTextContains(@NotNull String text) {
+        return By.textContains(text);
+    }
+
+    private UiObject2 getByTextsContained(@NotNull String... buttonTexts) {
+        UiObject2 found = null;
+        for (String tx : buttonTexts) {
+            found = device.findObject(getByTextContains(tx));
+            if (found != null)
+                break;
+        }
+        return found;
+    }
+
+    private Boolean waitUntilGoneByTextContains(@NotNull String... buttonTexts) {
+//        Boolean gone = null;
+        for (String tx : buttonTexts)
+            return device.wait(untilGoneByTextContains(tx), waitTime()) != null;
+//            gone &= device.wait(untilGoneByTextContains(tx), waitTime());
+//        return gone;
+        return false;
+    }
+
+    private boolean waitUntilHasByText(@NotNull String... buttonTexts) {
+        boolean found = false;
+        for (String tx : buttonTexts) {
+            if (device.wait(untilHasByTextContains(tx), waitTime()))
+                return true;
+        }
+        return false;
+    }
+
+    public UiObject findButtonByResourceId(UiDevice device, String resourceId) throws UiObjectNotFoundException {
+        UiObject button = device.findObject(new UiSelector()
+                .resourceId(resourceId)
+                .className("android.widget.Button"));
+
+        if (button == null)
+            throw new UiObjectNotFoundException("Cannot find state_list_button_main withSimple given resource id");
+
+        return button;
+    }
+
+
+    /**
+     * CLICK SOMETHING
+     */
+    // =============================================================================================
+    protected void clickUiAuto_textIdContains(int textId) {
+        assertTrue(device.wait(untilHasByTextContainsId(textId), waitTime()));
+        device.findObject(getByTextIdContains(textId)).click();
+    }
+
+    protected boolean clickUiAuto_byText(@NotNull String text, boolean mustFindIt, boolean waitTillGone) {
+        boolean hasIt = device.wait(Until.hasObject(By.text(text)), waitTime());
+        if (mustFindIt)
+            assertTrue(hasIt);
+        if (hasIt)
+            device.findObject(By.text(text)).click();
+        if (waitTillGone)
+            device.wait(Until.gone(By.text(text)), waitTime());
+        return hasIt;
+    }
+
+
+    /**
+     * NOTIFICATIONS
+     */
+    // =============================================================================================
+    protected void cancelAllNotifications() {
+        notifications.cancelAskReminders();
+        notifications.cancelAskGps();
+        notifications.cancelAskSwitchToGps();
+        notifications.cancelAskTracking();
+        notifications.cancelNewMessage();
+        notifications.cancelNewOrder();
+    }
+
+    protected void checkTapNotifAndDialog(int notifTextId, int buttonTextId, boolean closeDialog) {
+        checkTapNotifAndDialog(notifTextId, closeDialog, context.getString(buttonTextId));
+    }
+
+    protected void checkTapNotifAndDialog(int notifTextId,
+                                          boolean closeDialog,
+                                          @NotNull String... buttonTexts) {
+        device.openNotification();
+
+        boolean found = device.wait(untilHasByTextContainsId(notifTextId), waitTime());
+
+        if (!found && isVersionExactly(28)) {
+            List<UiObject2> objects = device.findObjects(By.text("SmartLoc"));
+            for (UiObject2 o : objects) {
+                o.click();
+                found = device.wait(untilHasByTextContainsId(notifTextId), waitTime());
+                if (found) break;
+            }
+        }
+        assertTrue(found);
+
+        device.findObject(getByTextIdContains(notifTextId)).click();
+
+        assertTrue(waitUntilHasByText(buttonTexts));
+
+        if (closeDialog) {
+            getByTextsContained(buttonTexts).click();
+            assertTrue(waitUntilGoneByTextContains(buttonTexts));
+        }
+    }
+
+    protected void checkShowCancelNotification(int textId,
+                                               @NotNull Runnable showNotif,
+                                               @NotNull Runnable cancelNotif) {
+        device.openNotification();
+
+        showNotif.run();
+        assertTrue(device.wait(untilHasByTextContainsId(textId), waitTime()));
+
+        cancelNotif.run();
+        assertTrue(device.wait(untilGoneByTextContainsId(textId), waitTime()));
+    }
+
+    protected void checkTapNotification(@NotNull Runnable showNotif,
+                                        int notifTextId,
+                                        int resultTextId) {
+        checkTapNotification(showNotif, notifTextId, stringRes(resultTextId));
+    }
+
+    protected void checkTapNotification(@NotNull Runnable showNotif,
+                                        int notifTextId,
+                                        @NotNull String... resultTexts) {
+        showNotif.run();
+        clickUiAuto_Notification(notifTextId);
+
+        boolean hasText = false;
+        for (String tx : resultTexts)
+            if (device.wait(Until.hasObject(By.textContains(tx)), waitTime())) {
+                hasText = true;
+                break;
+            }
+        assertTrue(hasText);
+    }
+
+    protected void clickUiAuto_Notification(int notifTextId) {
+        device.openNotification();
+//        assertTrue(device.wait(untilHasByTextContainsId(notifTextId), waitTime()));
+        UiObject2 notifObject = device.findObject(getByTextIdContains(notifTextId));
+        assertNotNull(notifObject);
+        notifObject.click();
     }
 }

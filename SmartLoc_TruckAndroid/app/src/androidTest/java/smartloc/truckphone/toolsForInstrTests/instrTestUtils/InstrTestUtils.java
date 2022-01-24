@@ -1,18 +1,12 @@
 package smartloc.truckphone.toolsForInstrTests.instrTestUtils;
 
 import android.app.ActivityManager;
-import android.app.NotificationManager;
 import android.app.UiAutomation;
 import android.content.Context;
 import android.location.Location;
 import android.location.LocationManager;
-import android.os.RemoteException;
 import android.os.SystemClock;
-import android.service.notification.StatusBarNotification;
-import android.view.View;
-import android.widget.NumberPicker;
 
-import org.hamcrest.Matcher;
 import org.jetbrains.annotations.NotNull;
 
 import java.io.BufferedReader;
@@ -21,25 +15,9 @@ import java.io.InputStreamReader;
 import java.lang.reflect.Field;
 import java.lang.reflect.Modifier;
 import java.util.Arrays;
-import java.util.LinkedList;
-import java.util.List;
-import java.util.Objects;
 
 import androidx.annotation.Nullable;
-import androidx.test.espresso.UiController;
-import androidx.test.espresso.ViewAction;
-import androidx.test.espresso.ViewAssertion;
-import androidx.test.espresso.ViewInteraction;
-import androidx.test.espresso.matcher.ViewMatchers;
 import androidx.test.platform.app.InstrumentationRegistry;
-import androidx.test.uiautomator.By;
-import androidx.test.uiautomator.UiDevice;
-import androidx.test.uiautomator.UiObject;
-import androidx.test.uiautomator.UiObject2;
-import androidx.test.uiautomator.UiObjectNotFoundException;
-import androidx.test.uiautomator.UiSelector;
-import androidx.test.uiautomator.Until;
-import smartloc.truckphone.R;
 import smartloc.truckphone.exceptions.EProdException;
 import smartloc.truckphone.exceptions.MException;
 import smartloc.truckphone.globals.components.model.ProblemArr;
@@ -51,25 +29,7 @@ import smartloc.truckphone.testTools.MyLog;
 import smartloc.truckphone.test_helpers.waiting_counters.WaitingThread;
 import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestConfig;
 
-import static androidx.core.content.ContextCompat.getSystemService;
-import static androidx.test.espresso.Espresso.onData;
-import static androidx.test.espresso.Espresso.onView;
-import static androidx.test.espresso.action.ViewActions.click;
-import static androidx.test.espresso.assertion.ViewAssertions.doesNotExist;
-import static androidx.test.espresso.assertion.ViewAssertions.matches;
-import static androidx.test.espresso.matcher.RootMatchers.isPlatformPopup;
-import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
-import static androidx.test.espresso.matcher.ViewMatchers.withId;
-import static androidx.test.espresso.matcher.ViewMatchers.withSpinnerText;
-import static androidx.test.espresso.matcher.ViewMatchers.withText;
-import static org.hamcrest.Matchers.allOf;
-import static org.hamcrest.Matchers.containsString;
-import static org.hamcrest.Matchers.instanceOf;
-import static org.hamcrest.Matchers.is;
-import static org.hamcrest.Matchers.not;
-import static org.junit.Assert.assertTrue;
 import static smartloc.truckphone.globals.utils.UtilStatic.minVersion_JELLY_BEAN;
-import static smartloc.truckphone.globals.utils.UtilStatic.minVersion_M;
 
 
 /**
@@ -81,13 +41,13 @@ import static smartloc.truckphone.globals.utils.UtilStatic.minVersion_M;
  */
 public class InstrTestUtils {
 
-
     private static final String TAG = "InstrTestUtils";
 
     public static final String PACKAGE_NAME = "smartloc.truckphone";
     public static final String APP_NAME = "SmartLoc";
     public static final int LAUNCH_TIMEOUT = 2000;
     public static final String PREFERENCES_NAME = "smartloc.truckphone.storage.test";
+
 
     public static void disableAnimationsOnEmulator() {
         //source:
@@ -113,57 +73,8 @@ public class InstrTestUtils {
         InstrumentationRegistry.getInstrumentation().runOnMainSync(runnable);
     }
 
-
-    /**
-     * CLICK VIEW
-     */
-    public static void clickEspresso_TextId(int textId) {
-//        viewWithTextId(textId).check(isShowing());
-        viewWithTextId(textId).perform(click());
-    }
-
-    public static void clickEspresso_Text(@NotNull String... texts) {
-//        viewWithText_checkedIsShowing(text).check(isShowing());
-        viewWithText_checkedIsShowing(texts).perform(click());
-    }
-
-    public static void clickEspresso_ViewId(int viewId) {
-//        viewWithId(viewId).check(isShowing());
-        viewWithId(viewId).perform(click());
-    }
-
-    public static void clickEspresso_Problem(@NotNull EProblem problem) {
-//        viewWithProblem(problem).check(isShowing());
-        viewWithProblem(problem).perform(click());
-    }
-
-
-    /**
-     * WARNING: This <tt>ViewAction</tt> does NOT fire value change listeners
-     * <br>source:
-     * https://stackoverflow.com/questions/24074495/automating-number-picker-in-android-using-espresso
-     * <br><br>
-     * If you need value-change listeners to fire use alternative explained here:
-     * <br>https://spin.atomicobject.com/2017/10/10/android-numberpicker-espresso/
-     */
-    public static ViewAction setNumber(final int num) {
-        return new ViewAction() {
-            @Override
-            public void perform(UiController uiController, View view) {
-                NumberPicker np = (NumberPicker) view;
-                np.setValue(num);
-            }
-
-            @Override
-            public String getDescription() {
-                return "Set the passed number into the NumberPicker";
-            }
-
-            @Override
-            public Matcher<View> getConstraints() {
-                return ViewMatchers.isAssignableFrom(NumberPicker.class);
-            }
-        };
+    public static int waitTime() {
+        return (Util.isEmulator() ? 4 : 1) * LAUNCH_TIMEOUT;
     }
 
     public static ProblemArr makeProblemArr(@Nullable EProblem... problems) {
@@ -171,158 +82,6 @@ public class InstrTestUtils {
         if (problems != null)
             problemArr.addAll(Arrays.asList(problems));
         return problemArr;
-    }
-
-    /**
-     * Method for finding application by its id in Recent Apps. Useful when simulating unexpected
-     * situation that causes activity go into background.
-     *
-     * @param device  test device instance
-     * @param appName id of the application that should be finded
-     * @return element found in Recent Apps
-     * @throws UiObjectNotFoundException
-     * @author Dominik Kreński
-     * @since 2019-02-22
-     */
-    public static UiObject2 findAppInRecentApps(UiDevice device, String appName) throws UiObjectNotFoundException {
-
-        // Get all instances of android.widget.FrameLayout
-        List<UiObject2> frameLayouts = device.findObjects(By.clazz("android.widget.FrameLayout"));
-
-        // Select only elements that are clickable
-        List<UiObject2> clickableLayouts = new LinkedList<>();
-
-        for (UiObject2 object : frameLayouts) {
-            if (object.isClickable())
-                clickableLayouts.add(object);
-        }
-
-        UiObject2 app = null;
-
-        // Iterate over above collection to find element withSimple TextView containing text SmartLoc
-        for (UiObject2 object : clickableLayouts) {
-            if (object.findObject(By.text(appName)) != null) {
-                app = object;
-                break;
-            }
-        }
-
-        if (app == null)
-            throw new UiObjectNotFoundException("SmartLoc application not found");
-
-        return app;
-    }
-
-    /**
-     * Method for opening Permissions activity
-     *
-     * @param device test device instance
-     * @return App permissions activity
-     * @throws UiObjectNotFoundException
-     * @author Dominik Kreński
-     * @since 2019-02-22
-     */
-    public static UiObject openPermissions(UiDevice device) throws UiObjectNotFoundException {
-
-        UiObject perm = device.findObject(new UiSelector()
-                .resourceId("android:id/list")).getChild(new UiSelector().index(3));
-
-        if (perm == null)
-            throw new UiObjectNotFoundException("Application cannot be found in Recent Apps");
-
-        return perm;
-    }
-
-
-    /**
-     * Method that allows returning to the application from Recent Apps
-     *
-     * @param device test device instance
-     * @author Dominik Kreński
-     * @since 2019-02-22
-     */
-    public static void returnToApplicationFromRecent(UiDevice device) {
-        try {
-            device.pressRecentApps();
-            device.wait(Until.hasObject(By.res("com.android.systemui:id/recent_item")), waitTime());
-            findAppInRecentApps(device, APP_NAME).click();
-        } catch (RemoteException | UiObjectNotFoundException e) {
-            e.printStackTrace();
-        }
-    }
-
-    public static UiObject findButtonByResourceId(UiDevice device, String resourceId) throws UiObjectNotFoundException {
-        UiObject button = device.findObject(new UiSelector()
-                .resourceId(resourceId)
-                .className("android.widget.Button"));
-
-        if (button == null)
-            throw new UiObjectNotFoundException("Cannot find state_list_button_main withSimple given resource id");
-
-        return button;
-    }
-
-    public static int waitTime() {
-        return (Util.isEmulator() ? 4 : 1) * LAUNCH_TIMEOUT;
-    }
-
-    public static ViewInteraction viewWithId(int viewId) {
-        return onView(withId(viewId));
-    }
-
-    public static ViewInteraction viewWithText_checkedIsShowing(@NotNull String... textOptions) {
-        boolean found = false;
-        ViewInteraction viewInteraction = null;
-        for (String tx : textOptions) {
-            try {
-                viewInteraction = onView(withText(tx));
-                viewInteraction.check(isShowing());
-                found = true;
-            } catch (Exception e) {
-                // no op
-            }
-        }
-        assertTrue(found);
-        return viewInteraction;
-    }
-
-    public static boolean isNotifShowing(Integer notifId) {
-        assert notifId != null;
-
-        @NotNull Main main = Main.getMainContext();
-        assert main != null;
-
-        // TODO 9: INFO: solve isNotifShowing for lower build versions
-        if (!minVersion_M())
-            return true;
-
-//        NotificationManagerCompat notificationManager = (NotificationManagerCompat) getSystemService(main, NotificationManagerCompat.class);
-        NotificationManager notificationManager = (NotificationManager) getSystemService(main, NotificationManager.class);
-        StatusBarNotification[] notifications = notificationManager.getActiveNotifications();
-        for (StatusBarNotification notification : notifications)
-            if (notification.getId() == notifId)
-                return true;
-
-        return false;
-    }
-
-    public static void enablePhoneGps() {
-//        runAdbCommands("pm grant " + PACKAGE_NAME + " " + Manifest.permission.READ_SMS, null);
-//        runAdbCommands("settings put secure location_providers_allowed +gps,network", null);
-        adbExec("settings put secure location_providers_allowed +gps,network");
-    }
-
-    public static void permissionGrant(@NotNull String permission) {
-        adbExec("pm", "grant", PACKAGE_NAME, permission);
-    }
-
-    protected static void permissionRevoke(@NotNull String permission) {
-        adbExec("pm", "revoke", PACKAGE_NAME, permission);
-    }
-
-    public static void grantPermissions(@NotNull String... permissions) {
-        for (String permission : permissions)
-            permissionGrant(permission);
     }
 
     @NotNull
@@ -369,79 +128,13 @@ public class InstrTestUtils {
 
 
     /**
-     * DIALOG GOOGLE GPS START
+     * GET RESOURCES
      */
-    final static String[] GOOGLE_GPS_CANCEL_TEXTS = {"Thanks", "THANKS"};
-    final static String[] GOOGLE_GPS_OK_TEXTS = {"Ok", "OK"};
-
-    public static void assertGoogleGpsShow() {
-        viewWithText_checkedIsShowing(GOOGLE_GPS_CANCEL_TEXTS).check(isShowing());
-    }
-
-    public static void assertGoogleGpsNotShowing() {
-        checkEspresso_NotShowing_ByText(GOOGLE_GPS_CANCEL_TEXTS);
-    }
-
-    public static void clickGoogleGpsCancel() {
-        clickEspresso_checkNotShowing_ByTexts(GOOGLE_GPS_CANCEL_TEXTS);
-    }
-
-    public static void clickGoogleGpsOk() {
-        clickEspresso_checkNotShowing_ByTexts(GOOGLE_GPS_OK_TEXTS);
-    }
-
-    public static void assertTrackingStartShow() {
-        viewWithTextId(R.string.dialog_tracking_start_button_start_now).check(isShowing());
-    }
-
-    /**
-     * DIALOG START TRACKING
-     */
-    public static void assertTrackingStartNotShowing() {
-//        checkEspresso_NotShowing_ByTextId(R.string.dialog_tracking_start_button_start_now);
-        viewWithId(R.id.dialog_tracking_start).check(doesNotExist());
-    }
-
-    public static void clickTrackingStartCancel() {
-        clickEspresso_checkNotShowing_ByTextIds(R.string.dialog_button_cancel);
-    }
-
-    public static void clickTrackingStartNow() {
-        clickEspresso_checkNotShowing_ByTextIds(R.string.dialog_tracking_start_button_start_now);
-    }
-
-    public static void clickTrackingStartDelayed() {
-        clickEspresso_checkNotShowing_ByTextIds(R.string.dialog_tracking_start_button_start_delayed);
-    }
-
-
-    /**
-     * MAIN ACTIVITY TRACKING BUTTON
-     */
-    public static void assertTrackingButtonColorOk() {
-        assertTrackingButtonColor(R.color.background_button_main_ok);
-    }
-
-    public static void assertTrackingButtonColorWarning() {
-        assertTrackingButtonColor(R.color.background_button_main_warning);
-    }
-
-    public static void assertTrackingButtonColorAlarm() {
-        assertTrackingButtonColor(R.color.background_button_main_alarm);
-    }
-
-    private static void assertTrackingButtonColor(int colorId) {
-        viewWithId(R.id.button_tracking)
-                .check(matches(ColorMatcherBackground.matchesBackgroundColor(colorId)));
-    }
-
-    /**
-     * VIEW FINDING
-     */
+    // =============================================================================================
     public enum ProblemTextType {DIALOG, PROBLEM_LIST, NOTIF}
 
     @NotNull
-    private static String problemText(@NotNull EProblem problem, @NotNull ProblemTextType problemTextType) {
+    private static String getProblemText(@NotNull EProblem problem, @NotNull ProblemTextType problemTextType) {
         switch (problemTextType) {
             case DIALOG:
                 return stringRes(problem.dialogTxt);
@@ -457,112 +150,6 @@ public class InstrTestUtils {
     private static String stringRes(int dialogTxt) {
         return Main.getMainContext().getString(dialogTxt);
 //        return Main.getMainContext().getString(Objects.requireNonNull(dialogTxt));
-    }
-
-    public static ViewInteraction viewWithTextId(int stringId) {
-        return onView(withText(stringId));
-    }
-
-    public static ViewInteraction viewWithProblem(@NotNull EProblem problem) {
-        return viewWithTextId(Objects.requireNonNull(problem.problemListTxt));
-    }
-
-    @NotNull
-    public static ViewAssertion isShowing() {
-        return matches(isDisplayed());
-    }
-
-    @NotNull
-    public static ViewAssertion isNotShowing() {
-        return matches(not(isDisplayed()));
-    }
-
-    /**
-     * Make sure it works !
-     */
-    public static void checkEspresso_NotShowing_ByText(@NotNull String... texts) {
-        assert texts.length > 0;
-        for (String text : texts) {
-            final ViewInteraction viewInteraction = viewWithText_checkedIsShowing(text);
-            try {
-                viewInteraction.check(doesNotExist());
-            } catch (Exception e) {
-                viewInteraction.check(isNotShowing());
-            }
-        }
-    }
-
-    /**
-     * Make sure it works !
-     */
-    public static void checkEspresso_NotShowing_ByTextId(int textId) {
-        ViewInteraction viewInteraction = viewWithTextId(textId);
-        try {
-            viewInteraction.check(doesNotExist());
-        } catch (Exception e) {
-            viewInteraction.check(isNotShowing());
-        }
-    }
-
-    /**
-     * Make sure it works !
-     */
-    public static void checkEspresso_NotShowing_ById(int viewId) {
-        ViewInteraction viewInteraction = viewWithId(viewId);
-        try {
-            viewInteraction.check(doesNotExist());
-        } catch (Exception e) {
-            viewInteraction.check(isNotShowing());
-        }
-    }
-
-    public static void clickEspresso_checkNotShowing_ByTexts(@NotNull String... texts) {
-        assert texts.length > 0;
-        boolean found = false;
-        for (String text : texts) {
-            final ViewInteraction viewInteraction = viewWithText_checkedIsShowing(texts);
-            try {
-                viewInteraction.perform(click());
-                checkEspresso_NotShowing_ByText(text);
-                found = true;
-            } catch (Exception e) {
-                // no op
-            }
-        }
-        assertTrue(found);
-    }
-
-    public static void clickEspresso_checkNotShowing_ByTextIds(int... textIds) {
-        assert textIds.length > 0;
-        boolean found = false;
-        for (int id : textIds) {
-            final ViewInteraction viewInteraction = viewWithTextId(id);
-            try {
-                viewInteraction.check(isShowing());
-                viewInteraction.perform(click());
-                checkEspresso_NotShowing_ByTextId(id);
-                found = true;
-                break;
-            } catch (Exception e) {
-                // no op
-            }
-        }
-        assertTrue(found);
-    }
-
-    public static void selectSpinnerInDialog(int spinnerId, String selectText) {
-        viewWithId(spinnerId).perform(click());
-        onData(allOf(is(instanceOf(String.class)), is(selectText)))
-                .inRoot(isPlatformPopup())
-                .perform(click());
-        onView(withId(spinnerId)).check(matches(withSpinnerText(containsString(selectText))));
-    }
-
-    public static void selectSpinnerInActv(int spinnerId, String selectText) {
-        viewWithId(spinnerId).perform(click());
-        onData(allOf(is(instanceOf(String.class)), is(selectText)))
-                .perform(click());
-        onView(withId(spinnerId)).check(matches(withSpinnerText(containsString(selectText))));
     }
 
 
@@ -615,19 +202,38 @@ public class InstrTestUtils {
         adbExec(new String[]{command});
     }
 
+    public static void adbEnablePhoneGps() {
+//        runAdbCommands("pm grant " + PACKAGE_NAME + " " + Manifest.permission.READ_SMS, null);
+//        runAdbCommands("settings put secure location_providers_allowed +gps,network", null);
+        adbExec("settings put secure location_providers_allowed +gps,network");
+    }
+
+    public static void adbPermissionGrant(@NotNull String permission) {
+        adbExec("pm", "grant", PACKAGE_NAME, permission);
+    }
+
+    public static void adbPermissionRevoke(@NotNull String permission) {
+        adbExec("pm", "revoke", PACKAGE_NAME, permission);
+    }
+
+    public static void adbGrantPermissions(@NotNull String... permissions) {
+        for (String permission : permissions)
+            adbPermissionGrant(permission);
+    }
+
 
     /**
      * KILL THE APP FOR TESTS
      */
     // =============================================================================================
-    public static void killApp() {
+    public static void adbKillApp() {
         // approach 1.
         // this does not work - checked from terminal, app persists
 //        killProcessWithActivityManager(PACKAGE_NAME);
 
         // approach 2.
-//        permissionRevoke(Manifest.permission.ACCESS_FINE_LOCATION);
-//        permissionGrant(Manifest.permission.ACCESS_FINE_LOCATION);
+//        adbPermissionRevoke(Manifest.permission.ACCESS_FINE_LOCATION);
+//        adbPermissionGrant(Manifest.permission.ACCESS_FINE_LOCATION);
 
         // approach 3.
         killProcessWithADB(PACKAGE_NAME);
@@ -837,16 +443,17 @@ public class InstrTestUtils {
     /**
      * PREPARE TASK_RUNNER TASKS
      */
+    // =============================================================================================
     public static void prepTask(@NotNull InstrTestConfig fConfig, boolean active, @org.jetbrains.annotations.Nullable Integer nReps, long timeNextRun, LoopTask task) {
         prepTaskWithInterval(fConfig, active, nReps, timeNextRun, task.getInterval(), task);
     }
 
     public static void prepTaskWithInterval(@NotNull InstrTestConfig fConfig, boolean active, @org.jetbrains.annotations.Nullable Integer nReps, long timeNextRun, long interval, LoopTask task) {
         if (interval < fConfig.DELAY_INSTANT_RUN_ONCE)
-            throw MException.get(EProdException.BAD_TASK_INTERVAL_TOO_SHORT, "(task: " + task.id + ", interval: " + interval + ", delayInstant: " + fConfig.DELAY_INSTANT_RUN_ONCE + ")", "InstrTestUtils");
+            throw MException.get(EProdException.BAD_TASK_INTERVAL_TOO_SHORT, "(task: " + task.id + ", interval: " + interval + ", delayInstant: " + fConfig.DELAY_INSTANT_RUN_ONCE + ")", "InstrTestUtils_OLD");
 
         if (task.nextRunSetter != null && interval != task.successInterval)
-            throw MException.get(EInstrTestException.BAD_TASK_INTERVAL_FOR_SUCCESS, "(task: " + task.id + ", interval: " + interval + ", successInterval: " + task.successInterval + ")", "InstrTestUtils");
+            throw MException.get(EInstrTestException.BAD_TASK_INTERVAL_FOR_SUCCESS, "(task: " + task.id + ", interval: " + interval + ", successInterval: " + task.successInterval + ")", "InstrTestUtils_OLD");
 
         task.setActive(active);
         task.setNReps(nReps);
@@ -860,10 +467,10 @@ public class InstrTestUtils {
 
     public static void prepTaskWithInterval(@NotNull InstrTestConfig fConfig, boolean active, long timeNextRun, long interval, LoopTask task) {
         if (interval < fConfig.DELAY_INSTANT_RUN_ONCE)
-            throw MException.get(EProdException.BAD_TASK_INTERVAL_TOO_SHORT, "(task: " + task.id + ", interval: " + interval + ", delayInstant: " + fConfig.DELAY_INSTANT_RUN_ONCE + ")", "InstrTestUtils");
+            throw MException.get(EProdException.BAD_TASK_INTERVAL_TOO_SHORT, "(task: " + task.id + ", interval: " + interval + ", delayInstant: " + fConfig.DELAY_INSTANT_RUN_ONCE + ")", "InstrTestUtils_OLD");
 
         if (task.nextRunSetter != null && interval != task.successInterval)
-            throw MException.get(EInstrTestException.BAD_TASK_INTERVAL_FOR_SUCCESS, "(task: " + task.id + ", interval: " + interval + ", successInterval: " + task.successInterval + ")", "InstrTestUtils");
+            throw MException.get(EInstrTestException.BAD_TASK_INTERVAL_FOR_SUCCESS, "(task: " + task.id + ", interval: " + interval + ", successInterval: " + task.successInterval + ")", "InstrTestUtils_OLD");
 
         task.setActive(active);
         task.setTimeNextRun(timeNextRun);
@@ -874,14 +481,12 @@ public class InstrTestUtils {
         task.setInterval(task.successInterval);
     }
 
+
+    /**
+     * LOGGING
+     */
+    // =============================================================================================
     public static void printCaseSeparator(int caseNo) {
         System.out.println("\n\n\t== case " + caseNo + " ==============================\n");
     }
-
-    // METHOD_THEN_UI - UI elements influenced
-    // - Google dialog turn-on-GPS
-    // - dialog fix-tracking-problems
-    // - UI tracking button color (GREEN, YELLOW, RED)
-    // - notification show-cancel
-    private enum EDialogAction {IS_SHOWING, NOT_SHOWING, CLICK_OK, CLICK_CANCEL}
 }

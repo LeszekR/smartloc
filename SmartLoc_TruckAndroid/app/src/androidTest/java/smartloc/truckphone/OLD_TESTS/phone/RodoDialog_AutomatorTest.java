@@ -2,7 +2,6 @@ package smartloc.truckphone.OLD_TESTS.phone;
 
 import android.Manifest;
 import android.content.Context;
-import android.content.Intent;
 import android.content.SharedPreferences;
 
 import org.junit.Before;
@@ -23,7 +22,7 @@ import androidx.test.uiautomator.UiObject2;
 import androidx.test.uiautomator.UiObjectNotFoundException;
 import androidx.test.uiautomator.UiSelector;
 import androidx.test.uiautomator.Until;
-import smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils;
+import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestSuperclasses.InstrTestBaseUiAuto;
 
 import static androidx.test.platform.app.InstrumentationRegistry.getInstrumentation;
 import static org.hamcrest.Matchers.hasSize;
@@ -45,7 +44,7 @@ import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUti
 @SdkSuppress(minSdkVersion = 18)
 @Ignore("Restore or remove when app is fully implemented and MainLoop works")
 // TODO 9: TEST: fix, restore or remove OLD TEST
-public class RodoDialog_AutomatorTest {
+public class RodoDialog_AutomatorTest extends InstrTestBaseUiAuto {
 
     private static final String PHONE_NUMBER = "536171969";
 
@@ -72,25 +71,25 @@ public class RodoDialog_AutomatorTest {
 
         preferences.edit().putBoolean("firstRun", true).apply();
         preferences.edit().putBoolean("rodoAgreement", false).apply();
-
-        // Initialize UiDevice instance
-        device = UiDevice.getInstance(getInstrumentation());
-
-        // Start application from Home screen
-        device.pressHome();
-
-        // Wait for the launcher
-        final String launcherPackage = device.getLauncherPackageName();
-        device.wait(Until.hasObject(By.pkg(launcherPackage).depth(0)), waitTime());
-
-        // Launch the application
-        Context context = getInstrumentation().getContext();
-        Intent intent = context.getPackageManager().getLaunchIntentForPackage(PACKAGE_NAME)
-                .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK);
-        context.startActivity(intent);
-
-        // Wait for activity to appear
-        device.wait(Until.hasObject(By.pkg(PACKAGE_NAME).depth(0)), waitTime());
+//
+//        // Initialize UiDevice instance
+//        device = UiDevice.getInstance(getInstrumentation());
+//
+//        // Start application from Home screen
+//        device.pressHome();
+//
+//        // Wait for the launcher
+//        final String launcherPackage = device.getLauncherPackageName();
+//        device.wait(Until.hasObject(By.pkg(launcherPackage).depth(0)), waitTime());
+//
+//        // Launch the application
+//        Context context = getInstrumentation().getContext();
+//        Intent intent = context.getPackageManager().getLaunchIntentForPackage(PACKAGE_NAME)
+//                .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK);
+//        context.startActivity(intent);
+//
+//        // Wait for activity to appear
+//        device.wait(Until.hasObject(By.pkg(PACKAGE_NAME).depth(0)), waitTime());
 
         // Find and click RODO next state_list_button_main
         try {
@@ -131,7 +130,7 @@ public class RodoDialog_AutomatorTest {
         device.pressHome();
 
         // return to the app
-        InstrTestUtils.returnToApplicationFromRecent(device);
+        returnToApplicationFromRecent(device);
         device.wait(Until.hasObject(By.res(PACKAGE_NAME)), waitTime());
 
         // Check if there is only one instance of RodoNotificationDialog class

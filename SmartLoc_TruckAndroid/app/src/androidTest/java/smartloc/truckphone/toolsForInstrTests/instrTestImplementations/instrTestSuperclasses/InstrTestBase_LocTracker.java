@@ -28,7 +28,7 @@ import static org.junit.Assert.assertNotEquals;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.reset;
 import static org.mockito.Mockito.spy;
-import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.enablePhoneGps;
+import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.adbEnablePhoneGps;
 import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.prepTask;
 
 
@@ -117,7 +117,7 @@ public class InstrTestBase_LocTracker extends InstrTestBase {
         acLocation.getAllValues();
 
         // prepare
-        enablePhoneGps();
+        adbEnablePhoneGps();
 
         // simpler but not explored:
         // https://stackoverflow.com/questions/57557046/how-to-send-mock-location-coordinates-when-androidtest-is-running

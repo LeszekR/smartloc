@@ -1,5 +1,6 @@
 package smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestSuperclasses;
 
+import android.Manifest;
 import android.content.Intent;
 
 import org.jetbrains.annotations.NotNull;
@@ -12,6 +13,8 @@ import smartloc.truckphone.globals.components.activityComponents.BaseActivity;
 import smartloc.truckphone.globals.components.model.ProblemArr;
 import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.truckphone.main.view.ActvMain;
+import smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils;
+import smartloc.truckphone.toolsForInstrTests.instrTestUtils.SwitchState;
 
 import static androidx.test.espresso.assertion.ViewAssertions.doesNotExist;
 import static org.junit.Assert.assertEquals;
@@ -20,7 +23,6 @@ import static org.mockito.ArgumentMatchers.anyBoolean;
 import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.ArgumentMatchers.nullable;
-import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.reset;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
@@ -31,22 +33,9 @@ import static smartloc.truckphone.info.infoForServer.EEventReport.TRACKING_OFF;
 import static smartloc.truckphone.info.infoForServer.EEventReport.TRACKING_ON;
 import static smartloc.truckphone.main.controller.main.mainLoop.EMainTask.AUTOSTART_TRACKING;
 import static smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils.justBlockAndWait;
-import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.assertTrackingButtonColorAlarm;
-import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.assertTrackingButtonColorOk;
-import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.assertTrackingButtonColorWarning;
-import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.checkEspresso_NotShowing_ByText;
-import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.checkEspresso_NotShowing_ByTextId;
-import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.clickEspresso_Problem;
-import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.clickEspresso_Text;
-import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.clickEspresso_TextId;
-import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.clickEspresso_ViewId;
-import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.isShowing;
 import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.makeProblemArr;
-import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.viewWithId;
-import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.viewWithTextId;
-import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.viewWithText_checkedIsShowing;
 
-public class InstrTestBase_LocActivator extends InstrTestBase {
+public class InstrTestBase_LocActivator extends InstrTestBaseUiAuto {
 
     // DO IT IN ESPRESSO - but then you must
     // - mock gps-on / off
@@ -125,24 +114,36 @@ public class InstrTestBase_LocActivator extends InstrTestBase {
 
         mainLoopSpy.stop();
         locTrackerSpy.stop();
+        appStateSpy.killProblemsAllExceptLeaveReal(
+                EProblem.TRACKING_OFF, EProblem.GPS_OFF, EProblem.PERMISSION_LOC_OFF);
+        locationManager.useRealLocationManager(mainSpy);
 
-        appStateSpy.killProblemsAllExceptLeaveReal(EProblem.TRACKING_OFF);
 
         // TRACKING
         locStorage.setTrackingEnabled(withState.trackingOn);
-        assertEquals(withState.trackingOn, appStateSpy.isTrackingOn());
 
         // GPS
-        if (!withState.gpsOn) appStateSpy.makeProblem(EProblem.GPS_OFF);
+//        if (!withState.gpsOn) {
+//            appStateSpy.makeProblem(EProblem.GPS_OFF);
+
+        if (withState.gpsOn)
+            gpsSwitch(device, mainSpy, SwitchState.ON);
+        else
+            gpsSwitch(device, mainSpy, SwitchState.OFF);
 
         // OTHER PROBLEMS OF LOCATING
         if (!withState.locAvailableOtherwise)
-            appStateSpy.prepProblemsLeaveOthers(makeProblemArr(EProblem.PERMISSION_LOC_OFF));
+            InstrTestUtils.adbPermissionRevoke(Manifest.permission.ACCESS_FINE_LOCATION);
 
         // APP VISIBILITY
-        if (!withState.appVisible) doReturn(false).when(appStateSpy).isAppVisible();
+        if (withState.appVisible)
+            launchApp();
+        else
+            device.pressHome();
+//        if (!withState.appVisible) doReturn(false).when(appStateSpy).isAppVisible();
 
 
+        // Show the new state in UI
         infoSpy.trackingAskUpdateStatusNoDialog(null);
 
 
@@ -170,11 +171,12 @@ public class InstrTestBase_LocActivator extends InstrTestBase {
         assertEquals(withState.appVisible, appStateSpy.isAppVisible());
 
 
+        // START THE APP
         // .....................................................................
         mainLoopSpy.startTaskLoop(null);
         locTrackerSpy.startTaskLoop(null);
 
-        // wait for loops start before resetting them
+        // wait for both loops to start before resetting them
         final int delayInstant = (int) config.DELAY_INSTANT_RUN_ONCE;
         justBlockAndWait(delayInstant * 2, delayInstant);
 
@@ -183,7 +185,6 @@ public class InstrTestBase_LocActivator extends InstrTestBase {
         nLocTrackerStart = nLocTrackerStop = 0;
         nMainLoopTrackAutoActivation_Enable = nMainLoopTrackAutoActivation_Disable = 0;
         nScheduleEventReport_TRACKING_ON = nScheduleEventReport_TRACKING_OFF = 0;
-
     }
 
 
@@ -227,7 +228,7 @@ public class InstrTestBase_LocActivator extends InstrTestBase {
 
     protected void clickGoogleGpsOn_Cancel() {
         assertGoogleGpsOnDialog_Showing();
-        clickEspresso_Text("Thanks", "THANKS");
+        clickEspresso_Text("thanks", "THANKS");
     }
 
 
@@ -321,7 +322,7 @@ public class InstrTestBase_LocActivator extends InstrTestBase {
         verify(dialogsSpy, times(assertDialogs.reminders_ShownTimes)).askReminders();
     }
 
-    
+
     // NOTIFICATIONS
     @Builder
     public static class AssertNotifications {
@@ -621,4 +622,4 @@ public class InstrTestBase_LocActivator extends InstrTestBase {
     }
 
     protected enum EColorTrackingButton {GREEN, YELLOW, RED}
-}
+ }

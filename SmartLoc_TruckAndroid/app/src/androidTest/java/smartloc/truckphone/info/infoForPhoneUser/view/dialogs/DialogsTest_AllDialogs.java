@@ -68,16 +68,8 @@ import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EPro
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.TRACKING_OFF;
 import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.ColorMatcherBackground.matchesBackgroundColor;
 import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.ColorMatcherText.withTextColor;
-import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.isNotifShowing;
-import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.isShowing;
 import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.mainThread;
 import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.makeProblemArr;
-import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.selectSpinnerInDialog;
-import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.setNumber;
-import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.viewWithId;
-import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.viewWithProblem;
-import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.viewWithText_checkedIsShowing;
-import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.viewWithTextId;
 
 public class DialogsTest_AllDialogs extends InstrTestBase {
 
@@ -887,7 +879,8 @@ public class DialogsTest_AllDialogs extends InstrTestBase {
         };
         waitingThread.start();
         WaitingUtils.joinWaitingThread(waitingThread);
-        Drawable notAnimatedDrawable = ContextCompat.getDrawable(activityTestRule.getActivity(), R.drawable.main_but_exit);
+        Drawable notAnimatedDrawable = ContextCompat.getDrawable(visibilityChecker.getActivity(), R.drawable.main_but_exit);
+//        Drawable notAnimatedDrawable = ContextCompat.getDrawable(activityTestRule.getActivity(), R.drawable.main_but_exit);
         dialog.getProgressPassword().setIndeterminateDrawable(notAnimatedDrawable);
     }
 }

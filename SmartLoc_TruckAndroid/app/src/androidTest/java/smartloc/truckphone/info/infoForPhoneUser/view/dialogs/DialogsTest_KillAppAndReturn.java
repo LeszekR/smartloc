@@ -8,10 +8,7 @@ import smartloc.truckphone.exceptions.MException;
 import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestSuperclasses.InstrTestBaseUiAuto_AppLaunched;
 import smartloc.truckphone.toolsForInstrTests.instrTestUtils.EInstrTestException;
 
-import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.isShowing;
-import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.killApp;
-import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.returnToApplicationFromRecent;
-import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.viewWithTextId;
+import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.adbKillApp;
 
 @Ignore("Can't kill app in mid-test - test framework crashes then")
 public class DialogsTest_KillAppAndReturn extends InstrTestBaseUiAuto_AppLaunched {
@@ -27,7 +24,7 @@ public class DialogsTest_KillAppAndReturn extends InstrTestBaseUiAuto_AppLaunche
     public void withAnyDialogOnTop__whenAppBackKilledReturns__showsLastDialog() {
         viewWithTextId(R.string.button_main_all_orders).check(isShowing());
         device.pressHome();
-        killApp();
+        adbKillApp();
         returnToApplicationFromRecent(device);
         viewWithTextId(R.string.button_main_all_orders).check(isShowing());
     }
