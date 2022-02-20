@@ -71,8 +71,7 @@ public class UnitTestBase_LocTracker {
                 locReceiverSpy,
                 positionFactorySpy,
                 schedulerMailboxMock,
-                waitingRoomMock,
-                infoMock
+                waitingRoomMock
         );
 
         locTrackerSpy = spy(testLocTracker);

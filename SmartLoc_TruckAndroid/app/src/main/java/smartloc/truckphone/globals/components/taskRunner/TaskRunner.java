@@ -825,7 +825,6 @@ public abstract class TaskRunner<T> {
      * INTERNAL TOOLS
      */
     // =============================================================================================
-
     /**
      * Use this method in {@link TaskRunner#createTasks()} to retrieve the one
      * {@link ILoopTaskSuccessChecker} which has to be set as {@link LoopTask#nextRunSetter} in given
@@ -864,6 +863,7 @@ public abstract class TaskRunner<T> {
 
         throw MException.get(EProdException.LOOP_TASK_NOT_FOUND, "id: " + id.name(), TAG);
     }
+
 
     /**
      * Private clock of the task-runner - unifies time reads for all its purposes.

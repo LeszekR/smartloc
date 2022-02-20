@@ -20,11 +20,13 @@ import smartloc.truckphone.main.controller.main.AppState;
 import smartloc.truckphone.main.model.MainStorage;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.Sender;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerPositionedWaitingRoom;
+import smartloc.truckphone.test_helpers.waiting_counters.WaitingLock;
 
 import static smartloc.truckphone.main.controller.main.mainLoop.EMainTask.RELEASE_PACKETS_ON_RESTORED_LOCATION;
 import static smartloc.truckphone.main.controller.main.mainLoop.EMainTask.REMINDERS;
 import static smartloc.truckphone.main.controller.main.mainLoop.EMainTask.REMINDERS_NOTIFICATION;
 import static smartloc.truckphone.main.controller.main.mainLoop.EMainTask.SLOW_DOWN_TRACKING;
+import static smartloc.truckphone.test_helpers.waiting_counters.EWaiter.MainLoop_CHECK_REQUIREMENTS;
 
 
 @Singleton
@@ -305,6 +307,8 @@ public class MainLoop extends TaskRunner<Void> {
         // reminded about them and get buttons to fix them
         info.trackingAskUpdateStatusNoDialog(trackProblems);
 
+        WaitingLock.unlock(TAG, "checkRequirements_DONE", MainLoop_CHECK_REQUIREMENTS);
+
         // TODO 1:
         //  przestawić rodo na koniec sprawdzania - żeby można było wysłac na serwer odmowę rodo
         //  wymagania
@@ -410,7 +414,7 @@ public class MainLoop extends TaskRunner<Void> {
     // 1. trackProblems MUST be checked just prior to running this task - it is done by task CHECK_TRACKING
     // 2. LocTracker will not start if current problems make it impossible
     protected void tryStartTracking() {
-        locTracker.startTaskLoop(trackProblems);
+        locActivator.startLocTracker(trackProblems);
     }
 
     protected void autoStartTracking() {
@@ -456,8 +460,8 @@ public class MainLoop extends TaskRunner<Void> {
             // the task will be disabled when its successChecker - waitingRoom - says no more waiting packets
             locTracker.releasePacketsWaitingForLocation(trackProblems);
 
-            // if this is the last try then we do not wait any longer for fresh location
         else if (getTask(RELEASE_PACKETS_ON_RESTORED_LOCATION).getNReps() == 1)
+            // if this is the last try then we do not wait any longer for fresh location
             locTracker.releaseWaitingPacketsNow();
     }
 

@@ -10,6 +10,7 @@ import android.provider.Settings;
 import android.telephony.TelephonyManager;
 
 import org.jetbrains.annotations.NotNull;
+import org.junit.After;
 import org.junit.Before;
 
 import java.io.IOException;
@@ -30,6 +31,9 @@ import androidx.test.uiautomator.UiSelector;
 import androidx.test.uiautomator.Until;
 import smartloc.truckphone.R;
 import smartloc.truckphone.main.controller.main.Main;
+import smartloc.truckphone.test_helpers.waiting_counters.WaitingLock;
+import smartloc.truckphone.test_helpers.waiting_counters.WaitingThread;
+import smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils;
 import smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils;
 import smartloc.truckphone.toolsForInstrTests.instrTestUtils.SwitchState;
 
@@ -50,6 +54,8 @@ public class InstrTestBaseUiAuto extends InstrTestBase {
     protected UiDevice device;
     protected Context context;
 
+    protected WaitingThread waitingThread;
+
 
     @Before
     public void setUp() {
@@ -57,12 +63,19 @@ public class InstrTestBaseUiAuto extends InstrTestBase {
         context = ApplicationProvider.getApplicationContext();
 
         cancelAllNotifications();
+        WaitingLock.activate();
 
         // Initialize UiDevice instance
         device = UiDevice.getInstance(getInstrumentation());
         device.pressHome();
     }
 
+    @After
+    public void tearDown() {
+        // If exception was thrown by Espresso then here we may still have running WaitingThread
+        WaitingUtils.killThread(waitingThread);
+        WaitingLock.deactivate();
+    }
 
     /**
      * LAUNCH, HIDE, RESTORE THE APP
@@ -288,11 +301,11 @@ public class InstrTestBaseUiAuto extends InstrTestBase {
     }
 
     protected Boolean uiIsAppVisibleWait() {
-        return  uiIsAppVisible(waitTime());
+        return uiIsAppVisible(waitTime());
     }
 
     protected Boolean uiIsAppVisibleNow() {
-        return  uiIsAppVisible(20);
+        return uiIsAppVisible(20);
     }
 
     private Boolean uiIsAppVisible(long waitMs) {

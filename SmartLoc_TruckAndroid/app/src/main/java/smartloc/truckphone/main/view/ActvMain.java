@@ -60,7 +60,6 @@ public class ActvMain extends BaseActivity {
     protected void onCreate(Bundle savedInstanceState) {
         ((Main) getApplicationContext()).appGraph.inject(this);
         super.onCreate(savedInstanceState);
-        locActivator.setActvMain(this);
         addDebugButton();
     }
 

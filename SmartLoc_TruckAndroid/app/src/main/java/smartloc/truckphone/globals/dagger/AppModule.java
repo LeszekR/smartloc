@@ -180,8 +180,8 @@ public class AppModule {
             @NonNull LocTracker locTracker,
             @NonNull EventReport eventReport,
             @NonNull LocStorage locStorage,
-            @NonNull Info info) {
-        return new LocActivator(config, utilsTime, locTracker, eventReport, locStorage);
+            @NonNull GoogleGpsOnDialog googleGpsOnDialog) {
+        return new LocActivator(config, utilsTime, locTracker, eventReport, locStorage, googleGpsOnDialog);
     }
 
     @Singleton
@@ -230,8 +230,7 @@ public class AppModule {
             @NonNull LocReceiver locReceiver,
             @NonNull PositionFactory positionFactory,
             @NonNull SchedulerMailbox schedulerMailbox,
-            @NonNull SchedulerPositionedWaitingRoom waitingRoom,
-            @NonNull Info info) {
+            @NonNull SchedulerPositionedWaitingRoom waitingRoom) {
 
         return new LocTracker(
                 config, utilsTime, appState, locStorage, locReceiver,
@@ -250,7 +249,6 @@ public class AppModule {
     @Provides
     protected GoogleGpsOnDialog provideGoogleGpsOnDialog(@NonNull AppState appState,
                                                          @NotNull VisibilityChecker visibilityChecker) {
-
         return new GoogleGpsOnDialog(appState, visibilityChecker);
     }
 

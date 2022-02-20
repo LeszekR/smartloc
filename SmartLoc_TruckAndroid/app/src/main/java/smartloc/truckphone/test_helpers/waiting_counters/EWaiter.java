@@ -2,6 +2,8 @@ package smartloc.truckphone.test_helpers.waiting_counters;
 
 public enum EWaiter {
 
+    GoogleGps_CLICKED(false),
+    MainLoop_CHECK_REQUIREMENTS(false),
     Activity_RESUME(false),
     Activity_DESTROY(false),
     MainServiceLoc_START(false),

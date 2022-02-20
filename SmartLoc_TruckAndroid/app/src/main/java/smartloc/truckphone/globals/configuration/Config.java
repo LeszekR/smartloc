@@ -56,23 +56,23 @@ public class Config {
     // MAIN_TASK_RUNNER INTERVALS
     // ........................................................................
     public /*final*/ long INTERVAL_FAILED_TASK_COMMON = ONE_MINUTE;
-    public final long INTERVAL_CHECK_REQUIREMENTS_NORMAL = ONE_MINUTE;
-    public final long INTERVAL_CHECK_REQUIREMENTS_FAST = ONE_SECOND / 2;
-    public final long INTERVAL_SLOW_DOWN_CHECK_REQS = ONE_MINUTE * 2;
+    public /*final*/ long INTERVAL_CHECK_REQUIREMENTS_NORMAL = ONE_MINUTE;
+    public /*final*/ long INTERVAL_CHECK_REQUIREMENTS_FAST = ONE_SECOND / 2;
+    public /*final*/ long INTERVAL_SLOW_DOWN_CHECK_REQS = ONE_MINUTE * 2;
 
-    public final long INTERVAL_CHECK_SERVER = ONE_MINUTE;
-    public final long INTERVAL_CHECK_TRACKING = ONE_MINUTE;
-    public final long INTERVAL_AUTHENTICATION = ONE_SECOND * 5;
+    public /*final*/ long INTERVAL_CHECK_SERVER = ONE_MINUTE;
+    public /*final*/ long INTERVAL_CHECK_TRACKING = ONE_MINUTE;
+    public /*final*/ long INTERVAL_AUTHENTICATION = ONE_SECOND * 5;
 
-    public final long INTERVAL_TRY_SEND_NOW = ONE_MINUTE;
-    public final long INTERVAL_TRY_START_TRACKING = ONE_MINUTE;
-    public final long INTERVAL_AUTOSTART_TRACKING = ONE_MINUTE;
-    public final long INTERVAL_TRY_SEND_ROUTE_VIA_NETWORK = ONE_HOUR * 6;
-    public final long INTERVAL_CHECK_OLD_PACKETS = ONE_HOUR;
-    public final long INTERVAL_SEND_OLD_PACKETS_NOW = ONE_MINUTE * 10;
+    public /*final*/ long INTERVAL_TRY_SEND_NOW = ONE_MINUTE;
+    public /*final*/ long INTERVAL_TRY_START_TRACKING = ONE_MINUTE;
+    public /*final*/ long INTERVAL_AUTOSTART_TRACKING = ONE_MINUTE;
+    public /*final*/ long INTERVAL_TRY_SEND_ROUTE_VIA_NETWORK = ONE_HOUR * 6;
+    public /*final*/ long INTERVAL_CHECK_OLD_PACKETS = ONE_HOUR;
+    public /*final*/ long INTERVAL_SEND_OLD_PACKETS_NOW = ONE_MINUTE * 10;
 
-    public final long INTERVAL_REMINDER = ONE_HOUR;
-    public final long INTERVAL_DELETE_OLD_MSGS = ONE_HOUR;
+    public /*final*/ long INTERVAL_REMINDER = ONE_HOUR;
+    public /*final*/ long INTERVAL_DELETE_OLD_MSGS = ONE_HOUR;
 
     // TODO 9: properly define 19:00 hrs time for TIME_DEL_OLD_MSGS
     //public final LocalDateTime TIME_DEL_OLD_MSGS		= 19:00 hrs;
@@ -85,7 +85,7 @@ public class Config {
 
     // TRACKING
     // ........................................................................
-    public /*final*/ long MIN_INTERVAL_LOCATION_MANAGER = ONE_SECOND;                  // e.g. geofencing
+    public /*final*/ long MIN_INTERVAL_LOCATION_MANAGER = ONE_SECOND;           // e.g. geofencing
     public /*final*/ long INTERVAL_TRACKING_FAST = ONE_MINUTE;                  // e.g. geofencing
     public /*final*/ long INTERVAL_TRACKING_SLOW = ONE_MINUTE * 15;             // default - location save
     public /*final*/ long INTERVAL_RELEASE_PACKETS_WITH_LOCATION = ONE_SECOND;

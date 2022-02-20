@@ -11,6 +11,7 @@ import smartloc.truckphone.features.tracking.controller.LocActivator;
 import smartloc.truckphone.features.tracking.model.PositionFactory;
 import smartloc.truckphone.globals.components.taskRunner.LoopTask;
 import smartloc.truckphone.globals.utils.Util;
+import smartloc.truckphone.info.infoForPhoneUser.controller.GoogleGpsOnDialog;
 import smartloc.truckphone.main.controller.main.mainLoop.EMainTask;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.Sender;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerOutbox;
@@ -60,12 +61,14 @@ public class InstrTestBase_LocTracker extends InstrTestBase {
     protected ILocationManagerWrapper locationManagerSpy;
     protected InstrTestLocationManager instrTestLocationManagerSpy;
 
+    // TASKS
     protected LoopTask taskSavePositions;
     protected LoopTask taskReleasePackets;
     protected LoopTask taskMainReleaseOnTimeout;
     protected LoopTask taskMainReleaseOnRestored;
     protected LoopTask taskMainSlowDownTracking;
 
+    // TEST TIME AND REPS VARS
     protected int delayInstant, delayInstantLocManager;
     protected int intervalSavePosFast, intervalSavePosSlow, intervalReleasePack, intervalRestoreLocating;
     protected int timeoutReleasePack, timeoutRestoreLocating;
@@ -153,9 +156,10 @@ public class InstrTestBase_LocTracker extends InstrTestBase {
 
         locTrackerSpy = spy(new InstrTestLocTracker(
                 config, utilsTimeSpy, appStateSpy, locStorage, locReceiverSpy, positionFactory,
-                schedulerMailboxSpy, waitingRoomSpy, infoSpy));
+                schedulerMailboxSpy, waitingRoomSpy));
 
-        locActivatorSpy = new LocActivator(config, utilsTimeSpy, locTrackerSpy, eventReportSpy, locStorage);
+        GoogleGpsOnDialog googleGpsOnDialogMock = mock(GoogleGpsOnDialog.class);
+        locActivatorSpy = new LocActivator(config, utilsTimeSpy, locTrackerSpy, eventReportSpy, locStorage, googleGpsOnDialogMock);
 
         Util util = new Util(mainSpy);
         mainLoopEngineSpy = new InstrTestMainLoopEngine(config);

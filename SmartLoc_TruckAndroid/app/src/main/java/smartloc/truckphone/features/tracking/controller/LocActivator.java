@@ -11,11 +11,11 @@ import smartloc.truckphone.features.tracking.model.LocStorage;
 import smartloc.truckphone.globals.components.model.ProblemArr;
 import smartloc.truckphone.globals.configuration.Config;
 import smartloc.truckphone.globals.utils.UtilsTime;
+import smartloc.truckphone.info.infoForPhoneUser.controller.GoogleGpsOnDialog;
 import smartloc.truckphone.info.infoForServer.EEventReport;
 import smartloc.truckphone.info.infoForServer.EventReport;
 import smartloc.truckphone.main.controller.main.mainLoop.EMainTask;
 import smartloc.truckphone.main.controller.main.mainLoop.MainLoop;
-import smartloc.truckphone.main.view.ActvMain;
 
 /**
  * Starts and stops tracking locations and updates TrackingButton accordingly.
@@ -30,7 +30,6 @@ public class LocActivator {
     private final LocStorage locStorage;
 
     @Setter private MainLoop mainLoop;
-    @Setter private ActvMain actvMain;
 
 
     public LocActivator(
@@ -38,13 +37,16 @@ public class LocActivator {
             @NonNull UtilsTime utilsTime,
             @NonNull LocTracker locTracker,
             @NonNull EventReport eventReport,
-            @NonNull LocStorage locStorage) {
+            @NonNull LocStorage locStorage,
+            @NonNull GoogleGpsOnDialog googleGpsOnDialog) {
 
         this.config = config;
         this.utilsTime = utilsTime;
         this.locTracker = locTracker;
         this.eventReport = eventReport;
         this.locStorage = locStorage;
+
+        googleGpsOnDialog.setLocActivator(this);
     }
 
 
@@ -55,8 +57,12 @@ public class LocActivator {
 
     public void enableTracking(@Nullable ProblemArr problemsExceptTrackingOff) {
         locStorage.setTrackingEnabled(true);
-        locTracker.startTaskLoop(problemsExceptTrackingOff);
+        startLocTracker(problemsExceptTrackingOff);
         eventReport.sendEventPosition(EEventReport.TRACKING_ON);
+    }
+
+    public void startLocTracker(@Nullable ProblemArr problemsExceptTrackingOff) {
+        locTracker.startTaskLoop(problemsExceptTrackingOff);
     }
 
     /**
@@ -81,6 +87,7 @@ public class LocActivator {
 
         // Stop LocTracker before setting it disabled in LocStorage.
         // Here any packets waiting for position will be released with best obtainable location.
+        // One of them will be EventReport.TRACKING_OFF
         locTracker.stop();
 
         // Set tracking disabled ONLY after sendEventPosition() and stop() - otherwise LocTracker

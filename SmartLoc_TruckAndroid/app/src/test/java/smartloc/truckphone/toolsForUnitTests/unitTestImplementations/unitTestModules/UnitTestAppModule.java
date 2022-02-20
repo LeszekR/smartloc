@@ -173,8 +173,12 @@ public class UnitTestAppModule extends AppModule {
                                                @NonNull LocTracker locTracker,
                                                @NonNull EventReport eventReport,
                                                @NonNull LocStorage locStorage,
-                                               @NonNull Info info) {
-        return spy(new LocActivator(config, utilsTime, locTracker, eventReport, locStorage));
+                                               @NonNull GoogleGpsOnDialog googleGpsOnDialog) {
+
+        final LocActivator locActivatorSpy = spy(new LocActivator(config, utilsTime, locTracker, eventReport, locStorage, googleGpsOnDialog));
+        googleGpsOnDialog.setLocActivator(locActivatorSpy);
+
+        return locActivatorSpy;
     }
 
     @Override
@@ -265,12 +269,11 @@ public class UnitTestAppModule extends AppModule {
                                            @NonNull LocReceiver locReceiver,
                                            @NonNull PositionFactory positionFactory,
                                            @NonNull SchedulerMailbox schedulerMailbox,
-                                           @NonNull SchedulerPositionedWaitingRoom waitingRoom,
-                                           @NonNull Info info) {
+                                           @NonNull SchedulerPositionedWaitingRoom waitingRoom) {
 
         UnitTestLocTracker locTrackerSpy = spy(new UnitTestLocTracker(
                 config, utilsTime, appState, locStorage, locReceiver,
-                positionFactory, schedulerMailbox, waitingRoom, info));
+                positionFactory, schedulerMailbox, waitingRoom));
 
         ((UnitTestLocTracker) locTrackerSpy).reCreateSpyDependencies(locReceiver);
 

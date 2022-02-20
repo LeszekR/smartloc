@@ -20,6 +20,8 @@ import smartloc.truckphone.globals.components.taskRunner.TaskRunner;
 import smartloc.truckphone.globals.configuration.Config;
 import smartloc.truckphone.globals.utils.UtilsTime;
 import smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTracking;
+import smartloc.truckphone.info.infoForServer.EEventReport;
+import smartloc.truckphone.info.infoForServer.EventReport;
 import smartloc.truckphone.main.controller.main.AppState;
 import smartloc.truckphone.main.controller.main.mainLoop.EMainTask;
 import smartloc.truckphone.main.controller.main.mainLoop.MainLoop;
@@ -132,15 +134,23 @@ public class LocTracker extends TaskRunner<Location> {
         return appState.checkForTrackingNow();
     }
 
+    /**
+     * For code clarity - only call this method in {@link LocActivator#startLocTracker(ProblemArr)}.
+     * This way in case we decide to add any logic to this call (like sending {@link EventReport})
+     * it will be done in <tt>LocActivator</tt>, which already is responsible for scheduling
+     * {@link EEventReport#TRACKING_ON} and {@link EEventReport#TRACKING_OFF}.
+     * @param problems {@link ProblemArr} of problems preventing this <tt>TaskRunner</tt> from running
+     */
     @Override
     public /*final*/ void startTaskLoop(@Nullable ProblemArr problems) {
         if (problems == null)
             problems = checkProblems();
 
-        if (appState.isLocatingAvailable(problems))
-            super.startTaskLoop(problems);
+        if (appState.isLocatingAvailable(problems)) {
+            if (!locReceiver.isRunning())
+                super.startTaskLoop(problems);
 
-        else if (locStorage.getPacketsWaitingForPosition().size() > 0)
+        } else if (locStorage.getPacketsWaitingForPosition().size() > 0)
             releaseWaitingPacketsNow();
     }
 
@@ -153,7 +163,6 @@ public class LocTracker extends TaskRunner<Location> {
 
     /** TASK CALLBACKS */
     // ==============================================================================================
-
     /**
      * SAVE POSTION
      */
@@ -275,6 +284,7 @@ public class LocTracker extends TaskRunner<Location> {
      * <br>This is a safety-valve for cases when <tt>LocReceiver</tt>, who should call
      * {@link LocTracker#releaseWaitingPacketsTaskCallback()} fails to do so for any reason - possibly
      * because independent from us {@link LocationManager} fails to provide location.
+     *
      * @param problems
      */
     public void releasePacketsWaitingForLocation(@Nullable ProblemArr problems) {
@@ -285,17 +295,17 @@ public class LocTracker extends TaskRunner<Location> {
         if (!appState.isTrackingOn())
             releaseWaitingPacketsNow();
 
-        // Tracking is on, we can get fresh location. We:
-        // - activate task RELEASE_PACKETS_WAITING_FOR_POSITION
-        // - activate MainLoop.RELEASE_LOCATION_PACKETS_ON_TIMEOUT (in repeatReleaseIfTimeout)
-        //   It starts waiting 30s (or whatever is set in Config.INTERVAL_TIMEOUT_WAIT_FOR_LOCATION).
-        //   When this timeout expires and we did not get new location- we will run the task's
-        //   callback with null location (look above).
-        //   This is for cases when before location is provided (asynchronously, by LocReceiver)
-        //   it became blocked by some problem (like GPS switch-off or whatever). This way
-        //   we guarantee MainLoop will repeat call to releasePacketsWaitingForLocation after timeout.
-        //   If location comes before timeout then MainLoop.RELEASE_LOCATION_PACKETS_ON_TIMEOUT
-        //   will be turned off in repeatReleaseIfTimeout(false) - see the following code.
+            // Tracking is on, we can get fresh location. We:
+            // - activate task RELEASE_PACKETS_WAITING_FOR_POSITION
+            // - activate MainLoop.RELEASE_LOCATION_PACKETS_ON_TIMEOUT (in repeatReleaseIfTimeout)
+            //   It starts waiting 30s (or whatever is set in Config.INTERVAL_TIMEOUT_WAIT_FOR_LOCATION).
+            //   When this timeout expires and we did not get new location- we will run the task's
+            //   callback with null location (look above).
+            //   This is for cases when before location is provided (asynchronously, by LocReceiver)
+            //   it became blocked by some problem (like GPS switch-off or whatever). This way
+            //   we guarantee MainLoop will repeat call to releasePacketsWaitingForLocation after timeout.
+            //   If location comes before timeout then MainLoop.RELEASE_LOCATION_PACKETS_ON_TIMEOUT
+            //   will be turned off in repeatReleaseIfTimeout(false) - see the following code.
         else if (appState.isLocatingAvailable(problems)) {
 
             // We
@@ -314,11 +324,11 @@ public class LocTracker extends TaskRunner<Location> {
         else if (locReceiver.getLastGoodLocation() != null)
             releaseWaitingPacketsNow();
 
-        // Tracking is on but no fresh location, can't get one at the moment, we need the user to
-        // Tracking is on but no fresh location, can't get one at the moment, we need the user to
-        // fix the problems. We:
-        // - start waiting timeout (approx. 1 min) for the user to fix the problems
-        // - after the timeout MainLoop should
+            // Tracking is on but no fresh location, can't get one at the moment, we need the user to
+            // Tracking is on but no fresh location, can't get one at the moment, we need the user to
+            // fix the problems. We:
+            // - start waiting timeout (approx. 1 min) for the user to fix the problems
+            // - after the timeout MainLoop should
         else {
             mainLoop.enableTaskRepsLimited(
                     EMainTask.RELEASE_PACKETS_ON_RESTORED_LOCATION,

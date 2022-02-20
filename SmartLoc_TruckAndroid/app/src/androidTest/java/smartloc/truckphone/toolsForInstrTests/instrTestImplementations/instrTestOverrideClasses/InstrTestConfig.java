@@ -20,6 +20,25 @@ public class InstrTestConfig extends Config {
         INTERVAL_FAILED_TASK_COMMON = UNIT_1;
         DELAY_INSTANT_RUN_ONCE = UNIT_1 / 4;
 
+        // ...........................................................
+        INTERVAL_CHECK_REQUIREMENTS_NORMAL = UNIT_3;    // ONE_MINUTE
+        INTERVAL_CHECK_REQUIREMENTS_FAST = UNIT_1 / 2;    // ONE_SECOND / 2
+        INTERVAL_SLOW_DOWN_CHECK_REQS = UNIT_3 * 2;    // ONE_MINUTE * 2
+        INTERVAL_CHECK_SERVER = UNIT_3;    // ONE_MINUTE
+        INTERVAL_CHECK_TRACKING = UNIT_3;    // ONE_MINUTE
+        INTERVAL_AUTHENTICATION = UNIT_1 * 5;    // ONE_SECOND * 5
+
+        INTERVAL_TRY_SEND_NOW = UNIT_3;    // ONE_MINUTE
+        INTERVAL_TRY_START_TRACKING = UNIT_3;    // ONE_MINUTE
+        INTERVAL_AUTOSTART_TRACKING = UNIT_3;    // ONE_MINUTE
+        INTERVAL_TRY_SEND_ROUTE_VIA_NETWORK = UNIT_5 * 4;    // ONE_HOUR * 6;
+        INTERVAL_CHECK_OLD_PACKETS = UNIT_5;    //  ONE_HOUR;
+        INTERVAL_SEND_OLD_PACKETS_NOW = UNIT_3 * 10;    // ONE_MINUTE * 10
+
+        INTERVAL_REMINDER = UNIT_5;    //  ONE_HOUR;
+        INTERVAL_DELETE_OLD_MSGS = UNIT_5;    //  ONE_HOUR;
+
+        // ...........................................................
         INTERVAL_RELEASE_PACKETS_WITH_LOCATION = UNIT_1;
         INTERVAL_TRACKING_FAST = UNIT_2;
         INTERVAL_TRACKING_SLOW = UNIT_4;

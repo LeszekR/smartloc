@@ -12,6 +12,7 @@ public enum EUnitTestException implements IException {
     LOCATION_LISTENER_ARR_EMPTY("LocationListener array is empty - one LocationListener should be set"),
     LOCATION_LISTENER_ARR_TOO_MANY("LocationListener array contains MORE THAN 1 LISTENER - SmartLoc should use only one at a time"),
     LOCATION_HAS_NOT_2_COORDS("Location coords must contain EXACTLY TWO double coordinates"),
+    UNIMPLEMENTED_METHOD_TO_BE_TESTED("Tested method yet unimplemented"),
     UNIMPLEMENTED_TEST("This test is not implemented yet");
 
     public final String message;

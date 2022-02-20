@@ -173,8 +173,12 @@ public class InstrTestAppModule extends AppModule {
                                                @NonNull LocTracker locTracker,
                                                @NonNull EventReport eventReport,
                                                @NonNull LocStorage locStorage,
-                                               @NonNull Info info) {
-        return spy(new LocActivator(config, utilsTime, locTracker, eventReport, locStorage));
+                                               @NonNull GoogleGpsOnDialog googleGpsOnDialog) {
+
+        final LocActivator locActivatorSpy = spy(new LocActivator(config, utilsTime, locTracker, eventReport, locStorage, googleGpsOnDialog));
+        googleGpsOnDialog.setLocActivator(locActivatorSpy);
+
+        return locActivatorSpy;
     }
 
     @Override
@@ -189,7 +193,7 @@ public class InstrTestAppModule extends AppModule {
     @Singleton
     @Provides
     protected GoogleGpsOnDialog provideGoogleGpsOnDialog(@NonNull AppState appState,
-                                     @NotNull VisibilityChecker visibilityChecker) {
+                                                         @NotNull VisibilityChecker visibilityChecker) {
         return Mockito.spy(new GoogleGpsOnDialog(appState, visibilityChecker));
     }
 
@@ -265,12 +269,11 @@ public class InstrTestAppModule extends AppModule {
                                            @NonNull LocReceiver locReceiver,
                                            @NonNull PositionFactory positionFactory,
                                            @NonNull SchedulerMailbox schedulerMailbox,
-                                           @NonNull SchedulerPositionedWaitingRoom waitingRoom,
-                                           @NonNull Info info) {
+                                           @NonNull SchedulerPositionedWaitingRoom waitingRoom) {
 
         InstrTestLocTracker locTracker = spy(new InstrTestLocTracker(
                 config, utilsTime, appState, locStorage, locReceiver,
-                positionFactory, schedulerMailbox, waitingRoom, info));
+                positionFactory, schedulerMailbox, waitingRoom));
 
         locTracker.reCreateSpyDependencies(locReceiver);
 

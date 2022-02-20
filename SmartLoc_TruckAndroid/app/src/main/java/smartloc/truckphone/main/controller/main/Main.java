@@ -201,7 +201,8 @@ public class Main extends Application implements Application.ActivityLifecycleCa
 
     // INIT
     //==============================================================================================
-    private void init() {
+    /** Only <tt>protected</tt> for tests */
+    protected void init() {
 
         // instantiate late-created components
 
@@ -210,7 +211,7 @@ public class Main extends Application implements Application.ActivityLifecycleCa
         // Start the loop of regular sending data, requests, turning on activityComponents, etc.
         // - everything that will be done in regular intervals set in time-interval variables
         // associated with each of corresponding activityComponents.
-//        startUpdateTimerLoop();
+        appGraph.mainLoop().startTaskLoop(null);
     }
 
     // TODO 9: do NOT remove, uncomment and refactor or remove while implementing new server-status monitor and presentation

@@ -2,7 +2,11 @@ package smartloc.truckphone.features.tracking.controller;
 
 import org.junit.Test;
 
+import smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils;
 import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestSuperclasses.InstrTestBase_LocActivator;
+
+import static smartloc.truckphone.test_helpers.waiting_counters.EWaiter.GoogleGps_CLICKED;
+import static smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils.joinWaitingThread;
 
 public class LocActivator_NotifAskGps_Test extends InstrTestBase_LocActivator {
 
@@ -126,10 +130,12 @@ public class LocActivator_NotifAskGps_Test extends InstrTestBase_LocActivator {
         clickNotifAskGps();
 
         // ... here click the dialogs / buttons as they show
+        waitingThread = WaitingUtils.lockAndStartWaiting(TAG, "GoogleGps_OK_CLICK",
+                0, 2000, 100, true,
+                GoogleGps_CLICKED);
         clickGoogleGpsOn_TurnOn();
+        joinWaitingThread(waitingThread);
 
-        // TU PRZERWAŁEM - test fails - probably due to async call to GoogleGpsOnDialog.onGpsRequestResult()
-        //  where notification ask-google should be cancelled but this is asserted before here
 
         // THEN
         // ...........................................................
@@ -140,8 +146,8 @@ public class LocActivator_NotifAskGps_Test extends InstrTestBase_LocActivator {
                         .notifAskTracking_ShownTimes(0)
                         // ...........................
                         .notifAskGps_CancelledTimes(1)
-                        .notifSwitchToGps_CancelledTimes(0)
-                        .notifAskTracking_CancelledTimes(0)
+                        .notifSwitchToGps_CancelledTimes(1)
+                        .notifAskTracking_CancelledTimes(1)
                         .build(),
                 AssertDialogs.builder()
                         .googleGpsOn_General_ShownTimes(1)
@@ -160,7 +166,7 @@ public class LocActivator_NotifAskGps_Test extends InstrTestBase_LocActivator {
 
         assertBackendCalls(
                 AssertLocTracker.builder()
-                        .locTracker_StartedTimes(1)
+                        .locTracker_StartedTimes(1)    // we do NOT test MainLoop tryStartTracking here
                         .locTracker_StoppedTimes(0)
                         .build(),
                 AssertMainLoop.builder()
@@ -171,7 +177,7 @@ public class LocActivator_NotifAskGps_Test extends InstrTestBase_LocActivator {
                         .hasSavedTrackingAutoActivation(false)
                         .build(),
                 AssertSchedulerPositioned.builder()
-                        .eventReport_TRACKING_ON_ScheduledTimes(1)
+                        .eventReport_TRACKING_ON_ScheduledTimes(0)
                         .eventReport_TRACKING_OFF_ScheduledTimes(0)
                         .build()
         );
@@ -180,11 +186,11 @@ public class LocActivator_NotifAskGps_Test extends InstrTestBase_LocActivator {
                 AssertFinalAppState.builder()
                         .isGpsOn(true)
                         .isTrackingOn(true)
-                        .isLocTrackerRunning(true)
+                        .isLocTrackerRunning(true)    // we do NOT test MainLoop tryStartTracking here
                         .isProblemsTrackingFixed(true)
                         .isSetAutoStartLocActivator(false)
                         .colorToggleTrackingButton(EColorTrackingButton.GREEN)
-                        .eventTrackingOn_ScheduledTimes(1)
+                        .eventTrackingOn_ScheduledTimes(0)
                         .eventTrackingOff_ScheduledTimes(0)
                         .build()
         );

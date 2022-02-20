@@ -104,7 +104,7 @@ public class AppState_Test {
     // source
     // https://github.com/robolectric/robolectric/blob/master/robolectric/src/test/java/org/robolectric/shadows/ShadowConnectivityManagerTest.java
 
-    private final ILocationManagerWrapper locationManagerSpy = spy((ILocationManagerWrapper) getApplicationContext().getSystemService(Context.LOCATION_SERVICE));
+//    private final ILocationManagerWrapper locationManagerSpy = spy((ILocationManagerWrapper) getApplicationContext().getSystemService(Context.LOCATION_SERVICE));
     private final TelephonyManager telephonyManager = spy((TelephonyManager) getApplicationContext().getSystemService(Context.TELEPHONY_SERVICE));
     private final WifiManager wifiManager = (WifiManager) getApplicationContext().getSystemService(Context.WIFI_SERVICE);
     private final WifiManager wifiManagerSpy = spy(wifiManager);
@@ -113,6 +113,7 @@ public class AppState_Test {
 
     private final Main main = getApplicationContext();
     private final MainLoop mainLoop = main.appGraph.mainLoop();
+    private final ILocationManagerWrapper locationManagerSpy = spy(main.appGraph.locationManager());
     private final Config config = new Config();
     private final UtilsTime utilsTime = new UtilsTime();
 
@@ -732,12 +733,12 @@ public class AppState_Test {
     public void isCurrentOrderVisible() {
         // TODO 9: add check for id of the visible order - for now only temporarily it is NOT checked
 //        testActivityVisibility(new ActvMain(), new ActvOrderCurrent(), appState::isCurrentOrderVisible);
-        fail("========== Tested method yet NOT FULLY implemented (only part is ready) ==============");
+        throw MException.get(EUnitTestException.UNIMPLEMENTED_METHOD_TO_BE_TESTED, "not fully implemented", TAG);
     }
 
     @Test
     public void isWholeOrdVisible() {
-        fail("========== Tested method yet unimplemented ==============");
+        throw MException.get(EUnitTestException.UNIMPLEMENTED_METHOD_TO_BE_TESTED, "not implemented", TAG);
     }
 
 
@@ -747,7 +748,7 @@ public class AppState_Test {
     // =============================================================================================
     @Test
     public void hasNewMsg() {
-        fail("========== Tested method yet unimplemented ==============");
+        throw MException.get(EUnitTestException.UNIMPLEMENTED_METHOD_TO_BE_TESTED, "not implemented", TAG);
     }
 
 
@@ -757,17 +758,17 @@ public class AppState_Test {
     // =============================================================================================
     @Test
     public void hasNewOrder() {
-        fail("========== Tested method yet unimplemented ==============");
+        throw MException.get(EUnitTestException.UNIMPLEMENTED_METHOD_TO_BE_TESTED, "not implemented", TAG);
     }
 
     @Test
     public void isOrderUnderWay() {
-        fail("========== Tested method yet unimplemented ==============");
+        throw MException.get(EUnitTestException.UNIMPLEMENTED_METHOD_TO_BE_TESTED, "not implemented", TAG);
     }
 
     @Test
     public void hasOrdBeenRead() {
-        fail("========== Tested method yet unimplemented ==============");
+        throw MException.get(EUnitTestException.UNIMPLEMENTED_METHOD_TO_BE_TESTED, "not implemented", TAG);
     }
 
 
@@ -777,12 +778,12 @@ public class AppState_Test {
     // =============================================================================================
     @Test
     public void hasGeofencAny() {
-        fail("========== Tested method dependency (method in GeofStorage) yet unimplemented ==============");
+        throw MException.get(EUnitTestException.UNIMPLEMENTED_METHOD_TO_BE_TESTED, "Tested method dependency (method in GeofStorage) yet unimplemented", TAG);
     }
 
     @Test
     public void hasGeofencPoint() {
-        fail("========== Tested method yet unimplemented ==============");
+        throw MException.get(EUnitTestException.UNIMPLEMENTED_METHOD_TO_BE_TESTED, "not implemented", TAG);
     }
 
 
@@ -1125,8 +1126,8 @@ public class AppState_Test {
     @Test
     public void isRoamingEnabled() {
         // TODO 1: implement test if needed
-        // TODO 9: use shadow in source methods - then implement this test
-        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, "use SHADOW", TAG);
+        // TODO 9: not implemented in source methods - then implement this test
+        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, "not implemented", TAG);
     }
 
     @Test

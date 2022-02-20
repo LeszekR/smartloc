@@ -57,10 +57,9 @@ public class MainLoopEngine extends TaskRunnerEngine<Void> {
 
     @Override
     public void startLoop(@Nullable ProblemArr problems, long interval) {
-        if (problems != null) {
-            // TODO 9: implement specific reaction to problems here
-            return;
-        }
+        // MainLoop should ALWAYS run - regardless of any app problems
+        // hence we do NOT check problems here, even though we must get them as arg since
+        // this is abstract method in the parent class.
 
         // https://docs.oracle.com/javase/8/docs/api/java/util/Timer.html
         // public Timer(boolean isDaemon)

@@ -18,7 +18,6 @@ import smartloc.truckphone.globals.components.taskRunner.LoopTask;
 import smartloc.truckphone.globals.configuration.Config;
 import smartloc.truckphone.globals.utils.UtilsTime;
 import smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTracking;
-import smartloc.truckphone.info.infoForPhoneUser.controller.Info;
 import smartloc.truckphone.main.controller.main.AppState;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerMailbox;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerPositionedWaitingRoom;
@@ -32,8 +31,7 @@ public class UnitTestLocTracker extends LocTracker {
                               @NonNull LocReceiver locReceiver,
                               @NonNull PositionFactory positionFactory,
                               @NonNull SchedulerMailbox schedulerMailbox,
-                              @NonNull SchedulerPositionedWaitingRoom waitingRoom,
-                              @NonNull Info info) {
+                              @NonNull SchedulerPositionedWaitingRoom waitingRoom) {
         super(config, utilsTime, appState, locStorage, locReceiver, positionFactory, schedulerMailbox, waitingRoom);
     }
 
