@@ -5,6 +5,7 @@ import org.junit.Test;
 import smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils;
 import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestSuperclasses.InstrTestBase_LocActivator;
 
+import static org.mockito.Mockito.reset;
 import static smartloc.truckphone.test_helpers.waiting_counters.EWaiter.GoogleGps_CLICKED;
 import static smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils.joinWaitingThread;
 
@@ -34,8 +35,13 @@ public class LocActivator_NotifAskGps_Test extends InstrTestBase_LocActivator {
         withSimple(false, false, false, false);
     }
 
+
+    /**
+     * APP VISIBLE - GPS ON
+     */
+    // =============================================================================================
     @Test
-    public void b01_gpsOn_trackingOn_locatingAvailable_appVisible() {
+    public void n01_appVisible_gpsOn_trackingOn_locationAvailable() {
 
         with(
                 WithState.builder()
@@ -45,7 +51,12 @@ public class LocActivator_NotifAskGps_Test extends InstrTestBase_LocActivator {
                         .locAvailableOtherwise(true)
                         .build()
         );
-
+//        mainLoopSpy.startTaskLoop(null);
+        locActivatorSpy.startLocTracker(null);
+        notificationsSpy.showAskGps();
+        reset(notificationsSpy);
+        //TU PRZERWAŁEM - add WithUi class to create notification, set UI state etc and then
+        // reset mocks - or test will fail
 
         // WHEN
         // ...........................................................
@@ -112,8 +123,31 @@ public class LocActivator_NotifAskGps_Test extends InstrTestBase_LocActivator {
         );
     }
 
+//    @Test
+//    @Ignore("implement part of planned tests here")
+//    public void n02_appVisible_gpsOn_trackingOn_locationUnavailable() {
+//        throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
+//    }
+//
+//    @Test
+//    @Ignore("implement part of planned tests here")
+//    public void n03_appVisible_gpsOn_trackingOff_locationAvailable() {
+//        throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
+//    }
+//
+//    @Test
+//    @Ignore("implement part of planned tests here")
+//    public void n04_appVisible_gpsOn_trackingOff_locationUnavailable() {
+//        throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
+//    }
+
+
+    /**
+     * APP VISIBLE - GPS OFF
+     */
+    // =============================================================================================
     @Test
-    public void b02_gpsOff_trackingOn_locatingAvailable_appVisible() {
+    public void n05_appVisible_gpsOff_trackingOn_locationAvailable() {
 
         with(
                 WithState.builder()
@@ -195,4 +229,79 @@ public class LocActivator_NotifAskGps_Test extends InstrTestBase_LocActivator {
                         .build()
         );
     }
+
+//    @Test
+//    @Ignore("implement part of planned tests here")
+//    public void n06_appVisible_gpsOff_trackingOn_locationUnavailable() {
+//        throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
+//    }
+//
+//    @Test
+//    @Ignore("implement part of planned tests here")
+//    public void n07_appVisible_gpsOff_trackingOff_locationAvailable() {
+//        throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
+//    }
+//
+//    @Test
+//    @Ignore("implement part of planned tests here")
+//    public void n08_appVisible_gpsOff_trackingOff_locationUnavailable() {
+//        throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
+//    }
+//
+//    /**
+//     * APP NOT VISIBLE - GPS ON
+//     */
+//    // =============================================================================================
+//    @Test
+//    @Ignore("implement part of planned tests here")
+//    public void n09_appNotVisible_gpsOn_trackingOn_locationAvailable() {
+//        throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
+//    }
+//
+//    @Test
+//    @Ignore("implement part of planned tests here")
+//    public void n10_appNotVisible_gpsOn_trackingOn_locationUnavailable() {
+//        throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
+//    }
+//
+//    @Test
+//    @Ignore("implement part of planned tests here")
+//    public void n11_appNotVisible_gpsOn_trackingOff_locationAvailable() {
+//        throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
+//    }
+//
+//    @Test
+//    @Ignore("implement part of planned tests here")
+//    public void n12_appNotVisible_gpsOn_trackingOff_locationUnavailable() {
+//        throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
+//    }
+//
+//
+//    /**
+//     * APP NOT VISIBLE - GPS OFF
+//     */
+//    // =============================================================================================
+//    @Test
+//    @Ignore("implement part of planned tests here")
+//    public void n13_appNotVisible_gpsOff_trackingOn_locationAvailable() {
+//        throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
+//    }
+//
+//    @Test
+//    @Ignore("implement part of planned tests here")
+//    public void n14_appNotVisible_gpsOff_trackingOn_locationUnavailable() {
+//        throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
+//    }
+//
+//    @Test
+//    @Ignore("implement part of planned tests here")
+//    public void n15_appNotVisible_gpsOff_trackingOff_locationAvailable() {
+//        throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
+//    }
+//
+//    @Test
+//    @Ignore("implement part of planned tests here")
+//    public void n16_appNotVisible_gpsOff_trackingOff_locationUnavailable() {
+//        throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
+//    }
 }

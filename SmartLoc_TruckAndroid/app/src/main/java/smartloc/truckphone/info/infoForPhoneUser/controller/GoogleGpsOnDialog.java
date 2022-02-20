@@ -18,15 +18,18 @@ import javax.inject.Singleton;
 
 import lombok.Setter;
 import smartloc.truckphone.R;
+import smartloc.truckphone.features.tracking.controller.LocActivator;
 import smartloc.truckphone.globals.components.activityComponents.BaseActivity;
 import smartloc.truckphone.globals.components.model.ProblemArr;
 import smartloc.truckphone.info.infoForPhoneUser.view.dialogs.Dialogs;
 import smartloc.truckphone.main.controller.main.AppState;
 import smartloc.truckphone.main.controller.main.VisibilityChecker;
+import smartloc.truckphone.test_helpers.waiting_counters.WaitingLock;
 
 import static android.app.Activity.RESULT_CANCELED;
 import static android.app.Activity.RESULT_OK;
 import static smartloc.truckphone.globals.utils.UtilStatic.showToast;
+import static smartloc.truckphone.test_helpers.waiting_counters.EWaiter.GoogleGps_CLICKED;
 
 /**
  * If devices GPS is off will show dialog where the user can turn it on immediately
@@ -43,12 +46,15 @@ import static smartloc.truckphone.globals.utils.UtilStatic.showToast;
 @Singleton
 public class GoogleGpsOnDialog {
 
+    private final String TAG = getClass().getSimpleName() + "@" + this.hashCode();
+
     public static final int REQUEST_CODE_ASK_GPS = 999;
 
     private final AppState appState;
     private final VisibilityChecker visibilityChecker;
 
     @Setter private Info info;
+    @Setter private LocActivator locActivator;
 
     private int messageFixProblemsId;
     private int messageAllFixedId;
@@ -134,18 +140,27 @@ public class GoogleGpsOnDialog {
         else if (resultCode == RESULT_CANCELED)
             showToast(context, R.string.toast_gps_refused);
 
+        final ProblemArr problems = appState.checkForTrackingNow();
+
         info.trackingAskUpdateStatus(
                 messageFixProblemsId,
                 messageAllFixedId,
-                appState.checkForTrackingNow(),
+                problems,
                 eShowProblems);
+
+        if (appState.isLocatingAvailable(problems))
+            // TODO 9: if anything is to happen asynchronously from here to when LocTracker starts
+            //  then pass null problems below instead of empty ProblemArr - to allow LocTracker
+            //  update problems directly before trying to start (read the comment below)
+            // We might pass null problems but that would trigger
+            // - checking the problems again in startTaskLoop()
+            // - and then again - since null would be returned there - in adjustEngineIfShould()
+            // But if we pass non-null but empty ProblemArr none of the checks will be called.
+            // What is harmless since we just checked there are no problems and creation of
+            // ProblemArr is less costly than doing full check of all associated problems.
+            locActivator.startLocTracker(new ProblemArr());
+
+        WaitingLock.unlock(TAG, "onGpsRequestResult", GoogleGps_CLICKED);
     }
 
-//    private void infoShowTrackingStatus() {
-//        info.trackingAskUpdateStatus(
-//                messageFixProblemsId,
-//                messageAllFixedId,
-//                appState.checkForTrackingNow(),
-//                eShowProblems);
-//    }
 }

@@ -28,7 +28,7 @@ public class InstrTestMain extends Main {
     @Override
     protected void init() {
         // We do NOT start MainLoop on app-creation in TESTS.
-        // If you need the app to run in the test then start the loop after all mocks have been
+        // If you need MainLoop to run in the test then start it after all mocks have been
         // built and set to do or not do whatever is needed.
 
         MyLog.v(TAG, "Initializing.");
