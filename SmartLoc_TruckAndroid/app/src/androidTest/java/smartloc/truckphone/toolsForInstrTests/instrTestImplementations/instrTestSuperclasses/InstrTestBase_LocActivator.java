@@ -26,7 +26,6 @@ import static smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTrack
 import static smartloc.truckphone.info.infoForServer.EEventReport.TRACKING_OFF;
 import static smartloc.truckphone.info.infoForServer.EEventReport.TRACKING_ON;
 import static smartloc.truckphone.main.controller.main.mainLoop.EMainTask.AUTOSTART_TRACKING;
-import static smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils.justBlockAndWait;
 import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.mainThread;
 import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.makeProblemArr;
 
@@ -173,10 +172,10 @@ public class InstrTestBase_LocActivator extends InstrTestBaseUiAuto {
         // .....................................................................
 //        mainLoopSpy.startTaskLoop(null);
 //        locTrackerSpy.startTaskLoop(null);
-
-        // wait for both loops to start before resetting them
-        final int delayInstant = (int) config.DELAY_INSTANT_RUN_ONCE;
-        justBlockAndWait(delayInstant * 2, delayInstant);
+//
+//        // wait for both loops to start before resetting them
+//        final int delayInstant = (int) config.DELAY_INSTANT_RUN_ONCE;
+//        justBlockAndWait(delayInstant * 2, delayInstant);
 
         reset(mainLoopSpy, locTrackerSpy, notificationsSpy, dialogsSpy, googleGpsOnDialogSpy);
 

@@ -5,7 +5,6 @@ import org.junit.Test;
 import smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils;
 import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestSuperclasses.InstrTestBase_LocActivator;
 
-import static org.mockito.Mockito.reset;
 import static smartloc.truckphone.test_helpers.waiting_counters.EWaiter.GoogleGps_CLICKED;
 import static smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils.joinWaitingThread;
 
@@ -51,12 +50,6 @@ public class LocActivator_NotifAskGps_Test extends InstrTestBase_LocActivator {
                         .locAvailableOtherwise(true)
                         .build()
         );
-//        mainLoopSpy.startTaskLoop(null);
-        locActivatorSpy.startLocTracker(null);
-        notificationsSpy.showAskGps();
-        reset(notificationsSpy);
-        //TU PRZERWAŁEM - add WithUi class to create notification, set UI state etc and then
-        // reset mocks - or test will fail
 
         // WHEN
         // ...........................................................
