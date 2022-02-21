@@ -1,17 +1,14 @@
 package smartloc.truckphone.info.infoForPhoneUser.view.dialogs;
 
 import org.jetbrains.annotations.NotNull;
-import org.junit.Ignore;
 import org.junit.Test;
 
 import lombok.AllArgsConstructor;
 import smartloc.truckphone.R;
-import smartloc.truckphone.exceptions.MException;
 import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.truckphone.test_helpers.waiting_counters.WaitingThread;
 import smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils;
 import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestSuperclasses.InstrTestBase;
-import smartloc.truckphone.toolsForInstrTests.instrTestUtils.EInstrTestException;
 
 import static androidx.test.espresso.Espresso.onView;
 import static androidx.test.espresso.action.ViewActions.click;
@@ -318,17 +315,17 @@ public class DialogsTest_DialogQueue extends InstrTestBase {
         viewWithTextId(R.string.dialog_info_zero_curr_orders).check(doesNotExist());
     }
 
-    @Ignore("So far no DialogFrag_Problems withSimple dropWaitingBrothers() ever returns false")
-    @Test
-    public void with_notDropBrothersDialog_multipleScheduled__whenProblemsNotFixed__allShow() {
-        throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
-    }
-
-    @Ignore("So far no DialogFrag_Problems withSimple dropWaitingBrothers() ever returns false")
-    @Test
-    public void with_doDropBrothersDialog_multipleScheduled__whenProblemsAllFixed__neverShowsAgain() {
-        throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
-    }
+//    @Ignore("So far no DialogFrag_Problems withSimple dropWaitingBrothers() ever returns false")
+//    @Test  // TODO 1: make test
+//    public void with_notDropBrothersDialog_multipleScheduled__whenProblemsNotFixed__allShow() {
+//        throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
+//    }
+//
+//    @Ignore("So far no DialogFrag_Problems withSimple dropWaitingBrothers() ever returns false")
+//    @Test  // TODO 1: make test
+//    public void with_doDropBrothersDialog_multipleScheduled__whenProblemsAllFixed__neverShowsAgain() {
+//        throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
+//    }
 
     @Test
     public void with_doDropBrothersDialog_multipleScheduled__whenProblemsNotFixed__allShow() {

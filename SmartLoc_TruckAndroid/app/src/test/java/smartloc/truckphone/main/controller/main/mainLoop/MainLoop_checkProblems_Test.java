@@ -3,16 +3,12 @@ package smartloc.truckphone.main.controller.main.mainLoop;
 import org.junit.After;
 import org.junit.Before;
 import org.junit.FixMethodOrder;
-import org.junit.Test;
 import org.junit.runners.MethodSorters;
-
-import smartloc.truckphone.exceptions.MException;
-import smartloc.truckphone.toolsForUnitTests.unitTestUtils.EUnitTestException;
 
 @FixMethodOrder(MethodSorters.NAME_ASCENDING)
 public class MainLoop_checkProblems_Test {
 
-    // TODO 1: implement tests
+    // TODO 1: make tests
 
     private final String TAG = getClass().getSimpleName() + "@" + this.hashCode();
 
@@ -25,26 +21,26 @@ public class MainLoop_checkProblems_Test {
     }
 
 
-    /** CHECK PROBLEMS */
-    @Test  // TODO 1: make test
-    public void n30_checkProblems_forLocTracker__whenProblemsExist__returnsTheProblems() {
-        // check each problem from LocTracker checklist
-        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
-    }
-
-    @Test  // TODO 1: make test
-    public void n32_checkProblems_forLocTracker__whenNoProblems__returnsEmptyList() {
-        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
-    }
-
-    @Test  // TODO 1: make test
-    public void n34_checkProblems_forMainLoop__whenProblemsExist__returnsTheProblems() {
-        // check each problem from MainLoop checklist
-        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
-    }
-
-    @Test  // TODO 1: make test
-    public void n36_checkProblems_forMainLoop__whenNoProblems__returnsEmptyList() {
-        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
-    }
+//    /** CHECK PROBLEMS */
+//    @Test  // TODO 1: make test
+//    public void n30_checkProblems_forLocTracker__whenProblemsExist__returnsTheProblems() {
+//        // check each problem from LocTracker checklist
+//        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
+//    }
+//
+//    @Test  // TODO 1: make test
+//    public void n32_checkProblems_forLocTracker__whenNoProblems__returnsEmptyList() {
+//        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
+//    }
+//
+//    @Test  // TODO 1: make test
+//    public void n34_checkProblems_forMainLoop__whenProblemsExist__returnsTheProblems() {
+//        // check each problem from MainLoop checklist
+//        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
+//    }
+//
+//    @Test  // TODO 1: make test
+//    public void n36_checkProblems_forMainLoop__whenNoProblems__returnsEmptyList() {
+//        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
+//    }
 }
