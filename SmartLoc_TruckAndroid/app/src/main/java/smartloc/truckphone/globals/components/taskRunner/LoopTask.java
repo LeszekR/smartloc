@@ -123,8 +123,13 @@ public abstract class LoopTask {
      */
     public final long successInterval;
 
+    /** Interval which will be set as <tt>LoopTask.interval</tt> when its <tt>SuccessChecker</tt>
+     * returns task failure - as a result the <tt>LoopTask</tt> should speed-up to try and
+     * perform its duty as soon as possible.
+     * <br><br>Especially important for <tt>LoopTasks</tt>
+     * with long <tt>intervals</tt> like one hour or so, also when the app is waiting for the
+     * user to take corrective action - like turn on gps for message or position report.<br><br> */
     @Nullable public final Long failedInterval;
-
 
     /**
      * Some <tt>LoopTaskS</tt> should try and run repeatedly, no matter whether conditions necessary for

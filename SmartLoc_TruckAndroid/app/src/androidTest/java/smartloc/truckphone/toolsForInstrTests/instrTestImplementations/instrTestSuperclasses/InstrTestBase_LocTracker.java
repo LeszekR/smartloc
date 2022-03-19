@@ -6,13 +6,14 @@ import org.junit.Before;
 import org.mockito.ArgumentCaptor;
 
 import smartloc.truckphone.features.tracking.controller.ELocTask;
-import smartloc.truckphone.features.tracking.controller.ILocationManagerWrapper;
 import smartloc.truckphone.features.tracking.controller.LocActivator;
+import smartloc.truckphone.features.tracking.model.LocStorage;
 import smartloc.truckphone.features.tracking.model.PositionFactory;
 import smartloc.truckphone.globals.components.taskRunner.LoopTask;
 import smartloc.truckphone.globals.utils.Util;
 import smartloc.truckphone.info.infoForPhoneUser.controller.GoogleGpsOnDialog;
 import smartloc.truckphone.main.controller.main.mainLoop.EMainTask;
+import smartloc.truckphone.main.model.MainStorage;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.Sender;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerOutbox;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerPositionedWaitingRoom;
@@ -21,7 +22,6 @@ import smartloc.truckphone.netGsmComm.model.packet.PacketToServerUtil;
 import smartloc.truckphone.netGsmComm.model.packetToServerHandlers.PacketToServerHandlerBox;
 import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestModules.InstrTestDependenciesSetter;
 import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestLocTracker;
-import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestLocationManager;
 import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestMainLoop;
 import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestMainLoopEngine;
 
@@ -57,10 +57,6 @@ public class InstrTestBase_LocTracker extends InstrTestBase {
     protected PacketToServerFactory packetToServerFactory;
     protected PacketToServerHandlerBox packetToServerHandlerBox;
 
-    // MOCKS
-    protected ILocationManagerWrapper locationManagerSpy;
-    protected InstrTestLocationManager instrTestLocationManagerSpy;
-
     // TASKS
     protected LoopTask taskSavePositions;
     protected LoopTask taskReleasePackets;
@@ -86,9 +82,6 @@ public class InstrTestBase_LocTracker extends InstrTestBase {
         super.setUp();
 
         packetToServerHandlerBox = appGraph.packetToServerHandlerBox();
-
-        locationManagerSpy = appGraph.locationManager();
-        instrTestLocationManagerSpy = InstrTestLocationManager.getSpyInstance();
 
         positionFactory = appGraph.positionFactory();
 
@@ -116,7 +109,7 @@ public class InstrTestBase_LocTracker extends InstrTestBase {
 
         // reset counters
         nSavePos = nRelease = 0;
-        reset(schedulerMailboxSpy, waitingRoomSpy);
+        reset(schedulerMailboxSpy, waitingRoomSpy, locTrackerSpy);
         acLocation.getAllValues();
 
         // prepare
@@ -139,7 +132,7 @@ public class InstrTestBase_LocTracker extends InstrTestBase {
     // TOOLS
     // =============================================================================================
     protected void createNewApplicationChunk() {
-        final int oldLocStorage = locStorage.hashCode();
+        final int oldHashLocStorage = locStorage.hashCode();
         final int oldHashMainStorage = mainStorage.hashCode();
         final int oldHashWaitingRoom = waitingRoomSpy.hashCode();
         final int oldHashLocTracker = locTrackerSpy.hashCode();
@@ -147,9 +140,9 @@ public class InstrTestBase_LocTracker extends InstrTestBase {
         final int oldHashMainLoopEngine = mainLoopEngineSpy.hashCode();
         final int oldHashMainLoop = mainLoopSpy.hashCode();
 
-//        mainStorage = new MainStorage(mainSpy);
+        locStorage = new LocStorage(mainSpy);
+        mainStorage = new MainStorage(mainSpy);
 //        reqsStorage = appGraph.reqsStorage();
-//        locStorage = new LocStorage(mainSpy);
 
         waitingRoomSpy = spy(new SchedulerPositionedWaitingRoom(
                 locStorage, mock(SchedulerOutbox.class), mock(Sender.class), mock(PacketToServerUtil.class)));
@@ -174,12 +167,12 @@ public class InstrTestBase_LocTracker extends InstrTestBase {
 
         setTasks();
 
-        assertNotEquals(oldLocStorage, locStorage);
-        assertNotEquals(oldHashMainStorage, mainStorage);
-        assertNotEquals(oldHashWaitingRoom, waitingRoomSpy);
-        assertNotEquals(oldHashLocTracker, locTrackerSpy);
-        assertNotEquals(oldHashLocActivator, locActivatorSpy);
-        assertNotEquals(oldHashMainLoopEngine, mainLoopEngineSpy);
-        assertNotEquals(oldHashMainLoop, mainLoopSpy);
+        assertNotEquals(oldHashLocStorage, locStorage.hashCode());
+        assertNotEquals(oldHashMainStorage, mainStorage.hashCode());
+        assertNotEquals(oldHashWaitingRoom, waitingRoomSpy.hashCode());
+        assertNotEquals(oldHashLocTracker, locTrackerSpy.hashCode());
+        assertNotEquals(oldHashLocActivator, locActivatorSpy.hashCode());
+        assertNotEquals(oldHashMainLoopEngine, mainLoopEngineSpy.hashCode());
+        assertNotEquals(oldHashMainLoop, mainLoopSpy.hashCode());
     }
 }

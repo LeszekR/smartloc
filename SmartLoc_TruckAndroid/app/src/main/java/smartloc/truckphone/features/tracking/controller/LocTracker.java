@@ -213,6 +213,10 @@ public class LocTracker extends TaskRunner<Location> {
     public void releaseWaitingPacketsNow() {
 
         // We only use the last location if the user consents to it
+        // WARNING: in case releaseWaitingPacketsNow() is called as a consequence of the user
+        // just turning location off - perhaps we should send the location here as the last point
+        // the user was locatable - consider this, maybe add this feature. Otherwise when the
+        // user turns location off EventReport will not carry any information where it happened.
         if (appState.isTrackingOn())
             // if the last location is not good - null-location will be provided by LocReceiver
             waitingRoom.sendAllPackets(locReceiver.getLastGoodLocation());
@@ -220,7 +224,7 @@ public class LocTracker extends TaskRunner<Location> {
             waitingRoom.sendAllPackets(null);
 
         // Here release may be called not by LocationManager but by other class. If this is because
-        // LocationManager may not have started, then it is MainLoop is forcing the release.
+        // LocationManager may not have started, then it is MainLoop who is forcing the release.
         // In such a case we disable the task to avoid it staying active with no packets waiting
         // for position. This will also call readjustment of LocationManager interval.
         disableTask(RELEASE_PACKETS_WITH_LOCATION);
@@ -325,10 +329,9 @@ public class LocTracker extends TaskRunner<Location> {
             releaseWaitingPacketsNow();
 
             // Tracking is on but no fresh location, can't get one at the moment, we need the user to
-            // Tracking is on but no fresh location, can't get one at the moment, we need the user to
-            // fix the problems. We:
+            // fix the problems. To give them the chance we:
             // - start waiting timeout (approx. 1 min) for the user to fix the problems
-            // - after the timeout MainLoop should
+            // - after the timeout MainLoop will release the packets waiting no longer
         else {
             mainLoop.enableTaskRepsLimited(
                     EMainTask.RELEASE_PACKETS_ON_RESTORED_LOCATION,

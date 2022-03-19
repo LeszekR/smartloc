@@ -22,6 +22,7 @@ import androidx.test.espresso.ViewInteraction;
 import androidx.test.espresso.matcher.ViewMatchers;
 import androidx.test.rule.GrantPermissionRule;
 import smartloc.truckphone.R;
+import smartloc.truckphone.features.tracking.controller.ILocationManagerWrapper;
 import smartloc.truckphone.features.tracking.controller.LocActivator;
 import smartloc.truckphone.features.tracking.controller.locReceiver.LocReceiver;
 import smartloc.truckphone.features.tracking.controller.locReceiver.LocReceiverGps;
@@ -119,6 +120,10 @@ public class InstrTestBase {
     protected LocReceiverNet locReceiverNetSpy;
     protected LocReceiverGps locReceiverGpsSpy;
 
+    // MOCKS
+    protected ILocationManagerWrapper locationManagerSpy;
+    protected InstrTestLocationManager instrTestLocationManagerSpy;
+
     // waiting tools
     protected WaitingThread waitingThread_A, waitingThread_B, waitingThread_C, waitingThread_D, waitingThread_E;
     protected int timeoutMs_A, timeoutMs_B, timeoutMs_C, timeoutMs_D, timeoutMs_E, waitInterval;
@@ -170,6 +175,9 @@ public class InstrTestBase {
         schedulerPositionedSpy = appGraph.schedulerPositioned();
         utilsTimeSpy = appGraph.utilsTime();
         waitingRoomSpy = appGraph.schedulerPositionWaitingRoom();
+
+        locationManagerSpy = appGraph.locationManager();
+        instrTestLocationManagerSpy = InstrTestLocationManager.getSpyInstance();
 
         // Initialize clean app
         reset(mainSpy, /*appStateSpy,*/ problemFixerSpy, eventReportSpy, locActivatorSpy,
@@ -493,5 +501,13 @@ public class InstrTestBase {
                 return true;
 
         return false;
+    }
+
+    protected void appKill() {
+        mainLoopSpy.stop();
+        instrTestLocationManagerSpy.testCrash();
+        // we simulate app kill here - after it is recreated both LocReceivers will have their
+        // isRunning = false, we simulate this here by legally stopping them
+        locReceiverSpy.stopLoop();
     }
 }

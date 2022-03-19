@@ -140,7 +140,7 @@ public class LocActivator_NotifAskGps_Test extends InstrTestBase_LocActivator {
      */
     // =============================================================================================
     @Test
-    public void n05_appVisible_gpsOff_trackingOn_locationAvailable() {
+    public void     n05_appVisible_gpsOff_trackingOn_locationAvailable() {
 
         with(
                 WithState.builder()

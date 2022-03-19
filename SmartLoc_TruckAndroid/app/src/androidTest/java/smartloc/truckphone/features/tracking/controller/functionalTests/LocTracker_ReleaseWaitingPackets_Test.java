@@ -101,7 +101,7 @@ public class LocTracker_ReleaseWaitingPackets_Test extends InstrTestBase_LocTrac
     }
 
     @Test  // READY
-    public void lt44_with_taskRELEASEPACKETS_active_andNoPacketsWaiting__itsDisabled_andIntervalSlowsDown() {
+    public void lt43_with_taskRELEASEPACKETS_active_andNoPacketsWaiting__itsDisabled_andIntervalSlowsDown() {
 
         // ...........................................................
         // engine         --S----\--------------
@@ -242,8 +242,8 @@ public class LocTracker_ReleaseWaitingPackets_Test extends InstrTestBase_LocTrac
         // WITH
         // - tracking on
         // - locating available
-        // - locations have unsufficient accuracy
         // - has last good location
+        // - locations have not sufficient accuracy
         // - LocTracker running
         // - packet is waiting for location
         // .......
@@ -268,6 +268,7 @@ public class LocTracker_ReleaseWaitingPackets_Test extends InstrTestBase_LocTrac
         assertFalse(taskReleasePackets.isActive());
         // .......
         joinWaitingThread(waitingThread_A);
+//        doNothing().when(mainLoopSpy).enableTaskSingleRun(RELEASE_LOCATION_PACKETS_WAITING_ACCURACY, false, false);
         schedulerPositionedSpy.scheduleCurrentPositionReport();
         assertEquals(1, locStorage.getPacketsWaitingForPosition().size());
         assertTrue(taskReleasePackets.isActive());
@@ -280,7 +281,9 @@ public class LocTracker_ReleaseWaitingPackets_Test extends InstrTestBase_LocTrac
         // WHEN
         // - tracking disabled
         // .......
+        verify(locTrackerSpy, never()).releaseWaitingPacketsNow();
         joinWaitingThread(waitingThread_B);
+        verify(locTrackerSpy, never()).releaseWaitingPacketsNow();
         // .......
         locActivatorSpy.disableTracking();
         // .......
@@ -438,6 +441,8 @@ public class LocTracker_ReleaseWaitingPackets_Test extends InstrTestBase_LocTrac
                 /* 3 */ + intervalReleasePack * 2;
 
         locTrackerSpy.getTasks().remove(taskSavePositions);
+        // MainLoop must be off, otherwise checkRequirements will trigger info.trackingAskUpdateStatusNoDialog()
+        mainLoopSpy.doNothingExceptInTasks();
 
 
         // WITH
@@ -577,10 +582,10 @@ public class LocTracker_ReleaseWaitingPackets_Test extends InstrTestBase_LocTrac
         schedulerPositionedSpy.scheduleConfirmMessageViewed(5);
         schedulerPositionedSpy.scheduleEventReport(EEventReport.TRACKING_ON);
         assertEquals(nPackets, locStorage.getPacketsWaitingForPosition().size());
-        // ........
+        // ........ APP KILL
         waitingThread_A = justStartWaiting(timeoutMs_A);
         waitingThread_B = justStartWaiting(timeoutMs_B);
-        instrTestLocationManagerSpy.testCrash();
+        appKill();
         assertEquals(nPackets, locStorage.getPacketsWaitingForPosition().size());
         assertTrue(locStorage.readActive(makeStorageId_active(RELEASE_PACKETS_WITH_LOCATION), false));
         // ........
@@ -665,7 +670,6 @@ public class LocTracker_ReleaseWaitingPackets_Test extends InstrTestBase_LocTrac
         // - tracking is ON
         // - locating is available
         // - SchedulerPositioned has scheduled packets to be sent immediately withSimple fresh location
-        // - but the app (and LocTracker) was KILLED before releasing the packets
         // ........
         doReturn(true).when(appStateSpy).isTrackingOn();
         // ........
@@ -677,10 +681,9 @@ public class LocTracker_ReleaseWaitingPackets_Test extends InstrTestBase_LocTrac
         schedulerPositionedSpy.scheduleEventReport(EEventReport.TRACKING_ON);
 
 
-        // WHEN app was killed
+        // WHEN the app (and LocTracker) was KILLED before releasing the packets
         // ........
-//        instrTestLocationManagerSpy.stopLoop(locReceiverGpsSpy);
-        instrTestLocationManagerSpy.testCrash();
+        appKill();
         // ........
         assertEquals(nPackets, locStorage.getPacketsWaitingForPosition().size());
         assertTrue(locStorage.readActive(makeStorageId_active(RELEASE_PACKETS_WITH_LOCATION), false));
@@ -709,10 +712,12 @@ public class LocTracker_ReleaseWaitingPackets_Test extends InstrTestBase_LocTrac
         // - the waiting packets are released immediately
         // - withSimple the last good location
         // .......
+        /**/assertTrue(taskReleasePackets.isActive());
         joinWaitingThread(waitingThread_B);
+        /**/assertFalse(taskReleasePackets.isActive());
         // .......
-        verify(locTrackerSpy, times(1)).releaseWaitingPacketsTaskCallback();
         verify(locTrackerSpy, never()).releaseWaitingPacketsNow();
+        verify(locTrackerSpy, times(1)).releaseWaitingPacketsTaskCallback();
         // .......
         assertFalse(taskReleasePackets.isActive());
         assertFalse(taskMainReleaseOnRestored.isActive());
@@ -765,7 +770,8 @@ public class LocTracker_ReleaseWaitingPackets_Test extends InstrTestBase_LocTrac
         schedulerPositionedSpy.scheduleCurrentPositionReport();
         schedulerPositionedSpy.scheduleEventReportId(EEventReport.TRACKING_ON, 333);
         // ........
-        instrTestLocationManagerSpy.stopLoop(locReceiverGpsSpy);
+//        instrTestLocationManagerSpy.stopLoop(locReceiverGpsSpy);
+        appKill();
         reset(instrTestLocationManagerSpy);
         // ........
         assertEquals(nPackets, locStorage.getPacketsWaitingForPosition().size());
@@ -857,7 +863,8 @@ public class LocTracker_ReleaseWaitingPackets_Test extends InstrTestBase_LocTrac
         schedulerPositionedSpy.scheduleCurrentPositionReport();
         schedulerPositionedSpy.scheduleEventReportId(EEventReport.TRACKING_ON, 333);
         // ........
-        instrTestLocationManagerSpy.stopLoop(locReceiverGpsSpy);
+//        instrTestLocationManagerSpy.stopLoop(locReceiverGpsSpy);
+        appKill();
         reset(instrTestLocationManagerSpy);
         // ........
         assertEquals(nPackets, locStorage.getPacketsWaitingForPosition().size());

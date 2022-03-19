@@ -4,11 +4,13 @@ import smartloc.truckphone.globals.configuration.Config;
 
 public class InstrTestConfig extends Config {
 
-    // Do NOT go below 200 ms - timer granularity is not small enough and estimated time
+    // Do NOT go below 600 ms - timer granularity is not small enough and estimated time
     // of new TimerTask() is not precise enough, and Timer, TimerTask creation, runAllTasks() - all
     // take too big part of shorter UNIT - tests may fail not because code is bad but because withSimple
     // such short UNIT time margins get mixed.
-    private static final long UNIT_1 = 200;
+    // The smallest interval - 600 - in come tests will be still divided - hence it has to be big
+    // enough for its part not to go below 200 ms
+    private static final long UNIT_1 = 600;
 
     public static final long UNIT_2 = UNIT_1 * 2;
     public static final long UNIT_3 = UNIT_1 * 3;
@@ -45,7 +47,7 @@ public class InstrTestConfig extends Config {
 
         MIN_INTERVAL_LOCATION_MANAGER = UNIT_1;
         TIMEOUT_SLOW_DOWN_TRACKING = UNIT_2 * 10 * 1000;  // THIS MUST BE IN SECONDS!
-        TIMEOUT_RELEASE_LOCATION_PACKETS_WAITING_ACCURACY = N_REPS_ADJUST_LOC_ACCURACY * INTERVAL_RELEASE_PACKETS_WITH_LOCATION;
+//        TIMEOUT_RELEASE_LOCATION_PACKETS_WAITING_ACCURACY = N_REPS_ADJUST_LOC_ACCURACY * INTERVAL_RELEASE_PACKETS_WITH_LOCATION;
 
         INTERVAL_RELEASE_PACKETS_ON_RESTORED_LOCATION = UNIT_3;
         TIMEOUT_RELEASE_PACKETS_ON_RESTORED_LOCATION = INTERVAL_RELEASE_PACKETS_ON_RESTORED_LOCATION * 4;
