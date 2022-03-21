@@ -211,7 +211,7 @@ public class LocTracker_StartStopSpeed_Test extends InstrTestBase_LocTracker {
                 + (intervalSavePosSlow + timeRunTasks) * 2 + intervalSavePosSlow / 4;
 
         final int fastTrackingDurationSec = timeoutMs_C - timeoutMs_B - intervalSavePosFast / 2;
-        mainLoopSpy.doChosenTasks(EMainTask.SLOW_DOWN_TRACKING);
+        mainLoopSpy.doNothingExceptInTasks(EMainTask.SLOW_DOWN_TRACKING);
 
         // WITH
         // - tracking slow
@@ -290,7 +290,7 @@ public class LocTracker_StartStopSpeed_Test extends InstrTestBase_LocTracker {
         timeoutMs_D = timeoutMs_C
                 + (intervalSavePosSlow + timeRunTasks) * 2 + intervalSavePosSlow / 4;
 
-        mainLoopSpy.doChosenTasks(EMainTask.SLOW_DOWN_TRACKING);
+        mainLoopSpy.doNothingExceptInTasks(EMainTask.SLOW_DOWN_TRACKING);
         final int nFastPositions = (timeoutSlowDownTracking - timeRestartLocManager - delayInstantLocManager) / intervalSavePosFast;
 
         // WITH
@@ -381,7 +381,7 @@ public class LocTracker_StartStopSpeed_Test extends InstrTestBase_LocTracker {
                 (timeoutSlowDownTrackingMs - timeoutMs_B - timeRestartLocManager - delayInstantLocManager - timeRestartLocManager)
                         / intervalSavePosFast;
 
-        mainLoopSpy.doChosenTasks(EMainTask.SLOW_DOWN_TRACKING);
+        mainLoopSpy.doNothingExceptInTasks(EMainTask.SLOW_DOWN_TRACKING);
 
         waitingThread_A = getWaitingThread(timeoutMs_A);
         waitingThread_B = getWaitingThread(timeoutMs_B);
@@ -426,7 +426,7 @@ public class LocTracker_StartStopSpeed_Test extends InstrTestBase_LocTracker {
         joinWaitingThread(waitingThread_B);
         // ..........
         createNewApplicationChunk();
-        mainLoopSpy.doChosenTasks(EMainTask.SLOW_DOWN_TRACKING);
+        mainLoopSpy.doNothingExceptInTasks(EMainTask.SLOW_DOWN_TRACKING);
         mainLoopSpy.startTaskLoop(null);
         locTrackerSpy.startTaskLoop(null);
         // ..........

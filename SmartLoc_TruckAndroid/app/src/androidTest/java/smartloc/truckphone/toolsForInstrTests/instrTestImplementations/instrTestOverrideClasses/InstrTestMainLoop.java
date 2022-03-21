@@ -86,9 +86,9 @@ public class InstrTestMainLoop extends MainLoop {
         restoreTaskParamsFromStorage();
     }
 
-    public void doChosenTasks(@Nullable EMainTask... chosenTasks) {
-        reset(this);
-        doNothingExceptInTasks(chosenTasks);
+    public void removeAllTasksExcept(@NotNull LoopTask... tasksToKeep) {
+        tasks.clear();
+        tasks.addAll(Arrays.asList(tasksToKeep));
     }
 
     public void doNothingExceptInTasks(@Nullable EMainTask... exceptTasks) {
