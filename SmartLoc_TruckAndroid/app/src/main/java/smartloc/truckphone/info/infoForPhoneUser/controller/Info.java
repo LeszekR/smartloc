@@ -488,7 +488,7 @@ public class Info {
 //     }
 
 
-    // AUTHENTICATION */
+    // MAINLOOP_AUTHENTICATION */
     // ==============================================================================================
     public void askAuthentication() {
         if (appState.isAppVisible())
@@ -508,7 +508,7 @@ public class Info {
     }
 
 
-    // REMINDERS */
+    // MAINLOOP_REMINDERS */
     // ==============================================================================================
     // DONE directly in MainLoop -> Reminders - to keep both call to showReminders and
     // Reminders successChecker in one place

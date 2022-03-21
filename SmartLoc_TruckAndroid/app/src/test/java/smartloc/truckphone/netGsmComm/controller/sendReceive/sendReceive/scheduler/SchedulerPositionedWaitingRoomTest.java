@@ -21,14 +21,14 @@ public class SchedulerPositionedWaitingRoomTest extends UnitTestBaseRobo_Schedul
      */
     @Test  // READY
     public void wt01_hasSuccess() {
-        assertTrue(waitingRoom.hasSuccess(ELocTask.RELEASE_PACKETS_WITH_LOCATION));
+        assertTrue(waitingRoom.hasSuccess(ELocTask.LOCTRACK_RELEASE_PACKETS_WITH_LOCATION));
 
         final PacketToServerHandler_EventReport packetToServerHandler =
                 (PacketToServerHandler_EventReport) packetToServerHandlerBox.get(EPacketToServer.EVENT_REPORT);
         final PacketToServer packet = packetToServerHandler.build(EEventReport.LOCATING_OFF.getSymbol());
         locStorage.addPacketToWaitingRoom(packet);
 
-        assertFalse(waitingRoom.hasSuccess(ELocTask.RELEASE_PACKETS_WITH_LOCATION));
+        assertFalse(waitingRoom.hasSuccess(ELocTask.LOCTRACK_RELEASE_PACKETS_WITH_LOCATION));
     }
 
 

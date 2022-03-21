@@ -27,8 +27,8 @@ import smartloc.truckphone.testTools.MyLog;
 
 import static org.mockito.Mockito.doNothing;
 import static org.mockito.Mockito.reset;
-import static smartloc.truckphone.main.controller.main.mainLoop.EMainTask.REMINDERS;
-import static smartloc.truckphone.main.controller.main.mainLoop.EMainTask.REMINDERS_NOTIFICATION;
+import static smartloc.truckphone.main.controller.main.mainLoop.EMainTask.MAINLOOP_REMINDERS;
+import static smartloc.truckphone.main.controller.main.mainLoop.EMainTask.MAINLOOP_REMINDERS_NOTIFICATION;
 
 public class InstrTestMainLoop extends MainLoop {
 
@@ -102,57 +102,57 @@ public class InstrTestMainLoop extends MainLoop {
 
         // REQUIREMENTS
         // ...........................................................................
-        if (!tasksArr.contains(EMainTask.CHECK_REQUIREMENTS))
+        if (!tasksArr.contains(EMainTask.MAINLOOP_CHECK_REQUIREMENTS))
             doNothing().when(this).checkRequirements();
-        if (!tasksArr.contains(EMainTask.SLOW_DOWN_CHECK_REQS))
+        if (!tasksArr.contains(EMainTask.MAINLOOP_SLOW_DOWN_CHECK_REQS))
             doNothing().when(this).slowDownCheckReqs();
 
-        // SERVER AND AUTHENTICATION
+        // SERVER AND MAINLOOP_AUTHENTICATION
         // ...........................................................................
-        if (!tasksArr.contains(EMainTask.CHECK_SERVER))
+        if (!tasksArr.contains(EMainTask.MAINLOOP_CHECK_SERVER))
             doNothing().when(this).checkServer();
-        if (!tasksArr.contains(EMainTask.AUTHENTICATION))
+        if (!tasksArr.contains(EMainTask.MAINLOOP_AUTHENTICATION))
             doNothing().when(this).authentication();
 
         // TRACKING
         // ...........................................................................
-        if (!tasksArr.contains(EMainTask.CHECK_TRACKING))
+        if (!tasksArr.contains(EMainTask.MAINLOOP_CHECK_TRACKING))
             doNothing().when(this).checkTracking();
-        if (!tasksArr.contains(EMainTask.TRY_START_TRACKING))
+        if (!tasksArr.contains(EMainTask.MAINLOOP_TRY_START_TRACKING))
             doNothing().when(this).tryStartTracking();
-        if (!tasksArr.contains(EMainTask.AUTOSTART_TRACKING))
+        if (!tasksArr.contains(EMainTask.MAINLOOP_AUTOSTART_TRACKING))
             doNothing().when(this).autoStartTracking();
-        if (!tasksArr.contains(EMainTask.SLOW_DOWN_TRACKING))
+        if (!tasksArr.contains(EMainTask.MAINLOOP_SLOW_DOWN_TRACKING))
             doNothing().when(this).slowDownTracking();
 
         // RELEASE PACKETS WAITING FOR POSITION IN SCHEDULER-POSITIONED-WAITING-ROOM
         // ...........................................................................
-        if (!tasksArr.contains(EMainTask.RELEASE_LOCATION_PACKETS_WAITING_ACCURACY))
+        if (!tasksArr.contains(EMainTask.MAINLOOP_RELEASE_LOCATION_PACKETS_WAITING_ACCURACY))
             doNothing().when(this).releaseLocationPacketsOnTimeout();
-        if (!tasksArr.contains(EMainTask.RELEASE_PACKETS_ON_RESTORED_LOCATION))
+        if (!tasksArr.contains(EMainTask.MAINLOOP_RELEASE_PACKETS_ON_RESTORED_LOCATION))
             doNothing().when(this).releasePacketsOnRestoredLocation();
 
         // SENDING
         // ...........................................................................
-        if (!tasksArr.contains(EMainTask.TRY_SEND_NOW))
+        if (!tasksArr.contains(EMainTask.MAINLOOP_TRY_SEND_NOW))
             doNothing().when(this).trySendNow();
-        if (!tasksArr.contains(EMainTask.TRY_SEND_ROUTE_VIA_NETWORK))
+        if (!tasksArr.contains(EMainTask.MAINLOOP_TRY_SEND_ROUTE_VIA_NETWORK))
             doNothing().when(this).trySendRouteViaNetwork();
-        if (!tasksArr.contains(EMainTask.CHECK_OLD_PACKETS))
+        if (!tasksArr.contains(EMainTask.MAINLOOP_CHECK_OLD_PACKETS))
             doNothing().when(this).checkOldPackets();
-        if (!tasksArr.contains(EMainTask.SEND_OLD_PACKETS_NOW))
+        if (!tasksArr.contains(EMainTask.MAINLOOP_SEND_OLD_PACKETS_NOW))
             doNothing().when(this).sendOldPacketsNow();
 
-        // REMINDERS
+        // MAINLOOP_REMINDERS
         // ...........................................................................
-        if (!tasksArr.contains(REMINDERS))
+        if (!tasksArr.contains(MAINLOOP_REMINDERS))
             doNothing().when(this).reminders();
-        if (!tasksArr.contains(REMINDERS_NOTIFICATION))
+        if (!tasksArr.contains(MAINLOOP_REMINDERS_NOTIFICATION))
             doNothing().when(this).remindersNotification();
 
         // DELETE OLD PACKETS
         // ...........................................................................
-        if (!tasksArr.contains(EMainTask.DELETE_OLD_MSGS))
+        if (!tasksArr.contains(EMainTask.MAINLOOP_DELETE_OLD_MSGS))
             doNothing().when(this).deleteOldMsgs();
     }
 
@@ -168,7 +168,7 @@ public class InstrTestMainLoop extends MainLoop {
         super.slowDownCheckReqs();
     }
 
-    // SERVER AND AUTHENTICATION
+    // SERVER AND MAINLOOP_AUTHENTICATION
     // ...........................................................................
     @Override
     public void checkServer() {
@@ -248,7 +248,7 @@ public class InstrTestMainLoop extends MainLoop {
         super.sendOldPacketsNow();
     }
 
-    // REMINDERS
+    // MAINLOOP_REMINDERS
     // ...........................................................................
     @Override
     public void reminders() {
@@ -271,52 +271,52 @@ public class InstrTestMainLoop extends MainLoop {
 }
 
 //    public void doNothingExceptInTasks(@Nullable EMainTask... tasks) {
-////        getTask(EMainTask.CHECK_REQUIREMENTS).setActive(false);
+////        getTask(EMainTask.MAINLOOP_CHECK_REQUIREMENTS).setActive(false);
 //        doNothing().when(this).checkRequirements();
 //
 //        // REQUIREMENTS
 //        // ...........................................................................
-//        getTask(EMainTask.CHECK_REQUIREMENTS).setActive(false);
-//        getTask(EMainTask.SLOW_DOWN_CHECK_REQS).setActive(false);
+//        getTask(EMainTask.MAINLOOP_CHECK_REQUIREMENTS).setActive(false);
+//        getTask(EMainTask.MAINLOOP_SLOW_DOWN_CHECK_REQS).setActive(false);
 //
-//        // SERVER AND AUTHENTICATION
+//        // SERVER AND MAINLOOP_AUTHENTICATION
 //        // ...........................................................................
-////        getTask(EMainTask.CHECK_SERVER).setActive(false);
+////        getTask(EMainTask.MAINLOOP_CHECK_SERVER).setActive(false);
 //        doNothing().when(this).checkServer();
-//        getTask(EMainTask.AUTHENTICATION).setActive(false);
+//        getTask(EMainTask.MAINLOOP_AUTHENTICATION).setActive(false);
 //
 //        // TRACKING
 //        // ...........................................................................
-////        getTask(EMainTask.CHECK_TRACKING).setActive(false);
+////        getTask(EMainTask.MAINLOOP_CHECK_TRACKING).setActive(false);
 //        doNothing().when(this).checkTracking();
-////        getTask(EMainTask.TRY_START_TRACKING).setActive(false);
+////        getTask(EMainTask.MAINLOOP_TRY_START_TRACKING).setActive(false);
 //        doNothing().when(this).tryStartTracking();
-//        getTask(EMainTask.AUTOSTART_TRACKING).setActive(false);
-//        getTask(EMainTask.SLOW_DOWN_TRACKING).setActive(false);
+//        getTask(EMainTask.MAINLOOP_AUTOSTART_TRACKING).setActive(false);
+//        getTask(EMainTask.MAINLOOP_SLOW_DOWN_TRACKING).setActive(false);
 //
 //        // RELEASE PACKETS WAITING FOR POSITION IN SCHEDULER-POSITIONED-WAITING-ROOM
 //        // ...........................................................................
 //        getTask(EMainTask.RELEASE_LOCATION_PACKETS_ON_TIMEOUT).setActive(false);
-//        getTask(EMainTask.RELEASE_PACKETS_ON_RESTORED_LOCATION).setActive(false);
+//        getTask(EMainTask.MAINLOOP_RELEASE_PACKETS_ON_RESTORED_LOCATION).setActive(false);
 //
 //        // SENDING
 //        // ...........................................................................
-////        getTask(EMainTask.TRY_SEND_NOW).setActive(false);
+////        getTask(EMainTask.MAINLOOP_TRY_SEND_NOW).setActive(false);
 //        doNothing().when(this).trySendNow();
-////        getTask(EMainTask.TRY_SEND_ROUTE_VIA_NETWORK).setActive(false);
+////        getTask(EMainTask.MAINLOOP_TRY_SEND_ROUTE_VIA_NETWORK).setActive(false);
 //        doNothing().when(this).trySendRouteViaNetwork();
-////        getTask(EMainTask.CHECK_OLD_PACKETS).setActive(false);
+////        getTask(EMainTask.MAINLOOP_CHECK_OLD_PACKETS).setActive(false);
 //        doNothing().when(this).checkOldPackets();
-//        getTask(EMainTask.SEND_OLD_PACKETS_NOW).setActive(false);
+//        getTask(EMainTask.MAINLOOP_SEND_OLD_PACKETS_NOW).setActive(false);
 //
-//        // REMINDERS
+//        // MAINLOOP_REMINDERS
 //        // ...........................................................................
-//        getTask(REMINDERS).setActive(false);
-//        getTask(REMINDERS_NOTIFICATION).setActive(false);
+//        getTask(MAINLOOP_REMINDERS).setActive(false);
+//        getTask(MAINLOOP_REMINDERS_NOTIFICATION).setActive(false);
 //
 //        // DELETE OLD PACKETS
 //        // ...........................................................................
-////        getTask(EMainTask.DELETE_OLD_MSGS).setActive(false);
+////        getTask(EMainTask.MAINLOOP_DELETE_OLD_MSGS).setActive(false);
 //        doNothing().when(this).deleteOldMsgs();
 //    }
 

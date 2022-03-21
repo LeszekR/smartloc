@@ -22,10 +22,10 @@ import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.Sender;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerPositionedWaitingRoom;
 import smartloc.truckphone.test_helpers.waiting_counters.WaitingLock;
 
-import static smartloc.truckphone.main.controller.main.mainLoop.EMainTask.RELEASE_PACKETS_ON_RESTORED_LOCATION;
-import static smartloc.truckphone.main.controller.main.mainLoop.EMainTask.REMINDERS;
-import static smartloc.truckphone.main.controller.main.mainLoop.EMainTask.REMINDERS_NOTIFICATION;
-import static smartloc.truckphone.main.controller.main.mainLoop.EMainTask.SLOW_DOWN_TRACKING;
+import static smartloc.truckphone.main.controller.main.mainLoop.EMainTask.MAINLOOP_RELEASE_PACKETS_ON_RESTORED_LOCATION;
+import static smartloc.truckphone.main.controller.main.mainLoop.EMainTask.MAINLOOP_REMINDERS;
+import static smartloc.truckphone.main.controller.main.mainLoop.EMainTask.MAINLOOP_REMINDERS_NOTIFICATION;
+import static smartloc.truckphone.main.controller.main.mainLoop.EMainTask.MAINLOOP_SLOW_DOWN_TRACKING;
 import static smartloc.truckphone.test_helpers.waiting_counters.EWaiter.MainLoop_CHECK_REQUIREMENTS;
 
 
@@ -90,7 +90,7 @@ public class MainLoop extends TaskRunner<Void> {
     }
 
     public long getCheckReqsInterval() {
-        return getTask(EMainTask.CHECK_REQUIREMENTS).getInterval();
+        return getTask(EMainTask.MAINLOOP_CHECK_REQUIREMENTS).getInterval();
     }
 
     /** TASK RUNNER */
@@ -112,14 +112,14 @@ public class MainLoop extends TaskRunner<Void> {
         // REQUIREMENTS
         // ...........................................................................
         addPermanentTask(
-                EMainTask.CHECK_REQUIREMENTS,
+                EMainTask.MAINLOOP_CHECK_REQUIREMENTS,
                 config.INTERVAL_CHECK_REQUIREMENTS_NORMAL,
                 null,
                 null,
                 this::checkRequirements);
 
         addSingleRunTask(
-                EMainTask.SLOW_DOWN_CHECK_REQS,
+                EMainTask.MAINLOOP_SLOW_DOWN_CHECK_REQS,
                 config.INTERVAL_SLOW_DOWN_CHECK_REQS,
                 null,
                 null,
@@ -127,17 +127,17 @@ public class MainLoop extends TaskRunner<Void> {
                 false);
 
 
-        // SERVER AND AUTHENTICATION
+        // SERVER AND MAINLOOP_AUTHENTICATION
         // ...........................................................................
         addPermanentTask(
-                EMainTask.CHECK_SERVER,
+                EMainTask.MAINLOOP_CHECK_SERVER,
                 config.INTERVAL_CHECK_SERVER,
                 null,
                 null,
                 this::checkServer);
 
         addRepsUnlimitedTask(
-                EMainTask.AUTHENTICATION,
+                EMainTask.MAINLOOP_AUTHENTICATION,
                 config.INTERVAL_AUTHENTICATION,
                 null,
                 null,
@@ -152,21 +152,21 @@ public class MainLoop extends TaskRunner<Void> {
         // TRACKING
         // ...........................................................................
         addPermanentTask(
-                EMainTask.CHECK_TRACKING,
+                EMainTask.MAINLOOP_CHECK_TRACKING,
                 config.INTERVAL_CHECK_TRACKING,
                 null,
                 null,
                 this::checkTracking);
 
         addPermanentTask(
-                EMainTask.TRY_START_TRACKING,
+                EMainTask.MAINLOOP_TRY_START_TRACKING,
                 config.INTERVAL_TRY_START_TRACKING,
                 null,
                 null,
                 this::tryStartTracking);
 
         addSingleRunTask(
-                EMainTask.AUTOSTART_TRACKING,
+                EMainTask.MAINLOOP_AUTOSTART_TRACKING,
                 config.INTERVAL_AUTOSTART_TRACKING,
                 null,
                 null,
@@ -174,7 +174,7 @@ public class MainLoop extends TaskRunner<Void> {
                 false);
 
         addSingleRunTask(
-                EMainTask.SLOW_DOWN_TRACKING,
+                EMainTask.MAINLOOP_SLOW_DOWN_TRACKING,
                 config.TIMEOUT_SLOW_DOWN_TRACKING,
                 null,
                 null,
@@ -195,7 +195,7 @@ public class MainLoop extends TaskRunner<Void> {
         // Therefore its interval must be longer than LocTracker ELocTask.RELEASE_PACKETS_WAITING_FOR_POSITION
         // whose interval is config.INTERVAL_TRACKING_IMMEDIATE
         addSingleRunTask(
-                EMainTask.RELEASE_LOCATION_PACKETS_WAITING_ACCURACY,
+                EMainTask.MAINLOOP_RELEASE_LOCATION_PACKETS_WAITING_ACCURACY,
                 config.TIMEOUT_RELEASE_LOCATION_PACKETS_WAITING_ACCURACY,
                 config.INTERVAL_FAILED_TASK_COMMON,
                 SchedulerPositionedWaitingRoom.class,
@@ -203,7 +203,7 @@ public class MainLoop extends TaskRunner<Void> {
                 false);
 
         addRepsLimitedTask(
-                EMainTask.RELEASE_PACKETS_ON_RESTORED_LOCATION,
+                EMainTask.MAINLOOP_RELEASE_PACKETS_ON_RESTORED_LOCATION,
                 config.INTERVAL_RELEASE_PACKETS_ON_RESTORED_LOCATION,
                 null,
                 null,
@@ -216,14 +216,14 @@ public class MainLoop extends TaskRunner<Void> {
         // SENDING
         // ...........................................................................
         addPermanentTask(
-                EMainTask.TRY_SEND_NOW,
+                EMainTask.MAINLOOP_TRY_SEND_NOW,
                 config.INTERVAL_TRY_SEND_NOW,
                 null,
                 null,
                 this::trySendNow);
 
         addPermanentTask(
-                EMainTask.TRY_SEND_ROUTE_VIA_NETWORK,
+                EMainTask.MAINLOOP_TRY_SEND_ROUTE_VIA_NETWORK,
                 config.INTERVAL_TRY_SEND_ROUTE_VIA_NETWORK,
                 // TODO 9: add success checker, then on fail will try every minute until success
                 null,
@@ -231,14 +231,14 @@ public class MainLoop extends TaskRunner<Void> {
                 this::trySendRouteViaNetwork);
 
         addPermanentTask(
-                EMainTask.CHECK_OLD_PACKETS,
+                EMainTask.MAINLOOP_CHECK_OLD_PACKETS,
                 config.INTERVAL_CHECK_OLD_PACKETS,
                 null,
                 null,
                 this::checkOldPackets);
 
         addSingleRunTask(
-                EMainTask.SEND_OLD_PACKETS_NOW,
+                EMainTask.MAINLOOP_SEND_OLD_PACKETS_NOW,
                 config.INTERVAL_SEND_OLD_PACKETS_NOW,
                 config.INTERVAL_FAILED_TASK_COMMON,
                 Sender.class,
@@ -246,10 +246,10 @@ public class MainLoop extends TaskRunner<Void> {
                 false);
 
 
-        // REMINDERS
+        // MAINLOOP_REMINDERS
         // ...........................................................................
         addRepsUnlimitedTask(
-                REMINDERS,
+                MAINLOOP_REMINDERS,
                 config.INTERVAL_REMINDER,
                 config.INTERVAL_FAILED_TASK_COMMON,
                 Reminders.class,
@@ -257,7 +257,7 @@ public class MainLoop extends TaskRunner<Void> {
                 false);
 
         addRepsUnlimitedTask(
-                REMINDERS_NOTIFICATION,
+                MAINLOOP_REMINDERS_NOTIFICATION,
                 config.INTERVAL_CHECK_REQUIREMENTS_NORMAL,
                 null,
                 null,
@@ -268,7 +268,7 @@ public class MainLoop extends TaskRunner<Void> {
         // DELETE OLD PACKETS
         // ...........................................................................
         addPermanentTask(
-                EMainTask.DELETE_OLD_MSGS,
+                EMainTask.MAINLOOP_DELETE_OLD_MSGS,
                 config.INTERVAL_DELETE_OLD_MSGS,
                 null,
                 null,
@@ -276,7 +276,7 @@ public class MainLoop extends TaskRunner<Void> {
     }
 
     public void setSlowDownTrackingTimeout(long timeout) {
-        getTask(SLOW_DOWN_TRACKING).setInterval(timeout);
+        getTask(MAINLOOP_SLOW_DOWN_TRACKING).setInterval(timeout);
     }
 
 
@@ -334,8 +334,8 @@ public class MainLoop extends TaskRunner<Void> {
     private void remindersToggle(boolean runOnStart) {
 
         if (util.isArrayEmpty(reminderProblems)) {
-            getTask(REMINDERS).setActive(false);
-            getTask(REMINDERS_NOTIFICATION).setActive(false);
+            getTask(MAINLOOP_REMINDERS).setActive(false);
+            getTask(MAINLOOP_REMINDERS_NOTIFICATION).setActive(false);
             info.cancelNotifDialogReminders();
 
         } else {
@@ -350,12 +350,12 @@ public class MainLoop extends TaskRunner<Void> {
             // interval short until Reminders dialog is shown successfully - at which moment MainLoop
             // will restore EMainTask.REMINDER.interval to its LoopTask.successInterval
 
-//            if (!getTask(REMINDERS).isActive() || runOnStart)
-            enableTaskRepsUnlimited(REMINDERS, runOnStart, runOnStart);
+//            if (!getTask(MAINLOOP_REMINDERS).isActive() || runOnStart)
+            enableTaskRepsUnlimited(MAINLOOP_REMINDERS, runOnStart, runOnStart);
 
-//            if (!getTask(REMINDERS_NOTIFICATION).isActive())
-//                enableTaskRepsUnlimited(REMINDERS_NOTIFICATION, true, true);
-            enableTaskRepsUnlimited(REMINDERS_NOTIFICATION, runOnStart, runOnStart);
+//            if (!getTask(MAINLOOP_REMINDERS_NOTIFICATION).isActive())
+//                enableTaskRepsUnlimited(MAINLOOP_REMINDERS_NOTIFICATION, true, true);
+            enableTaskRepsUnlimited(MAINLOOP_REMINDERS_NOTIFICATION, runOnStart, runOnStart);
         }
     }
 
@@ -366,7 +366,7 @@ public class MainLoop extends TaskRunner<Void> {
     }
 
     public void slowDownReminders() {
-        getTask(REMINDERS).setInterval(getTask(REMINDERS).successInterval);
+        getTask(MAINLOOP_REMINDERS).setInterval(getTask(MAINLOOP_REMINDERS).successInterval);
     }
 
     protected void slowDownCheckReqs() {
@@ -378,7 +378,7 @@ public class MainLoop extends TaskRunner<Void> {
 
 
     /**
-     * SERVER AND AUTHENTICATION
+     * SERVER AND MAINLOOP_AUTHENTICATION
      */
     // ...........................................................................
     protected void checkServer() {
@@ -411,7 +411,7 @@ public class MainLoop extends TaskRunner<Void> {
         // TODO 1: implement method or restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "checkTracking", TAG);
     }
 
-    // 1. trackProblems MUST be checked just prior to running this task - it is done by task CHECK_TRACKING
+    // 1. trackProblems MUST be checked just prior to running this task - it is done by task MAINLOOP_CHECK_TRACKING
     // 2. LocTracker will not start if current problems make it impossible
     protected void tryStartTracking() {
         locActivator.startLocTracker(trackProblems);
@@ -460,7 +460,7 @@ public class MainLoop extends TaskRunner<Void> {
             // the task will be disabled when its successChecker - waitingRoom - says no more waiting packets
             locTracker.releasePacketsWaitingForLocation(trackProblems);
 
-        else if (getTask(RELEASE_PACKETS_ON_RESTORED_LOCATION).getNReps() == 1)
+        else if (getTask(MAINLOOP_RELEASE_PACKETS_ON_RESTORED_LOCATION).getNReps() == 1)
             // if this is the last try then we do not wait any longer for fresh location
             locTracker.releaseWaitingPacketsNow();
     }
@@ -504,7 +504,7 @@ public class MainLoop extends TaskRunner<Void> {
 
 
     /**
-     * REMINDERS
+     * MAINLOOP_REMINDERS
      */
     // ...........................................................................
     protected void reminders() {
@@ -512,7 +512,7 @@ public class MainLoop extends TaskRunner<Void> {
         // ProblemArr here to save resources and not repeat the check
 
         if (reminderProblems.size() == 0)
-            getTask(REMINDERS).setActive(false);
+            getTask(MAINLOOP_REMINDERS).setActive(false);
         else
             info.scheduleShowReminders(reminderProblems, false);
     }

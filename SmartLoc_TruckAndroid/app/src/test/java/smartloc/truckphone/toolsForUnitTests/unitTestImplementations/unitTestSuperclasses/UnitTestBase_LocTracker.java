@@ -79,8 +79,8 @@ public class UnitTestBase_LocTracker {
         new UnitTestDependenciesSetter().reCreateAllDependencies(
                 locTrackerSpy, locReceiverSpy, mock(UnitTestMainLoop.class), null, null, infoMock, null, null);
 
-        savePositions = locTrackerSpy.getTask(ELocTask.SAVE_POSITION);
-        releasePacketsWaiting = locTrackerSpy.getTask(ELocTask.RELEASE_PACKETS_WITH_LOCATION);
+        savePositions = locTrackerSpy.getTask(ELocTask.LOCTRACK_SAVE_POSITION);
+        releasePacketsWaiting = locTrackerSpy.getTask(ELocTask.LOCTRACK_RELEASE_PACKETS_WITH_LOCATION);
     }
 
     @After

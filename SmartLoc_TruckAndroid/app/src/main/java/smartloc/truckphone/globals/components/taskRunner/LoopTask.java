@@ -21,7 +21,7 @@ import static smartloc.truckphone.globals.components.taskRunner.TaskRunnerStorag
  * <br>It is run by {@link TaskRunner}.
  * <br><br>
  * Some <tt>LoopTasks</tt> should try without any conditions
- * <br>EXAMPLE: {@link EMainTask#TRY_SEND_NOW} is called every minute, if failed the previous time
+ * <br>EXAMPLE: {@link EMainTask#MAINLOOP_TRY_SEND_NOW} is called every minute, if failed the previous time
  * packets will return to {@link smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerOutbox}
  * and will be send again next time around.
  * <br><br>
@@ -107,12 +107,12 @@ public abstract class LoopTask {
      * <br><br>
      * EXAMPLES:
      * <ul>
-     * <li>{@link EMainTask#REMINDERS} : it will only succeed if the app is visible. If not
+     * <li>{@link EMainTask#MAINLOOP_REMINDERS} : it will only succeed if the app is visible. If not
      * then <tt>TaskRunner</tt> should keep <tt>nReps</tt> unchanged, otherwise after one
      * failure task like <tt>Reminders</tt> will not show when it becomes possible.
      * Those must have <tt>nextRunChecker</tt> set to <tt>{@link ILoopTaskSuccessChecker}</tt> which
      * will return <tt>true</tt> or <tt>false</tt> when asked if this task should keep running.</li>
-     * <li>{@link EMainTask#SEND_OLD_PACKETS_NOW} : it will only succeed if network is available,
+     * <li>{@link EMainTask#MAINLOOP_SEND_OLD_PACKETS_NOW} : it will only succeed if network is available,
      * if not, <tt>TaskRunner</tt> should keep trying every <tt>INTERVAL_BASE</tt>. When it succeeds
      * the task's <tt>interval</tt> should be restored to its original one (like 24 hrs - see {@link smartloc.truckphone.globals.configuration.Config}).</li>
      * </ul>
@@ -134,7 +134,7 @@ public abstract class LoopTask {
     /**
      * Some <tt>LoopTaskS</tt> should try and run repeatedly, no matter whether conditions necessary for
      * them to run are fulfilled.
-     * <br>Example: <tt>{@link EMainTask#TRY_SEND_NOW}</tt>.
+     * <br>Example: <tt>{@link EMainTask#MAINLOOP_TRY_SEND_NOW}</tt>.
      * <br><br>
      * Others should only decrement their <tt>nReps</tt> and/or reset <tt>timeNextRun</tt>
      * if they were successfully run.
@@ -151,7 +151,7 @@ public abstract class LoopTask {
      * <tt>nReps</tt> or they will run forever (e.g. <tt>Reminders</tt> must call <tt>setTaskNextRun()</tt>
      * in its <tt>onStart()</tt> callback).
      */
-    // TODO 9: make sure REMINDERS call mainLoop.setTaskNextRun() in its onStart()
+    // TODO 9: make sure MAINLOOP_REMINDERS call mainLoop.setTaskNextRun() in its onStart()
 
     @Nullable
     public final ILoopTaskSuccessChecker nextRunSetter;
@@ -161,8 +161,8 @@ public abstract class LoopTask {
      * <br><br>
      * EXAMPLES:
      * <ul>
-     *     <li>{@link EMainTask#CHECK_REQUIREMENTS}</li>
-     *     <li>{@link EMainTask#CHECK_OLD_PACKETS}</li>
+     *     <li>{@link EMainTask#MAINLOOP_CHECK_REQUIREMENTS}</li>
+     *     <li>{@link EMainTask#MAINLOOP_CHECK_OLD_PACKETS}</li>
      *     <li>...etc</li>
      * </ul>
      */

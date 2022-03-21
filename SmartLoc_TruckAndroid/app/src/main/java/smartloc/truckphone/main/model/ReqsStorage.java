@@ -35,7 +35,7 @@ public class ReqsStorage extends StorageBase {
         PASSWORD,
         DIALOG_ID,
         DIALOG_QUEUE,
-        REMINDERS,
+        MAINLOOP_REMINDERS,
         PHONE_NUMBER,
         PHONE_COUNTRY_NAME,
         RODO_AGREEMENT,
@@ -171,12 +171,12 @@ public class ReqsStorage extends StorageBase {
 
     // ...........................................................
     public void setReminders(@Nullable String remindersStr) {
-        commitString(EReqsStorage.REMINDERS, remindersStr);
+        commitString(EReqsStorage.MAINLOOP_REMINDERS, remindersStr);
     }
 
     @Nullable
     public String getReminders() {
-        return readString(EReqsStorage.REMINDERS, null);
+        return readString(EReqsStorage.MAINLOOP_REMINDERS, null);
     }
 
     // ...........................................................

@@ -268,7 +268,7 @@ public class InstrTestLocationManager implements ILocationManagerWrapper {
         } else
             location = mockLocation;
 
-        MyLog.d(TAG, "*** LOCATING MOCK_LOCATION: " + locationToString(location) + " ***");
+        MyLog.d(TAG, "*** 0001: LOCATING MOCK_LOCATION: " + locationToString(location) + " ***");
 
         // run tasks withSimple the location
         for (LocationListener listener : listenerArr)

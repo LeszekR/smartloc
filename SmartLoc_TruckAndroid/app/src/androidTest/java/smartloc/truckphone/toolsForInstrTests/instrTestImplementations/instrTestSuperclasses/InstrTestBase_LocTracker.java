@@ -58,8 +58,8 @@ public class InstrTestBase_LocTracker extends InstrTestBase {
     protected PacketToServerHandlerBox packetToServerHandlerBox;
 
     // TASKS
-    protected LoopTask taskSavePositions;
-    protected LoopTask taskReleasePackets;
+    protected LoopTask taskLocSavePositions;
+    protected LoopTask taskLocReleasePackets;
     protected LoopTask taskMainReleaseOnTimeout;
     protected LoopTask taskMainReleaseOnRestored;
     protected LoopTask taskMainSlowDownTracking;
@@ -89,7 +89,7 @@ public class InstrTestBase_LocTracker extends InstrTestBase {
 
         // prepare app state
 //        prepTask(fConfig, false, 0, taskSavePositions);
-        prepTask(config, false, 0, taskReleasePackets);
+        prepTask(config, false, 0, taskLocReleasePackets);
 
         // set all test time-intervals
         intervalSavePosSlow = (int) config.INTERVAL_TRACKING_SLOW;
@@ -121,11 +121,11 @@ public class InstrTestBase_LocTracker extends InstrTestBase {
     }
 
     private void setTasks() {
-        taskSavePositions = locTrackerSpy.getTask(ELocTask.SAVE_POSITION);
-        taskReleasePackets = locTrackerSpy.getTask(ELocTask.RELEASE_PACKETS_WITH_LOCATION);
-        taskMainReleaseOnTimeout = mainLoopSpy.getTask(EMainTask.RELEASE_LOCATION_PACKETS_WAITING_ACCURACY);
-        taskMainReleaseOnRestored = mainLoopSpy.getTask(EMainTask.RELEASE_PACKETS_ON_RESTORED_LOCATION);
-        taskMainSlowDownTracking = mainLoopSpy.getTask(EMainTask.SLOW_DOWN_TRACKING);
+        taskLocSavePositions = locTrackerSpy.getTask(ELocTask.LOCTRACK_SAVE_POSITION);
+        taskLocReleasePackets = locTrackerSpy.getTask(ELocTask.LOCTRACK_RELEASE_PACKETS_WITH_LOCATION);
+        taskMainReleaseOnTimeout = mainLoopSpy.getTask(EMainTask.MAINLOOP_RELEASE_LOCATION_PACKETS_WAITING_ACCURACY);
+        taskMainReleaseOnRestored = mainLoopSpy.getTask(EMainTask.MAINLOOP_RELEASE_PACKETS_ON_RESTORED_LOCATION);
+        taskMainSlowDownTracking = mainLoopSpy.getTask(EMainTask.MAINLOOP_SLOW_DOWN_TRACKING);
     }
 
 

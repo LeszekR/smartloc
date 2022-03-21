@@ -55,14 +55,14 @@ public final class TaskEnableParams {
      * <br>
      * EXAMPLE use-cases:
      * <ul>
-     *    <li><tt>true</tt> - for {@link EMainTask#SLOW_DOWN_CHECK_REQS} which can possibly be running
+     *    <li><tt>true</tt> - for {@link EMainTask#MAINLOOP_SLOW_DOWN_CHECK_REQS} which can possibly be running
      *    now, having been started with some nReps previously and some nReps have been used-up by now,
      *    but we want to extend fast requirement-checking (restart it from scratch) with full nReps again.
      *    One possible scenario: some time ago we received new fast-tracking request from server and
      *    tracking has been running at short intervals since, but now we receive fast-tracking request again
      *    and we want to extend fast-tracking action for its full duration instead of letting it end
      *    after period planned when it was started for the first time.</li>
-     *    <li><tt>false</tt> - for {@link EMainTask#REMINDERS} which has been started already and will
+     *    <li><tt>false</tt> - for {@link EMainTask#MAINLOOP_REMINDERS} which has been started already and will
      *    show to the user every hour, and {@link MainLoop#checkRequirements()} (called every minute) finds the same set of
      *    problems as before and tries to start <tt>Reminder</tt> - then <tt>false</tt> here will stop
      *    <tt>Reminder</tt> from being displayed every minute leaving it to run at its own interval (1 hr);

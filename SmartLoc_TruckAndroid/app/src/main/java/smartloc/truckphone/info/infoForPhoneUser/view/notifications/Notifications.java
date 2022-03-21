@@ -246,7 +246,7 @@ public class Notifications {
     // =============================================================================================
     // TODO 9: create notification for foreground service SmartLoc use FLAG_FOREGROUND_SERVICE
 
-    /** REQUIREMENTS (REMINDERS) */
+    /** REQUIREMENTS (MAINLOOP_REMINDERS) */
     public void showAskReminders() {
         makeAndShowNotification(
                 CHANNEL_ID_REQUIREMENTS,

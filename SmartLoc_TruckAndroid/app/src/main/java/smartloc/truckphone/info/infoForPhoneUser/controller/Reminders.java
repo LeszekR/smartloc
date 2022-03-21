@@ -84,7 +84,7 @@ public class Reminders implements ILoopTaskSuccessChecker {
     public void checkShowReminders() {
         final ProblemArr problems = appState.checkForReminders();
 
-        // We set MainLoop.task[REMINDERS].interval to successInterval since we show reminders right
+        // We set MainLoop.task[MAINLOOP_REMINDERS].interval to successInterval since we show reminders right
         // now and reminders interval depends on showing success - once shown we slow it down.
         // Slowing-down MUST be done before remindersSetProblemsAndToggle since there mainLoop (as TaskRunner)
         // only enables the task (if we have problems) during which it only reads its current
@@ -92,7 +92,7 @@ public class Reminders implements ILoopTaskSuccessChecker {
         // And we do not want reminders-task to be run shortly after with fast-interval.
         mainLoop.slowDownReminders();
 
-        // Set MainLoop.task[REMINDERS].timeNextRun - since this is called outside MainLoop
+        // Set MainLoop.task[MAINLOOP_REMINDERS].timeNextRun - since this is called outside MainLoop
         mainLoop.remindersSetProblemsAndToggle(problems);
 
         if (problems == null)
@@ -135,7 +135,7 @@ public class Reminders implements ILoopTaskSuccessChecker {
         // reminders too often when the problems last seen have not changed actually.
         setProblemsAndSave(newProblems);
 
-        // This will tell MainLoop to slow down task REMINDERS interval to its successInterval (long
+        // This will tell MainLoop to slow down task MAINLOOP_REMINDERS interval to its successInterval (long
         // interval - e.g. 1 hour) and set its timeNextRun - time for next show of Reminders dialog
         // - after the long interval passes. MainLoop will read the value from hasSuccess() here.
         success = true;

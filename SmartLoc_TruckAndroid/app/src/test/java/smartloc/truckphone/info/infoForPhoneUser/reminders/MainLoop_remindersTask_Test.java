@@ -98,10 +98,10 @@ public class MainLoop_remindersTask_Test {
                 mainLoopEngineMock, locTrackerMock, locActivatorMock, infoSpy, remindersSpy,
                 waitingRoomMock, senderMock, util));
 
-        remindersTask = mainLoopSpy.getTask(EMainTask.REMINDERS);
-        remindersNotificationTask = mainLoopSpy.getTask(EMainTask.REMINDERS_NOTIFICATION);
+        remindersTask = mainLoopSpy.getTask(EMainTask.MAINLOOP_REMINDERS);
+        remindersNotificationTask = mainLoopSpy.getTask(EMainTask.MAINLOOP_REMINDERS_NOTIFICATION);
 
-        // necessary for TaskRunner.enableTask() NOT to set new task.REMINDERS.interval
+        // necessary for TaskRunner.enableTask() NOT to set new task.MAINLOOP_REMINDERS.interval
         // when params.taskRestart=false
         doReturn(true).when(mainLoopEngineMock).isRunning();
 

@@ -191,7 +191,7 @@ public class InstrTestBase {
         locStorage.getSharedPreferences().edit().clear();
 
         // stop MainLoop from showing reminders dialog at loop start
-        mainLoopSpy.getTask(EMainTask.REMINDERS).setTimeNextRun(Integer.MAX_VALUE);
+        mainLoopSpy.getTask(EMainTask.MAINLOOP_REMINDERS).setTimeNextRun(Integer.MAX_VALUE);
 
         cancelAllNotifications();
 

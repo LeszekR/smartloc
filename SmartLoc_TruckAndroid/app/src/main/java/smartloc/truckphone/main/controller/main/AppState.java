@@ -948,7 +948,7 @@ public class AppState {
     // =============================================================================================
     public boolean isCheckReqsFast() {
         long defaultVal = config.INTERVAL_CHECK_REQUIREMENTS_NORMAL;
-        long interval = mainStorage.readInterval(makeStorageId_interval(EMainTask.CHECK_REQUIREMENTS), defaultVal);
+        long interval = mainStorage.readInterval(makeStorageId_interval(EMainTask.MAINLOOP_CHECK_REQUIREMENTS), defaultVal);
         return interval < defaultVal;
     }
 }

@@ -133,7 +133,7 @@ public class DialogsTest_AllDialogs extends InstrTestBaseEspresso {
 
     @Test  // TODO 0: fix test
     public void askReminders() {
-        doNothing().when(mainLoopSpy).enableTaskRepsUnlimited(eq(EMainTask.REMINDERS), anyBoolean(), anyBoolean());
+        doNothing().when(mainLoopSpy).enableTaskRepsUnlimited(eq(EMainTask.MAINLOOP_REMINDERS), anyBoolean(), anyBoolean());
         doNothing().when(mainLoopSpy).runAllTasks(isNull());
 
         ProblemArr problems = makeProblemArr(
@@ -388,7 +388,7 @@ public class DialogsTest_AllDialogs extends InstrTestBaseEspresso {
         // Stop tracking
         // ...........................................................
         doNothing().when(locTrackerSpy).stop();
-        doNothing().when(mainLoopSpy).enableTaskSingleRun(eq(EMainTask.AUTOSTART_TRACKING), anyBoolean(), anyBoolean());
+        doNothing().when(mainLoopSpy).enableTaskSingleRun(eq(EMainTask.MAINLOOP_AUTOSTART_TRACKING), anyBoolean(), anyBoolean());
         doNothing().when(eventReportSpy).sendEventPosition(eq(EEventReport.TRACKING_OFF));
         appStateSpy.realCheckProblem(TRACKING_OFF);
 
@@ -417,7 +417,7 @@ public class DialogsTest_AllDialogs extends InstrTestBaseEspresso {
         // app state after stop tracking
         assertFalse(appStateSpy.isTrackingOn());
         verify(locTrackerSpy, times(1)).stop();
-        verify(mainLoopSpy, times(1)).enableTaskSingleRun(eq(EMainTask.AUTOSTART_TRACKING), eq(false), eq(false));
+        verify(mainLoopSpy, times(1)).enableTaskSingleRun(eq(EMainTask.MAINLOOP_AUTOSTART_TRACKING), eq(false), eq(false));
         verify(eventReportSpy, times(1)).sendEventPosition(eq(EEventReport.TRACKING_OFF));
         assertTrue(isNotifShowing(R.id.notif_ask_tracking));
         viewWithId(R.id.button_tracking).check(matches(matchesBackgroundColor(R.color.background_button_main_alarm)));

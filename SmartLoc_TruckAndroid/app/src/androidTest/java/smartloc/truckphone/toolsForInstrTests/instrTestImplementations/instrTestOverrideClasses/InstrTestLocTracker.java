@@ -102,7 +102,7 @@ public class InstrTestLocTracker extends LocTracker {
     public void saveNewPosition() {
         // TODO test-cleanup: if necessary - this is just test implementation
         final long time = System.currentTimeMillis();
-        MyLog.d(TAG, "*** LOCATING SAVE_POSITION after: " + timeDiff(time, timeLastSavedPosition) + " ms ***");
+        MyLog.d(TAG, "*** LOCATING LOCTRACK_SAVE_POSITION after: " + timeDiff(time, timeLastSavedPosition) + " ms ***");
         timeLastSavedPosition = time;
 
         super.saveNewPosition();

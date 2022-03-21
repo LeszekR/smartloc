@@ -25,7 +25,7 @@ import static smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTrack
 import static smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTracking.DIALOG_IF_TRACKING_ON_BUT_HAS_PROBLEMS;
 import static smartloc.truckphone.info.infoForServer.EEventReport.TRACKING_OFF;
 import static smartloc.truckphone.info.infoForServer.EEventReport.TRACKING_ON;
-import static smartloc.truckphone.main.controller.main.mainLoop.EMainTask.AUTOSTART_TRACKING;
+import static smartloc.truckphone.main.controller.main.mainLoop.EMainTask.MAINLOOP_AUTOSTART_TRACKING;
 import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.mainThread;
 import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.makeProblemArr;
 
@@ -274,7 +274,7 @@ public class InstrTestBase_LocActivator extends InstrTestBaseUiAuto {
 
     protected void mainLoopActivateTracking() {
         locStorage.setTrackingAutoActivateDate(new Date(0, 0, 0));
-        mainLoopSpy.enableTaskSingleRun(AUTOSTART_TRACKING, true, true);
+        mainLoopSpy.enableTaskSingleRun(MAINLOOP_AUTOSTART_TRACKING, true, true);
     }
 
 
@@ -520,10 +520,10 @@ public class InstrTestBase_LocActivator extends InstrTestBaseUiAuto {
         // - MainLoop tracking-auto-activation on / off
         // ...........................................................
         nMainLoopTrackAutoActivation_Enable += assertMainLoop.mainLoopTrackAutoActivation_EnabledTimes;
-        verify(mainLoopSpy, times(nMainLoopTrackAutoActivation_Enable)).enableTaskSingleRun(eq(AUTOSTART_TRACKING), anyBoolean(), anyBoolean());
+        verify(mainLoopSpy, times(nMainLoopTrackAutoActivation_Enable)).enableTaskSingleRun(eq(MAINLOOP_AUTOSTART_TRACKING), anyBoolean(), anyBoolean());
 
         nMainLoopTrackAutoActivation_Disable += assertMainLoop.mainLoopTrackAutoActivation_DisabledTimes;
-        verify(mainLoopSpy, times(nMainLoopTrackAutoActivation_Disable)).disableTask(AUTOSTART_TRACKING);
+        verify(mainLoopSpy, times(nMainLoopTrackAutoActivation_Disable)).disableTask(MAINLOOP_AUTOSTART_TRACKING);
     }
 
     @Builder

@@ -1412,10 +1412,10 @@ public class AppState_Test {
     public void isCheckReqsFast() {
         assertFalse(appState.isCheckReqsFast());
 
-        mainStorage.saveInterval(makeStorageId_interval(EMainTask.CHECK_REQUIREMENTS), config.INTERVAL_CHECK_REQUIREMENTS_FAST);
+        mainStorage.saveInterval(makeStorageId_interval(EMainTask.MAINLOOP_CHECK_REQUIREMENTS), config.INTERVAL_CHECK_REQUIREMENTS_FAST);
         assertTrue(appState.isCheckReqsFast());
 
-        mainStorage.saveInterval(makeStorageId_interval(EMainTask.CHECK_REQUIREMENTS), config.INTERVAL_CHECK_REQUIREMENTS_NORMAL);
+        mainStorage.saveInterval(makeStorageId_interval(EMainTask.MAINLOOP_CHECK_REQUIREMENTS), config.INTERVAL_CHECK_REQUIREMENTS_NORMAL);
         assertFalse(appState.isCheckReqsFast());
     }
 

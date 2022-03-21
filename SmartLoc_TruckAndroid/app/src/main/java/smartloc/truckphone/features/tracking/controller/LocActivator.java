@@ -95,7 +95,7 @@ public class LocActivator {
         // when tracking is enabled.
         locStorage.setTrackingEnabled(false);
 
-        mainLoop.enableTaskSingleRun(EMainTask.AUTOSTART_TRACKING, false, false);
+        mainLoop.enableTaskSingleRun(EMainTask.MAINLOOP_AUTOSTART_TRACKING, false, false);
     }
 
     /**

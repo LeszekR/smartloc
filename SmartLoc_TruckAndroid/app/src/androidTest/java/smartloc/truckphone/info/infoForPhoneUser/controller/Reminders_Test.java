@@ -57,7 +57,7 @@ public class Reminders_Test extends InstrTestBaseUiAuto {
         utilsTime = appGraph.utilsTime();
         reqsStorage = appGraph.reqsStorage();
         problems = new ProblemArr();
-        remindersTask = mainLoopSpy.getTask(EMainTask.REMINDERS);
+        remindersTask = mainLoopSpy.getTask(EMainTask.MAINLOOP_REMINDERS);
     }
 
     @Test
@@ -121,7 +121,7 @@ public class Reminders_Test extends InstrTestBaseUiAuto {
         reminders.showReminders(problems, false);
 
         viewWithTextId(R.string.dialog_reminders_with_problems).check(isShowing());
-        assertTrue(reminders.hasSuccess(EMainTask.REMINDERS));
+        assertTrue(reminders.hasSuccess(EMainTask.MAINLOOP_REMINDERS));
         assertEquals(problems.convertToString(), reqsStorage.getReminders());
 
         // APP NOT VISIBLE
@@ -141,7 +141,7 @@ public class Reminders_Test extends InstrTestBaseUiAuto {
 
         reminders.showReminders(problems, false);
 
-        assertFalse(reminders.hasSuccess(EMainTask.REMINDERS));
+        assertFalse(reminders.hasSuccess(EMainTask.MAINLOOP_REMINDERS));
         assertNotEquals(problems.convertToString(), reqsStorage.getReminders());
         assertEquals(remindersStr, reqsStorage.getReminders());
 
@@ -156,7 +156,7 @@ public class Reminders_Test extends InstrTestBaseUiAuto {
 
         reminders.showReminders(problems, false);
 
-        assertFalse(reminders.hasSuccess(EMainTask.REMINDERS));
+        assertFalse(reminders.hasSuccess(EMainTask.MAINLOOP_REMINDERS));
         assertNotNull(reqsStorage.getReminders());
         assertEquals(remindersStr, reqsStorage.getReminders());
     }
@@ -214,7 +214,7 @@ public class Reminders_Test extends InstrTestBaseUiAuto {
         uiLaunchApp();
 
 
-        // CREATE SOME PROBLEMS FOR REMINDERS
+        // CREATE SOME PROBLEMS FOR MAINLOOP_REMINDERS
         appStateSpy.prepProblems(makeProblemArr(NETWORK_LONG_OFF, PERMISSION_LOC_OFF));
 
 
@@ -222,7 +222,7 @@ public class Reminders_Test extends InstrTestBaseUiAuto {
         //  - opening dialog from notification when other dialog is in foreground - new dialog
         //    should appear immediately after closing the visible one
         //  - reminders show problems
-        //  - MainLoop task[REMINDERS] timeNextRun is set as now + successInterval
+        //  - MainLoop task[MAINLOOP_REMINDERS] timeNextRun is set as now + successInterval
         //  - previously scheduled Dialogs.askReminders() dialog is dropped after showing reminders from notification
         // ...........................................................
         // APP VISIBLE
@@ -244,7 +244,7 @@ public class Reminders_Test extends InstrTestBaseUiAuto {
 
         //  SCENARIO - app visible - NO dialog on top - withSimple problems
         //  - reminders show problems
-        //  - MainLoop task[REMINDERS] timeNextRun is set as now + successInterval
+        //  - MainLoop task[MAINLOOP_REMINDERS] timeNextRun is set as now + successInterval
         //  - previously scheduled Dialogs.askReminders() dialog is dropped after showing reminders from notification
         // ...........................................................
         // APP VISIBLE
@@ -269,13 +269,13 @@ public class Reminders_Test extends InstrTestBaseUiAuto {
         uiLaunchApp();
 
         // ***************************************************************************************
-        // NO PROBLEMS FOR REMINDERS
+        // NO PROBLEMS FOR MAINLOOP_REMINDERS
         appStateSpy.killProblemsAll();
 
 
         //  SCENARIO - withSimple dialog on top - NO problems
         //  - reminders show ok-message
-        //  - MainLoop task[REMINDERS] is disabled
+        //  - MainLoop task[MAINLOOP_REMINDERS] is disabled
         //  - previously scheduled Dialogs.askReminders() dialog is dropped
         // ...........................................................
         // APP VISIBLE
@@ -297,7 +297,7 @@ public class Reminders_Test extends InstrTestBaseUiAuto {
 
         //  SCENARIO - withSimple NO dialog on top - NO problems
         //  - reminders show ok-message
-        //  - MainLoop task[REMINDERS] is disabled
+        //  - MainLoop task[MAINLOOP_REMINDERS] is disabled
         //  - previously scheduled Dialogs.askReminders() dialog is dropped
         // ...........................................................
         // APP VISIBLE
@@ -342,7 +342,7 @@ public class Reminders_Test extends InstrTestBaseUiAuto {
                                                              int textIdWithProblems,
                                                              int closeButtonTextId) {
 
-        // get approx time of call to MainLoop that should set task REMINDERS params
+        // get approx time of call to MainLoop that should set task MAINLOOP_REMINDERS params
         final long timeNow = utilsTime.nowMillis();
 
         // TEST ACTION - tap notification
@@ -352,7 +352,7 @@ public class Reminders_Test extends InstrTestBaseUiAuto {
         // ASSERT reminders dialog is showing, and contains required text
         assertTrue(device.wait(uiUntilHasByTextContainsId(textIdWithProblems), waitTime()));
 
-        // ASSERT MainLoop task[REMINDERS] is enabled|disabled as required
+        // ASSERT MainLoop task[MAINLOOP_REMINDERS] is enabled|disabled as required
         if (taskShouldBeActive) {
             assertTrue(remindersTask.isActive());
             assertTrue(remindersTask.getTimeNextRun() > timeNow + config.INTERVAL_CHECK_REQUIREMENTS_NORMAL * 2);

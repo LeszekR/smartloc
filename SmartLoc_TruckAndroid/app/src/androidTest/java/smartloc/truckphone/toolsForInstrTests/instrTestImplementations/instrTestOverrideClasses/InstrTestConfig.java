@@ -47,7 +47,12 @@ public class InstrTestConfig extends Config {
 
         MIN_INTERVAL_LOCATION_MANAGER = UNIT_1;
         TIMEOUT_SLOW_DOWN_TRACKING = UNIT_2 * 10 * 1000;  // THIS MUST BE IN SECONDS!
-        TIMEOUT_RELEASE_LOCATION_PACKETS_WAITING_ACCURACY = N_REPS_ADJUST_LOC_ACCURACY * INTERVAL_RELEASE_PACKETS_WITH_LOCATION;
+
+        // Added 0.5 to avoid racing conditions in tests and have it determined which will run
+        // sooner between:
+        // - LocTracker.releaseWaitingPacketsTaskCallback()
+        // - MainLoop.releaseLocationPacketsOnTimeout()
+        TIMEOUT_RELEASE_LOCATION_PACKETS_WAITING_ACCURACY = (long) ((N_REPS_ADJUST_LOC_ACCURACY + 0.5) * INTERVAL_RELEASE_PACKETS_WITH_LOCATION);
 
         INTERVAL_RELEASE_PACKETS_ON_RESTORED_LOCATION = UNIT_3;
         TIMEOUT_RELEASE_PACKETS_ON_RESTORED_LOCATION = INTERVAL_RELEASE_PACKETS_ON_RESTORED_LOCATION * 4;

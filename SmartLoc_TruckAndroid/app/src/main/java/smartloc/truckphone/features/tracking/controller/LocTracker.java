@@ -31,11 +31,11 @@ import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.schedul
 import smartloc.truckphone.netGsmComm.model.packet.PacketToServer;
 import smartloc.truckphone.testTools.MyLog;
 
-import static smartloc.truckphone.features.tracking.controller.ELocTask.RELEASE_PACKETS_WITH_LOCATION;
-import static smartloc.truckphone.features.tracking.controller.ELocTask.SAVE_POSITION;
+import static smartloc.truckphone.features.tracking.controller.ELocTask.LOCTRACK_RELEASE_PACKETS_WITH_LOCATION;
+import static smartloc.truckphone.features.tracking.controller.ELocTask.LOCTRACK_SAVE_POSITION;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTracking.DIALOG_NEVER;
-import static smartloc.truckphone.main.controller.main.mainLoop.EMainTask.RELEASE_LOCATION_PACKETS_WAITING_ACCURACY;
-import static smartloc.truckphone.main.controller.main.mainLoop.EMainTask.RELEASE_PACKETS_ON_RESTORED_LOCATION;
+import static smartloc.truckphone.main.controller.main.mainLoop.EMainTask.MAINLOOP_RELEASE_LOCATION_PACKETS_WAITING_ACCURACY;
+import static smartloc.truckphone.main.controller.main.mainLoop.EMainTask.MAINLOOP_RELEASE_PACKETS_ON_RESTORED_LOCATION;
 
 
 /**
@@ -113,14 +113,14 @@ public class LocTracker extends TaskRunner<Location> {
     @Override
     protected void createTasks() {
         addPermanentTask(
-                SAVE_POSITION,
+                LOCTRACK_SAVE_POSITION,
                 config.INTERVAL_TRACKING_SLOW,
                 null,
                 null,
                 this::saveNewPosition);
 
         addSingleRunTask(
-                RELEASE_PACKETS_WITH_LOCATION,
+                LOCTRACK_RELEASE_PACKETS_WITH_LOCATION,
                 config.INTERVAL_RELEASE_PACKETS_WITH_LOCATION,
                 config.INTERVAL_RELEASE_PACKETS_WITH_LOCATION,
                 SchedulerPositionedWaitingRoom.class,
@@ -206,7 +206,7 @@ public class LocTracker extends TaskRunner<Location> {
             // making sure that releasing packets will be eventually called even if LocationManager
             // fails to call onLocationChanged() ever again.
             else
-                mainLoop.enableTaskSingleRun(RELEASE_LOCATION_PACKETS_WAITING_ACCURACY, false, true);
+                mainLoop.enableTaskSingleRun(MAINLOOP_RELEASE_LOCATION_PACKETS_WAITING_ACCURACY, false, true);
         }
     }
 
@@ -227,14 +227,14 @@ public class LocTracker extends TaskRunner<Location> {
         // LocationManager may not have started, then it is MainLoop who is forcing the release.
         // In such a case we disable the task to avoid it staying active with no packets waiting
         // for position. This will also call readjustment of LocationManager interval.
-        disableTask(RELEASE_PACKETS_WITH_LOCATION);
+        disableTask(LOCTRACK_RELEASE_PACKETS_WITH_LOCATION);
         disableMainLoopLocWaitingTasks();
     }
 
     private void disableMainLoopLocWaitingTasks() {
         mainLoop.disableTask(
-                RELEASE_LOCATION_PACKETS_WAITING_ACCURACY,
-                RELEASE_PACKETS_ON_RESTORED_LOCATION
+                MAINLOOP_RELEASE_LOCATION_PACKETS_WAITING_ACCURACY,
+                MAINLOOP_RELEASE_PACKETS_ON_RESTORED_LOCATION
         );
     }
 
@@ -265,7 +265,7 @@ public class LocTracker extends TaskRunner<Location> {
      * <br> <li>
      * Else if locating is unavailable for any reason then:
      * <br>- starts waiting timeout (approx. 1 min) for the user to fix the problems by enabling
-     * {@link MainLoop} task {@link EMainTask#RELEASE_PACKETS_ON_RESTORED_LOCATION}
+     * {@link MainLoop} task {@link EMainTask#MAINLOOP_RELEASE_PACKETS_ON_RESTORED_LOCATION}
      * <br>- if locating is restored - {@link MainLoop} will call back <tt>releasePacketsWaitingForLocation</tt>
      * to try and get fresh location
      * <br>- else after the timeout <tt>MainLoop</tt> will call {@link LocTracker#releaseWaitingPacketsNow()}
@@ -318,8 +318,8 @@ public class LocTracker extends TaskRunner<Location> {
             if (nRepsAdjustAccuracy == 0)
                 nRepsAdjustAccuracy = config.N_REPS_ADJUST_LOC_ACCURACY;
 
-            enableTaskSingleRun(RELEASE_PACKETS_WITH_LOCATION, false, false);
-            mainLoop.enableTaskSingleRun(RELEASE_LOCATION_PACKETS_WAITING_ACCURACY, false, false);
+            enableTaskSingleRun(LOCTRACK_RELEASE_PACKETS_WITH_LOCATION, false, false);
+            mainLoop.enableTaskSingleRun(MAINLOOP_RELEASE_LOCATION_PACKETS_WAITING_ACCURACY, false, false);
         }
 
         // Tracking is on, locating is unavailable but we have fresh location. We:
@@ -334,7 +334,7 @@ public class LocTracker extends TaskRunner<Location> {
             // - after the timeout MainLoop will release the packets waiting no longer
         else {
             mainLoop.enableTaskRepsLimited(
-                    EMainTask.RELEASE_PACKETS_ON_RESTORED_LOCATION,
+                    EMainTask.MAINLOOP_RELEASE_PACKETS_ON_RESTORED_LOCATION,
                     false,
                     (int) (config.TIMEOUT_RELEASE_PACKETS_ON_RESTORED_LOCATION / config.INTERVAL_RELEASE_PACKETS_ON_RESTORED_LOCATION),
                     false);
@@ -346,12 +346,12 @@ public class LocTracker extends TaskRunner<Location> {
     // ==============================================================================================
 
     /**
-     * <p>1. Enables <tt>MainLoop's</tt> task <tt>SLOW_DOWN_TRACKING</tt> which will
+     * <p>1. Enables <tt>MainLoop's</tt> task <tt>MAINLOOP_SLOW_DOWN_TRACKING</tt> which will
      * automatically slow down tracking to <tt>{@link Config#INTERVAL_TRACKING_SLOW}</tt>
      * after shorter of times:
      * <br>  - <tt>fastTrackingDurationSec</tt>
      * <br>  - <tt>{@link Config#TIMEOUT_SLOW_DOWN_TRACKING}</tt>
-     * <br><br> 2. Sets <tt>SAVE_POSITION</tt> task interval to <tt>{@link Config#INTERVAL_TRACKING_FAST}</tt>
+     * <br><br> 2. Sets <tt>LOCTRACK_SAVE_POSITION</tt> task interval to <tt>{@link Config#INTERVAL_TRACKING_FAST}</tt>
      * <br><br>3. Adjusts <tt>loopInterval</tt> - via {@link TaskRunner#enableTaskRepsLimited(IELoopTask, boolean, Integer, boolean)}.     *
      *
      * @param fastTrackingDurationSec time in s for which server asked for tracking to keep fast frequency
@@ -362,16 +362,16 @@ public class LocTracker extends TaskRunner<Location> {
         locStorage.setTimeEndFastTracking(endTimestamp);
 
         mainLoop.setSlowDownTrackingTimeout(durationSec);
-        mainLoop.enableTaskSingleRun(EMainTask.SLOW_DOWN_TRACKING, false, true);
+        mainLoop.enableTaskSingleRun(EMainTask.MAINLOOP_SLOW_DOWN_TRACKING, false, true);
 
-        getTask(SAVE_POSITION).setInterval(config.INTERVAL_TRACKING_FAST);
-        restartPermanentTask(SAVE_POSITION);
+        getTask(LOCTRACK_SAVE_POSITION).setInterval(config.INTERVAL_TRACKING_FAST);
+        restartPermanentTask(LOCTRACK_SAVE_POSITION);
     }
 
     public void slowDownTracking() {
-        getTask(SAVE_POSITION).setInterval(config.INTERVAL_TRACKING_SLOW);
-        restartPermanentTask(SAVE_POSITION);
+        getTask(LOCTRACK_SAVE_POSITION).setInterval(config.INTERVAL_TRACKING_SLOW);
+        restartPermanentTask(LOCTRACK_SAVE_POSITION);
 
-        mainLoop.disableTask(EMainTask.SLOW_DOWN_TRACKING);
+        mainLoop.disableTask(EMainTask.MAINLOOP_SLOW_DOWN_TRACKING);
     }
 }

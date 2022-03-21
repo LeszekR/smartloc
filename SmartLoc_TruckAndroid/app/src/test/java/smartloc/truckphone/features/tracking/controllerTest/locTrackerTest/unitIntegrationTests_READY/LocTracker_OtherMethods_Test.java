@@ -33,8 +33,8 @@ public class LocTracker_OtherMethods_Test extends UnitTestBase_LocTracker {
 
     @Test
     public void createTasks() {
-        assertTrue(locTrackerSpy.getTasks().stream().anyMatch(t -> t.id.equals(ELocTask.SAVE_POSITION)));
-        assertTrue(locTrackerSpy.getTasks().stream().anyMatch(t -> t.id.equals(ELocTask.RELEASE_PACKETS_WITH_LOCATION)));
+        assertTrue(locTrackerSpy.getTasks().stream().anyMatch(t -> t.id.equals(ELocTask.LOCTRACK_SAVE_POSITION)));
+        assertTrue(locTrackerSpy.getTasks().stream().anyMatch(t -> t.id.equals(ELocTask.LOCTRACK_RELEASE_PACKETS_WITH_LOCATION)));
     }
 
     @Test  // READY 22.01.15 11:05
