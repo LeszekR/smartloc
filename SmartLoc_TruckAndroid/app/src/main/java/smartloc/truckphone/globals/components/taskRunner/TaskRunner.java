@@ -304,7 +304,7 @@ public abstract class TaskRunner<T> {
     protected final void addRepsLimitedTask(
             @NotNull IELoopTask id,
             long interval,
-            Long failInterval,
+            @Nullable Long failInterval,
             @Nullable Class<? extends ILoopTaskSuccessChecker> nextRunSetterClass,
             @NotNull Runnable callback,
             @NotNull Integer nReps,
@@ -432,7 +432,7 @@ public abstract class TaskRunner<T> {
     private boolean isTaskDue(@NotNull LoopTask task, long timeNow) {
         // TODO test-cleanup: remove log after tests
         final boolean due = task.getTimeNextRun() < timeNow + loopInterval + config.INTERVAL_MARGIN;
-        logTaskRunner(TAG, "isTaskDue() = " + due + ": timeNow " + timeNow % 100000 + ", timeNextRun " + task.getTimeNextRun() % 100000 + ", " + task.id);
+        logTaskRunner(TAG, "isTaskDue() = " + due + ": timeNow " + timeNow % 1000000 + ", timeNextRun " + task.getTimeNextRun() % 1000000 + ", " + task.id);
 
         return task.getTimeNextRun() < timeNow + loopInterval + config.INTERVAL_MARGIN;
     }

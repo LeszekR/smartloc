@@ -35,7 +35,6 @@ import static smartloc.truckphone.features.tracking.controller.ELocTask.LOCTRACK
 import static smartloc.truckphone.globals.components.taskRunner.TaskRunnerStorage.makeStorageId_active;
 import static smartloc.truckphone.globals.components.taskRunner.TaskRunnerStorage.makeStorageId_nReps;
 import static smartloc.truckphone.globals.components.taskRunner.TaskRunnerStorage.makeStorageId_timeNextRun;
-import static smartloc.truckphone.main.controller.main.mainLoop.EMainTask.MAINLOOP_RELEASE_LOCATION_PACKETS_WAITING_ACCURACY;
 import static smartloc.truckphone.testTools.MyLog.cleanName;
 import static smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils.joinWaitingThread;
 import static smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils.justStartWaiting;
@@ -67,7 +66,8 @@ public class LocTracker_ReleaseWaitingPackets_Test extends InstrTestBase_LocTrac
 
         locTrackerSpy.getTasks().remove(taskLocSavePositions);
         prepTask(config, false, 0, 0, taskLocReleasePackets);
-        doNothing().when(mainLoopSpy).enableTaskSingleRun(eq(MAINLOOP_RELEASE_LOCATION_PACKETS_WAITING_ACCURACY), anyBoolean(), anyBoolean());
+        doNothing().when(mainLoopSpy).enableTaskReleasePacketsOnTimeout(anyBoolean(), anyBoolean());
+//        doNothing().when(mainLoopSpy).enableTaskSingleRun(eq(MAINLOOP_RELEASE_LOCATION_PACKETS_ON_TIMEOUT), anyBoolean(), anyBoolean());
 
 
         // WITH
@@ -116,7 +116,8 @@ public class LocTracker_ReleaseWaitingPackets_Test extends InstrTestBase_LocTrac
         locTrackerSpy.getTasks().remove(taskLocSavePositions);
 
         prepTask(config, false, 0, 0, taskLocReleasePackets);
-        doNothing().when(mainLoopSpy).enableTaskSingleRun(eq(MAINLOOP_RELEASE_LOCATION_PACKETS_WAITING_ACCURACY), anyBoolean(), anyBoolean());
+        doNothing().when(mainLoopSpy).enableTaskReleasePacketsOnTimeout(anyBoolean(), anyBoolean());
+//        doNothing().when(mainLoopSpy).enableTaskSingleRun(eq(MAINLOOP_RELEASE_LOCATION_PACKETS_ON_TIMEOUT), anyBoolean(), anyBoolean());
 
 
         // WITH
@@ -222,7 +223,7 @@ public class LocTracker_ReleaseWaitingPackets_Test extends InstrTestBase_LocTrac
     }
 
     @Test  // READY 2022-01-12 11:00
-    public void lt46_with_trackingOn_locatingAvailable_hasLastLocation_accuracyBad__whenTrackingDisabled__releases_immediately_withLastLocation() {
+    public void lt46_with_trackOn_locatAvailable_hasLastLoc_accuracyBad__whenTrackDisabled__releases_now_withLastLocation() {
 
         // engine           --X--i------------\------------\-X-i--\--\Y-----
         // savePositions    --0--1------------\------------\---------2------
@@ -233,8 +234,8 @@ public class LocTracker_ReleaseWaitingPackets_Test extends InstrTestBase_LocTrac
                 /* 1 */ timeRestartLocManager + delayInstantLocManager + timeRunTasks + timeRestartLocManager
                 /* 2 */ + (intervalSavePosSlow + timeRunTasks) * 2 + intervalReleasePack / 2;
         timeoutMs_B = timeoutMs_A +
-                /* 1 */ timeRestartLocManager + delayInstantLocManager + timeRunTasks + timeRestartLocManager
-                /* 2 */ + (intervalReleasePack + timeRunTasks) * 2 + intervalReleasePack / 2;
+                /* 2 */ timeRestartLocManager + delayInstantLocManager + timeRunTasks + timeRestartLocManager
+                /* 3 */ + (intervalReleasePack + timeRunTasks) * 2 + intervalReleasePack / 2;
 
         prepTask(config, false, 0, 0, taskLocReleasePackets);
 
@@ -268,7 +269,6 @@ public class LocTracker_ReleaseWaitingPackets_Test extends InstrTestBase_LocTrac
         assertFalse(taskLocReleasePackets.isActive());
         // .......
         joinWaitingThread(waitingThread_A);
-//        doNothing().when(mainLoopSpy).enableTaskSingleRun(MAINLOOP_RELEASE_LOCATION_PACKETS_WAITING_ACCURACY, false, false);
         schedulerPositionedSpy.scheduleCurrentPositionReport();
         assertEquals(1, locStorage.getPacketsWaitingForPosition().size());
         assertTrue(taskLocReleasePackets.isActive());
@@ -281,9 +281,7 @@ public class LocTracker_ReleaseWaitingPackets_Test extends InstrTestBase_LocTrac
         // WHEN
         // - tracking disabled
         // .......
-        verify(locTrackerSpy, never()).releaseWaitingPacketsNow();
         joinWaitingThread(waitingThread_B);
-        verify(locTrackerSpy, never()).releaseWaitingPacketsNow();
         // .......
         locActivatorSpy.disableTracking();
         // .......
@@ -712,9 +710,7 @@ public class LocTracker_ReleaseWaitingPackets_Test extends InstrTestBase_LocTrac
         // - the waiting packets are released immediately
         // - withSimple the last good location
         // .......
-        /**/assertTrue(taskLocReleasePackets.isActive());
         joinWaitingThread(waitingThread_B);
-        /**/assertFalse(taskLocReleasePackets.isActive());
         // .......
         verify(locTrackerSpy, never()).releaseWaitingPacketsNow();
         verify(locTrackerSpy, times(1)).releaseWaitingPacketsTaskCallback();

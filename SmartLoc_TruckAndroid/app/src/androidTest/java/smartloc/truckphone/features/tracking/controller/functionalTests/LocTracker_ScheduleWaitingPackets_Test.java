@@ -32,7 +32,7 @@ import static smartloc.truckphone.features.tracking.controller.ELocTask.LOCTRACK
 import static smartloc.truckphone.globals.components.taskRunner.TaskRunnerStorage.makeStorageId_active;
 import static smartloc.truckphone.globals.components.taskRunner.TaskRunnerStorage.makeStorageId_nReps;
 import static smartloc.truckphone.globals.components.taskRunner.TaskRunnerStorage.makeStorageId_timeNextRun;
-import static smartloc.truckphone.main.controller.main.mainLoop.EMainTask.MAINLOOP_RELEASE_LOCATION_PACKETS_WAITING_ACCURACY;
+import static smartloc.truckphone.main.controller.main.mainLoop.EMainTask.MAINLOOP_RELEASE_LOCATION_PACKETS_ON_TIMEOUT;
 import static smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils.joinWaitingThread;
 import static smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils.justStartWaiting;
 import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.locationToString;
@@ -594,8 +594,8 @@ public class LocTracker_ScheduleWaitingPackets_Test extends InstrTestBase_LocTra
                 /* 3 */ + timeRunTasks + intervalReleasePack * 3;
 
         locTrackerSpy.getTasks().remove(taskLocSavePositions);
-        mainLoopSpy.removeAllTasksExcept(taskMainReleaseOnRestored, taskMainReleaseOnTimeout);
-        mainLoopSpy.doNothingExceptInTasks(MAINLOOP_RELEASE_LOCATION_PACKETS_WAITING_ACCURACY);
+//        mainLoopSpy.removeAllTasksExcept(taskMainReleaseOnRestored, taskMainReleaseOnTimeout);
+//        mainLoopSpy.doNothingExceptInTasks(MAINLOOP_RELEASE_LOCATION_PACKETS_ON_TIMEOUT);
 
         // WITH
         // - tracking on
@@ -989,7 +989,7 @@ public class LocTracker_ScheduleWaitingPackets_Test extends InstrTestBase_LocTra
 
         timeoutMs_A =
                 /* 1 */ (timeRestartLocManager + delayInstant + timeRunTasks + timeRestartLocManager)
-                /* 2 */ + (int) (config.TIMEOUT_RELEASE_LOCATION_PACKETS_WAITING_ACCURACY) - intervalReleasePack;
+                /* 2 */ + intervalReleasePackTimeout * nRepsReleaseOnTimeout - intervalReleasePack;
         timeoutMs_B = timeoutMs_A
                 /* 3 */ + intervalReleasePack * 2;
 
@@ -998,8 +998,8 @@ public class LocTracker_ScheduleWaitingPackets_Test extends InstrTestBase_LocTra
         // a little sooner - checking that the task's nextTimeRun is closer than INTERVAL_MARGIN
         // With very short times in InstrTestConfig this ruins the test's time-schedule when other
         // tasks make MainLoop tick faster than it would only running tasks necessary for the test.
-        mainLoopSpy.removeAllTasksExcept(taskMainReleaseOnTimeout, taskMainReleaseOnRestored);
-        mainLoopSpy.doNothingExceptInTasks(MAINLOOP_RELEASE_LOCATION_PACKETS_WAITING_ACCURACY);
+//        mainLoopSpy.removeAllTasksExcept(taskMainReleaseOnTimeout, taskMainReleaseOnRestored);
+//        mainLoopSpy.doNothingExceptInTasks(MAINLOOP_RELEASE_LOCATION_PACKETS_ON_TIMEOUT);
         locTrackerSpy.getTasks().remove(taskLocSavePositions);
         final Location expectedLocation = makeLocationGps(1.01, 2.01, 100, null);
         doReturn(expectedLocation).when(locReceiverSpy).getLastGoodLocation();
@@ -1044,11 +1044,7 @@ public class LocTracker_ScheduleWaitingPackets_Test extends InstrTestBase_LocTra
         // - LocTracker was never called to release packets
         // - LocationManger is started (restarted once to adjust initial interval to the task)
         // .......
-        /**/assertTrue(taskMainReleaseOnTimeout.isActive());
-        /**/assertTrue(taskLocReleasePackets.isActive());
         joinWaitingThread(waitingThread_A);
-        /**/assertTrue(taskMainReleaseOnTimeout.isActive());
-        /**/assertTrue(taskLocReleasePackets.isActive());
         // .......
         verify(locTrackerSpy, times(nPackets)).releasePacketsWaitingForLocation(appStateSpy.checkForTrackingNow());
         // .......
@@ -1105,14 +1101,15 @@ public class LocTracker_ScheduleWaitingPackets_Test extends InstrTestBase_LocTra
         // releasePackets   --0--------------\-------
         //                  --1-------2-------------3
 
-        final int timeoutReleasePackets = (int) (config.TIMEOUT_RELEASE_LOCATION_PACKETS_WAITING_ACCURACY);
+        final int timeoutReleasePackets =  intervalReleasePackTimeout * nRepsReleaseOnTimeout;
+//        final int timeoutReleasePackets = (int) (config.TIMEOUT_RELEASE_LOCATION_PACKETS_ON_TIMEOUT);
         timeoutMs_A =
                 /* 1 */ (timeRestartLocManager + delayInstant + timeRunTasks + timeRestartLocManager) * 2
                 /* 2 */ + intervalReleasePack * 2 + intervalReleasePack / 3;
         timeoutMs_B = timeoutMs_A
                 /* 3 */ + timeoutReleasePackets - (intervalReleasePack * 2 + intervalReleasePack / 3) + intervalReleasePack * 3;
 
-        mainLoopSpy.doNothingExceptInTasks(MAINLOOP_RELEASE_LOCATION_PACKETS_WAITING_ACCURACY);
+        mainLoopSpy.doNothingExceptInTasks(MAINLOOP_RELEASE_LOCATION_PACKETS_ON_TIMEOUT);
         locTrackerSpy.getTasks().remove(taskLocSavePositions);
 
 

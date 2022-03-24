@@ -56,7 +56,7 @@ import smartloc.truckphone.netGsmComm.model.packetToServerHandlers.PacketToServe
  * for fresh location and then call <tt>Sender</tt> to try and them all immediately.
  * <p><br>
  * If this is not the first call and timeout of waiting for fresh location expired
- * (the timeout is set in <tt>{@link Config#TIMEOUT_RELEASE_LOCATION_PACKETS_WAITING_ACCURACY}</tt>)
+ * (the timeout is set in <tt>{@link Config#TIMEOUT_RELEASE_LOCATION_PACKETS_ON_TIMEOUT}</tt>)
  * and getting fresh location is still impossible - calls the <tt>LoopTask.callback</tt>
  * with <tt>Location = null</tt>.
  * <p><br>

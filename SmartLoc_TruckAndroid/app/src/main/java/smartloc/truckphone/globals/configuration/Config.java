@@ -4,6 +4,9 @@ import javax.inject.Singleton;
 
 import smartloc.truckphone.exceptions.EProdException;
 import smartloc.truckphone.exceptions.MException;
+import smartloc.truckphone.features.tracking.controller.LocTracker;
+import smartloc.truckphone.globals.components.taskRunner.TaskRunner;
+import smartloc.truckphone.main.controller.main.mainLoop.MainLoop;
 
 
 /**
@@ -98,7 +101,18 @@ public class Config {
     public final int N_REPS_ADJUST_LOC_ACCURACY = 5;
 
     public /*final*/ long TIMEOUT_SLOW_DOWN_TRACKING = ONE_MINUTE;
-    public /*final*/ long TIMEOUT_RELEASE_LOCATION_PACKETS_WAITING_ACCURACY = N_REPS_ADJUST_LOC_ACCURACY * INTERVAL_RELEASE_PACKETS_WITH_LOCATION; // see comment in MainLoop where we create task RELEASE_LOCATION_PACKETS_ON_TIMEOUT
+
+    //    public /*final*/ long TIMEOUT_RELEASE_LOCATION_PACKETS_ON_TIMEOUT = N_REPS_ADJUST_LOC_ACCURACY * INTERVAL_RELEASE_PACKETS_WITH_LOCATION; // see comment in MainLoop where we create task RELEASE_LOCATION_PACKETS_ON_TIMEOUT
+    /** We want {@link MainLoop} task <tt>MAINLOOP_RELEASE_LOCATION_PACKETS_ON_TIMEOUT</tt> to always
+     * wait for {@link LocTracker} to try N_REPS_ADJUST_LOC_ACCURACY times to get good location for
+     * waiting packets. Since {@link TaskRunner} can shorten interval of its tasks when its current
+     * when its current <tt>interval</tt> is longer we use limited reps task instead of simple
+     * timeout here. See code comment in <tt>MainLoop.createTasks()</tt> where task
+     * MAINLOOP_RELEASE_LOCATION_PACKETS_ON_TIMEOUT is added to <tt>MainLoop.tasks</tt>.
+     * The task will run twice as fast as <tt>LocTracker</tt> trying to get new location for the
+     * packets and run its last rep just after <tt>LocTracker</tt> finished trying. */
+    public /*final*/ long INTERVAL_RELEASE_LOCATION_PACKETS_ON_TIMEOUT = INTERVAL_RELEASE_PACKETS_WITH_LOCATION / 2; // see comment in MainLoop where we create task RELEASE_LOCATION_PACKETS_ON_TIMEOUT
+    public /*final*/ int N_REPS_RELEASE_LOCATION_PACKETS_ON_TIMEOUT = N_REPS_ADJUST_LOC_ACCURACY * 2 + 1;
 
     public /*final*/ long MAX_AGE_LAST_LOC = ONE_MINUTE * 5;
     public /*final*/ int MIN_DISTANCE_CHANGE_M = 10;

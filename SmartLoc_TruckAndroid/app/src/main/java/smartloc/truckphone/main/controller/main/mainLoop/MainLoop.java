@@ -22,6 +22,7 @@ import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.Sender;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerPositionedWaitingRoom;
 import smartloc.truckphone.test_helpers.waiting_counters.WaitingLock;
 
+import static smartloc.truckphone.main.controller.main.mainLoop.EMainTask.MAINLOOP_RELEASE_LOCATION_PACKETS_ON_TIMEOUT;
 import static smartloc.truckphone.main.controller.main.mainLoop.EMainTask.MAINLOOP_RELEASE_PACKETS_ON_RESTORED_LOCATION;
 import static smartloc.truckphone.main.controller.main.mainLoop.EMainTask.MAINLOOP_REMINDERS;
 import static smartloc.truckphone.main.controller.main.mainLoop.EMainTask.MAINLOOP_REMINDERS_NOTIFICATION;
@@ -158,13 +159,20 @@ public class MainLoop extends TaskRunner<Void> {
                 null,
                 this::checkTracking);
 
+        // Will start tracking soon after problems that stopped it have been fixed
         addPermanentTask(
                 EMainTask.MAINLOOP_TRY_START_TRACKING,
                 config.INTERVAL_TRY_START_TRACKING,
                 null,
                 null,
-                this::tryStartTracking);
+                this::  tryStartTracking);
 
+        // Will restore tracking ON when timeout for tracking off expired (the user cannot turn
+        // tracking off forever - they are forced to set time of tracking restoration; if they
+        // want to keep tracking off they must repeat setting the time; the app does not allow
+        // the time to be longer that max tracking-off time)
+        // TODO 2: make sure that whey turning tracking off the user cannot set tracking restore
+        //  time longer that we allow in Config
         addSingleRunTask(
                 EMainTask.MAINLOOP_AUTOSTART_TRACKING,
                 config.INTERVAL_AUTOSTART_TRACKING,
@@ -173,6 +181,8 @@ public class MainLoop extends TaskRunner<Void> {
                 this::autoStartTracking,
                 false);
 
+        // Prevents tracking from running fast forever. Any code that speeds-up tracking and fails
+        // to slow it down is here supported with auto-slow-down after timeout.
         addSingleRunTask(
                 EMainTask.MAINLOOP_SLOW_DOWN_TRACKING,
                 config.TIMEOUT_SLOW_DOWN_TRACKING,
@@ -189,18 +199,34 @@ public class MainLoop extends TaskRunner<Void> {
         // (via TaskRunner.runAllTasks) after ELocTask.RELEASE_PACKETS_WAITING_FOR_POSITION was activated.
         // RELEASE_PACKETS_WAITING_FOR_POSITION speeds-up LocReceiver and asynchronously waits for
         // it to call LocTracker.releasePacketsWaitingForLocation. This being asynchronous is the
-        // reason for us to make sure we never wait indefinitely for the call. To avoid it here we
-        // create single-run task which will fire in case timeout expired and this way by force
-        // will release packets waiting (in vain) for new location (they will go with null location).
-        // Therefore its interval must be longer than LocTracker ELocTask.RELEASE_PACKETS_WAITING_FOR_POSITION
-        // whose interval is config.INTERVAL_TRACKING_IMMEDIATE
-        addSingleRunTask(
-                EMainTask.MAINLOOP_RELEASE_LOCATION_PACKETS_WAITING_ACCURACY,
-                config.TIMEOUT_RELEASE_LOCATION_PACKETS_WAITING_ACCURACY,
-                config.INTERVAL_FAILED_TASK_COMMON,
-                SchedulerPositionedWaitingRoom.class,
+        // reason for us to make sure we never wait indefinitely for the call. In order to avoid it
+        // here we create the task which will fire in case timeout expired and this way, by
+        // force, will release packets waiting (in vain) for new location (they will go with null
+        // location). Therefore timeout before it fires must be longer than LocTracker
+        // ELocTask.RELEASE_PACKETS_WAITING_FOR_POSITION whose interval is
+        // config.INTERVAL_TRACKING_IMMEDIATE.
+        // But since TaskRunner optimizes by speeding-up a task if it is due before next loopInterval
+        // + INTERVAL_MARGIN it so can happen that simple timeout here is shortened by this
+        // mechanism resulting in releasing the waiting packets before LocTracker had the chance
+        // to obtain good location for them (e.g. try enough times = Config.N_REPS_ADJUST_LOC_ACCURACY).
+        // Hence we do NOT use SingleRunTask. Instead we create task which will run with no action until
+        // LocTracker expired its timeout for getting location and then, in the last call, the task
+        // will fire release of the packets. See method here: releaseLocationPacketsOnTimeout().
+        addRepsLimitedTask(
+                EMainTask.MAINLOOP_RELEASE_LOCATION_PACKETS_ON_TIMEOUT,
+                config.INTERVAL_RELEASE_LOCATION_PACKETS_ON_TIMEOUT,
+                null,
+                null,
                 this::releaseLocationPacketsOnTimeout,
+                0,
                 false);
+//        addSingleRunTask(
+//                EMainTask.MAINLOOP_RELEASE_LOCATION_PACKETS_ON_TIMEOUT,
+//                config.TIMEOUT_RELEASE_LOCATION_PACKETS_ON_TIMEOUT,
+//                config.INTERVAL_FAILED_TASK_COMMON,
+//                SchedulerPositionedWaitingRoom.class,
+//                this::releaseLocationPacketsOnTimeout,
+//                false);
 
         addRepsLimitedTask(
                 EMainTask.MAINLOOP_RELEASE_PACKETS_ON_RESTORED_LOCATION,
@@ -279,6 +305,13 @@ public class MainLoop extends TaskRunner<Void> {
         getTask(MAINLOOP_SLOW_DOWN_TRACKING).setInterval(timeout);
     }
 
+    public void enableTaskReleasePacketsOnTimeout(boolean runOnStart, boolean taskRestart){
+        enableTaskRepsLimited(
+                MAINLOOP_RELEASE_LOCATION_PACKETS_ON_TIMEOUT,
+                runOnStart,
+                config.N_REPS_RELEASE_LOCATION_PACKETS_ON_TIMEOUT,
+                taskRestart);
+    }
 
     /** CALLBACKS */
     // ==============================================================================================
@@ -440,7 +473,8 @@ public class MainLoop extends TaskRunner<Void> {
      */
     // ...........................................................................
     protected void releaseLocationPacketsOnTimeout() {
-        locTracker.releaseWaitingPacketsNow();
+        if (getTask(MAINLOOP_RELEASE_LOCATION_PACKETS_ON_TIMEOUT).getNReps() == 1)
+            locTracker.releaseWaitingPacketsNow();
     }
 
     /**
@@ -460,9 +494,10 @@ public class MainLoop extends TaskRunner<Void> {
             // the task will be disabled when its successChecker - waitingRoom - says no more waiting packets
             locTracker.releasePacketsWaitingForLocation(trackProblems);
 
-        else if (getTask(MAINLOOP_RELEASE_PACKETS_ON_RESTORED_LOCATION).getNReps() == 1)
+        else if (getTask(MAINLOOP_RELEASE_PACKETS_ON_RESTORED_LOCATION).getNReps() == 1) {
             // if this is the last try then we do not wait any longer for fresh location
             locTracker.releaseWaitingPacketsNow();
+        }
     }
 
 

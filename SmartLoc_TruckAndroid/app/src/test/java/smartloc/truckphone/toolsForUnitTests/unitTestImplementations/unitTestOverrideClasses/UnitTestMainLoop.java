@@ -126,7 +126,7 @@ public class UnitTestMainLoop extends MainLoop {
 
         // RELEASE PACKETS WAITING FOR POSITION IN SCHEDULER-POSITIONED-WAITING-ROOM
         // ...........................................................................
-        if (!tasksArr.contains(EMainTask.MAINLOOP_RELEASE_LOCATION_PACKETS_WAITING_ACCURACY))
+        if (!tasksArr.contains(EMainTask.MAINLOOP_RELEASE_LOCATION_PACKETS_ON_TIMEOUT))
             doNothing().when(this).releaseLocationPacketsOnTimeout();
         if (!tasksArr.contains(EMainTask.MAINLOOP_RELEASE_PACKETS_ON_RESTORED_LOCATION))
             doNothing().when(this).releasePacketsOnRestoredLocation();

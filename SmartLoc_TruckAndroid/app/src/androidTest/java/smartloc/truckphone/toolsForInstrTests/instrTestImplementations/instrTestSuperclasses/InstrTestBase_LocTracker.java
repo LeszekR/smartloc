@@ -67,7 +67,7 @@ public class InstrTestBase_LocTracker extends InstrTestBase {
     // TEST TIME AND REPS VARS
     protected int delayInstant, delayInstantLocManager;
     protected int intervalSavePosFast, intervalSavePosSlow, intervalReleasePack, intervalRestoreLocating;
-    protected int timeoutReleasePack, timeoutRestoreLocating;
+    protected int /*timeoutReleasePack,*/intervalReleasePackTimeout, nRepsReleaseOnTimeout, timeoutRestoreLocating;
     protected int timeRestartMainLoop, timeRestartLocManager, timeRunTasks;
     protected int nRepsRelease;
 
@@ -95,7 +95,9 @@ public class InstrTestBase_LocTracker extends InstrTestBase {
         intervalSavePosSlow = (int) config.INTERVAL_TRACKING_SLOW;
         intervalSavePosFast = (int) config.INTERVAL_TRACKING_FAST;
         intervalReleasePack = (int) config.INTERVAL_RELEASE_PACKETS_WITH_LOCATION;
-        timeoutReleasePack = (int) config.TIMEOUT_RELEASE_LOCATION_PACKETS_WAITING_ACCURACY;
+//        timeoutReleasePack = (int) config.TIMEOUT_RELEASE_LOCATION_PACKETS_ON_TIMEOUT;
+        intervalReleasePackTimeout = (int) config.INTERVAL_RELEASE_LOCATION_PACKETS_ON_TIMEOUT;
+        nRepsReleaseOnTimeout = config.N_REPS_RELEASE_LOCATION_PACKETS_ON_TIMEOUT;
         intervalRestoreLocating = (int) config.INTERVAL_RELEASE_PACKETS_ON_RESTORED_LOCATION;
         timeoutRestoreLocating = (int) config.TIMEOUT_RELEASE_PACKETS_ON_RESTORED_LOCATION;
 
@@ -123,7 +125,7 @@ public class InstrTestBase_LocTracker extends InstrTestBase {
     private void setTasks() {
         taskLocSavePositions = locTrackerSpy.getTask(ELocTask.LOCTRACK_SAVE_POSITION);
         taskLocReleasePackets = locTrackerSpy.getTask(ELocTask.LOCTRACK_RELEASE_PACKETS_WITH_LOCATION);
-        taskMainReleaseOnTimeout = mainLoopSpy.getTask(EMainTask.MAINLOOP_RELEASE_LOCATION_PACKETS_WAITING_ACCURACY);
+        taskMainReleaseOnTimeout = mainLoopSpy.getTask(EMainTask.MAINLOOP_RELEASE_LOCATION_PACKETS_ON_TIMEOUT);
         taskMainReleaseOnRestored = mainLoopSpy.getTask(EMainTask.MAINLOOP_RELEASE_PACKETS_ON_RESTORED_LOCATION);
         taskMainSlowDownTracking = mainLoopSpy.getTask(EMainTask.MAINLOOP_SLOW_DOWN_TRACKING);
     }
