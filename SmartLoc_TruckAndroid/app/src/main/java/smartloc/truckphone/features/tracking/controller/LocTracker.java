@@ -139,6 +139,7 @@ public class LocTracker extends TaskRunner<Location> {
      * This way in case we decide to add any logic to this call (like sending {@link EventReport})
      * it will be done in <tt>LocActivator</tt>, which already is responsible for scheduling
      * {@link EEventReport#TRACKING_ON} and {@link EEventReport#TRACKING_OFF}.
+     *
      * @param problems {@link ProblemArr} of problems preventing this <tt>TaskRunner</tt> from running
      */
     @Override
@@ -163,6 +164,7 @@ public class LocTracker extends TaskRunner<Location> {
 
     /** TASK CALLBACKS */
     // ==============================================================================================
+
     /**
      * SAVE POSTION
      */
@@ -328,10 +330,11 @@ public class LocTracker extends TaskRunner<Location> {
         // - turn off MainLoop.RELEASE_LOCATION_PACKETS_ON_TIMEOUT()
         else if (locReceiver.getLastGoodLocation() != null)
             releaseWaitingPacketsNow();
-            // Tracking is on but no fresh location, can't get one at the moment, we need the user to
-            // fix the problems. To give them the chance we:
-            // - start waiting timeout (approx. 1 min) for the user to fix the problems
-            // - after the timeout MainLoop will release the packets waiting no longer
+
+        // Tracking is on but no fresh location, can't get one at the moment, we need the user to
+        // fix the problems. To give them the chance we:
+        // - start waiting timeout (approx. 1 min) for the user to fix the problems
+        // - after the timeout MainLoop will release the packets waiting no longer
         else {
             mainLoop.enableTaskRepsLimited(
                     EMainTask.MAINLOOP_RELEASE_PACKETS_ON_RESTORED_LOCATION,

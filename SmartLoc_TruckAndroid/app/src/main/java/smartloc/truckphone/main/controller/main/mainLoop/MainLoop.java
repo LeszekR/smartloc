@@ -220,20 +220,12 @@ public class MainLoop extends TaskRunner<Void> {
                 this::releaseLocationPacketsOnTimeout,
                 0,
                 false);
-//        addSingleRunTask(
-//                EMainTask.MAINLOOP_RELEASE_LOCATION_PACKETS_ON_TIMEOUT,
-//                config.TIMEOUT_RELEASE_LOCATION_PACKETS_ON_TIMEOUT,
-//                config.INTERVAL_FAILED_TASK_COMMON,
-//                SchedulerPositionedWaitingRoom.class,
-//                this::releaseLocationPacketsOnTimeout,
-//                false);
 
         addRepsLimitedTask(
                 EMainTask.MAINLOOP_RELEASE_PACKETS_ON_RESTORED_LOCATION,
                 config.INTERVAL_RELEASE_PACKETS_ON_RESTORED_LOCATION,
                 null,
                 null,
-//                SchedulerPositionedWaitingRoom.class,
                 this::releasePacketsOnRestoredLocation,
                 0,  // nReps will be set each time the task is enabled in LocTracker
                 false);
