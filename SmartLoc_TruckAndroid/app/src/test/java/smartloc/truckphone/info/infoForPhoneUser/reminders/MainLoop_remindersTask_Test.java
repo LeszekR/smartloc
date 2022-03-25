@@ -42,7 +42,7 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.GPS_OFF;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.PERMISSION_LOC_OFF;
-import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.SIGNAL_LOST;
+import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.GSM_SIGNAL_LOST;
 import static smartloc.truckphone.toolsForUnitTests.unitTestUtils.UnitTestUtils.makeProblemArr;
 
 @RunWith(RobolectricTestRunner.class)
@@ -148,7 +148,7 @@ public class MainLoop_remindersTask_Test {
         // - reminders NOTIFICATION is NOT CANCELLED
         // ...........................................................
         incrementTime(11L);
-        doReturn(makeProblemArr(PERMISSION_LOC_OFF, SIGNAL_LOST)).when(appStateMock).checkForReminders();
+        doReturn(makeProblemArr(PERMISSION_LOC_OFF, GSM_SIGNAL_LOST)).when(appStateMock).checkForReminders();
         mainLoopSpy.runAllTasks();
         assertReminderTasksDialogNotif(
                 true, config.INTERVAL_FAILED_TASK_COMMON, timeNow + config.INTERVAL_FAILED_TASK_COMMON, 0,
@@ -165,7 +165,7 @@ public class MainLoop_remindersTask_Test {
         // - reminders NOTIFICATION is NOT CANCELLED
         // ...........................................................
         incrementTime(11L);
-        doReturn(makeProblemArr(PERMISSION_LOC_OFF, SIGNAL_LOST, GPS_OFF)).when(appStateMock).checkForReminders();
+        doReturn(makeProblemArr(PERMISSION_LOC_OFF, GSM_SIGNAL_LOST, GPS_OFF)).when(appStateMock).checkForReminders();
         mainLoopSpy.runAllTasks();
         assertReminderTasksDialogNotif(
                 true, config.INTERVAL_FAILED_TASK_COMMON, timeNow + config.INTERVAL_FAILED_TASK_COMMON, 0,
@@ -239,7 +239,7 @@ public class MainLoop_remindersTask_Test {
         // - reminders NOTIFICATION is NOT CANCELLED
         // ...........................................................
         incrementTime(11L);
-        doReturn(makeProblemArr(PERMISSION_LOC_OFF, SIGNAL_LOST)).when(appStateMock).checkForReminders();
+        doReturn(makeProblemArr(PERMISSION_LOC_OFF, GSM_SIGNAL_LOST)).when(appStateMock).checkForReminders();
         mainLoopSpy.runAllTasks();
         assertReminderTasksDialogNotif(
                 true, config.INTERVAL_REMINDER, timeNow + config.INTERVAL_REMINDER, 1,
@@ -256,7 +256,7 @@ public class MainLoop_remindersTask_Test {
         // - reminders NOTIFICATION is NOT CANCELLED
         // ...........................................................
         incrementTime(config.INTERVAL_REMINDER + 11L);
-        doReturn(makeProblemArr(PERMISSION_LOC_OFF, SIGNAL_LOST)).when(appStateMock).checkForReminders();
+        doReturn(makeProblemArr(PERMISSION_LOC_OFF, GSM_SIGNAL_LOST)).when(appStateMock).checkForReminders();
         mainLoopSpy.runAllTasks();
         assertReminderTasksDialogNotif(
                 true, config.INTERVAL_REMINDER, timeNow + config.INTERVAL_REMINDER, 1,
@@ -274,7 +274,7 @@ public class MainLoop_remindersTask_Test {
         // ...........................................................
         long oldNextTime = remindersTask.getTimeNextRun();
         incrementTime(config.INTERVAL_REMINDER / 3);
-        doReturn(makeProblemArr(PERMISSION_LOC_OFF, SIGNAL_LOST)).when(appStateMock).checkForReminders();
+        doReturn(makeProblemArr(PERMISSION_LOC_OFF, GSM_SIGNAL_LOST)).when(appStateMock).checkForReminders();
         mainLoopSpy.runAllTasks();
         assertReminderTasksDialogNotif(
                 true, config.INTERVAL_REMINDER, oldNextTime, 0,
@@ -291,7 +291,7 @@ public class MainLoop_remindersTask_Test {
         // - reminders NOTIFICATION is NOT CANCELLED
         // ...........................................................
         incrementTime(config.INTERVAL_REMINDER / 3);
-        doReturn(makeProblemArr(PERMISSION_LOC_OFF, SIGNAL_LOST, GPS_OFF)).when(appStateMock).checkForReminders();
+        doReturn(makeProblemArr(PERMISSION_LOC_OFF, GSM_SIGNAL_LOST, GPS_OFF)).when(appStateMock).checkForReminders();
         mainLoopSpy.runAllTasks();
         assertReminderTasksDialogNotif(
                 true, config.INTERVAL_REMINDER, timeNow + config.INTERVAL_REMINDER, 1,
@@ -364,7 +364,7 @@ public class MainLoop_remindersTask_Test {
         // - reminders NOTIFICATION is SHOWN
         // - reminders NOTIFICATION is NOT CANCELLED
         // ...........................................................
-        doReturn(makeProblemArr(PERMISSION_LOC_OFF, SIGNAL_LOST)).when(appStateMock).checkForReminders();
+        doReturn(makeProblemArr(PERMISSION_LOC_OFF, GSM_SIGNAL_LOST)).when(appStateMock).checkForReminders();
         resetReminderTasks();
         assertReminderTasksDialogNotif(
                 false, config.INTERVAL_REMINDER, 0, 0,
@@ -422,7 +422,7 @@ public class MainLoop_remindersTask_Test {
         // ...........................................................
 
         // NOT visible - WITH PROBLEMS
-        doReturn(makeProblemArr(PERMISSION_LOC_OFF, SIGNAL_LOST, GPS_OFF)).when(appStateMock).checkForReminders();
+        doReturn(makeProblemArr(PERMISSION_LOC_OFF, GSM_SIGNAL_LOST, GPS_OFF)).when(appStateMock).checkForReminders();
         resetReminderTasks();
         assertReminderTasksDialogNotif(
                 false, config.INTERVAL_REMINDER, 0, 0,
@@ -471,7 +471,7 @@ public class MainLoop_remindersTask_Test {
                 false, 0, 0);
 
         makeAppVisible(true);
-        doReturn(makeProblemArr(PERMISSION_LOC_OFF, SIGNAL_LOST, GPS_OFF)).when(appStateMock).checkForReminders();
+        doReturn(makeProblemArr(PERMISSION_LOC_OFF, GSM_SIGNAL_LOST, GPS_OFF)).when(appStateMock).checkForReminders();
         incrementTime(11);
         mainLoopSpy.runAllTasks();
         assertReminderTasksDialogNotif(

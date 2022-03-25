@@ -157,7 +157,7 @@ public enum EProblem {
             R.string.problem_server_sms_only_remind,
             R.id.notif_ask_requirements),
 
-    SIGNAL_LOST(
+    GSM_SIGNAL_LOST(
             null,
             R.string.problem_signal_lost_remind,
             R.id.notif_ask_requirements),
@@ -285,6 +285,7 @@ public enum EProblem {
             FIREBASE_MISSING,
             PASSWORD_MISSING,
 
+            GSM_SIGNAL_LOST,
             SERVER_SMS_ONLY,
             SERVER_OUT,
             HTTP_CONN_TIMEOUT,
@@ -293,7 +294,6 @@ public enum EProblem {
             SERV_PHONE_UNKNOWN_TO_SERVER,
             SERV_ACTIVATE_WINDOW_EXPIRED,
             SERV_PASSWORD_REJECT,
-            SIGNAL_LOST,
 
             ORDER_ON_TRACKING_OFF,
             TRACKING_OFF,
@@ -301,9 +301,7 @@ public enum EProblem {
             GPS_OFF,
 
             MESSAGE_NEW,
-            ORDER_NEW,
-
-            SIGNAL_LOST
+            ORDER_NEW
     };
 
 
@@ -343,7 +341,7 @@ public enum EProblem {
                 RODO_DENIED, RODO_MISSING,
                 PHONE_MISSING,
                 FIREBASE_MISSING,
-                NETWORK_LONG_OFF, SIGNAL_LOST,
+                NETWORK_LONG_OFF, GSM_SIGNAL_LOST,
                 HTTP_CONN_TIMEOUT, HTTP_SERV_NOT_FOUND,
                 SERV_INTERNAL_ERR, SERV_PHONE_UNKNOWN_TO_SERVER, SERV_ACTIVATE_WINDOW_EXPIRED);
 
@@ -351,7 +349,7 @@ public enum EProblem {
                 PERMISSION_NET_OFF,
                 PHONE_MISSING,
                 NETWORK_LONG_OFF,
-                SIGNAL_LOST,
+                GSM_SIGNAL_LOST,
                 GOOGLE_MISSING,
                 GOOGLE_OFF
         );
@@ -362,13 +360,13 @@ public enum EProblem {
 
         // CONNECTION
         // ...........................................................
-        SIGNAL_LOST.setHidingParents(PERMISSION_NET_OFF, NETWORK_LONG_OFF);
-        HTTP_CONN_TIMEOUT.setHidingParents(SIGNAL_LOST);
-        HTTP_SERV_NOT_FOUND.setHidingParents(SIGNAL_LOST);
-        SERV_INTERNAL_ERR.setHidingParents(SIGNAL_LOST);
-        SERV_PHONE_UNKNOWN_TO_SERVER.setHidingParents(SIGNAL_LOST);
-        SERV_ACTIVATE_WINDOW_EXPIRED.setHidingParents(SIGNAL_LOST);
-        SERV_PASSWORD_REJECT.setHidingParents(SIGNAL_LOST);
+        GSM_SIGNAL_LOST.setHidingParents(PERMISSION_NET_OFF, NETWORK_LONG_OFF);
+        HTTP_CONN_TIMEOUT.setHidingParents(GSM_SIGNAL_LOST);
+        HTTP_SERV_NOT_FOUND.setHidingParents(GSM_SIGNAL_LOST);
+        SERV_INTERNAL_ERR.setHidingParents(GSM_SIGNAL_LOST);
+        SERV_PHONE_UNKNOWN_TO_SERVER.setHidingParents(GSM_SIGNAL_LOST);
+        SERV_ACTIVATE_WINDOW_EXPIRED.setHidingParents(GSM_SIGNAL_LOST);
+        SERV_PASSWORD_REJECT.setHidingParents(GSM_SIGNAL_LOST);
 
 
         // GOOGLE
@@ -376,7 +374,7 @@ public enum EProblem {
         GOOGLE_MISSING.setHidingParents(
                 PERMISSION_NET_OFF,
                 NETWORK_LONG_OFF,
-                SIGNAL_LOST);
+                GSM_SIGNAL_LOST);
 
         GOOGLE_OFF.setHidingParents(GOOGLE_MISSING);
 

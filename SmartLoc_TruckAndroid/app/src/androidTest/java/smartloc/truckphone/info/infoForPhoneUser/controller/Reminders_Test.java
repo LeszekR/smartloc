@@ -34,7 +34,7 @@ import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EPro
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.PASSWORD_MISSING;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.PERMISSION_LOC_OFF;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.RODO_DENIED;
-import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.SIGNAL_LOST;
+import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.GSM_SIGNAL_LOST;
 import static smartloc.truckphone.info.infoForPhoneUser.view.dialogs.DialogFrag_Problems.brothersId_Problems;
 import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.makeProblemArr;
 import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.waitTime;
@@ -172,7 +172,7 @@ public class Reminders_Test extends InstrTestBaseUiAuto {
 
         // 1.
         problems = makeProblemArr(
-                SIGNAL_LOST,
+                GSM_SIGNAL_LOST,
                 PERMISSION_LOC_OFF,
                 PASSWORD_MISSING);
         appStateSpy.prepProblems(problems);
@@ -207,7 +207,8 @@ public class Reminders_Test extends InstrTestBaseUiAuto {
     @Test
     public void notifCheckShowReminders_withProblems() {
 
-        doNothing().when(mainLoopSpy).runAllTasks();
+        mainLoopSpy.doNothingExceptInTasks(EMainTask.MAINLOOP_REMINDERS, EMainTask.MAINLOOP_REMINDERS_NOTIFICATION);
+//        doNothing().when(mainLoopSpy).runAllTasks();
         doNothing().when(mainLoopEngineSpy).startLoop(isNull(), anyLong());
         doNothing().when(mainLoopEngineSpy).startLoop(any(ProblemArr.class), anyLong());
 
@@ -218,7 +219,7 @@ public class Reminders_Test extends InstrTestBaseUiAuto {
         appStateSpy.prepProblems(makeProblemArr(NETWORK_LONG_OFF, PERMISSION_LOC_OFF));
 
 
-        //  SCENARIO - some dialog on top - withSimple problems
+        //  SCENARIO - WITH on top - withSimple problems
         //  - opening dialog from notification when other dialog is in foreground - new dialog
         //    should appear immediately after closing the visible one
         //  - reminders show problems
@@ -251,7 +252,7 @@ public class Reminders_Test extends InstrTestBaseUiAuto {
         clearRemindersStorage();
         prepRemindersTask(config, remindersTask, false);
         showNotifReminders_tapNotif_assertReminders(
-                true, R.string.dialog_reminders_with_problems, R.string.dialog_button_cancel, true);
+                true, R.string.dialog_reminders_with_problems, R.string.dialog_button_cancel, false);
 
         // ...........................................................
         // APP NOT VISIBLE
@@ -259,7 +260,7 @@ public class Reminders_Test extends InstrTestBaseUiAuto {
         prepRemindersTask(config, remindersTask, true);
         device.pressHome();
         showNotifReminders_tapNotif_assertReminders(
-                true, R.string.dialog_reminders_with_problems, R.string.dialog_button_cancel, true);
+                true, R.string.dialog_reminders_with_problems, R.string.dialog_button_cancel, false);
 
 
     }

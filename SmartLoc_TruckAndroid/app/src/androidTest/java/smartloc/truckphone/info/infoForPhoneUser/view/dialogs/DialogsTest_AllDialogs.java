@@ -63,7 +63,7 @@ import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EPro
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.SERV_INTERNAL_ERR;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.SERV_PASSWORD_REJECT;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.SERV_PHONE_UNKNOWN_TO_SERVER;
-import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.SIGNAL_LOST;
+import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.GSM_SIGNAL_LOST;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.SWITCH_TO_GPS;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.TRACKING_OFF;
 import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.ColorMatcherBackground.matchesBackgroundColor;
@@ -116,14 +116,14 @@ public class DialogsTest_AllDialogs extends InstrTestBaseEspresso {
 
         dialogsSpy.dlgShowAuthProgres();
 
-        // Espresso hangs on ProgressBars - we must replace animated drawable withSimple static one
+        // Espresso hangs on ProgressBars - we must replace animated drawable with static one
         stopPasswordProgressAnimation();
 
         viewWithTextId(R.string.dialog_info_auth_in_progres).check(isShowing());
         viewWithTextId(R.string.dialog_auth_firebase_id).check(isShowing());
         viewWithTextId(R.string.dialog_auth_password).check(isShowing());
 
-        // TODO 9: adjust when icons and progressbars get bound withSimple actual state of auth
+        // TODO 9: adjust when icons and progressbars get bound with actual state of auth
         viewWithId(R.id.auth_firebase_icon).check(isShowing());
         viewWithId(R.id.auth_password_progressbar).check(isShowing());
 
@@ -131,16 +131,15 @@ public class DialogsTest_AllDialogs extends InstrTestBaseEspresso {
         viewWithId(R.layout.dialog_auth_progres).check(doesNotExist());
     }
 
-    @Test  // TODO 0: fix test
+    @Test  // FIXED: 22-03-24
     public void askReminders() {
-        doNothing().when(mainLoopSpy).enableTaskRepsUnlimited(eq(EMainTask.MAINLOOP_REMINDERS), anyBoolean(), anyBoolean());
-        doNothing().when(mainLoopSpy).runAllTasks(isNull());
+        mainLoopSpy.doNothingExceptInTasks();
 
         ProblemArr problems = makeProblemArr(
                 RODO_DENIED,
                 PHONE_MISSING,
                 PASSWORD_MISSING,
-                SIGNAL_LOST,
+                GSM_SIGNAL_LOST,
                 SERV_PHONE_UNKNOWN_TO_SERVER,
                 SERV_ACTIVATE_WINDOW_EXPIRED,
                 SERV_PASSWORD_REJECT,
@@ -163,7 +162,7 @@ public class DialogsTest_AllDialogs extends InstrTestBaseEspresso {
         tapFixProblem(RODO_DENIED);
         tapFixProblem(PERMISSIONS_ANY_OFF);
         tapFixProblem(NETWORK_LONG_OFF);
-        tapFixProblem(SIGNAL_LOST);
+        tapFixProblem(GSM_SIGNAL_LOST);
         tapFixProblem(GOOGLE_MISSING);
         tapFixProblem(GOOGLE_OFF);
         tapFixProblem(HTTP_SERV_NOT_FOUND);
@@ -184,12 +183,12 @@ public class DialogsTest_AllDialogs extends InstrTestBaseEspresso {
                 RODO_DENIED,
                 PHONE_MISSING,
                 PASSWORD_MISSING,
-                SIGNAL_LOST,
+                GSM_SIGNAL_LOST,
                 SERV_PHONE_UNKNOWN_TO_SERVER,
                 SERV_ACTIVATE_WINDOW_EXPIRED,
                 SERV_PASSWORD_REJECT,
                 PERMISSION_NET_OFF,
-                NETWORK_LONG_OFF,
+                NETWORK_LONG_OFF,  // this will NOT show - not in REQUIREMENTS_SERVER_
                 HTTP_CONN_TIMEOUT,
                 HTTP_SERV_NOT_FOUND,
                 SERV_INTERNAL_ERR,
@@ -201,11 +200,12 @@ public class DialogsTest_AllDialogs extends InstrTestBaseEspresso {
         dialogsSpy.infoServerStatus();
         assertTrue(dialogsSpy.getDialogShowingNow() instanceof DialogFrag_Problems_ServerStatus);
 
+        // TU PRZERWAŁEM - find what should and what should not show on problems list - fix it
         tapFixProblem(RODO_DENIED);
         tapFixProblem(PHONE_MISSING);
         tapFixProblem(PERMISSIONS_ANY_OFF);
-        tapFixProblem(NETWORK_LONG_OFF);
-        tapFixProblem(SIGNAL_LOST);
+//        tapFixProblem(NETWORK_LONG_OFF);
+        tapFixProblem(GSM_SIGNAL_LOST);
         tapFixProblem(GOOGLE_MISSING);
         tapFixProblem(GOOGLE_OFF);
         tapFixProblem(HTTP_CONN_TIMEOUT);
@@ -222,9 +222,8 @@ public class DialogsTest_AllDialogs extends InstrTestBaseEspresso {
     @Test  // TODO 0: fix test
     public void infoServerStatus_fewProblems() {
         appStateSpy.prepProblems(makeProblemArr(
-                SIGNAL_LOST,
+                GSM_SIGNAL_LOST,
                 PERMISSION_NET_OFF,
-                NETWORK_LONG_OFF,
                 GOOGLE_MISSING,
                 GOOGLE_OFF,
                 PERMISSION_SMS_OFF
@@ -234,7 +233,7 @@ public class DialogsTest_AllDialogs extends InstrTestBaseEspresso {
         viewWithTextId(R.string.dialog_problems_server_out).check(isShowing());
         viewWithTextId(R.string.dialog_button_cancel).check(isShowing());
 
-        // should have been replaced withSimple umbrella: PERMISSIONS_ANY_OFF
+        // should have been replaced with umbrella: PERMISSIONS_ANY_OFF
         viewWithProblem(PERMISSION_NET_OFF).check(doesNotExist());
         viewWithProblem(PERMISSION_SMS_OFF).check(doesNotExist());
         // should be shown as umbrella for any permission-off, here: replacing PERMISSION_NET_OFF, PERMISSION_SMS_OFF
@@ -242,10 +241,8 @@ public class DialogsTest_AllDialogs extends InstrTestBaseEspresso {
         tapFixProblem(PERMISSIONS_ANY_OFF);
         verify(dialogsSpy, times(1)).repeatInfoServerStatus();
 
-        tapFixProblem(NETWORK_LONG_OFF);
+        tapFixProblem(GSM_SIGNAL_LOST);
         verify(dialogsSpy, times(2)).repeatInfoServerStatus();
-
-        tapFixProblem(SIGNAL_LOST);
         tapFixProblem(GOOGLE_MISSING);
         tapFixProblem(GOOGLE_OFF);
 
@@ -260,7 +257,7 @@ public class DialogsTest_AllDialogs extends InstrTestBaseEspresso {
         appStateSpy.prepProblems(problems);
         doReturn(true).when(appStateSpy).isGpsOn();
 
-        // prepare app withSimple tracking disabled
+        // prepare app with tracking disabled
         locStorage.setTrackingEnabled(false);
         mainThread(() -> appGraph.info().trackingAskUpdateStatus(
                 R.string.dialog_enable_tracking_general,
@@ -357,7 +354,7 @@ public class DialogsTest_AllDialogs extends InstrTestBaseEspresso {
         doReturn(true).when(appStateSpy).isGpsOn();
         doNothing().when(locActivatorSpy).enableTrackingAfter(anyInt(), anyInt(), anyInt());
 
-        // prepare app withSimple tracking disabled
+        // prepare app with tracking disabled
         locStorage.setTrackingEnabled(true);
         mainThread(() -> appGraph.info().trackingAskUpdateStatus(
                 R.string.dialog_enable_tracking_general,
@@ -423,21 +420,21 @@ public class DialogsTest_AllDialogs extends InstrTestBaseEspresso {
         viewWithId(R.id.button_tracking).check(matches(matchesBackgroundColor(R.color.background_button_main_alarm)));
     }
 
-    @Test  // TODO 0: fix test
+    @Test  // FIXED: 22-03-25
     public void askEnableTracking() {
         ProblemArr problemArr = makeProblemArr(
                 PERMISSION_LOC_OFF,
                 RODO_DENIED,
-                NETWORK_LONG_OFF,
-                SIGNAL_LOST,
+                NETWORK_LONG_OFF,  // but NETWORK_LONG_OFF will never be shown since it does not affect tracking
+                GSM_SIGNAL_LOST,
                 ORDER_ON_TRACKING_OFF,
-                TRACKING_OFF,
+                TRACKING_OFF,  // but TRACKING_OFF will never be shown among problems - see: comment in DialogFrag_Problems_EnableTracking constructor
                 GPS_OFF,
-                SWITCH_TO_GPS
+                SWITCH_TO_GPS  // but SWITCH_TO_GPS will never be shown covered by its parent GPS_OFF
         );
 
 
-        // withSimple problems, clicked CANCEL
+        // with problems, clicked CANCEL
         // ...........................................................
         appStateSpy.prepProblems(problemArr);
         dialogsSpy.askEnableTracking(
@@ -451,7 +448,7 @@ public class DialogsTest_AllDialogs extends InstrTestBaseEspresso {
         viewWithTextId(R.string.dialog_enable_tracking_general).check(doesNotExist());
 
 
-        // withSimple problems, clicked each PROBLEM one-by-one
+        // with problems, clicked each PROBLEM one-by-one
         // ...........................................................
         appStateSpy.prepProblems(problemArr);
         dialogsSpy.askEnableTracking(
@@ -461,16 +458,18 @@ public class DialogsTest_AllDialogs extends InstrTestBaseEspresso {
 
         viewWithTextId(R.string.dialog_enable_tracking_general).check(isShowing());
 
+
         tapFixProblem(RODO_DENIED);
         tapFixProblem(PERMISSIONS_ANY_OFF);
-        tapFixProblem(NETWORK_LONG_OFF);
-        tapFixProblem(TRACKING_OFF);
-        tapFixProblem(SWITCH_TO_GPS);
-        tapFixProblem(SIGNAL_LOST);
+        tapFixProblem(GSM_SIGNAL_LOST);
+//        tapFixProblem(TRACKING_OFF);  // this problem should never show here
+        tapFixProblem(GPS_OFF);
+//        tapFixProblem(SWITCH_TO_GPS);  // this problem should never show here
+//        tapFixProblem(NETWORK_LONG_OFF);  // this problem should never show here
         // ...now all problems should have been fixed...
 
 
-        // ...withSimple NO problems
+        // ...with NO problems
         // ...........................................................
         viewWithTextId(R.string.dialog_enable_tracking_general).check(doesNotExist());
         viewWithTextId(R.string.dialog_enable_tracking_now_fixed).check(isShowing());
@@ -484,14 +483,14 @@ public class DialogsTest_AllDialogs extends InstrTestBaseEspresso {
         appStateSpy.prepProblems(makeProblemArr(
                 PERMISSION_NET_OFF,
                 NETWORK_LONG_OFF,
-                SIGNAL_LOST
+                GSM_SIGNAL_LOST
         ));
         dialogsSpy.dlgAskEnableNetwork();
         viewWithTextId(R.string.dialog_problems_network).check(isShowing());
 
         tapFixProblem(PERMISSIONS_ANY_OFF);
         tapFixProblem(NETWORK_LONG_OFF);
-        tapFixProblem(SIGNAL_LOST);
+        tapFixProblem(GSM_SIGNAL_LOST);
 
         viewWithTextId(R.string.dialog_problems_network_ok).check(isShowing());
         onView(withText(R.string.dialog_button_ok)).perform(click());
@@ -542,7 +541,7 @@ public class DialogsTest_AllDialogs extends InstrTestBaseEspresso {
         appStateSpy.prepProblems(makeProblemArr(
                 PERMISSION_NET_OFF,
                 NETWORK_LONG_OFF,
-                SIGNAL_LOST,
+                GSM_SIGNAL_LOST,
                 GOOGLE_MISSING,
                 GOOGLE_OFF
         ));
@@ -551,7 +550,7 @@ public class DialogsTest_AllDialogs extends InstrTestBaseEspresso {
 
         tapFixProblem(PERMISSIONS_ANY_OFF);
         tapFixProblem(NETWORK_LONG_OFF);
-        tapFixProblem(SIGNAL_LOST);
+        tapFixProblem(GSM_SIGNAL_LOST);
         tapFixProblem(GOOGLE_MISSING);
         tapFixProblem(GOOGLE_OFF);
 
@@ -560,10 +559,11 @@ public class DialogsTest_AllDialogs extends InstrTestBaseEspresso {
         viewWithTextId(R.string.dialog_problems_auth_ok).check(doesNotExist());
     }
 
-    @Test
+    @Test  // FIXED: 22-03-24
     public void askRodo() {
         // Accept RODO
         // ...........................................................
+        appStateSpy.realCheckProblem(RODO_DENIED);
         reqsStorage.setRodoAccepted(false);
         assertFalse(appStateSpy.isRodoAccepted());
 
@@ -860,7 +860,7 @@ public class DialogsTest_AllDialogs extends InstrTestBaseEspresso {
     }
 
     /**
-     * Tricky bit = Espresso hangs on ProgressBars - we must replace animated drawable withSimple static one
+     * Tricky bit = Espresso hangs on ProgressBars - we must replace animated drawable with static one
      * source:
      * https://stackoverflow.com/questions/35186902/testing-progress-bar-on-android-with-espresso
      * others:

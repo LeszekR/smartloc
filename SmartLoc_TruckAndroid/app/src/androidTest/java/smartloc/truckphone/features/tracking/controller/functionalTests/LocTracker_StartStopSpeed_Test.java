@@ -27,7 +27,7 @@ import static org.mockito.Mockito.reset;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.GPS_OFF;
-import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.SIGNAL_LOST;
+import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.GSM_SIGNAL_LOST;
 import static smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils.getWaitingThread;
 import static smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils.joinWaitingThread;
 import static smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils.justBlockAndWait;
@@ -752,7 +752,7 @@ public class LocTracker_StartStopSpeed_Test extends InstrTestBase_LocTracker {
         // - no GPS problems
         // - but WITH net-location problems
         // ...........................................................
-        appStateSpy.prepProblems(InstrTestUtils.makeProblemArr(SIGNAL_LOST));
+        appStateSpy.prepProblems(InstrTestUtils.makeProblemArr(GSM_SIGNAL_LOST));
         assertFalse(appStateSpy.checkForTrackingNow().containsAny(appStateSpy.REQUIREMENTS_TRACKING_GPS_ALL));
         assertTrue(appStateSpy.checkForTrackingNow().containsAny(appStateSpy.REQUIREMENTS_TRACKING_NET_ALL));
 
@@ -811,7 +811,7 @@ public class LocTracker_StartStopSpeed_Test extends InstrTestBase_LocTracker {
 
         // WITH GPS HAS PROBLEMS - BUT NETWORK LOCATION HAS NO PROBLEMS
         // ...........................................................
-        appStateSpy.prepProblems(InstrTestUtils.makeProblemArr(GPS_OFF, SIGNAL_LOST));
+        appStateSpy.prepProblems(InstrTestUtils.makeProblemArr(GPS_OFF, GSM_SIGNAL_LOST));
         assertTrue(appStateSpy.checkForTrackingNow().containsAny(appStateSpy.REQUIREMENTS_TRACKING_GPS_ALL));
         assertTrue(appStateSpy.checkForTrackingNow().containsAny(appStateSpy.REQUIREMENTS_TRACKING_NET_ALL));
 

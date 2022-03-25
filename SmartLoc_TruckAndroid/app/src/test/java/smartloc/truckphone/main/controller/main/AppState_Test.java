@@ -190,7 +190,7 @@ public class AppState_Test {
         clearProblems(problemArr);
 
         // TODO 9: correct it - NETWORK_OFF should not be necessary here - only SIGNAL_LOST
-        createProblem(problemArr, EProblem.SIGNAL_LOST);
+        createProblem(problemArr, EProblem.GSM_SIGNAL_LOST);
         problemArr.add(EProblem.NETWORK_LONG_OFF);  // when no signal we also getAlertDialog NETWORK_OFF problem
         assertTrue(equalProblemArr(problemArr, appState.checkForServer()));
         clearProblems(problemArr);
@@ -213,7 +213,7 @@ public class AppState_Test {
         clearProblems(problemArr);
 
         createProblem(problemArr, EProblem.NETWORK_LONG_OFF);
-        problemArr.add(EProblem.SIGNAL_LOST);
+        problemArr.add(EProblem.GSM_SIGNAL_LOST);
         assertTrue(equalProblemArr(problemArr, appState.checkForServer()));
         clearProblems(problemArr);
 
@@ -246,7 +246,7 @@ public class AppState_Test {
         // MULTIPLE PROBLEMS
         // =========================================================================================
         createProblem(problemArr, EProblem.RODO_DENIED);
-        createProblem(problemArr, EProblem.SIGNAL_LOST);
+        createProblem(problemArr, EProblem.GSM_SIGNAL_LOST);
         createProblem(problemArr, EProblem.NETWORK_LONG_OFF);
         createProblem(problemArr, EProblem.SERV_ACTIVATE_WINDOW_EXPIRED);
         assertTrue(equalProblemArr(problemArr, appState.checkForServer()));
@@ -270,7 +270,7 @@ public class AppState_Test {
         createProblem(problemArr, EProblem.SERV_PASSWORD_REJECT);
         createProblem(problemArr, EProblem.PERMISSION_NET_OFF);
         createProblem(problemArr, EProblem.PERMISSION_SMS_OFF);
-        createProblem(problemArr, EProblem.SIGNAL_LOST);
+        createProblem(problemArr, EProblem.GSM_SIGNAL_LOST);
         createProblem(problemArr, EProblem.NETWORK_LONG_OFF);
         assertTrue(equalProblemArr(problemArr, appState.checkForServer()));
         clearProblems(problemArr);
@@ -293,7 +293,7 @@ public class AppState_Test {
 
         createProblem(problemArr, EProblem.PERMISSION_SMS_OFF);
         createProblem(problemArr, EProblem.NETWORK_LONG_OFF);
-        createProblem(problemArr, EProblem.SIGNAL_LOST);
+        createProblem(problemArr, EProblem.GSM_SIGNAL_LOST);
 
         // only one Google problem is possible at given time
 //        createProblem(problemArr, EProblem.GOOGLE_MISSING);
@@ -324,11 +324,11 @@ public class AppState_Test {
         clearProblems(problemArr);
 
         createProblem(problemArr, EProblem.NETWORK_LONG_OFF);
-        problemArr.add(EProblem.SIGNAL_LOST);  // when  NETWORK_OFF we also getAlertDialog SIGNAL_LOST problem
+        problemArr.add(EProblem.GSM_SIGNAL_LOST);  // when  NETWORK_OFF we also getAlertDialog SIGNAL_LOST problem
         assertTrue(equalProblemArr(problemArr, appState.checkForTrackingNow()));
         clearProblems(problemArr);
 
-        createProblem(problemArr, EProblem.SIGNAL_LOST);
+        createProblem(problemArr, EProblem.GSM_SIGNAL_LOST);
         problemArr.add(EProblem.NETWORK_LONG_OFF);  // when SIGNAL_LOST we also getAlertDialog NETWORK_OFF problem
         assertTrue(equalProblemArr(problemArr, appState.checkForTrackingNow()));
         clearProblems(problemArr);
@@ -358,11 +358,11 @@ public class AppState_Test {
         createProblem(problemArr, EProblem.PERMISSION_LOC_OFF);
         createProblem(problemArr, EProblem.RODO_DENIED);
         createProblem(problemArr, EProblem.NETWORK_LONG_OFF);
-        problemArr.add(EProblem.SIGNAL_LOST);
+        problemArr.add(EProblem.GSM_SIGNAL_LOST);
         assertTrue(equalProblemArr(problemArr, appState.checkForTrackingNow()));
         clearProblems(problemArr);
 
-        createProblem(problemArr, EProblem.SIGNAL_LOST);
+        createProblem(problemArr, EProblem.GSM_SIGNAL_LOST);
         problemArr.add(EProblem.NETWORK_LONG_OFF);
         problemArr.add(EProblem.TRACKING_OFF);
         createProblem(problemArr, EProblem.GPS_OFF);
@@ -371,7 +371,7 @@ public class AppState_Test {
         assertTrue(equalProblemArr(problemArr, appState.checkForTrackingNow()));
         clearProblems(problemArr);
 
-        createProblem(problemArr, EProblem.SIGNAL_LOST);
+        createProblem(problemArr, EProblem.GSM_SIGNAL_LOST);
         problemArr.add(EProblem.NETWORK_LONG_OFF);
         createProblem(problemArr, EProblem.GPS_OFF);
         createProblem(problemArr, EProblem.SWITCH_TO_GPS); // needs tracking on & gps off
@@ -384,7 +384,7 @@ public class AppState_Test {
         createProblem(problemArr, EProblem.PERMISSION_LOC_OFF);
         createProblem(problemArr, EProblem.RODO_DENIED);
         createProblem(problemArr, EProblem.NETWORK_LONG_OFF);
-        createProblem(problemArr, EProblem.SIGNAL_LOST);
+        createProblem(problemArr, EProblem.GSM_SIGNAL_LOST);
         createProblem(problemArr, EProblem.ORDER_ON_TRACKING_OFF);
         createProblem(problemArr, EProblem.TRACKING_OFF);
         createProblem(problemArr, EProblem.GPS_OFF);
@@ -428,11 +428,11 @@ public class AppState_Test {
         clearProblems(problemArr);
 
         createProblem(problemArr, EProblem.NETWORK_LONG_OFF);
-        problemArr.add(EProblem.SIGNAL_LOST);
+        problemArr.add(EProblem.GSM_SIGNAL_LOST);
         assertTrue(equalProblemArr(problemArr, appState.checkForSending()));
         clearProblems(problemArr);
 
-        createProblem(problemArr, EProblem.SIGNAL_LOST);
+        createProblem(problemArr, EProblem.GSM_SIGNAL_LOST);
         problemArr.add(EProblem.NETWORK_LONG_OFF);
         assertTrue(equalProblemArr(problemArr, appState.checkForSending()));
         clearProblems(problemArr);
@@ -462,7 +462,7 @@ public class AppState_Test {
         createProblem(problemArr, EProblem.PHONE_MISSING);
         createProblem(problemArr, EProblem.PASSWORD_MISSING);
         createProblem(problemArr, EProblem.NETWORK_LONG_OFF);
-        createProblem(problemArr, EProblem.SIGNAL_LOST);
+        createProblem(problemArr, EProblem.GSM_SIGNAL_LOST);
         assertTrue(equalProblemArr(problemArr, appState.checkForSending()));
         clearProblems(problemArr);
     }
@@ -486,11 +486,11 @@ public class AppState_Test {
         clearProblems(problemArr);
 
         createProblem(problemArr, EProblem.NETWORK_LONG_OFF);
-        problemArr.add(EProblem.SIGNAL_LOST);
+        problemArr.add(EProblem.GSM_SIGNAL_LOST);
         assertTrue(equalProblemArr(problemArr, appState.checkForAuth()));
         clearProblems(problemArr);
 
-        createProblem(problemArr, EProblem.SIGNAL_LOST);
+        createProblem(problemArr, EProblem.GSM_SIGNAL_LOST);
         problemArr.add(EProblem.NETWORK_LONG_OFF);
         assertTrue(equalProblemArr(problemArr, appState.checkForAuth()));
         clearProblems(problemArr);
@@ -508,13 +508,13 @@ public class AppState_Test {
         // MULTIPLE PROBLEMS
         // =========================================================================================
         createProblem(problemArr, EProblem.NETWORK_LONG_OFF);
-        problemArr.add(EProblem.SIGNAL_LOST);
+        problemArr.add(EProblem.GSM_SIGNAL_LOST);
         createProblem(problemArr, EProblem.GOOGLE_MISSING);
         problemArr.add(EProblem.GOOGLE_OFF);
         assertTrue(equalProblemArr(problemArr, appState.checkForAuth()));
         clearProblems(problemArr);
 
-        createProblem(problemArr, EProblem.SIGNAL_LOST);
+        createProblem(problemArr, EProblem.GSM_SIGNAL_LOST);
         problemArr.add(EProblem.NETWORK_LONG_OFF);
         createProblem(problemArr, EProblem.GOOGLE_OFF);
         assertTrue(equalProblemArr(problemArr, appState.checkForAuth()));
@@ -525,7 +525,7 @@ public class AppState_Test {
         // =========================================================================================
         createProblem(problemArr, EProblem.PERMISSION_NET_OFF);
         createProblem(problemArr, EProblem.NETWORK_LONG_OFF);
-        createProblem(problemArr, EProblem.SIGNAL_LOST);
+        createProblem(problemArr, EProblem.GSM_SIGNAL_LOST);
         createProblem(problemArr, EProblem.GOOGLE_MISSING);
         problemArr.add(EProblem.GOOGLE_OFF);
         assertTrue(equalProblemArr(problemArr, appState.checkForAuth()));
@@ -533,7 +533,7 @@ public class AppState_Test {
 
         createProblem(problemArr, EProblem.PERMISSION_NET_OFF);
         createProblem(problemArr, EProblem.NETWORK_LONG_OFF);
-        createProblem(problemArr, EProblem.SIGNAL_LOST);
+        createProblem(problemArr, EProblem.GSM_SIGNAL_LOST);
         createProblem(problemArr, EProblem.GOOGLE_OFF);
         assertTrue(equalProblemArr(problemArr, appState.checkForAuth()));
         clearProblems(problemArr);
@@ -1551,7 +1551,7 @@ public class AppState_Test {
                 lastErr = shouldFail ? ERR_SERV_PHONE_UNKNOWN : null;
                 reqsStorage.setLastServerErr(lastErr);
                 break;
-            case SIGNAL_LOST:
+            case GSM_SIGNAL_LOST:
                 // TODO 9: see implementation of WiFi checks and correct it here removing redundant instructions
                 shadowOf(wifiManager.getConnectionInfo()).setNetworkId(shouldFail ? -1 : 100);
                 result = shouldFail ? TelephonyManager.DATA_DISCONNECTED : TelephonyManager.DATA_CONNECTED;
@@ -1610,7 +1610,7 @@ public class AppState_Test {
                 EProblem.SERV_ACTIVATE_WINDOW_EXPIRED,
                 EProblem.SERV_PASSWORD_REJECT,
                 EProblem.SERV_PHONE_UNKNOWN_TO_SERVER,
-                EProblem.SIGNAL_LOST,
+                EProblem.GSM_SIGNAL_LOST,
 
                 EProblem.GPS_OFF,
                 EProblem.SWITCH_TO_GPS,

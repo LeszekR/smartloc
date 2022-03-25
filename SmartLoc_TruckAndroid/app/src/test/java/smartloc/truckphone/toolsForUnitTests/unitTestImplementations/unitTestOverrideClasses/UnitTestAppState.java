@@ -106,7 +106,7 @@ public class UnitTestAppState extends AppState {
             EProblem.NETWORK_LONG_OFF,
             EProblem.SERVER_OUT,
             EProblem.SERVER_SMS_ONLY,
-            EProblem.SIGNAL_LOST,
+            EProblem.GSM_SIGNAL_LOST,
             EProblem.HTTP_CONN_TIMEOUT,
             EProblem.HTTP_SERV_NOT_FOUND,
             EProblem.SERV_INTERNAL_ERR,

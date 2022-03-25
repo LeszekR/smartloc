@@ -165,11 +165,11 @@ public class InstrTestProblemFixer extends ProblemFixer {
             instrTestAppState.killProblem(EProblem.SERVER_SMS_ONLY);
     }
 
-    protected void fix_SIGNAL_LOST() {
+    protected void fix_GSM_SIGNAL_LOST() {
         if (useRealMethods)
-            super.fix_SIGNAL_LOST();
+            super.fix_GSM_SIGNAL_LOST();
         else
-            instrTestAppState.killProblem(EProblem.SIGNAL_LOST);
+            instrTestAppState.killProblem(EProblem.GSM_SIGNAL_LOST);
     }
 
 

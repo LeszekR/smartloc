@@ -104,9 +104,9 @@ public class ProblemFixer {
             case SERVER_SMS_ONLY:
                 fix_SERVER_SMS_ONLY();
                 break;
-            case SIGNAL_LOST:
+            case GSM_SIGNAL_LOST:
                 // user cannot fix it from within the app
-                fix_SIGNAL_LOST();
+                fix_GSM_SIGNAL_LOST();
                 break;
             case HTTP_CONN_TIMEOUT:
                 // user cannot fix it from within the app
@@ -258,7 +258,7 @@ public class ProblemFixer {
         //     INFO.showServerStatus;
     }
 
-    protected void fix_SIGNAL_LOST() {
+    protected void fix_GSM_SIGNAL_LOST() {
         //     user cannot fix it from within the app
     }
 //    protected void fix_CONN_TIMEOUT() {

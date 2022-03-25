@@ -78,7 +78,7 @@ import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EPro
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.SERV_INTERNAL_ERR;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.SERV_PASSWORD_REJECT;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.SERV_PHONE_UNKNOWN_TO_SERVER;
-import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.SIGNAL_LOST;
+import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.GSM_SIGNAL_LOST;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.TRACKING_OFF;
 import static smartloc.truckphone.info.infoForPhoneUser.model.EServerStatus.HTTP_OK;
 import static smartloc.truckphone.info.infoForPhoneUser.model.EServerStatus.OUT;
@@ -255,7 +255,7 @@ public class AppState {
             RODO_DENIED,
             PHONE_MISSING,
             PASSWORD_MISSING,
-            SIGNAL_LOST,
+            GSM_SIGNAL_LOST,
             SERV_PHONE_UNKNOWN_TO_SERVER,
             SERV_ACTIVATE_WINDOW_EXPIRED,
             SERV_PASSWORD_REJECT
@@ -335,7 +335,7 @@ public class AppState {
     private final EProblem[] REQUIREMENTS_TRACKING_NET = {
             PERMISSION_NET_OFF,
             NETWORK_OFF,
-            SIGNAL_LOST
+            GSM_SIGNAL_LOST
     };
     private final EProblem[] REQUIREMENTS_TRACKING_ITSELF = {
             TRACKING_OFF
@@ -358,7 +358,7 @@ public class AppState {
             PHONE_MISSING,
             PASSWORD_MISSING,
             NETWORK_LONG_OFF,
-            SIGNAL_LOST
+            GSM_SIGNAL_LOST
     };
 
 
@@ -374,7 +374,7 @@ public class AppState {
     private final EProblem[] REQUIREMENTS_AUTH = {
             PERMISSION_NET_OFF,
             NETWORK_LONG_OFF,
-            SIGNAL_LOST,
+            GSM_SIGNAL_LOST,
             GOOGLE_MISSING,
             GOOGLE_OFF
     };
@@ -393,7 +393,7 @@ public class AppState {
     private final EProblem[] REQUIREMENTS_NETWORK = {
             PERMISSION_NET_OFF,
             NETWORK_LONG_OFF,
-            SIGNAL_LOST
+            GSM_SIGNAL_LOST
     };
 
 
@@ -542,7 +542,7 @@ public class AppState {
             case SERVER_SMS_ONLY:
                 return hasProblem(SERVER_OUT) && reqsStorage.isServerSmsGood();
 
-            case SIGNAL_LOST:
+            case GSM_SIGNAL_LOST:
                 return !hasWifiSignal() && !hasGsmSignal();
 
             case HTTP_CONN_TIMEOUT:

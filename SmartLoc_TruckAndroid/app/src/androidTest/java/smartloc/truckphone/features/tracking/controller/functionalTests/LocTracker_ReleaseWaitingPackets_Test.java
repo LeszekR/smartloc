@@ -775,7 +775,7 @@ public class LocTracker_ReleaseWaitingPackets_Test extends InstrTestBase_LocTrac
         assertEquals(1, locStorage.readNreps(makeStorageId_nReps(LOCTRACK_RELEASE_PACKETS_WITH_LOCATION), 0));
         assertTrue(0 < locStorage.readTimeNextRun(makeStorageId_timeNextRun(LOCTRACK_RELEASE_PACKETS_WITH_LOCATION)));
         // ........
-        appStateSpy.prepProblems(makeProblemArr(EProblem.GPS_OFF, EProblem.SIGNAL_LOST, EProblem.PERMISSION_LOC_OFF));
+        appStateSpy.prepProblems(makeProblemArr(EProblem.GPS_OFF, EProblem.GSM_SIGNAL_LOST, EProblem.PERMISSION_LOC_OFF));
         assertFalse(appStateSpy.isLocatingAvailableCheck());
         // ........
         assertTrue(appStateSpy.isTrackingOn());
@@ -868,7 +868,7 @@ public class LocTracker_ReleaseWaitingPackets_Test extends InstrTestBase_LocTrac
         assertEquals(1, locStorage.readNreps(makeStorageId_nReps(LOCTRACK_RELEASE_PACKETS_WITH_LOCATION), 0));
         assertTrue(0 < locStorage.readTimeNextRun(makeStorageId_timeNextRun(LOCTRACK_RELEASE_PACKETS_WITH_LOCATION)));
         // ........
-        appStateSpy.prepProblems(makeProblemArr(EProblem.GPS_OFF, EProblem.SIGNAL_LOST, EProblem.PERMISSION_LOC_OFF));
+        appStateSpy.prepProblems(makeProblemArr(EProblem.GPS_OFF, EProblem.GSM_SIGNAL_LOST, EProblem.PERMISSION_LOC_OFF));
         assertFalse(appStateSpy.isLocatingAvailableCheck());
         // ........
         assertTrue(appStateSpy.isTrackingOn());

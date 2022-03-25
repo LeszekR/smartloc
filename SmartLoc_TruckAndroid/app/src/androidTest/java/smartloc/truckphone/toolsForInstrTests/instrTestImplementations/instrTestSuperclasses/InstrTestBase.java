@@ -379,6 +379,16 @@ public class InstrTestBase {
 
     public static ViewInteraction viewWithTextId(int textId) {
         return onView(withText(textId));
+//        for (int i = 0; i < 20; i++){
+//            try{
+//                if (i > 0)
+//                    threadSleep(100);
+//                return onView(withText(textId));
+//            } catch (Exception e){
+//                // no op
+//            }
+//        }
+//        throw MException.get(EInstrTestException.ESPRESSO_VIEW_NOT_FOUND, "InstrTestBase-STATIC");
     }
 
     public static ViewInteraction viewWithProblem(@NotNull EProblem problem) {

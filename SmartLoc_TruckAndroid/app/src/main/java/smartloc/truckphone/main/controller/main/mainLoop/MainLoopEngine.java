@@ -26,6 +26,7 @@ public class MainLoopEngine extends TaskRunnerEngine<Void> {
 
     public MainLoopEngine(@NotNull Config config) {
         super(config);
+        setTHIS();
     }
 
     /**
