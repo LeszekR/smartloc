@@ -494,10 +494,15 @@ public class InstrTestBaseUiAuto extends InstrTestBase {
 
     protected void uiClick_Notification(int notifTextId) {
         device.openNotification();
-//        assertTrue(device.wait(uiUntilHasByTextContainsId(notifTextId), waitTime()));
+
+        // NEVER remove this line - UiAutomator is not stable then, can fail to find the object
+        assertTrue(device.wait(uiUntilHasByTextContainsId(notifTextId), waitTime()));
+
         UiObject2 notifObject = device.findObject(uiGetByTextIdContains(notifTextId));
         assertNotNull(notifObject);
         notifObject.click();
+        device.wait(uiUntilGoneByTextContainsId(notifTextId), waitTime());
+
         viewWithTextId(notifTextId).check(doesNotExist());
     }
 

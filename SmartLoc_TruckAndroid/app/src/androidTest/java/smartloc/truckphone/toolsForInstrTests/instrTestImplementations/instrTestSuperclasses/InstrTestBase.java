@@ -452,20 +452,20 @@ public class InstrTestBase {
 
     public static void clickEspresso_checkNotShowing_ByTextIds(int... textIds) {
         assert textIds.length > 0;
-        boolean found = false;
+        boolean success = false;
         for (int id : textIds) {
             final ViewInteraction viewInteraction = viewWithTextId(id);
             try {
                 viewInteraction.check(isShowing());
                 viewInteraction.perform(click());
                 checkEspresso_NotShowing_ByTextId(id);
-                found = true;
+                success = true;
                 break;
             } catch (Exception e) {
                 // no op
             }
         }
-        assertTrue(found);
+        assertTrue(success);
     }
 
     public static void selectSpinnerInDialog(int spinnerId, String selectText) {

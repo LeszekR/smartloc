@@ -375,9 +375,11 @@ public class MainLoop extends TaskRunner<Void> {
             // interval short until Reminders dialog is shown successfully - at which moment MainLoop
             // will restore EMainTask.REMINDER.interval to its LoopTask.successInterval
 
+            // Here reminders dialog will be shown (if runOnStart=true then immediately)
 //            if (!getTask(MAINLOOP_REMINDERS).isActive() || runOnStart)
             enableTaskRepsUnlimited(MAINLOOP_REMINDERS, runOnStart, runOnStart);
 
+            // Here reminders notification will be shown (if runOnStart=true then immediately)
 //            if (!getTask(MAINLOOP_REMINDERS_NOTIFICATION).isActive())
 //                enableTaskRepsUnlimited(MAINLOOP_REMINDERS_NOTIFICATION, true, true);
             enableTaskRepsUnlimited(MAINLOOP_REMINDERS_NOTIFICATION, runOnStart, runOnStart);

@@ -13,6 +13,7 @@ public enum EInstrTestException implements IException {
     LOCATION_LISTENER_ARR_EMPTY("LocationListener array is empty - one LocationListener should be set"),
     LOCATION_LISTENER_ARR_TOO_MANY("LocationListener array contains MORE THAN 1 LISTENER - SmartLoc should use only one at a time"),
     LOCATION_HAS_NOT_2_COORDS("Location coords must contain EXACTLY TWO double coordinates"),
+    SWITCH_MISSING_CASE("Missing case for switch"),
     UNIMPLEMENTED_TEST("This test is not implemented yet"),
     UNIMPLEMENTED_UIAUTOMATOR_TEST("This test needs UI_AUTOMATOR and is not implemented yet");
 

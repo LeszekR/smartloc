@@ -230,7 +230,7 @@ public class Reminders_Test extends InstrTestBaseUiAuto {
         showSomeDialog_addRemindersToDialogQueue(brothersId);
         prepRemindersTask(config, remindersTask, true);
         showNotifReminders_tapNotif_assertReminders(
-                true, R.string.dialog_reminders_with_problems, R.string.dialog_button_cancel);
+                true, R.string.dialog_reminders_with_problems, R.string.dialog_button_cancel, true);
 
         // ...........................................................
         // APP NOT VISIBLE
@@ -239,7 +239,7 @@ public class Reminders_Test extends InstrTestBaseUiAuto {
         prepRemindersTask(config, remindersTask, false);
         device.pressHome();
         showNotifReminders_tapNotif_assertReminders(
-                true, R.string.dialog_reminders_with_problems, R.string.dialog_button_cancel);
+                true, R.string.dialog_reminders_with_problems, R.string.dialog_button_cancel, true);
 
 
         //  SCENARIO - app visible - NO dialog on top - withSimple problems
@@ -251,7 +251,7 @@ public class Reminders_Test extends InstrTestBaseUiAuto {
         clearRemindersStorage();
         prepRemindersTask(config, remindersTask, false);
         showNotifReminders_tapNotif_assertReminders(
-                true, R.string.dialog_reminders_with_problems, R.string.dialog_button_cancel);
+                true, R.string.dialog_reminders_with_problems, R.string.dialog_button_cancel, true);
 
         // ...........................................................
         // APP NOT VISIBLE
@@ -259,7 +259,7 @@ public class Reminders_Test extends InstrTestBaseUiAuto {
         prepRemindersTask(config, remindersTask, true);
         device.pressHome();
         showNotifReminders_tapNotif_assertReminders(
-                true, R.string.dialog_reminders_with_problems, R.string.dialog_button_cancel);
+                true, R.string.dialog_reminders_with_problems, R.string.dialog_button_cancel, true);
 
 
     }
@@ -273,7 +273,7 @@ public class Reminders_Test extends InstrTestBaseUiAuto {
         appStateSpy.killProblemsAll();
 
 
-        //  SCENARIO - withSimple dialog on top - NO problems
+        //  SCENARIO - WITH dialog on top - NO problems
         //  - reminders show ok-message
         //  - MainLoop task[MAINLOOP_REMINDERS] is disabled
         //  - previously scheduled Dialogs.askReminders() dialog is dropped
@@ -283,7 +283,7 @@ public class Reminders_Test extends InstrTestBaseUiAuto {
         showSomeDialog_addRemindersToDialogQueue(brothersId);
         prepRemindersTask(config, remindersTask, false);
         showNotifReminders_tapNotif_assertReminders(
-                false, R.string.dialog_reminders_ok, R.string.dialog_button_ok);
+                false, R.string.dialog_reminders_ok, R.string.dialog_button_ok, true);
 
         // ...........................................................
         // APP NOT VISIBLE
@@ -292,10 +292,10 @@ public class Reminders_Test extends InstrTestBaseUiAuto {
         prepRemindersTask(config, remindersTask, true);
         device.pressHome();
         showNotifReminders_tapNotif_assertReminders(
-                false, R.string.dialog_reminders_ok, R.string.dialog_button_ok);
+                false, R.string.dialog_reminders_ok, R.string.dialog_button_ok, true);
 
 
-        //  SCENARIO - withSimple NO dialog on top - NO problems
+        //  SCENARIO - with NO dialog on top - NO problems
         //  - reminders show ok-message
         //  - MainLoop task[MAINLOOP_REMINDERS] is disabled
         //  - previously scheduled Dialogs.askReminders() dialog is dropped
@@ -304,7 +304,7 @@ public class Reminders_Test extends InstrTestBaseUiAuto {
         clearRemindersStorage();
         prepRemindersTask(config, remindersTask, false);
         showNotifReminders_tapNotif_assertReminders(
-                false, R.string.dialog_reminders_ok, R.string.dialog_button_ok);
+                false, R.string.dialog_reminders_ok, R.string.dialog_button_ok, false);
 
         // ...........................................................
         // APP NOT VISIBLE
@@ -312,15 +312,22 @@ public class Reminders_Test extends InstrTestBaseUiAuto {
         prepRemindersTask(config, remindersTask, true);
         device.pressHome();
         showNotifReminders_tapNotif_assertReminders(
-                false, R.string.dialog_reminders_ok, R.string.dialog_button_ok);
+                false, R.string.dialog_reminders_ok, R.string.dialog_button_ok, false);
     }
 
 
     // =============================================================================================
     private void showSomeDialog_addRemindersToDialogQueue(String brothersId) {
         // show some dialog + put askReminders dialog in Dialogs.dialogQueue
-        dialogsSpy.dlgAskDoExit();     // to stop showing first askReminders() but force adding it to dialogQueue
-        dialogsSpy.askReminders();  // simulate other reminders waiting to show (just one, Reminders drop others on scheduling new)
+
+        // to stop showing askReminders() immediately but force adding it to dialogQueue instead
+        // IMPORTANT: you must close this dialog after app comes to front from notification click
+        // see: showNotifReminders_tapNotif_assertReminders() below
+        dialogsSpy.dlgAskDoExit();
+
+        // simulate other reminders waiting to show (just one, Reminders drop others on scheduling new)
+        dialogsSpy.askReminders();
+
         assertEquals(1, dialogsSpy.countBrothers(brothersId));
         uiWaitForTextId(R.string.dialog_button_dont_quit);
     }
@@ -340,7 +347,8 @@ public class Reminders_Test extends InstrTestBaseUiAuto {
 
     private void showNotifReminders_tapNotif_assertReminders(boolean taskShouldBeActive,
                                                              int textIdWithProblems,
-                                                             int closeButtonTextId) {
+                                                             int closeButtonTextId,
+                                                             boolean otherDialogOpenedPrior) {
 
         // get approx time of call to MainLoop that should set task MAINLOOP_REMINDERS params
         final long timeNow = utilsTime.nowMillis();
@@ -348,6 +356,12 @@ public class Reminders_Test extends InstrTestBaseUiAuto {
         // TEST ACTION - tap notification
         notifications.showAskReminders();
         uiClick_Notification(R.string.notif_reminders_title);
+
+        // Here we must close dialog opened before tapping notification, whose purpose was to
+        // add Reminders to dialog queue without showing them immediately
+        // see: showSomeDialog_addRemindersToDialogQueue() above
+        if (otherDialogOpenedPrior)
+            clickEspresso_checkNotShowing_ByTextIds(R.string.dialog_button_dont_quit);
 
         // ASSERT reminders dialog is showing, and contains required text
         assertTrue(device.wait(uiUntilHasByTextContainsId(textIdWithProblems), waitTime()));
