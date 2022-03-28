@@ -8,6 +8,7 @@ import android.os.Build;
 import android.os.RemoteException;
 import android.provider.Settings;
 import android.telephony.TelephonyManager;
+import android.view.KeyEvent;
 
 import org.jetbrains.annotations.NotNull;
 import org.junit.After;
@@ -42,7 +43,6 @@ import static androidx.test.platform.app.InstrumentationRegistry.getInstrumentat
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 import static smartloc.truckphone.globals.utils.UtilStatic.isVersionExactly;
-import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.APP_NAME;
 import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.PACKAGE_NAME;
 import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.waitTime;
 import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.SwitchState.ON;
@@ -115,20 +115,43 @@ public class InstrTestBaseUiAuto extends InstrTestBase {
         int i = 0;
     }
 
+    public void uiReturnToApplicationFromRecent(UiDevice device) {
+
+        try {
+            device.pressRecentApps();
+            device.wait(Until.hasObject(By.res("com.android.systemui:id/recent_item")), waitTime());
+            device.pressKeyCode(KeyEvent.KEYCODE_APP_SWITCH);
+
+            // ALTERNATIVE SOLUTION
+//            if (UtilStatic.minVersion_P()) {
+//                Point point = device.getDisplaySizeDp();
+//                device.click(point.x, point.y);
+////            device.click(device.getDisplayWidth() / 2, device.getDisplayHeight() / 2);}
+//
+//            } else {
+//                uiFindAppInRecentApps(device, APP_NAME).click();
+//            }
+
+        } catch (RemoteException e) {
+//        } catch (RemoteException | UiObjectNotFoundException e) {
+            e.printStackTrace();
+        }
+    }
+
     public UiObject2 uiFindAppInRecentApps(UiDevice device, String appName) throws UiObjectNotFoundException {
+
+        UiObject2 app = null;
 
         // Get all instances of android.widget.FrameLayout
         List<UiObject2> frameLayouts = device.findObjects(By.clazz("android.widget.FrameLayout"));
+//        List<UiObject2> frameLayouts = device.findObjects(By.res("com.android.systemui:id/recent_item"));
 
         // Select only elements that are clickable
         List<UiObject2> clickableLayouts = new LinkedList<>();
 
-        for (UiObject2 object : frameLayouts) {
+        for (UiObject2 object : frameLayouts)
             if (object.isClickable())
                 clickableLayouts.add(object);
-        }
-
-        UiObject2 app = null;
 
         // Iterate over above collection to find element withSimple TextView containing text SmartLoc
         for (UiObject2 object : clickableLayouts) {
@@ -142,16 +165,6 @@ public class InstrTestBaseUiAuto extends InstrTestBase {
             throw new UiObjectNotFoundException("SmartLoc application not found");
 
         return app;
-    }
-
-    public void uiReturnToApplicationFromRecent(UiDevice device) {
-        try {
-            device.pressRecentApps();
-            device.wait(Until.hasObject(By.res("com.android.systemui:id/recent_item")), waitTime());
-            uiFindAppInRecentApps(device, APP_NAME).click();
-        } catch (RemoteException | UiObjectNotFoundException e) {
-            e.printStackTrace();
-        }
     }
 
 

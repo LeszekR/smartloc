@@ -8,7 +8,7 @@ import smartloc.truckphone.R;
 import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.truckphone.test_helpers.waiting_counters.WaitingThread;
 import smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils;
-import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestSuperclasses.InstrTestBase;
+import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestSuperclasses.InstrTestBaseEspresso;
 
 import static androidx.test.espresso.Espresso.onView;
 import static androidx.test.espresso.action.ViewActions.click;
@@ -23,7 +23,9 @@ import static org.mockito.Mockito.verify;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.GOOGLE_MISSING;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.GOOGLE_OFF;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.GPS_OFF;
+import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.GSM_SIGNAL_LOST;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.NETWORK_LONG_OFF;
+import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.NETWORK_OFF;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.ORDER_ON_TRACKING_OFF;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.PERMISSIONS_ANY_OFF;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.PERMISSION_CAMERA_OFF;
@@ -31,12 +33,11 @@ import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EPro
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.PERMISSION_LOC_OFF;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.PERMISSION_NET_OFF;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.RODO_DENIED;
-import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.GSM_SIGNAL_LOST;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.SWITCH_TO_GPS;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.TRACKING_OFF;
 import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.makeProblemArr;
 
-public class DialogsTest_DialogQueue extends InstrTestBase {
+public class DialogsTest_DialogQueue extends InstrTestBaseEspresso {
 
 //    // SCHEDULED AT QUEUE FRONT
 //    /* 1 */ dialogsSpy.askPhoneNo();
@@ -221,7 +222,7 @@ public class DialogsTest_DialogQueue extends InstrTestBase {
         onView(withText(R.string.dialog_problems_camera)).check(doesNotExist());
     }
 
-    @Test
+    @Test  // FIXME 0: fix test
     public void whenProblemsFound__shows_theProblems__andAfterProblemFix_returnsImmediately() {
         appStateSpy.prepProblems(makeProblemArr(
                 PERMISSION_NET_OFF,
@@ -253,15 +254,15 @@ public class DialogsTest_DialogQueue extends InstrTestBase {
         viewWithTextId(R.string.dialog_problems_server_ok).check(doesNotExist());
     }
 
-    @Test  // TODO 0: fix test
+    @Test  // FIXED: 22-03-28
     public void whenOneProblemFound__showsTheProblem__andWhenProblemFixed__shows_noProblemsVersion_immediately() {
         appStateSpy.prepProblems(makeProblemArr(
-                NETWORK_LONG_OFF
+                NETWORK_OFF
         ));
         dialogsSpy.infoServerStatus();
 
         viewWithTextId(R.string.dialog_problems_server_out).check(isShowing());
-        viewWithProblem(NETWORK_LONG_OFF).perform(click());
+        viewWithProblem(NETWORK_OFF).perform(click());
 
         viewWithTextId(R.string.dialog_problems_server_ok).check(isShowing());
         viewWithTextId(R.string.dialog_button_ok).perform(click());

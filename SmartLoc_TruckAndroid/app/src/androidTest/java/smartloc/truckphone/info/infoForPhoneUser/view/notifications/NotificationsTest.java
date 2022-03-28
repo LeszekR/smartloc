@@ -88,7 +88,7 @@ public class NotificationsTest extends InstrTestBaseUiAuto {
                 R.string.activity_orders_all_title);
     }
 
-    @Test
+    @Test  // FIXME 0: fix test
     public void showAskTracking() {
         uiCheckTapNotification(
                 () -> notifications.showAskTracking(),
@@ -96,7 +96,7 @@ public class NotificationsTest extends InstrTestBaseUiAuto {
                 R.string.dialog_tracking_start_label_start_later);
     }
 
-    @Test
+    @Test  // FIXME 0: fix test
     public void showAskGps() {
         uiGpsSwitch(SwitchState.OFF);
         uiCheckTapNotification(
@@ -105,7 +105,7 @@ public class NotificationsTest extends InstrTestBaseUiAuto {
                 "thanks", "THANKS");
     }
 
-    @Test
+    @Test  // FIXME 0: fix test
     public void showAskSwitchToGps() {
         uiGpsSwitch(SwitchState.OFF);
         uiCheckTapNotification(

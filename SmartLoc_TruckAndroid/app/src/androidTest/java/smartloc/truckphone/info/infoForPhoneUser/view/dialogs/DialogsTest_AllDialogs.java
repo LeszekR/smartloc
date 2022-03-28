@@ -46,6 +46,7 @@ import static smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTrack
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.GOOGLE_MISSING;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.GOOGLE_OFF;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.GPS_OFF;
+import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.GSM_SIGNAL_LOST;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.HTTP_CONN_TIMEOUT;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.HTTP_SERV_NOT_FOUND;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.NETWORK_LONG_OFF;
@@ -63,7 +64,6 @@ import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EPro
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.SERV_INTERNAL_ERR;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.SERV_PASSWORD_REJECT;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.SERV_PHONE_UNKNOWN_TO_SERVER;
-import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.GSM_SIGNAL_LOST;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.SWITCH_TO_GPS;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.TRACKING_OFF;
 import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.ColorMatcherBackground.matchesBackgroundColor;
@@ -95,7 +95,7 @@ public class DialogsTest_AllDialogs extends InstrTestBaseEspresso {
 
         viewWithText_checkedIsShowing(message).check(isShowing());
         viewWithText_checkedIsShowing(buttonText).check(isShowing()).perform(click());
-        viewWithText_checkedIsShowing(message).check(doesNotExist());
+        onView(withText(message)).check(doesNotExist());
     }
 
     @Test
@@ -107,7 +107,7 @@ public class DialogsTest_AllDialogs extends InstrTestBaseEspresso {
 
         viewWithText_checkedIsShowing(message).check(isShowing());
         viewWithText_checkedIsShowing(buttonText).check(isShowing()).perform(click());
-        viewWithText_checkedIsShowing(message).check(doesNotExist());
+        onView(withText(message)).check(doesNotExist());
     }
 
     @Test
@@ -131,7 +131,7 @@ public class DialogsTest_AllDialogs extends InstrTestBaseEspresso {
         viewWithId(R.layout.dialog_auth_progres).check(doesNotExist());
     }
 
-    @Test  // FIXED: 22-03-24
+    @Test  // FIXME 0: fix test
     public void askReminders() {
         mainLoopSpy.doNothingExceptInTasks();
 
@@ -251,7 +251,7 @@ public class DialogsTest_AllDialogs extends InstrTestBaseEspresso {
         viewWithId(R.layout.dialog_problem_multi_fix).check(doesNotExist());
     }
 
-    @Test  // TODO 0: fix test
+    @Test  // FIXED: 22-03-28
     public void locTrackerStart() {
         ProblemArr problems = makeProblemArr(TRACKING_OFF);
         appStateSpy.prepProblems(problems);
@@ -299,6 +299,7 @@ public class DialogsTest_AllDialogs extends InstrTestBaseEspresso {
         viewWithId(R.id.dialog_tracking_spinner_minutes).perform(setNumber(minutesExpect));
         viewWithTextId(R.string.dialog_tracking_start_button_start_delayed).perform(click());
         viewWithTextId(R.string.dialog_tracking_start_button_start_delayed).check(doesNotExist());
+        verify(appStateSpy, times(1)).checkForTrackingNow();
 
         // resulting method calls
         verify(locActivatorSpy, never()).disableAutoActivation();
@@ -313,7 +314,7 @@ public class DialogsTest_AllDialogs extends InstrTestBaseEspresso {
         assertEquals(minutesExpect, minutes);
 
         // app state after DELAYED start
-        assertEquals(dateExpect, locStorage.getTrackingAutoActivateDate());
+        assertEquals(dateExpect.getTime(), locStorage.getTrackingAutoActivateDate());
         assertFalse(appStateSpy.isTrackingOn());
         verify(locTrackerSpy, never()).startTaskLoop(any(ProblemArr.class));
         verify(locTrackerSpy, never()).startTaskLoop(isNull());
@@ -334,7 +335,7 @@ public class DialogsTest_AllDialogs extends InstrTestBaseEspresso {
         viewWithTextId(R.string.dialog_tracking_start_button_start_now).check(doesNotExist());
 
         // resulting method calls
-        verify(appStateSpy, times(1)).checkForTrackingNow();
+        verify(appStateSpy, times(2)).checkForTrackingNow(); // another call added to one in prev case int the test
         verify(locActivatorSpy, times(1)).disableAutoActivation();
         verify(locActivatorSpy, times(1)).enableTracking(isNull());
         // n times remains unchanged here (1 call was made in previous section)
@@ -348,7 +349,7 @@ public class DialogsTest_AllDialogs extends InstrTestBaseEspresso {
         viewWithId(R.id.button_tracking).check(matches(matchesBackgroundColor(R.color.background_button_main_ok)));
     }
 
-    @Test  // TODO 0: fix test
+    @Test  // FIXED: 22-03-28
     public void locTrackerStop() {
         appStateSpy.killProblemsAll();
         doReturn(true).when(appStateSpy).isGpsOn();
@@ -367,6 +368,7 @@ public class DialogsTest_AllDialogs extends InstrTestBaseEspresso {
 
         // Do not stop
         // ...........................................................
+        /**/verify(locTrackerSpy, never()).stop();
         dialogsSpy.dlgLocTrackerStop();
         viewWithTextId(R.string.dialog_tracking_stop_button_dont_stop).perform(click());
         viewWithTextId(R.string.dialog_tracking_stop_button_dont_stop).check(doesNotExist());
@@ -478,7 +480,7 @@ public class DialogsTest_AllDialogs extends InstrTestBaseEspresso {
         viewWithTextId(R.string.dialog_enable_tracking_now_fixed).check(doesNotExist());
     }
 
-    @Test
+    @Test  // FIXME 0: fix test
     public void askEnableNetwork() {
         appStateSpy.prepProblems(makeProblemArr(
                 PERMISSION_NET_OFF,
@@ -536,7 +538,7 @@ public class DialogsTest_AllDialogs extends InstrTestBaseEspresso {
         viewWithTextId(R.string.dialog_problems_files).check(doesNotExist());
     }
 
-    @Test
+    @Test  // FIXME 0: fix test
     public void askEnableAuth() {
         appStateSpy.prepProblems(makeProblemArr(
                 PERMISSION_NET_OFF,

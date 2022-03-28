@@ -180,9 +180,6 @@ public class InstrTestBase {
         instrTestLocationManagerSpy = InstrTestLocationManager.getSpyInstance();
 
         // Initialize clean app
-        reset(mainSpy, /*appStateSpy,*/ problemFixerSpy, eventReportSpy, locActivatorSpy,
-                dialogsSpy, notificationsSpy, locTrackerSpy, mainLoopSpy, remindersSpy);
-
         mainLoopSpy.stop();
         mainLoopSpy.doNothingExceptInTasks();
         locTrackerSpy.stop();
@@ -195,9 +192,13 @@ public class InstrTestBase {
 
         cancelAllNotifications();
 
-        reset(mainSpy, mainLoopSpy, appStateSpy, problemFixerSpy, dialogsSpy);
+        reset(mainSpy, /*appStateSpy,*/ problemFixerSpy, eventReportSpy, locActivatorSpy,
+                dialogsSpy, notificationsSpy, locTrackerSpy, mainLoopSpy, remindersSpy);
+//        reset(mainSpy, mainLoopSpy, appStateSpy, problemFixerSpy, dialogsSpy, locTrackerSpy);
 
+        // this must be done AFTER appStateSpy reset
         appStateSpy.killProblemsAll();
+
         appGraph.debugSettings().doDebugInit();
     }
 

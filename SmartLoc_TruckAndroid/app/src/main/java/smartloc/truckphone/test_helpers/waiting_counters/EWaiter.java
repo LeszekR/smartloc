@@ -12,6 +12,7 @@ public enum EWaiter {
     MainServiceLoc_UNBIND(false),
     MainServiceLoc_DESTROY(false),
     RestartBroadcast_SENT(false),
+    UiTracking_UPDATED(true),
 
     // optional - called NOT in tests but in production code - to react to Android actions
     // that are out of our control.

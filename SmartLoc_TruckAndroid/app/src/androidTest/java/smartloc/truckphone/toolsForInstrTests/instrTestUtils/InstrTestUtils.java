@@ -74,7 +74,7 @@ public class InstrTestUtils {
     }
 
     public static int waitTime() {
-        return (Util.isEmulator() ? 6 : 1) * LAUNCH_TIMEOUT;
+        return (Util.isEmulator() ? 3 : 1) * LAUNCH_TIMEOUT;
     }
 
     public static ProblemArr makeProblemArr(@Nullable EProblem... problems) {

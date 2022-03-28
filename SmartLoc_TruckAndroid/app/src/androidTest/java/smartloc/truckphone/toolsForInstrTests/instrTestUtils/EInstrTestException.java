@@ -14,6 +14,7 @@ public enum EInstrTestException implements IException {
     LOCATION_LISTENER_ARR_TOO_MANY("LocationListener array contains MORE THAN 1 LISTENER - SmartLoc should use only one at a time"),
     LOCATION_HAS_NOT_2_COORDS("Location coords must contain EXACTLY TWO double coordinates"),
     ESPRESSO_VIEW_NOT_FOUND("Espresso failed to find the view before timeout"),
+    UIAUTO_VIEW_NOT_FOUND("UiAutomator failed to find the view before timeout"),
     UNIMPLEMENTED_TEST("This test is not implemented yet"),
     UNIMPLEMENTED_UIAUTOMATOR_TEST("This test needs UI_AUTOMATOR and is not implemented yet");
 
