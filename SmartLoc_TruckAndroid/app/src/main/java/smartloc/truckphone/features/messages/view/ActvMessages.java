@@ -32,7 +32,7 @@ import androidx.core.content.FileProvider;
 import smartloc.truckphone.features.messages.controller.Messages;
 import smartloc.truckphone.features.messages.model.MessagesStorage;
 import smartloc.truckphone.features.messages.model.TextMessage;
-import smartloc.truckphone.features.orders.view.ActvWebView;
+import smartloc.truckphone.globals.components.activityComponents.WebViewActivity;
 import smartloc.truckphone.globals.utils.UtilsTime;
 import smartloc.truckphone.main.controller.main.Main;
 import smartloc.truckphone.main.view.ActvMain;
@@ -41,7 +41,7 @@ import smartloc.truckphone.R;
 import smartloc.truckphone.testTools.MyLog;
 
 // TODO 9: - add Dagger scope annotation here and to its dependencies
-public class ActvMessages extends ActvWebView {
+public class ActvMessages extends WebViewActivity {
 
     private static final String TAG = "ActvMessages";
 

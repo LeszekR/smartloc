@@ -35,14 +35,16 @@ import smartloc.truckphone.main.controller.main.Main;
 import smartloc.truckphone.test_helpers.waiting_counters.WaitingLock;
 import smartloc.truckphone.test_helpers.waiting_counters.WaitingThread;
 import smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils;
+import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestLocationManager;
 import smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils;
 import smartloc.truckphone.toolsForInstrTests.instrTestUtils.SwitchState;
 
-import static androidx.test.espresso.assertion.ViewAssertions.doesNotExist;
 import static androidx.test.platform.app.InstrumentationRegistry.getInstrumentation;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 import static smartloc.truckphone.globals.utils.UtilStatic.isVersionExactly;
+import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.GPS_OFF;
 import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.PACKAGE_NAME;
 import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.waitTime;
 import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.SwitchState.ON;
@@ -83,9 +85,10 @@ public class InstrTestBaseUiAuto extends InstrTestBase {
     // =============================================================================================
     protected void uiLaunchApp() {
         final String launcherPackage = device.getLauncherPackageName();
-        device.wait(
-                Until.hasObject(By.pkg(launcherPackage).depth(0)),
-                waitTime());
+        uiWaitForApp();
+//        device.wait(
+//                Until.hasObject(By.pkg(launcherPackage).depth(0)),
+//                waitTime());
 
         Intent intent = Objects
                 .requireNonNull(context.getPackageManager().getLaunchIntentForPackage(PACKAGE_NAME))
@@ -200,8 +203,7 @@ public class InstrTestBaseUiAuto extends InstrTestBase {
             e.printStackTrace();
         }
 
-        device.pressBack();
-        device.wait(Until.hasObject(By.res("smartloc.truckphone:id/button_current_order")), waitTime());
+        goBackToApp(device, 1);
     }
 
     protected void uiGsmDataSwitch(SwitchState switchState) {
@@ -254,10 +256,13 @@ public class InstrTestBaseUiAuto extends InstrTestBase {
         if (!isVersionExactly(28))
             uiClick_byText(false, true, "OK");
 
+        goBackToApp(device, nPressBack);
+    }
+
+    private void goBackToApp(@NotNull UiDevice device, int nPressBack) {
         for (int i = 0; i < nPressBack; i++)
             device.pressBack();
-
-        device.wait(Until.hasObject(By.res("smartloc.truckphone:id/button_current_order")), waitTime());
+        uiWaitForApp();
     }
 
     protected void uiWifiSwitch(SwitchState switchState) {
@@ -285,8 +290,7 @@ public class InstrTestBaseUiAuto extends InstrTestBase {
             e.printStackTrace();
         }
 
-        device.pressBack();
-        device.wait(Until.hasObject(By.res("smartloc.truckphone:id/button_current_order")), waitTime());
+        goBackToApp(device, 1);
     }
 
     public UiObject uiOpenPermissions(UiDevice device) throws UiObjectNotFoundException {
@@ -389,11 +393,8 @@ public class InstrTestBaseUiAuto extends InstrTestBase {
     }
 
     private Boolean uiWaitUntilGoneByTextContains(@NotNull String... buttonTexts) {
-//        Boolean gone = null;
         for (String tx : buttonTexts)
             return device.wait(uiUntilGoneByTextContains(tx), waitTime()) != null;
-//            gone &= device.wait(uiUntilGoneByTextContains(tx), waitTime());
-//        return gone;
         return false;
     }
 
@@ -453,11 +454,67 @@ public class InstrTestBaseUiAuto extends InstrTestBase {
     protected void uiCheckTapNotifAndDialog(int notifTextId,
                                             boolean closeDialog,
                                             @NotNull String... buttonTexts) {
+
+//        device.openNotification();
+//        device.wait(Until.hasObject(By.pkg("com.android.systemui")), waitTime());
+//
+//        /*
+//         * access Notification Center through resource id, package name, class name.
+//         * if you want to check resource id, package name or class name of the specific view
+//         * in the screen, run 'uiautomatorviewer' from command.
+//         */
+//        UiSelector notificationStackScroller = new UiSelector()
+//                .packageName("com.android.systemui")
+//                .resourceId("com.android.systemui:id/notification_stack_scroller");
+//        UiObject notificationStackScrollerUiObject = device.findObject(notificationStackScroller);
+//        assertTrue(notificationStackScrollerUiObject.exists());
+//
+//        /*
+//         * access top notification in the center through parent
+//         */
+//        UiObject notif = null;
+//        try {
+//            notif = notificationStackScrollerUiObject.getChild(uiTextId(notifTextId));
+//
+//            if (!notif.exists()) {
+//                List<UiObject2> objects = device.findObjects(By.text("SmartLoc"));
+//                for (UiObject2 o : objects) {
+//                    o.click();
+//
+//                    notif = notificationStackScrollerUiObject.getChild(uiTextId(notifTextId));
+//                    if (notif.exists())
+//                        break;
+//                }
+//            }
+//
+//            assertTrue(notif.exists());
+//            notif.click();
+//
+//        } catch (UiObjectNotFoundException e) {
+//            fail();
+//            e.printStackTrace();
+//        }
+
+
         device.openNotification();
 
-        boolean found = device.wait(uiUntilHasByTextContainsId(notifTextId), waitTime());
+        boolean found = false;
 
-        if (!found && isVersionExactly(28)) {
+        // first we loook for single notification
+        found = device.wait(uiUntilHasByTextContainsId(notifTextId), waitTime());
+        if (found)
+            device.findObject(uiGetByTextIdContains(notifTextId)).click();
+
+        // if notifications were folded then clicking the single one did nothing
+        if (!found || found && !uiWaitUntilGoneByTextContains(stringRes(notifTextId))) {
+
+//            // we unfold our notifications
+//            device.findObject(By.text("SmartLoc")).click();
+//
+//            found = device.wait(uiUntilHasByTextContainsId(notifTextId), waitTime());
+//            if (found)
+//                device.findObject(uiGetByTextIdContains(notifTextId)).click();
+
             List<UiObject2> objects = device.findObjects(By.text("SmartLoc"));
             for (UiObject2 o : objects) {
                 o.click();
@@ -468,13 +525,13 @@ public class InstrTestBaseUiAuto extends InstrTestBase {
         assertTrue(found);
 
         device.findObject(uiGetByTextIdContains(notifTextId)).click();
-
         assertTrue(uiWaitUntilHasByText(buttonTexts));
 
         if (closeDialog) {
             uiGetByTextsContained(buttonTexts).click();
             assertTrue(uiWaitUntilGoneByTextContains(buttonTexts));
         }
+
     }
 
     protected void uiCheckShowCancelNotification(int textId,
@@ -516,7 +573,7 @@ public class InstrTestBaseUiAuto extends InstrTestBase {
         notifObject.click();
         device.wait(uiUntilGoneByTextContainsId(notifTextId), waitTime());
 
-        viewWithTextId(notifTextId).check(doesNotExist());
+//        viewWithTextId(notifTextId).check(doesNotExist());
     }
 
     private boolean uiWaitForText(@NotNull String[] resultTexts) {
@@ -537,5 +594,18 @@ public class InstrTestBaseUiAuto extends InstrTestBase {
                 return object;
         }
         return null;
+    }
+
+    protected void realToggleGps(boolean on) {
+        ((InstrTestLocationManager) locationManagerSpy).useRealLocationManager(mainSpy);
+        appStateSpy.realCheckProblems(GPS_OFF);
+
+        if (on) {
+            uiGpsSwitch(SwitchState.ON);
+            assertTrue(appStateSpy.isGpsOn());
+        } else {
+            uiGpsSwitch(SwitchState.OFF);
+            assertFalse(appStateSpy.isGpsOn());
+        }
     }
 }

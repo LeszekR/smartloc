@@ -13,6 +13,7 @@ import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import smartloc.truckphone.globals.components.activityComponents.WebViewActivity;
 import smartloc.truckphone.globals.components.model.MutableBoolean;
 import smartloc.truckphone.globals.components.model.MutableFloat;
 import smartloc.truckphone.features.orders.controller.Orders;
@@ -27,7 +28,6 @@ import smartloc.truckphone.features.orders.model.orderElements.Loading;
 import smartloc.truckphone.features.orders.model.orderElements.Unloading;
 import smartloc.truckphone.features.orders.view.ActvOrderCurrent;
 import smartloc.truckphone.features.orders.view.ActvOrdersAll;
-import smartloc.truckphone.features.orders.view.ActvWebView;
 import smartloc.truckphone.globals.utils.Util;
 import smartloc.truckphone.globals.utils.UtilsTime;
 import smartloc.truckphone.testTools.MyLog;
@@ -296,8 +296,8 @@ public class PacketFromServerHandler_Order extends PacketFromServerHandler {
             orders.add(newOrder);
             ordersStorage.setOrders(orders);
 
-            ActvWebView.rebuildWebViewInCurrentActivity(ActvOrdersAll.class);
-            ActvWebView.rebuildWebViewInCurrentActivity(ActvOrderCurrent.class);
+            WebViewActivity.rebuildWebViewInCurrentActivity(ActvOrdersAll.class);
+            WebViewActivity.rebuildWebViewInCurrentActivity(ActvOrderCurrent.class);
         }
     }
 

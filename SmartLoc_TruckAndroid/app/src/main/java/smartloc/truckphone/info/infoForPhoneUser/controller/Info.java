@@ -307,53 +307,22 @@ public class Info {
     //  LocActivator, HttpReceiver - etc
     // TODO 0: test - or check/refactor existing test: trackingAskUpdateStatus()
 
-    /**
-     * Updates tracking status for the user:
-     * <ul>
-     *     <li>shows/dismisses notification</li>
-     *     <li>sets tracking-button color</li>
-     *     <li>in some cases (depending on relation between <tt>problems</tt> and
-     *     <tt>eShowProblems</tt>) shows dialog that asks the user to fix the problems</li>
-     * </ul>
-     *
-     * @param problems      {@link EProblem}s preventing locating
-     * @param eShowProblems controls when to show the ask-fix-problems dialog
-     *                      <br><br>
-     */
-    public synchronized void trackingAskUpdateStatus(int messageFixProblemsId,
-                                                     @Nullable Integer messageAllFixedId,
-                                                     @Nullable ProblemArr problems,
-                                                     @NotNull EShowAskTracking eShowProblems) {
-
-        if (util.isArrayEmpty(problems)) {
-            notifications.cancelAskSwitchToGps();
-            notifications.cancelAskGps();
-            notifications.cancelAskTracking();
-            checkCancelRemindersNotif();    // in case tracking problems were the only problems left
-
-        } else {
-            if (!appState.isTrackingOn())
-                notifications.showAskTracking();
-
-            else if (!appState.isGpsOn()) {
-                if (appState.isOrderUnderWay())
-                    notifications.showAskSwitchToGps();
-                else
-                    notifications.showAskGps();
-            } else
-                notifications.showAskReminders();
-        }
-
-        if (appState.isAppVisible()) {
-            updateButtonTracking();
-
-            if (shouldShowAskEnableTracking(problems, eShowProblems))
-                dialogs.askEnableTracking(true, messageFixProblemsId, messageAllFixedId);
-        }
+    private enum EAskFixLocating {
+        DONT_ASK_LOCATING_FIX,
+        ASK_TRACKING_FIX_FIRST,
+        ASK_PROBLEMS_FIX_SKIP_TRACKING
     }
 
-    public synchronized void trackingAskUpdateStatusNoDialog(@Nullable ProblemArr problems) {
-        trackingAskUpdateStatus(0, 0, problems, DIALOG_NEVER);
+    /**
+     * 1. Shows Google "Turn on GPS" dialog
+     * <br>
+     * 2. Then on async result calls
+     * {@link Info#trackingAskUpdateStatus(int, Integer, ProblemArr, EShowAskTracking)} which
+     * updates tracking status in whole app (notification, tracking button).
+     */
+    // TODO 0: test askGpsNoDialog()
+    public void askGpsNoDialog() {
+        googleGpsOnDialog.googleAskGpsOn(0, 0, DIALOG_NEVER);
     }
 
     /**
@@ -382,27 +351,69 @@ public class Info {
                     eShowProblems);
     }
 
-    // TODO 0: test askGpsNoDialog()
-
-    /**
-     * 1. Shows Google "Turn on GPS" dialog
-     * <br>
-     * 2. Then on async result calls
-     * {@link Info#trackingAskUpdateStatus(int, Integer, ProblemArr, EShowAskTracking)} which
-     * updates tracking status in whole app (notification, tracking button).
-     */
-    public void askGpsNoDialog() {
-        googleGpsOnDialog.googleAskGpsOn(0, 0, DIALOG_NEVER);
+    public synchronized void trackingAskUpdateStatusNoDialog(@Nullable ProblemArr problems) {
+        trackingAskUpdateStatus(0, 0, problems, DIALOG_NEVER);
     }
 
-    private boolean shouldShowAskEnableTracking(@Nullable ProblemArr problems, @NotNull EShowAskTracking eShowAskTracking) {
+    /**
+     * Updates tracking status for the user:
+     * <ul>
+     *     <li>shows/dismisses notification</li>
+     *     <li>sets tracking-button color</li>
+     *     <li>in some cases (depending on relation between <tt>problems</tt> and
+     *     <tt>eShowProblems</tt>) shows dialog that asks the user to fix the problems</li>
+     * </ul>
+     *
+     * @param problems      {@link EProblem}s preventing locating
+     * @param eShowProblems controls when to show the ask-fix-problems dialog
+     *                      <br><br>
+     */
+    public synchronized void trackingAskUpdateStatus(int messageFixProblemsId,
+                                                     @Nullable Integer messageAllFixedId,
+                                                     @Nullable ProblemArr problems,
+                                                     @NotNull EShowAskTracking eShowProblems) {
+        if (util.isArrayEmpty(problems)) {
+            notifications.cancelAskSwitchToGps();
+            notifications.cancelAskGps();
+            notifications.cancelAskTracking();
+            checkCancelRemindersNotif();    // in case tracking problems were the only problems left
+
+        } else {
+            if (!appState.isTrackingOn())
+                notifications.showAskTracking();
+
+            else if (!appState.isGpsOn()) {
+                if (appState.isOrderUnderWay())
+                    notifications.showAskSwitchToGps();
+                else
+                    notifications.showAskGps();
+            } else
+                notifications.showAskReminders();
+        }
+
+        if (appState.isAppVisible()) {
+            updateButtonTracking();
+
+            if (shouldShowAskEnableLocating(problems, eShowProblems)) {
+                if (shouldShowAskEnableTracking(eShowProblems))
+                    dialogs.dlgLocTrackerStart();
+                else
+                    dialogs.askEnableTracking(true, messageFixProblemsId, messageAllFixedId);
+            }
+        }
+    }
+
+    private boolean shouldShowAskEnableLocating(@Nullable ProblemArr problems, @NotNull EShowAskTracking eShowAskTracking) {
         switch (eShowAskTracking) {
             case DIALOG_NEVER:
                 return false;
+
             case DIALOG_ALWAYS:
                 return true;
+
             case DIALOG_IF_HAS_PROBLEMS:
                 return !util.isArrayEmpty(problems);
+
             case DIALOG_IF_HAS_PROBLEMS_EXCEPT_TRACKING_OFF: {
                 if (problems == null)
                     return false;
@@ -419,6 +430,22 @@ public class Info {
                     return appState.hasFreshLocationRequest();
                 return problems.size() != 1 || !problems.contains(EProblem.TRACKING_OFF);
             }
+            default:
+                throw MException.get(EProdException.SWITCH_MISSING_CASE, "shouldShowAskEnableLocating(...)");
+        }
+    }
+
+    private boolean shouldShowAskEnableTracking(@NotNull EShowAskTracking eShowAskTracking) {
+        switch (eShowAskTracking) {
+            case DIALOG_ALWAYS:
+            case DIALOG_IF_HAS_PROBLEMS:
+                return !appState.isTrackingOn();
+
+            case DIALOG_NEVER:
+            case DIALOG_IF_TRACKING_ON_BUT_HAS_PROBLEMS:
+            case DIALOG_IF_HAS_PROBLEMS_EXCEPT_TRACKING_OFF:
+                return false;
+
             default:
                 throw MException.get(EProdException.SWITCH_MISSING_CASE, "shouldShowAskEnableTracking(...)");
         }

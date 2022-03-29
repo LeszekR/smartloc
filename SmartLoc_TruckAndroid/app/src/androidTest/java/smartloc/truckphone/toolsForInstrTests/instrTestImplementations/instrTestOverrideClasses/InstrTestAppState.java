@@ -74,7 +74,7 @@ public class InstrTestAppState extends AppState {
 
     public void realMethodsProblemsAll() {
         for (EProblem problem : PROBLEM_FIXER_PROBLEMS)
-            realCheckProblem(problem);
+            realCheckProblems(problem);
     }
 
     /**
@@ -86,7 +86,7 @@ public class InstrTestAppState extends AppState {
         ArrayList<EProblem> problemsArr = new ArrayList<>(Arrays.asList(problemsCheckReal));
         for (EProblem problem : PROBLEM_FIXER_PROBLEMS)
             if (problemsArr.contains(problem))
-                realCheckProblem(problem);
+                realCheckProblems(problem);
             else
                 killProblem(problem);
     }
@@ -131,25 +131,27 @@ public class InstrTestAppState extends AppState {
             doReturn(!hasProblem).when(this).isGoogleOn();
     }
 
-    public void realCheckProblem(@NotNull EProblem problem) {
-        when(this.hasProblem(problem)).thenCallRealMethod();
+    public void realCheckProblems(@NotNull EProblem... problems) {
+        for (EProblem problem : problems) {
+            when(this.hasProblem(problem)).thenCallRealMethod();
 
-        if (problem.equals(EProblem.GPS_OFF))
-            when(this.isGpsOn()).thenCallRealMethod();
-        else if (problem.equals(EProblem.TRACKING_OFF))
-            when(this.isTrackingOn()).thenCallRealMethod();
-        else if (problem.equals(EProblem.ORDER_ON_TRACKING_OFF))
-            when(this.isTrackingOn()).thenCallRealMethod();
-        else if (problem.equals(EProblem.NETWORK_OFF))
-            when(this.isNetAvailable()).thenCallRealMethod();
-        else if (problem.equals(EProblem.RODO_DENIED))
-            when(this.isRodoAccepted()).thenCallRealMethod();
-        else if (problem.equals(EProblem.RODO_MISSING))
-            when(this.isRodoAccepted()).thenCallRealMethod();
-        else if (problem.equals(EProblem.GOOGLE_MISSING))
-            when(this.isGoogleInstalled()).thenCallRealMethod();
-        else if (problem.equals(EProblem.GOOGLE_OFF))
-            when(this.isGoogleOn()).thenCallRealMethod();
+            if (problem.equals(EProblem.GPS_OFF))
+                when(this.isGpsOn()).thenCallRealMethod();
+            else if (problem.equals(EProblem.TRACKING_OFF))
+                when(this.isTrackingOn()).thenCallRealMethod();
+            else if (problem.equals(EProblem.ORDER_ON_TRACKING_OFF))
+                when(this.isTrackingOn()).thenCallRealMethod();
+            else if (problem.equals(EProblem.NETWORK_OFF))
+                when(this.isNetAvailable()).thenCallRealMethod();
+            else if (problem.equals(EProblem.RODO_DENIED))
+                when(this.isRodoAccepted()).thenCallRealMethod();
+            else if (problem.equals(EProblem.RODO_MISSING))
+                when(this.isRodoAccepted()).thenCallRealMethod();
+            else if (problem.equals(EProblem.GOOGLE_MISSING))
+                when(this.isGoogleInstalled()).thenCallRealMethod();
+            else if (problem.equals(EProblem.GOOGLE_OFF))
+                when(this.isGoogleOn()).thenCallRealMethod();
+        }
     }
 
     private final EProblem[] PROBLEM_FIXER_PROBLEMS = new EProblem[]{

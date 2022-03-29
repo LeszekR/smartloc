@@ -5,9 +5,11 @@ import org.junit.Test;
 
 import smartloc.truckphone.R;
 import smartloc.truckphone.globals.components.model.ProblemArr;
+import smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils;
 import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestSuperclasses.InstrTestBaseUiAuto;
-import smartloc.truckphone.toolsForInstrTests.instrTestUtils.SwitchState;
 
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyLong;
 import static org.mockito.ArgumentMatchers.isNull;
@@ -88,52 +90,83 @@ public class NotificationsTest extends InstrTestBaseUiAuto {
                 R.string.activity_orders_all_title);
     }
 
-    @Test  // FIXME 0: fix test
+    @Test  // FIXED: 22-03-29
     public void showAskTracking() {
+//        uiGpsSwitch(SwitchState.ON);
+//        ((InstrTestLocationManager)locationManagerSpy).useRealLocationManager(mainSpy);
+//        appStateSpy.realCheckProblems(GPS_OFF);
+//        assertTrue(appStateSpy.isGpsOn());
+
+        // prevent showing GoogleGpsDialog
+        assertTrue(appStateSpy.isGpsOn());
+
+        // mock turn off tracking
+        appStateSpy.makeProblem(TRACKING_OFF);
+        assertTrue(appStateSpy.hasProblem(TRACKING_OFF));
+
         uiCheckTapNotification(
                 () -> notifications.showAskTracking(),
                 R.string.problem_tracking_off_notif_title,
                 R.string.dialog_tracking_start_label_start_later);
     }
 
-    @Test  // FIXME 0: fix test
+    @Test  // FIXED: 22-03-29
     public void showAskGps() {
-        uiGpsSwitch(SwitchState.OFF);
+        // CASE: only GPS is off
+        appStateSpy.makeProblem(GPS_OFF);
+        assertFalse(appStateSpy.isGpsOn());
+
+        uiCheckTapNotification(
+                () -> notifications.showAskGps(),
+                R.string.problem_gps_off_notif_title,
+                "thanks", "THANKS");
+
+
+        // CASE: GPS and tracking are
+        appStateSpy.makeProblem(TRACKING_OFF);
+        assertTrue(appStateSpy.hasProblem(TRACKING_OFF));
+
         uiCheckTapNotification(
                 () -> notifications.showAskGps(),
                 R.string.problem_gps_off_notif_title,
                 "thanks", "THANKS");
     }
 
-    @Test  // FIXME 0: fix test
+    @Test  // FIXED: 22-03-29
     public void showAskSwitchToGps() {
-        uiGpsSwitch(SwitchState.OFF);
+        realToggleGps(false);
+
         uiCheckTapNotification(
                 () -> notifications.showAskSwitchToGps(),
                 R.string.problem_switch_to_gps_notif_title,
                 "thanks", "THANKS");
     }
 
-    @Test  // FIXME 0: fix test
+    @SuppressWarnings("ConstantConditions")
+    @Test  // FIXED: 22-03-29
     public void showTapMultipleNotifications() {
-
-        // FIXME 1: test fails if run among others, passes when run as single test
-
-        uiGpsSwitch(SwitchState.OFF);
 
         notifications.showAskTracking();
         notifications.showNewOrder();
         notifications.showAskSwitchToGps();
         notifications.showNewMessage();
         notifications.showAskReminders();
-            notifications.showAskGps();
+        notifications.showAskGps();
 
+        // make sure OS created all notifications
+        WaitingUtils.justBlockAndWait(1000,100);
 
         uiCheckTapNotifAndDialog(ORDER_NEW.notifTitle, R.string.activity_orders_all_title, false);
+
+        realToggleGps(false);
+        uiCheckTapNotifAndDialog(GPS_OFF.notifTitle, true, "THANKS", "CANCEL", "thanks");
+        uiCheckTapNotifAndDialog(SWITCH_TO_GPS.notifTitle, true, "THANKS", "CANCEL", "thanks");
+
+        realToggleGps(true);
+        appStateSpy.makeProblem(TRACKING_OFF);
         uiCheckTapNotifAndDialog(TRACKING_OFF.notifTitle, R.string.dialog_button_cancel, true);
-        uiCheckTapNotifAndDialog(GPS_OFF.notifTitle, true, "thanks");
+
         uiCheckTapNotifAndDialog(R.string.notif_reminders_title, R.string.dialog_button_cancel, true);
         uiCheckTapNotifAndDialog(MESSAGE_NEW.notifTxt, R.string.activity_messages_title, false);
-        uiCheckTapNotifAndDialog(SWITCH_TO_GPS.notifTitle, true, "thanks");
     }
 }

@@ -213,7 +213,7 @@
     <!-- .......................................................................... -->
     <string name="problem_switch_to_gps_dialog">Smartloc needs location which now comes from net only. GPS is better (no transfer, better loc), but it is off. Tap here to turn it on.</string>
     <string name="problem_switch_to_gps_remind">Tracking is on but GPS off.\nTurn GPS on.</string>
-    <string name="problem_switch_to_gps_notif_title">SmartLoc needs GPS</string>
+    <string name="problem_switch_to_gps_notif_title">SmartLoc will be better with GPS</string>
     <string name="problem_switch_to_gps_notif_text">Tap here to turn it on</string>
     <!-- .......................................................................... -->
     <!-- ===> REQUIREMENTS -->

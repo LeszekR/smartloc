@@ -389,7 +389,7 @@ public class DialogsTest_AllDialogs extends InstrTestBaseEspresso {
         doNothing().when(locTrackerSpy).stop();
         doNothing().when(mainLoopSpy).enableTaskSingleRun(eq(EMainTask.MAINLOOP_AUTOSTART_TRACKING), anyBoolean(), anyBoolean());
         doNothing().when(eventReportSpy).sendEventPosition(eq(EEventReport.TRACKING_OFF));
-        appStateSpy.realCheckProblem(TRACKING_OFF);
+        appStateSpy.realCheckProblems(TRACKING_OFF);
 
         int daysExpect = 7;
         int hoursExpect = 23;
@@ -565,7 +565,7 @@ public class DialogsTest_AllDialogs extends InstrTestBaseEspresso {
     public void askRodo() {
         // Accept RODO
         // ...........................................................
-        appStateSpy.realCheckProblem(RODO_DENIED);
+        appStateSpy.realCheckProblems(RODO_DENIED);
         reqsStorage.setRodoAccepted(false);
         assertFalse(appStateSpy.isRodoAccepted());
 

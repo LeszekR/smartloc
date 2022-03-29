@@ -16,7 +16,7 @@ import smartloc.truckphone.features.orders.controller.Orders;
 import smartloc.truckphone.features.orders.model.Order;
 import smartloc.truckphone.features.orders.model.OrdersStorage;
 import smartloc.truckphone.features.orders.view.ActvOrderCurrent;
-import smartloc.truckphone.features.orders.view.ActvWebView;
+import smartloc.truckphone.globals.components.activityComponents.WebViewActivity;
 import smartloc.truckphone.globals.components.activityComponents.BaseActivity;
 import smartloc.truckphone.info.infoForPhoneUser.controller.Info;
 
@@ -84,7 +84,7 @@ public class GlobalJavascriptInterface {
 
                 messages.sendAndRegister(util.translate(R.string.i_have_read_order_text_message));
 
-                ActvWebView.rebuildWebViewInCurrentActivity(ActvOrderCurrent.class);
+                WebViewActivity.rebuildWebViewInCurrentActivity(ActvOrderCurrent.class);
 
                 return;
             }

@@ -16,7 +16,7 @@ import smartloc.truckphone.R;
 import smartloc.truckphone.features.messages.model.MessagesStorage;
 import smartloc.truckphone.features.messages.model.TextMessage;
 import smartloc.truckphone.features.messages.view.ActvMessages;
-import smartloc.truckphone.features.orders.view.ActvWebView;
+import smartloc.truckphone.globals.components.activityComponents.WebViewActivity;
 import smartloc.truckphone.globals.components.activityComponents.BaseActivity;
 import smartloc.truckphone.globals.utils.Util;
 import smartloc.truckphone.globals.utils.UtilsTime;
@@ -103,7 +103,7 @@ public class Messages {
 
         schedulerPositioned.scheduleMessage(message, photo, textMessageID);
         saveMessageInStorage(message, photo, textMessageID);
-        ActvWebView.rebuildWebViewInCurrentActivity(ActvMessages.class);
+        WebViewActivity.rebuildWebViewInCurrentActivity(ActvMessages.class);
     }
 
     @Nullable

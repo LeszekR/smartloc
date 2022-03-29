@@ -9,6 +9,7 @@ import java.util.Set;
 import javax.inject.Inject;
 
 import androidx.annotation.NonNull;
+import smartloc.truckphone.globals.components.activityComponents.WebViewActivity;
 import smartloc.truckphone.globals.utils.UtilsTime;
 import smartloc.truckphone.R;
 import smartloc.truckphone.features.messages.controller.MessageUIUtility;
@@ -22,7 +23,7 @@ import smartloc.truckphone.testTools.MyLog;
 
 
 // TODO 9: - add Dagger scope annotation here and to its dependencies
-public class ActvOrdersAll extends ActvWebView {
+public class ActvOrdersAll extends WebViewActivity {
 
     private static final String LOG_TAG = "ActvOrdersAll";
     

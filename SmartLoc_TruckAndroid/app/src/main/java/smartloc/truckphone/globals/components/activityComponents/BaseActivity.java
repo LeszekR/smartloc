@@ -168,9 +168,7 @@ public abstract class BaseActivity
                     MyLog.d(LOG_TAG, "Rodo zaakceptowane");
                 } else {
                     MyLog.d(LOG_TAG, "Rodo niezaakceptowane");
-//                    this.finish();
                     main.exitWithLocationSave();
-//                    util.exitWithLocationSave(this);
                 }
             }
         }
@@ -211,7 +209,6 @@ public abstract class BaseActivity
                     DIALOG_IF_HAS_PROBLEMS);
 
         else if (isIntentAction(R.id.action_turn_on_tracking))
-//            info.askLocTrackerStart();
             info.askGpsAndProblemsFix(
                     R.string.dialog_enable_tracking_general,
                     R.string.dialog_enable_tracking_now_fixed,

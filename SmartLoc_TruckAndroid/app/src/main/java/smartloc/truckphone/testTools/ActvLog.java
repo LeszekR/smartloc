@@ -1,18 +1,18 @@
 package smartloc.truckphone.testTools;
 
 import android.os.Bundle;
-import androidx.annotation.NonNull;
 import android.text.Html;
 
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
 
-import smartloc.truckphone.features.orders.view.ActvWebView;
+import androidx.annotation.NonNull;
 import smartloc.truckphone.R;
+import smartloc.truckphone.globals.components.activityComponents.WebViewActivity;
 
 
-public class ActvLog extends ActvWebView {
+public class ActvLog extends WebViewActivity {
 
     //Constants
     private static final String LOG_TAG = "ActvLog";

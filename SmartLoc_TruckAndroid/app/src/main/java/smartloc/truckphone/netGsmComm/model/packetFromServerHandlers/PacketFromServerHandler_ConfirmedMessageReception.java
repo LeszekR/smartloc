@@ -11,7 +11,7 @@ import androidx.annotation.NonNull;
 import smartloc.truckphone.features.messages.model.MessagesStorage;
 import smartloc.truckphone.features.messages.model.TextMessage;
 import smartloc.truckphone.features.messages.view.ActvMessages;
-import smartloc.truckphone.features.orders.view.ActvWebView;
+import smartloc.truckphone.globals.components.activityComponents.WebViewActivity;
 
 
 @Singleton
@@ -50,7 +50,7 @@ public class PacketFromServerHandler_ConfirmedMessageReception extends PacketFro
 
         if( changedAnything ) {
             messagesStorage.setMessageSet(messages);
-            ActvWebView.rebuildWebViewInCurrentActivity(ActvMessages.class);
+            WebViewActivity.rebuildWebViewInCurrentActivity(ActvMessages.class);
         }
     }
 }

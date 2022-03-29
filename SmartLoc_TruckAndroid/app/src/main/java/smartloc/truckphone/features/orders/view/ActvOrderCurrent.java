@@ -12,6 +12,7 @@ import smartloc.truckphone.features.messages.controller.MessageUIUtility;
 import smartloc.truckphone.features.messages.view.ActvMessagesQuick;
 import smartloc.truckphone.features.orders.controller.Orders;
 import smartloc.truckphone.features.orders.model.Order;
+import smartloc.truckphone.globals.components.activityComponents.WebViewActivity;
 import smartloc.truckphone.main.controller.main.Main;
 import smartloc.truckphone.main.view.ActvMain;
 import smartloc.truckphone.globals.utils.Util;
@@ -19,7 +20,7 @@ import smartloc.truckphone.testTools.MyLog;
 
 
 // TODO 9: - add Dagger scope annotation here and to its dependencies
-public class ActvOrderCurrent extends ActvWebView {
+public class ActvOrderCurrent extends WebViewActivity {
 
     private static final String LOG_TAG = "ActvOrderCurrent";
 

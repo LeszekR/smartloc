@@ -1,4 +1,4 @@
-package smartloc.truckphone.features.orders.view;
+package smartloc.truckphone.globals.components.activityComponents;
 
 import android.graphics.Color;
 import android.os.Bundle;
@@ -13,17 +13,16 @@ import javax.inject.Inject;
 
 import androidx.annotation.NonNull;
 import smartloc.truckphone.R;
-import smartloc.truckphone.globals.components.activityComponents.BaseActivity;
 import smartloc.truckphone.globals.utils.GlobalJavascriptInterface;
 
 
-public abstract class ActvWebView extends BaseActivity {
+public abstract class WebViewActivity extends BaseActivity {
 
     //Data
     private static Animation fadeInAnimation;
     private String previousWebViewContents;
 
-    @Inject GlobalJavascriptInterface globalJavascriptInterface;
+    @Inject protected GlobalJavascriptInterface globalJavascriptInterface;
 
 
     // ABSTRACT
@@ -42,7 +41,7 @@ public abstract class ActvWebView extends BaseActivity {
         BaseActivity currentActivity = getCurrentActivity();
 
         if (currentActivity != null && currentActivity.getClass() == type)
-            ((ActvWebView) currentActivity).rebuildWebView(false);
+            ((WebViewActivity) currentActivity).rebuildWebView(false);
     }
 
 
