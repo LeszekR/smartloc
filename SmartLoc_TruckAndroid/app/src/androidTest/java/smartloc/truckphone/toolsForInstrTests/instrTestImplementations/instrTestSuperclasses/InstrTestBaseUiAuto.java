@@ -28,14 +28,17 @@ import androidx.test.uiautomator.UiDevice;
 import androidx.test.uiautomator.UiObject;
 import androidx.test.uiautomator.UiObject2;
 import androidx.test.uiautomator.UiObjectNotFoundException;
+import androidx.test.uiautomator.UiScrollable;
 import androidx.test.uiautomator.UiSelector;
 import androidx.test.uiautomator.Until;
 import smartloc.truckphone.R;
+import smartloc.truckphone.exceptions.MException;
 import smartloc.truckphone.main.controller.main.Main;
 import smartloc.truckphone.test_helpers.waiting_counters.WaitingLock;
 import smartloc.truckphone.test_helpers.waiting_counters.WaitingThread;
 import smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils;
 import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestLocationManager;
+import smartloc.truckphone.toolsForInstrTests.instrTestUtils.EInstrTestException;
 import smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils;
 import smartloc.truckphone.toolsForInstrTests.instrTestUtils.SwitchState;
 
@@ -99,9 +102,13 @@ public class InstrTestBaseUiAuto extends InstrTestBase {
     }
 
     protected void uiWaitForApp() {
+//        assertTrue(device.wait(
+//                Until.hasObject(By.pkg(PACKAGE_NAME).depth(1)),
+//                waitTime()));
         assertTrue(device.wait(
                 Until.hasObject(By.pkg(PACKAGE_NAME).depth(0)),
                 waitTime()));
+//        device.wait(Until.hasObject(By.res(PACKAGE_NAME)), waitTime());
     }
 
     protected void uiGoToBackground_AndBackToTop() throws UiObjectNotFoundException, RemoteException {
@@ -139,6 +146,8 @@ public class InstrTestBaseUiAuto extends InstrTestBase {
 //        } catch (RemoteException | UiObjectNotFoundException e) {
             e.printStackTrace();
         }
+        /**/
+        int i = 0;
     }
 
     public UiObject2 uiFindAppInRecentApps(UiDevice device, String appName) throws UiObjectNotFoundException {
@@ -181,7 +190,8 @@ public class InstrTestBaseUiAuto extends InstrTestBase {
 
     public void uiGpsSwitch(@NotNull UiDevice device, @NotNull Main main, SwitchState switchState) {
         boolean isOn = ((LocationManager) main.getSystemService(Context.LOCATION_SERVICE)).isProviderEnabled(LocationManager.GPS_PROVIDER);
-        if (isOn == switchState.equals(ON))
+        if (isOn == (switchState == ON))
+//        if (isOn == switchState.equals(ON))
             return;
 
         Intent intent = new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
@@ -204,6 +214,7 @@ public class InstrTestBaseUiAuto extends InstrTestBase {
         }
 
         goBackToApp(device, 1);
+        waitForOsSetGps(switchState == ON);
     }
 
     protected void uiGsmDataSwitch(SwitchState switchState) {
@@ -347,7 +358,7 @@ public class InstrTestBaseUiAuto extends InstrTestBase {
 
     @NotNull
     protected SearchCondition<Boolean> uiUntilGoneByTextContainsId(int textId) {
-        return Until.gone(uiGetByTextIdContains(textId));
+        return Until.gone(uiGetByTextContainsId(textId));
     }
 
     @NotNull
@@ -357,7 +368,7 @@ public class InstrTestBaseUiAuto extends InstrTestBase {
 
     @NotNull
     protected SearchCondition<Boolean> uiUntilHasByTextContainsId(int textId) {
-        return Until.hasObject(uiGetByTextIdContains(textId));
+        return Until.hasObject(uiGetByTextContainsId(textId));
     }
 
     @NotNull
@@ -365,11 +376,29 @@ public class InstrTestBaseUiAuto extends InstrTestBase {
         return Until.hasObject(uiGetByTextContains(text));
     }
 
-    protected BySelector uiGetByTextIdContains(int textId) {
+    @NotNull
+    protected SearchCondition<Boolean> uiUntilHasByTextId(int textId) {
+        return Until.hasObject(uiGetByTextId(textId));
+    }
+
+    @NotNull
+    protected SearchCondition<Boolean> uiUntilHasByText(@NotNull String text) {
+        return Until.hasObject(uiGetByText(text));
+    }
+
+    protected BySelector uiGetByTextContainsId(int textId) {
         return uiGetByTextContains(stringRes(textId));
     }
 
     protected BySelector uiGetByTextContains(@NotNull String text) {
+        return By.textContains(text);
+    }
+
+    protected BySelector uiGetByTextId(int textId) {
+        return uiGetByTextContains(stringRes(textId));
+    }
+
+    protected BySelector uiGetByText(@NotNull String text) {
         return By.textContains(text);
     }
 
@@ -395,6 +424,12 @@ public class InstrTestBaseUiAuto extends InstrTestBase {
     private Boolean uiWaitUntilGoneByTextContains(@NotNull String... buttonTexts) {
         for (String tx : buttonTexts)
             return device.wait(uiUntilGoneByTextContains(tx), waitTime()) != null;
+        return false;
+    }
+
+    private Boolean uiWaitUntilGoneByTextContainsId(@NotNull Integer... buttonTextIds) {
+        for (int textId : buttonTextIds)
+            return device.wait(uiUntilGoneByTextContainsId(textId), waitTime()) != null;
         return false;
     }
 
@@ -425,7 +460,7 @@ public class InstrTestBaseUiAuto extends InstrTestBase {
     // =============================================================================================
     protected void uiClick_textIdContains(int textId) {
         assertTrue(device.wait(uiUntilHasByTextContainsId(textId), waitTime()));
-        device.findObject(uiGetByTextIdContains(textId)).click();
+        device.findObject(uiGetByTextContainsId(textId)).click();
     }
 
     protected boolean uiClick_byText(boolean mustFindIt, boolean waitTillGone, @NotNull String... texts) {
@@ -500,31 +535,44 @@ public class InstrTestBaseUiAuto extends InstrTestBase {
 
         boolean found = false;
 
-        // first we loook for single notification
-        found = device.wait(uiUntilHasByTextContainsId(notifTextId), waitTime());
-        if (found)
-            device.findObject(uiGetByTextIdContains(notifTextId)).click();
-
-        // if notifications were folded then clicking the single one did nothing
-        if (!found || found && !uiWaitUntilGoneByTextContains(stringRes(notifTextId))) {
-
-//            // we unfold our notifications
-//            device.findObject(By.text("SmartLoc")).click();
-//
-//            found = device.wait(uiUntilHasByTextContainsId(notifTextId), waitTime());
-//            if (found)
-//                device.findObject(uiGetByTextIdContains(notifTextId)).click();
-
-            List<UiObject2> objects = device.findObjects(By.text("SmartLoc"));
-            for (UiObject2 o : objects) {
-                o.click();
-                found = device.wait(uiUntilHasByTextContainsId(notifTextId), waitTime());
-                if (found) break;
-            }
+        try {
+            // first we loook for single notification
+            uiFindInNotifications(notifTextId).click();
+            found = true;
+        } catch (UiObjectNotFoundException e) {
+            e.printStackTrace();
         }
+
+//        found = device.wait(uiUntilHasByTextId(notifTextId), waitTime());
+////        found = device.wait(uiUntilHasByTextContainsId(notifTextId), waitTime());
+//        if (found)
+//            device.findObject(uiGetByTextId(notifTextId)).click();
+//
+//        // if notifications were folded then clicking the single one did nothing
+////        else if (!uiWaitUntilGoneByTextContainsId(notifTextId)) {
+//        else {
+//
+////            // we unfold our notifications
+////            device.findObject(By.text("SmartLoc")).click();
+////
+////            found = device.wait(uiUntilHasByTextContainsId(notifTextId), waitTime());
+////            if (found)
+////                device.findObject(uiGetByTextContainsId(notifTextId)).click();
+//
+//            List<UiObject2> objects = device.findObjects(By.text("SmartLoc"));
+//            for (UiObject2 o : objects) {
+//                o.click();
+//
+//                found = device.wait(uiUntilHasByTextId(notifTextId), waitTime());
+////                found = device.wait(uiUntilHasByTextContainsId(notifTextId), waitTime());
+//                if (found)
+//                    device.findObject(uiGetByTextId(notifTextId)).click();
+//
+//                if (found) break;
+//            }
+//        }
         assertTrue(found);
 
-        device.findObject(uiGetByTextIdContains(notifTextId)).click();
         assertTrue(uiWaitUntilHasByText(buttonTexts));
 
         if (closeDialog) {
@@ -532,6 +580,63 @@ public class InstrTestBaseUiAuto extends InstrTestBase {
             assertTrue(uiWaitUntilGoneByTextContains(buttonTexts));
         }
 
+    }
+
+    protected UiObject uiFindInNotifications(int textId) {
+        device.openNotification();
+        device.wait(Until.hasObject(By.pkg("com.android.systemui")), waitTime());
+
+        UiObject2 compoundNotifications = device.findObject(By.text("SmartLoc"));
+        if (compoundNotifications != null)
+            compoundNotifications.click();
+
+        /*
+         * access Notification Center through resource id, package name, class name.
+         * if you want to check resource id, package name or class name of the specific view
+         * in the screen, run 'uiautomatorviewer' from command.
+         * https://stackoverflow.com/questions/28444765/how-to-detect-headsup-notification-in-uiautomator
+         */
+        UiSelector notificationStackScroller = new UiSelector()
+                .packageName("com.android.systemui")
+                .resourceId("com.android.systemui:id/notification_stack_scroller");
+        UiObject notificationStackScrollerUiObject = device.findObject(notificationStackScroller);
+        assertTrue(notificationStackScrollerUiObject.exists());
+
+        UiScrollable notificationStack = new UiScrollable(notificationStackScroller);
+        UiObject notif;
+        try {
+            notif = notificationStack.getChildByText(new UiSelector().className("android.widget.TextView"), stringRes(textId));
+            assertNotNull(notif);
+            return notif;
+        } catch (UiObjectNotFoundException e) {
+            e.printStackTrace();
+            throw MException.get(EInstrTestException.VIEW_NOT_FOUND, TAG);
+        }
+
+//        try {
+//            /*
+//             * access top notification in the center through parent
+//             */
+////        UiObject notiSelectorUiObject = notificationStackScrollerUiObject.getChild(new UiSelector().index(0));
+////        assertTrue(notiSelectorUiObject.exists());
+//
+//            int nNotifications =  notificationStackScrollerUiObject.getChildCount();
+//            for (int i = 0; i < nNotifications; i++) {
+//                notif = notificationStackScrollerUiObject.getChild(new UiSelector().index(i));
+//                try {
+//                    notif.getChild(new UiSelector().text(stringRes(textId)));
+//                    return notif;
+////                    if (notif.getText().contains(stringRes(textId)))
+////                        return notif;
+//                } catch (UiObjectNotFoundException e) {
+//                    // no op
+//                    int b = 0;
+//                }
+//            }
+//        } catch (UiObjectNotFoundException e) {
+//            e.printStackTrace();
+//        }
+//        throw MException.get(EInstrTestException.VIEW_NOT_FOUND,TAG);
     }
 
     protected void uiCheckShowCancelNotification(int textId,
@@ -568,7 +673,7 @@ public class InstrTestBaseUiAuto extends InstrTestBase {
         // NEVER remove this line - UiAutomator is not stable then, can fail to find the object
         assertTrue(device.wait(uiUntilHasByTextContainsId(notifTextId), waitTime()));
 
-        UiObject2 notifObject = device.findObject(uiGetByTextIdContains(notifTextId));
+        UiObject2 notifObject = device.findObject(uiGetByTextContainsId(notifTextId));
         assertNotNull(notifObject);
         notifObject.click();
         device.wait(uiUntilGoneByTextContainsId(notifTextId), waitTime());
@@ -607,5 +712,15 @@ public class InstrTestBaseUiAuto extends InstrTestBase {
             uiGpsSwitch(SwitchState.OFF);
             assertFalse(appStateSpy.isGpsOn());
         }
+    }
+
+    private void waitForOsSetGps(boolean gpsActive) {
+        int interval = 100;
+        int n = (int) (waitTime() / interval);
+        for (int i = 0; i < n; i++)
+            if (appStateSpy.isGpsOn() == gpsActive)
+                break;
+            else
+                WaitingUtils.justBlockAndWait(interval, interval);
     }
 }

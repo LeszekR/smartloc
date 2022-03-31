@@ -379,7 +379,7 @@ public class Reminders_Test extends InstrTestBaseUiAuto {
         assertEquals(0, dialogsSpy.countBrothers(brothersId));
 
         // close Reminders dialog
-        device.findObject(uiGetByTextIdContains(closeButtonTextId)).click();
+        device.findObject(uiGetByTextContainsId(closeButtonTextId)).click();
     }
 
 
