@@ -5,6 +5,7 @@ import org.junit.Test;
 
 import smartloc.truckphone.R;
 import smartloc.truckphone.globals.components.model.ProblemArr;
+import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils;
 import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestSuperclasses.InstrTestBaseUiAuto;
 
@@ -19,6 +20,8 @@ import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EPro
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.ORDER_NEW;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.SWITCH_TO_GPS;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.TRACKING_OFF;
+import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.makeProblemArr;
+import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.waitTime;
 
 public class NotificationsTest extends InstrTestBaseUiAuto {
 
@@ -66,8 +69,21 @@ public class NotificationsTest extends InstrTestBaseUiAuto {
                 () -> notifications.cancelAskSwitchToGps());
     }
 
-    @Test
+    @Test  // FIXED: 22-03-31
     public void showAskReminders() {
+        // CASE 1: no problems
+        uiCheckTapNotification(
+                () -> notifications.showAskReminders(),
+                R.string.notif_reminders_title,
+                R.string.dialog_reminders_ok);
+        clickEspresso_TextId(R.string.dialog_button_ok);
+        device.wait(uiUntilGoneByTextContainsId(R.string.dialog_reminders_ok), waitTime());
+
+
+        // CASE 2: has some problems
+        appStateSpy.prepProblems(makeProblemArr(
+                EProblem.RODO_DENIED, EProblem.GOOGLE_MISSING
+        ));
         uiCheckTapNotification(
                 () -> notifications.showAskReminders(),
                 R.string.notif_reminders_title,
@@ -92,11 +108,6 @@ public class NotificationsTest extends InstrTestBaseUiAuto {
 
     @Test  // FIXED: 22-03-29
     public void showAskTracking() {
-//        uiGpsSwitch(SwitchState.ON);
-//        ((InstrTestLocationManager)locationManagerSpy).useRealLocationManager(mainSpy);
-//        appStateSpy.realCheckProblems(GPS_OFF);
-//        assertTrue(appStateSpy.isGpsOn());
-
         // prevent showing GoogleGpsDialog
         assertTrue(appStateSpy.isGpsOn());
 
@@ -154,7 +165,7 @@ public class NotificationsTest extends InstrTestBaseUiAuto {
         notifications.showAskGps();
 
         // make sure OS created all notifications
-        WaitingUtils.justBlockAndWait(1000,100);
+        WaitingUtils.justBlockAndWait(waitTime() / 3, 100);
 
         uiCheckTapNotifAndDialog(ORDER_NEW.notifTitle, R.string.activity_orders_all_title, false);
 
