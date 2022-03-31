@@ -29,7 +29,7 @@ import static smartloc.truckphone.main.controller.main.mainLoop.EMainTask.MAINLO
 import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.mainThread;
 import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.makeProblemArr;
 
-public class InstrTestBase_LocActivator extends InstrTestBaseUiAuto {
+public class InstrTestBase_Functional extends InstrTestBaseUiAuto {
 
     // DO IT IN ESPRESSO - but then you must
     // - mock gps-on / off
@@ -194,7 +194,7 @@ public class InstrTestBase_LocActivator extends InstrTestBaseUiAuto {
 //        final Intent intent = new Intent(mainSpy, ActvMain.class);
 //        intent.putExtra(String.valueOf(R.id.action_turn_on_gps), R.id.action_turn_on_gps);
 //        ((BaseActivity) visibilityChecker.getActivity()).onNewIntent(intent);
-        viewWithId(R.id.activity_main).check(isShowing());
+//        viewWithId(R.id.activity_main).check(isShowing());
     }
 
     protected void clickNotifAskSwitchToGps() {
@@ -202,7 +202,7 @@ public class InstrTestBase_LocActivator extends InstrTestBaseUiAuto {
 //        final Intent intent = new Intent(mainSpy, ActvMain.class);
 //        intent.putExtra(String.valueOf(R.id.action_switch_to_gps), R.id.action_switch_to_gps);
 //        ((BaseActivity) visibilityChecker.getActivity()).onNewIntent(intent);
-        viewWithId(R.id.activity_main).check(isShowing());
+//        viewWithId(R.id.activity_main).check(isShowing());
     }
 
     protected void clickNotifAskTracking() {
@@ -210,7 +210,7 @@ public class InstrTestBase_LocActivator extends InstrTestBaseUiAuto {
 //        final Intent intent = new Intent(mainSpy, ActvMain.class);
 //        intent.putExtra(String.valueOf(R.id.action_turn_on_tracking), R.id.action_turn_on_tracking);
 //        ((BaseActivity) visibilityChecker.getActivity()).onNewIntent(intent);
-        viewWithId(R.id.activity_main).check(isShowing());
+//        viewWithId(R.id.activity_main).check(isShowing());
     }
 
 
@@ -223,12 +223,12 @@ public class InstrTestBase_LocActivator extends InstrTestBaseUiAuto {
 
     // GoogleGpsOn dialog
     protected void clickGoogleGpsOn_TurnOn() {
-        uiClick_byText(true, true, "Ok", "OK");
+        uiClick_byTextContains(true, true, "Ok", "OK");
 //        clickEspresso_Text("Ok", "OK");
     }
 
     protected void clickGoogleGpsOn_Cancel() {
-        uiClick_byText(true, true, "thanks", "THANKS");
+        uiClick_byTextContains(true, true, "thanks", "THANKS");
 //        assertGoogleGpsOnDialog_Showing();
 //        clickEspresso_Text("thanks", "THANKS");
     }

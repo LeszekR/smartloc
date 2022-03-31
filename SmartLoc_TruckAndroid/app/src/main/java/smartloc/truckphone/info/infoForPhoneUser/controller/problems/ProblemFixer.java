@@ -306,7 +306,6 @@ public class ProblemFixer {
     }
 
     protected void fix_NETWORK_OFF() {
-//        throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
         util.openPhoneSettings(EPhoneSettings.MOBILE_DATA);
     }
 

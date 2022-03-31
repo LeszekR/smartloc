@@ -265,7 +265,7 @@ public class Reminders_Test extends InstrTestBaseUiAuto {
 
     }
 
-    @Test  // FIXME 0: fix test
+    @Test
     public void notifCheckShowReminders_noProblems() {
         uiLaunchApp();
 

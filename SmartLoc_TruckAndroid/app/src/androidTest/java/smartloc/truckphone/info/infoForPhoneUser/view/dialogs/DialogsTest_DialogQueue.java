@@ -222,7 +222,7 @@ public class DialogsTest_DialogQueue extends InstrTestBaseEspresso {
         onView(withText(R.string.dialog_problems_camera)).check(doesNotExist());
     }
 
-    @Test  // FIXME 0: fix test
+    @Test
     public void whenProblemsFound__shows_theProblems__andAfterProblemFix_returnsImmediately() {
         appStateSpy.prepProblems(makeProblemArr(
                 PERMISSION_NET_OFF,

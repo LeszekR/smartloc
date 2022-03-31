@@ -131,7 +131,7 @@ public class DialogsTest_AllDialogs extends InstrTestBaseEspresso {
         viewWithId(R.layout.dialog_auth_progres).check(doesNotExist());
     }
 
-    @Test  // FIXME 0: fix test
+    @Test
     public void askReminders() {
         mainLoopSpy.doNothingExceptInTasks();
 
@@ -177,7 +177,7 @@ public class DialogsTest_AllDialogs extends InstrTestBaseEspresso {
         viewWithTextId(R.string.dialog_reminders_ok).check(isShowing());
     }
 
-    @Test  // TODO 0: fix test
+    @Test
     public void infoServerStatus_allProblems() {
         appStateSpy.prepProblems(makeProblemArr(
                 RODO_DENIED,
@@ -200,7 +200,6 @@ public class DialogsTest_AllDialogs extends InstrTestBaseEspresso {
         dialogsSpy.infoServerStatus();
         assertTrue(dialogsSpy.getDialogShowingNow() instanceof DialogFrag_Problems_ServerStatus);
 
-        // TU PRZERWAŁEM - find what should and what should not show on problems list - fix it
         tapFixProblem(RODO_DENIED);
         tapFixProblem(PHONE_MISSING);
         tapFixProblem(PERMISSIONS_ANY_OFF);
@@ -219,7 +218,7 @@ public class DialogsTest_AllDialogs extends InstrTestBaseEspresso {
         onView(withText(R.string.dialog_button_ok)).perform(click());
     }
 
-    @Test  // TODO 0: fix test
+    @Test
     public void infoServerStatus_fewProblems() {
         appStateSpy.prepProblems(makeProblemArr(
                 GSM_SIGNAL_LOST,
@@ -480,7 +479,7 @@ public class DialogsTest_AllDialogs extends InstrTestBaseEspresso {
         viewWithTextId(R.string.dialog_enable_tracking_now_fixed).check(doesNotExist());
     }
 
-    @Test  // FIXME 0: fix test
+    @Test
     public void askEnableNetwork() {
         appStateSpy.prepProblems(makeProblemArr(
                 PERMISSION_NET_OFF,
@@ -538,7 +537,7 @@ public class DialogsTest_AllDialogs extends InstrTestBaseEspresso {
         viewWithTextId(R.string.dialog_problems_files).check(doesNotExist());
     }
 
-    @Test  // FIXME 0: fix test
+    @Test
     public void askEnableAuth() {
         appStateSpy.prepProblems(makeProblemArr(
                 PERMISSION_NET_OFF,

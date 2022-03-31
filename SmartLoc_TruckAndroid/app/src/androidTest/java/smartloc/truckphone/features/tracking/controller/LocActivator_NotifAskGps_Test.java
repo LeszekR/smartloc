@@ -3,12 +3,12 @@ package smartloc.truckphone.features.tracking.controller;
 import org.junit.Test;
 
 import smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils;
-import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestSuperclasses.InstrTestBase_LocActivator;
+import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestSuperclasses.InstrTestBase_Functional;
 
 import static smartloc.truckphone.test_helpers.waiting_counters.EWaiter.GoogleGps_CLICKED;
 import static smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils.joinWaitingThread;
 
-public class LocActivator_NotifAskGps_Test extends InstrTestBase_LocActivator {
+public class LocActivator_NotifAskGps_Test extends InstrTestBase_Functional {
 
 
     @Test

@@ -237,8 +237,10 @@ public class InstrTestProblemFixer extends ProblemFixer {
     protected void fix_NETWORK_OFF() {
         if (useRealMethods)
             super.fix_NETWORK_OFF();
-        else
+        else {
             instrTestAppState.killProblem(EProblem.NETWORK_OFF);
+            instrTestAppState.killProblem(EProblem.NETWORK_LONG_OFF);
+        }
     }
 
 

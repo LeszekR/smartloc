@@ -143,7 +143,7 @@ public class NotificationsTest extends InstrTestBaseUiAuto {
                 "thanks", "THANKS");
     }
 
-    @Test  // FIXED: 22-03-29
+    @Test  // FIXME 0: fix test (uiWaitForApp fails repeatedly)
     public void showAskSwitchToGps() {
         realToggleGps(false);
 

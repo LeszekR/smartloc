@@ -1,19 +1,13 @@
 package smartloc.truckphone.main.controller.requirements;
 
-import android.content.Context;
-import android.content.SharedPreferences;
-
-import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 
 import java.util.List;
 
-import androidx.test.InstrumentationRegistry;
 import androidx.test.filters.SdkSuppress;
 import androidx.test.internal.runner.junit4.AndroidJUnit4ClassRunner;
 import androidx.test.uiautomator.By;
-import androidx.test.uiautomator.UiDevice;
 import androidx.test.uiautomator.UiObject;
 import androidx.test.uiautomator.UiObject2;
 import androidx.test.uiautomator.UiObjectNotFoundException;
@@ -22,10 +16,8 @@ import androidx.test.uiautomator.Until;
 import smartloc.truckphone.R;
 import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestSuperclasses.InstrTestBaseUiAuto;
 
-import static androidx.test.platform.app.InstrumentationRegistry.getInstrumentation;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.hasSize;
-import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.PREFERENCES_NAME;
 import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.waitTime;
 
 
@@ -33,54 +25,18 @@ import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUti
 @SdkSuppress(minSdkVersion = 18)
 public class PermissionsTest extends InstrTestBaseUiAuto {
 
-    // TODO 9: TEST: fix, restore or remove OLD TEST
+    // TODO 9: TEST: remove OLD TEST?
 
-    private UiDevice device;
-
-    Context context = getInstrumentation().getContext();
-
-    // TODO 9: for testing all scenarions of permissions granted / denied / don't ask again withSimple Espresso
-    //  and UiAutomator you may want to use this approach or make sure the one used already is as good as that:
-    //  source: https://blog.egorand.me/testing-runtime-permissions-lessons-learned/
-
-
-    // SET APP STATE
-    //==============================================================================================
-    @Before
-    public void startMainActivityFromHomeScreen() {
-        SharedPreferences preferences = context.getSharedPreferences(PREFERENCES_NAME, Context.MODE_PRIVATE);
-
-        preferences.edit().putBoolean("firstRun", true).apply();
-        preferences.edit().putBoolean("rodoAgreement", true).apply();
-//
-//        // Initialize UiDevice instance
-//        device = UiDevice.getInstance(getInstrumentation());
-//
-//        // Start application from Home screen
-//        device.pressHome();
-//
-//        // Wait for the launcher
-//        final String launcherPackage = device.getLauncherPackageName();
-//        device.wait(Until.hasObject(By.pkg(launcherPackage).depth(0)), waitTime());
-//
-//        // Launch the application
-//        Context context = getInstrumentation().getContext();
-//        Intent intent = context.getPackageManager().getLaunchIntentForPackage(PACKAGE_NAME)
-//                .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK);
-//
-//        context.startActivity(intent);
-//
-//        // Wait for activity to appear
-//        device.wait(Until.hasObject(By.pkg(PACKAGE_NAME).depth(0)), waitTime());
-    }
+    // TODO 9: for testing all scenarios of permissions granted / denied / don't ask again
+    //  withSimple Espresso and UiAutomator you may want to use this approach or make sure the one
+    //  used already is as good as that: source:
+    //  https://blog.egorand.me/testing-runtime-permissions-lessons-learned/
 
 
     // TESTS
     //==============================================================================================
     @Test
     public void grantPermissionsWithSettingsActivity() {
-
-        Context context = InstrumentationRegistry.getTargetContext();
 
         List<UiObject2> objectList;
 
@@ -140,8 +96,8 @@ public class PermissionsTest extends InstrTestBaseUiAuto {
             // With permissions being shown => rationale window should not appear
             // ..........................................................................
             // Wait for rationale dialog_window and click Grant state_list_button_main
-            device.wait(Until.hasObject(By.text(context.getString(R.string.permissions_explanation_dialog_title))), waitTime());
-            device.findObject(new UiSelector().text(context.getString(R.string.permissions_explanation_dialog_positive_button_text)).className("android.widget.Button")).click();
+            device.wait(Until.hasObject(By.text(mainSpy.getString(R.string.permissions_explanation_dialog_title))), waitTime());
+            device.findObject(new UiSelector().text(mainSpy.getString(R.string.permissions_explanation_dialog_positive_button_text)).className("android.widget.Button")).click();
             device.wait(Until.hasObject(By.res("com.android.packageinstaller:id/permission_message")), waitTime());
 
             // Four dialogs about permissions should be displayed withSimple Don't ask again option (one after another)
@@ -190,10 +146,10 @@ public class PermissionsTest extends InstrTestBaseUiAuto {
             // With 5 dangerous permissions required by app => Settings should show 5 switches
             // ..........................................................................
             // Wait for dialog_window withSimple Settings message
-            device.wait(Until.hasObject(By.text(context.getString(R.string.disabled_permission_dialog_message))), waitTime());
+            device.wait(Until.hasObject(By.text(mainSpy.getString(R.string.disabled_permission_dialog_message))), waitTime());
 
             // Click Settings state_list_button_main
-            device.findObject(new UiSelector().text(context.getString(R.string.disabled_permission_positive_button_text)).className("android.widget.Button")).click();
+            device.findObject(new UiSelector().text(mainSpy.getString(R.string.disabled_permission_positive_button_text)).className("android.widget.Button")).click();
 
             // Wait for Settings activity
             device.wait(Until.hasObject(By.pkg("com.android.settings")), waitTime());
@@ -233,7 +189,7 @@ public class PermissionsTest extends InstrTestBaseUiAuto {
             // With all permissions granted => no dialog should appear
             // ..........................................................................
             // Open permissions and wait
-            device.findObject(new UiSelector().text(context.getString(R.string.disabled_permission_positive_button_text)).className("android.widget.Button")).click();
+            device.findObject(new UiSelector().text(mainSpy.getString(R.string.disabled_permission_positive_button_text)).className("android.widget.Button")).click();
             uiOpenPermissions(device).click();
             device.wait(Until.hasObject(By.text("SmartLoc")), waitTime());
 

@@ -2,6 +2,7 @@ package smartloc.truckphone.main.controller.main;
 
 import org.junit.Test;
 
+import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestLocationManager;
 import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestSuperclasses.InstrTestBaseUiAuto_AppLaunched;
 import smartloc.truckphone.toolsForInstrTests.instrTestUtils.SwitchState;
@@ -22,6 +23,7 @@ public class AppStateInstrTest extends InstrTestBaseUiAuto_AppLaunched {
     @Test
     public void gpsOffTest() {
         ((InstrTestLocationManager) appGraph.locationManager()).useRealLocationManager(mainSpy);
+        appStateSpy.realCheckProblems(EProblem.GPS_OFF);
         uiGpsSwitch(SwitchState.OFF);
         assertFalse(appStateSpy.isGpsOn());
     }

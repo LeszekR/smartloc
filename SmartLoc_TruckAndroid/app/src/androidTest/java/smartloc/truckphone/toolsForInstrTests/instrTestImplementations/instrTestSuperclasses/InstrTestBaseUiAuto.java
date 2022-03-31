@@ -88,17 +88,20 @@ public class InstrTestBaseUiAuto extends InstrTestBase {
     // =============================================================================================
     protected void uiLaunchApp() {
         final String launcherPackage = device.getLauncherPackageName();
-        uiWaitForApp();
+//        uiWaitForApp();
 
         Intent intent = Objects
                 .requireNonNull(context.getPackageManager().getLaunchIntentForPackage(PACKAGE_NAME))
                 .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK);
         context.startActivity(intent);
 
+        uiWaitForApp();
+
         assertTrue(uiIsAppVisibleWait());
     }
 
     protected void uiWaitForApp() {
+        // TU PRZERWAŁEM - unstable, tests fail here often
         assertTrue(device.wait(
                 Until.hasObject(By.pkg(PACKAGE_NAME).depth(0)),
                 waitTime()));
@@ -236,7 +239,6 @@ public class InstrTestBaseUiAuto extends InstrTestBase {
         uiGsmDataSwitch(device, mainSpy, switchState);
     }
 
-    // TODO 0: move all UiAutomator utils to class for all tests to see
     protected void uiGsmDataSwitch(@NotNull UiDevice device, @NotNull Main main, SwitchState switchState) {
         TelephonyManager telephonyManager = ((TelephonyManager) main.getSystemService(Context.TELEPHONY_SERVICE));
         boolean isOn;
@@ -256,11 +258,11 @@ public class InstrTestBaseUiAuto extends InstrTestBase {
         UiObject2 switchGSM;
 
         if (isVersionExactly(28)) {
-            uiClick_byText(false, true, "Network & internet");
-            uiClick_byText(false, true, "Mobile network");
+            uiClick_byTextContains(true, true, "Network & internet");
+            uiClick_byTextContains(true, true, "obile network");
             nPressBack += 2;
         } else {
-            nPressBack += uiClick_byText(false, true, "Data usage") ? 1 : 0;
+            nPressBack += uiClick_byTextContains(true, true, "Data usage") ? 1 : 0;
         }
 
         switchList = device.findObjects(By.clazz("android.widget.Switch"));
@@ -280,7 +282,7 @@ public class InstrTestBaseUiAuto extends InstrTestBase {
         }
 
         if (!isVersionExactly(28))
-            uiClick_byText(false, true, "OK");
+            uiClick_byTextContains(false, true, "OK");
 
         goBackToApp(device, nPressBack);
     }
@@ -335,22 +337,26 @@ public class InstrTestBaseUiAuto extends InstrTestBase {
      * WAIT FOR
      */
     // =============================================================================================
-    protected void uiWaitForTextId(int textid) {
-        assertTrue(device.wait(Until.hasObject(uiByTextId(textid)), waitTime()));
-    }
-
-    private boolean uiWaitForText(@NotNull String[] resultTexts) {
-        boolean hasText = false;
-        for (String tx : resultTexts)
-            if (uiWaitForVisibleText(tx)) {
-                hasText = true;
-                break;
-            }
-        return hasText;
+    protected void uiWaitForTextId(int textId) {
+        assertTrue(device.wait(Until.hasObject(uiByTextId(textId)), waitTime()));
     }
 
     protected void uiWaitForTextContains(@NotNull String text) {
-        assertTrue(uiWaitForVisibleText(text));
+        assertTrue( device.wait(Until.hasObject(By.textContains(text)), waitTime()));
+    }
+
+    private boolean uiWaitForTexts(@NotNull String... buttonTexts) {
+        for (String tx : buttonTexts) {
+            if (device.wait(uiUntilHasByTextContains(tx), waitTime()))
+                return true;
+        }
+        return false;
+    }
+
+    private Boolean uiIsAppVisible(long waitMs) {
+        return device.wait(
+                Until.hasObject(By.text(stringRes(R.string.button_main_current_order))),
+                waitMs);
     }
 
     protected Boolean uiIsAppVisibleWait() {
@@ -361,10 +367,16 @@ public class InstrTestBaseUiAuto extends InstrTestBase {
         return uiIsAppVisible(20);
     }
 
-    private Boolean uiIsAppVisible(long waitMs) {
-        return device.wait(
-                Until.hasObject(By.text(stringRes(R.string.button_main_current_order))),
-                waitMs);
+    private Boolean uiWaitUntilGoneByTextContains(@NotNull String... buttonTexts) {
+        for (String tx : buttonTexts)
+            return device.wait(uiUntilGoneByTextContains(tx), waitTime()) != null;
+        return false;
+    }
+
+    private Boolean uiWaitUntilGoneByTextContainsId(@NotNull Integer... buttonTextIds) {
+        for (int textId : buttonTextIds)
+            return device.wait(uiUntilGoneByTextContainsId(textId), waitTime()) != null;
+        return false;
     }
 
 
@@ -372,50 +384,28 @@ public class InstrTestBaseUiAuto extends InstrTestBase {
      * SELECTORS
      */
     // =============================================================================================
-    protected UiSelector uiTextId(Integer textId) {
-        assert textId != null;
-        return new UiSelector().text(stringRes(textId));
-    }
-
     protected BySelector uiByText(@NotNull String textStr) {
         return By.text(textStr);
     }
 
-    private UiObject2 uiGetByText(@NotNull String[] resultTexts) {
-        UiObject2 object;
-        for (String tx : resultTexts) {
-            object = device.findObject(By.text(tx));
-            if (object != null)
-                return object;
-        }
-        return null;
-    }
-
-    protected BySelector uiGetByTextId(int textId) {
-        return uiGetByTextContains(stringRes(textId));
+    protected BySelector uiByTextId(int textId) {
+        return uiByText(stringRes(textId));
     }
 
     protected BySelector uiGetByText(@NotNull String text) {
         return By.textContains(text);
     }
 
-    private UiObject2 uiGetByTextsContained(@NotNull String... buttonTexts) {
-        UiObject2 found = null;
+    private UiObject2 uiByTextsContained(@NotNull String... buttonTexts) {
         for (String tx : buttonTexts) {
-            found = device.findObject(uiGetByTextContains(tx));
-            if (found != null)
-                break;
+            if (device.wait(Until.hasObject(uiGetByText(tx)), waitTime()))
+                return device.findObject(uiGetByTextContains(tx));
         }
-        return found;
-    }
-
-    protected BySelector uiByTextId(Integer textId) {
-        assert textId != null;
-        return uiByText(stringRes(textId));
+        return null;
     }
 
     @NotNull
-     protected SearchCondition<Boolean> uiUntilGoneByTextContainsId(int textId) {
+    protected SearchCondition<Boolean> uiUntilGoneByTextContainsId(int textId) {
         return Until.gone(uiGetByTextContainsId(textId));
     }
 
@@ -436,7 +426,7 @@ public class InstrTestBaseUiAuto extends InstrTestBase {
 
     @NotNull
     protected SearchCondition<Boolean> uiUntilHasByTextId(int textId) {
-        return Until.hasObject(uiGetByTextId(textId));
+        return Until.hasObject(uiByTextId(textId));
     }
 
     @NotNull
@@ -450,31 +440,6 @@ public class InstrTestBaseUiAuto extends InstrTestBase {
 
     protected BySelector uiGetByTextContains(@NotNull String text) {
         return By.textContains(text);
-    }
-
-    protected Boolean uiWaitForVisibleText(@NotNull String text) {
-        return device.wait(Until.hasObject(By.textContains(text)), waitTime());
-    }
-
-    private Boolean uiWaitUntilGoneByTextContains(@NotNull String... buttonTexts) {
-        for (String tx : buttonTexts)
-            return device.wait(uiUntilGoneByTextContains(tx), waitTime()) != null;
-        return false;
-    }
-
-    private Boolean uiWaitUntilGoneByTextContainsId(@NotNull Integer... buttonTextIds) {
-        for (int textId : buttonTextIds)
-            return device.wait(uiUntilGoneByTextContainsId(textId), waitTime()) != null;
-        return false;
-    }
-
-    private boolean uiWaitUntilHasByText(@NotNull String... buttonTexts) {
-        boolean found = false;
-        for (String tx : buttonTexts) {
-            if (device.wait(uiUntilHasByTextContains(tx), waitTime()))
-                return true;
-        }
-        return false;
     }
 
     public UiObject uiFindButtonByResourceId(UiDevice device, String resourceId) throws UiObjectNotFoundException {
@@ -498,17 +463,15 @@ public class InstrTestBaseUiAuto extends InstrTestBase {
         device.findObject(uiGetByTextContainsId(textId)).click();
     }
 
-    protected boolean uiClick_byText(boolean mustFindIt, boolean waitTillGone, @NotNull String... texts) {
-        UiObject2 object = uiGetByTextsContained(texts);
+    protected boolean uiClick_byTextContains(boolean mustFindIt, boolean waitTillGone, @NotNull String... texts) {
+        UiObject2 object = uiByTextsContained(texts);
         boolean hasIt = object != null;
-//        boolean hasIt = device.wait(Until.hasObject(By.text(texts)), waitTime());
         if (mustFindIt)
             assertTrue(hasIt);
         if (hasIt)
             object.click();
         if (waitTillGone)
             uiWaitUntilGoneByTextContains(texts);
-//            device.wait(Until.gone(By.text(texts)), waitTime());
         return hasIt;
     }
 
@@ -517,7 +480,25 @@ public class InstrTestBaseUiAuto extends InstrTestBase {
      * NOTIFICATIONS
      */
     // =============================================================================================
-    protected void uiCheckTapNotifAndDialog(int notifTextId, int buttonTextId, boolean closeDialog) {
+    protected void uiCheckTapNotification(@NotNull Runnable showNotifRunnable,
+                                          int notifTextId,
+                                          int resultTextId) {
+        uiCheckTapNotification(showNotifRunnable, notifTextId, stringRes(resultTextId));
+    }
+
+    protected void uiCheckTapNotification(@NotNull Runnable showNotifRunnable,
+                                          int notifTextId,
+                                          @NotNull String... resultTexts) {
+        showNotifRunnable.run();
+        uiClick_Notification(notifTextId);
+
+        boolean hasText = uiWaitForTexts(resultTexts);
+        assertTrue(hasText);
+    }
+
+    protected void uiCheckTapNotifAndDialog(int notifTextId,
+                                            int buttonTextId,
+                                            boolean closeDialog) {
         uiCheckTapNotifAndDialog(notifTextId, closeDialog, context.getString(buttonTextId));
     }
 
@@ -525,17 +506,33 @@ public class InstrTestBaseUiAuto extends InstrTestBase {
                                             boolean closeDialog,
                                             @NotNull String... buttonTexts) {
 
+        uiClick_Notification(notifTextId);
+
+        assertTrue(uiWaitForTexts(buttonTexts));
+
+        if (closeDialog) {
+            uiByTextsContained(buttonTexts).click();
+            assertTrue(uiWaitUntilGoneByTextContains(buttonTexts));
+        }
+    }
+
+    protected void uiCheckShowCancelNotification(int notifTextId,
+                                                 @NotNull Runnable showNotif,
+                                                 @NotNull Runnable cancelNotif) {
+        device.openNotification();
+
+        showNotif.run();
+        assertTrue(device.wait(uiUntilHasByTextContainsId(notifTextId), waitTime()));
+
+        cancelNotif.run();
+        assertTrue(device.wait(uiUntilGoneByTextContainsId(notifTextId), waitTime()));
+    }
+
+    protected void uiClick_Notification(int notifTextId) {
         try {
             uiFindInNotifications(notifTextId).click();
         } catch (UiObjectNotFoundException e) {
             e.printStackTrace();
-        }
-
-        assertTrue(uiWaitUntilHasByText(buttonTexts));
-
-        if (closeDialog) {
-            uiGetByTextsContained(buttonTexts).click();
-            assertTrue(uiWaitUntilGoneByTextContains(buttonTexts));
         }
     }
 
@@ -575,44 +572,15 @@ public class InstrTestBaseUiAuto extends InstrTestBase {
         }
     }
 
-    protected void uiCheckShowCancelNotification(int notifTextId,
-                                                 @NotNull Runnable showNotif,
-                                                 @NotNull Runnable cancelNotif) {
-        device.openNotification();
-
-        showNotif.run();
-        assertTrue(device.wait(uiUntilHasByTextContainsId(notifTextId), waitTime()));
-
-        cancelNotif.run();
-        assertTrue(device.wait(uiUntilGoneByTextContainsId(notifTextId), waitTime()));
-    }
-
-    protected void uiCheckTapNotification(@NotNull Runnable showNotif,
-                                          int notifTextId,
-                                          int resultTextId) {
-        uiCheckTapNotification(showNotif, notifTextId, stringRes(resultTextId));
-    }
-
-    protected void uiCheckTapNotification(@NotNull Runnable showNotif,
-                                          int notifTextId,
-                                          @NotNull String... resultTexts) {
-        showNotif.run();
-        uiClick_Notification(notifTextId);
-
-        boolean hasText = uiWaitForText(resultTexts);
-        assertTrue(hasText);
-    }
-
-    protected void uiClick_Notification(int notifTextId) {
-        device.openNotification();
-
-        // NEVER remove this line - UiAutomator is not stable then, can fail to find the object
-        assertTrue(device.wait(uiUntilHasByTextContainsId(notifTextId), waitTime()));
-
-        UiObject2 notifObject = device.findObject(uiGetByTextContainsId(notifTextId));
-        assertNotNull(notifObject);
-        notifObject.click();
-        device.wait(uiUntilGoneByTextContainsId(notifTextId), waitTime());
-    }
-
+//    protected void uiClick_Notification(int notifTextId) {
+//        device.openNotification();
+//
+//        // NEVER remove this line - UiAutomator is not stable then, can fail to find the object
+//        assertTrue(device.wait(uiUntilHasByTextContainsId(notifTextId), waitTime()));
+//
+//        UiObject2 notifObject = device.findObject(uiGetByTextContainsId(notifTextId));
+//        assertNotNull(notifObject);
+//        notifObject.click();
+//        device.wait(uiUntilGoneByTextContainsId(notifTextId), waitTime());
+//    }
 }
