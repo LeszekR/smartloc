@@ -14,7 +14,6 @@ import org.jetbrains.annotations.NotNull;
 import org.junit.After;
 import org.junit.Before;
 
-import java.io.IOException;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Objects;
@@ -31,7 +30,6 @@ import androidx.test.uiautomator.UiObjectNotFoundException;
 import androidx.test.uiautomator.UiScrollable;
 import androidx.test.uiautomator.UiSelector;
 import androidx.test.uiautomator.Until;
-import smartloc.truckphone.R;
 import smartloc.truckphone.exceptions.MException;
 import smartloc.truckphone.main.controller.main.Main;
 import smartloc.truckphone.test_helpers.waiting_counters.WaitingLock;
@@ -88,7 +86,6 @@ public class InstrTestBaseUiAuto extends InstrTestBase {
     // =============================================================================================
     protected void uiLaunchApp() {
         final String launcherPackage = device.getLauncherPackageName();
-//        uiWaitForApp();
 
         Intent intent = Objects
                 .requireNonNull(context.getPackageManager().getLaunchIntentForPackage(PACKAGE_NAME))
@@ -96,24 +93,28 @@ public class InstrTestBaseUiAuto extends InstrTestBase {
         context.startActivity(intent);
 
         uiWaitForApp();
-
-        assertTrue(uiIsAppVisibleWait());
     }
 
     protected void uiWaitForApp() {
-        // TU PRZERWAŁEM - unstable, tests fail here often
-        assertTrue(device.wait(
-                Until.hasObject(By.pkg(PACKAGE_NAME).depth(0)),
-                waitTime()));
+        assertTrue(uiIsAppVisible());
     }
 
-    protected void uiGoToBackground_AndBackToTop() throws UiObjectNotFoundException, RemoteException {
+    protected boolean uiIsAppVisible() {
+        return device.wait(
+                Until.hasObject(By.pkg(PACKAGE_NAME).depth(0)),
+                waitTime());
+//        return device.wait(
+//                Until.hasObject(By.text(stringRes(R.string.button_main_current_order))),
+//                waitMs);
+    }
+
+    protected void uiGoToBackground_AndBackToTop() {
         device.pressHome();
         uiReturnToApplicationFromRecent(device);
         device.wait(Until.hasObject(By.res(PACKAGE_NAME)), waitTime());
     }
 
-    protected void uiGoToBackground_Kill_AndBackToTop() throws UiObjectNotFoundException, RemoteException, IOException {
+    protected void uiGoToBackground_Kill_AndBackToTop() {
         device.pressHome();
         InstrTestUtils.adbKillApp();
         uiReturnToApplicationFromRecent(device);
@@ -185,6 +186,8 @@ public class InstrTestBaseUiAuto extends InstrTestBase {
     }
 
     public void uiGpsSwitch(@NotNull UiDevice device, @NotNull Main main, SwitchState switchState) {
+        final boolean waitForAppVisible = appStateSpy.isAppVisible();
+        
         boolean isOn = ((LocationManager) main.getSystemService(Context.LOCATION_SERVICE)).isProviderEnabled(LocationManager.GPS_PROVIDER);
         if (isOn == switchState.equals(ON))
             return;
@@ -208,7 +211,7 @@ public class InstrTestBaseUiAuto extends InstrTestBase {
             e.printStackTrace();
         }
 
-        goBackToApp(device, 1);
+        goBackToApp(1, waitForAppVisible);
         waitForOsSetGps(switchState.equals(ON));
     }
 
@@ -240,6 +243,8 @@ public class InstrTestBaseUiAuto extends InstrTestBase {
     }
 
     protected void uiGsmDataSwitch(@NotNull UiDevice device, @NotNull Main main, SwitchState switchState) {
+        final boolean isVisible = appStateSpy.isAppVisible();
+
         TelephonyManager telephonyManager = ((TelephonyManager) main.getSystemService(Context.TELEPHONY_SERVICE));
         boolean isOn;
         if (Build.VERSION.SDK_INT < 26)
@@ -284,16 +289,21 @@ public class InstrTestBaseUiAuto extends InstrTestBase {
         if (!isVersionExactly(28))
             uiClick_byTextContains(false, true, "OK");
 
-        goBackToApp(device, nPressBack);
+        goBackToApp(nPressBack, isVisible);
     }
 
-    private void goBackToApp(@NotNull UiDevice device, int nPressBack) {
+    private void goBackToApp(int nPressBack, boolean waitForAppVisible) {
         for (int i = 0; i < nPressBack; i++)
             device.pressBack();
-        uiWaitForApp();
+        if (uiWaitForTextsContained("Improve location"))
+            device.pressBack();
+        if (waitForAppVisible)
+            uiWaitForApp();
     }
 
     protected void uiWifiSwitch(SwitchState switchState) {
+        final boolean waitForAppVisible = appStateSpy.isAppVisible();
+
         boolean isOn = ((WifiManager) mainSpy.getSystemService(Context.WIFI_SERVICE)).isWifiEnabled();
         if (isOn == switchState.equals(ON))
             return;
@@ -318,7 +328,7 @@ public class InstrTestBaseUiAuto extends InstrTestBase {
             e.printStackTrace();
         }
 
-        goBackToApp(device, 1);
+        goBackToApp(1, waitForAppVisible);
     }
 
     public UiObject uiOpenPermissions(UiDevice device) throws UiObjectNotFoundException {
@@ -345,26 +355,12 @@ public class InstrTestBaseUiAuto extends InstrTestBase {
         assertTrue( device.wait(Until.hasObject(By.textContains(text)), waitTime()));
     }
 
-    private boolean uiWaitForTexts(@NotNull String... buttonTexts) {
+    private boolean uiWaitForTextsContained(@NotNull String... buttonTexts) {
         for (String tx : buttonTexts) {
             if (device.wait(uiUntilHasByTextContains(tx), waitTime()))
                 return true;
         }
         return false;
-    }
-
-    private Boolean uiIsAppVisible(long waitMs) {
-        return device.wait(
-                Until.hasObject(By.text(stringRes(R.string.button_main_current_order))),
-                waitMs);
-    }
-
-    protected Boolean uiIsAppVisibleWait() {
-        return uiIsAppVisible(waitTime());
-    }
-
-    protected Boolean uiIsAppVisibleNow() {
-        return uiIsAppVisible(20);
     }
 
     private Boolean uiWaitUntilGoneByTextContains(@NotNull String... buttonTexts) {
@@ -492,7 +488,7 @@ public class InstrTestBaseUiAuto extends InstrTestBase {
         showNotifRunnable.run();
         uiClick_Notification(notifTextId);
 
-        boolean hasText = uiWaitForTexts(resultTexts);
+        boolean hasText = uiWaitForTextsContained(resultTexts);
         assertTrue(hasText);
     }
 
@@ -508,7 +504,7 @@ public class InstrTestBaseUiAuto extends InstrTestBase {
 
         uiClick_Notification(notifTextId);
 
-        assertTrue(uiWaitForTexts(buttonTexts));
+        assertTrue(uiWaitForTextsContained(buttonTexts));
 
         if (closeDialog) {
             uiByTextsContained(buttonTexts).click();

@@ -218,7 +218,9 @@ public class InstrTestBase {
     }
 
 
-    /** SET APP STATE */
+    /**
+     * SET APP STATE
+     */
     // =============================================================================================
     protected void cancelAllNotifications() {
         notifications.cancelAskReminders();
@@ -234,21 +236,21 @@ public class InstrTestBase {
      * CLICK VIEW
      */
     // =============================================================================================
-    public static void clickEspresso_TextId(int textId) {
+    public void clickEspresso_TextId(int textId) {
 //        viewWithTextId(textId).check(isShowing());
         viewWithTextId(textId).perform(click());
     }
 
-    public static void clickEspresso_Text(@NotNull String... texts) {
+    public void clickEspresso_Text(@NotNull String... texts) {
         viewWithText_checkedIsShowing(texts).perform(click());
     }
 
-    public static void clickEspresso_ViewId(int viewId) {
+    public void clickEspresso_ViewId(int viewId) {
 //        viewWithId(viewId).check(isShowing());
         viewWithId(viewId).perform(click());
     }
 
-    public static void clickEspresso_Problem(@NotNull EProblem problem) {
+    public void clickEspresso_Problem(@NotNull EProblem problem) {
 //        viewWithProblem(problem).check(isShowing());
         viewWithProblem(problem).perform(click());
     }
@@ -261,23 +263,23 @@ public class InstrTestBase {
     final static String[] GOOGLE_GPS_CANCEL_TEXTS = {"thanks", "THANKS"};
     final static String[] GOOGLE_GPS_OK_TEXTS = {"Ok", "OK"};
 
-    public static void assertGoogleGpsShow() {
+    public void assertGoogleGpsShow() {
         viewWithText_checkedIsShowing(GOOGLE_GPS_CANCEL_TEXTS).check(isShowing());
     }
 
-    public static void assertGoogleGpsNotShowing() {
+    public void assertGoogleGpsNotShowing() {
         checkEspresso_NotShowing_ByText(GOOGLE_GPS_CANCEL_TEXTS);
     }
 
-    public static void clickGoogleGpsCancel() {
+    public void clickGoogleGpsCancel() {
         clickEspresso_checkNotShowing_ByTexts(GOOGLE_GPS_CANCEL_TEXTS);
     }
 
-    public static void clickGoogleGpsOk() {
+    public void clickGoogleGpsOk() {
         clickEspresso_checkNotShowing_ByTexts(GOOGLE_GPS_OK_TEXTS);
     }
 
-    public static void assertTrackingStartShow() {
+    public void assertTrackingStartShow() {
         viewWithTextId(R.string.dialog_tracking_start_button_start_now).check(isShowing());
     }
 
@@ -286,20 +288,20 @@ public class InstrTestBase {
      * DIALOG START TRACKING
      */
     // =============================================================================================
-    public static void assertTrackingStartNotShowing() {
+    public void assertTrackingStartNotShowing() {
 //        checkEspresso_NotShowing_ByTextId(R.string.dialog_tracking_start_button_start_now);
         viewWithId(R.id.dialog_tracking_start).check(doesNotExist());
     }
 
-    public static void clickTrackingStartCancel() {
+    public void clickTrackingStartCancel() {
         clickEspresso_checkNotShowing_ByTextIds(R.string.dialog_button_cancel);
     }
 
-    public static void clickTrackingStartNow() {
+    public void clickTrackingStartNow() {
         clickEspresso_checkNotShowing_ByTextIds(R.string.dialog_tracking_start_button_start_now);
     }
 
-    public static void clickTrackingStartDelayed() {
+    public void clickTrackingStartDelayed() {
         clickEspresso_checkNotShowing_ByTextIds(R.string.dialog_tracking_start_button_start_delayed);
     }
 
@@ -308,19 +310,19 @@ public class InstrTestBase {
      * MAIN ACTIVITY TRACKING BUTTON
      */
     // =============================================================================================
-    public static void assertTrackingButtonColorOk() {
+    public void assertTrackingButtonColorOk() {
         assertTrackingButtonColor(R.color.background_button_main_ok);
     }
 
-    public static void assertTrackingButtonColorWarning() {
+    public void assertTrackingButtonColorWarning() {
         assertTrackingButtonColor(R.color.background_button_main_warning);
     }
 
-    public static void assertTrackingButtonColorAlarm() {
+    public void assertTrackingButtonColorAlarm() {
         assertTrackingButtonColor(R.color.background_button_main_alarm);
     }
 
-    private static void assertTrackingButtonColor(int colorId) {
+    private void assertTrackingButtonColor(int colorId) {
         viewWithId(R.id.button_tracking)
                 .check(matches(ColorMatcherBackground.matchesBackgroundColor(colorId)));
     }
@@ -330,6 +332,7 @@ public class InstrTestBase {
      * VIEW INTERACTIONS
      */
     // =============================================================================================
+
     /**
      * WARNING: This <tt>ViewAction</tt> does NOT fire value change listeners
      * <br>source:
@@ -338,7 +341,7 @@ public class InstrTestBase {
      * If you need value-change listeners to fire use alternative explained here:
      * <br>https://spin.atomicobject.com/2017/10/10/android-numberpicker-espresso/
      */
-    public static ViewAction setNumber(final int num) {
+    public ViewAction setNumber(final int num) {
         return new ViewAction() {
             @Override
             public void perform(UiController uiController, View view) {
@@ -358,11 +361,11 @@ public class InstrTestBase {
         };
     }
 
-    public static ViewInteraction viewWithId(int viewId) {
+    public ViewInteraction viewWithId(int viewId) {
         return onView(withId(viewId));
     }
 
-    public static ViewInteraction viewWithText_checkedIsShowing(@NotNull String... textOptions) {
+    public ViewInteraction viewWithText_checkedIsShowing(@NotNull String... textOptions) {
         boolean found = false;
         ViewInteraction viewInteraction = null;
         for (String tx : textOptions) {
@@ -378,7 +381,7 @@ public class InstrTestBase {
         return viewInteraction;
     }
 
-    public static ViewInteraction viewWithTextId(int textId) {
+    public ViewInteraction viewWithTextId(int textId) {
         return onView(withText(textId));
 //        for (int i = 0; i < 20; i++){
 //            try{
@@ -392,24 +395,24 @@ public class InstrTestBase {
 //        throw MException.get(EInstrTestException.ESPRESSO_VIEW_NOT_FOUND, "InstrTestBase-STATIC");
     }
 
-    public static ViewInteraction viewWithProblem(@NotNull EProblem problem) {
+    public ViewInteraction viewWithProblem(@NotNull EProblem problem) {
         return viewWithTextId(Objects.requireNonNull(problem.problemListTxt));
     }
 
     @NotNull
-    public static ViewAssertion isShowing() {
+    public ViewAssertion isShowing() {
         return matches(isDisplayed());
     }
 
     @NotNull
-    public static ViewAssertion isNotShowing() {
+    public ViewAssertion isNotShowing() {
         return matches(not(isDisplayed()));
     }
 
     /**
      * Make sure it works !
      */
-    public static void checkEspresso_NotShowing_ByText(@NotNull String... texts) {
+    public void checkEspresso_NotShowing_ByText(@NotNull String... texts) {
         assert texts.length > 0;
         for (String text : texts) {
             final ViewInteraction viewInteraction = viewWithText_checkedIsShowing(text);
@@ -424,7 +427,7 @@ public class InstrTestBase {
     /**
      * Make sure it works !
      */
-    public static void checkEspresso_NotShowing_ByTextId(int textId) {
+    public void checkEspresso_NotShowing_ByTextId(int textId) {
         ViewInteraction viewInteraction = viewWithTextId(textId);
         try {
             viewInteraction.check(doesNotExist());
@@ -436,7 +439,7 @@ public class InstrTestBase {
     /**
      * Make sure it works !
      */
-    public static void checkEspresso_NotShowing_ById(int viewId) {
+    public void checkEspresso_NotShowing_ById(int viewId) {
         ViewInteraction viewInteraction = viewWithId(viewId);
         try {
             viewInteraction.check(doesNotExist());
@@ -445,7 +448,7 @@ public class InstrTestBase {
         }
     }
 
-    public static void clickEspresso_checkNotShowing_ByTexts(@NotNull String... texts) {
+    public void clickEspresso_checkNotShowing_ByTexts(@NotNull String... texts) {
         assert texts.length > 0;
         boolean found = false;
         for (String text : texts) {
@@ -461,14 +464,15 @@ public class InstrTestBase {
         assertTrue(found);
     }
 
-    public static void clickEspresso_checkNotShowing_ByTextIds(int... textIds) {
+    public void clickEspresso_checkNotShowing_ByTextIds(int... textIds) {
         assert textIds.length > 0;
         boolean success = false;
         for (int id : textIds) {
             final ViewInteraction viewInteraction = viewWithTextId(id);
             try {
-                viewInteraction.check(isShowing());
-                viewInteraction.perform(click());
+                viewInteraction
+                        .check(isShowing())
+                        .perform(click());
                 checkEspresso_NotShowing_ByTextId(id);
                 success = true;
                 break;
@@ -479,7 +483,7 @@ public class InstrTestBase {
         assertTrue(success);
     }
 
-    public static void selectSpinnerInDialog(int spinnerId, String selectText) {
+    public void selectSpinnerInDialog(int spinnerId, String selectText) {
         viewWithId(spinnerId).perform(click());
         onData(allOf(is(instanceOf(String.class)), is(selectText)))
                 .inRoot(isPlatformPopup())
@@ -487,7 +491,7 @@ public class InstrTestBase {
         onView(withId(spinnerId)).check(matches(withSpinnerText(containsString(selectText))));
     }
 
-    public static void selectSpinnerInActv(int spinnerId, String selectText) {
+    public void selectSpinnerInActv(int spinnerId, String selectText) {
         viewWithId(spinnerId).perform(click());
         onData(allOf(is(instanceOf(String.class)), is(selectText)))
                 .perform(click());

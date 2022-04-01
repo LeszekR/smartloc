@@ -30,11 +30,11 @@ import static org.mockito.Mockito.doNothing;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.Reminders.makeBrotherRemindersName;
+import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.GSM_SIGNAL_LOST;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.NETWORK_LONG_OFF;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.PASSWORD_MISSING;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.PERMISSION_LOC_OFF;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.RODO_DENIED;
-import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.GSM_SIGNAL_LOST;
 import static smartloc.truckphone.info.infoForPhoneUser.view.dialogs.DialogFrag_Problems.brothersId_Problems;
 import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.makeProblemArr;
 import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.waitTime;
@@ -361,8 +361,10 @@ public class Reminders_Test extends InstrTestBaseUiAuto {
         // Here we must close dialog opened before tapping notification, whose purpose was to
         // add Reminders to dialog queue without showing them immediately
         // see: showSomeDialog_addRemindersToDialogQueue() above
-        if (otherDialogOpenedPrior)
+        if (otherDialogOpenedPrior) {
+            uiWaitForTextId(R.string.dialog_button_dont_quit);
             clickEspresso_checkNotShowing_ByTextIds(R.string.dialog_button_dont_quit);
+        }
 
         // ASSERT reminders dialog is showing, and contains required text
         assertTrue(device.wait(uiUntilHasByTextContainsId(textIdWithProblems), waitTime()));

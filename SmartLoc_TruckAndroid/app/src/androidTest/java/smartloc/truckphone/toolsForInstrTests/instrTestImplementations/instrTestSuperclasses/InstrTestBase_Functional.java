@@ -13,10 +13,13 @@ import smartloc.truckphone.toolsForInstrTests.instrTestUtils.SwitchState;
 import static androidx.test.espresso.assertion.ViewAssertions.doesNotExist;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyBoolean;
 import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.ArgumentMatchers.isNull;
 import static org.mockito.ArgumentMatchers.nullable;
+import static org.mockito.Mockito.doNothing;
 import static org.mockito.Mockito.reset;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
@@ -26,6 +29,7 @@ import static smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTrack
 import static smartloc.truckphone.info.infoForServer.EEventReport.TRACKING_OFF;
 import static smartloc.truckphone.info.infoForServer.EEventReport.TRACKING_ON;
 import static smartloc.truckphone.main.controller.main.mainLoop.EMainTask.MAINLOOP_AUTOSTART_TRACKING;
+import static smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils.justBlockAndWait;
 import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.mainThread;
 import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.makeProblemArr;
 
@@ -103,7 +107,7 @@ public class InstrTestBase_Functional extends InstrTestBaseUiAuto {
         );
     }
 
-//    @SuppressWarnings("ConstantConditions")
+    @SuppressWarnings("ConstantConditions")
     protected void with(@NotNull WithState withState) {
         withState.verifyMe();
 
@@ -118,9 +122,6 @@ public class InstrTestBase_Functional extends InstrTestBaseUiAuto {
         locStorage.setTrackingEnabled(withState.trackingOn);
 
         // GPS
-//        if (!withState.gpsOn) {
-//            appStateSpy.makeProblem(EProblem.GPS_OFF);
-
         if (withState.gpsOn)
             uiGpsSwitch(device, mainSpy, SwitchState.ON);
         else
@@ -132,8 +133,7 @@ public class InstrTestBase_Functional extends InstrTestBaseUiAuto {
 //            InstrTestUtils.adbPermissionRevoke(Manifest.permission.ACCESS_FINE_LOCATION);
 
         // APP VISIBILITY
-//        if (!withState.appVisible) doReturn(false).when(appStateSpy).isAppVisible();
-        if (withState.appVisible != uiIsAppVisibleNow()) {
+        if (withState.appVisible != uiIsAppVisible()) {
             if (withState.appVisible)
                 uiLaunchApp();
             else
@@ -168,20 +168,36 @@ public class InstrTestBase_Functional extends InstrTestBaseUiAuto {
         assertEquals(withState.appVisible, appStateSpy.isAppVisible());
 
 
-        // START THE APP
+        // RESET MOCKS AND VARS
         // .....................................................................
-//        mainLoopSpy.startTaskLoop(null);
-//        locTrackerSpy.startTaskLoop(null);
-//
-//        // wait for both loops to start before resetting them
-//        final int delayInstant = (int) config.DELAY_INSTANT_RUN_ONCE;
-//        justBlockAndWait(delayInstant * 2, delayInstant);
-
-        reset(mainLoopSpy, locTrackerSpy, notificationsSpy, dialogsSpy, googleGpsOnDialogSpy);
+        reset(
+                mainLoopSpy, mainLoopEngineSpy, locTrackerSpy, locationManagerSpy,
+                notificationsSpy, dialogsSpy, googleGpsOnDialogSpy);
 
         nLocTrackerStart = nLocTrackerStop = 0;
         nMainLoopTrackAutoActivation_Enable = nMainLoopTrackAutoActivation_Disable = 0;
         nScheduleEventReport_TRACKING_ON = nScheduleEventReport_TRACKING_OFF = 0;
+    }
+
+    protected void startAppLoops(boolean startMainLoop, boolean startLocTracker) {
+        if (startMainLoop)
+            mainLoopSpy.startTaskLoop(null);
+        else {
+            mainLoopSpy.doNothingExceptInTasks();
+            doNothing().when(mainLoopEngineSpy).startLoop(any(), anyInt());
+            doNothing().when(mainLoopEngineSpy).startLoop(isNull(), anyInt());
+        }
+
+        if (startLocTracker)
+            locTrackerSpy.startTaskLoop(null);
+
+        if (startMainLoop || startLocTracker) {
+            // wait for both loops to start before resetting the spies
+            final int delayInstant = (int) config.DELAY_INSTANT_RUN_ONCE;
+            justBlockAndWait(delayInstant * 2, delayInstant);
+
+            reset(mainLoopSpy, mainLoopEngineSpy, locTrackerSpy, locationManagerSpy);
+        }
     }
 
 
@@ -191,26 +207,14 @@ public class InstrTestBase_Functional extends InstrTestBaseUiAuto {
     // =============================================================================================
     protected void clickNotifAskGps() {
         uiClick_Notification(R.string.problem_gps_off_notif_text);
-//        final Intent intent = new Intent(mainSpy, ActvMain.class);
-//        intent.putExtra(String.valueOf(R.id.action_turn_on_gps), R.id.action_turn_on_gps);
-//        ((BaseActivity) visibilityChecker.getActivity()).onNewIntent(intent);
-//        viewWithId(R.id.activity_main).check(isShowing());
     }
 
     protected void clickNotifAskSwitchToGps() {
         uiClick_Notification(R.string.problem_switch_to_gps_notif_text);
-//        final Intent intent = new Intent(mainSpy, ActvMain.class);
-//        intent.putExtra(String.valueOf(R.id.action_switch_to_gps), R.id.action_switch_to_gps);
-//        ((BaseActivity) visibilityChecker.getActivity()).onNewIntent(intent);
-//        viewWithId(R.id.activity_main).check(isShowing());
     }
 
     protected void clickNotifAskTracking() {
         uiClick_Notification(R.string.problem_tracking_off_notif_text);
-//        final Intent intent = new Intent(mainSpy, ActvMain.class);
-//        intent.putExtra(String.valueOf(R.id.action_turn_on_tracking), R.id.action_turn_on_tracking);
-//        ((BaseActivity) visibilityChecker.getActivity()).onNewIntent(intent);
-//        viewWithId(R.id.activity_main).check(isShowing());
     }
 
 
@@ -224,13 +228,10 @@ public class InstrTestBase_Functional extends InstrTestBaseUiAuto {
     // GoogleGpsOn dialog
     protected void clickGoogleGpsOn_TurnOn() {
         uiClick_byTextContains(true, true, "Ok", "OK");
-//        clickEspresso_Text("Ok", "OK");
     }
 
     protected void clickGoogleGpsOn_Cancel() {
         uiClick_byTextContains(true, true, "thanks", "THANKS");
-//        assertGoogleGpsOnDialog_Showing();
-//        clickEspresso_Text("thanks", "THANKS");
     }
 
 
@@ -301,22 +302,30 @@ public class InstrTestBase_Functional extends InstrTestBaseUiAuto {
 
 
         // DIALOGS
-        verify(googleGpsOnDialogSpy, times(assertDialogs.googleGpsOn_GeneralIfTracking_ShownTimes)).googleAskGpsOn(
-                eq(R.string.dialog_enable_tracking_general), anyInt(), eq(DIALOG_IF_TRACKING_ON_BUT_HAS_PROBLEMS));
+        verify(googleGpsOnDialogSpy, times(assertDialogs.googleGpsOn_TrackingOnButHasProblems_ShownTimes)).googleAskGpsOn(
+                eq(R.string.dialog_enable_tracking_general),
+                anyInt(),
+                eq(DIALOG_IF_TRACKING_ON_BUT_HAS_PROBLEMS));
         verify(googleGpsOnDialogSpy, times(assertDialogs.googleGpsOn_General_ShownTimes)).googleAskGpsOn(
-                eq(R.string.dialog_enable_tracking_general), anyInt(), eq(DIALOG_IF_HAS_PROBLEMS));
+                eq(R.string.dialog_enable_tracking_general),
+                anyInt(),
+                eq(DIALOG_IF_HAS_PROBLEMS));
         verify(googleGpsOnDialogSpy, times(assertDialogs.googleGpsOn_FixOther_ShownTimes)).googleAskGpsOn(
-                eq(R.string.dialog_enable_tracking_fix_other_problems), anyInt(), eq(DIALOG_IF_HAS_PROBLEMS));
+                eq(R.string.dialog_enable_tracking_fix_other_problems),
+                anyInt(),
+                eq(DIALOG_IF_HAS_PROBLEMS));
         verify(googleGpsOnDialogSpy, times(assertDialogs.googleGpsOn_LaterExceptTracking_ShownTimes)).googleAskGpsOn(
-                eq(R.string.dialog_enable_tracking_later), anyInt(), eq(DIALOG_IF_HAS_PROBLEMS_EXCEPT_TRACKING_OFF));
+                eq(R.string.dialog_enable_tracking_later),
+                anyInt(),
+                eq(DIALOG_IF_HAS_PROBLEMS_EXCEPT_TRACKING_OFF));
 
-        verify(dialogsSpy, times(assertDialogs.askFixTrackingGeneral_ShownTimes))
+        verify(dialogsSpy, times(assertDialogs.dialog_AskFixTrackingGeneral_ShownTimes))
                 .askEnableTracking(anyBoolean(), eq(R.string.dialog_enable_tracking_general), anyInt());
-        verify(dialogsSpy, times(assertDialogs.askFixTrackingDuringOrder_ShownTimes))
+        verify(dialogsSpy, times(assertDialogs.dialog_AskFixTrackingDuringOrder_ShownTimes))
                 .askEnableTracking(anyBoolean(), eq(R.string.dialog_enable_tracking_during_order), anyInt());
-        verify(dialogsSpy, times(assertDialogs.askFixTrackingFixOtherProblems_ShownTimes))
+        verify(dialogsSpy, times(assertDialogs.dialog_AskFixTrackingFixOtherProblems_ShownTimes))
                 .askEnableTracking(anyBoolean(), eq(R.string.dialog_enable_tracking_fix_other_problems), anyInt());
-        verify(dialogsSpy, times(assertDialogs.askFixTrackingLater_ShownTimes))
+        verify(dialogsSpy, times(assertDialogs.dialog_AskFixTrackingLater_ShownTimes))
                 .askEnableTracking(anyBoolean(), eq(R.string.dialog_enable_tracking_later), anyInt());
 
         verify(dialogsSpy, times(assertDialogs.locTrackerStart_ShownTimes)).dlgLocTrackerStart();
@@ -375,28 +384,28 @@ public class InstrTestBase_Functional extends InstrTestBaseUiAuto {
     @Builder
     public static class AssertDialogs {
         @Builder.Default final Integer googleGpsOn_General_ShownTimes = null;
-        @Builder.Default final Integer googleGpsOn_GeneralIfTracking_ShownTimes = null;
+        @Builder.Default final Integer googleGpsOn_TrackingOnButHasProblems_ShownTimes = null;
         @Builder.Default final Integer googleGpsOn_FixOther_ShownTimes = null;
         @Builder.Default final Integer googleGpsOn_LaterExceptTracking_ShownTimes = null;
         @Builder.Default final Integer locTrackerStart_ShownTimes = null;
         @Builder.Default final Integer locTrackerStop_ShownTimes = null;
-        @Builder.Default final Integer askFixTrackingGeneral_ShownTimes = null;
-        @Builder.Default final Integer askFixTrackingDuringOrder_ShownTimes = null;
-        @Builder.Default final Integer askFixTrackingLater_ShownTimes = null;
-        @Builder.Default final Integer askFixTrackingFixOtherProblems_ShownTimes = null;
+        @Builder.Default final Integer dialog_AskFixTrackingGeneral_ShownTimes = null;
+        @Builder.Default final Integer dialog_AskFixTrackingDuringOrder_ShownTimes = null;
+        @Builder.Default final Integer dialog_AskFixTrackingLater_ShownTimes = null;
+        @Builder.Default final Integer dialog_AskFixTrackingFixOtherProblems_ShownTimes = null;
         @Builder.Default final Integer reminders_ShownTimes = null;
 
         public void verifyMe() {
             assert googleGpsOn_General_ShownTimes != null;
-            assert googleGpsOn_GeneralIfTracking_ShownTimes != null;
+            assert googleGpsOn_TrackingOnButHasProblems_ShownTimes != null;
             assert googleGpsOn_FixOther_ShownTimes != null;
             assert googleGpsOn_LaterExceptTracking_ShownTimes != null;
             assert locTrackerStart_ShownTimes != null;
             assert locTrackerStop_ShownTimes != null;
-            assert askFixTrackingGeneral_ShownTimes != null;
-            assert askFixTrackingDuringOrder_ShownTimes != null;
-            assert askFixTrackingLater_ShownTimes != null;
-            assert askFixTrackingFixOtherProblems_ShownTimes != null;
+            assert dialog_AskFixTrackingGeneral_ShownTimes != null;
+            assert dialog_AskFixTrackingDuringOrder_ShownTimes != null;
+            assert dialog_AskFixTrackingLater_ShownTimes != null;
+            assert dialog_AskFixTrackingFixOtherProblems_ShownTimes != null;
             assert reminders_ShownTimes != null;
         }
     }

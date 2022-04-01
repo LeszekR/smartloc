@@ -5,8 +5,10 @@ import org.junit.Test;
 import smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils;
 import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestSuperclasses.InstrTestBase_Functional;
 
+import static org.mockito.Mockito.reset;
 import static smartloc.truckphone.test_helpers.waiting_counters.EWaiter.GoogleGps_CLICKED;
 import static smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils.joinWaitingThread;
+import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.waitTime;
 
 public class LocActivator_NotifAskGps_Test extends InstrTestBase_Functional {
 
@@ -51,11 +53,16 @@ public class LocActivator_NotifAskGps_Test extends InstrTestBase_Functional {
                         .build()
         );
 
+        // - app running,
+        // - notification ask GPS showing
+        startAppLoops(false, true);
+        notificationsSpy.showAskGps();
+        reset(notificationsSpy);
+
+
         // WHEN
         // ...........................................................
         clickNotifAskGps();
-
-        // ... here click the dialogs / buttons as they show
 
 
         // THEN
@@ -63,23 +70,23 @@ public class LocActivator_NotifAskGps_Test extends InstrTestBase_Functional {
         assertUiCalls(
                 AssertNotifications.builder()
                         .notifAskGps_ShownTimes(0)
-                        .notifAskGps_CancelledTimes(0)
+                        .notifAskGps_CancelledTimes(1)
                         .notifSwitchToGps_ShownTimes(0)
-                        .notifSwitchToGps_CancelledTimes(0)
+                        .notifSwitchToGps_CancelledTimes(1)
                         .notifAskTracking_ShownTimes(0)
-                        .notifAskTracking_CancelledTimes(0)
+                        .notifAskTracking_CancelledTimes(1)
                         .build(),
                 AssertDialogs.builder()
                         .googleGpsOn_General_ShownTimes(0)
-                        .googleGpsOn_GeneralIfTracking_ShownTimes(0)
+                        .googleGpsOn_TrackingOnButHasProblems_ShownTimes(0)
                         .googleGpsOn_FixOther_ShownTimes(0)
                         .googleGpsOn_LaterExceptTracking_ShownTimes(0)
                         .locTrackerStart_ShownTimes(0)
                         .locTrackerStop_ShownTimes(0)
-                        .askFixTrackingGeneral_ShownTimes(0)
-                        .askFixTrackingDuringOrder_ShownTimes(0)
-                        .askFixTrackingFixOtherProblems_ShownTimes(0)
-                        .askFixTrackingLater_ShownTimes(0)
+                        .dialog_AskFixTrackingGeneral_ShownTimes(0)
+                        .dialog_AskFixTrackingDuringOrder_ShownTimes(0)
+                        .dialog_AskFixTrackingFixOtherProblems_ShownTimes(0)
+                        .dialog_AskFixTrackingLater_ShownTimes(0)
                         .reminders_ShownTimes(0)
                         .build()
         );
@@ -150,15 +157,16 @@ public class LocActivator_NotifAskGps_Test extends InstrTestBase_Functional {
                         .locAvailableOtherwise(true)
                         .build()
         );
+        notificationsSpy.showAskGps();
+        reset(notificationsSpy);
 
 
         // WHEN
         // ...........................................................
         clickNotifAskGps();
 
-        // ... here click the dialogs / buttons as they show
         waitingThread = WaitingUtils.lockAndStartWaiting(TAG, "GoogleGps_OK_CLICK",
-                0, 2000, 100, true,
+                0, waitTime() * 2, 100, true,
                 GoogleGps_CLICKED);
         clickGoogleGpsOn_TurnOn();
         joinWaitingThread(waitingThread);
@@ -178,15 +186,15 @@ public class LocActivator_NotifAskGps_Test extends InstrTestBase_Functional {
                         .build(),
                 AssertDialogs.builder()
                         .googleGpsOn_General_ShownTimes(1)
-                        .googleGpsOn_GeneralIfTracking_ShownTimes(0)
+                        .googleGpsOn_TrackingOnButHasProblems_ShownTimes(0)
                         .googleGpsOn_FixOther_ShownTimes(0)
                         .googleGpsOn_LaterExceptTracking_ShownTimes(0)
                         .locTrackerStart_ShownTimes(0)
                         .locTrackerStop_ShownTimes(0)
-                        .askFixTrackingGeneral_ShownTimes(0)
-                        .askFixTrackingDuringOrder_ShownTimes(0)
-                        .askFixTrackingFixOtherProblems_ShownTimes(0)
-                        .askFixTrackingLater_ShownTimes(0)
+                        .dialog_AskFixTrackingGeneral_ShownTimes(0)
+                        .dialog_AskFixTrackingDuringOrder_ShownTimes(0)
+                        .dialog_AskFixTrackingFixOtherProblems_ShownTimes(0)
+                        .dialog_AskFixTrackingLater_ShownTimes(0)
                         .reminders_ShownTimes(0)
                         .build()
         );

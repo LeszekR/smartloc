@@ -1099,15 +1099,16 @@ public class LocTracker_ScheduleWaitingPackets_Test extends InstrTestBase_LocTra
         // engine           --X--\--\----------------
         // savePositions    -------------------------
         // releasePackets   --0--------------\-------
-        //                  --1-------2-------------3
+        //                  --1-------A-------------B
 
-        final int timeoutReleasePackets =  intervalReleasePackTimeout * nRepsReleaseOnTimeout;
-//        final int timeoutReleasePackets = (int) (config.TIMEOUT_RELEASE_LOCATION_PACKETS_ON_TIMEOUT);
+        final int timeoutReleasePackets = intervalReleasePackTimeout * nRepsReleaseOnTimeout;
         timeoutMs_A =
-                /* 1 */ (timeRestartLocManager + delayInstant + timeRunTasks + timeRestartLocManager) * 2
-                /* 2 */ + intervalReleasePack * 2 + intervalReleasePack / 3;
-        timeoutMs_B = timeoutMs_A
-                /* 3 */ + timeoutReleasePackets - (intervalReleasePack * 2 + intervalReleasePack / 3) + intervalReleasePack * 3;
+                /* 1 */ timeRestartLocManager + delayInstantLocManager + timeRunTasks + timeRestartLocManager
+                /* 2 */ + (intervalReleasePack + timeRunTasks) * 2 + intervalReleasePack / 3;
+        timeoutMs_B =
+                /* 3 */ + timeoutReleasePackets + intervalReleasePack * 3;
+
+        nRelease = 3;  // first release after delayInstantLocManager, then 2 after two intervalReleasePack
 
         mainLoopSpy.doNothingExceptInTasks(MAINLOOP_RELEASE_LOCATION_PACKETS_ON_TIMEOUT);
         locTrackerSpy.getTasks().remove(taskLocSavePositions);
@@ -1161,7 +1162,6 @@ public class LocTracker_ScheduleWaitingPackets_Test extends InstrTestBase_LocTra
         assertTrue(taskLocReleasePackets.isActive());
         assertTrue(taskMainReleaseOnTimeout.isActive());
         // .......
-        nRelease = 2;
         verify(locTrackerSpy, times(nRelease)).releaseWaitingPacketsTaskCallback();
         verify(locTrackerSpy, never()).releaseWaitingPacketsNow();
         // .......
