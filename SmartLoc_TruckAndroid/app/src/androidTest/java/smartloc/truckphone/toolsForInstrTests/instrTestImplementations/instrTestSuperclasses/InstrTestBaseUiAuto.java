@@ -18,7 +18,6 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Objects;
 
-import androidx.test.core.app.ApplicationProvider;
 import androidx.test.filters.SdkSuppress;
 import androidx.test.uiautomator.By;
 import androidx.test.uiautomator.BySelector;
@@ -63,7 +62,8 @@ public class InstrTestBaseUiAuto extends InstrTestBase {
     @Before
     public void setUp() {
         super.setUp();
-        context = ApplicationProvider.getApplicationContext();
+//        context = ApplicationProvider.getApplicationContext();
+        context = mainSpy;
 
         cancelAllNotifications();
         WaitingLock.activate();
@@ -85,11 +85,12 @@ public class InstrTestBaseUiAuto extends InstrTestBase {
      */
     // =============================================================================================
     protected void uiLaunchApp() {
-        final String launcherPackage = device.getLauncherPackageName();
+//        final String launcherPackage = device.getLauncherPackageName();
 
         Intent intent = Objects
                 .requireNonNull(context.getPackageManager().getLaunchIntentForPackage(PACKAGE_NAME))
                 .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK);
+
         context.startActivity(intent);
 
         uiWaitForApp();
@@ -100,12 +101,17 @@ public class InstrTestBaseUiAuto extends InstrTestBase {
     }
 
     protected boolean uiIsAppVisible() {
+        waitingThread_A = WaitingUtils.justStartWaitingWithTask(
+                waitTime() * 3,
+                200,
+                () ->  device.wait(
+                        Until.hasObject(By.pkg(PACKAGE_NAME).depth(0)),
+                        waitTime()));
+        WaitingUtils.joinWaitingThread(waitingThread_A);
+
         return device.wait(
                 Until.hasObject(By.pkg(PACKAGE_NAME).depth(0)),
                 waitTime());
-//        return device.wait(
-//                Until.hasObject(By.text(stringRes(R.string.button_main_current_order))),
-//                waitMs);
     }
 
     protected void uiGoToBackground_AndBackToTop() {
@@ -187,7 +193,7 @@ public class InstrTestBaseUiAuto extends InstrTestBase {
 
     public void uiGpsSwitch(@NotNull UiDevice device, @NotNull Main main, SwitchState switchState) {
         final boolean waitForAppVisible = appStateSpy.isAppVisible();
-        
+
         boolean isOn = ((LocationManager) main.getSystemService(Context.LOCATION_SERVICE)).isProviderEnabled(LocationManager.GPS_PROVIDER);
         if (isOn == switchState.equals(ON))
             return;
@@ -352,7 +358,7 @@ public class InstrTestBaseUiAuto extends InstrTestBase {
     }
 
     protected void uiWaitForTextContains(@NotNull String text) {
-        assertTrue( device.wait(Until.hasObject(By.textContains(text)), waitTime()));
+        assertTrue(device.wait(Until.hasObject(By.textContains(text)), waitTime()));
     }
 
     private boolean uiWaitForTextsContained(@NotNull String... buttonTexts) {

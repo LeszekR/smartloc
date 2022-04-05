@@ -282,6 +282,8 @@ public class LocTracker_ScheduleWaitingPackets_Test extends InstrTestBase_LocTra
     @Test  // READY
     public void lt22_with_trackingOn_locatingNotAvailable_noLastLocation__doesntRelease_startsWaitingForProblemsFix() {
 
+        mainLoopSpy.doNothingExceptInTasks(EMainTask.MAINLOOP_RELEASE_PACKETS_ON_RESTORED_LOCATION);
+
         // WITH
         // - tracking ON
         // - locating is NOT available
@@ -308,6 +310,8 @@ public class LocTracker_ScheduleWaitingPackets_Test extends InstrTestBase_LocTra
         schedulerPositionedSpy.scheduleConfirmMessageViewed(2);
         schedulerPositionedSpy.scheduleEventReportId(EEventReport.MESSAGE_RECEIVED, 2);
         // ........
+        verify(locTrackerSpy, never()).releaseWaitingPacketsNow();
+        verify(locTrackerSpy, never()).releaseWaitingPacketsTaskCallback();
         int nPackets = 6;
         assertEquals(nPackets, locStorage.getPacketsWaitingForPosition().size());
 

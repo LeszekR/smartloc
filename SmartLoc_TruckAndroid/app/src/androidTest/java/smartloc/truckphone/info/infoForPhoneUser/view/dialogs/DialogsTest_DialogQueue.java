@@ -386,7 +386,7 @@ public class DialogsTest_DialogQueue extends InstrTestBaseEspresso {
     // =============================================================================================
     @Test
     public void whenMultiThreadsScheduleDialogs_atTheSameMoment__allDialogsAreShown() {
-        long timeStart = System.currentTimeMillis() + 100;
+        long timeStart = System.currentTimeMillis() + 300;
         long offset = 0;
 
         showDialogOnTime(timeStart + offset, () -> dialogsSpy.dlgCantCopyFromUnreadOrd(), "dlgCantCopyFromUnreadOrd");

@@ -45,8 +45,7 @@ public class InstrTestUtils {
 
     public static final String PACKAGE_NAME = "smartloc.truckphone";
     public static final String APP_NAME = "SmartLoc";
-    public static final int LAUNCH_TIMEOUT = 2000;
-    public static final String PREFERENCES_NAME = "smartloc.truckphone.storage.test";
+    public static final int LAUNCH_TIMEOUT = 3000;
 
 
     public static void disableAnimationsOnEmulator() {
@@ -74,7 +73,7 @@ public class InstrTestUtils {
     }
 
     public static int waitTime() {
-        return (Util.isEmulator() ? 4 : 1) * LAUNCH_TIMEOUT;
+        return (Util.isEmulator() ? 5 : 1) * LAUNCH_TIMEOUT;
     }
 
     public static ProblemArr makeProblemArr(@Nullable EProblem... problems) {

@@ -117,17 +117,18 @@ public class Util {
 
 
     public void openPhoneSettings(EPhoneSettings settings) {
-        Intent intent = new Intent().addFlags(
-                Intent.FLAG_ACTIVITY_NEW_TASK |
+        Intent intent = new Intent();
+
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK |
                         Intent.FLAG_ACTIVITY_NO_HISTORY |
                         Intent.FLAG_ACTIVITY_EXCLUDE_FROM_RECENTS);
+
         intent.addCategory(Intent.CATEGORY_DEFAULT);
 
         switch (settings) {
             case NOTIFICATIONS:
             case PERMISSIONS:
                 intent.setAction(Settings.ACTION_APPLICATION_DETAILS_SETTINGS);
-//                intent.setData(Uri.parse("package:" + main.getPackageName()));
                 intent.setData(Uri.fromParts("package", main.getPackageName(), null));
                 break;
             case LOCATION:

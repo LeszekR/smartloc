@@ -11,6 +11,7 @@ public enum EProdException implements IException {
     TRACKING_TOO_FAST("To short tracking interval - LocationManager fastest interval is 1 second"),
 
     UNIMPLEMENTED_METHOD("This method has not been implemented"),
+    WAITING_THREAD_TASK_NULL("WaitingThread task callable must not be null"),
     SWITCH_MISSING_CASE("Switch case missing"),
 
     DIALOG_NON_INJECTABLE("This dialog does not need dependency injection"),

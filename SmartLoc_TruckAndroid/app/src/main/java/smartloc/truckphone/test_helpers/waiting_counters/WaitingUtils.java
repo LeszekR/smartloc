@@ -2,8 +2,12 @@ package smartloc.truckphone.test_helpers.waiting_counters;
 
 import org.jetbrains.annotations.NotNull;
 
+import java.util.concurrent.Callable;
+
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import smartloc.truckphone.exceptions.EProdException;
+import smartloc.truckphone.exceptions.MException;
 import smartloc.truckphone.testTools.MyLog;
 
 import static smartloc.truckphone.test_helpers.TestUtils.getTimeMs;
@@ -93,11 +97,17 @@ public class WaitingUtils {
     }
 
     public static WaitingThread justStartWaiting(int timeoutMs, int intervalMs) {
-        return justStartWaiting(timeoutMs, intervalMs, null);
+        WaitingThread waitingThread = getWaitingThread(timeoutMs, intervalMs, null);
+        waitingThread.start();
+        return waitingThread;
     }
 
-    public static WaitingThread justStartWaiting(int timeoutMs, int intervalMs, @Nullable Runnable runAtTheEnd) {
-        return justStartWaiting(timeoutMs, Integer.valueOf(intervalMs), null);
+    public static WaitingThread justStartWaitingWithTask(int timeoutMs,
+                                                         int intervalMs,
+                                                         @NotNull Callable<Boolean> checkTask) {
+        WaitingThread waitingThread = getWaitingThreadWithTask(timeoutMs, intervalMs, checkTask);
+        waitingThread.start();
+        return waitingThread;
     }
 
     private static WaitingThread justStartWaiting(int timeoutMs, @Nullable Integer intervalMs, @Nullable Runnable runAtTheEnd) {
@@ -134,5 +144,27 @@ public class WaitingUtils {
         if (runAtTheEnd != null)
             waitingThread.setRunAtTheEnd(runAtTheEnd);
         return waitingThread;
+    }
+
+    @NotNull
+    public static WaitingThread getWaitingThreadWithTask(int timeoutMs,
+                                                         @NotNull Integer intervalMs,
+                                                         @NotNull Callable<Boolean> checkTask) {
+        return new WaitingThread(0, timeoutMs, intervalMs) {
+            public boolean task() {
+                try {
+                    return checkTask.call();
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
+                throw MException.get(EProdException.WAITING_THREAD_TASK_NULL, TAG);
+            }
+        };
+    }
+
+    @NotNull
+    public static WaitingThread getWaitingThreadWithTask(int timeoutMs,
+                                                         @NotNull Callable<Boolean> checkTask) {
+        return getWaitingThreadWithTask(timeoutMs, 100, checkTask);
     }
 }
