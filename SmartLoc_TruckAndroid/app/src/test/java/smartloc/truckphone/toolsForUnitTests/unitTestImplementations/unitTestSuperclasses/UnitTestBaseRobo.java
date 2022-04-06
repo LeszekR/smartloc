@@ -2,6 +2,7 @@ package smartloc.truckphone.toolsForUnitTests.unitTestImplementations.unitTestSu
 
 import org.junit.Before;
 import org.junit.FixMethodOrder;
+import org.junit.Ignore;
 import org.junit.runner.RunWith;
 import org.junit.runners.MethodSorters;
 import org.robolectric.RobolectricTestRunner;
@@ -20,6 +21,7 @@ import smartloc.truckphone.toolsForUnitTests.unitTestImplementations.unitTestOve
 import static android.content.Context.MODE_PRIVATE;
 import static org.mockito.Mockito.reset;
 
+@Ignore("base class for others to inherit and run tests, ignore here to stop showing red during tests")
 @RunWith(RobolectricTestRunner.class)
 @FixMethodOrder(MethodSorters.NAME_ASCENDING)
 @Config (application = UnitTestMain.class)   // http://robolectric.org/configuring/
@@ -69,4 +71,10 @@ public class UnitTestBaseRobo {
         appStateSpy.killProblemsAll();
         appGraph.debugSettings().doDebugInit();
     }
+//
+//    @Ignore ("base class for others to inherit and run tests, ignore here to stop showing red during tests")
+//    @Test
+//    public void noTest() {
+//        // only for Android Studio to stop showing it red while running all unit tests
+//    }
 }

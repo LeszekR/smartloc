@@ -30,7 +30,7 @@ public class OpenSettings_Test extends InstrTestBaseUiAuto_AppLaunched {
         util = appGraph.util();
     }
 
-    @Test
+    @Test  // FIXED on Android version 24 06-04-2022
     public void wifiSettingsTest() {
         util.openPhoneSettings(EPhoneSettings.WIFI);
         device.wait(Until.hasObject(By.clazz("android.widget.Switch")), waitTime());

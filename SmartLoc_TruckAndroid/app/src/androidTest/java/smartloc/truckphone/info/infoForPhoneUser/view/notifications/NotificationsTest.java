@@ -90,7 +90,7 @@ public class NotificationsTest extends InstrTestBaseUiAuto {
                 R.string.dialog_reminders_with_problems);
     }
 
-    @Test
+    @Test  // FIXME 0: fix test on Android version 24
     public void showNewMessage() {
         uiCheckTapNotification(
                 () -> notifications.showNewMessage(),
@@ -98,7 +98,7 @@ public class NotificationsTest extends InstrTestBaseUiAuto {
                 R.string.activity_messages_title);
     }
 
-    @Test
+    @Test  // FIXME 0: fix test on Android version 24
     public void showNewOrder() {
         uiCheckTapNotification(
                 () -> notifications.showNewOrder(),
@@ -121,7 +121,7 @@ public class NotificationsTest extends InstrTestBaseUiAuto {
                 R.string.dialog_tracking_start_label_start_later);
     }
 
-    @Test  // FIXED: 22-03-29
+    @Test   // FIXME 0: fix test on Android version 24
     public void showAskGps() {
         // CASE: only GPS is off
         appStateSpy.makeProblem(GPS_OFF);
@@ -143,7 +143,7 @@ public class NotificationsTest extends InstrTestBaseUiAuto {
                 "thanks", "THANKS");
     }
 
-    @Test  // FIXED: 22-04-01
+    @Test  // FIXME 0: fix test on Android version 24
     public void showAskSwitchToGps() {
         realToggleGps(false);
 
@@ -154,7 +154,7 @@ public class NotificationsTest extends InstrTestBaseUiAuto {
     }
 
     @SuppressWarnings("ConstantConditions")
-    @Test  // FIXED: 22-03-29
+    @Test  // FIXME 0: fix test on Android version 24
     public void showTapMultipleNotifications() {
 
         notifications.showAskTracking();

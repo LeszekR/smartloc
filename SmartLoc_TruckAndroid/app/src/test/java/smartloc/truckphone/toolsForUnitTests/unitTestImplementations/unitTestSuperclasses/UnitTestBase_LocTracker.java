@@ -3,7 +3,9 @@ package smartloc.truckphone.toolsForUnitTests.unitTestImplementations.unitTestSu
 import org.junit.After;
 import org.junit.Before;
 import org.junit.FixMethodOrder;
+import org.junit.Ignore;
 import org.junit.Rule;
+import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.junit.runners.MethodSorters;
 import org.mockito.Mock;
@@ -32,6 +34,7 @@ import smartloc.truckphone.toolsForUnitTests.unitTestImplementations.unitTestOve
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.spy;
 
+@Ignore("base class for others to inherit and run tests, ignore here to stop showing red during tests")
 @RunWith(RobolectricTestRunner.class)
 @FixMethodOrder(MethodSorters.NAME_ASCENDING)
 public class UnitTestBase_LocTracker {
@@ -87,5 +90,11 @@ public class UnitTestBase_LocTracker {
     public void tearDown() {
         LocStorage = null;
         locTrackerSpy = null;
+    }
+
+    @Ignore("base class for others to inherit and run tests, ignore here to stop showing red during tests")
+    @Test
+    public void noTest() {
+        // only for Android Studio to stop showing it red while running all unit tests
     }
 }

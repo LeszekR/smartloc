@@ -3,6 +3,7 @@ package smartloc.truckphone.globals.utils;
 import android.app.Activity;
 import android.content.ClipData;
 import android.content.ClipboardManager;
+import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.content.res.Configuration;
@@ -120,8 +121,8 @@ public class Util {
         Intent intent = new Intent();
 
         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK |
-                        Intent.FLAG_ACTIVITY_NO_HISTORY |
-                        Intent.FLAG_ACTIVITY_EXCLUDE_FROM_RECENTS);
+                Intent.FLAG_ACTIVITY_NO_HISTORY |
+                Intent.FLAG_ACTIVITY_EXCLUDE_FROM_RECENTS);
 
         intent.addCategory(Intent.CATEGORY_DEFAULT);
 
@@ -141,12 +142,26 @@ public class Util {
                 intent.setAction(Settings.ACTION_DATA_ROAMING_SETTINGS);
                 break;
             case WIFI:
-                intent.setAction(Settings.ACTION_WIFI_SETTINGS);
+                if (Build.VERSION.SDK_INT == 24) {
+                    intent.addCategory(Intent.CATEGORY_LAUNCHER);
+                    final ComponentName cn = new ComponentName("com.android.settings", "com.android.settings.wifi.WifiSettings");
+                    intent.setComponent(cn);
+                } else
+                    intent.setAction(Settings.ACTION_WIFI_SETTINGS);
                 break;
             default:
                 throw MException.get(EProdException.UNKNOWN_PERMISSION_REQUIREMENT, TAG);
         }
 
+        main.startActivity(intent);
+    }
+
+    private void opeWifiVer24() {
+        final Intent intent = new Intent(Intent.ACTION_MAIN, null);
+        intent.addCategory(Intent.CATEGORY_LAUNCHER);
+        final ComponentName cn = new ComponentName("com.android.settings", "com.android.settings.wifi.WifiSettings");
+        intent.setComponent(cn);
+        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         main.startActivity(intent);
     }
 }

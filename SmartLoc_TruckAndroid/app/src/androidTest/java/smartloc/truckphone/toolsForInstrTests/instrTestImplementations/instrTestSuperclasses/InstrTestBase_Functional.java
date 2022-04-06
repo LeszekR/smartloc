@@ -133,7 +133,11 @@ public class InstrTestBase_Functional extends InstrTestBaseUiAuto {
 //            InstrTestUtils.adbPermissionRevoke(Manifest.permission.ACCESS_FINE_LOCATION);
 
         // APP VISIBILITY
-        if (withState.appVisible != uiIsAppVisible()) {
+        // I know, I know - I'm using app class here to prep app state - but using UiAutomator.wait
+        // either fails on some OS versions (too short wait time) or makes the following line take
+        // ages to complete. So - consciously did it, and commented out UiAutomator wait:
+//        if (withState.appVisible != uiIsAppVisible()) {
+        if (withState.appVisible != appStateSpy.isAppVisible()) {
             if (withState.appVisible)
                 uiLaunchApp();
             else

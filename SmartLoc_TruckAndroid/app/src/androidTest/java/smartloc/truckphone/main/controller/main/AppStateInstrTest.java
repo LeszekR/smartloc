@@ -13,7 +13,7 @@ import static org.junit.Assert.assertTrue;
 
 public class AppStateInstrTest extends InstrTestBaseUiAuto_AppLaunched {
 
-    @Test
+    @Test  // FIXME 0: fix test on Android version 24
     public void gpsOnTest() {
         ((InstrTestLocationManager) appGraph.locationManager()).useRealLocationManager(mainSpy);
         uiGpsSwitch(SwitchState.ON);
@@ -29,7 +29,7 @@ public class AppStateInstrTest extends InstrTestBaseUiAuto_AppLaunched {
     }
 
     // =============================================================================================
-    @Test
+    @Test  // FIXME 0: fix test on Android version 24
     public void wifiOffTest() {
         uiWifiSwitch(SwitchState.OFF);
         assertFalse(appStateSpy.isWifiOn());

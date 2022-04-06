@@ -315,7 +315,7 @@ public class LocTracker_ReleaseWaitingPackets_Test extends InstrTestBase_LocTrac
     /**
      * RELEASING PACKETS ON LOCTRACKER STOP
      */
-    @Test  // READY
+    @Test  // FIXED on Android version 24 06-04-2022
     public void lt48_with_trackingOn_hasLastLocation__whenStop__releases_immediately_withLastLocation() {
 
         // MainLoop engine  --X--\--\-Y--------
@@ -393,7 +393,7 @@ public class LocTracker_ReleaseWaitingPackets_Test extends InstrTestBase_LocTrac
 
 
         // WHEN LocTracker stop()
-        locTrackerSpy.stop();
+        locActivatorSpy.disableTracking();
 
 
         // THEN
@@ -542,7 +542,7 @@ public class LocTracker_ReleaseWaitingPackets_Test extends InstrTestBase_LocTrac
     /**
      * RELEASING PACKETS SOON AFTER APP KILL AND RESTORE
      */
-    @Test  // READY 2022-01-13 17:20
+    @Test   // FIXME 0: fix test on Android version 24
     public void lt52_with_appKilled_trackingOff__whenLocTrackerCreated__releases_immediately_withNullLocation() {
 
         // ...........................................................

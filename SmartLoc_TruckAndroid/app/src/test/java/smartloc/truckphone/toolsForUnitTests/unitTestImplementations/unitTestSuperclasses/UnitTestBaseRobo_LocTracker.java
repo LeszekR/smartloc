@@ -1,6 +1,7 @@
 package smartloc.truckphone.toolsForUnitTests.unitTestImplementations.unitTestSuperclasses;
 
 import org.junit.Before;
+import org.junit.Ignore;
 
 import smartloc.truckphone.features.tracking.controller.ELocTask;
 import smartloc.truckphone.features.tracking.controller.locReceiver.LocReceiverGps;
@@ -17,6 +18,7 @@ import smartloc.truckphone.toolsForUnitTests.unitTestImplementations.unitTestOve
 import static smartloc.truckphone.toolsForUnitTests.unitTestUtils.UnitTestUtils.prepTask;
 import static smartloc.truckphone.toolsForUnitTests.unitTestUtils.UnitTestUtils.roboGrantPermissionsAll;
 
+@Ignore("base class for others to inherit and run tests, ignore here to stop showing red during tests")
 public class UnitTestBaseRobo_LocTracker extends UnitTestBaseRobo {
 
     /** LEGEND */

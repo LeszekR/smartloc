@@ -3,6 +3,7 @@ package smartloc.truckphone.toolsForUnitTests.unitTestImplementations.unitTestSu
 import org.junit.After;
 import org.junit.Before;
 import org.junit.FixMethodOrder;
+import org.junit.Ignore;
 import org.junit.Rule;
 import org.junit.runner.RunWith;
 import org.junit.runners.MethodSorters;
@@ -31,6 +32,7 @@ import smartloc.truckphone.toolsForUnitTests.unitTestImplementations.unitTestOve
 import static org.mockito.Mockito.spy;
 import static smartloc.truckphone.toolsForUnitTests.unitTestUtils.UnitTestUtils.prepTask;
 
+@Ignore("base class for others to inherit and run tests, ignore here to stop showing red during tests")
 @RunWith(RobolectricTestRunner.class)
 @FixMethodOrder(MethodSorters.NAME_ASCENDING)
 public class UnitTestBase_TaskRunner {
