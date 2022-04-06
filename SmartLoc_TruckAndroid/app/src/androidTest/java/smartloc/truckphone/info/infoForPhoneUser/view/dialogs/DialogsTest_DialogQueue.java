@@ -64,7 +64,7 @@ public class DialogsTest_DialogQueue extends InstrTestBaseEspresso {
 
     // MULTIPLE DIALOGS
     // =============================================================================================
-    @Test
+    @Test   // FIXME 0: fix test on Android version 30
     public void withOneDialogScheduled__whenScheduleAnother_itShows_immediatelyAfterFirst() {
 
         // SCHEDULED AT QUEUE FRONT
@@ -72,12 +72,12 @@ public class DialogsTest_DialogQueue extends InstrTestBaseEspresso {
         dialogsSpy.infoZeroCurrOrders();
         dialogsSpy.dlgAskDoExit();
 
-        viewWithTextId(R.string.dialog_info_zero_curr_orders).check(isShowing());
-        viewWithTextId(R.string.dialog_button_ok).perform(click());
+        dialogViewWithTextId(R.string.dialog_info_zero_curr_orders).check(isShowing());
+        dialogViewWithTextId(R.string.dialog_button_ok).perform(click());
 
-        viewWithTextId(R.string.dialog_quit).check(isShowing());
-        viewWithTextId(R.string.dialog_button_dont_quit).perform(click());
-        viewWithTextId(R.string.dialog_quit).check(doesNotExist());
+        dialogViewWithTextId(R.string.dialog_quit).check(isShowing());
+        dialogViewWithTextId(R.string.dialog_button_dont_quit).perform(click());
+        dialogViewWithTextId(R.string.dialog_quit).check(doesNotExist());
 
 
         // SCHEDULED AT QUEUE END
@@ -85,10 +85,10 @@ public class DialogsTest_DialogQueue extends InstrTestBaseEspresso {
         dialogsSpy.infoZeroCurrOrders();
         dialogsSpy.infoServerStatus();
 
-        viewWithTextId(R.string.dialog_info_zero_curr_orders).check(isShowing());
-        viewWithTextId(R.string.dialog_button_ok).perform(click());
+        dialogViewWithTextId(R.string.dialog_info_zero_curr_orders).check(isShowing());
+        dialogViewWithTextId(R.string.dialog_button_ok).perform(click());
 
-        viewWithTextId(R.string.dialog_problems_server_ok).check(isShowing());
+        dialogViewWithTextId(R.string.dialog_problems_server_ok).check(isShowing());
     }
 
     @Test
@@ -99,13 +99,13 @@ public class DialogsTest_DialogQueue extends InstrTestBaseEspresso {
         dialogsSpy.askInstallGoogle();      // Dialogs schedule it LAST in dialogQueue
         dialogsSpy.dlgAskPermissionsAll();     // Dialogs schedule it LAST in dialogQueue
 
-        viewWithTextId(R.string.dialog_really_quit).check(isShowing());
-        viewWithTextId(R.string.dialog_button_dont_quit).perform(click());
+        dialogViewWithTextId(R.string.dialog_really_quit).check(isShowing());
+        dialogViewWithTextId(R.string.dialog_button_dont_quit).perform(click());
 
-        viewWithTextId(GOOGLE_MISSING.dialogTxt).check(isShowing());
-        viewWithTextId(R.string.dialog_button_cancel).perform(click());
+        dialogViewWithTextId(GOOGLE_MISSING.dialogTxt).check(isShowing());
+        dialogViewWithTextId(R.string.dialog_button_cancel).perform(click());
 
-        viewWithTextId(PERMISSIONS_ANY_OFF.dialogTxt).check(isShowing());
+        dialogViewWithTextId(PERMISSIONS_ANY_OFF.dialogTxt).check(isShowing());
     }
 
     @Test
@@ -117,13 +117,13 @@ public class DialogsTest_DialogQueue extends InstrTestBaseEspresso {
         dialogsSpy.dlgAskPermissionsAll();     // Dialogs schedule it LAST in dialogQueue
         dialogsSpy.dlgAskDoNotExit();          // Dialogs schedule it FIRST in dialogQueue
 
-        viewWithTextId(GOOGLE_MISSING.dialogTxt).check(isShowing());
-        viewWithTextId(R.string.dialog_button_cancel).perform(click());
+        dialogViewWithTextId(GOOGLE_MISSING.dialogTxt).check(isShowing());
+        dialogViewWithTextId(R.string.dialog_button_cancel).perform(click());
 
-        viewWithTextId(R.string.dialog_really_quit).check(isShowing());
-        viewWithTextId(R.string.dialog_button_dont_quit).perform(click());
+        dialogViewWithTextId(R.string.dialog_really_quit).check(isShowing());
+        dialogViewWithTextId(R.string.dialog_button_dont_quit).perform(click());
 
-        viewWithTextId(PERMISSIONS_ANY_OFF.dialogTxt).check(isShowing());
+        dialogViewWithTextId(PERMISSIONS_ANY_OFF.dialogTxt).check(isShowing());
     }
 
 
@@ -146,15 +146,15 @@ public class DialogsTest_DialogQueue extends InstrTestBaseEspresso {
         assertFalse(appStateSpy.hasProblem(GOOGLE_OFF));
 
         // 1. should SHOW
-        viewWithTextId(R.string.dialog_quit).check(isShowing());
-        viewWithTextId(R.string.dialog_button_dont_quit).perform(click());
+        dialogViewWithTextId(R.string.dialog_quit).check(isShowing());
+        dialogViewWithTextId(R.string.dialog_button_dont_quit).perform(click());
 
         // 2. should NOT SHOW - the problem has been fixed by now
         viewWithProblem(GOOGLE_OFF).check(doesNotExist());
 
         // 3. should SHOW
-        viewWithTextId(R.string.dialog_problems_network_ok).check(isShowing());
-        viewWithTextId(R.string.dialog_button_ok).perform(click());
+        dialogViewWithTextId(R.string.dialog_problems_network_ok).check(isShowing());
+        dialogViewWithTextId(R.string.dialog_button_ok).perform(click());
     }
 
     @Test
@@ -180,29 +180,29 @@ public class DialogsTest_DialogQueue extends InstrTestBaseEspresso {
 
 
         // 1. should SHOW
-        viewWithTextId(R.string.dialog_really_quit).check(isShowing());
-        viewWithTextId(R.string.dialog_button_dont_quit).perform(click());
+        dialogViewWithTextId(R.string.dialog_really_quit).check(isShowing());
+        dialogViewWithTextId(R.string.dialog_button_dont_quit).perform(click());
 
         // 2. should SHOW
-        viewWithTextId(GOOGLE_MISSING.dialogTxt).check(isShowing());
-        viewWithTextId(R.string.dialog_button_fix_problem).perform(click());
+        dialogViewWithTextId(GOOGLE_MISSING.dialogTxt).check(isShowing());
+        dialogViewWithTextId(R.string.dialog_button_fix_problem).perform(click());
 
         // 3. should SHOW
-        viewWithTextId(PERMISSIONS_ANY_OFF.dialogTxt).check(isShowing());
-        viewWithTextId(R.string.dialog_button_cancel).perform(click());
+        dialogViewWithTextId(PERMISSIONS_ANY_OFF.dialogTxt).check(isShowing());
+        dialogViewWithTextId(R.string.dialog_button_cancel).perform(click());
 
         // 4 should NOT show
-        viewWithTextId(GOOGLE_MISSING.dialogTxt).check(doesNotExist());
+        dialogViewWithTextId(GOOGLE_MISSING.dialogTxt).check(doesNotExist());
 
         // 5. should SHOW
-        viewWithTextId(R.string.dialog_problems_server_ok).check(isShowing());
-        viewWithTextId(R.string.dialog_button_ok).perform(click());
+        dialogViewWithTextId(R.string.dialog_problems_server_ok).check(isShowing());
+        dialogViewWithTextId(R.string.dialog_button_ok).perform(click());
 
         // 6. should NOT show
-        viewWithTextId(GOOGLE_MISSING.dialogTxt).check(doesNotExist());
+        dialogViewWithTextId(GOOGLE_MISSING.dialogTxt).check(doesNotExist());
 
         // 7. should NOT show
-        viewWithTextId(R.string.dialog_problems_server_ok).check(doesNotExist());
+        dialogViewWithTextId(R.string.dialog_problems_server_ok).check(doesNotExist());
     }
 
 
@@ -216,8 +216,8 @@ public class DialogsTest_DialogQueue extends InstrTestBaseEspresso {
         ));
         dialogsSpy.dlgAskEnableCamera();
 
-        viewWithTextId(R.string.dialog_problems_camera).check(isShowing());
-        viewWithTextId(R.string.dialog_button_cancel).perform(click());
+        dialogViewWithTextId(R.string.dialog_problems_camera).check(isShowing());
+        dialogViewWithTextId(R.string.dialog_button_cancel).perform(click());
 
         onView(withText(R.string.dialog_problems_camera)).check(doesNotExist());
     }
@@ -230,14 +230,14 @@ public class DialogsTest_DialogQueue extends InstrTestBaseEspresso {
         ));
         dialogsSpy.dlgAskEnableAuth();
 
-        viewWithTextId(R.string.dialog_problems_auth).check(isShowing());
+        dialogViewWithTextId(R.string.dialog_problems_auth).check(isShowing());
         tapFixProblem(PERMISSIONS_ANY_OFF);
 
-        viewWithTextId(R.string.dialog_problems_auth).check(isShowing());
+        dialogViewWithTextId(R.string.dialog_problems_auth).check(isShowing());
         tapFixProblem(NETWORK_LONG_OFF);
 
-        viewWithTextId(R.string.dialog_problems_auth_ok).check(isShowing());
-        viewWithTextId(R.string.dialog_button_ok).perform(click());
+        dialogViewWithTextId(R.string.dialog_problems_auth_ok).check(isShowing());
+        dialogViewWithTextId(R.string.dialog_button_ok).perform(click());
 
         onView(withText(R.string.dialog_problems_auth)).check(doesNotExist());
         onView(withText(R.string.dialog_problems_auth_ok)).check(doesNotExist());
@@ -246,12 +246,12 @@ public class DialogsTest_DialogQueue extends InstrTestBaseEspresso {
     @Test
     public void whenProblemsNotFound__shows_noProblemsVersion_andNeverCallsRepeat() {
         dialogsSpy.infoServerStatus();
-        viewWithTextId(R.string.dialog_problems_server_ok).check(isShowing());
-        viewWithTextId(R.string.dialog_button_ok).perform(click());
+        dialogViewWithTextId(R.string.dialog_problems_server_ok).check(isShowing());
+        dialogViewWithTextId(R.string.dialog_button_ok).perform(click());
 
         verify(dialogsSpy, never()).repeatInfoServerStatus();
-        viewWithTextId(R.string.dialog_problems_server_out).check(doesNotExist());
-        viewWithTextId(R.string.dialog_problems_server_ok).check(doesNotExist());
+        dialogViewWithTextId(R.string.dialog_problems_server_out).check(doesNotExist());
+        dialogViewWithTextId(R.string.dialog_problems_server_ok).check(doesNotExist());
     }
 
     @Test  // FIXED: 22-03-28
@@ -261,21 +261,21 @@ public class DialogsTest_DialogQueue extends InstrTestBaseEspresso {
         ));
         dialogsSpy.infoServerStatus();
 
-        viewWithTextId(R.string.dialog_problems_server_out).check(isShowing());
+        dialogViewWithTextId(R.string.dialog_problems_server_out).check(isShowing());
         viewWithProblem(NETWORK_OFF).perform(click());
 
-        viewWithTextId(R.string.dialog_problems_server_ok).check(isShowing());
-        viewWithTextId(R.string.dialog_button_ok).perform(click());
+        dialogViewWithTextId(R.string.dialog_problems_server_ok).check(isShowing());
+        dialogViewWithTextId(R.string.dialog_button_ok).perform(click());
 
-        viewWithTextId(R.string.dialog_problems_server_out).check(doesNotExist());
-        viewWithTextId(R.string.dialog_problems_server_ok).check(doesNotExist());
+        dialogViewWithTextId(R.string.dialog_problems_server_out).check(doesNotExist());
+        dialogViewWithTextId(R.string.dialog_problems_server_ok).check(doesNotExist());
     }
 
     @Test
     public void whenNullProblemsFound__andNotNullStringAllFixed__shows_noProblemsVersion_immediately() {
         dialogsSpy.dlgAskEnableAuth();
-        viewWithTextId(R.string.dialog_problems_auth_ok).check(isShowing());
-        viewWithTextId(R.string.dialog_button_ok).check(isShowing());
+        dialogViewWithTextId(R.string.dialog_problems_auth_ok).check(isShowing());
+        dialogViewWithTextId(R.string.dialog_button_ok).check(isShowing());
     }
 
     @Test
@@ -289,9 +289,9 @@ public class DialogsTest_DialogQueue extends InstrTestBaseEspresso {
         dialogsSpy.dlgAskEnableGallery();
         dialogsSpy.dlgAskEnableNetwork();
 
-        viewWithTextId(R.string.dialog_problems_files).check(doesNotExist());
-        viewWithTextId(R.string.dialog_problems_network).check(isShowing());
-//        viewWithTextId(R.string.dialog_button_ok).check(doesNotExist());
+        dialogViewWithTextId(R.string.dialog_problems_files).check(doesNotExist());
+        dialogViewWithTextId(R.string.dialog_problems_network).check(isShowing());
+//        dialogViewWithTextId(R.string.dialog_button_ok).check(doesNotExist());
     }
 
 
@@ -306,14 +306,14 @@ public class DialogsTest_DialogQueue extends InstrTestBaseEspresso {
         dialogsSpy.infoZeroCurrOrders();
         dialogsSpy.infoZeroCurrOrders();
 
-        viewWithTextId(R.string.dialog_info_cant_copy_unread_order).check(isShowing());
-        viewWithTextId(R.string.dialog_button_ok).perform(click());
+        dialogViewWithTextId(R.string.dialog_info_cant_copy_unread_order).check(isShowing());
+        dialogViewWithTextId(R.string.dialog_button_ok).perform(click());
 
-        viewWithTextId(R.string.dialog_info_zero_curr_orders).check(isShowing());
-        viewWithTextId(R.string.dialog_button_ok).perform(click());
+        dialogViewWithTextId(R.string.dialog_info_zero_curr_orders).check(isShowing());
+        dialogViewWithTextId(R.string.dialog_button_ok).perform(click());
 
-        viewWithTextId(R.string.dialog_info_cant_copy_unread_order).check(doesNotExist());
-        viewWithTextId(R.string.dialog_info_zero_curr_orders).check(doesNotExist());
+        dialogViewWithTextId(R.string.dialog_info_cant_copy_unread_order).check(doesNotExist());
+        dialogViewWithTextId(R.string.dialog_info_zero_curr_orders).check(doesNotExist());
     }
 
 //    @Ignore("So far no DialogFrag_Problems withSimple dropWaitingBrothers() ever returns false")
@@ -351,34 +351,34 @@ public class DialogsTest_DialogQueue extends InstrTestBaseEspresso {
 
 
         // 1. should SHOW
-        viewWithTextId(R.string.dialog_really_quit).check(isShowing());
-        viewWithTextId(R.string.dialog_button_dont_quit).perform(click());
+        dialogViewWithTextId(R.string.dialog_really_quit).check(isShowing());
+        dialogViewWithTextId(R.string.dialog_button_dont_quit).perform(click());
 
         // 2. should SHOW
-        viewWithTextId(GOOGLE_MISSING.dialogTxt).check(isShowing());
-        viewWithTextId(R.string.dialog_button_cancel).perform(click());
+        dialogViewWithTextId(GOOGLE_MISSING.dialogTxt).check(isShowing());
+        dialogViewWithTextId(R.string.dialog_button_cancel).perform(click());
 
         // 3. should SHOW
-        viewWithTextId(PERMISSIONS_ANY_OFF.dialogTxt).check(isShowing());
-        viewWithTextId(R.string.dialog_button_cancel).perform(click());
+        dialogViewWithTextId(PERMISSIONS_ANY_OFF.dialogTxt).check(isShowing());
+        dialogViewWithTextId(R.string.dialog_button_cancel).perform(click());
 
         // 4 should NOT SHOW
-        viewWithTextId(GOOGLE_MISSING.dialogTxt).check(doesNotExist());
-//        viewWithTextId(GOOGLE_MISSING.dialogTxt).check(isNotifShowing());
-//        viewWithTextId(R.string.dialog_button_cancel).perform(click());
+        dialogViewWithTextId(GOOGLE_MISSING.dialogTxt).check(doesNotExist());
+//        dialogViewWithTextId(GOOGLE_MISSING.dialogTxt).check(isNotifShowing());
+//        dialogViewWithTextId(R.string.dialog_button_cancel).perform(click());
 
         // 5. should SHOW
-        viewWithTextId(R.string.dialog_problems_server_out).check(isShowing());
-        viewWithTextId(R.string.dialog_button_cancel).perform(click());
+        dialogViewWithTextId(R.string.dialog_problems_server_out).check(isShowing());
+        dialogViewWithTextId(R.string.dialog_button_cancel).perform(click());
 
         // 6. should NOT SHOW
-        viewWithTextId(GOOGLE_MISSING.dialogTxt).check(doesNotExist());
+        dialogViewWithTextId(GOOGLE_MISSING.dialogTxt).check(doesNotExist());
 //        viewWithProblem(GOOGLE_MISSING).check(isNotifShowing());
-//        viewWithTextId(R.string.dialog_button_fix_problem).perform(click());
+//        dialogViewWithTextId(R.string.dialog_button_fix_problem).perform(click());
 
         // 7. should NOT SHOW
-        viewWithTextId(R.string.dialog_problems_server_ok).check(doesNotExist());
-//        viewWithTextId(R.string.dialog_problems_server_ok).check(isNotifShowing());
+        dialogViewWithTextId(R.string.dialog_problems_server_ok).check(doesNotExist());
+//        dialogViewWithTextId(R.string.dialog_problems_server_ok).check(isNotifShowing());
     }
 
 
@@ -429,7 +429,7 @@ public class DialogsTest_DialogQueue extends InstrTestBaseEspresso {
                 R.string.dialog_enable_tracking_now_fixed
         );
 
-        viewWithTextId(R.string.dialog_enable_tracking_during_order).check(isShowing());
+        dialogViewWithTextId(R.string.dialog_enable_tracking_during_order).check(isShowing());
         viewWithProblem(PERMISSIONS_ANY_OFF).check(isShowing());
 
         // Other thread fixes the problem
@@ -440,7 +440,7 @@ public class DialogsTest_DialogQueue extends InstrTestBaseEspresso {
         // The user clicks anything - the problem fixed in other thread is gone
         viewWithProblem(RODO_DENIED).perform(click());
         viewWithProblem(PERMISSIONS_ANY_OFF).check(doesNotExist());
-        viewWithTextId(R.string.dialog_button_cancel).perform(click());
+        dialogViewWithTextId(R.string.dialog_button_cancel).perform(click());
     }
 
 
@@ -468,8 +468,8 @@ public class DialogsTest_DialogQueue extends InstrTestBaseEspresso {
     private boolean checkDialogShowing(DialogShowCheck... dialogShowChecks) {
         for (DialogShowCheck dialog : dialogShowChecks)
             try {
-                viewWithTextId(dialog.textId).check(isShowing());
-                viewWithTextId(dialog.buttonId).perform(click());
+                dialogViewWithTextId(dialog.textId).check(isShowing());
+                dialogViewWithTextId(dialog.buttonId).perform(click());
                 // if we got past this line then the dialog is showing;
                 return true;
             } catch (Exception e) {

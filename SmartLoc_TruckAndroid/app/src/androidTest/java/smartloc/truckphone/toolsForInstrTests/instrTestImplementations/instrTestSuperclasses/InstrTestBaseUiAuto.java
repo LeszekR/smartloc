@@ -102,8 +102,8 @@ public class InstrTestBaseUiAuto extends InstrTestBase {
 
     protected boolean uiIsAppVisible() {
         waitingThread_A = WaitingUtils.justStartWaitingWithTask(
-                waitTime() * 3,
-                200,
+                3,  // it's only to try several times - the real timeout goes on in device.wait()
+                1,  // it's only to try several times - the real timeout goes on in device.wait()
                 () ->  device.wait(
                         Until.hasObject(By.pkg(PACKAGE_NAME).depth(0)),
                         waitTime()));

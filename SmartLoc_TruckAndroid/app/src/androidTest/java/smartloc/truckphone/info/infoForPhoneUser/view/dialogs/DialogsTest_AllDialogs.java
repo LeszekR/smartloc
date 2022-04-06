@@ -119,15 +119,15 @@ public class DialogsTest_AllDialogs extends InstrTestBaseEspresso {
         // Espresso hangs on ProgressBars - we must replace animated drawable with static one
         stopPasswordProgressAnimation();
 
-        viewWithTextId(R.string.dialog_info_auth_in_progres).check(isShowing());
-        viewWithTextId(R.string.dialog_auth_firebase_id).check(isShowing());
-        viewWithTextId(R.string.dialog_auth_password).check(isShowing());
+        dialogViewWithTextId(R.string.dialog_info_auth_in_progres).check(isShowing());
+        dialogViewWithTextId(R.string.dialog_auth_firebase_id).check(isShowing());
+        dialogViewWithTextId(R.string.dialog_auth_password).check(isShowing());
 
         // TODO 9: adjust when icons and progressbars get bound with actual state of auth
         viewWithId(R.id.auth_firebase_icon).check(isShowing());
         viewWithId(R.id.auth_password_progressbar).check(isShowing());
 
-        viewWithTextId(R.string.button_auth_close_window_smartloc_continues).perform(click());
+        dialogViewWithTextId(R.string.button_auth_close_window_smartloc_continues).perform(click());
         viewWithId(R.layout.dialog_auth_progres).check(doesNotExist());
     }
 
@@ -156,7 +156,7 @@ public class DialogsTest_AllDialogs extends InstrTestBaseEspresso {
         appStateSpy.prepProblems(problems);
         dialogsSpy.askReminders();
 
-        viewWithTextId(R.string.dialog_reminders_with_problems).check(isShowing());
+        dialogViewWithTextId(R.string.dialog_reminders_with_problems).check(isShowing());
 
         tapFixProblem(PHONE_MISSING);
         tapFixProblem(RODO_DENIED);
@@ -173,8 +173,8 @@ public class DialogsTest_AllDialogs extends InstrTestBaseEspresso {
         tapFixProblem(SERV_ACTIVATE_WINDOW_EXPIRED);
         tapFixProblem(PASSWORD_MISSING);
 
-        viewWithTextId(R.string.dialog_reminders_with_problems).check(doesNotExist());
-        viewWithTextId(R.string.dialog_reminders_ok).check(isShowing());
+        dialogViewWithTextId(R.string.dialog_reminders_with_problems).check(doesNotExist());
+        dialogViewWithTextId(R.string.dialog_reminders_ok).check(isShowing());
     }
 
     @Test
@@ -229,8 +229,8 @@ public class DialogsTest_AllDialogs extends InstrTestBaseEspresso {
         ));
         dialogsSpy.infoServerStatus();
 
-        viewWithTextId(R.string.dialog_problems_server_out).check(isShowing());
-        viewWithTextId(R.string.dialog_button_cancel).check(isShowing());
+        dialogViewWithTextId(R.string.dialog_problems_server_out).check(isShowing());
+        dialogViewWithTextId(R.string.dialog_button_cancel).check(isShowing());
 
         // should have been replaced with umbrella: PERMISSIONS_ANY_OFF
         viewWithProblem(PERMISSION_NET_OFF).check(doesNotExist());
@@ -245,12 +245,12 @@ public class DialogsTest_AllDialogs extends InstrTestBaseEspresso {
         tapFixProblem(GOOGLE_MISSING);
         tapFixProblem(GOOGLE_OFF);
 
-        viewWithTextId(R.string.dialog_problems_server_ok).check(isShowing());
+        dialogViewWithTextId(R.string.dialog_problems_server_ok).check(isShowing());
         onView(withText(R.string.dialog_button_ok)).perform(click());
         viewWithId(R.layout.dialog_problem_multi_fix).check(doesNotExist());
     }
 
-    @Test  // FIXED: 22-03-28
+    @Test   // FIXME 0: fix test on Android version 30
     public void locTrackerStart() {
         ProblemArr problems = makeProblemArr(TRACKING_OFF);
         appStateSpy.prepProblems(problems);
@@ -270,8 +270,8 @@ public class DialogsTest_AllDialogs extends InstrTestBaseEspresso {
         // Cancel
         // ...........................................................
         dialogsSpy.dlgLocTrackerStart();
-        viewWithTextId(R.string.dialog_button_cancel).perform(click());
-        viewWithTextId(R.string.dialog_tracking_start_button_start_now).check(doesNotExist());
+        dialogViewWithTextId(R.string.dialog_button_cancel).perform(click());
+        dialogViewWithTextId(R.string.dialog_tracking_start_button_start_now).check(doesNotExist());
 
         // resulting method calls
         verify(locActivatorSpy, never()).disableAutoActivation();
@@ -296,8 +296,8 @@ public class DialogsTest_AllDialogs extends InstrTestBaseEspresso {
         viewWithId(R.id.dialog_tracking_spinner_days).perform(setNumber(daysExpect));
         viewWithId(R.id.dialog_tracking_spinner_hours).perform(setNumber(hoursExpect));
         viewWithId(R.id.dialog_tracking_spinner_minutes).perform(setNumber(minutesExpect));
-        viewWithTextId(R.string.dialog_tracking_start_button_start_delayed).perform(click());
-        viewWithTextId(R.string.dialog_tracking_start_button_start_delayed).check(doesNotExist());
+        dialogViewWithTextId(R.string.dialog_tracking_start_button_start_delayed).perform(click());
+        dialogViewWithTextId(R.string.dialog_tracking_start_button_start_delayed).check(doesNotExist());
         verify(appStateSpy, times(1)).checkForTrackingNow();
 
         // resulting method calls
@@ -330,8 +330,8 @@ public class DialogsTest_AllDialogs extends InstrTestBaseEspresso {
         doNothing().when(eventReportSpy).sendEventPosition(eq(EEventReport.TRACKING_ON));
 
         dialogsSpy.dlgLocTrackerStart();
-        viewWithTextId(R.string.dialog_tracking_start_button_start_now).perform(click());
-        viewWithTextId(R.string.dialog_tracking_start_button_start_now).check(doesNotExist());
+        dialogViewWithTextId(R.string.dialog_tracking_start_button_start_now).perform(click());
+        dialogViewWithTextId(R.string.dialog_tracking_start_button_start_now).check(doesNotExist());
 
         // resulting method calls
         verify(appStateSpy, times(2)).checkForTrackingNow(); // another call added to one in prev case int the test
@@ -369,8 +369,8 @@ public class DialogsTest_AllDialogs extends InstrTestBaseEspresso {
         // ...........................................................
         /**/verify(locTrackerSpy, never()).stop();
         dialogsSpy.dlgLocTrackerStop();
-        viewWithTextId(R.string.dialog_tracking_stop_button_dont_stop).perform(click());
-        viewWithTextId(R.string.dialog_tracking_stop_button_dont_stop).check(doesNotExist());
+        dialogViewWithTextId(R.string.dialog_tracking_stop_button_dont_stop).perform(click());
+        dialogViewWithTextId(R.string.dialog_tracking_stop_button_dont_stop).check(doesNotExist());
         verify(locActivatorSpy, never()).disableAutoActivation();
         verify(locActivatorSpy, never()).enableTracking(isNull());
         verify(locActivatorSpy, never()).enableTrackingAfter(acInt.capture(), acInt.capture(), acInt.capture());
@@ -398,8 +398,8 @@ public class DialogsTest_AllDialogs extends InstrTestBaseEspresso {
         viewWithId(R.id.dialog_tracking_spinner_days).perform(setNumber(daysExpect));
         viewWithId(R.id.dialog_tracking_spinner_hours).perform(setNumber(hoursExpect));
         viewWithId(R.id.dialog_tracking_spinner_minutes).perform(setNumber(minutesExpect));
-        viewWithTextId(R.string.dialog_tracking_stop_button_stop).perform(click());
-        viewWithTextId(R.string.dialog_tracking_stop_button_stop).check(doesNotExist());
+        dialogViewWithTextId(R.string.dialog_tracking_stop_button_stop).perform(click());
+        dialogViewWithTextId(R.string.dialog_tracking_stop_button_stop).check(doesNotExist());
 
         // resulting method calls
         verify(locActivatorSpy, times(1)).disableTracking();
@@ -421,7 +421,7 @@ public class DialogsTest_AllDialogs extends InstrTestBaseEspresso {
         viewWithId(R.id.button_tracking).check(matches(matchesBackgroundColor(R.color.background_button_main_alarm)));
     }
 
-    @Test  // FIXED: 22-03-25
+    @Test   // FIXME 0: fix test on Android version 30
     public void askEnableTracking() {
         ProblemArr problemArr = makeProblemArr(
                 PERMISSION_LOC_OFF,
@@ -443,10 +443,10 @@ public class DialogsTest_AllDialogs extends InstrTestBaseEspresso {
                 R.string.dialog_enable_tracking_now_fixed
         );
 
-        viewWithTextId(R.string.dialog_enable_tracking_general).check(isShowing());
-        viewWithTextId(R.string.dialog_enable_tracking_now_fixed).check(doesNotExist());
-        viewWithTextId(R.string.dialog_button_cancel).perform(click());
-        viewWithTextId(R.string.dialog_enable_tracking_general).check(doesNotExist());
+        dialogViewWithTextId(R.string.dialog_enable_tracking_general).check(isShowing());
+        dialogViewWithTextId(R.string.dialog_enable_tracking_now_fixed).check(doesNotExist());
+        dialogViewWithTextId(R.string.dialog_button_cancel).perform(click());
+        dialogViewWithTextId(R.string.dialog_enable_tracking_general).check(doesNotExist());
 
 
         // with problems, clicked each PROBLEM one-by-one
@@ -457,7 +457,7 @@ public class DialogsTest_AllDialogs extends InstrTestBaseEspresso {
                 R.string.dialog_enable_tracking_now_fixed
         );
 
-        viewWithTextId(R.string.dialog_enable_tracking_general).check(isShowing());
+        dialogViewWithTextId(R.string.dialog_enable_tracking_general).check(isShowing());
 
 
         tapFixProblem(RODO_DENIED);
@@ -472,11 +472,11 @@ public class DialogsTest_AllDialogs extends InstrTestBaseEspresso {
 
         // ...with NO problems
         // ...........................................................
-        viewWithTextId(R.string.dialog_enable_tracking_general).check(doesNotExist());
-        viewWithTextId(R.string.dialog_enable_tracking_now_fixed).check(isShowing());
-        viewWithTextId(R.string.dialog_button_ok).perform(click());
-        viewWithTextId(R.string.dialog_enable_tracking_general).check(doesNotExist());
-        viewWithTextId(R.string.dialog_enable_tracking_now_fixed).check(doesNotExist());
+        dialogViewWithTextId(R.string.dialog_enable_tracking_general).check(doesNotExist());
+        dialogViewWithTextId(R.string.dialog_enable_tracking_now_fixed).check(isShowing());
+        dialogViewWithTextId(R.string.dialog_button_ok).perform(click());
+        dialogViewWithTextId(R.string.dialog_enable_tracking_general).check(doesNotExist());
+        dialogViewWithTextId(R.string.dialog_enable_tracking_now_fixed).check(doesNotExist());
     }
 
     @Test
@@ -487,15 +487,15 @@ public class DialogsTest_AllDialogs extends InstrTestBaseEspresso {
                 GSM_SIGNAL_LOST
         ));
         dialogsSpy.dlgAskEnableNetwork();
-        viewWithTextId(R.string.dialog_problems_network).check(isShowing());
+        dialogViewWithTextId(R.string.dialog_problems_network).check(isShowing());
 
         tapFixProblem(PERMISSIONS_ANY_OFF);
         tapFixProblem(NETWORK_LONG_OFF);
         tapFixProblem(GSM_SIGNAL_LOST);
 
-        viewWithTextId(R.string.dialog_problems_network_ok).check(isShowing());
+        dialogViewWithTextId(R.string.dialog_problems_network_ok).check(isShowing());
         onView(withText(R.string.dialog_button_ok)).perform(click());
-        viewWithTextId(R.string.dialog_problems_network_ok).check(doesNotExist());
+        dialogViewWithTextId(R.string.dialog_problems_network_ok).check(doesNotExist());
     }
 
     @Test
@@ -505,17 +505,24 @@ public class DialogsTest_AllDialogs extends InstrTestBaseEspresso {
                 PERMISSION_CAMERA_OFF
         ));
         dialogsSpy.dlgAskEnableCamera();
-        viewWithTextId(R.string.dialog_problems_camera).check(isShowing());
+        dialogViewWithTextId(R.string.dialog_problems_camera).check(isShowing());
 
         tapFixProblem(PERMISSION_FILES_OFF);
         tapFixProblem(PERMISSION_CAMERA_OFF);
 
-        viewWithTextId(R.string.dialog_problems_camera_ok).check(isShowing());
+        dialogViewWithTextId(R.string.dialog_problems_camera_ok).check(isShowing());
         onView(withText(R.string.dialog_button_ok)).perform(click());
-        viewWithTextId(R.string.dialog_problems_camera_ok).check(doesNotExist());
+        dialogViewWithTextId(R.string.dialog_problems_camera_ok).check(doesNotExist());
     }
 
     @Test
+    // TU PRZERWAŁEM
+    // FIXME 0: fix test on Android version 30
+    //  https://github.com/android/android-test/issues/751
+    //  https://stackoverflow.com/questions/39457305/android-testing-waited-for-the-root-of-the-view-hierarchy-to-have-window-focus
+    //   onView(allOf(withText(text)))
+    //        .inRoot(isDialog())
+    //        .check(matches(isDisplayed()))
     public void askEnableGallery() {
         appStateSpy.prepProblems(makeProblemArr(
                 PERMISSION_FILES_OFF
@@ -524,17 +531,17 @@ public class DialogsTest_AllDialogs extends InstrTestBaseEspresso {
         // Cancel
         // ...........................................................
         dialogsSpy.dlgAskEnableGallery();
-        viewWithTextId(R.string.dialog_problems_files).check(isShowing());
+        dialogViewWithTextId(R.string.dialog_problems_files).check(isShowing());
         onView(withText(R.string.dialog_button_cancel)).perform(click());
-        viewWithTextId(R.string.dialog_problems_files_ok).check(doesNotExist());
+        dialogViewWithTextId(R.string.dialog_problems_files_ok).check(doesNotExist());
 
         // Fix - no message, the dialog just disappears
         // ...........................................................
         dialogsSpy.dlgAskEnableGallery();
-        viewWithTextId(R.string.dialog_problems_files).check(isShowing());
+        dialogViewWithTextId(R.string.dialog_problems_files).check(isShowing());
 
         tapFixProblem(PERMISSION_FILES_OFF);
-        viewWithTextId(R.string.dialog_problems_files).check(doesNotExist());
+        dialogViewWithTextId(R.string.dialog_problems_files).check(doesNotExist());
     }
 
     @Test
@@ -547,7 +554,7 @@ public class DialogsTest_AllDialogs extends InstrTestBaseEspresso {
                 GOOGLE_OFF
         ));
         dialogsSpy.dlgAskEnableAuth();
-        viewWithTextId(R.string.dialog_problems_auth).check(isShowing());
+        dialogViewWithTextId(R.string.dialog_problems_auth).check(isShowing());
 
         tapFixProblem(PERMISSIONS_ANY_OFF);
         tapFixProblem(NETWORK_LONG_OFF);
@@ -555,12 +562,12 @@ public class DialogsTest_AllDialogs extends InstrTestBaseEspresso {
         tapFixProblem(GOOGLE_MISSING);
         tapFixProblem(GOOGLE_OFF);
 
-        viewWithTextId(R.string.dialog_problems_auth_ok).check(isShowing());
+        dialogViewWithTextId(R.string.dialog_problems_auth_ok).check(isShowing());
         onView(withText(R.string.dialog_button_ok)).perform(click());
-        viewWithTextId(R.string.dialog_problems_auth_ok).check(doesNotExist());
+        dialogViewWithTextId(R.string.dialog_problems_auth_ok).check(doesNotExist());
     }
 
-    @Test  // FIXED: 22-03-24
+    @Test   // FIXME 0: fix test on Android version 30
     public void askRodo() {
         // Accept RODO
         // ...........................................................
@@ -569,10 +576,10 @@ public class DialogsTest_AllDialogs extends InstrTestBaseEspresso {
         assertFalse(appStateSpy.isRodoAccepted());
 
         dialogsSpy.askRodo();
-        viewWithTextId(R.string.rodo_dialog_message).check(isShowing());
+        dialogViewWithTextId(R.string.dialog_rodo_message).check(isShowing());
 
-        viewWithTextId(R.string.rodo_accept_button_text).perform(click());
-        viewWithTextId(R.string.rodo_dialog_message).check(doesNotExist());
+        dialogViewWithTextId(R.string.rodo_accept_button_text).perform(click());
+        dialogViewWithTextId(R.string.dialog_rodo_message).check(doesNotExist());
         assertTrue(appStateSpy.isRodoAccepted());
 
 
@@ -585,15 +592,15 @@ public class DialogsTest_AllDialogs extends InstrTestBaseEspresso {
 
         dialogsSpy.askRodo();
 
-        viewWithTextId(R.string.rodo_dialog_message).check(isShowing());
+        dialogViewWithTextId(R.string.dialog_rodo_message).check(isShowing());
 
-        viewWithTextId(R.string.rodo_reject_button_text).perform(click());
-        viewWithTextId(R.string.rodo_dialog_message).check(doesNotExist());
+        dialogViewWithTextId(R.string.dialog_rodo_reject_button_text).perform(click());
+        dialogViewWithTextId(R.string.dialog_rodo_message).check(doesNotExist());
         assertFalse(appStateSpy.isRodoAccepted());
         verify(mainSpy, times(1)).exitNoLocationSave();
     }
 
-    @Test
+    @Test   // FIXME 0: fix test on Android version 30
     public void askPhoneNo_Cancel() {
         String phoneNo, countryName, countryCode;
         reqsStorage.setPhoneNo(null);
@@ -608,21 +615,21 @@ public class DialogsTest_AllDialogs extends InstrTestBaseEspresso {
         // clear saved dialog state from prev tests
         dialogsSpy.askPhoneNo();
         viewWithId(R.id.phone_number_edit_text).perform(clearText());
-        viewWithTextId(R.string.dialog_button_quit_smartloc).perform(click());
+        dialogViewWithTextId(R.string.dialog_button_quit_smartloc).perform(click());
 
 
         // Tapped CANCEL
         // ...........................................................
         dialogsSpy.askPhoneNo();
 
-        viewWithTextId(R.string.dialog_phone_first_declare).check(isShowing());
-        viewWithTextId(R.string.dialog_button_ok).check(matches(withTextColor(R.color.dialog_button_disabled_text)));
-        viewWithTextId(R.string.dialog_button_quit_smartloc).check(matches(withTextColor(R.color.dialog_button_enabled_text)));
+        dialogViewWithTextId(R.string.dialog_phone_first_declare).check(isShowing());
+        dialogViewWithTextId(R.string.dialog_button_ok).check(matches(withTextColor(R.color.dialog_button_disabled_text)));
+        dialogViewWithTextId(R.string.dialog_button_quit_smartloc).check(matches(withTextColor(R.color.dialog_button_enabled_text)));
 
-        viewWithTextId(R.string.dialog_button_quit_smartloc).perform(click());
+        dialogViewWithTextId(R.string.dialog_button_quit_smartloc).perform(click());
         assertNull(reqsStorage.getPhoneNo());
         verify(mainSpy, times(2)).exitNoLocationSave();
-        viewWithTextId(R.string.dialog_phone_first_declare).check(doesNotExist());
+        dialogViewWithTextId(R.string.dialog_phone_first_declare).check(doesNotExist());
 
 
         // FIRST TIME entered phone No
@@ -634,27 +641,27 @@ public class DialogsTest_AllDialogs extends InstrTestBaseEspresso {
         // correct phone - button "OK" enabled
         // click "OK": check reqsStorage for phone No
         dialogsSpy.askPhoneNo();
-        viewWithTextId(R.string.dialog_phone_first_declare).check(isShowing());
-        viewWithTextId(R.string.dialog_button_quit_smartloc).check(matches(withTextColor(R.color.dialog_button_enabled_text)));
+        dialogViewWithTextId(R.string.dialog_phone_first_declare).check(isShowing());
+        dialogViewWithTextId(R.string.dialog_button_quit_smartloc).check(matches(withTextColor(R.color.dialog_button_enabled_text)));
 
         // phone empty
-        viewWithTextId(R.string.dialog_button_ok).check(matches(withTextColor(R.color.dialog_button_disabled_text)));
+        dialogViewWithTextId(R.string.dialog_button_ok).check(matches(withTextColor(R.color.dialog_button_disabled_text)));
         viewWithId(R.id.dialog_button_yes).perform(click());
-        viewWithTextId(R.string.dialog_phone_first_declare).check(isShowing());
+        dialogViewWithTextId(R.string.dialog_phone_first_declare).check(isShowing());
         assertNull(reqsStorage.getPhoneNo());
 
         // phone too short
         viewWithId(R.id.phone_number_edit_text).perform(click(), typeText("11223344"));
-        viewWithTextId(R.string.dialog_button_ok).check(matches(withTextColor(R.color.dialog_button_disabled_text)));
+        dialogViewWithTextId(R.string.dialog_button_ok).check(matches(withTextColor(R.color.dialog_button_disabled_text)));
         viewWithId(R.id.dialog_button_yes).perform(click());
-        viewWithTextId(R.string.dialog_phone_first_declare).check(isShowing());
+        dialogViewWithTextId(R.string.dialog_phone_first_declare).check(isShowing());
         assertNull(reqsStorage.getPhoneNo());
 
         // phone too long
         viewWithId(R.id.phone_number_edit_text).perform(clearText(), typeText("1122334455667"));
-        viewWithTextId(R.string.dialog_button_ok).check(matches(withTextColor(R.color.dialog_button_disabled_text)));
+        dialogViewWithTextId(R.string.dialog_button_ok).check(matches(withTextColor(R.color.dialog_button_disabled_text)));
         viewWithId(R.id.dialog_button_yes).perform(click());
-        viewWithTextId(R.string.dialog_phone_first_declare).check(isShowing());
+        dialogViewWithTextId(R.string.dialog_phone_first_declare).check(isShowing());
         assertNull(reqsStorage.getPhoneNo());
 
         // phone bad characters
@@ -671,9 +678,9 @@ public class DialogsTest_AllDialogs extends InstrTestBaseEspresso {
         doNothing().when(mainSpy).exitNoLocationSave();
         countryName = "UA";
         selectSpinnerInDialog(R.id.phone_country_code_spinner, countryName);
-        viewWithTextId(R.string.dialog_button_quit_smartloc).perform(click());
+        dialogViewWithTextId(R.string.dialog_button_quit_smartloc).perform(click());
         verify(mainSpy, times(3)).exitNoLocationSave();
-        viewWithTextId(R.string.dialog_phone_change).check(doesNotExist());
+        dialogViewWithTextId(R.string.dialog_phone_change).check(doesNotExist());
         assertNull(dialogsSpy.getDialogShowingNow());
         assertNull(reqsStorage.getPhoneCountryName());
         assertNull(reqsStorage.getPhoneNo());
@@ -685,7 +692,7 @@ public class DialogsTest_AllDialogs extends InstrTestBaseEspresso {
         viewWithId(R.id.phone_number_edit_text).check(matches(withText(phoneNoPurged)));
     }
 
-    @Test
+    @Test   // FIXME 0: fix test on Android version 24, 30 (different errors)
     public void askPhoneNo_Save() {
         String phoneNo, countryName, countryCode;
 
@@ -698,10 +705,10 @@ public class DialogsTest_AllDialogs extends InstrTestBaseEspresso {
 
         phoneNo = "555666888";
         viewWithId(R.id.phone_number_edit_text).perform(click(), clearText(), typeText(phoneNo));
-        viewWithTextId(R.string.dialog_button_ok).check(matches(withTextColor(R.color.dialog_button_enabled_text)));
+        dialogViewWithTextId(R.string.dialog_button_ok).check(matches(withTextColor(R.color.dialog_button_enabled_text)));
 
         viewWithId(R.id.dialog_button_yes).perform(click());
-        viewWithTextId(R.string.dialog_phone_first_declare).check(doesNotExist());
+        dialogViewWithTextId(R.string.dialog_phone_first_declare).check(doesNotExist());
 
         // phone is properly saved in storage
         assertEquals(countryName, reqsStorage.getPhoneCountryName());
@@ -718,11 +725,11 @@ public class DialogsTest_AllDialogs extends InstrTestBaseEspresso {
         String newCountryCode = "381";
 
         dialogsSpy.askPhoneNo();
-        viewWithTextId(R.string.dialog_phone_first_declare).check(doesNotExist());
-        viewWithTextId(R.string.dialog_button_quit_smartloc).check(doesNotExist());
-        viewWithTextId(R.string.dialog_phone_change).check(isShowing());
-        viewWithTextId(R.string.dialog_button_ok).check(isShowing());
-        viewWithTextId(R.string.dialog_button_cancel).check(isShowing());
+        dialogViewWithTextId(R.string.dialog_phone_first_declare).check(doesNotExist());
+        dialogViewWithTextId(R.string.dialog_button_quit_smartloc).check(doesNotExist());
+        dialogViewWithTextId(R.string.dialog_phone_change).check(isShowing());
+        dialogViewWithTextId(R.string.dialog_button_ok).check(isShowing());
+        dialogViewWithTextId(R.string.dialog_button_cancel).check(isShowing());
 
         viewWithId(R.id.phone_country_code_spinner).check(matches(withSpinnerText(countryName)));
         viewWithId(R.id.phone_number_edit_text).check(matches(withText(phoneNo)));
@@ -731,8 +738,8 @@ public class DialogsTest_AllDialogs extends InstrTestBaseEspresso {
         selectSpinnerInDialog(R.id.phone_country_code_spinner, newCountryName);
 
         // cancel
-        viewWithTextId(R.string.dialog_button_cancel).perform(click());
-        viewWithTextId(R.string.dialog_phone_change).check(doesNotExist());
+        dialogViewWithTextId(R.string.dialog_button_cancel).perform(click());
+        dialogViewWithTextId(R.string.dialog_phone_change).check(doesNotExist());
         assertNull(dialogsSpy.getDialogShowingNow());
         assertEquals(countryName, reqsStorage.getPhoneCountryName());
         assertEquals(countryCode + phoneNo, reqsStorage.getPhoneNo());
@@ -750,7 +757,7 @@ public class DialogsTest_AllDialogs extends InstrTestBaseEspresso {
 
         // save
         viewWithId(R.id.dialog_button_yes).perform(click());
-        viewWithTextId(R.string.dialog_phone_change).check(doesNotExist());
+        dialogViewWithTextId(R.string.dialog_phone_change).check(doesNotExist());
         assertNull(dialogsSpy.getDialogShowingNow());
         assertEquals(newCountryName, reqsStorage.getPhoneCountryName());
         assertEquals(newCountryCode + newPhoneNo, reqsStorage.getPhoneNo());
@@ -761,94 +768,94 @@ public class DialogsTest_AllDialogs extends InstrTestBaseEspresso {
         viewWithId(R.id.phone_number_edit_text).check(matches(withText(newPhoneNo)));
     }
 
-    @Test
+    @Test   // FIXME 0: fix test on Android version 30
     public void askInstallGoogle() {
         appStateSpy.prepProblems(makeProblemArr(GOOGLE_MISSING));
         assertTrue(appStateSpy.hasProblem(GOOGLE_MISSING));
 
         // Cancel
         dialogsSpy.askInstallGoogle();
-        viewWithTextId(GOOGLE_MISSING.dialogTxt).check(matches(isDisplayed()));
-        viewWithTextId(R.string.dialog_button_fix_problem).check(matches(isDisplayed()));
-        viewWithTextId(R.string.dialog_button_cancel).perform(click());
+        dialogViewWithTextId(GOOGLE_MISSING.dialogTxt).check(matches(isDisplayed()));
+        dialogViewWithTextId(R.string.dialog_button_fix_problem).check(matches(isDisplayed()));
+        dialogViewWithTextId(R.string.dialog_button_cancel).perform(click());
         assertTrue(appStateSpy.hasProblem(GOOGLE_MISSING));
 
         // Fix
         dialogsSpy.askInstallGoogle();
-        viewWithTextId(GOOGLE_MISSING.dialogTxt).check(matches(isDisplayed()));
-        viewWithTextId(R.string.dialog_button_fix_problem).perform(click());
+        dialogViewWithTextId(GOOGLE_MISSING.dialogTxt).check(matches(isDisplayed()));
+        dialogViewWithTextId(R.string.dialog_button_fix_problem).perform(click());
         assertFalse(appStateSpy.hasProblem(GOOGLE_MISSING));
     }
 
-    @Test
+    @Test   // FIXME 0: fix test on Android version 30
     public void askTurnOnGoogle() {
         appStateSpy.prepProblems(makeProblemArr(GOOGLE_OFF));
         assertTrue(appStateSpy.hasProblem(GOOGLE_OFF));
 
         // Cancel
         dialogsSpy.askTurnOnGoogle();
-        viewWithTextId(GOOGLE_OFF.dialogTxt).check(matches(isDisplayed()));
-        viewWithTextId(R.string.dialog_button_fix_problem).check(matches(isDisplayed()));
-        viewWithTextId(R.string.dialog_button_cancel).perform(click());
+        dialogViewWithTextId(GOOGLE_OFF.dialogTxt).check(matches(isDisplayed()));
+        dialogViewWithTextId(R.string.dialog_button_fix_problem).check(matches(isDisplayed()));
+        dialogViewWithTextId(R.string.dialog_button_cancel).perform(click());
         assertTrue(appStateSpy.hasProblem(GOOGLE_OFF));
 
         // Fix
         dialogsSpy.askTurnOnGoogle();
-        viewWithTextId(GOOGLE_OFF.dialogTxt).check(matches(isDisplayed()));
-        viewWithTextId(R.string.dialog_button_fix_problem).perform(click());
+        dialogViewWithTextId(GOOGLE_OFF.dialogTxt).check(matches(isDisplayed()));
+        dialogViewWithTextId(R.string.dialog_button_fix_problem).perform(click());
         assertFalse(appStateSpy.hasProblem(GOOGLE_OFF));
     }
 
-    @Test
+    @Test   // FIXME 0: fix test on Android version 30
     public void askPermissionsAll() {
         appStateSpy.prepProblems(makeProblemArr(PERMISSIONS_ANY_OFF));
         assertTrue(appStateSpy.hasProblem(PERMISSIONS_ANY_OFF));
 
         // Cancel
         dialogsSpy.dlgAskPermissionsAll();
-        viewWithTextId(PERMISSIONS_ANY_OFF.dialogTxt).check(matches(isDisplayed()));
-        viewWithTextId(R.string.dialog_button_fix_problem).check(matches(isDisplayed()));
-        viewWithTextId(R.string.dialog_button_cancel).perform(click());
+        dialogViewWithTextId(PERMISSIONS_ANY_OFF.dialogTxt).check(matches(isDisplayed()));
+        dialogViewWithTextId(R.string.dialog_button_fix_problem).check(matches(isDisplayed()));
+        dialogViewWithTextId(R.string.dialog_button_cancel).perform(click());
         assertTrue(appStateSpy.hasProblem(PERMISSIONS_ANY_OFF));
 
         // Fix
         dialogsSpy.dlgAskPermissionsAll();
-        viewWithTextId(PERMISSIONS_ANY_OFF.dialogTxt).check(matches(isDisplayed()));
-        viewWithTextId(R.string.dialog_button_fix_problem).perform(click());
+        dialogViewWithTextId(PERMISSIONS_ANY_OFF.dialogTxt).check(matches(isDisplayed()));
+        dialogViewWithTextId(R.string.dialog_button_fix_problem).perform(click());
         assertFalse(appStateSpy.hasProblem(PERMISSIONS_ANY_OFF));
     }
 
-    @Test
+    @Test   // FIXME 0: fix test on Android version 30
     public void askDoExit() {
         doNothing().when(mainSpy).exitWithLocationSave();
 
         // Cancel
         dialogsSpy.dlgAskDoExit();
-        viewWithTextId(R.string.dialog_quit).check(matches(isDisplayed()));
-        viewWithTextId(R.string.dialog_button_quit_smartloc).check(matches(isDisplayed()));
-        viewWithTextId(R.string.dialog_button_dont_quit).perform(click());
+        dialogViewWithTextId(R.string.dialog_quit).check(matches(isDisplayed()));
+        dialogViewWithTextId(R.string.dialog_button_quit_smartloc).check(matches(isDisplayed()));
+        dialogViewWithTextId(R.string.dialog_button_dont_quit).perform(click());
         verify(mainSpy, never()).exitWithLocationSave();
 
         // Quit
         dialogsSpy.dlgAskDoExit();
-        viewWithTextId(R.string.dialog_button_quit_smartloc).perform(click());
+        dialogViewWithTextId(R.string.dialog_button_quit_smartloc).perform(click());
         verify(mainSpy, times(1)).exitWithLocationSave();
     }
 
-    @Test
+    @Test   // FIXME 0: fix test on Android version 30
     public void askDoNotExit() {
         doNothing().when(mainSpy).exitWithLocationSave();
 
         // Cancel
         dialogsSpy.dlgAskDoNotExit();
-        viewWithTextId(R.string.dialog_really_quit).check(matches(isDisplayed()));
-        viewWithTextId(R.string.dialog_button_quit_smartloc).check(matches(isDisplayed()));
-        viewWithTextId(R.string.dialog_button_dont_quit).perform(click());
+        dialogViewWithTextId(R.string.dialog_really_quit).check(matches(isDisplayed()));
+        dialogViewWithTextId(R.string.dialog_button_quit_smartloc).check(matches(isDisplayed()));
+        dialogViewWithTextId(R.string.dialog_button_dont_quit).perform(click());
         verify(mainSpy, never()).exitWithLocationSave();
 
         // Quit
         dialogsSpy.dlgAskDoNotExit();
-        viewWithTextId(R.string.dialog_button_quit_smartloc).perform(click());
+        dialogViewWithTextId(R.string.dialog_button_quit_smartloc).perform(click());
         verify(mainSpy, times(1)).exitWithLocationSave();
     }
 

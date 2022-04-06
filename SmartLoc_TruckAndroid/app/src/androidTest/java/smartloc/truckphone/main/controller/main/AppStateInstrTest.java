@@ -29,7 +29,7 @@ public class AppStateInstrTest extends InstrTestBaseUiAuto_AppLaunched {
     }
 
     // =============================================================================================
-    @Test  // FIXME 0: fix test on Android version 24
+    @Test  // FIXME 0: fix test on Android version 24, 30
     public void wifiOffTest() {
         uiWifiSwitch(SwitchState.OFF);
         assertFalse(appStateSpy.isWifiOn());
@@ -63,7 +63,7 @@ public class AppStateInstrTest extends InstrTestBaseUiAuto_AppLaunched {
 //    }
 
     // =============================================================================================
-    @Test
+    @Test   // FIXME 0: fix test on Android version 30
     public void gsmDataOffTest() {
         uiGsmDataSwitch(SwitchState.OFF);
         assertFalse(appStateSpy.isGsmDataOn());

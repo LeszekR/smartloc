@@ -99,9 +99,9 @@
     <!-- RODO SECTION -->
     <!--    <string name="rodo_dialog_title">RODO</string>-->
     <!--    <string name="rodo_check_box_text">Zgadzam się</string>-->
-    <string name="rodo_dialog_message">Zgodnie z przepisami RODO administratorem Twoich danych osobowych będzie Rudniccy-Magetra. Możesz wycofać swoją zgodę na ich przetwarzanie w każdej chwili. \n\nJak to zrobić oraz wszystkie inne szczegóły twoich praw wg. RODO możesz znaleźć na naszej stronie: www.rudniccy-magetra.pl.</string>
+    <string name="dialog_rodo_message">Zgodnie z przepisami RODO administratorem Twoich danych osobowych będzie Rudniccy-Magetra. Możesz wycofać swoją zgodę na ich przetwarzanie w każdej chwili. \n\nJak to zrobić oraz wszystkie inne szczegóły twoich praw wg. RODO możesz znaleźć na naszej stronie: www.rudniccy-magetra.pl.</string>
     <string name="rodo_accept_button_text">Akceptuję</string>
-    <string name="rodo_reject_button_text">Nie akceptuję, zakończ</string>
+    <string name="dialog_rodo_reject_button_text">Nie akceptuję, zakończ</string>
 
     <!-- RODO NOTIFICATION DIALOG SECTION -->
     <string name="rodo_notification_title">UWAGA</string>

@@ -114,9 +114,9 @@
     <string name="dialog_button_quit_smartloc">Quit SmartLoc</string>
 
     <!-- GDPR SECTION -->
-    <string name="rodo_dialog_message">According to GDPR regulations your personal data passed here will be managed by Rudniccy-Magetra.  You can withdraw your consent to processing them at any moment. \n\nHow to do it and all the details of your GDPR rights are on our webpage: www.rudniccy-magetra.pl.</string>
+    <string name="dialog_rodo_message">According to GDPR regulations your personal data passed here will be managed by Rudniccy-Magetra.  You can withdraw your consent to processing them at any moment. \n\nHow to do it and all the details of your GDPR rights are on our webpage: www.rudniccy-magetra.pl.</string>
     <string name="rodo_accept_button_text">Accept</string>
-    <string name="rodo_reject_button_text">Quit SmartLoc</string>
+    <string name="dialog_rodo_reject_button_text">Quit SmartLoc</string>
 
     <!-- GDPR NOTIFICATION DIALOG SECTION -->
     <string name="rodo_notification_title">CAUTION</string>

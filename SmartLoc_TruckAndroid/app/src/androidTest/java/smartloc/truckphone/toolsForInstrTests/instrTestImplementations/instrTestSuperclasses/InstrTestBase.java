@@ -237,8 +237,8 @@ public class InstrTestBase {
      */
     // =============================================================================================
     public void clickEspresso_TextId(int textId) {
-//        viewWithTextId(textId).check(isShowing());
-        viewWithTextId(textId).perform(click());
+//        dialogViewWithTextId(textId).check(isShowing());
+        dialogViewWithTextId(textId).perform(click());
     }
 
     public void clickEspresso_Text(@NotNull String... texts) {
@@ -280,7 +280,7 @@ public class InstrTestBase {
     }
 
     public void assertTrackingStartShow() {
-        viewWithTextId(R.string.dialog_tracking_start_button_start_now).check(isShowing());
+        dialogViewWithTextId(R.string.dialog_tracking_start_button_start_now).check(isShowing());
     }
 
 
@@ -381,8 +381,8 @@ public class InstrTestBase {
         return viewInteraction;
     }
 
-    public ViewInteraction viewWithTextId(int textId) {
-        return onView(withText(textId));
+    public ViewInteraction dialogViewWithTextId(int textId) {
+        return onView(withText(textId));  // .inRoot(isDialog());
 //        for (int i = 0; i < 20; i++){
 //            try{
 //                if (i > 0)
@@ -395,8 +395,12 @@ public class InstrTestBase {
 //        throw MException.get(EInstrTestException.ESPRESSO_VIEW_NOT_FOUND, "InstrTestBase-STATIC");
     }
 
-    public ViewInteraction viewWithProblem(@NotNull EProblem problem) {
-        return viewWithTextId(Objects.requireNonNull(problem.problemListTxt));
+    public ViewInteraction viewWithTextId(int textId) {
+        return onView(withText(textId));
+    }
+
+        public ViewInteraction viewWithProblem(@NotNull EProblem problem) {
+        return dialogViewWithTextId(Objects.requireNonNull(problem.problemListTxt));
     }
 
     @NotNull
@@ -428,7 +432,7 @@ public class InstrTestBase {
      * Make sure it works !
      */
     public void checkEspresso_NotShowing_ByTextId(int textId) {
-        ViewInteraction viewInteraction = viewWithTextId(textId);
+        ViewInteraction viewInteraction = dialogViewWithTextId(textId);
         try {
             viewInteraction.check(doesNotExist());
         } catch (Exception e) {
@@ -468,7 +472,7 @@ public class InstrTestBase {
         assert textIds.length > 0;
         boolean success = false;
         for (int id : textIds) {
-            final ViewInteraction viewInteraction = viewWithTextId(id);
+            final ViewInteraction viewInteraction = dialogViewWithTextId(id);
             try {
                 viewInteraction
                         .check(isShowing())

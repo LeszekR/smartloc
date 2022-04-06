@@ -448,22 +448,22 @@ public class InstrTestBase_Functional extends InstrTestBaseUiAuto {
     // Dialog fix-tracking-problems
     protected void assertAskFixTracking_General_Showing() {
         viewWithId(R.id.dialog_problem_multi_fix).check(isShowing());
-        viewWithTextId(R.string.dialog_enable_tracking_general).check(isShowing());
+        dialogViewWithTextId(R.string.dialog_enable_tracking_general).check(isShowing());
     }
 
     protected void assertAskFixTracking_DuringOrder_Showing() {
         viewWithId(R.id.dialog_problem_multi_fix).check(isShowing());
-        viewWithTextId(R.string.dialog_enable_tracking_during_order).check(isShowing());
+        dialogViewWithTextId(R.string.dialog_enable_tracking_during_order).check(isShowing());
     }
 
     protected void assertAskFixTracking_Later_Showing() {
         viewWithId(R.id.dialog_problem_multi_fix).check(isShowing());
-        viewWithTextId(R.string.dialog_enable_tracking_later).check(isShowing());
+        dialogViewWithTextId(R.string.dialog_enable_tracking_later).check(isShowing());
     }
 
     protected void assertAskFixTracking_FixOtherProblems_Showing() {
         viewWithId(R.id.dialog_problem_multi_fix).check(isShowing());
-        viewWithTextId(R.string.dialog_enable_tracking_fix_other_problems).check(isShowing());
+        dialogViewWithTextId(R.string.dialog_enable_tracking_fix_other_problems).check(isShowing());
     }
 
     protected void assertAskFixTracking_NotShowing() {
@@ -476,7 +476,7 @@ public class InstrTestBase_Functional extends InstrTestBaseUiAuto {
 
     // Reminders
     protected void assertReminders_Showing() {
-        viewWithTextId(R.string.dialog_reminders_with_problems).check(isShowing());
+        dialogViewWithTextId(R.string.dialog_reminders_with_problems).check(isShowing());
     }
 
     protected void assertReminders_NotShowing() {

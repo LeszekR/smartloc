@@ -51,7 +51,7 @@ public class ProblemFixer_Test extends InstrTestBaseUiAuto {
         uiWaitForTextId(R.string.activity_orders_all_title);
     }
 
-    @Test
+    @Test   // FIXME 0: fix test on Android version 30
     public void openAllOrdersActivity__whenAppNotVisible() {
         problemFixerSpy.fix(EProblem.ORDER_NEW);
         uiWaitForTextId(R.string.activity_orders_all_title);

@@ -154,7 +154,7 @@ public class NotificationsTest extends InstrTestBaseUiAuto {
     }
 
     @SuppressWarnings("ConstantConditions")
-    @Test  // FIXME 0: fix test on Android version 24
+    @Test  // FIXME 0: fix test on Android version 24, 30
     public void showTapMultipleNotifications() {
 
         notifications.showAskTracking();
