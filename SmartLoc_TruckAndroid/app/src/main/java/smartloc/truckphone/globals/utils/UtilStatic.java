@@ -125,6 +125,10 @@ public class UtilStatic {
         return minVersionByNumber(P);
     }
 
+    public static boolean maxVersionByNumber(int version) {
+        return Build.VERSION.SDK_INT <= version;
+    }
+
     public static boolean minVersionByNumber(int version) {
         return Build.VERSION.SDK_INT >= version;
     }

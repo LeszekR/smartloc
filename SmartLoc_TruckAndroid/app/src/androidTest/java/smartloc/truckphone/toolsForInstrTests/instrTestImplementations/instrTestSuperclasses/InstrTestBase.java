@@ -7,7 +7,6 @@ import android.location.LocationManager;
 import android.net.wifi.WifiManager;
 import android.os.Build;
 import android.os.RemoteException;
-import android.provider.Settings;
 import android.service.notification.StatusBarNotification;
 import android.telephony.TelephonyManager;
 import android.view.KeyEvent;
@@ -52,6 +51,8 @@ import smartloc.truckphone.features.tracking.controller.locReceiver.LocReceiverG
 import smartloc.truckphone.features.tracking.controller.locReceiver.LocReceiverNet;
 import smartloc.truckphone.features.tracking.model.LocStorage;
 import smartloc.truckphone.globals.dagger.AppGraph;
+import smartloc.truckphone.globals.utils.EPhoneSettings;
+import smartloc.truckphone.globals.utils.Util;
 import smartloc.truckphone.globals.utils.UtilsTime;
 import smartloc.truckphone.info.infoForPhoneUser.controller.GoogleGpsOnDialog;
 import smartloc.truckphone.info.infoForPhoneUser.controller.Info;
@@ -109,7 +110,7 @@ import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 import static org.mockito.Mockito.reset;
-import static smartloc.truckphone.globals.utils.UtilStatic.isVersionExactly;
+import static smartloc.truckphone.globals.utils.UtilStatic.minVersionByNumber;
 import static smartloc.truckphone.globals.utils.UtilStatic.minVersion_M;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.GPS_OFF;
 import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.PACKAGE_NAME;
@@ -130,6 +131,7 @@ public class InstrTestBase {
     protected Reminders reminders;
     protected ReqsStorage reqsStorage;
     protected VisibilityChecker visibilityChecker;
+    protected Util util;
 
     // spies
     protected AppGraph appGraph;
@@ -191,6 +193,8 @@ public class InstrTestBase {
         visibilityChecker = appGraph.visibilityChecker();
         notifications = appGraph.notifications();
         reminders = appGraph.reminders();
+        util = appGraph.util();
+        util = appGraph.util();
 
         // Mocks, Spies
         appGraph = ((InstrTestMain) Main.getMainContext()).appGraph;
@@ -257,6 +261,7 @@ public class InstrTestBase {
         // If exception was thrown by Espresso then here we may still have running WaitingThread
         WaitingUtils.killThread(waitingThread);
         WaitingLock.deactivate();
+        device.pressHome();
     }
 
     public int nEventsScheduled(@NotNull EEventReport eEventReport) {
@@ -474,7 +479,7 @@ public class InstrTestBase {
             return true;
 
 //        NotificationManagerCompat notificationManager = (NotificationManagerCompat) getSystemService(main, NotificationManagerCompat.class);
-        NotificationManager notificationManager = (NotificationManager) getSystemService(main, NotificationManager.class);
+        NotificationManager notificationManager = getSystemService(main, NotificationManager.class);
         StatusBarNotification[] notifications = notificationManager.getActiveNotifications();
         for (StatusBarNotification notification : notifications)
             if (notification.getId() == notifId)
@@ -554,8 +559,6 @@ public class InstrTestBase {
 //        } catch (RemoteException | UiObjectNotFoundException e) {
             e.printStackTrace();
         }
-        /**/
-        int i = 0;
     }
 
 
@@ -563,36 +566,6 @@ public class InstrTestBase {
      * SET THE PHONE
      */
     // =============================================================================================
-    protected void uiGpsSwitch(@NotNull SwitchState switchState) {
-        final boolean waitForAppVisible = appStateSpy.isAppVisible();
-
-        boolean isOn = ((LocationManager) mainSpy.getSystemService(Context.LOCATION_SERVICE)).isProviderEnabled(LocationManager.GPS_PROVIDER);
-        if (isOn == switchState.equals(ON))
-            return;
-
-        Intent intent = new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-        mainSpy.startActivity(intent);
-
-        UiObject switchGPS = device.findObject(new UiSelector().className("android.widget.Switch"));
-
-        try {
-            switch (switchState) {
-                case ON:
-                    if (switchGPS.getText().equals("OFF") || !switchGPS.isChecked())
-                        switchGPS.click();
-                    break;
-                case OFF:
-                    if (switchGPS.getText().equals("ON") || switchGPS.isChecked())
-                        switchGPS.click();
-            }
-        } catch (UiObjectNotFoundException e) {
-            e.printStackTrace();
-        }
-
-        uiGoBackToApp(1, waitForAppVisible);
-        waitForOsSetGps(switchState.equals(ON));
-    }
-
     protected void realToggleGps(boolean on) {
         ((InstrTestLocationManager) locationManagerSpy).useRealLocationManager(mainSpy);
         appStateSpy.realCheckProblems(GPS_OFF);
@@ -608,12 +581,41 @@ public class InstrTestBase {
 
     private void waitForOsSetGps(boolean gpsActive) {
         int interval = 100;
-        int n = (int) (waitTime() / interval);
+        int n = waitTime() / interval;
         for (int i = 0; i < n; i++)
             if (appStateSpy.isGpsOn() == gpsActive)
                 break;
             else
                 WaitingUtils.justBlockAndWait(interval, interval);
+    }
+
+    protected void uiGpsSwitch(@NotNull SwitchState switchState) {
+        final boolean waitForAppVisible = appStateSpy.isAppVisible();
+
+        boolean isOn = ((LocationManager) mainSpy.getSystemService(Context.LOCATION_SERVICE)).isProviderEnabled(LocationManager.GPS_PROVIDER);
+        if (isOn == switchState.equals(ON))
+            return;
+
+        util.openPhoneSettings(EPhoneSettings.LOCATION);
+
+        UiObject switchGPS = device.findObject(new UiSelector().className("android.widget.Switch"));
+
+        try {
+            switch (switchState) {
+                case ON:
+                    if (!switchGPS.isChecked())
+                        switchGPS.click();
+                    break;
+                case OFF:
+                    if (switchGPS.isChecked())
+                        switchGPS.click();
+            }
+        } catch (UiObjectNotFoundException e) {
+            e.printStackTrace();
+        }
+
+        uiGoBackToApp(waitForAppVisible);
+        waitForOsSetGps(switchState.equals(ON));
     }
 
     protected void uiGsmDataSwitch(SwitchState switchState) {
@@ -629,19 +631,16 @@ public class InstrTestBase {
         if (isOn == switchState.equals(ON))
             return;
 
-        Intent intent = new Intent(Settings.ACTION_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-        mainSpy.startActivity(intent);
-        int nPressBack = 1;
+        util.openPhoneSettings(EPhoneSettings.MOBILE_DATA);
 
         List<UiObject2> switchList;
         UiObject2 switchGSM;
 
-        if (isVersionExactly(28)) {
+        if (minVersionByNumber(28)) {
             uiClick_byTextContains(true, true, "Network & internet");
             uiClick_byTextContains(true, true, "obile network");
-            nPressBack += 2;
         } else {
-            nPressBack += uiClick_byTextContains(true, true, "Data usage") ? 1 : 0;
+            uiClick_byTextContains(true, true, "ata usage");
         }
 
         switchList = device.findObjects(By.clazz("android.widget.Switch"));
@@ -651,28 +650,21 @@ public class InstrTestBase {
 
         switch (switchState) {
             case ON:
-                if (switchGSM.getText().equals("OFF") || !switchGSM.isChecked())
+                if (!switchGSM.isChecked())
+//                if (switchGSM.getText().equals("OFF") || !switchGSM.isChecked())
                     switchGSM.click();
                 break;
             case OFF:
-                if (switchGSM.getText().equals("ON") || switchGSM.isChecked())
+                if (switchGSM.isChecked())
+//                if (switchGSM.getText().equals("ON") || switchGSM.isChecked())
                     switchGSM.click();
                 break;
         }
 
-        if (!isVersionExactly(28))
+//        if (!isVersionExactly(28))
             uiClick_byTextContains(false, true, "OK");
 
-        uiGoBackToApp(nPressBack, isVisible);
-    }
-
-    private void uiGoBackToApp(int nPressBack, boolean waitForAppVisible) {
-        for (int i = 0; i < nPressBack; i++)
-            device.pressBack();
-        if (uiWaitForTextsContained("Improve location"))
-            device.pressBack();
-        if (waitForAppVisible)
-            uiWaitForApp();
+        uiGoBackToApp(isVisible);
     }
 
     protected void uiWifiSwitch(SwitchState switchState) {
@@ -682,19 +674,21 @@ public class InstrTestBase {
         if (isOn == switchState.equals(ON))
             return;
 
-        Intent intent = new Intent(Settings.ACTION_WIFI_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-        context.startActivity(intent);
+        util.openPhoneSettings(EPhoneSettings.WIFI);
+
         device.wait(Until.hasObject(By.clazz("android.widget.Switch")), waitTime());
         UiObject switchWIFI = device.findObject(new UiSelector().className("android.widget.Switch"));
 
         try {
             switch (switchState) {
                 case ON:
-                    if (switchWIFI.getText().equals("OFF"))
+                    if (!switchWIFI.isChecked())
+//                    if (switchWIFI.getText().equals("OFF"))
                         switchWIFI.click();
                     break;
                 case OFF:
-                    if (switchWIFI.getText().equals("ON"))
+                    if (switchWIFI.isChecked())
+//                    if (switchWIFI.getText().equals("ON"))
                         switchWIFI.click();
                     break;
             }
@@ -702,7 +696,17 @@ public class InstrTestBase {
             e.printStackTrace();
         }
 
-        uiGoBackToApp(1, waitForAppVisible);
+        uiGoBackToApp(waitForAppVisible);
+    }
+
+    private void uiGoBackToApp(boolean waitForAppVisible) {
+        uiLaunchApp();
+//        for (int i = 0; i < nPressBack; i++)
+//            device.pressBack();
+//        if (uiWaitForTextsContained("Improve location"))
+//            device.pressBack();
+        if (waitForAppVisible)
+            uiWaitForApp();
     }
 
     public UiObject uiOpenPermissions() throws UiObjectNotFoundException {

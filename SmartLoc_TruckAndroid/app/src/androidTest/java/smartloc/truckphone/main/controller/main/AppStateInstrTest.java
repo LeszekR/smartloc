@@ -1,17 +1,25 @@
 package smartloc.truckphone.main.controller.main;
 
+import org.junit.Before;
 import org.junit.Test;
 
-import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestLocationManager;
 import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestSuperclasses.InstrTestBaseUiAuto_AppLaunched;
 import smartloc.truckphone.toolsForInstrTests.instrTestUtils.SwitchState;
 
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
+import static org.mockito.Mockito.reset;
 
 
 public class AppStateInstrTest extends InstrTestBaseUiAuto_AppLaunched {
+
+
+    @Before
+    public void setUp() {
+        super.setUp();
+        reset(appStateSpy);
+    }
 
     @Test
     public void gpsOnTest() {
@@ -22,12 +30,23 @@ public class AppStateInstrTest extends InstrTestBaseUiAuto_AppLaunched {
 
     @Test
     public void gpsOffTest() {
-        ((InstrTestLocationManager) appGraph.locationManager()).useRealLocationManager(mainSpy);
-        appStateSpy.realCheckProblems(EProblem.GPS_OFF);
         uiGpsSwitch(SwitchState.OFF);
         assertFalse(appStateSpy.isGpsOn());
     }
 
+
+    // =============================================================================================
+    @Test
+    public void gsmDataOffTest() {
+        uiGsmDataSwitch(SwitchState.OFF);
+        assertFalse(appStateSpy.isGsmDataOn());
+    }
+
+    @Test
+    public void gsmDataOnTest() {
+        uiGsmDataSwitch(SwitchState.ON);
+        assertTrue(appStateSpy.isGsmDataOn());
+    }
     // =============================================================================================
     @Test
     public void wifiOffTest() {
@@ -61,18 +80,5 @@ public class AppStateInstrTest extends InstrTestBaseUiAuto_AppLaunched {
 //    public void wifiOnAndConnectedToNetworkTest() {
 //        assertTrue(appStateSpy.hasWifiSignal());
 //    }
-
-    // =============================================================================================
-    @Test
-    public void gsmDataOffTest() {
-        uiGsmDataSwitch(SwitchState.OFF);
-        assertFalse(appStateSpy.isGsmDataOn());
-    }
-
-    @Test
-    public void gsmDataOnTest() {
-        uiGsmDataSwitch(SwitchState.ON);
-        assertTrue(appStateSpy.isGsmDataOn());
-    }
 }
 
