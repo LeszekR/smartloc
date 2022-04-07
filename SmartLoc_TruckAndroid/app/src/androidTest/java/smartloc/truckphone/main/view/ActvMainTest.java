@@ -1,8 +1,8 @@
 package smartloc.truckphone.main.view;
 
-import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestSuperclasses.InstrTestBaseUiAuto;
+import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestSuperclasses.InstrTestBase;
 
-public class ActvMainTest extends InstrTestBaseUiAuto {
+public class ActvMainTest extends InstrTestBase {
 
 //    @Test  // TODO 1: make test
 //    public void updateButtonTracking() {

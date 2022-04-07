@@ -2,15 +2,12 @@ package smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTes
 
 import org.jetbrains.annotations.NotNull;
 
-import java.sql.Date;
-
 import lombok.Builder;
 import smartloc.truckphone.R;
 import smartloc.truckphone.globals.components.model.ProblemArr;
 import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.truckphone.toolsForInstrTests.instrTestUtils.SwitchState;
 
-import static androidx.test.espresso.assertion.ViewAssertions.doesNotExist;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.mockito.ArgumentMatchers.any;
@@ -33,7 +30,7 @@ import static smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils.jus
 import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.mainThread;
 import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.makeProblemArr;
 
-public class InstrTestBase_Functional extends InstrTestBaseUiAuto {
+public class InstrTestBase_Functional extends InstrTestBase {
 
     // DO IT IN ESPRESSO - but then you must
     // - mock gps-on / off
@@ -107,7 +104,6 @@ public class InstrTestBase_Functional extends InstrTestBaseUiAuto {
         );
     }
 
-    @SuppressWarnings("ConstantConditions")
     protected void with(@NotNull WithState withState) {
         withState.verifyMe();
 
@@ -123,9 +119,9 @@ public class InstrTestBase_Functional extends InstrTestBaseUiAuto {
 
         // GPS
         if (withState.gpsOn)
-            uiGpsSwitch(device, mainSpy, SwitchState.ON);
+            uiGpsSwitch(SwitchState.ON);
         else
-            uiGpsSwitch(device, mainSpy, SwitchState.OFF);
+            uiGpsSwitch(SwitchState.OFF);
 
         // OTHER PROBLEMS OF LOCATING
         if (!withState.locAvailableOtherwise)
@@ -213,73 +209,10 @@ public class InstrTestBase_Functional extends InstrTestBaseUiAuto {
         uiClick_Notification(R.string.problem_gps_off_notif_text);
     }
 
-    protected void clickNotifAskSwitchToGps() {
-        uiClick_Notification(R.string.problem_switch_to_gps_notif_text);
-    }
-
-    protected void clickNotifAskTracking() {
-        uiClick_Notification(R.string.problem_tracking_off_notif_text);
-    }
-
-
-    // Toggle tracking button
-    protected void clickButtonTrackingToggle() {
-        viewWithId(R.id.activity_main).check(isShowing());
-        clickEspresso_ViewId(R.id.button_tracking);
-    }
-
 
     // GoogleGpsOn dialog
     protected void clickGoogleGpsOn_TurnOn() {
         uiClick_byTextContains(true, true, "Ok", "OK");
-    }
-
-    protected void clickGoogleGpsOn_Cancel() {
-        uiClick_byTextContains(true, true, "thanks", "THANKS");
-    }
-
-
-    // Tracking start dialog
-    protected void clickDialogTrackingStart_Now() {
-        assertTrackingStartDialog_Showing();
-        clickEspresso_TextId(R.string.dialog_tracking_start_button_start_now);
-        assertTrackingStartDialog_NotShowing();
-    }
-
-    protected void clickDialogTrackingStart_Later() {
-        assertTrackingStartDialog_Showing();
-        clickEspresso_TextId(R.string.dialog_tracking_start_button_start_delayed);
-        assertTrackingStartDialog_NotShowing();
-    }
-
-    protected void clickDialogTrackingStart_Cancel() {
-        assertTrackingStartDialog_Showing();
-        clickEspresso_TextId(R.string.dialog_button_cancel);
-        assertTrackingStartDialog_NotShowing();
-    }
-
-
-    // Tracking stop dialog
-    protected void clickDialogTrackingStop_Stop() {
-        assertTrackingStopDialog_Showing();
-        clickEspresso_TextId(R.string.dialog_tracking_stop_button_stop);
-        assertTrackingStopDialog_NotShowing();
-    }
-
-    protected void clickDialogTrackingStop_Cancel() {
-        assertTrackingStopDialog_Showing();
-        clickEspresso_TextId(R.string.dialog_tracking_stop_button_dont_stop);
-        assertTrackingStopDialog_NotShowing();
-    }
-
-    protected void clickFixProblem(@NotNull EProblem problem) {
-        viewWithId(R.id.dialog_problem_multi_fix).check(isShowing());
-        clickEspresso_Problem(problem);
-    }
-
-    protected void mainLoopActivateTracking() {
-        locStorage.setTrackingAutoActivateDate(new Date(0, 0, 0));
-        mainLoopSpy.enableTaskSingleRun(MAINLOOP_AUTOSTART_TRACKING, true, true);
     }
 
 
@@ -358,31 +291,6 @@ public class InstrTestBase_Functional extends InstrTestBaseUiAuto {
         }
     }
 
-    protected void assertNotifAskGps_ShownTimes(int nTimes) {
-        verify(notificationsSpy, times(nTimes)).showAskGps();
-    }
-
-    protected void assertNotifAskTracking_ShownTimes(int nTimes) {
-        verify(notificationsSpy, times(nTimes)).showAskGps();
-    }
-
-    protected void assertNotifSwitchToGps_ShownTimes(int nTimes) {
-        verify(notificationsSpy, times(nTimes)).showAskSwitchToGps();
-    }
-
-
-    protected void assertNotifAskGps_CancelledTimes(int nTimes) {
-        verify(notificationsSpy, times(nTimes)).cancelAskGps();
-    }
-
-    protected void assertNotifAskTracking_CancelledTimes(int nTimes) {
-        verify(notificationsSpy, times(nTimes)).cancelAskGps();
-    }
-
-    protected void assertNotifSwitchToGps_CancelledTimes(int nTimes) {
-        verify(notificationsSpy, times(nTimes)).cancelAskSwitchToGps();
-    }
-
 
     // DIALOGS
     @Builder
@@ -415,81 +323,12 @@ public class InstrTestBase_Functional extends InstrTestBaseUiAuto {
     }
 
 
-    // Dialog Google Gps on
-    protected void assertGoogleGpsOnDialog_Showing() {
-        viewWithText_checkedIsShowing("thanks", "THANKS");
-    }
-
-    protected void assertGoogleGpsOnDialog_NotShowing() {
-        checkEspresso_NotShowing_ByText("thanks", "THANKS");
-    }
-
-
-    // Dialog start-tracking
-    protected void assertTrackingStartDialog_Showing() {
-        viewWithId(R.id.dialog_tracking_start).check(isShowing());
-    }
-
-    protected void assertTrackingStartDialog_NotShowing() {
-        viewWithId(R.id.dialog_tracking_start).check(doesNotExist());
-    }
-
-
-    // Dialog stop-tracking
-    protected void assertTrackingStopDialog_Showing() {
-        viewWithId(R.id.dialog_tracking_stop).check(isShowing());
-    }
-
-    protected void assertTrackingStopDialog_NotShowing() {
-        viewWithId(R.id.dialog_tracking_stop).check(doesNotExist());
-    }
-
-
-    // Dialog fix-tracking-problems
-    protected void assertAskFixTracking_General_Showing() {
-        viewWithId(R.id.dialog_problem_multi_fix).check(isShowing());
-        dialogViewWithTextId(R.string.dialog_enable_tracking_general).check(isShowing());
-    }
-
-    protected void assertAskFixTracking_DuringOrder_Showing() {
-        viewWithId(R.id.dialog_problem_multi_fix).check(isShowing());
-        dialogViewWithTextId(R.string.dialog_enable_tracking_during_order).check(isShowing());
-    }
-
-    protected void assertAskFixTracking_Later_Showing() {
-        viewWithId(R.id.dialog_problem_multi_fix).check(isShowing());
-        dialogViewWithTextId(R.string.dialog_enable_tracking_later).check(isShowing());
-    }
-
-    protected void assertAskFixTracking_FixOtherProblems_Showing() {
-        viewWithId(R.id.dialog_problem_multi_fix).check(isShowing());
-        dialogViewWithTextId(R.string.dialog_enable_tracking_fix_other_problems).check(isShowing());
-    }
-
-    protected void assertAskFixTracking_NotShowing() {
-        checkEspresso_NotShowing_ByTextId(R.string.dialog_enable_tracking_general);
-        checkEspresso_NotShowing_ByTextId(R.string.dialog_enable_tracking_during_order);
-        checkEspresso_NotShowing_ByTextId(R.string.dialog_enable_tracking_later);
-        checkEspresso_NotShowing_ByTextId(R.string.dialog_enable_tracking_fix_other_problems);
-    }
-
-
-    // Reminders
-    protected void assertReminders_Showing() {
-        dialogViewWithTextId(R.string.dialog_reminders_with_problems).check(isShowing());
-    }
-
-    protected void assertReminders_NotShowing() {
-        checkEspresso_NotShowing_ByTextId(R.string.dialog_reminders_with_problems);
-    }
-
-
     // - UI tracking button color (GREEN, YELLOW, RED)
     // ...........................................................
     // methods ready in InstrTestUtils
-    // - assertTrackingButtonColorOk
-    // - assertTrackingButtonColorWarning
-    // - assertTrackingButtonColorAlarm
+    // - espressoAssertTrackingButtonColorOk
+    // - espressoAssertTrackingButtonColorWarning
+    // - espressoAssertTrackingButtonColorAlarm
 
 
     /**
@@ -620,13 +459,13 @@ public class InstrTestBase_Functional extends InstrTestBaseUiAuto {
 
         switch (assertFinalAppState.colorToggleTrackingButton) {
             case GREEN:
-                assertTrackingButtonColorOk();
+                espressoAssertTrackingButtonColorOk();
                 break;
             case YELLOW:
-                assertTrackingButtonColorWarning();
+                espressoAssertTrackingButtonColorWarning();
                 break;
             case RED:
-                assertTrackingButtonColorAlarm();
+                espressoAssertTrackingButtonColorAlarm();
                 break;
         }
 

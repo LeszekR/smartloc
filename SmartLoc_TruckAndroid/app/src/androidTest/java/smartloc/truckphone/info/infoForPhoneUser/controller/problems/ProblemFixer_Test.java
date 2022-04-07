@@ -4,10 +4,10 @@ import org.junit.Before;
 import org.junit.Test;
 
 import smartloc.truckphone.R;
-import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestSuperclasses.InstrTestBaseUiAuto;
+import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestSuperclasses.InstrTestBase;
 import smartloc.truckphone.toolsForInstrTests.instrTestUtils.SwitchState;
 
-public class ProblemFixer_Test extends InstrTestBaseUiAuto {
+public class ProblemFixer_Test extends InstrTestBase {
 
     @Before
     public void setUp() {
@@ -15,7 +15,7 @@ public class ProblemFixer_Test extends InstrTestBaseUiAuto {
         problemFixerSpy.setUseRealMethods(true);
     }
 
-    @Test
+    @Test  // FIXME 0: on Android version 30
     public void fix_GPS_OFF() {
         uiLaunchApp();
         uiGpsSwitch(SwitchState.OFF);
@@ -51,8 +51,8 @@ public class ProblemFixer_Test extends InstrTestBaseUiAuto {
         uiWaitForTextId(R.string.activity_orders_all_title);
     }
 
-    @Test   // FIXME 0: fix test on Android version 30
-    public void openAllOrdersActivity__whenAppNotVisible() {
+    @Test
+        public void openAllOrdersActivity__whenAppNotVisible() {
         problemFixerSpy.fix(EProblem.ORDER_NEW);
         uiWaitForTextId(R.string.activity_orders_all_title);
     }

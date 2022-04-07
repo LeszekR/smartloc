@@ -42,7 +42,7 @@
 // */
 //@RunWith(AndroidJUnit4.class)
 //@SdkSuppress(minSdkVersion = 18)
-//public class GpsDialog_AutomatorTest extends InstrTestBaseUiAuto {
+//public class GpsDialog_AutomatorTest extends InstrTestBase {
 //
 //    private UiDevice device;
 //

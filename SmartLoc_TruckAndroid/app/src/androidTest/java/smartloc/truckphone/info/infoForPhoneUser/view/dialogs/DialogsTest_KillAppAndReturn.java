@@ -22,11 +22,11 @@ public class DialogsTest_KillAppAndReturn extends InstrTestBaseUiAuto_AppLaunche
     @Ignore("Can't kill app in mid-test - test framework crashes then")
     @Test  // TODO 2: make test if possible
     public void withAnyDialogOnTop__whenAppBackKilledReturns__showsLastDialog() {
-        viewWithTextId(R.string.button_main_all_orders).check(isShowing());
+        viewWaitWithTextId(R.string.button_main_all_orders).check(isShowing());
         device.pressHome();
         adbKillApp();
-        uiReturnToApplicationFromRecent(device);
-        viewWithTextId(R.string.button_main_all_orders).check(isShowing());
+        uiReturnToApplicationFromRecent();
+        viewWaitWithTextId(R.string.button_main_all_orders).check(isShowing());
     }
 
     @Ignore("Can't kill app in mid-test - test framework crashes then")

@@ -3,7 +3,7 @@ package smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTes
 import org.junit.Before;
 
 
-public class InstrTestBaseUiAuto_AppLaunched extends InstrTestBaseUiAuto {
+public class InstrTestBaseUiAuto_AppLaunched extends InstrTestBase {
 
     @Override
     @Before

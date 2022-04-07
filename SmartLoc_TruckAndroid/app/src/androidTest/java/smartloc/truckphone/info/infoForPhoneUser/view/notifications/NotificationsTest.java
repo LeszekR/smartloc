@@ -7,7 +7,7 @@ import smartloc.truckphone.R;
 import smartloc.truckphone.globals.components.model.ProblemArr;
 import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils;
-import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestSuperclasses.InstrTestBaseUiAuto;
+import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestSuperclasses.InstrTestBase;
 
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
@@ -23,7 +23,7 @@ import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EPro
 import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.makeProblemArr;
 import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.waitTime;
 
-public class NotificationsTest extends InstrTestBaseUiAuto {
+public class NotificationsTest extends InstrTestBase {
 
 
     @Before
@@ -76,7 +76,7 @@ public class NotificationsTest extends InstrTestBaseUiAuto {
                 () -> notifications.showAskReminders(),
                 R.string.notif_reminders_title,
                 R.string.dialog_reminders_ok);
-        clickEspresso_TextId(R.string.dialog_button_ok);
+        espressoClick_TextId(R.string.dialog_button_ok);
         device.wait(uiUntilGoneByTextContainsId(R.string.dialog_reminders_ok), waitTime());
 
 
@@ -153,8 +153,7 @@ public class NotificationsTest extends InstrTestBaseUiAuto {
                 "thanks", "THANKS");
     }
 
-    @SuppressWarnings("ConstantConditions")
-    @Test  // FIXME 0: fix test on Android version 24, 30
+    @Test  // FIXME 0: fix test on Android version 24, 28, 30
     public void showTapMultipleNotifications() {
 
         notifications.showAskTracking();

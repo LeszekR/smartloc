@@ -44,7 +44,7 @@
 //@SdkSuppress(minSdkVersion = 18)
 //@Ignore("Restore or remove when app is fully implemented and MainLoop works")
 //// TODO 9: TEST: fix, restore or remove OLD TEST
-//public class RodoDialog_AutomatorTest extends InstrTestBaseUiAuto {
+//public class RodoDialog_AutomatorTest extends InstrTestBase {
 //
 //    private static final String PHONE_NUMBER = "536171969";
 //

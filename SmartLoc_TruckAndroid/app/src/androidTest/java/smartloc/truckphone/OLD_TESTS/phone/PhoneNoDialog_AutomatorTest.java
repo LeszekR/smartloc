@@ -43,7 +43,7 @@
 //@SdkSuppress(minSdkVersion = 18)
 //@MediumTest
 //// TODO 9: TEST: fix, restore or remove OLD TEST
-//public class PhoneNoDialog_AutomatorTest extends InstrTestBaseUiAuto {
+//public class PhoneNoDialog_AutomatorTest extends InstrTestBase {
 //
 //    private static final String PHONE_NUMBER = "536171969";
 //    private static final String COUNTRY_SYMBOL = "IT";

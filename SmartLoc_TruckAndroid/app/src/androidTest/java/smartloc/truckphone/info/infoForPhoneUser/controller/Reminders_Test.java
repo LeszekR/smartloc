@@ -12,10 +12,9 @@ import smartloc.truckphone.globals.utils.UtilsTime;
 import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.truckphone.main.controller.main.mainLoop.EMainTask;
 import smartloc.truckphone.main.model.ReqsStorage;
-import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestSuperclasses.InstrTestBaseUiAuto;
+import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestSuperclasses.InstrTestBase;
 
 import static androidx.test.espresso.action.ViewActions.click;
-import static androidx.test.espresso.assertion.ViewAssertions.doesNotExist;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotEquals;
@@ -39,7 +38,7 @@ import static smartloc.truckphone.info.infoForPhoneUser.view.dialogs.DialogFrag_
 import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.makeProblemArr;
 import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.waitTime;
 
-public class Reminders_Test extends InstrTestBaseUiAuto {
+public class Reminders_Test extends InstrTestBase {
 
     Config config;
     UtilsTime utilsTime;
@@ -82,7 +81,7 @@ public class Reminders_Test extends InstrTestBaseUiAuto {
         assertTrue(equalProblems(problems, reminders.getProblems()));
     }
 
-    @Test   // FIXME 0: fix test on Android version 30
+    @Test
     public void whenAppVisible_notVisible__showReminders__doesOrNot_ShowSuccessSave() {
         // APP VISIBLE
         uiLaunchApp();
@@ -98,11 +97,11 @@ public class Reminders_Test extends InstrTestBaseUiAuto {
 
         reminders.showReminders(problems, false);
 
-        dialogViewWithTextId(R.string.dialog_reminders_with_problems).check(doesNotExist());
-        dialogViewWithTextId(R.string.dialog_reminders_ok).check(isShowing());
+        assertNotExistsWithTextId(R.string.dialog_reminders_with_problems);
+        viewWaitWithTextId(R.string.dialog_reminders_ok).check(isShowing());
         assertNull(reqsStorage.getReminders());
-        dialogViewWithTextId(R.string.dialog_button_ok).perform(click());
-        dialogViewWithTextId(R.string.dialog_reminders_ok).check(doesNotExist());
+        viewWaitWithTextId(R.string.dialog_button_ok).perform(click());
+        assertNotExistsWithTextId(R.string.dialog_reminders_ok);
 
 
         // ...........................................................
@@ -120,7 +119,7 @@ public class Reminders_Test extends InstrTestBaseUiAuto {
 
         reminders.showReminders(problems, false);
 
-        dialogViewWithTextId(R.string.dialog_reminders_with_problems).check(isShowing());
+        uiWaitForTextId(R.string.dialog_reminders_with_problems); // Espresso fails here in ver 30
         assertTrue(reminders.hasSuccess(EMainTask.MAINLOOP_REMINDERS));
         assertEquals(problems.convertToString(), reqsStorage.getReminders());
 
@@ -192,15 +191,15 @@ public class Reminders_Test extends InstrTestBaseUiAuto {
         reminders.showReminders(problems, false);
 
         // close dialog on top
-        dialogViewWithTextId(R.string.dialog_button_dont_quit).perform(click());
+        viewWaitWithTextId(R.string.dialog_button_dont_quit).perform(click());
 
         // last scheduled should show - withSimple latest list of problems
-        dialogViewWithTextId(R.string.dialog_reminders_with_problems).check(isShowing());
-        viewWithProblem(RODO_DENIED).check(isShowing());
-        dialogViewWithTextId(R.string.dialog_button_cancel).perform(click());
+        viewWaitWithTextId(R.string.dialog_reminders_with_problems).check(isShowing());
+        viewWaitWithProblem(RODO_DENIED).check(isShowing());
+        viewWaitWithTextId(R.string.dialog_button_cancel).perform(click());
 
         // all other scheduled reminders should not show
-        dialogViewWithTextId(R.string.dialog_reminders_with_problems).check(doesNotExist());
+        assertNotExistsWithTextId(R.string.dialog_reminders_with_problems);
         verify(dialogsSpy, times(5)).dropDialog(eq(makeBrotherRemindersName()));
     }
 
@@ -363,7 +362,7 @@ public class Reminders_Test extends InstrTestBaseUiAuto {
         // see: showSomeDialog_addRemindersToDialogQueue() above
         if (otherDialogOpenedPrior) {
             uiWaitForTextId(R.string.dialog_button_dont_quit);
-            clickEspresso_checkNotShowing_ByTextIds(R.string.dialog_button_dont_quit);
+            espressoClick_checkNotShowing_ByTextIds(R.string.dialog_button_dont_quit);
         }
 
         // ASSERT reminders dialog is showing, and contains required text

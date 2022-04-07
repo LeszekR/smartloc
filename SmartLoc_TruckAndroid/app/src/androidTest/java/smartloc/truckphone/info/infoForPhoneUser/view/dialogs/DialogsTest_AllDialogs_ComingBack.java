@@ -9,7 +9,7 @@ import androidx.test.uiautomator.UiObject;
 import androidx.test.uiautomator.UiObjectNotFoundException;
 import smartloc.truckphone.R;
 import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestDialogs;
-import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestSuperclasses.InstrTestBaseUiAuto;
+import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestSuperclasses.InstrTestBase;
 
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.GOOGLE_MISSING;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.GOOGLE_OFF;
@@ -19,7 +19,7 @@ import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EPro
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.PERMISSION_FILES_OFF;
 import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.makeProblemArr;
 
-public class DialogsTest_AllDialogs_UiAuto extends InstrTestBaseUiAuto {
+public class DialogsTest_AllDialogs_ComingBack extends InstrTestBase {
 
     protected InstrTestDialogs dialogsSpy;
     private UiObject uiObject;
@@ -102,7 +102,7 @@ public class DialogsTest_AllDialogs_UiAuto extends InstrTestBaseUiAuto {
         dialogsSpy.dlgCantCopyFromUnreadOrd();         // should show as first - is scheduled LIFO
 
         // come back to top
-        uiReturnToApplicationFromRecent(device);
+        uiReturnToApplicationFromRecent();
 
         // check if dialogs scheduled in background start to show
         uiWaitForTextId(R.string.dialog_info_cant_copy_unread_order);
