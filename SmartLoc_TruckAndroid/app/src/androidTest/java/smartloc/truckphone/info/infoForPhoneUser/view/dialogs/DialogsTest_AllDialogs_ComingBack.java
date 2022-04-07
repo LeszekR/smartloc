@@ -82,12 +82,9 @@ public class DialogsTest_AllDialogs_ComingBack extends InstrTestBase {
 //        verify(dialogsSpy, times(2)).inject(any(DialogFragBase.class));
     }
 
-    // Test that dialogQueue is restored from reqsStorage and all scheduled dialogs show after the
-    // app has been KILLED.
-    // The below test is only done manually - via ActvDebug button. So far no way to test it
-    // automatically since test framework crashes whey app is killed during test.
+
     @Test  // FIXED 22-03-28
-    public void whenComingFromBack__showDialogs_scheduledInBack() throws UiObjectNotFoundException {
+    public void whenComingFromBack__showDialogs_scheduledInBack() {
         appStateSpy.prepProblems(makeProblemArr(
                 NETWORK_LONG_OFF,
                 PERMISSION_FILES_OFF,
@@ -99,7 +96,7 @@ public class DialogsTest_AllDialogs_ComingBack extends InstrTestBase {
         // schedule some dialogs
         dialogsSpy.dlgAskEnableNetwork();          // should show as second - FIFO
         dialogsSpy.dlgAskEnableGallery();          // should show as third - FIFO
-        dialogsSpy.dlgCantCopyFromUnreadOrd();         // should show as first - is scheduled LIFO
+        dialogsSpy.dlgCantCopyFromUnreadOrd();     // should show as first - is scheduled LIFO
 
         // come back to top
         uiReturnToApplicationFromRecent();
@@ -113,6 +110,11 @@ public class DialogsTest_AllDialogs_ComingBack extends InstrTestBase {
         uiClick_textIdContains(PERMISSION_FILES_OFF.problemListTxt);
     }
 
+
+    // Test that dialogQueue is restored from reqsStorage and all scheduled dialogs show after the
+    // app has been KILLED.
+    // The below test is only done manually - via ActvDebug button. So far no way to test it
+    // automatically since test framework crashes whey app is killed during test.
 //    @Ignore("Can't kill app in mid-test - test framework crashes then")
 //    @Test
 //    public void whenAppKilled_andRestoredByOS__showPendingDialogs() throws RemoteException, UiObjectNotFoundException, IOException {

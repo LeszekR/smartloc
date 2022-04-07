@@ -10,8 +10,10 @@ import smartloc.truckphone.test_helpers.waiting_counters.WaitingThread;
 import smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils;
 import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestSuperclasses.InstrTestBaseEspresso;
 
+import static androidx.test.espresso.Espresso.onView;
 import static androidx.test.espresso.action.ViewActions.click;
 import static androidx.test.espresso.assertion.ViewAssertions.doesNotExist;
+import static androidx.test.espresso.matcher.ViewMatchers.withText;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 import static org.mockito.ArgumentMatchers.eq;
@@ -382,7 +384,7 @@ public class DialogsTest_DialogQueue extends InstrTestBaseEspresso {
 
     // MULTI-THREAD
     // =============================================================================================
-    @Test  // FIXME 0: fix test on Android version 24, 30
+    @Test
     public void whenMultiThreadsScheduleDialogs_atTheSameMoment__allDialogsAreShown() {
         long timeStart = System.currentTimeMillis() + 300;
         long offset = 0;
@@ -391,20 +393,23 @@ public class DialogsTest_DialogQueue extends InstrTestBaseEspresso {
         showDialogOnTime(timeStart + offset, () -> dialogsSpy.infoZeroCurrOrders(), "infoZeroCurrOrders");
         showDialogOnTime(timeStart + offset, () -> dialogsSpy.dlgAskDoExit(), "dlgAskDoExit");
 
+        // leave time for the first dialog to show
+        uiUntilGoneByTextContainsId(R.string.button_main_all_orders);
+
         assertTrue(checkDialogShowing(
-                new DialogShowCheck(R.string.dialog_info_cant_copy_unread_order, R.string.dialog_button_ok),
-                new DialogShowCheck(R.string.dialog_info_zero_curr_orders, R.string.dialog_button_ok),
-                new DialogShowCheck(R.string.dialog_button_dont_quit, R.string.dialog_button_dont_quit)
+                new DialogTextIds(R.string.dialog_info_cant_copy_unread_order, R.string.dialog_button_ok),
+                new DialogTextIds(R.string.dialog_info_zero_curr_orders, R.string.dialog_button_ok),
+                new DialogTextIds(R.string.dialog_button_dont_quit, R.string.dialog_button_dont_quit)
         ));
         assertTrue(checkDialogShowing(
-                new DialogShowCheck(R.string.dialog_info_cant_copy_unread_order, R.string.dialog_button_ok),
-                new DialogShowCheck(R.string.dialog_info_zero_curr_orders, R.string.dialog_button_ok),
-                new DialogShowCheck(R.string.dialog_button_dont_quit, R.string.dialog_button_dont_quit)
+                new DialogTextIds(R.string.dialog_info_cant_copy_unread_order, R.string.dialog_button_ok),
+                new DialogTextIds(R.string.dialog_info_zero_curr_orders, R.string.dialog_button_ok),
+                new DialogTextIds(R.string.dialog_button_dont_quit, R.string.dialog_button_dont_quit)
         ));
         assertTrue(checkDialogShowing(
-                new DialogShowCheck(R.string.dialog_info_cant_copy_unread_order, R.string.dialog_button_ok),
-                new DialogShowCheck(R.string.dialog_info_zero_curr_orders, R.string.dialog_button_ok),
-                new DialogShowCheck(R.string.dialog_button_dont_quit, R.string.dialog_button_dont_quit)
+                new DialogTextIds(R.string.dialog_info_cant_copy_unread_order, R.string.dialog_button_ok),
+                new DialogTextIds(R.string.dialog_info_zero_curr_orders, R.string.dialog_button_ok),
+                new DialogTextIds(R.string.dialog_button_dont_quit, R.string.dialog_button_dont_quit)
         ));
     }
 
@@ -463,13 +468,18 @@ public class DialogsTest_DialogQueue extends InstrTestBaseEspresso {
         new Thread(dialogRun).start();
     }
 
-    private boolean checkDialogShowing(DialogShowCheck... dialogShowChecks) {
-        for (DialogShowCheck dialog : dialogShowChecks)
+    private boolean checkDialogShowing(DialogTextIds... dialogTextIds) {
+        boolean first = true;
+        for (DialogTextIds dialog : dialogTextIds)
             try {
-                viewWaitWithTextId(dialog.textId).check(isShowing());
-                viewWaitWithTextId(dialog.buttonId).perform(click());
+                // on purpose I am not using prepared methods but raw Espresso - to make it
+                // throw on view not found
+                onView(withText(dialog.textId)).check(isShowing());
+                onView(withText(dialog.buttonId)).perform(click());
+
                 // if we got past this line then the dialog is showing;
                 return true;
+
             } catch (Exception e) {
                 // dialog is not showing, try next one
             }
@@ -478,7 +488,7 @@ public class DialogsTest_DialogQueue extends InstrTestBaseEspresso {
     }
 
     @AllArgsConstructor
-    private static class DialogShowCheck {
+    private static class DialogTextIds {
         final int textId;
         final int buttonId;
     }

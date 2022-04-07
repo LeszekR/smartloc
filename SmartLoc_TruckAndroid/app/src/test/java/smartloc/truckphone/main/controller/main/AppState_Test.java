@@ -164,7 +164,7 @@ public class AppState_Test {
      * REQUIREMENTS
      */
     // =============================================================================================
-    @Test
+    @Test  // FIXME 0: fix unit test
     public void checkForServer() {
         ProblemArr problemArr = new ProblemArr();
         clearProblems(problemArr);          // must be done since phone after first install has many problems
@@ -302,7 +302,7 @@ public class AppState_Test {
         clearProblems(problemArr);
     }
 
-    @Test
+    @Test  // FIXME 0: fix unit test
     public void checkForTracking() {
         ProblemArr problemArr = new ProblemArr();
         clearProblems(problemArr);          // must be done since phone after first install has many problems
@@ -393,7 +393,7 @@ public class AppState_Test {
         clearProblems(problemArr);
     }
 
-    @Test
+    @Test  // FIXME 0: fix unit test
     public void checkForSending() {
         ProblemArr problemArr = new ProblemArr();
         clearProblems(problemArr);          // must be done since phone after first install has many problems
@@ -467,7 +467,7 @@ public class AppState_Test {
         clearProblems(problemArr);
     }
 
-    @Test
+    @Test  // FIXME 0: fix unit test
     public void checkForAuth() {
         ProblemArr problemArr = new ProblemArr();
         clearProblems(problemArr);          // must be done since phone after first install has many problems

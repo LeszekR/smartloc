@@ -640,7 +640,7 @@ public class LocTracker_ReleaseWaitingPackets_Test extends InstrTestBase_LocTrac
         assertNull(acLocation.getValue());
     }
 
-    @Test  // READY 2022-01-13 17:15
+    @Test
     public void lt54_with_appKilled_trackingOn_locatingAvailable__whenLocTrackerCreated__releases_immediately_withNewLocation() {
 
         // ...........................................................

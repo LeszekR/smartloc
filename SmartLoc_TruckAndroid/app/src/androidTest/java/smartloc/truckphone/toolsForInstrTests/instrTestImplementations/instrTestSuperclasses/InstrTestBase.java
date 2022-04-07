@@ -53,6 +53,7 @@ import smartloc.truckphone.features.tracking.model.LocStorage;
 import smartloc.truckphone.globals.dagger.AppGraph;
 import smartloc.truckphone.globals.utils.EPhoneSettings;
 import smartloc.truckphone.globals.utils.Util;
+import smartloc.truckphone.globals.utils.UtilStatic;
 import smartloc.truckphone.globals.utils.UtilsTime;
 import smartloc.truckphone.info.infoForPhoneUser.controller.GoogleGpsOnDialog;
 import smartloc.truckphone.info.infoForPhoneUser.controller.Info;
@@ -398,7 +399,7 @@ public class InstrTestBase {
     }
 
     public void assertNotExistsWithText(@NotNull String text) {
-        viewWithText    (text).check(doesNotExist());
+        viewWithText(text).check(doesNotExist());
     }
 
     public ViewInteraction viewWaitWithProblem(@NotNull EProblem problem) {
@@ -478,7 +479,6 @@ public class InstrTestBase {
         if (!minVersion_M())
             return true;
 
-//        NotificationManagerCompat notificationManager = (NotificationManagerCompat) getSystemService(main, NotificationManagerCompat.class);
         NotificationManager notificationManager = getSystemService(main, NotificationManager.class);
         StatusBarNotification[] notifications = notificationManager.getActiveNotifications();
         for (StatusBarNotification notification : notifications)
@@ -662,7 +662,7 @@ public class InstrTestBase {
         }
 
 //        if (!isVersionExactly(28))
-            uiClick_byTextContains(false, true, "OK");
+        uiClick_byTextContains(false, true, "OK");
 
         uiGoBackToApp(isVisible);
     }
@@ -683,12 +683,10 @@ public class InstrTestBase {
             switch (switchState) {
                 case ON:
                     if (!switchWIFI.isChecked())
-//                    if (switchWIFI.getText().equals("OFF"))
                         switchWIFI.click();
                     break;
                 case OFF:
                     if (switchWIFI.isChecked())
-//                    if (switchWIFI.getText().equals("ON"))
                         switchWIFI.click();
                     break;
             }
@@ -920,7 +918,7 @@ public class InstrTestBase {
                 .resourceId("com.android.systemui:id/notification_stack_scroller");
 //        UiObject notificationStackScrollerUiObject = device.findObject(notificationStackScroller);
 //        assertTrue(notificationStackScrollerUiObject.exists());
-
+//
         UiScrollable notificationStack = new UiScrollable(notificationStackScroller);
         assertTrue(notificationStack.exists());
 
@@ -934,6 +932,7 @@ public class InstrTestBase {
         }
     }
 
+
 //    protected void uiClick_Notification(int notifTextId) {
 //        device.openNotification();
 //
@@ -945,4 +944,15 @@ public class InstrTestBase {
 //        notifObject.click();
 //        device.wait(uiUntilGoneByTextContainsId(notifTextId), waitTime());
 //    }
+
+
+    @NotNull
+    protected String getGoogleGpsCancelText() {
+        String cancelText;
+        if (UtilStatic.minVersionByNumber(28))
+            cancelText = "THANKS";
+        else
+            cancelText = "CANCEL";
+        return cancelText;
+    }
 }

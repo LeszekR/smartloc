@@ -114,7 +114,7 @@ public class MainLoop_remindersTask_Test {
 
 
     // =============================================================================================
-    @Test
+    @Test  // FIXME 0: fix unit test
     public void remindersTask_appNotVisible() {
 
         makeAppVisible(false);
@@ -206,7 +206,7 @@ public class MainLoop_remindersTask_Test {
                 false, 0, 1);
     }
 
-    @Test
+    @Test  // FIXME 0: fix unit test
     public void remindersTask_appVisible() {
 
         timeNow = 0;
@@ -317,7 +317,7 @@ public class MainLoop_remindersTask_Test {
                 false, 0, 1);
     }
 
-    @Test
+    @Test  // FIXME 0: fix unit test
     public void remindersTask_transition_VisibleNotVisible() {
 
         long oldTimeNextRun, oldInterval;

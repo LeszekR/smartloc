@@ -121,7 +121,7 @@ public class NotificationsTest extends InstrTestBase {
                 R.string.dialog_tracking_start_label_start_later);
     }
 
-    @Test   // FIXME 0: fix test on Android version 24
+    @Test  // FIXME 0: fix test on Android version 24
     public void showAskGps() {
         // CASE: only GPS is off
         appStateSpy.makeProblem(GPS_OFF);
@@ -130,7 +130,7 @@ public class NotificationsTest extends InstrTestBase {
         uiCheckTapNotification(
                 () -> notifications.showAskGps(),
                 R.string.problem_gps_off_notif_title,
-                "thanks", "THANKS");
+                getGoogleGpsCancelText());
 
 
         // CASE: GPS and tracking are
@@ -140,8 +140,9 @@ public class NotificationsTest extends InstrTestBase {
         uiCheckTapNotification(
                 () -> notifications.showAskGps(),
                 R.string.problem_gps_off_notif_title,
-                "thanks", "THANKS");
+                getGoogleGpsCancelText());
     }
+
 
     @Test  // FIXME 0: fix test on Android version 24
     public void showAskSwitchToGps() {
@@ -150,10 +151,10 @@ public class NotificationsTest extends InstrTestBase {
         uiCheckTapNotification(
                 () -> notifications.showAskSwitchToGps(),
                 R.string.problem_switch_to_gps_notif_title,
-                "thanks", "THANKS");
+                getGoogleGpsCancelText());
     }
 
-    @Test  // FIXME 0: fix test on Android version 24, 28, 30
+    @Test  // FIXME 0: fix test on Android version 24
     public void showTapMultipleNotifications() {
 
         notifications.showAskTracking();

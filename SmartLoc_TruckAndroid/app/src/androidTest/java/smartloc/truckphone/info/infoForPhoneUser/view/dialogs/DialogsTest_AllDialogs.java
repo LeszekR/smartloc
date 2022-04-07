@@ -250,7 +250,7 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
         viewWithId(R.layout.dialog_problem_multi_fix).check(doesNotExist());
     }
 
-    @Test
+    @Test  // FIXME 0: fix test on Android version 30
     public void locTrackerStart() {
         ProblemArr problems = makeProblemArr(TRACKING_OFF);
         appStateSpy.prepProblems(problems);
@@ -270,8 +270,6 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
         // Cancel
         // ...........................................................
         dialogsSpy.dlgLocTrackerStart();
-        /**/int i = 0;
-//        uiWaitForTextId(R.string.dialog_button_cancel);  // Espresso fails here in ver 30
         viewWaitWithTextId(R.string.dialog_button_cancel).perform(click());
         assertNotExistsWithTextId(R.string.dialog_tracking_start_button_start_now);
 
@@ -295,6 +293,8 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
         Date dateExpect = new Date(daysExpect * config.ONE_DAY + hoursExpect * config.ONE_HOUR + minutesExpect * config.ONE_MINUTE);
 
         dialogsSpy.dlgLocTrackerStart();
+        uiWaitForTextId(R.string.dialog_tracking_start_button_start_now);  // Espresso fails here in ver 30
+
         viewWithId(R.id.dialog_tracking_spinner_days).perform(setNumberPickerValue(daysExpect));
         viewWithId(R.id.dialog_tracking_spinner_hours).perform(setNumberPickerValue(hoursExpect));
         viewWithId(R.id.dialog_tracking_spinner_minutes).perform(setNumberPickerValue(minutesExpect));
@@ -397,7 +397,7 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
         int minutesExpect = 59;
 
         dialogsSpy.dlgLocTrackerStop();
-        uiWaitForTextId(R.string.dialog_tracking_stop_message);
+        uiWaitForTextId(R.string.dialog_tracking_stop_button_dont_stop);
         viewWithId(R.id.dialog_tracking_spinner_days).perform(setNumberPickerValue(daysExpect));
         viewWithId(R.id.dialog_tracking_spinner_hours).perform(setNumberPickerValue(hoursExpect));
         viewWithId(R.id.dialog_tracking_spinner_minutes).perform(setNumberPickerValue(minutesExpect));
@@ -600,7 +600,7 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
         verify(mainSpy, times(1)).exitNoLocationSave();
     }
 
-    @Test
+    @Test  // FIXME 0: fix test on Android version 30
     public void askPhoneNo_Cancel() {
         String phoneNo, countryName, countryCode;
         reqsStorage.setPhoneNo(null);
@@ -621,6 +621,7 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
         // Tapped CANCEL
         // ...........................................................
         dialogsSpy.askPhoneNo();
+        uiWaitForTextId(R.string.dialog_phone_first_declare);
 
         viewWaitWithTextId(R.string.dialog_phone_first_declare).check(isShowing());
         viewWaitWithTextId(R.string.dialog_button_ok).check(matches(withTextColor(R.color.dialog_button_disabled_text)));
@@ -688,6 +689,7 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
         // open again while still phone not saved
         // - last edit should show on opening again (until phone is saved in storage)
         dialogsSpy.askPhoneNo();
+        uiWaitForTextId(R.string.dialog_phone_first_declare);
         viewWithId(R.id.phone_country_code_spinner).check(matches(withSpinnerText(countryName)));
         viewWithId(R.id.phone_number_edit_text).check(matches(withText(phoneNoPurged)));
     }
@@ -700,7 +702,6 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
         dialogsSpy.askPhoneNo();
         uiWaitForTextId(R.string.dialog_phone_first_declare);  // Espresso fails here in ver 30
 
-        // TU PRZERWAŁEM - test fails on ver 30
         countryName = "DK";
         countryCode = "45";
         selectSpinnerInDialog(R.id.phone_country_code_spinner, countryName);
