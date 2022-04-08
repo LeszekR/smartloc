@@ -206,7 +206,7 @@ public class InstrTestBase_Functional extends InstrTestBase {
      */
     // =============================================================================================
     protected void clickNotifAskGps() {
-        uiClick_Notification(R.string.problem_gps_off_notif_text);
+        uiClickNotification(R.string.problem_gps_off_notif_text);
     }
 
 

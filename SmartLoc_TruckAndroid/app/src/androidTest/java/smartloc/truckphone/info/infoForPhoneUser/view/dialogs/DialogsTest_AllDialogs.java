@@ -517,8 +517,6 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
     }
 
     @Test
-    // TU PRZERWAŁEM
- 
     //  https://github.com/android/android-test/issues/751
     //  https://stackoverflow.com/questions/39457305/android-testing-waited-for-the-root-of-the-view-hierarchy-to-have-window-focus
     //   onView(allOf(withText(text)))

@@ -384,7 +384,7 @@ public class DialogsTest_DialogQueue extends InstrTestBaseEspresso {
 
     // MULTI-THREAD
     // =============================================================================================
-    @Test
+    @Test  // FIXME 0: fixt test on Android 24
     public void whenMultiThreadsScheduleDialogs_atTheSameMoment__allDialogsAreShown() {
         long timeStart = System.currentTimeMillis() + 300;
         long offset = 0;

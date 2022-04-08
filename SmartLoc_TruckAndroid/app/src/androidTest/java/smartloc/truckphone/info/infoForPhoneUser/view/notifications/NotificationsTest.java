@@ -154,7 +154,7 @@ public class NotificationsTest extends InstrTestBase {
                 getGoogleGpsCancelText());
     }
 
-    @Test  // FIXME 0: fix test on Android version 24
+    @Test  // FIXME 0: fix test on Android version 24, 28
     public void showTapMultipleNotifications() {
 
         notifications.showAskTracking();
@@ -170,8 +170,8 @@ public class NotificationsTest extends InstrTestBase {
         uiCheckTapNotifAndDialog(ORDER_NEW.notifTitle, R.string.activity_orders_all_title, false);
 
         realToggleGps(false);
-        uiCheckTapNotifAndDialog(GPS_OFF.notifTitle, true, "THANKS", "CANCEL", "thanks");
-        uiCheckTapNotifAndDialog(SWITCH_TO_GPS.notifTitle, true, "THANKS", "CANCEL", "thanks");
+        uiCheckTapNotifAndDialog(GPS_OFF.notifTitle, getGoogleGpsCancelText(), true);
+        uiCheckTapNotifAndDialog(SWITCH_TO_GPS.notifTitle, getGoogleGpsCancelText(), true);
 
         realToggleGps(true);
         appStateSpy.makeProblem(TRACKING_OFF);

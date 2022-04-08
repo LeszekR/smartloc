@@ -315,7 +315,7 @@ public class LocTracker_ReleaseWaitingPackets_Test extends InstrTestBase_LocTrac
     /**
      * RELEASING PACKETS ON LOCTRACKER STOP
      */
-    @Test  // FIXME 0: on Android version 28
+    @Test  // FIXME 0: on Android version 28, 24
     public void lt48_with_trackingOn_hasLastLocation__whenStop__releases_immediately_withLastLocation() {
 
         // MainLoop engine  --X--\--\-Y--------

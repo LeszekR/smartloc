@@ -94,46 +94,46 @@ public class UtilStatic {
      */
     // =============================================================================================
     public static boolean minVersion_ICE_CREAM_SANDWICH() {
-        return minVersionByNumber(ICE_CREAM_SANDWICH);
+        return isSdkVersionMin(ICE_CREAM_SANDWICH);
     }
 
     public static boolean minVersion_JELLY_BEAN() {
-        return minVersionByNumber(JELLY_BEAN);
+        return isSdkVersionMin(JELLY_BEAN);
     }
 
     public static boolean minVersion_KITKAT() {
-        return minVersionByNumber(KITKAT);
+        return isSdkVersionMin(KITKAT);
     }
 
     public static boolean minVersion_LOLLIPOP() {
-        return minVersionByNumber(LOLLIPOP);
+        return isSdkVersionMin(LOLLIPOP);
     }
 
     public static boolean minVersion_M() {
-        return minVersionByNumber(M);
+        return isSdkVersionMin(M);
     }
 
     public static boolean minVersion_N() {
-        return minVersionByNumber(N);
+        return isSdkVersionMin(N);
     }
 
     public static boolean minVersion_O() {
-        return minVersionByNumber(O);
+        return isSdkVersionMin(O);
     }
 
     public static boolean minVersion_P() {
-        return minVersionByNumber(P);
+        return isSdkVersionMin(P);
     }
 
-    public static boolean maxVersionByNumber(int version) {
+    public static boolean isSdkVersionMax(int version) {
         return Build.VERSION.SDK_INT <= version;
     }
 
-    public static boolean minVersionByNumber(int version) {
+    public static boolean isSdkVersionMin(int version) {
         return Build.VERSION.SDK_INT >= version;
     }
 
-    public static boolean isVersionExactly(int version) {
+    public static boolean isSdkVersionExactly(int version) {
         return Build.VERSION.SDK_INT == version;
 
 //        switch (version) {

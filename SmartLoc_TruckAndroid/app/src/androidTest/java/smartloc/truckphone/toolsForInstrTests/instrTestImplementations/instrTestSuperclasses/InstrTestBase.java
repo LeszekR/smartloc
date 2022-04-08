@@ -15,6 +15,7 @@ import android.widget.NumberPicker;
 
 import org.hamcrest.Matcher;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import org.junit.After;
 import org.junit.Before;
 import org.junit.FixMethodOrder;
@@ -111,7 +112,9 @@ import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 import static org.mockito.Mockito.reset;
-import static smartloc.truckphone.globals.utils.UtilStatic.minVersionByNumber;
+import static smartloc.truckphone.globals.utils.UtilStatic.isSdkVersionExactly;
+import static smartloc.truckphone.globals.utils.UtilStatic.isSdkVersionMax;
+import static smartloc.truckphone.globals.utils.UtilStatic.isSdkVersionMin;
 import static smartloc.truckphone.globals.utils.UtilStatic.minVersion_M;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.GPS_OFF;
 import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.PACKAGE_NAME;
@@ -636,7 +639,7 @@ public class InstrTestBase {
         List<UiObject2> switchList;
         UiObject2 switchGSM;
 
-        if (minVersionByNumber(28)) {
+        if (isSdkVersionMin(28)) {
             uiClick_byTextContains(true, true, "Network & internet");
             uiClick_byTextContains(true, true, "obile network");
         } else {
@@ -661,7 +664,7 @@ public class InstrTestBase {
                 break;
         }
 
-//        if (!isVersionExactly(28))
+//        if (!isSdkVersionExactly(28))
         uiClick_byTextContains(false, true, "OK");
 
         uiGoBackToApp(isVisible);
@@ -731,6 +734,10 @@ public class InstrTestBase {
         assertTrue(device.wait(Until.hasObject(uiByTextId(textId)), waitTime()));
     }
 
+    protected void uiWaitForTextContainsId(int textId) {
+        assertTrue(device.wait(Until.hasObject(By.textContains(stringRes(textId))), waitTime()));
+    }
+
     protected void uiWaitForTextContains(@NotNull String text) {
         assertTrue(device.wait(Until.hasObject(By.textContains(text)), waitTime()));
     }
@@ -751,6 +758,26 @@ public class InstrTestBase {
 
 
     /**
+     * UIOBJECTS
+     */
+    // =============================================================================================
+    @Nullable
+    private UiObject2 uiByTextsContained(@NotNull String... buttonTexts) {
+        for (String tx : buttonTexts) {
+            if (device.wait(Until.hasObject(uiGetByText(tx)), waitTime()))
+                return device.findObject(uiGetByTextContains(tx));
+        }
+        return null;
+    }
+
+    @Nullable
+    private UiObject2 uiByTextContains(@NotNull String buttonText) {
+        assertTrue(device.wait(Until.hasObject(uiGetByText(buttonText)), waitTime()));
+        return device.findObject(uiGetByTextContains(buttonText));
+    }
+
+
+    /**
      * SELECTORS
      */
     // =============================================================================================
@@ -764,14 +791,6 @@ public class InstrTestBase {
 
     protected BySelector uiGetByText(@NotNull String text) {
         return By.textContains(text);
-    }
-
-    private UiObject2 uiByTextsContained(@NotNull String... buttonTexts) {
-        for (String tx : buttonTexts) {
-            if (device.wait(Until.hasObject(uiGetByText(tx)), waitTime()))
-                return device.findObject(uiGetByTextContains(tx));
-        }
-        return null;
     }
 
     @NotNull
@@ -850,7 +869,7 @@ public class InstrTestBase {
                                           int notifTextId,
                                           @NotNull String... resultTexts) {
         showNotifRunnable.run();
-        uiClick_Notification(notifTextId);
+        uiClickNotification(notifTextId);
 
         boolean hasText = uiWaitForTextsContained(resultTexts);
         assertTrue(hasText);
@@ -859,27 +878,27 @@ public class InstrTestBase {
     protected void uiCheckTapNotifAndDialog(int notifTextId,
                                             int buttonTextId,
                                             boolean closeDialog) {
-        uiCheckTapNotifAndDialog(notifTextId, closeDialog, context.getString(buttonTextId));
+        uiCheckTapNotifAndDialog(notifTextId, context.getString(buttonTextId), closeDialog);
     }
 
     protected void uiCheckTapNotifAndDialog(int notifTextId,
-                                            boolean closeDialog,
-                                            @NotNull String... buttonTexts) {
+                                            @NotNull String buttonText,
+                                            boolean closeDialog) {
 
-        uiClick_Notification(notifTextId);
+        uiClickNotification(notifTextId);
 
-        assertTrue(uiWaitForTextsContained(buttonTexts));
+        uiWaitForTextContains(buttonText);
 
         if (closeDialog) {
-            uiByTextsContained(buttonTexts).click();
-            assertTrue(uiWaitUntilGoneByTextContains(buttonTexts));
+            uiByTextContains(buttonText).click();
+            assertTrue(uiWaitUntilGoneByTextContains(buttonText));
         }
     }
 
     protected void uiCheckShowCancelNotification(int notifTextId,
                                                  @NotNull Runnable showNotif,
                                                  @NotNull Runnable cancelNotif) {
-        device.openNotification();
+        openNotificationDrawer();
 
         showNotif.run();
         assertTrue(device.wait(uiUntilHasByTextContainsId(notifTextId), waitTime()));
@@ -888,24 +907,57 @@ public class InstrTestBase {
         assertTrue(device.wait(uiUntilGoneByTextContainsId(notifTextId), waitTime()));
     }
 
-    protected void uiClick_Notification(int notifTextId) {
-        try {
-            uiFindInNotifications(notifTextId).click();
-        } catch (UiObjectNotFoundException e) {
-            e.printStackTrace();
-        }
-    }
+    protected void uiClickNotification(int notifTextId) {
+        openNotificationDrawer();
 
-    protected UiObject uiFindInNotifications(int notifTextId) {
-        device.openNotification();
-        device.wait(Until.hasObject(By.pkg("com.android.systemui")), waitTime());
+        // TU PRZERWAŁEM - repeat notification click if it was groped and all it opened is the
+        // mainActivity - not the desired dialog. After opening notifications click "SmartLoc"
+        // to ungroup notifications and then click your notification again
 
         // If notifications have been folded under "SmartLoc" title we need to unfold them.
         // Otherwise UiAutomator can find and click our text but it will not fire notification-click
         // event and the test will fail
-        UiObject2 compoundNotifications = device.findObject(By.text("SmartLoc"));
-        if (compoundNotifications != null)
-            compoundNotifications.click();
+        if (null == device.findObject(By.text(stringRes(notifTextId)))) {
+            UiObject2 compoundNotifications = device.findObject(By.text("SmartLoc"));
+            if (compoundNotifications != null)
+                compoundNotifications.click();
+        }
+
+        // NEVER remove this line - UiAutomator and emulators are not stable then, can fail finding the object
+//        assertTrue(device.wait(uiUntilHasByTextContains(stringRes(notifTextId)), waitTime()));
+        assertTrue(device.wait(uiUntilHasByTextContainsId(notifTextId), waitTime()));
+
+        if (isSdkVersionMax(27))
+            uiClickNotification_SDK_18_27(notifTextId);
+        else
+            uiClickNotification_SDK_28_max(notifTextId);
+
+        device.wait(uiUntilGoneByTextContainsId(notifTextId), waitTime());
+    }
+
+    private void openNotificationDrawer() {
+        device.openNotification();
+        assertTrue(device.wait(Until.hasObject(By.pkg("com.android.systemui")), waitTime()));
+        assertTrue(device.wait(Until.hasObject(By.res("com.android.systemui:id/notification_stack_scroller")), waitTime()));
+
+        if (isSdkVersionExactly(24)) {
+            // for unknown reason UiAutomator fails to find objects in notification drawer unless
+            // we open it again from home screen on emulator, SDK 24
+            device.pressHome();
+            device.openNotification();
+            assertTrue(device.wait(Until.hasObject(By.pkg("com.android.systemui")), waitTime()));
+            assertTrue(device.wait(Until.hasObject(By.res("com.android.systemui:id/notification_stack_scroller")), waitTime()));
+        }
+    }
+
+    protected void uiClickNotification_SDK_28_max(int notifTextId) {
+
+//        // If notifications have been folded under "SmartLoc" title we need to unfold them.
+//        // Otherwise UiAutomator can find and click our text but it will not fire notification-click
+//        // event and the test will fail
+//        UiObject2 compoundNotifications = device.findObject(By.text("SmartLoc"));
+//        if (compoundNotifications != null)
+//            compoundNotifications.click();
 
         /*
          * https://stackoverflow.com/questions/28444765/how-to-detect-headsup-notification-in-uiautomator
@@ -913,43 +965,64 @@ public class InstrTestBase {
          * if you want to check resource id, package name or class name of the specific view
          * in the screen, run 'uiautomatorviewer' from command.
          */
-        UiSelector notificationStackScroller = new UiSelector()
+        UiSelector notificationStackScrollerSelector = new UiSelector()
                 .packageName("com.android.systemui")
                 .resourceId("com.android.systemui:id/notification_stack_scroller");
-//        UiObject notificationStackScrollerUiObject = device.findObject(notificationStackScroller);
-//        assertTrue(notificationStackScrollerUiObject.exists());
-//
-        UiScrollable notificationStack = new UiScrollable(notificationStackScroller);
-        assertTrue(notificationStack.exists());
 
-        UiObject notif;
+        final UiSelector notificationSelector = new UiSelector()
+                .className("android.widget.TextView");
+
         try {
-            notif = notificationStack.getChildByText(new UiSelector().className("android.widget.TextView"), stringRes(notifTextId));
+//            UiObject notificationStackScrollerUiObject = device.findObject(notificationStackScrollerSelector);
+//            assertTrue(notificationStackScrollerUiObject.exists());
+//            notificationStackScrollerUiObject.getChild(notificationSelector.textContains(stringRes(notifTextId)));
+
+            UiScrollable notificationStack = new UiScrollable(notificationStackScrollerSelector);
+            assertTrue(notificationStack.exists());
+            UiObject notif = notificationStack.getChildByText(notificationSelector, stringRes(notifTextId), true);
             assertNotNull(notif);
-            return notif;
+            notif.click();
+
         } catch (UiObjectNotFoundException e) {
             throw MException.get(EInstrTestException.VIEW_NOT_FOUND, TAG);
         }
     }
 
 
-//    protected void uiClick_Notification(int notifTextId) {
-//        device.openNotification();
+    protected void uiClickNotification_SDK_18_27(int notifTextId) {
+
+//        UiSelector notificationStackScrollerSelector = new UiSelector()
+//                .packageName("com.android.systemui")
+//                .resourceId("com.android.systemui:id/notification_stack_scroller");
 //
-//        // NEVER remove this line - UiAutomator is not stable then, can fail to find the object
-//        assertTrue(device.wait(uiUntilHasByTextContainsId(notifTextId), waitTime()));
+//        final UiSelector notificationSelector = new UiSelector()
+//                .className("android.widget.TextView");
 //
-//        UiObject2 notifObject = device.findObject(uiGetByTextContainsId(notifTextId));
-//        assertNotNull(notifObject);
-//        notifObject.click();
-//        device.wait(uiUntilGoneByTextContainsId(notifTextId), waitTime());
-//    }
+//        assertTrue(device.wait(Until.hasObject(By.res("com.android.systemui:id/notification_stack_scroller")), waitTime()));
+//        UiObject notificationStack = device.findObject(notificationStackScrollerSelector);
+//        assertTrue(notificationStack.exists());
+//
+//        try {
+//            UiObject notif = notificationStack
+//                    .getChild(notificationSelector.textContains(stringRes(notifTextId)));
+//            assertNotNull(notif);
+//            notif.click();
+//            return;
+//
+//        } catch (UiObjectNotFoundException e) {
+//            e.printStackTrace();
+//        }
+
+        UiObject2 notif = device.findObject(uiGetByTextContainsId(notifTextId));
+        assertNotNull(notif);
+        notif.click();
+    }
 
 
     @NotNull
     protected String getGoogleGpsCancelText() {
         String cancelText;
-        if (UtilStatic.minVersionByNumber(28))
+        if (UtilStatic.isSdkVersionMin(28))
             cancelText = "THANKS";
         else
             cancelText = "CANCEL";

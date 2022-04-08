@@ -355,7 +355,7 @@ public class Reminders_Test extends InstrTestBase {
 
         // TEST ACTION - tap notification
         notifications.showAskReminders();
-        uiClick_Notification(R.string.notif_reminders_title);
+        uiClickNotification(R.string.notif_reminders_title);
 
         // Here we must close dialog opened before tapping notification, whose purpose was to
         // add Reminders to dialog queue without showing them immediately

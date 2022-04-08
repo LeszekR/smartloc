@@ -45,7 +45,7 @@ public class InstrTestUtils {
 
     public static final String PACKAGE_NAME = "smartloc.truckphone";
     public static final String APP_NAME = "SmartLoc";
-    public static final int LAUNCH_TIMEOUT = 3000;
+    public static final int LAUNCH_TIMEOUT = 2000;
 
 
     public static void disableAnimationsOnEmulator() {
