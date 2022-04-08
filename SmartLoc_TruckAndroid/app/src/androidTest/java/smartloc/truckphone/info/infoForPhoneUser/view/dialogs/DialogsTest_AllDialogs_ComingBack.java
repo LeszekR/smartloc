@@ -56,7 +56,7 @@ public class DialogsTest_AllDialogs_ComingBack extends InstrTestBase {
 
         // check next dialog shows
         // ...........................................................
-        device.findObject(uiByTextId(R.string.dialog_button_dont_quit)).click();
+        device.findObject(uiSelectByTextId(R.string.dialog_button_dont_quit)).click();
         uiWaitForTextId(GOOGLE_MISSING.dialogTxt);
         // for unknown reason Mockito calls inject() on verify - causing it testCrash on null argument
 //        verify(dialogsSpy, times(1)).inject(any(DialogFragBase.class));
@@ -68,7 +68,7 @@ public class DialogsTest_AllDialogs_ComingBack extends InstrTestBase {
         uiWaitForTextId(GOOGLE_MISSING.dialogTxt);
 
         // close the dialog and check if next dialog shows
-        device.findObject(uiByTextId(R.string.dialog_button_fix_problem)).click();
+        device.findObject(uiSelectByTextId(R.string.dialog_button_fix_problem)).click();
         uiWaitForTextId(R.string.dialog_enable_tracking_general);
         // for unknown reason Mockito calls inject() on verify - causing it testCrash on null argument
 //        verify(dialogsSpy, times(2)).inject(any(DialogFragBase.class));
@@ -132,29 +132,29 @@ public class DialogsTest_AllDialogs_ComingBack extends InstrTestBase {
 //        // check first dialog shows
 //        // This is NO-PARAMS DIALOG - DOES NOT need field injection in Dialogs.inject()
 //        // ...........................................................
-//        assertNotNull(device.findObject(uiByTextId(R.string.dialog_button_dont_quit)));
+//        assertNotNull(device.findObject(uiSelectByTextId(R.string.dialog_button_dont_quit)));
 //
 //        // NO-PARAMS DIALOG - DOES need field injection in Dialogs.inject()
 //        // check restored dialog shows and close it
 //        // ...........................................................
 //        uiGoToBackground_Kill_AndBackToTop();
-//        device.findObject(uiByTextId(R.string.dialog_button_dont_quit)).click();
+//        device.findObject(uiSelectByTextId(R.string.dialog_button_dont_quit)).click();
 //
 //        // check next dialog shows
 //        // ...........................................................
-//        assertNotNull(device.findObject(uiByTextId(GOOGLE_MISSING.dialogTxt)));
+//        assertNotNull(device.findObject(uiSelectByTextId(GOOGLE_MISSING.dialogTxt)));
 //        verify(dialogsSpy, times(1)).inject(any(DialogFragBase.class));
 //
 //        // WITH-PARAMS DIALOG - PROBLEM SINGLE-FIX - DOES need field injection in Dialogs.inject()
 //        // check restored dialog shows
 //        // ...........................................................
 //        uiGoToBackground_Kill_AndBackToTop();
-//        assertNotNull(device.findObject(uiByTextId(GOOGLE_MISSING.dialogTxt)));
+//        assertNotNull(device.findObject(uiSelectByTextId(GOOGLE_MISSING.dialogTxt)));
 //        verify(dialogsSpy, times(2)).inject(any(DialogFragBase.class));
-//        device.findObject(uiByTextId(R.string.dialog_button_fix_problem)).click();
+//        device.findObject(uiSelectByTextId(R.string.dialog_button_fix_problem)).click();
 //
 //        // close the dialog and check if next dialog shows
-//        assertNotNull(device.findObject(uiByTextId(R.string.dialog_enable_tracking_general)));
+//        assertNotNull(device.findObject(uiSelectByTextId(R.string.dialog_enable_tracking_general)));
 //        verify(dialogsSpy, times(3)).inject(any(DialogFragBase.class));
 //
 //
@@ -162,7 +162,7 @@ public class DialogsTest_AllDialogs_ComingBack extends InstrTestBase {
 //        // check restored dialog shows
 //        // ...........................................................
 //        uiGoToBackground_Kill_AndBackToTop();
-//        assertNotNull(device.findObject(uiByTextId(R.string.dialog_enable_tracking_general)));
+//        assertNotNull(device.findObject(uiSelectByTextId(R.string.dialog_enable_tracking_general)));
 //        verify(dialogsSpy, times(4)).inject(any(DialogFragBase.class));
 //    }
 }

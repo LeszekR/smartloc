@@ -394,7 +394,7 @@ public class DialogsTest_DialogQueue extends InstrTestBaseEspresso {
         showDialogOnTime(timeStart + offset, () -> dialogsSpy.dlgAskDoExit(), "dlgAskDoExit");
 
         // leave time for the first dialog to show
-        uiUntilGoneByTextContainsId(R.string.button_main_all_orders);
+        uiSearchUntilGoneByTextContainsId(R.string.button_main_all_orders);
 
         assertTrue(checkDialogShowing(
                 new DialogTextIds(R.string.dialog_info_cant_copy_unread_order, R.string.dialog_button_ok),

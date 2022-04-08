@@ -3,6 +3,7 @@ package smartloc.truckphone.info.infoForPhoneUser.view.notifications;
 import org.junit.Before;
 import org.junit.Test;
 
+import androidx.test.uiautomator.Until;
 import smartloc.truckphone.R;
 import smartloc.truckphone.globals.components.model.ProblemArr;
 import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
@@ -77,7 +78,7 @@ public class NotificationsTest extends InstrTestBase {
                 R.string.notif_reminders_title,
                 R.string.dialog_reminders_ok);
         espressoClick_TextId(R.string.dialog_button_ok);
-        device.wait(uiUntilGoneByTextContainsId(R.string.dialog_reminders_ok), waitTime());
+        device.wait(uiSearchUntilGoneByTextContainsId(R.string.dialog_reminders_ok), waitTime());
 
 
         // CASE 2: has some problems
@@ -165,9 +166,9 @@ public class NotificationsTest extends InstrTestBase {
         notifications.showAskGps();
 
         // make sure OS created all notifications
-        WaitingUtils.justBlockAndWait(waitTime() / 3, 100);
+        WaitingUtils.justBlockAndWait(waitTime() / 5, 100);
 
-        uiCheckTapNotifAndDialog(ORDER_NEW.notifTitle, R.string.activity_orders_all_title, false);
+        uiCheckTapNotifAndDialog(ORDER_NEW.notifTitle, stringRes(R.string.activity_orders_all_title), false);
 
         realToggleGps(false);
         uiCheckTapNotifAndDialog(GPS_OFF.notifTitle, getGoogleGpsCancelText(), true);
@@ -175,9 +176,25 @@ public class NotificationsTest extends InstrTestBase {
 
         realToggleGps(true);
         appStateSpy.makeProblem(TRACKING_OFF);
-        uiCheckTapNotifAndDialog(TRACKING_OFF.notifTitle, R.string.dialog_button_cancel, true);
+        uiCheckTapNotifAndDialog(TRACKING_OFF.notifTitle, stringRes(R.string.dialog_button_cancel), true);
 
-        uiCheckTapNotifAndDialog(R.string.notif_reminders_title, R.string.dialog_button_cancel, true);
-        uiCheckTapNotifAndDialog(MESSAGE_NEW.notifTxt, R.string.activity_messages_title, false);
+        uiCheckTapNotifAndDialog(R.string.notif_reminders_title, stringRes(R.string.dialog_button_cancel), true);
+        uiCheckTapNotifAndDialog(MESSAGE_NEW.notifTxt, stringRes(R.string.activity_messages_title), false);
+    }
+
+    private boolean assertAllNotificationsAreShowing(int... notifIds) {
+        device.openNotification();
+
+        // TU PRZERWAŁEM - add WaitingThread waiting until all show
+        for (int notifId : notifIds)
+            if (!isNotificationShowing(notifId))
+                return false;
+        return true;
+    }
+
+    private boolean isNotificationShowing(int notifId) {
+        if (!device.wait(Until.hasObject(uiSelectByTextId(notifId)), waitTime()))
+            ungroupNotifications();
+        return device.wait(Until.hasObject(uiSelectByTextId(notifId)), waitTime());
     }
 }

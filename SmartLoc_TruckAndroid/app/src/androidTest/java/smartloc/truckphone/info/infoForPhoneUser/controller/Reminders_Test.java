@@ -366,7 +366,7 @@ public class Reminders_Test extends InstrTestBase {
         }
 
         // ASSERT reminders dialog is showing, and contains required text
-        assertTrue(device.wait(uiUntilHasByTextContainsId(textIdWithProblems), waitTime()));
+        assertTrue(device.wait(uiSearchUntilHasByTextContainsId(textIdWithProblems), waitTime()));
 
         // ASSERT MainLoop task[MAINLOOP_REMINDERS] is enabled|disabled as required
         if (taskShouldBeActive) {
@@ -380,7 +380,7 @@ public class Reminders_Test extends InstrTestBase {
         assertEquals(0, dialogsSpy.countBrothers(brothersId));
 
         // close Reminders dialog
-        device.findObject(uiGetByTextContainsId(closeButtonTextId)).click();
+        device.findObject(uiSelectByTextContainsId(closeButtonTextId)).click();
     }
 
 
