@@ -1,17 +1,18 @@
 package smartloc.truckphone.info.infoForPhoneUser.view.notifications;
 
+import android.graphics.Point;
+
 import org.junit.Before;
 import org.junit.Test;
 
-import androidx.test.uiautomator.Until;
 import smartloc.truckphone.R;
 import smartloc.truckphone.globals.components.model.ProblemArr;
 import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
-import smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils;
 import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestSuperclasses.InstrTestBase;
 
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.fail;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyLong;
 import static org.mockito.ArgumentMatchers.isNull;
@@ -22,7 +23,6 @@ import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EPro
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.SWITCH_TO_GPS;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.TRACKING_OFF;
 import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.makeProblemArr;
-import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.waitTime;
 
 public class NotificationsTest extends InstrTestBase {
 
@@ -78,7 +78,7 @@ public class NotificationsTest extends InstrTestBase {
                 R.string.notif_reminders_title,
                 R.string.dialog_reminders_ok);
         espressoClick_TextId(R.string.dialog_button_ok);
-        device.wait(uiSearchUntilGoneByTextContainsId(R.string.dialog_reminders_ok), waitTime());
+        deviceWaitForGone(uiByTextContainsId(R.string.dialog_reminders_ok));
 
 
         // CASE 2: has some problems
@@ -166,7 +166,15 @@ public class NotificationsTest extends InstrTestBase {
         notifications.showAskGps();
 
         // make sure OS created all notifications
-        WaitingUtils.justBlockAndWait(waitTime() / 5, 100);
+//        WaitingUtils.justBlockAndWait(waitTime() / 5, 100);
+//        openNotificationDrawer();
+//        assertNotificationShows(TRACKING_OFF.notifTitle);
+//        assertNotificationShows(ORDER_NEW.notifTitle);
+//        assertNotificationShows(MESSAGE_NEW.notifTitle);
+//        assertNotificationShows(R.string.notif_reminders_title);
+//        assertNotificationShows(GPS_OFF.notifTitle);
+//        assertNotificationShows(SWITCH_TO_GPS.notifTitle);
+//        device.pressHome();
 
         uiCheckTapNotifAndDialog(ORDER_NEW.notifTitle, stringRes(R.string.activity_orders_all_title), false);
 
@@ -182,19 +190,34 @@ public class NotificationsTest extends InstrTestBase {
         uiCheckTapNotifAndDialog(MESSAGE_NEW.notifTxt, stringRes(R.string.activity_messages_title), false);
     }
 
-    private boolean assertAllNotificationsAreShowing(int... notifIds) {
-        device.openNotification();
+    private void assertNotificationShows(int notifId) {
+        // first check without grouping / ungrouping
+        if (deviceWaitForVisible(uiByTextId(notifId)))
+            return;
 
-        // TU PRZERWAŁEM - add WaitingThread waiting until all show
-        for (int notifId : notifIds)
-            if (!isNotificationShowing(notifId))
-                return false;
-        return true;
-    }
+        // TU PRZERWAŁEM - refactor so notification can be found on SDK 24 with swiping the screen
+        // - now TRACKING_OFF is below screen edge and hidden in notifications group
+        // (represented by "+1")
+        Point point = device.getDisplaySizeDp();
+        Runnable swipeUp = () -> device.swipe((int) (point.x * 0.2), point.y, (int) (point.x * 0.1), point.y, 1);
 
-    private boolean isNotificationShowing(int notifId) {
-        if (!device.wait(Until.hasObject(uiSelectByTextId(notifId)), waitTime()))
-            ungroupNotifications();
-        return device.wait(Until.hasObject(uiSelectByTextId(notifId)), waitTime());
+//        swipeUp.run();
+//        swipeUp.run();
+//        swipeUp.run();
+//        swipeUp.run();
+//        if (deviceWaitForVisible(uiByTextId(notifId)))
+//            return;
+
+        // didn't find it - now try to group notifications, maybe it was off the screen (too many
+        // notifications, this one was below notification drawer border)
+        ungroupNotifications();
+        if (deviceWaitForVisible(uiByTextId(notifId)))
+            return;
+
+        swipeUp.run();
+        if (deviceWaitForVisible(uiByTextId(notifId)))
+            return;
+
+        fail();
     }
 }

@@ -36,7 +36,6 @@ import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EPro
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.RODO_DENIED;
 import static smartloc.truckphone.info.infoForPhoneUser.view.dialogs.DialogFrag_Problems.brothersId_Problems;
 import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.makeProblemArr;
-import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.waitTime;
 
 public class Reminders_Test extends InstrTestBase {
 
@@ -119,7 +118,7 @@ public class Reminders_Test extends InstrTestBase {
 
         reminders.showReminders(problems, false);
 
-        uiWaitForTextId(R.string.dialog_reminders_with_problems); // Espresso fails here in ver 30
+        uiAssertVisibleTextId(R.string.dialog_reminders_with_problems); // Espresso fails here in ver 30
         assertTrue(reminders.hasSuccess(EMainTask.MAINLOOP_REMINDERS));
         assertEquals(problems.convertToString(), reqsStorage.getReminders());
 
@@ -329,7 +328,7 @@ public class Reminders_Test extends InstrTestBase {
         dialogsSpy.askReminders();
 
         assertEquals(1, dialogsSpy.countBrothers(brothersId));
-        uiWaitForTextId(R.string.dialog_button_dont_quit);
+        uiAssertVisibleTextId(R.string.dialog_button_dont_quit);
     }
 
     private void clearRemindersStorage() {
@@ -361,12 +360,12 @@ public class Reminders_Test extends InstrTestBase {
         // add Reminders to dialog queue without showing them immediately
         // see: showSomeDialog_addRemindersToDialogQueue() above
         if (otherDialogOpenedPrior) {
-            uiWaitForTextId(R.string.dialog_button_dont_quit);
+            uiAssertVisibleTextId(R.string.dialog_button_dont_quit);
             espressoClick_checkNotShowing_ByTextIds(R.string.dialog_button_dont_quit);
         }
 
         // ASSERT reminders dialog is showing, and contains required text
-        assertTrue(device.wait(uiSearchUntilHasByTextContainsId(textIdWithProblems), waitTime()));
+        assertTrue(deviceWaitForVisible(uiByTextContainsId(textIdWithProblems)));
 
         // ASSERT MainLoop task[MAINLOOP_REMINDERS] is enabled|disabled as required
         if (taskShouldBeActive) {
@@ -380,7 +379,7 @@ public class Reminders_Test extends InstrTestBase {
         assertEquals(0, dialogsSpy.countBrothers(brothersId));
 
         // close Reminders dialog
-        device.findObject(uiSelectByTextContainsId(closeButtonTextId)).click();
+        device.findObject(uiByTextContainsId(closeButtonTextId)).click();
     }
 
 
