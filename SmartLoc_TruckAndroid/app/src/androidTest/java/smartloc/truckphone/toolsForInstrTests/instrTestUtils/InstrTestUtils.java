@@ -45,7 +45,7 @@ public class InstrTestUtils {
 
     public static final String PACKAGE_NAME = "smartloc.truckphone";
     public static final String APP_NAME = "SmartLoc";
-    public static final int LAUNCH_TIMEOUT = 2000;
+    public static final int LAUNCH_TIMEOUT_MS = 2000;
 
 
     public static void disableAnimationsOnEmulator() {
@@ -72,8 +72,8 @@ public class InstrTestUtils {
         InstrumentationRegistry.getInstrumentation().runOnMainSync(runnable);
     }
 
-    public static int waitTime() {
-        return (Util.isEmulator() ? 4 : 1) * LAUNCH_TIMEOUT;
+    public static int waitTimeMs() {
+        return (Util.isEmulator() ? 4 : 1) * LAUNCH_TIMEOUT_MS;
     }
 
     public static ProblemArr makeProblemArr(@Nullable EProblem... problems) {
@@ -237,7 +237,7 @@ public class InstrTestUtils {
         // approach 3.
         killProcessWithADB(PACKAGE_NAME);
 
-        WaitingThread waitingThread = new WaitingThread(0, waitTime() * 3) {
+        WaitingThread waitingThread = new WaitingThread(0, waitTimeMs() * 3) {
             @Override
             public boolean task() {
                 return !isAppRunning(PACKAGE_NAME);

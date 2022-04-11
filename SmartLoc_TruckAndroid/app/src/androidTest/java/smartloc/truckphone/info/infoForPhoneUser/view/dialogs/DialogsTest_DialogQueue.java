@@ -36,6 +36,7 @@ import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EPro
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.SWITCH_TO_GPS;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.TRACKING_OFF;
 import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.makeProblemArr;
+import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.waitTimeMs;
 
 public class DialogsTest_DialogQueue extends InstrTestBaseEspresso {
 
@@ -236,7 +237,7 @@ public class DialogsTest_DialogQueue extends InstrTestBaseEspresso {
         viewWaitWithTextId(R.string.dialog_problems_auth).check(isShowing());
         tapFixProblem(NETWORK_LONG_OFF);
 
-        uiAssertVisibleTextId(R.string.dialog_problems_auth_ok);
+        uiWaitAssertVisibleTextId(R.string.dialog_problems_auth_ok);
         viewWaitWithTextId(R.string.dialog_button_ok).perform(click());
 
         assertNotExistsWithTextId(R.string.dialog_problems_auth);
@@ -274,7 +275,7 @@ public class DialogsTest_DialogQueue extends InstrTestBaseEspresso {
     @Test
     public void whenNullProblemsFound__andNotNullStringAllFixed__shows_noProblemsVersion_immediately() {
         dialogsSpy.dlgAskEnableAuth();
-        uiAssertVisibleTextId(R.string.dialog_problems_auth_ok);
+        uiWaitAssertVisibleTextId(R.string.dialog_problems_auth_ok);
         viewWaitWithTextId(R.string.dialog_button_ok).check(isShowing());
     }
 
@@ -384,17 +385,20 @@ public class DialogsTest_DialogQueue extends InstrTestBaseEspresso {
 
     // MULTI-THREAD
     // =============================================================================================
-    @Test  // FIXME 0: fixt test on Android 24
+    @Test
     public void whenMultiThreadsScheduleDialogs_atTheSameMoment__allDialogsAreShown() {
-        long timeStart = System.currentTimeMillis() + 300;
-        long offset = 0;
+        long timeStartMs = System.currentTimeMillis();
+        long offsetMs = (int) (waitTimeMs() * 2);
 
-        showDialogOnTime(timeStart + offset, () -> dialogsSpy.dlgCantCopyFromUnreadOrd(), "dlgCantCopyFromUnreadOrd");
-        showDialogOnTime(timeStart + offset, () -> dialogsSpy.infoZeroCurrOrders(), "infoZeroCurrOrders");
-        showDialogOnTime(timeStart + offset, () -> dialogsSpy.dlgAskDoExit(), "dlgAskDoExit");
+        showDialogOnTime(timeStartMs + offsetMs, () -> dialogsSpy.dlgCantCopyFromUnreadOrd(), "dlgCantCopyFromUnreadOrd");
+        showDialogOnTime(timeStartMs + offsetMs, () -> dialogsSpy.infoZeroCurrOrders(), "infoZeroCurrOrders");
+        showDialogOnTime(timeStartMs + offsetMs, () -> dialogsSpy.dlgAskDoExit(), "dlgAskDoExit");
 
         // leave time for the first dialog to show
-        uiAssertVisibleTextContainsId(R.string.button_main_all_orders);
+        appIsShowing = false;
+        uiWaitAssertVisibleTextContainsId(R.string.button_main_all_orders);
+        appIsShowing = true;
+        uiWaitAssertGone(uiByTextId(R.string.button_main_all_orders), (int) (waitTimeMs() * 2));
 
         assertTrue(checkDialogShowing(
                 new DialogTextIds(R.string.dialog_info_cant_copy_unread_order, R.string.dialog_button_ok),
@@ -454,18 +458,21 @@ public class DialogsTest_DialogQueue extends InstrTestBaseEspresso {
         viewWithProblem(problem).check(doesNotExist());
     }
 
-    private void showDialogOnTime(long timestamp, @NotNull Runnable dialogRun, @NotNull String dialogName) {
-        if (timestamp <= System.currentTimeMillis())
+    private boolean appIsShowing;
+
+    private void showDialogOnTime(long timestampMs, @NotNull Runnable dialogRun, @NotNull String dialogName) {
+        if (timestampMs <= System.currentTimeMillis())
             throw new RuntimeException("Too short time for showing: " + dialogName);
 
-        WaitingThread waitingThread = new WaitingThread(timestamp, 1.0) {
+        // interval as small as possible for all threads to fire their dialogs as close as possible
+        // to the same moment
+        WaitingThread waitingThread = new WaitingThread(timestampMs, 0.01) {
             public boolean task() {
-                return true;
+                return appIsShowing;
             }
         };
+        waitingThread.setRunAtTheEnd(dialogRun);
         waitingThread.start();
-        waitingThread.threadJoin();
-        new Thread(dialogRun).start();
     }
 
     private boolean checkDialogShowing(DialogTextIds... dialogTextIds) {

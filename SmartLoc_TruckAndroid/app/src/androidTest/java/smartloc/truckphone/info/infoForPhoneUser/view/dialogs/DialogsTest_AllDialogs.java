@@ -93,7 +93,7 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
 
         dialogsSpy.dlgCantCopyFromUnreadOrd();
 
-        uiAssertVisibleText(message);
+        uiWaitAssertVisibleText(message);
         viewWithText_checkedIsShowing(buttonText).perform(click());
         assertNotExistsWithText(message);
     }
@@ -105,7 +105,7 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
 
         dialogsSpy.infoZeroCurrOrders();
 
-        uiAssertVisibleText(message);
+        uiWaitAssertVisibleText(message);
         viewWithText_checkedIsShowing(buttonText).perform(click());
         assertNotExistsWithText(message);
     }
@@ -293,7 +293,7 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
         Date dateExpect = new Date(daysExpect * config.ONE_DAY + hoursExpect * config.ONE_HOUR + minutesExpect * config.ONE_MINUTE);
 
         dialogsSpy.dlgLocTrackerStart();
-        uiAssertVisibleTextId(R.string.dialog_tracking_start_button_start_now);  // Espresso fails here in ver 30
+        uiWaitAssertVisibleTextId(R.string.dialog_tracking_start_button_start_now);  // Espresso fails here in ver 30
 
         viewWithId(R.id.dialog_tracking_spinner_days).perform(setNumberPickerValue(daysExpect));
         viewWithId(R.id.dialog_tracking_spinner_hours).perform(setNumberPickerValue(hoursExpect));
@@ -397,7 +397,7 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
         int minutesExpect = 59;
 
         dialogsSpy.dlgLocTrackerStop();
-        uiAssertVisibleTextId(R.string.dialog_tracking_stop_button_dont_stop);
+        uiWaitAssertVisibleTextId(R.string.dialog_tracking_stop_button_dont_stop);
         viewWithId(R.id.dialog_tracking_spinner_days).perform(setNumberPickerValue(daysExpect));
         viewWithId(R.id.dialog_tracking_spinner_hours).perform(setNumberPickerValue(hoursExpect));
         viewWithId(R.id.dialog_tracking_spinner_minutes).perform(setNumberPickerValue(minutesExpect));
@@ -459,7 +459,7 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
                 false, R.string.dialog_enable_tracking_general,
                 R.string.dialog_enable_tracking_now_fixed
         );
-        uiAssertVisibleTextId(R.string.dialog_enable_tracking_general); // Espresso fails here in ver 30
+        uiWaitAssertVisibleTextId(R.string.dialog_enable_tracking_general); // Espresso fails here in ver 30
 
         tapFixProblem(RODO_DENIED);
         tapFixProblem(PERMISSIONS_ANY_OFF);
@@ -537,7 +537,7 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
         // Fix - no message, the dialog just disappears
         // ...........................................................
         dialogsSpy.dlgAskEnableGallery();
-        uiAssertVisibleTextId(R.string.dialog_problems_files);  // Espresso fails here in ver 30
+        uiWaitAssertVisibleTextId(R.string.dialog_problems_files);  // Espresso fails here in ver 30
 
         tapFixProblem(PERMISSION_FILES_OFF);
         assertNotExistsWithTextId(R.string.dialog_problems_files);
@@ -561,7 +561,7 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
         tapFixProblem(GOOGLE_MISSING);
         tapFixProblem(GOOGLE_OFF);
 
-        uiAssertVisibleTextId(R.string.dialog_problems_auth_ok);
+        uiWaitAssertVisibleTextId(R.string.dialog_problems_auth_ok);
         onView(withText(R.string.dialog_button_ok)).perform(click());
         assertNotExistsWithTextId(R.string.dialog_problems_auth_ok);
     }
@@ -590,7 +590,7 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
         doNothing().when(mainSpy).exitNoLocationSave();
 
         dialogsSpy.askRodo();
-        uiAssertVisibleTextId(R.string.dialog_rodo_message);  // Espresso fails here in ver 30
+        uiWaitAssertVisibleTextId(R.string.dialog_rodo_message);  // Espresso fails here in ver 30
 
         viewWaitWithTextId(R.string.dialog_rodo_reject_button_text).perform(click());
         assertNotExistsWithTextId(R.string.dialog_rodo_message);
@@ -619,7 +619,7 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
         // Tapped CANCEL
         // ...........................................................
         dialogsSpy.askPhoneNo();
-        uiAssertVisibleTextId(R.string.dialog_phone_first_declare);
+        uiWaitAssertVisibleTextId(R.string.dialog_phone_first_declare);
 
         viewWaitWithTextId(R.string.dialog_phone_first_declare).check(isShowing());
         viewWaitWithTextId(R.string.dialog_button_ok).check(matches(withTextColor(R.color.dialog_button_disabled_text)));
@@ -640,7 +640,7 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
         // correct phone - button "OK" enabled
         // click "OK": check reqsStorage for phone No
         dialogsSpy.askPhoneNo();
-        uiAssertVisibleTextId(R.string.dialog_phone_first_declare);  // Espresso fails here in ver 30
+        uiWaitAssertVisibleTextId(R.string.dialog_phone_first_declare);  // Espresso fails here in ver 30
         viewWaitWithTextId(R.string.dialog_button_quit_smartloc).check(matches(withTextColor(R.color.dialog_button_enabled_text)));
 
         // phone empty
@@ -687,7 +687,7 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
         // open again while still phone not saved
         // - last edit should show on opening again (until phone is saved in storage)
         dialogsSpy.askPhoneNo();
-        uiAssertVisibleTextId(R.string.dialog_phone_first_declare);
+        uiWaitAssertVisibleTextId(R.string.dialog_phone_first_declare);
         viewWithId(R.id.phone_country_code_spinner).check(matches(withSpinnerText(countryName)));
         viewWithId(R.id.phone_number_edit_text).check(matches(withText(phoneNoPurged)));
     }
@@ -698,7 +698,7 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
 
         // phone correct - SAVE
         dialogsSpy.askPhoneNo();
-        uiAssertVisibleTextId(R.string.dialog_phone_first_declare);  // Espresso fails here in ver 30
+        uiWaitAssertVisibleTextId(R.string.dialog_phone_first_declare);  // Espresso fails here in ver 30
 
         countryName = "DK";
         countryCode = "45";
@@ -726,7 +726,7 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
         String newCountryCode = "381";
 
         dialogsSpy.askPhoneNo();
-        uiAssertVisibleTextId(R.string.dialog_phone_change); // Espresso fails here in ver 30
+        uiWaitAssertVisibleTextId(R.string.dialog_phone_change); // Espresso fails here in ver 30
         assertNotExistsWithTextId(R.string.dialog_phone_first_declare);
         assertNotExistsWithTextId(R.string.dialog_button_quit_smartloc);
         viewWaitWithTextId(R.string.dialog_phone_change).check(isShowing());
@@ -748,7 +748,7 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
 
         // until saved new - old phoneNo should show in dialog (unsaved edit should be ignored)
         dialogsSpy.askPhoneNo();
-        uiAssertVisibleTextId(R.string.dialog_phone_change); // Espresso fails here in ver 30
+        uiWaitAssertVisibleTextId(R.string.dialog_phone_change); // Espresso fails here in ver 30
         viewWithId(R.id.phone_country_code_spinner).check(matches(withSpinnerText(countryName)));
         viewWithId(R.id.phone_number_edit_text).check(matches(withText(phoneNo)));
 
@@ -767,7 +767,7 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
 
         // only now last edit should appear since it is already saved
         dialogsSpy.askPhoneNo();
-        uiAssertVisibleTextId(R.string.dialog_phone_change); // Espresso fails here in ver 30
+        uiWaitAssertVisibleTextId(R.string.dialog_phone_change); // Espresso fails here in ver 30
         viewWithId(R.id.phone_country_code_spinner).check(matches(withSpinnerText(newCountryName)));
         viewWithId(R.id.phone_number_edit_text).check(matches(withText(newPhoneNo)));
     }
@@ -805,7 +805,7 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
 
         // Fix
         dialogsSpy.askTurnOnGoogle();
-        uiAssertVisibleTextId(GOOGLE_OFF.dialogTxt); // Espresso fails here in ver 30
+        uiWaitAssertVisibleTextId(GOOGLE_OFF.dialogTxt); // Espresso fails here in ver 30
         viewWaitWithTextId(GOOGLE_OFF.dialogTxt).check(matches(isDisplayed()));
         viewWaitWithTextId(R.string.dialog_button_fix_problem).perform(click());
         assertFalse(appStateSpy.hasProblem(GOOGLE_OFF));
@@ -853,14 +853,14 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
 
         // Cancel
         dialogsSpy.dlgAskDoNotExit();
-        uiAssertVisibleTextId(R.string.dialog_really_quit);  // Espresso fails here in ver 30
+        uiWaitAssertVisibleTextId(R.string.dialog_really_quit);  // Espresso fails here in ver 30
         viewWaitWithTextId(R.string.dialog_button_quit_smartloc).check(matches(isDisplayed()));
         viewWaitWithTextId(R.string.dialog_button_dont_quit).perform(click());
         verify(mainSpy, never()).exitWithLocationSave();
 
         // Quit
         dialogsSpy.dlgAskDoNotExit();
-        uiAssertVisibleTextId(R.string.dialog_button_quit_smartloc);
+        uiWaitAssertVisibleTextId(R.string.dialog_button_quit_smartloc);
         viewWaitWithTextId(R.string.dialog_button_quit_smartloc).perform(click());
         verify(mainSpy, times(1)).exitWithLocationSave();
     }

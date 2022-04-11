@@ -29,7 +29,7 @@
 //import static org.junit.Assert.assertThat;
 //import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.PACKAGE_NAME;
 //import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.PREFERENCES_NAME;
-//import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.waitTime;
+//import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.waitTimeMs;
 //
 //
 ///**
@@ -80,7 +80,7 @@
 ////
 ////        // Wait for the launcher
 ////        final String launcherPackage = device.getLauncherPackageName();
-////        device.wait(Until.hasObject(By.pkg(launcherPackage).depth(0)), waitTime());
+////        device.wait(Until.hasObject(By.pkg(launcherPackage).depth(0)), waitTimeMs());
 ////
 ////        // Launch the application
 ////        Context context = getInstrumentation().getContext();
@@ -89,7 +89,7 @@
 ////        context.startActivity(intent);
 ////
 ////        // Wait for activity to appear
-////        device.wait(Until.hasObject(By.pkg(PACKAGE_NAME).depth(0)), waitTime());
+////        device.wait(Until.hasObject(By.pkg(PACKAGE_NAME).depth(0)), waitTimeMs());
 //
 //        // Find and click RODO next state_list_button_main
 //        try {
@@ -131,7 +131,7 @@
 //
 //        // return to the app
 //        uiReturnToApplicationFromRecent(device);
-//        device.wait(Until.hasObject(By.res(PACKAGE_NAME)), waitTime());
+//        device.wait(Until.hasObject(By.res(PACKAGE_NAME)), waitTimeMs());
 //
 //        // Check if there is only one instance of RodoNotificationDialog class
 //        objectList = device.findObjects(By.res("smartloc.truckphone:id/dialog_text_view"));

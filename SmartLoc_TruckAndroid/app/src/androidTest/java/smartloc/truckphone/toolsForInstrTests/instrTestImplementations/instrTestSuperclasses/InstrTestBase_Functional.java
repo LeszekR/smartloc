@@ -206,13 +206,13 @@ public class InstrTestBase_Functional extends InstrTestBase {
      */
     // =============================================================================================
     protected void clickNotifAskGps() {
-        uiClickNotification(R.string.problem_gps_off_notif_text);
+        uiWaitClick_Notification(R.string.problem_gps_off_notif_text);
     }
 
 
     // GoogleGpsOn dialog
     protected void clickGoogleGpsOn_TurnOn() {
-        uiClick_byTextContains(true, true, "Ok", "OK");
+        uiWaitClick_byTextContains(true, true, "Ok", "OK");
     }
 
 

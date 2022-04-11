@@ -118,7 +118,7 @@ public class Reminders_Test extends InstrTestBase {
 
         reminders.showReminders(problems, false);
 
-        uiAssertVisibleTextId(R.string.dialog_reminders_with_problems); // Espresso fails here in ver 30
+        uiWaitAssertVisibleTextId(R.string.dialog_reminders_with_problems); // Espresso fails here in ver 30
         assertTrue(reminders.hasSuccess(EMainTask.MAINLOOP_REMINDERS));
         assertEquals(problems.convertToString(), reqsStorage.getReminders());
 
@@ -328,7 +328,7 @@ public class Reminders_Test extends InstrTestBase {
         dialogsSpy.askReminders();
 
         assertEquals(1, dialogsSpy.countBrothers(brothersId));
-        uiAssertVisibleTextId(R.string.dialog_button_dont_quit);
+        uiWaitAssertVisibleTextId(R.string.dialog_button_dont_quit);
     }
 
     private void clearRemindersStorage() {
@@ -354,14 +354,14 @@ public class Reminders_Test extends InstrTestBase {
 
         // TEST ACTION - tap notification
         notifications.showAskReminders();
-        uiClickNotification(R.string.notif_reminders_title);
+        uiWaitClick_Notification(R.string.notif_reminders_title);
 
         // Here we must close dialog opened before tapping notification, whose purpose was to
         // add Reminders to dialog queue without showing them immediately
         // see: showSomeDialog_addRemindersToDialogQueue() above
         if (otherDialogOpenedPrior) {
-            uiAssertVisibleTextId(R.string.dialog_button_dont_quit);
-            espressoClick_checkNotShowing_ByTextIds(R.string.dialog_button_dont_quit);
+            uiWaitAssertVisibleTextId(R.string.dialog_button_dont_quit);
+            espressoWaitClick_checkNotShowing_ByTextIds(R.string.dialog_button_dont_quit);
         }
 
         // ASSERT reminders dialog is showing, and contains required text

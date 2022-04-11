@@ -18,7 +18,7 @@ import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTest
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
-import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.waitTime;
+import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.waitTimeMs;
 
 /**
  * @author Dominik Kreński (adjusted: LR)
@@ -84,7 +84,7 @@ public class VisibilityCheckerTest extends InstrTestBaseUiAuto_AppLaunched {
 
         returnToMainActivity();
         // repeat back if first returnToMainActivity() only closed the keyboard
-        if (!device.wait(Until.hasObject(By.res("smartloc.truckphone:id/button_current_order")), waitTime()))
+        if (!device.wait(Until.hasObject(By.res("smartloc.truckphone:id/button_current_order")), waitTimeMs()))
             device.pressBack();
         assertTrue(visibilityChecker.isActivityVisible(ActvMain.class));
         assertTrue(visibilityChecker.isAppVisible());
@@ -232,17 +232,17 @@ public class VisibilityCheckerTest extends InstrTestBaseUiAuto_AppLaunched {
     private void goToActivity(String startBtnResource, String targetObjectResource) throws UiObjectNotFoundException {
         UiObject button = device.findObject(new UiSelector().resourceId(startBtnResource));
         button.click();
-        device.wait(Until.hasObject(By.res(targetObjectResource)), waitTime());
+        device.wait(Until.hasObject(By.res(targetObjectResource)), waitTimeMs());
     }
 
     private void pressHomeButton() {
         device.pressHome();
         String launcherPackage = device.getLauncherPackageName();
-        device.wait(Until.hasObject(By.pkg(launcherPackage).depth(0)), waitTime());
+        device.wait(Until.hasObject(By.pkg(launcherPackage).depth(0)), waitTimeMs());
     }
 
     private void returnToMainActivity() {
         device.pressBack();
-        device.wait(Until.hasObject(By.res("smartloc.truckphone:id/button_current_order")), waitTime());
+        device.wait(Until.hasObject(By.res("smartloc.truckphone:id/button_current_order")), waitTimeMs());
     }
 }

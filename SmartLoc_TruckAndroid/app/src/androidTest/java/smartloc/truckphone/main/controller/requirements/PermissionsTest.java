@@ -18,7 +18,7 @@ import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTest
 
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.hasSize;
-import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.waitTime;
+import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.waitTimeMs;
 
 
 @RunWith(AndroidJUnit4ClassRunner.class)
@@ -60,8 +60,8 @@ public class PermissionsTest extends InstrTestBase {
             // Because we want to simulate situations when activity goes to the background, we don't use "for" loop
 
             for (int i = 0; i < 5; i++) {
-                negativeButton = uiFindButtonByResourceId("com.android.packageinstaller:id/permission_deny_button");
-                positiveButton = uiFindButtonByResourceId("com.android.packageinstaller:id/permission_allow_button");
+                negativeButton = uiWaitFindButtonByResourceId("com.android.packageinstaller:id/permission_deny_button");
+                positiveButton = uiWaitFindButtonByResourceId("com.android.packageinstaller:id/permission_allow_button");
 
                 // Location denied
                 if (i == 0 || i == 2 || i == 3 || i == 4) {
@@ -78,9 +78,9 @@ public class PermissionsTest extends InstrTestBase {
                     device.pressHome();
                     uiReturnToApplicationFromRecent();
 //                    device.pressRecentApps();
-//                    device.wait(Until.hasObject(By.res("com.android.systemui:id/recent_item")), waitTime());
+//                    device.wait(Until.hasObject(By.res("com.android.systemui:id/recent_item")), waitTimeMs());
 //                    uiFindAppInRecentApps(device, APP_NAME).click();
-                    device.wait(Until.hasObject(By.res("com.android.packageinstaller:id/permission_message")), waitTime());
+                    device.wait(Until.hasObject(By.res("com.android.packageinstaller:id/permission_message")), waitTimeMs());
 
                     // Check if there is no rationale dialog_window instance
                     objectList = device.findObjects(By.res("smartloc.truckphone:id/dialog_positive_button"));
@@ -96,9 +96,9 @@ public class PermissionsTest extends InstrTestBase {
             // With permissions being shown => rationale window should not appear
             // ..........................................................................
             // Wait for rationale dialog_window and click Grant state_list_button_main
-            device.wait(Until.hasObject(By.text(mainSpy.getString(R.string.permissions_explanation_dialog_title))), waitTime());
+            device.wait(Until.hasObject(By.text(mainSpy.getString(R.string.permissions_explanation_dialog_title))), waitTimeMs());
             device.findObject(new UiSelector().text(mainSpy.getString(R.string.permissions_explanation_dialog_positive_button_text)).className("android.widget.Button")).click();
-            device.wait(Until.hasObject(By.res("com.android.packageinstaller:id/permission_message")), waitTime());
+            device.wait(Until.hasObject(By.res("com.android.packageinstaller:id/permission_message")), waitTimeMs());
 
             // Four dialogs about permissions should be displayed withSimple Don't ask again option (one after another)
             // 0. Location -> deny
@@ -107,8 +107,8 @@ public class PermissionsTest extends InstrTestBase {
             // 3. File access -> don't ask again
 
             for (int i = 0; i < 4; i++) {
-                negativeButton = uiFindButtonByResourceId("com.android.packageinstaller:id/permission_deny_button");
-                positiveButton = uiFindButtonByResourceId("com.android.packageinstaller:id/permission_allow_button");
+                negativeButton = uiWaitFindButtonByResourceId("com.android.packageinstaller:id/permission_deny_button");
+                positiveButton = uiWaitFindButtonByResourceId("com.android.packageinstaller:id/permission_allow_button");
                 checkBox = device.findObject(new UiSelector()
                         .resourceId("com.android.packageinstaller:id/do_not_ask_checkbox")
                         .className("android.widget.CheckBox"));
@@ -130,7 +130,7 @@ public class PermissionsTest extends InstrTestBase {
                 for (int j = 0; j < 2; j++) {
                     device.pressHome();
                     uiReturnToApplicationFromRecent();
-                    device.wait(Until.hasObject(By.res("com.android.packageinstaller:id/permission_message")), waitTime());
+                    device.wait(Until.hasObject(By.res("com.android.packageinstaller:id/permission_message")), waitTimeMs());
 
                     // Check if there is no rationale dialog_window or settings dialog_window
                     objectList = device.findObjects(By.res("smartloc.truckphone:id/dialog_positive_button"));
@@ -146,19 +146,19 @@ public class PermissionsTest extends InstrTestBase {
             // With 5 dangerous permissions required by app => Settings should show 5 switches
             // ..........................................................................
             // Wait for dialog_window withSimple Settings message
-            device.wait(Until.hasObject(By.text(mainSpy.getString(R.string.disabled_permission_dialog_message))), waitTime());
+            device.wait(Until.hasObject(By.text(mainSpy.getString(R.string.disabled_permission_dialog_message))), waitTimeMs());
 
             // Click Settings state_list_button_main
             device.findObject(new UiSelector().text(mainSpy.getString(R.string.disabled_permission_positive_button_text)).className("android.widget.Button")).click();
 
             // Wait for Settings activity
-            device.wait(Until.hasObject(By.pkg("com.android.settings")), waitTime());
+            device.wait(Until.hasObject(By.pkg("com.android.settings")), waitTimeMs());
 
             // Find and click Permissions Linear Layout (SUCCESS FOR THE VERY FIRST TIME YAYAYAYYAYAAY!!!!!!!!!!!!!!!!!!!!!!!!!)
             uiOpenPermissions().click();
 
             // Now we have three non granted permissions at indexes 1, 2, 3 and we check indexes 1 and 3
-            device.wait(Until.hasObject(By.text("SmartLoc")), waitTime());
+            device.wait(Until.hasObject(By.text("SmartLoc")), waitTimeMs());
 
             // Get all elements withSimple resource-id: com.android.packageinstaller:id/switchWidget
             objectList = device.findObjects(By.res("com.android.packageinstaller:id/switchWidget"));
@@ -179,7 +179,7 @@ public class PermissionsTest extends InstrTestBase {
 
             // Return to the application
             uiReturnToApplicationFromRecent();
-            device.wait(Until.hasObject(By.res("android:id/alertTitle")), waitTime());
+            device.wait(Until.hasObject(By.res("android:id/alertTitle")), waitTimeMs());
 
             // Check if there is only one instance of android:id/alertTitle
             objectList = device.findObjects(By.res("android:id/alertTitle"));
@@ -191,14 +191,14 @@ public class PermissionsTest extends InstrTestBase {
             // Open permissions and wait
             device.findObject(new UiSelector().text(mainSpy.getString(R.string.disabled_permission_positive_button_text)).className("android.widget.Button")).click();
             uiOpenPermissions().click();
-            device.wait(Until.hasObject(By.text("SmartLoc")), waitTime());
+            device.wait(Until.hasObject(By.text("SmartLoc")), waitTimeMs());
 
             // Get all switch widgets and enable the last unchecked (at index 2) and return to the activity
             objectList = device.findObjects(By.res("com.android.packageinstaller:id/switchWidget"));
             objectList.get(2).click();
             objectList.clear();
             uiReturnToApplicationFromRecent();
-            device.wait(Until.hasObject(By.res("smartloc.truckphone:id/main_content")), waitTime());
+            device.wait(Until.hasObject(By.res("smartloc.truckphone:id/main_content")), waitTimeMs());
 
             // Check if there is no rationale dialog_window or settings dialog_window
             objectList = device.findObjects(By.res("smartloc.truckphone:id/dialog_positive_button"));

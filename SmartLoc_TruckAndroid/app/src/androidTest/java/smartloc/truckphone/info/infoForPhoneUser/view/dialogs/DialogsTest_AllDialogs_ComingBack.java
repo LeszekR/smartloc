@@ -47,7 +47,7 @@ public class DialogsTest_AllDialogs_ComingBack extends InstrTestBase {
 
         // check first dialog shows
         // ...........................................................
-        uiAssertVisibleTextId(R.string.dialog_button_dont_quit);
+        uiWaitAssertVisibleTextId(R.string.dialog_button_dont_quit);
 
         // NO-PARAMS DIALOG - does NOT need field injection in Dialogs.inject()
         // check restored dialog shows and close it
@@ -57,7 +57,7 @@ public class DialogsTest_AllDialogs_ComingBack extends InstrTestBase {
         // check next dialog shows
         // ...........................................................
         device.findObject(uiByTextId(R.string.dialog_button_dont_quit)).click();
-        uiAssertVisibleTextId(GOOGLE_MISSING.dialogTxt);
+        uiWaitAssertVisibleTextId(GOOGLE_MISSING.dialogTxt);
         // for unknown reason Mockito calls inject() on verify - causing it testCrash on null argument
 //        verify(dialogsSpy, times(1)).inject(any(DialogFragBase.class));
 
@@ -65,11 +65,11 @@ public class DialogsTest_AllDialogs_ComingBack extends InstrTestBase {
         // check restored dialog shows
         // ...........................................................
         uiGoToBackground_AndBackToTop();
-        uiAssertVisibleTextId(GOOGLE_MISSING.dialogTxt);
+        uiWaitAssertVisibleTextId(GOOGLE_MISSING.dialogTxt);
 
         // close the dialog and check if next dialog shows
         device.findObject(uiByTextId(R.string.dialog_button_fix_problem)).click();
-        uiAssertVisibleTextId(R.string.dialog_enable_tracking_general);
+        uiWaitAssertVisibleTextId(R.string.dialog_enable_tracking_general);
         // for unknown reason Mockito calls inject() on verify - causing it testCrash on null argument
 //        verify(dialogsSpy, times(2)).inject(any(DialogFragBase.class));
 
@@ -77,7 +77,7 @@ public class DialogsTest_AllDialogs_ComingBack extends InstrTestBase {
         // check restored dialog shows
         // ...........................................................
         uiGoToBackground_AndBackToTop();
-        uiAssertVisibleTextId(R.string.dialog_enable_tracking_general);
+        uiWaitAssertVisibleTextId(R.string.dialog_enable_tracking_general);
         // for unknown reason Mockito calls inject() on verify - causing it testCrash on null argument
 //        verify(dialogsSpy, times(2)).inject(any(DialogFragBase.class));
     }
@@ -102,12 +102,12 @@ public class DialogsTest_AllDialogs_ComingBack extends InstrTestBase {
         uiReturnToApplicationFromRecent();
 
         // check if dialogs scheduled in background start to show
-        uiAssertVisibleTextId(R.string.dialog_info_cant_copy_unread_order);
-        uiClick_textIdContains(R.string.dialog_button_ok);
+        uiWaitAssertVisibleTextId(R.string.dialog_info_cant_copy_unread_order);
+        uiWaitClick_textIdContains(R.string.dialog_button_ok);
 
         // check if remaining dialogs show properly
-        uiClick_textIdContains(NETWORK_LONG_OFF.problemListTxt);
-        uiClick_textIdContains(PERMISSION_FILES_OFF.problemListTxt);
+        uiWaitClick_textIdContains(NETWORK_LONG_OFF.problemListTxt);
+        uiWaitClick_textIdContains(PERMISSION_FILES_OFF.problemListTxt);
     }
 
 

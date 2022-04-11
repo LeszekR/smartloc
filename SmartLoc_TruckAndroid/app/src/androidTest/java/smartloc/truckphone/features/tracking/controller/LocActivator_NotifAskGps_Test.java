@@ -8,7 +8,7 @@ import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTest
 import static org.mockito.Mockito.reset;
 import static smartloc.truckphone.test_helpers.waiting_counters.EWaiter.GoogleGps_CLICKED;
 import static smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils.joinWaitingThread;
-import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.waitTime;
+import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.waitTimeMs;
 
 public class LocActivator_NotifAskGps_Test extends InstrTestBase_Functional {
 
@@ -166,7 +166,7 @@ public class LocActivator_NotifAskGps_Test extends InstrTestBase_Functional {
         clickNotifAskGps();
 
         waitingThread = WaitingUtils.lockAndStartWaiting(TAG, "GoogleGps_OK_CLICK",
-                0, waitTime() * 2, 100, true,
+                0, waitTimeMs() * 2, 100, true,
                 GoogleGps_CLICKED);
         clickGoogleGpsOn_TurnOn();
         joinWaitingThread(waitingThread);

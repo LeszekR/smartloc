@@ -12,7 +12,7 @@ import smartloc.truckphone.globals.utils.Util;
 import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestSuperclasses.InstrTestBaseUiAuto_AppLaunched;
 
 import static org.junit.Assert.assertNotNull;
-import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.waitTime;
+import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.waitTimeMs;
 
 /**
  * This class contains methods that test opening various device settings
@@ -33,7 +33,7 @@ public class OpenSettings_Test extends InstrTestBaseUiAuto_AppLaunched {
     @Test  // FIXED on Android version 24 06-04-2022
     public void wifiSettingsTest() {
         util.openPhoneSettings(EPhoneSettings.WIFI);
-        device.wait(Until.hasObject(By.clazz("android.widget.Switch")), waitTime());
+        device.wait(Until.hasObject(By.clazz("android.widget.Switch")), waitTimeMs());
 
         UiObject button = device.findObject(new UiSelector().className("android.widget.Switch"));
 
@@ -43,7 +43,7 @@ public class OpenSettings_Test extends InstrTestBaseUiAuto_AppLaunched {
     @Test
     public void mobileSettingsTest() {
         util.openPhoneSettings(EPhoneSettings.MOBILE_DATA);
-        device.wait(Until.hasObject(By.res("com.android.settings:id/icon")), waitTime());
+        device.wait(Until.hasObject(By.res("com.android.settings:id/icon")), waitTimeMs());
 
         UiObject icon = device.findObject(new UiSelector().resourceId("com.android.settings:id/icon"));
 
@@ -53,7 +53,7 @@ public class OpenSettings_Test extends InstrTestBaseUiAuto_AppLaunched {
     @Test
     public void roamingSettingsTest() {
         util.openPhoneSettings(EPhoneSettings.ROAMING);
-        device.wait(Until.hasObject(By.res("android:id/checkbox")), waitTime());
+        device.wait(Until.hasObject(By.res("android:id/checkbox")), waitTimeMs());
 
         UiObject checkbox = device.findObject(new UiSelector().resourceId("android:id/checkbox"));
 
@@ -63,7 +63,7 @@ public class OpenSettings_Test extends InstrTestBaseUiAuto_AppLaunched {
     @Test
     public void locationSettingsTest() {
         util.openPhoneSettings(EPhoneSettings.LOCATION);
-        device.wait(Until.hasObject(By.clazz("android.widget.Switch")), waitTime());
+        device.wait(Until.hasObject(By.clazz("android.widget.Switch")), waitTimeMs());
 
         UiObject button = device.findObject(new UiSelector().className("android.widget.Switch"));
         assertNotNull(button);
@@ -72,7 +72,7 @@ public class OpenSettings_Test extends InstrTestBaseUiAuto_AppLaunched {
     @Test
     public void appPermissionsSettingsTest() {
         util.openPhoneSettings(EPhoneSettings.PERMISSIONS);
-        device.wait(Until.hasObject(By.text("SmartLoc")), waitTime());
+        device.wait(Until.hasObject(By.text("SmartLoc")), waitTimeMs());
 
         UiObject text = device.findObject(new UiSelector().text("SmartLoc"));
         assertNotNull(text);
@@ -81,7 +81,7 @@ public class OpenSettings_Test extends InstrTestBaseUiAuto_AppLaunched {
     @Test
     public void appNotificationsSettingsTest() {
         util.openPhoneSettings(EPhoneSettings.NOTIFICATIONS);
-        device.wait(Until.hasObject(By.text("SmartLoc")), waitTime());
+        device.wait(Until.hasObject(By.text("SmartLoc")), waitTimeMs());
 
         UiObject text = device.findObject(new UiSelector().text("SmartLoc"));
         assertNotNull(text);

@@ -30,7 +30,7 @@
 //import static org.hamcrest.Matchers.hasSize;
 //import static org.junit.Assert.assertThat;
 //import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.PREFERENCES_NAME;
-//import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.waitTime;
+//import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.waitTimeMs;
 //
 ///**
 // * This class contains methods for testing if GpsDialogFragment works properly.
@@ -70,7 +70,7 @@
 ////
 ////        // Wait for the launcher
 ////        final String launcherPackage = device.getLauncherPackageName();
-////        device.wait(Until.hasObject(By.pkg(launcherPackage).depth(0)), waitTime());
+////        device.wait(Until.hasObject(By.pkg(launcherPackage).depth(0)), waitTimeMs());
 ////
 ////        // Launch the application
 ////        Context context = getInstrumentation().getContext();
@@ -80,7 +80,7 @@
 ////        context.startActivity(intent);
 ////
 ////        // Wait for activity to appear
-////        device.wait(Until.hasObject(By.pkg(PACKAGE_NAME).depth(0)), waitTime());
+////        device.wait(Until.hasObject(By.pkg(PACKAGE_NAME).depth(0)), waitTimeMs());
 //    }
 //
 //    @Ignore("Restore or remove when app is fully implemented and MainLoop works")
@@ -101,7 +101,7 @@
 //        try {
 //            // Back to application
 //            uiReturnToApplicationFromRecent(device);
-//            device.wait(Until.hasObject(By.text("GPS")), waitTime());
+//            device.wait(Until.hasObject(By.text("GPS")), waitTimeMs());
 //
 //            objects = device.findObjects(By.text(InstrumentationRegistry.getTargetContext().getString(R.string.gps_ok_button_text)));
 //            assertThat(objects, hasSize(1));
@@ -120,11 +120,11 @@
 //        objects = device.findObjects(By.text(InstrumentationRegistry.getTargetContext().getString(R.string.gps_ok_button_text)));
 //
 //        objects.get(0).click();
-//        device.wait(Until.hasObject(By.pkg("com.android.settings")), waitTime());
+//        device.wait(Until.hasObject(By.pkg("com.android.settings")), waitTimeMs());
 //
 //        device.pressBack();
 //
-//        device.wait(Until.hasObject(By.text("GPS")), waitTime());
+//        device.wait(Until.hasObject(By.text("GPS")), waitTimeMs());
 //
 //        objects = device.findObjects(By.text(InstrumentationRegistry.getTargetContext().getString(R.string.gps_ok_button_text)));
 //
@@ -141,7 +141,7 @@
 //
 //        objects.get(0).click();
 //
-//        device.wait(Until.hasObject(By.pkg("com.android.settings")), waitTime());
+//        device.wait(Until.hasObject(By.pkg("com.android.settings")), waitTimeMs());
 //
 //        objects = device.findObjects(By.clazz("android.widget.Switch"));
 //
@@ -154,7 +154,7 @@
 //
 //        // Check if dialog is not visible
 //        final String launcherPackage = device.getLauncherPackageName();
-//        device.wait(Until.hasObject(By.pkg(launcherPackage).depth(0)), waitTime());
+//        device.wait(Until.hasObject(By.pkg(launcherPackage).depth(0)), waitTimeMs());
 //
 //        objects = device.findObjects(By.text("GPS"));
 //        assertThat(objects, hasSize(0));
@@ -163,12 +163,12 @@
 //
 //        // Restore GPS to disabled state
 //        device.pressHome();
-//        device.wait(Until.hasObject(By.pkg(launcherPackage).depth(0)), waitTime());
+//        device.wait(Until.hasObject(By.pkg(launcherPackage).depth(0)), waitTimeMs());
 //
 //        // Open apps
 //        objects = device.findObjects(By.desc("All apps"));
 //        objects.get(0).click();
-//        device.wait(Until.hasObject(By.clazz("android.widget.TextView")), waitTime());
+//        device.wait(Until.hasObject(By.clazz("android.widget.TextView")), waitTimeMs());
 //
 //        UiScrollable scrollable = new UiScrollable(new UiSelector().scrollable(true));
 //        scrollable.scrollIntoView(new UiSelector().description("Settings"));

@@ -28,7 +28,7 @@ public abstract class WaitingThread extends Thread {
     private final long MS_NS_MULTIP = 1000000;
     private final long TIMEOUT_NsMs_THRESHOLD = 50 * MS_NS_MULTIP;   // 50 milliseconds
 //    private final long INTERVAL_NsMs_THRESHOLD = 100 * MS_NS_MULTIP;
-    
+
 
     private long delayNs = 0;
     private long intervalNs = 100 * MS_NS_MULTIP;        //  100 milliseconds
@@ -201,10 +201,10 @@ public abstract class WaitingThread extends Thread {
         super();
 
         delayNs = 0;
-        intervalNs = (long) Math.max(intervalMs * MS_NS_MULTIP, 0);
+        intervalNs = (long) Math.max(intervalMs * MS_NS_MULTIP, 0L);
 
-        long startNs = System.nanoTime();
         long endNs = endTimeMs * MS_NS_MULTIP;
+        long startNs = System.currentTimeMillis() * MS_NS_MULTIP;
         if (endNs <= startNs)
             throw new RuntimeException("WaitingThread endTime already passed - endTime: " + endTimeMs + ", currentTime: " + startNs);
         timeoutNs = endNs - startNs;
@@ -255,8 +255,9 @@ public abstract class WaitingThread extends Thread {
             result = task();
         }
 
-        if (runAtTheEnd != null)
+        if (runAtTheEnd != null) {
             runAtTheEnd.run();
+        }
     }
 
 

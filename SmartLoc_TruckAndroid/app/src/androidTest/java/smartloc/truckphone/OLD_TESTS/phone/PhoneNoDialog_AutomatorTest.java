@@ -28,7 +28,7 @@
 //import static org.hamcrest.text.IsEqualIgnoringCase.equalToIgnoringCase;
 //import static smartloc.truckphone.BuildConfig.APPLICATION_ID;
 //import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.PACKAGE_NAME;
-//import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.waitTime;
+//import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.waitTimeMs;
 //
 //
 ///**
@@ -61,7 +61,7 @@
 //
 //        // After accepting RODO next phone-No dialog should appear
 //        // ..........................................................................
-//        device.wait(Until.hasObject(By.res("smartloc.truckphone:id/phone_number_title")), waitTime());
+//        device.wait(Until.hasObject(By.res("smartloc.truckphone:id/phone_number_title")), waitTimeMs());
 //        objectList = device.findObjects(By.res("smartloc.truckphone:id/phone_number_title"));
 //        assertThat(objectList, hasSize(1));
 //        objectList.clear();
@@ -94,7 +94,7 @@
 //        // Close spinner
 //        countryCode.clickAndWaitForNewWindow();
 //        // FIXME 1: PICKING COUNTRY CODE does not put it in country code dropbox
-//        device.wait(Until.hasObject(By.res(String.valueOf(R.id.phone_number_edit_text))), waitTime());
+//        device.wait(Until.hasObject(By.res(String.valueOf(R.id.phone_number_edit_text))), waitTimeMs());
 ////            editText = device.findObject(new UiSelector().resourceId("smartloc.truckphone:id/phone_number_edit_text"));
 ////            HOW TO CHECK FOCUS?? assertThat(...);
 ////            assertThat(editText,hasFocus());
@@ -123,7 +123,7 @@
 ////            // Simulate unexpected behavior
 ////            device.pressHome();
 ////            uiReturnToApplicationFromRecent(device);
-////            device.wait(Until.hasObject(By.res(PACKAGE_NAME)), waitTime());
+////            device.wait(Until.hasObject(By.res(PACKAGE_NAME)), waitTimeMs());
 ////
 ////            // Check if there is only one instance of DlgAskPhoneFrag
 ////            objectList = device.findObjects(By.res("smartloc.truckphone:id/phone_number_title"));
@@ -152,7 +152,7 @@
 //            // Simulate unexpected behavior
 //            device.pressHome();
 //            uiReturnToApplicationFromRecent(device);
-//            device.wait(Until.hasObject(By.res(PACKAGE_NAME)), waitTime());
+//            device.wait(Until.hasObject(By.res(PACKAGE_NAME)), waitTimeMs());
 //
 //            // Check if phone number is preserved
 //            editText = device.findObject(new UiSelector().resourceId("smartloc.truckphone:id/phone_number_edit_text"));
@@ -191,7 +191,7 @@
 //            positiveButton.click();
 //
 //            // Check that no phone dialog_window is displayed
-//            device.wait(Until.hasObject(By.text(COUNTRY_SYMBOL)), waitTime());
+//            device.wait(Until.hasObject(By.text(COUNTRY_SYMBOL)), waitTimeMs());
 //            objectList = device.findObjects(By.res("smartloc.truckphone:id/phone_number_edit_text"));
 //            assertThat(objectList, hasSize(0));
 //
