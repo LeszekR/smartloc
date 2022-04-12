@@ -3,6 +3,7 @@ package smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTes
 import android.app.NotificationManager;
 import android.content.Context;
 import android.content.Intent;
+import android.graphics.Point;
 import android.location.LocationManager;
 import android.net.wifi.WifiManager;
 import android.os.Build;
@@ -52,7 +53,6 @@ import smartloc.truckphone.features.tracking.model.LocStorage;
 import smartloc.truckphone.globals.dagger.AppGraph;
 import smartloc.truckphone.globals.utils.EPhoneSettings;
 import smartloc.truckphone.globals.utils.Util;
-import smartloc.truckphone.globals.utils.UtilStatic;
 import smartloc.truckphone.globals.utils.UtilsTime;
 import smartloc.truckphone.info.infoForPhoneUser.controller.GoogleGpsOnDialog;
 import smartloc.truckphone.info.infoForPhoneUser.controller.Info;
@@ -532,24 +532,17 @@ public class InstrTestBase {
     }
 
     protected void uiReturnToApplicationFromRecent() {
-
         try {
             device.pressRecentApps();
-            deviceWaitForVisible(By.res("com.android.systemui:id/recent_item"));
-            device.pressKeyCode(KeyEvent.KEYCODE_APP_SWITCH);
+            device.wait(Until.hasObject(By.res("com.android.systemui:id/recent_item")), waitTimeMs() / 2);
 
-            // ALTERNATIVE SOLUTION
-//            if (UtilStatic.minVersion_P()) {
-//                Point point = device.getDisplaySizeDp();
-//                device.click(point.x, point.y);
-////            device.click(device.getDisplayWidth() / 2, device.getDisplayHeight() / 2);}
-//
-//            } else {
-//                uiFindAppInRecentApps(device, APP_NAME).click();
-//            }
-
+            if (Build.VERSION.SDK_INT <= 28) {
+                Point point = device.getDisplaySizeDp();
+                device.click(point.x, point.y);
+            } else {
+                device.pressKeyCode(KeyEvent.KEYCODE_APP_SWITCH);
+            }
         } catch (RemoteException e) {
-//        } catch (RemoteException | UiObjectNotFoundException e) {
             e.printStackTrace();
         }
     }
@@ -640,10 +633,10 @@ public class InstrTestBase {
         UiObject2 switchGSM;
 
         if (isSdkVersionMin(28)) {
-            uiWaitClick_byTextContains(true, true, "Network & internet");
-            uiWaitClick_byTextContains(true, true, "obile network");
+            uiWaitClick_byTextsContained(true, true, "Network & internet");
+            uiWaitClick_byTextsContained(true, true, "obile network");
         } else {
-            uiWaitClick_byTextContains(true, true, "ata usage");
+            uiWaitClick_byTextsContained(true, true, "ata usage");
         }
 
         switchList = device.findObjects(By.clazz("android.widget.Switch"));
@@ -665,7 +658,7 @@ public class InstrTestBase {
         }
 
 //        if (!isSdkVersionExactly(28))
-        uiWaitClick_byTextContains(false, true, "OK");
+        uiWaitClick_byTextsContained(false, true, "OK");
 
         uiGoBackToApp(isVisible);
     }
@@ -788,24 +781,18 @@ public class InstrTestBase {
      */
     // =============================================================================================
     @Nullable
+    protected UiObject2 uiWaitFindBy(BySelector bySelector) {
+        assertTrue(deviceWaitForVisible(bySelector));
+        return device.findObject(bySelector);
+    }
+
+    @Nullable
     protected UiObject2 uiWaitFindByTextsContained(@NotNull String... buttonTexts) {
         for (String tx : buttonTexts)
             if (deviceWaitForVisible(uiByTextContains(tx)))
                 return device.findObject(uiByTextContains(tx));
         fail();
         return null;
-    }
-
-    @Nullable
-    protected UiObject2 uiWaitFindByTextContains(@NotNull String text) {
-        assertTrue(deviceWaitForVisible(uiByTextContains(text)));
-        return device.findObject(uiByTextContains(text));
-    }
-
-    @Nullable
-    protected UiObject2 uiWaitFindByTextContainsId(int textId) {
-        assertTrue(deviceWaitForVisible(uiByTextContainsId(textId)));
-        return device.findObject(uiByTextContainsId(textId));
     }
 
     protected UiObject uiWaitFindButtonByResourceId(@NotNull String resourceId) throws UiObjectNotFoundException {
@@ -847,19 +834,31 @@ public class InstrTestBase {
     // =============================================================================================
     protected void uiWaitClick_textIdContains(int textId) {
         assertTrue(deviceWaitForVisible(uiByTextId(textId)));
-        device.findObject(uiByTextContainsId(textId)).click();
+        uiWaitFindBy(uiByTextContainsId(textId)).click();
     }
 
-    protected boolean uiWaitClick_byTextContains(boolean mustFindIt, boolean waitTillGone, @NotNull String... texts) {
-        UiObject2 object = uiWaitFindByTextsContained(texts);
-        boolean hasIt = object != null;
-        if (mustFindIt)
-            assertTrue(hasIt);
-        if (hasIt)
-            object.click();
-        if (waitTillGone)
-            uiWaitAssertGoneByTextsContained(texts);
-        return hasIt;
+    protected void uiWaitClick_byTextsContained(boolean mustFindIt, boolean waitTillGone, @NotNull String... texts) {
+        for (String tx : texts) {
+            boolean hasIt = deviceWaitForVisible(uiByTextContains(tx));
+            if (mustFindIt)
+                assertTrue(hasIt);
+            if (hasIt) {
+                uiWaitFindBy(uiByTextContains(tx)).click();
+                if (waitTillGone)
+                    uiWaitAssertGoneByTextsContained(texts);
+                return;
+            }
+        }
+
+//        UiObject2 object = uiWaitFindByTextsContained(texts);
+//        boolean hasIt = object != null;
+//        if (mustFindIt)
+//            assertTrue(hasIt);
+//        if (hasIt)
+//            object.click();
+//        if (waitTillGone)
+//            uiWaitAssertGoneByTextsContained(texts);
+//        return hasIt;
     }
 
 
@@ -925,7 +924,7 @@ public class InstrTestBase {
         assertTrue(deviceWaitForVisible(uiByTextContains(buttonText)));
 
         if (closeDialog) {
-            uiWaitFindByTextContains(buttonText).click();
+            uiWaitFindBy(uiByTextContains(buttonText)).click();
             uiWaitAssertGoneByTextsContained(buttonText);
         }
     }
@@ -933,8 +932,8 @@ public class InstrTestBase {
     private boolean uiWaitFindClickCheckGone_Notification(int notifTextId) {
 
         // NEVER remove this line - UiAutomator and emulators are not stable then, can fail finding the object
-//        if (!deviceWaitForVisible(uiByTextContainsId(notifTextId)))
 //            // the notification was not found
+//        if (!deviceWaitForVisible(uiByTextContainsId(notifTextId)))
 //            return false;
         uiWaitAssertVisibleTextId(notifTextId);
 
@@ -944,8 +943,7 @@ public class InstrTestBase {
                 UiObject2 notif = uiFindNotification_SDK_18_23(notifTextId);
                 assertNotNull(notif);
                 notif.click();
-            }
-            else {
+            } else {
                 UiObject notif = uiFindNotification_SDK_24_up(notifTextId);
                 assertNotNull(notif);
                 notif.click();
@@ -980,7 +978,7 @@ public class InstrTestBase {
 
     protected void ungroupNotifications() {
         // now, hopefully, OS has finished its act, we can try our action
-        UiObject2 groupedNotifications = device.findObject(By.text("SmartLoc"));
+        UiObject2 groupedNotifications = uiWaitFindBy(By.text("SmartLoc"));
         if (null != groupedNotifications)
             groupedNotifications.click();
 
@@ -1061,7 +1059,7 @@ public class InstrTestBase {
 //            e.printStackTrace();
 //        }
 
-        return uiWaitFindByTextContainsId(notifTextId);
+        return uiWaitFindBy(uiByTextContainsId(notifTextId));
 //        UiObject2 notif = uiWaitFindByTextContainsId(notifTextId);
 //        assertNotNull(notif);
 //        return notif;
@@ -1071,10 +1069,12 @@ public class InstrTestBase {
     @NotNull
     protected String getGoogleGpsCancelText() {
         String cancelText;
-        if (UtilStatic.isSdkVersionMin(28))
+        if (isSdkVersionMax(23))
             cancelText = "THANKS";
-        else
+        else if (isSdkVersionMax(27))
             cancelText = "CANCEL";
+        else
+            cancelText = "THANKS";
         return cancelText;
     }
 }

@@ -77,9 +77,6 @@ public class PermissionsTest extends InstrTestBase {
                 for (int j = 0; j < 2; j++) {
                     device.pressHome();
                     uiReturnToApplicationFromRecent();
-//                    device.pressRecentApps();
-//                    device.wait(Until.hasObject(By.res("com.android.systemui:id/recent_item")), waitTimeMs());
-//                    uiFindAppInRecentApps(device, APP_NAME).click();
                     device.wait(Until.hasObject(By.res("com.android.packageinstaller:id/permission_message")), waitTimeMs());
 
                     // Check if there is no rationale dialog_window instance

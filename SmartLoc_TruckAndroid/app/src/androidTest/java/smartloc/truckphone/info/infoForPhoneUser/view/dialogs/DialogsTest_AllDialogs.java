@@ -250,7 +250,7 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
         viewWithId(R.layout.dialog_problem_multi_fix).check(doesNotExist());
     }
 
-    @Test  // FIXME 0: fix test on Android version 30
+    @Test
     public void locTrackerStart() {
         ProblemArr problems = makeProblemArr(TRACKING_OFF);
         appStateSpy.prepProblems(problems);
@@ -350,7 +350,7 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
         viewWithId(R.id.button_tracking).check(matches(matchesBackgroundColor(R.color.background_button_main_ok)));
     }
 
-    @Test  // FIXME 0: on Android version 30
+    @Test
     public void locTrackerStop() {
         appStateSpy.killProblemsAll();
         doReturn(true).when(appStateSpy).isGpsOn();
@@ -598,7 +598,7 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
         verify(mainSpy, times(1)).exitNoLocationSave();
     }
 
-    @Test  // FIXME 0: fix test on Android version 30
+    @Test
     public void askPhoneNo_Cancel() {
         String phoneNo, countryName, countryCode;
         reqsStorage.setPhoneNo(null);
@@ -692,7 +692,7 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
         viewWithId(R.id.phone_number_edit_text).check(matches(withText(phoneNoPurged)));
     }
 
-    @Test
+    @Test  // FIXME 0: fix test on ver 24
     public void askPhoneNo_Save() {
         String phoneNo, countryName, countryCode;
 

@@ -15,7 +15,7 @@ public class ProblemFixer_Test extends InstrTestBase {
         problemFixerSpy.setUseRealMethods(true);
     }
 
-    @Test  // FIXME 0: on Android version 30
+    @Test
     public void fix_GPS_OFF() {
         uiLaunchApp();
         uiGpsSwitch(SwitchState.OFF);

@@ -315,22 +315,23 @@ public class LocTracker_ReleaseWaitingPackets_Test extends InstrTestBase_LocTrac
     /**
      * RELEASING PACKETS ON LOCTRACKER STOP
      */
-    @Test  // FIXME 0: on Android version 28, 24
+    @Test
     public void lt48_with_trackingOn_hasLastLocation__whenStop__releases_immediately_withLastLocation() {
 
         // MainLoop engine  --X--\--\-Y--------
         // engine           --X--\--\----------
         // savePositions    -------------------
         // releasePackets   --0----------------
-        //                  --1-------2-------3
+        //                  --1-------A-------B
 
         timeoutMs_A =
-                /* 1 */ (timeRestartLocManager + delayInstant + timeRunTasks + timeRestartLocManager) * 2
+                /* 1 */ timeRestartLocManager + delayInstant + timeRunTasks + timeRestartLocManager
                 /* 2 */ + intervalReleasePack * 2 + intervalReleasePack / 3;
         timeoutMs_B = timeoutMs_A
                 /* 3 */ + intervalReleasePack * 2;
 
         locTrackerSpy.getTasks().remove(taskLocSavePositions);
+        doNothing().when(mainLoopSpy).tryStartTracking();
 
 
         // WITH
@@ -433,7 +434,7 @@ public class LocTracker_ReleaseWaitingPackets_Test extends InstrTestBase_LocTrac
         //                  --1-------2-------3
 
         timeoutMs_A =
-                /* 1 */ (timeRestartLocManager + delayInstant + timeRunTasks + timeRestartLocManager) * 2
+                /* 1 */ timeRestartLocManager + delayInstant + timeRunTasks + timeRestartLocManager
                 /* 2 */ + intervalReleasePack * 2 + intervalReleasePack / 3;
         timeoutMs_B = timeoutMs_A
                 /* 3 */ + intervalReleasePack * 2;

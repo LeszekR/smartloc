@@ -133,6 +133,7 @@ public class UtilStatic {
         return Build.VERSION.SDK_INT >= version;
     }
 
+
     public static boolean isSdkVersionExactly(int version) {
         return Build.VERSION.SDK_INT == version;
 

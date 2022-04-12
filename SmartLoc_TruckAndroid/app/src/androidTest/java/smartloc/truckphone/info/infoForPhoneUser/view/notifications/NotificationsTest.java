@@ -5,12 +5,12 @@ import android.os.Build;
 import org.junit.Before;
 import org.junit.Test;
 
+import androidx.annotation.RequiresApi;
 import smartloc.truckphone.R;
 import smartloc.truckphone.globals.components.model.ProblemArr;
 import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestSuperclasses.InstrTestBase;
 
-import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
 import static org.mockito.ArgumentMatchers.any;
@@ -90,7 +90,7 @@ public class NotificationsTest extends InstrTestBase {
                 R.string.dialog_reminders_with_problems);
     }
 
-    @Test  // FIXME 0: fix test on Android version 24
+    @Test  // FIXME 0: fix test on ver 23
     public void showNewMessage() {
         uiShowWaitClick_Notification(
                 () -> notifications.showNewMessage(),
@@ -98,7 +98,7 @@ public class NotificationsTest extends InstrTestBase {
                 R.string.activity_messages_title);
     }
 
-    @Test  // FIXME 0: fix test on Android version 24
+    @Test  // FIXME 0: fix test on ver 23
     public void showNewOrder() {
         uiShowWaitClick_Notification(
                 () -> notifications.showNewOrder(),
@@ -121,11 +121,11 @@ public class NotificationsTest extends InstrTestBase {
                 R.string.dialog_tracking_start_label_start_later);
     }
 
-    @Test  // FIXME 0: fix test on Android version 24
+    @Test
+    @RequiresApi(24)  // for unknown reason UiAutomator never finds text "THANKS" in GoogleGpsDialog on SDK 23
     public void showAskGps() {
         // CASE: only GPS is off
-        appStateSpy.makeProblem(GPS_OFF);
-        assertFalse(appStateSpy.isGpsOn());
+        realToggleGps(false);
 
         uiShowWaitClick_Notification(
                 () -> notifications.showAskGps(),
@@ -144,7 +144,7 @@ public class NotificationsTest extends InstrTestBase {
     }
 
 
-    @Test  // FIXME 0: fix test on Android version 24
+    @Test
     public void showAskSwitchToGps() {
         realToggleGps(false);
 
@@ -154,7 +154,7 @@ public class NotificationsTest extends InstrTestBase {
                 getGoogleGpsCancelText());
     }
 
-    @Test  // FIXME 0: fix test on Android version 24, 28
+    @Test  // FIXME 0: fix test on ver 23
     public void showTapMultipleNotifications() {
 
         notifications.showAskTracking();
@@ -181,6 +181,7 @@ public class NotificationsTest extends InstrTestBase {
         uiCheckTapNotifAndDialog(ORDER_NEW.notifTitle, stringRes(R.string.activity_orders_all_title), false);
 
         realToggleGps(false);
+        // FIXME 0: GPS_OFF notification stays in notifications tray after successful click!
         uiCheckTapNotifAndDialog(GPS_OFF.notifTitle, getGoogleGpsCancelText(), true);
         uiCheckTapNotifAndDialog(SWITCH_TO_GPS.notifTitle, getGoogleGpsCancelText(), true);
 

@@ -478,7 +478,7 @@ public class LocTracker_StartStopSpeed_Test extends InstrTestBase_LocTracker {
      * SLOWDOWNTRACKING()
      */
     // =============================================================================================
-    @Test  // FIXME 0: on Android version 28
+    @Test
     public void f04_slowDownTracking__slowsDown_SavingPosition() {
 
         // ...........................................................

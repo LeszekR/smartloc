@@ -398,6 +398,8 @@ public class DialogsTest_DialogQueue extends InstrTestBaseEspresso {
         appIsShowing = false;
         uiWaitAssertVisibleTextContainsId(R.string.button_main_all_orders);
         appIsShowing = true;
+
+        // wait for the first dialog to show (activity will drop to back)
         uiWaitAssertGone(uiByTextId(R.string.button_main_all_orders), (int) (waitTimeMs() * 2));
 
         assertTrue(checkDialogShowing(
@@ -465,7 +467,6 @@ public class DialogsTest_DialogQueue extends InstrTestBaseEspresso {
             throw new RuntimeException("Too short time for showing: " + dialogName);
 
         // interval as small as possible for all threads to fire their dialogs as close as possible
-        // to the same moment
         WaitingThread waitingThread = new WaitingThread(timestampMs, 0.01) {
             public boolean task() {
                 return appIsShowing;
