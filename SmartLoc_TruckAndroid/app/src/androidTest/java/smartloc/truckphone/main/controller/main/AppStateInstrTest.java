@@ -3,6 +3,7 @@ package smartloc.truckphone.main.controller.main;
 import org.junit.Before;
 import org.junit.Test;
 
+import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestLocationManager;
 import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestSuperclasses.InstrTestBaseUiAuto_AppLaunched;
 import smartloc.truckphone.toolsForInstrTests.instrTestUtils.SwitchState;
@@ -24,26 +25,34 @@ public class AppStateInstrTest extends InstrTestBaseUiAuto_AppLaunched {
     @Test
     public void gpsOnTest() {
         ((InstrTestLocationManager) appGraph.locationManager()).useRealLocationManager(mainSpy);
+        appStateSpy.realCheckProblems(EProblem.GPS_OFF);
+
         uiGpsSwitch(SwitchState.ON);
         assertTrue(appStateSpy.isGpsOn());
-    }
 
-    @Test
-    public void gpsOffTest() {
+        uiGpsSwitch(SwitchState.OFF);
+        assertFalse(appStateSpy.isGpsOn());
+
+        uiGpsSwitch(SwitchState.ON);
+        assertTrue(appStateSpy.isGpsOn());
+
         uiGpsSwitch(SwitchState.OFF);
         assertFalse(appStateSpy.isGpsOn());
     }
 
 
     // =============================================================================================
-    @Test
-    public void gsmDataOffTest() {
+    @Test  // FIXME 0: fix test on ver 28
+    public void gsmDataOnTest() {
         uiGsmDataSwitch(SwitchState.OFF);
         assertFalse(appStateSpy.isGsmDataOn());
-    }
 
-    @Test
-    public void gsmDataOnTest() {
+        uiGsmDataSwitch(SwitchState.ON);
+        assertTrue(appStateSpy.isGsmDataOn());
+
+        uiGsmDataSwitch(SwitchState.OFF);
+        assertFalse(appStateSpy.isGsmDataOn());
+
         uiGsmDataSwitch(SwitchState.ON);
         assertTrue(appStateSpy.isGsmDataOn());
     }

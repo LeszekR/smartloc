@@ -237,7 +237,7 @@ public class DialogsTest_DialogQueue extends InstrTestBaseEspresso {
         viewWaitWithTextId(R.string.dialog_problems_auth).check(isShowing());
         tapFixProblem(NETWORK_LONG_OFF);
 
-        uiWaitAssertVisibleTextId(R.string.dialog_problems_auth_ok);
+        uiWaitAssertVisible(uiByTextId(R.string.dialog_problems_auth_ok));
         viewWaitWithTextId(R.string.dialog_button_ok).perform(click());
 
         assertNotExistsWithTextId(R.string.dialog_problems_auth);
@@ -275,7 +275,7 @@ public class DialogsTest_DialogQueue extends InstrTestBaseEspresso {
     @Test
     public void whenNullProblemsFound__andNotNullStringAllFixed__shows_noProblemsVersion_immediately() {
         dialogsSpy.dlgAskEnableAuth();
-        uiWaitAssertVisibleTextId(R.string.dialog_problems_auth_ok);
+        uiWaitAssertVisible(uiByTextId(R.string.dialog_problems_auth_ok));
         viewWaitWithTextId(R.string.dialog_button_ok).check(isShowing());
     }
 
@@ -396,7 +396,8 @@ public class DialogsTest_DialogQueue extends InstrTestBaseEspresso {
 
         // leave time for the first dialog to show
         appIsShowing = false;
-        uiWaitAssertVisibleTextContainsId(R.string.button_main_all_orders);
+        uiWaitAssertVisible(uiByTextId(R.string.button_main_all_orders));
+//        uiWaitAssertVisibleTextContainsId(R.string.button_main_all_orders);
         appIsShowing = true;
 
         // wait for the first dialog to show (activity will drop to back)

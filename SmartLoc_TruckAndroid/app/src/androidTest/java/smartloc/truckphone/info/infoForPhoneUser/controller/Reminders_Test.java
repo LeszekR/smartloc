@@ -118,7 +118,7 @@ public class Reminders_Test extends InstrTestBase {
 
         reminders.showReminders(problems, false);
 
-        uiWaitAssertVisibleTextId(R.string.dialog_reminders_with_problems); // Espresso fails here in ver 30
+        uiWaitAssertVisible(uiByTextId(R.string.dialog_reminders_with_problems)); // Espresso fails here in ver 30
         assertTrue(reminders.hasSuccess(EMainTask.MAINLOOP_REMINDERS));
         assertEquals(problems.convertToString(), reqsStorage.getReminders());
 
@@ -328,7 +328,7 @@ public class Reminders_Test extends InstrTestBase {
         dialogsSpy.askReminders();
 
         assertEquals(1, dialogsSpy.countBrothers(brothersId));
-        uiWaitAssertVisibleTextId(R.string.dialog_button_dont_quit);
+        uiWaitAssertVisible(uiByTextId(R.string.dialog_button_dont_quit));
     }
 
     private void clearRemindersStorage() {
@@ -360,7 +360,7 @@ public class Reminders_Test extends InstrTestBase {
         // add Reminders to dialog queue without showing them immediately
         // see: showSomeDialog_addRemindersToDialogQueue() above
         if (otherDialogOpenedPrior) {
-            uiWaitAssertVisibleTextId(R.string.dialog_button_dont_quit);
+            uiWaitAssertVisible(uiByTextId(R.string.dialog_button_dont_quit));
             espressoWaitClick_checkNotShowing_ByTextIds(R.string.dialog_button_dont_quit);
         }
 

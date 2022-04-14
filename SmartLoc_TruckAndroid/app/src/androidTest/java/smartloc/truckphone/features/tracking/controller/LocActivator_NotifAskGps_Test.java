@@ -166,9 +166,9 @@ public class LocActivator_NotifAskGps_Test extends InstrTestBase_Functional {
         clickNotifAskGps();
 
         waitingThread = WaitingUtils.lockAndStartWaiting(TAG, "GoogleGps_OK_CLICK",
-                0, waitTimeMs() * 2, 100, true,
+                0, waitTimeMs() * 4, 100, true,
                 GoogleGps_CLICKED);
-        clickGoogleGpsOn_TurnOn();
+        clickGoogleGpsOn_TurnGpsOn();
         joinWaitingThread(waitingThread);
 
 

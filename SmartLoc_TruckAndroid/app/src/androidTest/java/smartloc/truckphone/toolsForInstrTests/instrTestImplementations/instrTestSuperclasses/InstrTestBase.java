@@ -381,7 +381,7 @@ public class InstrTestBase {
     }
 
     protected ViewInteraction viewWaitWithTextId(int textId) {
-        uiWaitAssertVisibleTextId(textId);
+        uiWaitAssertVisible(uiByTextId(textId));
         return viewWithTextId(textId);
 //        for (int i = 0; i < 20; i++){
 //            try{
@@ -588,9 +588,31 @@ public class InstrTestBase {
     protected void uiGpsSwitch(@NotNull SwitchState switchState) {
         final boolean waitForAppVisible = appStateSpy.isAppVisible();
 
+        // The additional dialogs are called before GoogleGpsDialog calls onGpsRequestResult() -
+        // hence we cannot call them here
+//        Runnable closeDialog = () -> {
+//            if (isSdkVersionExactly(23)) {
+//                // TODO 0: before test programmatically turn agree on improving location accuracy
+//                final BySelector byText_LocationAccuracy = uiByTextContains("Improve location accuracy");
+//                if (deviceWaitForVisible(byText_LocationAccuracy)) {
+//                    uiWaitFindBy(uiByText("AGREE")).click();
+//                    uiWaitAssertGone(byText_LocationAccuracy);
+//                }
+//            } else if (isSdkVersionExactly(25)) {
+//                // TODO 0: before test programmatically turn on WiFi scanning
+//                final BySelector byText_TurningOn = uiByTextContains("By turning on");
+//                if (deviceWaitForVisible(byText_TurningOn)) {
+//                    uiWaitFindBy(uiByText("CANCEL")).click();
+//                    uiWaitAssertGone(byText_TurningOn);
+//                }
+//            }
+//        };
+
         boolean isOn = ((LocationManager) mainSpy.getSystemService(Context.LOCATION_SERVICE)).isProviderEnabled(LocationManager.GPS_PROVIDER);
-        if (isOn == switchState.equals(ON))
+        if (isOn == switchState.equals(ON)) {
+//            closeDialog.run();
             return;
+        }
 
         util.openPhoneSettings(EPhoneSettings.LOCATION);
 
@@ -610,6 +632,7 @@ public class InstrTestBase {
             e.printStackTrace();
         }
 
+//        closeDialog.run();
         uiGoBackToApp(waitForAppVisible);
         waitForOsSetGps(switchState.equals(ON));
     }
@@ -725,38 +748,8 @@ public class InstrTestBase {
         assertTrue(uiIsAppVisible());
     }
 
-    protected void uiWaitAssertVisibleText(@NotNull String text) {
-        assertTrue(deviceWaitForVisible(uiByText(text)));
-    }
-
-    protected void uiWaitAssertVisibleTextId(int textId) {
-        assertTrue(deviceWaitForVisible(uiByTextId(textId)));
-    }
-
-    protected void uiWaitAssertVisibleTextContains(@NotNull String text) {
-        assertTrue(deviceWaitForVisible(uiByTextContains(text)));
-    }
-
-    protected void uiWaitAssertVisibleTextContainsId(int textId) {
-        assertTrue(deviceWaitForVisible(uiByTextContainsId(textId)));
-    }
-
-    protected void uiWaitAssertVisibleTextsContained(@NotNull String... texts) {
-        boolean success = false;
-        for (String tx : texts) {
-            if (deviceWaitForVisible(uiByTextContains(tx)))
-                success = true;
-        }
-        assertTrue(success);
-    }
-
-    protected void uiWaitAssertVisibleTextIdsContained(int... textIds) {
-        boolean success = false;
-        for (int txId : textIds) {
-            if (deviceWaitForVisible(uiByTextContainsId(txId)))
-                success = true;
-        }
-        assertTrue(success);
+    protected void uiWaitAssertVisible(@NotNull BySelector bySelector) {
+        assertTrue(deviceWaitForVisible(bySelector));
     }
 
     protected void uiWaitAssertGone(BySelector bySelector) {
@@ -767,13 +760,31 @@ public class InstrTestBase {
         assertTrue(deviceWaitForGone(bySelector, waitTimeMs));
     }
 
-    protected void uiWaitAssertGoneByTextsContained(@NotNull String... texts) {
-        boolean success = false;
-        for (String tx : texts)
-            success |= deviceWaitForGone(uiByTextContains(tx)) != null;
-
-        assertTrue(success);
-    }
+//    protected void uiWaitAssertVisibleTextsContained(@NotNull String... texts) {
+//        boolean success = false;
+//        for (String tx : texts) {
+//            if (deviceWaitForVisible(uiByTextContains(tx)))
+//                success = true;
+//        }
+//        assertTrue(success);
+//    }
+//
+//    protected void uiWaitAssertVisibleTextIdsContained(int... textIds) {
+//        boolean success = false;
+//        for (int txId : textIds) {
+//            if (deviceWaitForVisible(uiByTextContainsId(txId)))
+//                success = true;
+//        }
+//        assertTrue(success);
+//    }
+//
+//    protected void uiWaitAssertGoneByTextsContained(@NotNull String... texts) {
+//        boolean success = false;
+//        for (String tx : texts)
+//            success |= deviceWaitForGone(uiByTextContains(tx)) != null;
+//
+//        assertTrue(success);
+//    }
 
 
     /**
@@ -838,27 +849,18 @@ public class InstrTestBase {
     }
 
     protected void uiWaitClick_byTextsContained(boolean mustFindIt, boolean waitTillGone, @NotNull String... texts) {
+        boolean hasIt = false;
         for (String tx : texts) {
-            boolean hasIt = deviceWaitForVisible(uiByTextContains(tx));
-            if (mustFindIt)
-                assertTrue(hasIt);
+            hasIt = deviceWaitForVisible(uiByTextContains(tx));
             if (hasIt) {
                 uiWaitFindBy(uiByTextContains(tx)).click();
                 if (waitTillGone)
-                    uiWaitAssertGoneByTextsContained(texts);
-                return;
+                    uiWaitAssertGone(uiByTextContains(tx));
+                break;
             }
         }
-
-//        UiObject2 object = uiWaitFindByTextsContained(texts);
-//        boolean hasIt = object != null;
-//        if (mustFindIt)
-//            assertTrue(hasIt);
-//        if (hasIt)
-//            object.click();
-//        if (waitTillGone)
-//            uiWaitAssertGoneByTextsContained(texts);
-//        return hasIt;
+        if (mustFindIt)
+            assertTrue(hasIt);
     }
 
 
@@ -873,11 +875,11 @@ public class InstrTestBase {
 
     protected void uiShowWaitClick_Notification(@NotNull Runnable showNotifRunnable,
                                                 int notifTextId,
-                                                @NotNull String... resultTexts) {
+                                                @NotNull String resultText) {
         showNotifRunnable.run();
         uiWaitClick_Notification(notifTextId);
 
-        uiWaitAssertVisibleTextsContained(resultTexts);
+        uiWaitAssertVisible(uiByTextContains(resultText));
     }
 
     protected void uiShowWaitClick_Notification(@NotNull Runnable showNotifRunnable,
@@ -924,18 +926,14 @@ public class InstrTestBase {
         assertTrue(deviceWaitForVisible(uiByTextContains(buttonText)));
 
         if (closeDialog) {
+            uiWaitAssertVisible(uiByTextContains(buttonText));
             uiWaitFindBy(uiByTextContains(buttonText)).click();
-            uiWaitAssertGoneByTextsContained(buttonText);
+            uiWaitAssertGone(uiByTextContains(buttonText));
         }
     }
 
     private boolean uiWaitFindClickCheckGone_Notification(int notifTextId) {
-
-        // NEVER remove this line - UiAutomator and emulators are not stable then, can fail finding the object
-//            // the notification was not found
-//        if (!deviceWaitForVisible(uiByTextContainsId(notifTextId)))
-//            return false;
-        uiWaitAssertVisibleTextId(notifTextId);
+        uiWaitAssertVisible(uiByTextId(notifTextId));
 
         // the notification is found - we click it
         try {
@@ -963,17 +961,20 @@ public class InstrTestBase {
         assertTrue(deviceWaitForVisible(By.pkg("com.android.systemui")));
         assertTrue(deviceWaitForVisible(By.res("com.android.systemui:id/notification_stack_scroller")));
 
-        if (isSdkVersionExactly(24)) {
+        if (isSdkVersionMax(23)) {
             // for unknown reason UiAutomator fails to find objects in notification drawer unless
-            // we open it again from home screen on emulator, SDK 24
-            device.pressHome();
+            // we open it again from home screen on emulator SDK 24
+            device.pressBack();
             device.openNotification();
             assertTrue(deviceWaitForVisible(By.pkg("com.android.systemui")));
             assertTrue(deviceWaitForVisible(By.res("com.android.systemui:id/notification_stack_scroller")));
         }
 
-        // leave time for OS to group/ungroup notifications
-        WaitingUtils.justBlockAndWait(waitTimeMs(), 100);
+        // leave time for OS to group/ungroup notifications on versions, where they get grouped
+        // It sees that OS does it with some delay, so we must wait here for notification drawer state
+        // to stabilize
+        if (isSdkVersionMin(25))
+            WaitingUtils.justBlockAndWait((int) (waitTimeMs() * 1.3), 300);
     }
 
     protected void ungroupNotifications() {
@@ -1069,9 +1070,7 @@ public class InstrTestBase {
     @NotNull
     protected String getGoogleGpsCancelText() {
         String cancelText;
-        if (isSdkVersionMax(23))
-            cancelText = "THANKS";
-        else if (isSdkVersionMax(27))
+        if (isSdkVersionExactly(27))
             cancelText = "CANCEL";
         else
             cancelText = "THANKS";

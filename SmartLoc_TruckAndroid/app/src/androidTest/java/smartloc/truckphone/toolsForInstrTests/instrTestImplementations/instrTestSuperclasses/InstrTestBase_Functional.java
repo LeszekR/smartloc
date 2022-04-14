@@ -211,8 +211,8 @@ public class InstrTestBase_Functional extends InstrTestBase {
 
 
     // GoogleGpsOn dialog
-    protected void clickGoogleGpsOn_TurnOn() {
-        uiWaitClick_byTextContains(true, true, "Ok", "OK");
+    protected void clickGoogleGpsOn_TurnGpsOn() {
+        uiWaitClick_byTextsContained(true, true, "Ok", "OK");
     }
 
 
