@@ -3,7 +3,6 @@ package smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTes
 import android.app.NotificationManager;
 import android.content.Context;
 import android.content.Intent;
-import android.graphics.Point;
 import android.location.LocationManager;
 import android.net.wifi.WifiManager;
 import android.os.Build;
@@ -92,6 +91,7 @@ import static androidx.core.content.ContextCompat.getSystemService;
 import static androidx.test.espresso.Espresso.onData;
 import static androidx.test.espresso.Espresso.onView;
 import static androidx.test.espresso.action.ViewActions.click;
+import static androidx.test.espresso.action.ViewActions.typeText;
 import static androidx.test.espresso.assertion.ViewAssertions.doesNotExist;
 import static androidx.test.espresso.assertion.ViewAssertions.matches;
 import static androidx.test.espresso.matcher.RootMatchers.isPlatformPopup;
@@ -462,12 +462,35 @@ public class InstrTestBase {
         assertTrue(success);
     }
 
-    protected void selectSpinnerInDialog(int spinnerId, String selectText) {
+    protected void selectSpinnerInDialog(int spinnerId, String selectText, boolean hideKeyboard) {
         viewWithId(spinnerId).perform(click());
         onData(allOf(is(instanceOf(String.class)), is(selectText)))
                 .inRoot(isPlatformPopup())
                 .perform(click());
         onView(withId(spinnerId)).check(matches(withSpinnerText(containsString(selectText))));
+
+        // hide keyboard - on small screens will obstruct the button and test will fail
+        if (hideKeyboard)
+            device.pressBack();
+    }
+
+    @NotNull
+    protected ViewInteraction espressoWriteTextInView(int viewId,
+                                                      @NotNull String text,
+                                                      boolean closeKeyboard,
+                                                      @NotNull ViewAction... viewActions) {
+        ViewInteraction view = viewWithId(viewId);
+
+        for (ViewAction viewAction : viewActions)
+            view.perform(viewAction);
+
+        view.perform(typeText(text));
+
+        // hide keyboard - on small screens will obstruct the button and test will fail
+        if (closeKeyboard)
+            device.pressBack();
+
+        return view;
     }
 
     protected boolean isNotifShowing(Integer notifId) {
@@ -537,8 +560,11 @@ public class InstrTestBase {
             device.wait(Until.hasObject(By.res("com.android.systemui:id/recent_item")), waitTimeMs() / 2);
 
             if (Build.VERSION.SDK_INT <= 28) {
-                Point point = device.getDisplaySizeDp();
-                device.click(point.x, point.y);
+//                Point point = device.getDisplaySizeDp();
+//                device.click(point.x, point.y);
+                int mWidth = mainSpy.getResources().getDisplayMetrics().widthPixels;
+                int mHeight = mainSpy.getResources().getDisplayMetrics().heightPixels;
+                device.click(mWidth / 2, mHeight / 2);
             } else {
                 device.pressKeyCode(KeyEvent.KEYCODE_APP_SWITCH);
             }

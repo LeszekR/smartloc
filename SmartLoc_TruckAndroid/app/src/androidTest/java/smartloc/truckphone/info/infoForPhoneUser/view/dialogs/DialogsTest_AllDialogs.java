@@ -21,7 +21,6 @@ import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTest
 import static androidx.test.espresso.Espresso.onView;
 import static androidx.test.espresso.action.ViewActions.clearText;
 import static androidx.test.espresso.action.ViewActions.click;
-import static androidx.test.espresso.action.ViewActions.typeText;
 import static androidx.test.espresso.assertion.ViewAssertions.doesNotExist;
 import static androidx.test.espresso.assertion.ViewAssertions.matches;
 import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
@@ -369,7 +368,8 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
 
         // Do not stop
         // ...........................................................
-        /**/verify(locTrackerSpy, never()).stop();
+        /**/
+        verify(locTrackerSpy, never()).stop();
         dialogsSpy.dlgLocTrackerStop();
         viewWaitWithTextId(R.string.dialog_tracking_stop_button_dont_stop).perform(click());
         assertNotExistsWithTextId(R.string.dialog_tracking_stop_button_dont_stop);
@@ -650,14 +650,15 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
         assertNull(reqsStorage.getPhoneNo());
 
         // phone too short
-        viewWithId(R.id.phone_number_edit_text).perform(click(), typeText("11223344"));
+        espressoWriteTextInView(R.id.phone_number_edit_text, "11223344", true, click());
         viewWaitWithTextId(R.string.dialog_button_ok).check(matches(withTextColor(R.color.dialog_button_disabled_text)));
         viewWithId(R.id.dialog_button_yes).perform(click());
         viewWaitWithTextId(R.string.dialog_phone_first_declare).check(isShowing());
         assertNull(reqsStorage.getPhoneNo());
 
         // phone too long
-        viewWithId(R.id.phone_number_edit_text).perform(clearText(), typeText("1122334455667"));
+        espressoWriteTextInView(R.id.phone_number_edit_text, "1122334455667", true, clearText());
+        device.pressBack();  // hide keyboard - on small screens will obstruct the button and test will fail
         viewWaitWithTextId(R.string.dialog_button_ok).check(matches(withTextColor(R.color.dialog_button_disabled_text)));
         viewWithId(R.id.dialog_button_yes).perform(click());
         viewWaitWithTextId(R.string.dialog_phone_first_declare).check(isShowing());
@@ -667,16 +668,18 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
         // - bad characters are purged in TextEdit
         String phoneNoPurged = "112233";
         phoneNo = "a11a22b33c";
-        viewWithId(R.id.phone_number_edit_text)
-                .perform(click(), clearText(), typeText(phoneNo))
+        espressoWriteTextInView(R.id.phone_number_edit_text, phoneNo, true, click(), clearText())
+//        viewWithId(R.id.phone_number_edit_text)
+//                .perform(click(), clearText(), typeText(phoneNo))
                 .check(matches(withText(phoneNoPurged)));
+        device.pressBack();  // hide keyboard - on small screens will obstruct the button and test will fail
 
         // cancel before saving phone
         // - nothing is saved
         // - app is exited
         doNothing().when(mainSpy).exitNoLocationSave();
         countryName = "UA";
-        selectSpinnerInDialog(R.id.phone_country_code_spinner, countryName);
+        selectSpinnerInDialog(R.id.phone_country_code_spinner, countryName, true);
         viewWaitWithTextId(R.string.dialog_button_quit_smartloc).perform(click());
         verify(mainSpy, times(3)).exitNoLocationSave();
         assertNotExistsWithTextId(R.string.dialog_phone_change);
@@ -702,10 +705,12 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
 
         countryName = "DK";
         countryCode = "45";
-        selectSpinnerInDialog(R.id.phone_country_code_spinner, countryName);
+        selectSpinnerInDialog(R.id.phone_country_code_spinner, countryName, true);
 
         phoneNo = "555666888";
-        viewWithId(R.id.phone_number_edit_text).perform(click(), clearText(), typeText(phoneNo));
+        espressoWriteTextInView(R.id.phone_number_edit_text, phoneNo, true, click(), clearText());
+//        viewWithId(R.id.phone_number_edit_text).perform(click(), clearText(), typeText(phoneNo));
+        device.pressBack();  // hide keyboard - on small screens will obstruct the button and test will fail
         viewWaitWithTextId(R.string.dialog_button_ok).check(matches(withTextColor(R.color.dialog_button_enabled_text)));
 
         viewWithId(R.id.dialog_button_yes).perform(click());
@@ -736,8 +741,9 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
         viewWithId(R.id.phone_country_code_spinner).check(matches(withSpinnerText(countryName)));
         viewWithId(R.id.phone_number_edit_text).check(matches(withText(phoneNo)));
 
-        viewWithId(R.id.phone_number_edit_text).perform(click(), clearText(), typeText(newPhoneNo));
-        selectSpinnerInDialog(R.id.phone_country_code_spinner, newCountryName);
+        espressoWriteTextInView(R.id.phone_number_edit_text, newPhoneNo, true, click(), clearText());
+//        viewWithId(R.id.phone_number_edit_text).perform(click(), clearText(), typeText(newPhoneNo));
+        selectSpinnerInDialog(R.id.phone_country_code_spinner, newCountryName, true);
 
         // cancel
         viewWaitWithTextId(R.string.dialog_button_cancel).perform(click());
@@ -755,8 +761,9 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
 
         // CHANGE saved phone No - and SAVE
         // ...........................................................
-        viewWithId(R.id.phone_number_edit_text).perform(click(), clearText(), typeText(newPhoneNo));
-        selectSpinnerInDialog(R.id.phone_country_code_spinner, newCountryName);
+        espressoWriteTextInView(R.id.phone_number_edit_text, newPhoneNo, true, click(), clearText());
+//        viewWithId(R.id.phone_number_edit_text).perform(click(), clearText(), typeText(newPhoneNo));
+        selectSpinnerInDialog(R.id.phone_country_code_spinner, newCountryName, true);
 
         // save
         viewWithId(R.id.dialog_button_yes).perform(click());
