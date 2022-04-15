@@ -113,7 +113,7 @@
 //
 //        // Check if RODO DIALOG is displayed
 //        // ..........................................................................
-//        objectList = device.findObjects(By.res("smartloc.truckphone:id/dialog_text_view"));
+//        objectList = uiWaitFindManyBy(By.res("smartloc.truckphone:id/dialog_text_view"));
 //        assertThat(objectList, hasSize(1));
 //        objectList.clear();
 //    }
@@ -134,7 +134,7 @@
 //        device.wait(Until.hasObject(By.res(PACKAGE_NAME)), waitTimeMs());
 //
 //        // Check if there is only one instance of RodoNotificationDialog class
-//        objectList = device.findObjects(By.res("smartloc.truckphone:id/dialog_text_view"));
+//        objectList = uiWaitFindManyBy(By.res("smartloc.truckphone:id/dialog_text_view"));
 //        assertThat(objectList, hasSize(1));
 //        objectList.clear();
 //    }
@@ -157,7 +157,7 @@
 ////                    .click();
 ////
 ////            // Check if RODO dialog_window is displayed
-////            objectList = device.findObjects(By.res("smartloc.truckphone:id/rodo_text_view"));
+////            objectList = uiWaitFindManyBy(By.res("smartloc.truckphone:id/rodo_text_view"));
 ////            assertThat(objectList, hasSize(0));
 ////            objectList.clear();
 ////

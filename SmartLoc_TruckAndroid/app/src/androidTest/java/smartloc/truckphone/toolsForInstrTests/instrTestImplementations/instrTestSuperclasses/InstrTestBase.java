@@ -682,32 +682,33 @@ public class InstrTestBase {
         UiObject2 switchGSM;
 
         if (isSdkVersionMin(28)) {
-            uiWaitClick_byTextsContained(true, true, "Network & internet");
-            uiWaitClick_byTextsContained(true, true, "obile network");
+            uiWaitClick_byTextsContained(true, false, "Network & internet");
+            uiWaitClick_byTextsContained(true, false, "obile network");
+        } else if (isSdkVersionMin(26)) {
+            uiWaitClick_byTextsContained(true, false, "ata usage");
+            uiWaitClick_byTextsContained(true, false, "ata usage");
         } else {
-            uiWaitClick_byTextsContained(true, true, "ata usage");
+            uiWaitClick_byTextsContained(true, false, "ata usage");
         }
 
-        switchList = device.findObjects(By.clazz("android.widget.Switch"));
+        switchList = uiWaitFindManyBy(By.clazz("android.widget.Switch"));
         if (switchList.size() == 0)
-            switchList = device.findObjects(By.res("com.android.settings:id/switchWidget"));
+            switchList = uiWaitFindManyBy(By.res("com.android.settings:id/switchWidget"));
         switchGSM = switchList.get(0);
 
         switch (switchState) {
             case ON:
                 if (!switchGSM.isChecked())
-//                if (switchGSM.getText().equals("OFF") || !switchGSM.isChecked())
                     switchGSM.click();
                 break;
             case OFF:
                 if (switchGSM.isChecked())
-//                if (switchGSM.getText().equals("ON") || switchGSM.isChecked())
                     switchGSM.click();
                 break;
         }
 
-//        if (!isSdkVersionExactly(28))
-        uiWaitClick_byTextsContained(false, true, "OK");
+//        if (!isSdkVersionExactly(28))  nie: 24,25,26,28,29,30
+        uiWaitClick_byTextsContained(false, false, "OK");
 
         uiGoBackToApp(isVisible);
     }
@@ -824,6 +825,12 @@ public class InstrTestBase {
     }
 
     @Nullable
+    protected List<UiObject2> uiWaitFindManyBy(BySelector bySelector) {
+        assertTrue(deviceWaitForVisible(bySelector));
+        return device.findObjects(bySelector);
+    }
+
+    @Nullable
     protected UiObject2 uiWaitFindByTextsContained(@NotNull String... buttonTexts) {
         for (String tx : buttonTexts)
             if (deviceWaitForVisible(uiByTextContains(tx)))
@@ -923,7 +930,6 @@ public class InstrTestBase {
         assertTrue(deviceWaitForVisible(uiByTextId(notifTextId)));
 
         cancelNotif.run();
-//        assertTrue(deviceWaitForVisible(uiByTextContainsId(notifTextId)));
         uiWaitAssertGone(uiByTextContainsId(notifTextId));
     }
 
@@ -937,16 +943,21 @@ public class InstrTestBase {
         // If notifications have been folded under "SmartLoc" title we need to unfold them.
         // Otherwise UiAutomator can find and click our text but it will not fire notification-click
         // event and the test will fail
-        ungroupNotifications();
-        if (uiWaitFindClickCheckGone_Notification(notifTextId)) {
-            // yes, they were, we check the result
-            assertTrue(deviceWaitForVisible(uiByTextContains(buttonText)));
-            return;
-        }
+        boolean found = false;
+        if (isSdkVersionMin(24)) {
+            ungroupNotifications();
+            if (uiWaitFindClickCheckGone_Notification(notifTextId)) {
+                // yes, they were, we check the result
+                assertTrue(deviceWaitForVisible(uiByTextContains(buttonText)));
+                found = true;
+            }
 
-        // no, notifications were NOT grouped, they ARE now, we UNGROUP them first this time
-        ungroupNotifications();
-        assertTrue(uiWaitFindClickCheckGone_Notification(notifTextId));
+            // no, notifications were NOT grouped, they ARE now, we UNGROUP them first this time
+            if (!found)
+                ungroupNotifications();
+        }
+        if (!found)
+            assertTrue(uiWaitFindClickCheckGone_Notification(notifTextId));
 
         // the notification was clicked successfully - now we check the click result
         assertTrue(deviceWaitForVisible(uiByTextContains(buttonText)));
@@ -959,11 +970,13 @@ public class InstrTestBase {
     }
 
     private boolean uiWaitFindClickCheckGone_Notification(int notifTextId) {
-        uiWaitAssertVisible(uiByTextId(notifTextId));
+
+        if (!deviceWaitForVisible(uiByTextId(notifTextId)))
+            return false;
 
         // the notification is found - we click it
         try {
-            if (isSdkVersionMax(23)) {
+            if (isSdkVersionMax(26)) {
                 UiObject2 notif = uiFindNotification_SDK_18_23(notifTextId);
                 assertNotNull(notif);
                 notif.click();
@@ -987,7 +1000,7 @@ public class InstrTestBase {
         assertTrue(deviceWaitForVisible(By.pkg("com.android.systemui")));
         assertTrue(deviceWaitForVisible(By.res("com.android.systemui:id/notification_stack_scroller")));
 
-        if (isSdkVersionMax(23)) {
+        if (isSdkVersionMax(24)) {
             // for unknown reason UiAutomator fails to find objects in notification drawer unless
             // we open it again from home screen on emulator SDK 24
             device.pressBack();
@@ -1004,19 +1017,12 @@ public class InstrTestBase {
     }
 
     protected void ungroupNotifications() {
-        // now, hopefully, OS has finished its act, we can try our action
-        UiObject2 groupedNotifications = uiWaitFindBy(By.text("SmartLoc"));
-        if (null != groupedNotifications)
-            groupedNotifications.click();
+        if (isSdkVersionMax(24))
+            return;
 
-//        List<UiObject2> groupedNotificationsArr = device.findObjects(By.text("SmartLoc"));
-//        for (UiObject2 view : groupedNotificationsArr) {
-//            MyLog.d(TAG, "0004: " + view.getText());
-//            if (view.getText().equals("SmartLoc")) {
-//                view.click();
-//                return;
-//            }
-//        }
+        final BySelector bySmartLoc = uiByText("SmartLoc");
+        if (deviceWaitForVisible(bySmartLoc))
+            uiWaitFindBy(bySmartLoc).click();
     }
 
     @Nullable
@@ -1044,14 +1050,11 @@ public class InstrTestBase {
 //            notificationStack.scrollTextIntoView(stringRes(notifTextId));
 
             UiObject notif = notificationStack.getChildByText(notificationSelector, stringRes(notifTextId), true);
-//            assertNotNull(notif);
             return notif;
 
         } catch (UiObjectNotFoundException e) {
-//            throw MException.get(EInstrTestException.VIEW_NOT_FOUND, TAG);
             return null;
         }
-//        return null;
     }
 
 

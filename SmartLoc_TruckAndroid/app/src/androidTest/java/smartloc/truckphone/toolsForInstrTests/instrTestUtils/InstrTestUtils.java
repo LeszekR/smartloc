@@ -5,6 +5,7 @@ import android.app.UiAutomation;
 import android.content.Context;
 import android.location.Location;
 import android.location.LocationManager;
+import android.os.Build;
 import android.os.SystemClock;
 
 import org.jetbrains.annotations.NotNull;
@@ -73,7 +74,17 @@ public class InstrTestUtils {
     }
 
     public static int waitTimeMs() {
-        return (Util.isEmulator() ? 4 : 1) * LAUNCH_TIMEOUT_MS;
+        int multi;
+        int version = Build.VERSION.SDK_INT;
+        if (version <= 24)
+            multi = 6;
+        else if (version < 30)
+            multi = 3;
+        else if (version == 30)
+            multi = 4;
+        else
+            multi = 3;
+        return (Util.isEmulator() ? multi : 1) * LAUNCH_TIMEOUT_MS;
     }
 
     public static ProblemArr makeProblemArr(@Nullable EProblem... problems) {

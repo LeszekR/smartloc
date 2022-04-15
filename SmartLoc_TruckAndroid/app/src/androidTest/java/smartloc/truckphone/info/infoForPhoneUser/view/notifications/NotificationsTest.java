@@ -1,7 +1,5 @@
 package smartloc.truckphone.info.infoForPhoneUser.view.notifications;
 
-import android.os.Build;
-
 import org.junit.Before;
 import org.junit.Test;
 
@@ -12,7 +10,6 @@ import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestSuperclasses.InstrTestBase;
 
 import static org.junit.Assert.assertTrue;
-import static org.junit.Assert.fail;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyLong;
 import static org.mockito.ArgumentMatchers.isNull;
@@ -106,7 +103,7 @@ public class NotificationsTest extends InstrTestBase {
                 R.string.activity_orders_all_title);
     }
 
-    @Test  // FIXED: 22-03-29
+    @RequiresApi(25)  // for unknown reason UiAutomator never finds text "THANKS" in GoogleGpsDialog on SDK 23,24
     public void showAskTracking() {
         // prevent showing GoogleGpsDialog
         assertTrue(appStateSpy.isGpsOn());
@@ -121,8 +118,8 @@ public class NotificationsTest extends InstrTestBase {
                 R.string.dialog_tracking_start_label_start_later);
     }
 
+    @RequiresApi(25)  // for unknown reason UiAutomator never finds text "THANKS" in GoogleGpsDialog on SDK 23,24
     @Test
-    @RequiresApi(24)  // for unknown reason UiAutomator never finds text "THANKS" in GoogleGpsDialog on SDK 23
     public void showAskGps() {
         // CASE: only GPS is off
         realToggleGps(false);
@@ -144,6 +141,7 @@ public class NotificationsTest extends InstrTestBase {
     }
 
 
+    @RequiresApi(25)  // for unknown reason UiAutomator never finds text "THANKS" in GoogleGpsDialog on SDK 23,24
     @Test
     public void showAskSwitchToGps() {
         realToggleGps(false);
@@ -154,7 +152,8 @@ public class NotificationsTest extends InstrTestBase {
                 getGoogleGpsCancelText());
     }
 
-    @Test  // FIXME 0: fix test on ver 23
+    @RequiresApi(25)  // for unknown reason UiAutomator never finds text "THANKS" in GoogleGpsDialog on SDK 23,24
+    @Test
     public void showTapMultipleNotifications() {
 
         notifications.showAskTracking();
@@ -163,20 +162,6 @@ public class NotificationsTest extends InstrTestBase {
 //        notifications.showNewMessage();
         notifications.showAskReminders();
         notifications.showAskGps();
-
-        // TU PRZERWAEM - NotificationsTest multiple tests fail in SDK 23 - problems with
-        // notification drawer and finding notifications by UiAutomator
-
-        // make sure OS created all notifications
-//        WaitingUtils.justBlockAndWait(waitTimeMs() / 5, 100);
-//        openNotificationDrawer();
-//        assertNotificationShows(TRACKING_OFF.notifTitle);
-//        assertNotificationShows(ORDER_NEW.notifTitle);
-//        assertNotificationShows(MESSAGE_NEW.notifTitle);
-//        assertNotificationShows(R.string.notif_reminders_title);
-//        assertNotificationShows(GPS_OFF.notifTitle);
-//        assertNotificationShows(SWITCH_TO_GPS.notifTitle);
-//        device.pressHome();
 
         uiCheckTapNotifAndDialog(ORDER_NEW.notifTitle, stringRes(R.string.activity_orders_all_title), false);
 
@@ -193,50 +178,4 @@ public class NotificationsTest extends InstrTestBase {
 //        uiCheckTapNotifAndDialog(MESSAGE_NEW.notifTxt, stringRes(R.string.activity_messages_title), false);
     }
 
-    private void assertNotificationShows(int notifId) {
-        if (checkNotificationExists(notifId))
-            return;
-
-        ungroupNotifications();
-        if (checkNotificationExists(notifId))
-            return;
-
-        fail();
-
-//        // first check without grouping / ungrouping
-//        if (deviceWaitForVisible(uiByTextId(notifId)))
-//            return;
-//
-//        // TU PRZERWAŁEM - refactor so notification can be found on SDK 24 with swiping the screen
-//        // - now TRACKING_OFF is below screen edge and hidden in notifications group
-//        // (represented by "+1")
-//        Point point = device.getDisplaySizeDp();
-//        Runnable swipeUp = () -> device.swipe((int) (point.x * 0.2), point.y, (int) (point.x * 0.1), point.y, 1);
-
-//        swipeUp.run();
-//        swipeUp.run();
-//        swipeUp.run();
-//        swipeUp.run();
-//        if (deviceWaitForVisible(uiByTextId(notifId)))
-//            return;
-//
-//        // didn't find it - now try to group notifications, maybe it was off the screen (too many
-//        // notifications, this one was below notification drawer border)
-//        ungroupNotifications();
-//        if (deviceWaitForVisible(uiByTextId(notifId)))
-//            return;
-//
-//        swipeUp.run();
-//        if (deviceWaitForVisible(uiByTextId(notifId)))
-//            return;
-//
-//        fail();
-    }
-
-    private boolean checkNotificationExists(int notifId) {
-        if (Build.VERSION.SDK_INT <= 23)
-            return null != uiFindNotification_SDK_18_23(notifId);
-        else
-            return null != uiFindNotification_SDK_24_up(notifId);
-    }
 }

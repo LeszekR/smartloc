@@ -90,7 +90,7 @@
 //        List<UiObject2> objects;
 //
 //        // Check if GPS dialog is displayed
-//        objects = device.findObjects(By.text(InstrumentationRegistry.getTargetContext().getString(R.string.gps_ok_button_text)));
+//        objects = uiWaitFindManyBy(By.text(InstrumentationRegistry.getTargetContext().getString(R.string.gps_ok_button_text)));
 //
 //        assertThat(objects, hasSize(1));
 //        objects.clear();
@@ -103,7 +103,7 @@
 //            uiReturnToApplicationFromRecent(device);
 //            device.wait(Until.hasObject(By.text("GPS")), waitTimeMs());
 //
-//            objects = device.findObjects(By.text(InstrumentationRegistry.getTargetContext().getString(R.string.gps_ok_button_text)));
+//            objects = uiWaitFindManyBy(By.text(InstrumentationRegistry.getTargetContext().getString(R.string.gps_ok_button_text)));
 //            assertThat(objects, hasSize(1));
 //            objects.clear();
 //        } catch (Exception ex) {
@@ -117,7 +117,7 @@
 //        // TODO 3: restore the test once app full functionality is implemented
 //        List<UiObject2> objects;
 //
-//        objects = device.findObjects(By.text(InstrumentationRegistry.getTargetContext().getString(R.string.gps_ok_button_text)));
+//        objects = uiWaitFindManyBy(By.text(InstrumentationRegistry.getTargetContext().getString(R.string.gps_ok_button_text)));
 //
 //        objects.get(0).click();
 //        device.wait(Until.hasObject(By.pkg("com.android.settings")), waitTimeMs());
@@ -126,7 +126,7 @@
 //
 //        device.wait(Until.hasObject(By.text("GPS")), waitTimeMs());
 //
-//        objects = device.findObjects(By.text(InstrumentationRegistry.getTargetContext().getString(R.string.gps_ok_button_text)));
+//        objects = uiWaitFindManyBy(By.text(InstrumentationRegistry.getTargetContext().getString(R.string.gps_ok_button_text)));
 //
 //        assertThat(objects, hasSize(1));
 //    }
@@ -137,13 +137,13 @@
 //        // TODO 3: restore the test once app full functionality is implemented
 //        List<UiObject2> objects;
 //
-//        objects = device.findObjects(By.text(InstrumentationRegistry.getTargetContext().getString(R.string.gps_ok_button_text)));
+//        objects = uiWaitFindManyBy(By.text(InstrumentationRegistry.getTargetContext().getString(R.string.gps_ok_button_text)));
 //
 //        objects.get(0).click();
 //
 //        device.wait(Until.hasObject(By.pkg("com.android.settings")), waitTimeMs());
 //
-//        objects = device.findObjects(By.clazz("android.widget.Switch"));
+//        objects = uiWaitFindManyBy(By.clazz("android.widget.Switch"));
 //
 //        if (objects.get(0).getText().equalsIgnoreCase("OFF"))
 //            objects.get(0).click();
@@ -156,7 +156,7 @@
 //        final String launcherPackage = device.getLauncherPackageName();
 //        device.wait(Until.hasObject(By.pkg(launcherPackage).depth(0)), waitTimeMs());
 //
-//        objects = device.findObjects(By.text("GPS"));
+//        objects = uiWaitFindManyBy(By.text("GPS"));
 //        assertThat(objects, hasSize(0));
 //
 //        objects.clear();
@@ -166,23 +166,23 @@
 //        device.wait(Until.hasObject(By.pkg(launcherPackage).depth(0)), waitTimeMs());
 //
 //        // Open apps
-//        objects = device.findObjects(By.desc("All apps"));
+//        objects = uiWaitFindManyBy(By.desc("All apps"));
 //        objects.get(0).click();
 //        device.wait(Until.hasObject(By.clazz("android.widget.TextView")), waitTimeMs());
 //
 //        UiScrollable scrollable = new UiScrollable(new UiSelector().scrollable(true));
 //        scrollable.scrollIntoView(new UiSelector().description("Settings"));
 //
-//        objects = device.findObjects(By.desc("Settings"));
+//        objects = uiWaitFindManyBy(By.desc("Settings"));
 //        objects.get(0).click();
 //
 //        scrollable = new UiScrollable(new UiSelector().scrollable(true));
 //        scrollable.scrollIntoView(new UiSelector().text("Location"));
 //
-//        objects = device.findObjects(By.text("Location"));
+//        objects = uiWaitFindManyBy(By.text("Location"));
 //        objects.get(0).click();
 //
-//        objects = device.findObjects(By.clazz("android.widget.Switch"));
+//        objects = uiWaitFindManyBy(By.clazz("android.widget.Switch"));
 //
 //        if (objects.get(0).getText().equalsIgnoreCase("ON"))
 //            objects.get(0).click();

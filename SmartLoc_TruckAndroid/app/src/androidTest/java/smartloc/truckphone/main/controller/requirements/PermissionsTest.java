@@ -80,7 +80,7 @@ public class PermissionsTest extends InstrTestBase {
                     device.wait(Until.hasObject(By.res("com.android.packageinstaller:id/permission_message")), waitTimeMs());
 
                     // Check if there is no rationale dialog_window instance
-                    objectList = device.findObjects(By.res("smartloc.truckphone:id/dialog_positive_button"));
+                    objectList = uiWaitFindManyBy(By.res("smartloc.truckphone:id/dialog_positive_button"));
                     assertThat(objectList, hasSize(0));
                     objectList.clear();
                 }
@@ -130,9 +130,9 @@ public class PermissionsTest extends InstrTestBase {
                     device.wait(Until.hasObject(By.res("com.android.packageinstaller:id/permission_message")), waitTimeMs());
 
                     // Check if there is no rationale dialog_window or settings dialog_window
-                    objectList = device.findObjects(By.res("smartloc.truckphone:id/dialog_positive_button"));
+                    objectList = uiWaitFindManyBy(By.res("smartloc.truckphone:id/dialog_positive_button"));
                     assertThat(objectList, hasSize(0));
-                    objectList = device.findObjects(By.res("smartloc.truckphone:id/dialog_text_view"));
+                    objectList = uiWaitFindManyBy(By.res("smartloc.truckphone:id/dialog_text_view"));
                     assertThat(objectList, hasSize(0));
                 }
                 positiveButton.click();
@@ -158,7 +158,7 @@ public class PermissionsTest extends InstrTestBase {
             device.wait(Until.hasObject(By.text("SmartLoc")), waitTimeMs());
 
             // Get all elements withSimple resource-id: com.android.packageinstaller:id/switchWidget
-            objectList = device.findObjects(By.res("com.android.packageinstaller:id/switchWidget"));
+            objectList = uiWaitFindManyBy(By.res("com.android.packageinstaller:id/switchWidget"));
 
             // Check if list contains exactly 5 elements
             assertThat(objectList, hasSize(5));
@@ -179,7 +179,7 @@ public class PermissionsTest extends InstrTestBase {
             device.wait(Until.hasObject(By.res("android:id/alertTitle")), waitTimeMs());
 
             // Check if there is only one instance of android:id/alertTitle
-            objectList = device.findObjects(By.res("android:id/alertTitle"));
+            objectList = uiWaitFindManyBy(By.res("android:id/alertTitle"));
             assertThat(objectList, hasSize(1));
 
 
@@ -191,16 +191,16 @@ public class PermissionsTest extends InstrTestBase {
             device.wait(Until.hasObject(By.text("SmartLoc")), waitTimeMs());
 
             // Get all switch widgets and enable the last unchecked (at index 2) and return to the activity
-            objectList = device.findObjects(By.res("com.android.packageinstaller:id/switchWidget"));
+            objectList = uiWaitFindManyBy(By.res("com.android.packageinstaller:id/switchWidget"));
             objectList.get(2).click();
             objectList.clear();
             uiReturnToApplicationFromRecent();
             device.wait(Until.hasObject(By.res("smartloc.truckphone:id/main_content")), waitTimeMs());
 
             // Check if there is no rationale dialog_window or settings dialog_window
-            objectList = device.findObjects(By.res("smartloc.truckphone:id/dialog_positive_button"));
+            objectList = uiWaitFindManyBy(By.res("smartloc.truckphone:id/dialog_positive_button"));
             assertThat(objectList, hasSize(0));
-            objectList = device.findObjects(By.res("smartloc.truckphone.dialog_text_view"));
+            objectList = uiWaitFindManyBy(By.res("smartloc.truckphone.dialog_text_view"));
             assertThat(objectList, hasSize(0));
 
         } catch (UiObjectNotFoundException ex) {

@@ -62,7 +62,7 @@
 //        // After accepting RODO next phone-No dialog should appear
 //        // ..........................................................................
 //        device.wait(Until.hasObject(By.res("smartloc.truckphone:id/phone_number_title")), waitTimeMs());
-//        objectList = device.findObjects(By.res("smartloc.truckphone:id/phone_number_title"));
+//        objectList = uiWaitFindManyBy(By.res("smartloc.truckphone:id/phone_number_title"));
 //        assertThat(objectList, hasSize(1));
 //        objectList.clear();
 //    }
@@ -102,7 +102,7 @@
 //
 //        // Picked conutry-code should be COUNTRY_SYMBOL
 //        // ..........................................................................
-//        objectList = device.findObjects(By.text(COUNTRY_SYMBOL));
+//        objectList = uiWaitFindManyBy(By.text(COUNTRY_SYMBOL));
 //        assertThat(objectList, hasSize(1));
 //    }
 //
@@ -126,7 +126,7 @@
 ////            device.wait(Until.hasObject(By.res(PACKAGE_NAME)), waitTimeMs());
 ////
 ////            // Check if there is only one instance of DlgAskPhoneFrag
-////            objectList = device.findObjects(By.res("smartloc.truckphone:id/phone_number_title"));
+////            objectList = uiWaitFindManyBy(By.res("smartloc.truckphone:id/phone_number_title"));
 ////            assertThat(objectList, hasSize(1));
 //////            objectList.clear();
 ////
@@ -192,7 +192,7 @@
 //
 //            // Check that no phone dialog_window is displayed
 //            device.wait(Until.hasObject(By.text(COUNTRY_SYMBOL)), waitTimeMs());
-//            objectList = device.findObjects(By.res("smartloc.truckphone:id/phone_number_edit_text"));
+//            objectList = uiWaitFindManyBy(By.res("smartloc.truckphone:id/phone_number_edit_text"));
 //            assertThat(objectList, hasSize(0));
 //
 //
