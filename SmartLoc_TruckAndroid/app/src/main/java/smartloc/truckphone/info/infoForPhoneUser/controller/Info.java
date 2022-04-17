@@ -338,7 +338,7 @@ public class Info {
                                      @NotNull EShowAskTracking eShowProblems) {
 
         // googleGpsOnDialog.googleAskGpsOn() will ASYNCHRONOUSLY call trackingAskUpdateStatus()
-        if (appState.isAppVisible() && !appState.isGpsOn())
+        if (shouldShowGoogleGpsDialog())
             googleGpsOnDialog.googleAskGpsOn(
                     messageFixProblemsId,
                     messageAllFixedId,
@@ -349,6 +349,10 @@ public class Info {
                     messageAllFixedId,
                     appState.checkForTrackingNow(),
                     eShowProblems);
+    }
+
+    public boolean shouldShowGoogleGpsDialog() {
+        return appState.isAppVisible() && !appState.isGpsOn();
     }
 
     public synchronized void trackingAskUpdateStatusNoDialog(@Nullable ProblemArr problems) {

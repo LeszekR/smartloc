@@ -1,4 +1,4 @@
-package smartloc.truckphone.features.tracking.controller.functionalTests;
+package smartloc.truckphone.features.tracking.controller.locTracker;
 
 import android.location.Location;
 import android.location.LocationListener;

@@ -161,11 +161,11 @@ public class MainLoop extends TaskRunner<Void> {
 
         // Will start tracking soon after problems that stopped it have been fixed
         addPermanentTask(
-                EMainTask.MAINLOOP_TRY_START_TRACKING,
+                EMainTask.MAINLOOP_TRY_START_STOP_TRACKING,
                 config.INTERVAL_TRY_START_TRACKING,
                 null,
                 null,
-                this::  tryStartTracking);
+                this::tryStartStopTracking);
 
         // Will restore tracking ON when timeout for tracking off expired (the user cannot turn
         // tracking off forever - they are forced to set time of tracking restoration; if they
@@ -178,7 +178,7 @@ public class MainLoop extends TaskRunner<Void> {
                 config.INTERVAL_AUTOSTART_TRACKING,
                 null,
                 null,
-                this::autoStartTracking,
+                this::tryAutoStartTracking,
                 false);
 
         // Prevents tracking from running fast forever. Any code that speeds-up tracking and fails
@@ -297,7 +297,7 @@ public class MainLoop extends TaskRunner<Void> {
         getTask(MAINLOOP_SLOW_DOWN_TRACKING).setInterval(timeout);
     }
 
-    public void enableTaskReleasePacketsOnTimeout(boolean runOnStart, boolean taskRestart){
+    public void enableTaskReleasePacketsOnTimeout(boolean runOnStart, boolean taskRestart) {
         enableTaskRepsLimited(
                 MAINLOOP_RELEASE_LOCATION_PACKETS_ON_TIMEOUT,
                 runOnStart,
@@ -440,12 +440,26 @@ public class MainLoop extends TaskRunner<Void> {
 
     // 1. trackProblems MUST be checked just prior to running this task - it is done by task MAINLOOP_CHECK_TRACKING
     // 2. LocTracker will not start if current problems make it impossible
-    protected void tryStartTracking() {
-        locActivator.startLocTracker(trackProblems);
+    protected void tryStartStopTracking() {
+        // 1. We start LocTracker here if anything other than tracking off prevented it from running
+        //   and now the problems have just been fixed.
+        //
+        // 2. We stop LocTracker here if the user turned off anything that LocTracker depends on
+        // (GPS, permission, etc).
+        // We do not want LocTracker to be registered with LocationManager for hours on end
+        // in case GPS, permission, etc are off - out of fear that OS might kill the connection
+        // (we do not know what OS does in such a case).
+        // If we do not stop LocTracker then its engine will keep its var isRunning=true, and
+        // that will prevent LocTracker from registering itself with LocationManager. In such
+        // scenario LocTracker will simply not start after the user turned GPS back on -
+        // LocTrackerEngine will think it is running, while incorrectly since the OS (possibly)
+        // will have unregistered it with LocationManager.
+        //
+        locActivator.tryStartStopLocTracker(trackProblems);
     }
 
-    protected void autoStartTracking() {
-        locActivator.tryEnableTracking(trackProblems);
+    protected void tryAutoStartTracking() {
+        locActivator.autoStartTracking(trackProblems);
 
         // TODO 0: design and code
         //  - separate from button ServerStatus (app can work and gather data in the absence of server conn)

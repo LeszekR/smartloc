@@ -68,7 +68,7 @@ public class DialogFrag_LocTrackerStart extends DialogFragBaseLocTracker {
         int hours = hoursPicker.getValue();
         int minutes = minutesPicker.getValue();
 
-        locActivator.enableTrackingAfter(days, hours, minutes);
+        locActivator.setEnableTrackingAfter(days, hours, minutes);
 
         daysPicker.setValue(0);
         hoursPicker.setValue(0);

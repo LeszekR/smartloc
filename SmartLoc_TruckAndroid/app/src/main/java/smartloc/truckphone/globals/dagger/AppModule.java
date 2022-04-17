@@ -181,7 +181,7 @@ public class AppModule {
             @NonNull EventReport eventReport,
             @NonNull LocStorage locStorage,
             @NonNull GoogleGpsOnDialog googleGpsOnDialog) {
-        return new LocActivator(config, utilsTime, locTracker, eventReport, locStorage, googleGpsOnDialog);
+        return new LocActivator(config, appState, utilsTime, locTracker, eventReport, locStorage, googleGpsOnDialog);
     }
 
     @Singleton

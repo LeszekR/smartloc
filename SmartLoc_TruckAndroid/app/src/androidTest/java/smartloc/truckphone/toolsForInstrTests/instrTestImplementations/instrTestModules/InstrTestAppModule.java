@@ -175,7 +175,7 @@ public class InstrTestAppModule extends AppModule {
                                                @NonNull LocStorage locStorage,
                                                @NonNull GoogleGpsOnDialog googleGpsOnDialog) {
 
-        final LocActivator locActivatorSpy = spy(new LocActivator(config, utilsTime, locTracker, eventReport, locStorage, googleGpsOnDialog));
+        final LocActivator locActivatorSpy = spy(new LocActivator(config, appState, utilsTime, locTracker, eventReport, locStorage, googleGpsOnDialog));
         googleGpsOnDialog.setLocActivator(locActivatorSpy);
 
         return locActivatorSpy;

@@ -85,7 +85,7 @@ public class ProblemFixer_Test extends InstrTestBase {
 //            uiWaitAssertVisible(uiByTextId(R.id.button_current_order));
 ////            device.wait(Until.hasObject(By.res("smartloc.truckphone:id/curr_order_title")), waitTimeMs());
 //            device.pressHome();
-//            uiAssertAppVisible();
+//            uiWaitAssertAppVisible();
 //
 //            problemFixerSpy.fix(EProblem.TRACKING_OFF);
 //            uiWaitAssertVisible(uiByTextId(R.id.button_current_order));

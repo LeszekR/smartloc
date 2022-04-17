@@ -1,5 +1,7 @@
 package smartloc.truckphone.features.tracking.controller;
 
+import org.jetbrains.annotations.NotNull;
+
 import java.util.Date;
 
 import javax.inject.Singleton;
@@ -14,6 +16,7 @@ import smartloc.truckphone.globals.utils.UtilsTime;
 import smartloc.truckphone.info.infoForPhoneUser.controller.GoogleGpsOnDialog;
 import smartloc.truckphone.info.infoForServer.EEventReport;
 import smartloc.truckphone.info.infoForServer.EventReport;
+import smartloc.truckphone.main.controller.main.AppState;
 import smartloc.truckphone.main.controller.main.mainLoop.EMainTask;
 import smartloc.truckphone.main.controller.main.mainLoop.MainLoop;
 
@@ -24,6 +27,7 @@ import smartloc.truckphone.main.controller.main.mainLoop.MainLoop;
 public class LocActivator {
 
     private final Config config;
+    private final AppState appState;
     private final UtilsTime utilsTime;
     private final LocTracker locTracker;
     private final EventReport eventReport;
@@ -34,6 +38,7 @@ public class LocActivator {
 
     public LocActivator(
             @NonNull Config config,
+            @NotNull AppState appState,
             @NonNull UtilsTime utilsTime,
             @NonNull LocTracker locTracker,
             @NonNull EventReport eventReport,
@@ -41,6 +46,7 @@ public class LocActivator {
             @NonNull GoogleGpsOnDialog googleGpsOnDialog) {
 
         this.config = config;
+        this.appState = appState;
         this.utilsTime = utilsTime;
         this.locTracker = locTracker;
         this.eventReport = eventReport;
@@ -50,35 +56,22 @@ public class LocActivator {
     }
 
 
-    public void tryEnableTracking(@Nullable ProblemArr problems) {
+    public void autoStartTracking(@Nullable ProblemArr problems) {
         if (locStorage.getTrackingAutoActivateDate() <= utilsTime.nowMillis())
             enableTracking(problems);
     }
 
     public void enableTracking(@Nullable ProblemArr problemsExceptTrackingOff) {
         locStorage.setTrackingEnabled(true);
-        startLocTracker(problemsExceptTrackingOff);
+        tryStartStopLocTracker(problemsExceptTrackingOff);
         eventReport.sendEventPosition(EEventReport.TRACKING_ON);
     }
 
-    public void startLocTracker(@Nullable ProblemArr problemsExceptTrackingOff) {
-        locTracker.startTaskLoop(problemsExceptTrackingOff);
-    }
-
-    /**
-     * Records the period of time after which the tracking will automatically startTracking again.
-     */
-    public void enableTrackingAfter(int days, int hours, int minutes) {
-
-        Date activateDate = new Date();
-
-        activateDate.setTime(utilsTime.nowMillis()
-                + days * config.ONE_DAY
-                + hours * config.ONE_HOUR
-                + minutes * config.ONE_MINUTE
-        );
-
-        locStorage.setTrackingAutoActivateDate(activateDate);
+    public void tryStartStopLocTracker(@Nullable ProblemArr problemsExceptTrackingOff) {
+        if (appState.isLocatingAvailable(problemsExceptTrackingOff))
+            locTracker.startTaskLoop(problemsExceptTrackingOff);
+        else
+            locTracker.stop();
     }
 
     public void disableTracking() {
@@ -96,6 +89,22 @@ public class LocActivator {
         locStorage.setTrackingEnabled(false);
 
         mainLoop.enableTaskSingleRun(EMainTask.MAINLOOP_AUTOSTART_TRACKING, false, false);
+    }
+
+    /**
+     * Records the period of time after which the tracking will automatically startTracking again.
+     */
+    public void setEnableTrackingAfter(int days, int hours, int minutes) {
+
+        Date activateDate = new Date();
+
+        activateDate.setTime(utilsTime.nowMillis()
+                + days * config.ONE_DAY
+                + hours * config.ONE_HOUR
+                + minutes * config.ONE_MINUTE
+        );
+
+        locStorage.setTrackingAutoActivateDate(activateDate);
     }
 
     /**

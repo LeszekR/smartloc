@@ -135,7 +135,7 @@ public class LocTracker extends TaskRunner<Location> {
     }
 
     /**
-     * For code clarity - only call this method in {@link LocActivator#startLocTracker(ProblemArr)}.
+     * For code clarity - only call this method in {@link LocActivator#tryStartStopLocTracker(ProblemArr)}.
      * This way in case we decide to add any logic to this call (like sending {@link EventReport})
      * it will be done in <tt>LocActivator</tt>, which already is responsible for scheduling
      * {@link EEventReport#TRACKING_ON} and {@link EEventReport#TRACKING_OFF}.

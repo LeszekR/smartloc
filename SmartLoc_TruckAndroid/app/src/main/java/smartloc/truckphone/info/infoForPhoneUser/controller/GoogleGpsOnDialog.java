@@ -107,10 +107,9 @@ public class GoogleGpsOnDialog {
         // TODO 0: test this:
         //  - with some dialog in dialogQueue the dialog is shown immediately after googleAskGpsOn dialog
         //  - toggle GPS changes color of ActvMain toggle-tracking button
-//        task.addOnSuccessListener(
-//                visibilityChecker.getActivity(),
-//                locationSettingsResponse -> infoShowTrackingStatus()
-//        );
+//        task.addOnSuccessListener(e -> {
+//            int i = 0;
+//        });
 
         task.addOnFailureListener(visibilityChecker.getActivity(), e -> {
             if (e instanceof ResolvableApiException) {
@@ -158,7 +157,7 @@ public class GoogleGpsOnDialog {
             // But if we pass non-null but empty ProblemArr none of the checks will be called.
             // What is harmless since we just checked there are no problems and creation of
             // ProblemArr is less costly than doing full check of all associated problems.
-            locActivator.startLocTracker(new ProblemArr());
+            locActivator.tryStartStopLocTracker(new ProblemArr());
 
         WaitingLock.unlock(TAG, "onGpsRequestResult", GoogleGps_CLICKED);
     }

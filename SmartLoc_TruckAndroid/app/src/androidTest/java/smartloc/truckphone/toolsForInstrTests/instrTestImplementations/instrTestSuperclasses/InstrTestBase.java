@@ -535,10 +535,10 @@ public class InstrTestBase {
 
         context.startActivity(intent);
 
-        uiAssertAppVisible();
+        uiWaitAssertAppVisible();
     }
 
-    protected boolean uiIsAppVisible() {
+    protected boolean uiWaitIsAppVisible() {
         waitingThread_A = WaitingUtils.justStartWaitingWithTask(
                 3,  // it's only to try several times - the real timeout goes on in device.wait()
                 1,  // it's only to try several times - the real timeout goes on in device.wait()
@@ -585,7 +585,7 @@ public class InstrTestBase {
 //        if (uiWaitAssertVisibleTextsContained("Improve location"))
 //            device.pressBack();
         if (waitForAppVisible)
-            uiAssertAppVisible();
+            uiWaitAssertAppVisible();
     }
 
     protected void realToggleGps(boolean on) {
@@ -771,8 +771,8 @@ public class InstrTestBase {
         return device.wait(Until.gone(bySelector), waitTimeMs);
     }
 
-    protected void uiAssertAppVisible() {
-        assertTrue(uiIsAppVisible());
+    protected void uiWaitAssertAppVisible() {
+        assertTrue(uiWaitIsAppVisible());
     }
 
     protected void uiWaitAssertVisible(@NotNull BySelector bySelector) {

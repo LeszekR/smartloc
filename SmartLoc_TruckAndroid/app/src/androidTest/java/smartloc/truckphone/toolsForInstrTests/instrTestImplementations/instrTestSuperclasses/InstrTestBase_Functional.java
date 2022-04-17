@@ -6,6 +6,7 @@ import lombok.Builder;
 import smartloc.truckphone.R;
 import smartloc.truckphone.globals.components.model.ProblemArr;
 import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
+import smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils;
 import smartloc.truckphone.toolsForInstrTests.instrTestUtils.SwitchState;
 
 import static org.junit.Assert.assertEquals;
@@ -26,9 +27,12 @@ import static smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTrack
 import static smartloc.truckphone.info.infoForServer.EEventReport.TRACKING_OFF;
 import static smartloc.truckphone.info.infoForServer.EEventReport.TRACKING_ON;
 import static smartloc.truckphone.main.controller.main.mainLoop.EMainTask.MAINLOOP_AUTOSTART_TRACKING;
+import static smartloc.truckphone.test_helpers.waiting_counters.EWaiter.GoogleGps_CLICKED;
+import static smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils.joinWaitingThread;
 import static smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils.justBlockAndWait;
 import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.mainThread;
 import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.makeProblemArr;
+import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.waitTimeMs;
 
 public class InstrTestBase_Functional extends InstrTestBase {
 
@@ -132,7 +136,7 @@ public class InstrTestBase_Functional extends InstrTestBase {
         // I know, I know - I'm using app class here to prep app state - but using UiAutomator.wait
         // either fails on some OS versions (too short wait time) or makes the following line take
         // ages to complete. So - consciously did it, and commented out UiAutomator wait:
-//        if (withState.appVisible != uiIsAppVisible()) {
+//        if (withState.appVisible != uiWaitIsAppVisible()) {
         if (withState.appVisible != appStateSpy.isAppVisible()) {
             if (withState.appVisible)
                 uiLaunchApp();
@@ -212,7 +216,11 @@ public class InstrTestBase_Functional extends InstrTestBase {
 
     // GoogleGpsOn dialog
     protected void clickGoogleGpsOn_TurnGpsOn() {
+        waitingThread = WaitingUtils.lockAndStartWaiting(TAG, "GoogleGps_OK_CLICK",
+                0, waitTimeMs() * 4, 100, true,
+                GoogleGps_CLICKED);
         uiWaitClick_byTextsContained(true, true, "Ok", "OK");
+        joinWaitingThread(waitingThread);
     }
 
 

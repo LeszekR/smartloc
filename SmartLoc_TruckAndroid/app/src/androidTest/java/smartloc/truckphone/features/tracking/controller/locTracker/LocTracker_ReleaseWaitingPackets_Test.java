@@ -1,4 +1,4 @@
-package smartloc.truckphone.features.tracking.controller.functionalTests;
+package smartloc.truckphone.features.tracking.controller.locTracker;
 
 import android.location.Location;
 import android.location.LocationListener;
@@ -331,7 +331,7 @@ public class LocTracker_ReleaseWaitingPackets_Test extends InstrTestBase_LocTrac
                 /* 3 */ + intervalReleasePack * 2;
 
         locTrackerSpy.getTasks().remove(taskLocSavePositions);
-        doNothing().when(mainLoopSpy).tryStartTracking();
+        doNothing().when(mainLoopSpy).tryStartStopTracking();
 
 
         // WITH

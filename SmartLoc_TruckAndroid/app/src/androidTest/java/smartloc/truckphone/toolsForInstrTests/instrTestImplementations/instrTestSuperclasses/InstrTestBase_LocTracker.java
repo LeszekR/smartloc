@@ -154,7 +154,7 @@ public class InstrTestBase_LocTracker extends InstrTestBase {
                 schedulerMailboxSpy, waitingRoomSpy));
 
         GoogleGpsOnDialog googleGpsOnDialogMock = mock(GoogleGpsOnDialog.class);
-        locActivatorSpy = new LocActivator(config, utilsTimeSpy, locTrackerSpy, eventReportSpy, locStorage, googleGpsOnDialogMock);
+        locActivatorSpy = new LocActivator(config, appStateSpy, utilsTimeSpy, locTrackerSpy, eventReportSpy, locStorage, googleGpsOnDialogMock);
 
         Util util = new Util(mainSpy);
         mainLoopEngineSpy = new InstrTestMainLoopEngine(config);
