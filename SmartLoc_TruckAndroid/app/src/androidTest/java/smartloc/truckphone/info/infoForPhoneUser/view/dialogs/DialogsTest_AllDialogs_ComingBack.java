@@ -43,7 +43,7 @@ public class DialogsTest_AllDialogs_ComingBack extends InstrTestBase {
         // schedule multiple dialogs
         dialogsSpy.dlgAskDoExit();
         dialogsSpy.askInstallGoogle();
-        dialogsSpy.askEnableTracking(false, R.string.dialog_enable_tracking_general, R.string.dialog_enable_tracking_now_fixed);
+        dialogsSpy.askEnableTracking(false, R.string.dialog_enable_tracking_from_notification_or_server_command, R.string.dialog_enable_tracking_now_fixed);
 
         // check first dialog shows
         // ...........................................................
@@ -69,7 +69,7 @@ public class DialogsTest_AllDialogs_ComingBack extends InstrTestBase {
 
         // close the dialog and check if next dialog shows
         uiWaitFindBy(uiByTextId(R.string.dialog_button_fix_problem)).click();
-        uiWaitAssertVisible(uiByTextId(R.string.dialog_enable_tracking_general));
+        uiWaitAssertVisible(uiByTextId(R.string.dialog_enable_tracking_from_notification_or_server_command));
         // for unknown reason Mockito calls inject() on verify - causing it testCrash on null argument
 //        verify(dialogsSpy, times(2)).inject(any(DialogFragBase.class));
 
@@ -77,7 +77,7 @@ public class DialogsTest_AllDialogs_ComingBack extends InstrTestBase {
         // check restored dialog shows
         // ...........................................................
         uiGoToBackground_AndBackToTop();
-        uiWaitAssertVisible(uiByTextId(R.string.dialog_enable_tracking_general));
+        uiWaitAssertVisible(uiByTextId(R.string.dialog_enable_tracking_from_notification_or_server_command));
         // for unknown reason Mockito calls inject() on verify - causing it testCrash on null argument
 //        verify(dialogsSpy, times(2)).inject(any(DialogFragBase.class));
     }

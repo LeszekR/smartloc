@@ -312,8 +312,8 @@ public class LocTracker extends TaskRunner<Location> {
             //   we guarantee MainLoop will repeat call to releasePacketsWaitingForLocation after timeout.
             //   If location comes before timeout then MainLoop.RELEASE_LOCATION_PACKETS_ON_TIMEOUT
             //   will be turned off in repeatReleaseIfTimeout(false) - see the following code.
-        else if (appState.isLocatingAvailable(problems)) {
 
+        else if (appState.isLocatingAvailable(problems)) {
             // We
             // - start counting attempts to get location with desired accuracy
             // - check the 0 - not to restart on another call if it is already running
@@ -322,7 +322,6 @@ public class LocTracker extends TaskRunner<Location> {
 
             enableTaskSingleRun(LOCTRACK_RELEASE_PACKETS_WITH_LOCATION, false, false);
             mainLoop.enableTaskReleasePacketsOnTimeout(false, false);
-//            mainLoop.enableTaskSingleRun(MAINLOOP_RELEASE_LOCATION_PACKETS_ON_TIMEOUT, false, false);
         }
 
         // Tracking is on, locating is unavailable but we have fresh location. We:

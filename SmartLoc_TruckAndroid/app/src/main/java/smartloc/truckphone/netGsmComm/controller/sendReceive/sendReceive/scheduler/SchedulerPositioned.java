@@ -227,7 +227,7 @@ public class SchedulerPositioned {
         waitingRoom.addPacket(packet);
         final ProblemArr problems = appState.checkForTrackingNow();
         locTracker.releasePacketsWaitingForLocation(problems);
-        if (!isPositionRequest(packet))
+//        if (!isPositionRequest(packet))
             info.trackingAskUpdateStatusNoDialog(problems);
     }
 

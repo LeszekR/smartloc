@@ -158,6 +158,11 @@ public class GoogleGpsOnDialog {
             // What is harmless since we just checked there are no problems and creation of
             // ProblemArr is less costly than doing full check of all associated problems.
             locActivator.tryStartStopLocTracker(new ProblemArr());
+        else
+            // Tracking might be on but locating is unavailable - we turn it off here to
+            // - keep isRunning=false for future
+            // - save resources - unregister LocTrackerEngine in LocationManager
+            locActivator.tryStartStopLocTracker(problems);
 
         WaitingLock.unlock(TAG, "onGpsRequestResult", GoogleGps_CLICKED);
     }

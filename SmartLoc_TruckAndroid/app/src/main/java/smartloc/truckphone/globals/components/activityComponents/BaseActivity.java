@@ -12,12 +12,14 @@ import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.app.ActivityCompat;
 import smartloc.truckphone.R;
+import smartloc.truckphone.features.tracking.controller.LocActivator;
 import smartloc.truckphone.globals.configuration.Config;
 import smartloc.truckphone.globals.configuration.StringConstants;
 import smartloc.truckphone.globals.utils.EPhoneSettings;
 import smartloc.truckphone.globals.utils.Util;
 import smartloc.truckphone.info.infoForPhoneUser.controller.GoogleGpsOnDialog;
 import smartloc.truckphone.info.infoForPhoneUser.controller.Info;
+import smartloc.truckphone.main.controller.main.AppState;
 import smartloc.truckphone.main.controller.main.Main;
 import smartloc.truckphone.main.model.ReqsStorage;
 import smartloc.truckphone.testTools.MyLog;
@@ -31,9 +33,11 @@ public abstract class BaseActivity
         implements ActivityCompat.OnRequestPermissionsResultCallback {
 
     @Inject protected Config config;
+    @Inject protected AppState appState;
     @Inject protected Main main;
     @Inject protected Util util;
     @Inject protected Info info;
+    @Inject protected LocActivator locActivator;
     @Inject protected GoogleGpsOnDialog googleGpsOnDialog;
     @Inject protected ReqsStorage reqsStorage;
 
@@ -44,11 +48,8 @@ public abstract class BaseActivity
 
     //Constants
     private static final String LOG_TAG = "BaseActivity";
-    private static final String DIALOG_TAG = "notification_dialog";
 
-    private final boolean returnFromCallback = false;
     private boolean dontAskAgainChecked = false;
-    private final boolean returnFromSettings = false;
 
 
     // AppCompatActivity
@@ -158,7 +159,7 @@ public abstract class BaseActivity
         if (requestCode == REQUEST_CODE_ASK_GPS)
             googleGpsOnDialog.onGpsRequestResult(this, resultCode);
 
-        // TODO 1: replace with new solution - observe exitWithLocationSave etc
+            // TODO 1: replace with new solution - observe exitWithLocationSave etc
         else if (requestCode == StringConstants.RODO_AGREEMENT_REQUEST_CODE) {
             if (data != null) {
                 boolean isRodoAccepted = data.getBooleanExtra(StringConstants.RODO_RESPONSE, false);
@@ -189,7 +190,7 @@ public abstract class BaseActivity
         if (intent == null || intent.getExtras() == null) {
             MyLog.v(LOG_TAG,
                     "....>> runIntentAction(): intent = " + (intent == null ? "NULL" : "NOT NULL")
-                            + (intent == null ? "" : ", getExtras() = " + (intent.getExtras() == null ? "NULL" : "NOT NULL")));
+                            + (intent == null ? "" : ", getExtras() = NULL"));
             return;
         }
 
@@ -197,27 +198,34 @@ public abstract class BaseActivity
             info.actionNotifShowReminder();
 
         else if (isIntentAction(R.id.action_turn_on_gps))
-            info.askGpsAndProblemsFix(
-                    R.string.dialog_enable_tracking_general,
-                    R.string.dialog_enable_tracking_now_fixed,
-                    DIALOG_IF_HAS_PROBLEMS);
+            trackingInfoAndTryStart();
 
         else if (isIntentAction(R.id.action_switch_to_gps))
-            info.askGpsAndProblemsFix(
-                    R.string.dialog_enable_tracking_general,
-                    R.string.dialog_enable_tracking_now_fixed,
-                    DIALOG_IF_HAS_PROBLEMS);
+            trackingInfoAndTryStart();
 
         else if (isIntentAction(R.id.action_turn_on_tracking))
-            info.askGpsAndProblemsFix(
-                    R.string.dialog_enable_tracking_general,
-                    R.string.dialog_enable_tracking_now_fixed,
-                    DIALOG_IF_HAS_PROBLEMS);
+            trackingInfoAndTryStart();
 
         else if (isIntentAction(R.id.action_turn_on_network))
             util.openPhoneSettings(EPhoneSettings.MOBILE_DATA);
 
         intent = null;
+    }
+
+    private void trackingInfoAndTryStart() {
+        // We memorize if GoogleGpsDialog will show in a moment. The dialog will call
+        // LocActivator.tryStartStopLocTracker() asynchronously on receiving user decision
+        final boolean willStartTrackingAsynchronously = info.shouldShowGoogleGpsDialog();
+
+        // Info will check for itself whether it should show GoogleGpsDialog and will act accordingly
+        info.askGpsAndProblemsFix(
+                R.string.dialog_enable_tracking_from_notification_or_server_command,
+                R.string.dialog_enable_tracking_now_fixed,
+                DIALOG_IF_HAS_PROBLEMS);
+
+        // App is visible and GPS is on - we need to call tryStartStopLocTracker synchronously here
+        if (!willStartTrackingAsynchronously)
+            locActivator.tryStartStopLocTracker(appState.checkForTrackingNow());
     }
 
     private boolean isIntentAction(int actionId) {

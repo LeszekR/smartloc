@@ -487,7 +487,8 @@ public class LocTracker_ReleaseWaitingPackets_Test extends InstrTestBase_LocTrac
         // .......
         joinWaitingThread(waitingThread_A);
         // .......
-        verify(infoSpy, times(nPackets - 1)).trackingAskUpdateStatusNoDialog(any());
+        verify(infoSpy, times(nPackets)).trackingAskUpdateStatusNoDialog(any());
+//        verify(infoSpy, times(nPackets - 1)).trackingAskUpdateStatusNoDialog(any());
         verify(dialogsSpy, never()).askEnableTracking(anyBoolean(), anyInt(), isNull());
         reset(infoSpy, dialogsSpy);
         // .......

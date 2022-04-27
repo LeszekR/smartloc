@@ -53,7 +53,7 @@ public class ServerCommandExecutor {
         // dialog even if the user has turned off tracking. The office want them to turn it on.
         if (!appState.isLocatingAvailableCheck())
             info.askGpsAndProblemsFix(
-                    R.string.dialog_enable_tracking_general,
+                    R.string.dialog_enable_tracking_from_notification_or_server_command,
                     R.string.dialog_enable_tracking_now_fixed,
                     DIALOG_IF_HAS_PROBLEMS);
     }
@@ -66,7 +66,7 @@ public class ServerCommandExecutor {
         // dialog even if the user has turned off tracking. The office want them to turn it on.
         if (!appState.isLocatingAvailableCheck())
             info.askGpsAndProblemsFix(
-                    R.string.dialog_enable_tracking_general,
+                    R.string.dialog_enable_tracking_from_notification_or_server_command,
                     R.string.dialog_enable_tracking_now_fixed,
                     DIALOG_IF_HAS_PROBLEMS);
     }

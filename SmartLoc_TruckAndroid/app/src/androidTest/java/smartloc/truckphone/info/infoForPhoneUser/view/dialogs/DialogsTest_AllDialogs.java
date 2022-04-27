@@ -258,7 +258,7 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
         // prepare app with tracking disabled
         locStorage.setTrackingEnabled(false);
         mainThread(() -> appGraph.info().trackingAskUpdateStatus(
-                R.string.dialog_enable_tracking_general,
+                R.string.dialog_enable_tracking_from_notification_or_server_command,
                 R.string.dialog_enable_tracking_now_fixed,
                 problems, DIALOG_NEVER));
         assertFalse(appStateSpy.isTrackingOn());
@@ -358,7 +358,7 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
         // prepare app with tracking disabled
         locStorage.setTrackingEnabled(true);
         mainThread(() -> appGraph.info().trackingAskUpdateStatus(
-                R.string.dialog_enable_tracking_general,
+                R.string.dialog_enable_tracking_from_notification_or_server_command,
                 R.string.dialog_enable_tracking_now_fixed,
                 null, DIALOG_NEVER));
         assertTrue(appStateSpy.isTrackingOn());
@@ -442,24 +442,24 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
         // ...........................................................
         appStateSpy.prepProblems(problemArr);
         dialogsSpy.askEnableTracking(
-                false, R.string.dialog_enable_tracking_general,
+                false, R.string.dialog_enable_tracking_from_notification_or_server_command,
                 R.string.dialog_enable_tracking_now_fixed
         );
 
-        viewWaitWithTextId(R.string.dialog_enable_tracking_general).check(isShowing());
+        viewWaitWithTextId(R.string.dialog_enable_tracking_from_notification_or_server_command).check(isShowing());
         assertNotExistsWithTextId(R.string.dialog_enable_tracking_now_fixed);
         viewWaitWithTextId(R.string.dialog_button_cancel).perform(click());
-        assertNotExistsWithTextId(R.string.dialog_enable_tracking_general);
+        assertNotExistsWithTextId(R.string.dialog_enable_tracking_from_notification_or_server_command);
 
 
         // with problems, clicked each PROBLEM one-by-one
         // ...........................................................
         appStateSpy.prepProblems(problemArr);
         dialogsSpy.askEnableTracking(
-                false, R.string.dialog_enable_tracking_general,
+                false, R.string.dialog_enable_tracking_from_notification_or_server_command,
                 R.string.dialog_enable_tracking_now_fixed
         );
-        uiWaitAssertVisible(uiByTextId(R.string.dialog_enable_tracking_general)); // Espresso fails here in ver 30
+        uiWaitAssertVisible(uiByTextId(R.string.dialog_enable_tracking_from_notification_or_server_command)); // Espresso fails here in ver 30
 
         tapFixProblem(RODO_DENIED);
         tapFixProblem(PERMISSIONS_ANY_OFF);
@@ -473,10 +473,10 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
 
         // ...with NO problems
         // ...........................................................
-        assertNotExistsWithTextId(R.string.dialog_enable_tracking_general);
+        assertNotExistsWithTextId(R.string.dialog_enable_tracking_from_notification_or_server_command);
         viewWaitWithTextId(R.string.dialog_enable_tracking_now_fixed).check(isShowing());
         viewWaitWithTextId(R.string.dialog_button_ok).perform(click());
-        assertNotExistsWithTextId(R.string.dialog_enable_tracking_general);
+        assertNotExistsWithTextId(R.string.dialog_enable_tracking_from_notification_or_server_command);
         assertNotExistsWithTextId(R.string.dialog_enable_tracking_now_fixed);
     }
 
