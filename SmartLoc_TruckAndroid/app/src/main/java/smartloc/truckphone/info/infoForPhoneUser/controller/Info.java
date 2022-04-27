@@ -376,25 +376,38 @@ public class Info {
                                                      @Nullable Integer messageAllFixedId,
                                                      @Nullable ProblemArr problems,
                                                      @NotNull EShowAskTracking eShowProblems) {
-        if (util.isArrayEmpty(problems)) {
-            notifications.cancelAskSwitchToGps();
-            notifications.cancelAskGps();
+
+        // TRACKING notification
+        // ...........................................................
+        if (appState.isTrackingOn())
             notifications.cancelAskTracking();
-            checkCancelRemindersNotif();    // in case tracking problems were the only problems left
+        else
+            notifications.showAskTracking();
 
+        // GPS notification
+        // ...........................................................
+        if (appState.isGpsOn()) {
+            notifications.cancelAskGps();
+            notifications.cancelAskSwitchToGps();
         } else {
-            if (!appState.isTrackingOn())
-                notifications.showAskTracking();
-
-            else if (!appState.isGpsOn()) {
-                if (appState.isOrderUnderWay())
-                    notifications.showAskSwitchToGps();
-                else
-                    notifications.showAskGps();
-            } else
-                notifications.showAskReminders();
+            if (appState.isOrderUnderWay())
+                notifications.showAskSwitchToGps();
+            else
+                notifications.showAskGps();
         }
 
+        // REMINDERS notification and dialog
+        // ...........................................................
+        if (problems == null)
+            checkCancelRemindersNotif();
+        else if (problems.containsOnly(EProblem.GPS_OFF, EProblem.TRACKING_OFF))
+            checkCancelRemindersNotif();
+        else
+            notifications.showAskReminders();
+
+
+        // BUTTON TRACKING AND DIALOG_LOC_TRACKER_START
+        // ...........................................................
         if (appState.isAppVisible()) {
             updateButtonTracking();
 

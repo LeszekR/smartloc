@@ -52,6 +52,7 @@ import smartloc.truckphone.features.tracking.model.LocStorage;
 import smartloc.truckphone.globals.dagger.AppGraph;
 import smartloc.truckphone.globals.utils.EPhoneSettings;
 import smartloc.truckphone.globals.utils.Util;
+import smartloc.truckphone.globals.utils.UtilStatic;
 import smartloc.truckphone.globals.utils.UtilsTime;
 import smartloc.truckphone.info.infoForPhoneUser.controller.GoogleGpsOnDialog;
 import smartloc.truckphone.info.infoForPhoneUser.controller.Info;
@@ -71,6 +72,7 @@ import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.schedul
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerPositionedWaitingRoom;
 import smartloc.truckphone.netGsmComm.model.packet.EPacketToServer;
 import smartloc.truckphone.netGsmComm.model.packet.PacketToServer;
+import smartloc.truckphone.testTools.MyLog;
 import smartloc.truckphone.test_helpers.waiting_counters.WaitingLock;
 import smartloc.truckphone.test_helpers.waiting_counters.WaitingThread;
 import smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils;
@@ -1105,4 +1107,12 @@ public class InstrTestBase {
             cancelText = "THANKS";
         return cancelText;
     }
-}
+
+    protected boolean skipOnSdkVersionsUpTo(int version) {
+        // UiAutomator never finds GoogleGpsDialog on SDK < 25
+        if (UtilStatic.isSdkVersionMax(version)) {
+            MyLog.d(TAG, "Test skipped: UiAutomator never finds GoogleGpsDialog on SDK < " + version + 1);
+            return true;
+        }
+        return false;
+    }}
