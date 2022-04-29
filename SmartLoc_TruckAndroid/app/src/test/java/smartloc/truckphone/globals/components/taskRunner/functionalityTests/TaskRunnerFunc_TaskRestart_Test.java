@@ -8,6 +8,7 @@ import smartloc.truckphone.toolsForUnitTests.unitTestImplementations.unitTestSup
 import static org.junit.Assert.assertFalse;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyLong;
+import static org.mockito.Mockito.reset;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils.joinWaitingThread;
@@ -342,7 +343,7 @@ public class TaskRunnerFunc_TaskRestart_Test extends UnitTestBase_TaskRunner {
         verify(engineInput, times(nStartLoop)).startLoop(any(), anyLong());
     }
 
-    @Test  // FIXME 0: fix unit test
+    @Test
     public void d07_activeTaskVoid__enabledWithNReps_andTaskRestart_andNoRunOnStart__changesNReps() {
 
         // TASK VOID, NO RUN-SETTER
@@ -418,17 +419,20 @@ public class TaskRunnerFunc_TaskRestart_Test extends UnitTestBase_TaskRunner {
         verify(taskOwner, times(nVoid3)).VOID_3_NREPS_1_action();
         verify(engineVoid, times(nStartLoop)).startLoop(any(), anyLong());
 
+        // cleanup
+        prepTask(fConfig, false, 10, 0, void_1_nReps_2);
+        prepTask(fConfig, false, 1000, 0, void_3_nReps_1);
+        reset(taskOwner, taskOwnerWithSuccess, engineVoid);
+
 
         // TASK VOID, WITH RUN-SETTER
         // ...........................................................
         printCaseSeparator(2);
 
         // with
-//        prepTask(fConfig, false, 0, void_1_unlimit);
-
         taskOwnerWithSuccess.getSuccessMap().put(EFakeTask.VOID_4_NREPS_3_RUNSETTER, true);
-        prepTask(fConfig, true, 10, 0, void_4_nReps_3_runSetter);
         prepTask(fConfig, true, 1000, 0, void_3_nReps_1);
+        prepTask(fConfig, true, 10, 0, void_4_nReps_3_runSetter);
 
         // when
         timeoutMs_A =
@@ -437,20 +441,20 @@ public class TaskRunnerFunc_TaskRestart_Test extends UnitTestBase_TaskRunner {
         timeoutMs_B = timeoutMs_A
                 /* 3 */ + timeNewTimerTask + interval1 / 3 + timeRunTasks + timeNewTimerTask
                 /* B */ + interval1;
-        timeoutMs_D = timeoutMs_B
+        timeoutMs_C = timeoutMs_B
                 /* 5 */ + (interval3 - interval1) + timeRunTasks
                 /* 6 */ + interval3 + timeRunTasks
                 /* 7 */ + interval3 + timeRunTasks
                 /* test */ + interval2;
 
         // engine       --S-------ci--------\--------\--------\-----
-        // interval: 1  --\-------0---------2--------3--------------  // void_4 does NOT run its original 10 nReps
         // interval: 3  --\--------\--------\--------\--------\-----
-        //              --1-------A2--B-----3--------4--------5-----
+        // interval: 1  --\-------0---------2--------3--------------  // void_4 does NOT run its original 10 nReps
+        //              --1-------A3--B-----5--------6--------7----C
 
         waitingThread_A = justStartWaiting(timeoutMs_A, waitInterval);
         waitingThread_B = justStartWaiting(timeoutMs_B, waitInterval);
-        waitingThread_D = justStartWaiting(timeoutMs_D, waitInterval);
+        waitingThread_C = justStartWaiting(timeoutMs_C, waitInterval);
         // ............
         runnerVoid.startTaskLoop(null);
         // ............
@@ -458,14 +462,14 @@ public class TaskRunnerFunc_TaskRestart_Test extends UnitTestBase_TaskRunner {
         runnerVoid.enableTaskRepsLimited(void_4_nReps_3_runSetter.id, false, 2, true);
         // ............
         joinWaitingThread(waitingThread_B);
-        nVoid4 += 1;
-        nVoid3 += 2;
-        nStartLoop += 4;
-        verify(taskOwnerWithSuccess, times(nVoid4)).VOID_4_NREPS_3_RUNSETTER_action();
+        nVoid3 = 2;
+        nVoid4 = 1;
+        nStartLoop = 4;
         verify(taskOwner, times(nVoid3)).VOID_3_NREPS_1_action();
+        verify(taskOwnerWithSuccess, times(nVoid4)).VOID_4_NREPS_3_RUNSETTER_action();
         verify(engineVoid, times(nStartLoop)).startLoop(any(), anyLong());
         // ............
-        joinWaitingThread(waitingThread_D);
+        joinWaitingThread(waitingThread_C);
         runnerVoid.stop();
 
         // then

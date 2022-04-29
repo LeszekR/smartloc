@@ -25,7 +25,6 @@ import smartloc.truckphone.test_helpers.waiting_counters.WaitingLock;
 import static smartloc.truckphone.main.controller.main.mainLoop.EMainTask.MAINLOOP_RELEASE_LOCATION_PACKETS_ON_TIMEOUT;
 import static smartloc.truckphone.main.controller.main.mainLoop.EMainTask.MAINLOOP_RELEASE_PACKETS_ON_RESTORED_LOCATION;
 import static smartloc.truckphone.main.controller.main.mainLoop.EMainTask.MAINLOOP_REMINDERS;
-import static smartloc.truckphone.main.controller.main.mainLoop.EMainTask.MAINLOOP_REMINDERS_NOTIFICATION;
 import static smartloc.truckphone.main.controller.main.mainLoop.EMainTask.MAINLOOP_SLOW_DOWN_TRACKING;
 import static smartloc.truckphone.test_helpers.waiting_counters.EWaiter.MainLoop_CHECK_REQUIREMENTS;
 
@@ -274,13 +273,13 @@ public class MainLoop extends TaskRunner<Void> {
                 this::reminders,
                 false);
 
-        addRepsUnlimitedTask(
-                MAINLOOP_REMINDERS_NOTIFICATION,
-                config.INTERVAL_CHECK_REQUIREMENTS_NORMAL,
-                null,
-                null,
-                this::remindersNotification,
-                false);
+//        addRepsUnlimitedTask(
+//                MAINLOOP_REMINDERS_NOTIFICATION,
+//                config.INTERVAL_CHECK_REQUIREMENTS_NORMAL,
+//                null,
+//                null,
+//                this::remindersNotification,
+//                false);
 
 
         // DELETE OLD PACKETS
@@ -360,7 +359,7 @@ public class MainLoop extends TaskRunner<Void> {
 
         if (util.isArrayEmpty(reminderProblems)) {
             getTask(MAINLOOP_REMINDERS).setActive(false);
-            getTask(MAINLOOP_REMINDERS_NOTIFICATION).setActive(false);
+//            getTask(MAINLOOP_REMINDERS_NOTIFICATION).setActive(false);
             info.cancelNotifDialogReminders();
 
         } else {
@@ -382,7 +381,7 @@ public class MainLoop extends TaskRunner<Void> {
             // Here reminders notification will be shown (if runOnStart=true then immediately)
 //            if (!getTask(MAINLOOP_REMINDERS_NOTIFICATION).isActive())
 //                enableTaskRepsUnlimited(MAINLOOP_REMINDERS_NOTIFICATION, true, true);
-            enableTaskRepsUnlimited(MAINLOOP_REMINDERS_NOTIFICATION, runOnStart, runOnStart);
+//            enableTaskRepsUnlimited(MAINLOOP_REMINDERS_NOTIFICATION, runOnStart, runOnStart);
         }
     }
 
@@ -560,15 +559,15 @@ public class MainLoop extends TaskRunner<Void> {
             info.scheduleShowReminders(reminderProblems, false);
     }
 
-    protected void remindersNotification() {
-        // reminderProblems have just been checked in checkRequirements - we just read the
-        // ProblemArr here to save resources and not repeat the check
-
-        if (reminderProblems.size() == 0)
-            info.cancelNotifDialogReminders();
-        else
-            info.showNotifReminders();
-    }
+//    protected void remindersNotification() {
+//        // reminderProblems have just been checked in checkRequirements - we just read the
+//        // ProblemArr here to save resources and not repeat the check
+//
+//        if (reminderProblems.size() == 0)
+//            info.cancelNotifDialogReminders();
+//        else
+//            info.showNotifReminders();
+//    }
 
 
     protected void deleteOldMsgs() {

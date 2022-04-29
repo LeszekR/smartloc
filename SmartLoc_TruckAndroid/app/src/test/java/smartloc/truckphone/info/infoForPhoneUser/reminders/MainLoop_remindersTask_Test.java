@@ -74,7 +74,7 @@ public class MainLoop_remindersTask_Test {
     @Mock private Sender senderMock;
 
     private LoopTask remindersTask;
-    private LoopTask remindersNotificationTask;
+    //    private LoopTask remindersNotificationTask;
     private long timeNow;
 
     @Before
@@ -99,7 +99,7 @@ public class MainLoop_remindersTask_Test {
                 waitingRoomMock, senderMock, util));
 
         remindersTask = mainLoopSpy.getTask(EMainTask.MAINLOOP_REMINDERS);
-        remindersNotificationTask = mainLoopSpy.getTask(EMainTask.MAINLOOP_REMINDERS_NOTIFICATION);
+//        remindersNotificationTask = mainLoopSpy.getTask(EMainTask.MAINLOOP_REMINDERS_NOTIFICATION);
 
         // necessary for TaskRunner.enableTask() NOT to set new task.MAINLOOP_REMINDERS.interval
         // when params.taskRestart=false
@@ -133,6 +133,7 @@ public class MainLoop_remindersTask_Test {
         incrementTime(11L);
         doReturn(null).when(appStateMock).checkForReminders();
         mainLoopSpy.runAllTasks();
+        // TU PRZERWAEM - fix the test
         assertReminderTasksDialogNotif(
                 false, config.INTERVAL_REMINDER, 0, 0,
                 false, 0, 1);
@@ -507,8 +508,8 @@ public class MainLoop_remindersTask_Test {
         remindersTask.setActive(false);
         remindersTask.setInterval(config.INTERVAL_REMINDER);
         remindersTask.setTimeNextRun(0);
-        remindersNotificationTask.setActive(false);
-        remindersNotificationTask.setTimeNextRun(0);
+//        remindersNotificationTask.setActive(false);
+//        remindersNotificationTask.setTimeNextRun(0);
     }
 
     private void incrementTime(long increment) {
@@ -527,7 +528,7 @@ public class MainLoop_remindersTask_Test {
 
         assertEquals("remindTaskTimeNext", remindTaskTimeNext, remindersTask.getTimeNextRun());
 
-        assertEquals("remindNotifTaskActive", remindNotifTaskActive, remindersNotificationTask.isActive());
+//        assertEquals("remindNotifTaskActive", remindNotifTaskActive, remindersNotificationTask.isActive());
 
         verify(dialogsSpy, times(remindDialogShows)).askReminders();
         verify(dialogsSpy, never()).repeatReminders();

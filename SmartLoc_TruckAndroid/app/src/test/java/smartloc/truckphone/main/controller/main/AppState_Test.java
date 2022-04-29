@@ -87,6 +87,7 @@ import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EPro
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.PHONE_MISSING;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.SERV_PASSWORD_REJECT;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.SERV_PHONE_UNKNOWN_TO_SERVER;
+import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.SWITCH_TO_GPS;
 import static smartloc.truckphone.main.controller.requirements.EServerErr.ERR_HTTP_CONN_TIMEOUT;
 import static smartloc.truckphone.main.controller.requirements.EServerErr.ERR_HTTP_SERV_INTERNAL_ERR;
 import static smartloc.truckphone.main.controller.requirements.EServerErr.ERR_HTTP_SERV_NOT_FOUND;
@@ -164,7 +165,7 @@ public class AppState_Test {
      * REQUIREMENTS
      */
     // =============================================================================================
-    @Test  // FIXME 0: fix unit test
+    @Test
     public void checkForServer() {
         ProblemArr problemArr = new ProblemArr();
         clearProblems(problemArr);          // must be done since phone after first install has many problems
@@ -189,9 +190,8 @@ public class AppState_Test {
         assertTrue(equalProblemArr(problemArr, appState.checkForServer()));
         clearProblems(problemArr);
 
-        // TODO 9: correct it - NETWORK_OFF should not be necessary here - only SIGNAL_LOST
         createProblem(problemArr, EProblem.GSM_SIGNAL_LOST);
-        problemArr.add(EProblem.NETWORK_LONG_OFF);  // when no signal we also getAlertDialog NETWORK_OFF problem
+        problemArr.add(EProblem.NETWORK_OFF);       // when no signal we also get NETWORK_OFF problem
         assertTrue(equalProblemArr(problemArr, appState.checkForServer()));
         clearProblems(problemArr);
 
@@ -208,11 +208,11 @@ public class AppState_Test {
         clearProblems(problemArr);
 
         createProblem(problemArr, EProblem.PERMISSION_NET_OFF);
-        problemArr.add(EProblem.NETWORK_LONG_OFF);  // when no net-permissions we also getAlertDialog NETWORK_OFF problem
+        problemArr.add(EProblem.NETWORK_OFF);  // when no net-permissions we also get NETWORK_OFF problem
         assertTrue(equalProblemArr(problemArr, appState.checkForServer()));
         clearProblems(problemArr);
 
-        createProblem(problemArr, EProblem.NETWORK_LONG_OFF);
+        createProblem(problemArr, EProblem.NETWORK_OFF);
         problemArr.add(EProblem.GSM_SIGNAL_LOST);
         assertTrue(equalProblemArr(problemArr, appState.checkForServer()));
         clearProblems(problemArr);
@@ -229,7 +229,7 @@ public class AppState_Test {
         assertTrue(equalProblemArr(problemArr, appState.checkForServer()));
         clearProblems(problemArr);
 
-        problemArr.add(EProblem.GOOGLE_OFF);  // when no net-permissions we also getAlertDialog NETWORK_OFF problem
+        problemArr.add(EProblem.GOOGLE_OFF);  // when no net-permissions we also get NETWORK_OFF problem
         createProblem(problemArr, EProblem.GOOGLE_MISSING);
         assertTrue(equalProblemArr(problemArr, appState.checkForServer()));
         clearProblems(problemArr);
@@ -249,6 +249,8 @@ public class AppState_Test {
         createProblem(problemArr, EProblem.GSM_SIGNAL_LOST);
         createProblem(problemArr, EProblem.NETWORK_LONG_OFF);
         createProblem(problemArr, EProblem.SERV_ACTIVATE_WINDOW_EXPIRED);
+        problemArr.add(NETWORK_OFF);  // when NETWORK_LONG_OFF we also get NETWORK_OFF problem
+        problemArr.remove(EProblem.NETWORK_LONG_OFF);  // checkForServer() ignores NETWORK_LONG_OFF
         assertTrue(equalProblemArr(problemArr, appState.checkForServer()));
         clearProblems(problemArr);
 
@@ -272,6 +274,8 @@ public class AppState_Test {
         createProblem(problemArr, EProblem.PERMISSION_SMS_OFF);
         createProblem(problemArr, EProblem.GSM_SIGNAL_LOST);
         createProblem(problemArr, EProblem.NETWORK_LONG_OFF);
+        problemArr.add(NETWORK_OFF);  // when NETWORK_LONG_OFF we also get NETWORK_OFF problem
+        problemArr.remove(EProblem.NETWORK_LONG_OFF);  // checkForServer() ignores NETWORK_LONG_OFF
         assertTrue(equalProblemArr(problemArr, appState.checkForServer()));
         clearProblems(problemArr);
 
@@ -294,6 +298,8 @@ public class AppState_Test {
         createProblem(problemArr, EProblem.PERMISSION_SMS_OFF);
         createProblem(problemArr, EProblem.NETWORK_LONG_OFF);
         createProblem(problemArr, EProblem.GSM_SIGNAL_LOST);
+        problemArr.add(NETWORK_OFF);  // when NETWORK_LONG_OFF we also get NETWORK_OFF problem
+        problemArr.remove(EProblem.NETWORK_LONG_OFF);  // checkForServer() ignores NETWORK_LONG_OFF
 
         // only one Google problem is possible at given time
 //        createProblem(problemArr, EProblem.GOOGLE_MISSING);
@@ -302,7 +308,7 @@ public class AppState_Test {
         clearProblems(problemArr);
     }
 
-    @Test  // FIXME 0: fix unit test
+    @Test
     public void checkForTracking() {
         ProblemArr problemArr = new ProblemArr();
         clearProblems(problemArr);          // must be done since phone after first install has many problems
@@ -323,18 +329,21 @@ public class AppState_Test {
         assertTrue(equalProblemArr(problemArr, appState.checkForTrackingNow()));
         clearProblems(problemArr);
 
-        createProblem(problemArr, EProblem.NETWORK_LONG_OFF);
-        problemArr.add(EProblem.GSM_SIGNAL_LOST);  // when  NETWORK_OFF we also getAlertDialog SIGNAL_LOST problem
+        createProblem(problemArr, EProblem.NETWORK_OFF);
+        problemArr.add(EProblem.GSM_SIGNAL_LOST);  // when  NETWORK_OFF we also get SIGNAL_LOST problem
         assertTrue(equalProblemArr(problemArr, appState.checkForTrackingNow()));
         clearProblems(problemArr);
 
         createProblem(problemArr, EProblem.GSM_SIGNAL_LOST);
-        problemArr.add(EProblem.NETWORK_LONG_OFF);  // when SIGNAL_LOST we also getAlertDialog NETWORK_OFF problem
+        problemArr.add(EProblem.NETWORK_LONG_OFF);  // when SIGNAL_LOST we also get NETWORK_OFF problem
+        problemArr.add(NETWORK_OFF);  // when NETWORK_LONG_OFF we also get NETWORK_OFF problem
+        problemArr.remove(EProblem.NETWORK_LONG_OFF);  // checkForTracking() ignores NETWORK_LONG_OFF
         assertTrue(equalProblemArr(problemArr, appState.checkForTrackingNow()));
         clearProblems(problemArr);
 
         createProblem(problemArr, EProblem.ORDER_ON_TRACKING_OFF);
         problemArr.add(EProblem.TRACKING_OFF);
+        problemArr.remove(EProblem.ORDER_ON_TRACKING_OFF);  // checkForTracking() ignores ORDER_ON_TRACKING_OFF
         assertTrue(equalProblemArr(problemArr, appState.checkForTrackingNow()));
         clearProblems(problemArr);
 
@@ -343,12 +352,14 @@ public class AppState_Test {
         clearProblems(problemArr);
 
         createProblem(problemArr, EProblem.GPS_OFF);
-        problemArr.add(EProblem.SWITCH_TO_GPS);
+        createProblem(problemArr, PERMISSION_NET_OFF);
+        problemArr.add(NETWORK_OFF);  // when PERMISSION_NET_OFF we also get NETWORK_OFF problem
         assertTrue(equalProblemArr(problemArr, appState.checkForTrackingNow()));
         clearProblems(problemArr);
 
         createProblem(problemArr, EProblem.SWITCH_TO_GPS);
         problemArr.add(EProblem.GPS_OFF);
+        problemArr.remove(SWITCH_TO_GPS);  // our mock AppState creates GPS_OFF to achieve SWITCH_TO_GPS
         assertTrue(equalProblemArr(problemArr, appState.checkForTrackingNow()));
         clearProblems(problemArr);
 
@@ -357,17 +368,17 @@ public class AppState_Test {
         // =========================================================================================
         createProblem(problemArr, EProblem.PERMISSION_LOC_OFF);
         createProblem(problemArr, EProblem.RODO_DENIED);
-        createProblem(problemArr, EProblem.NETWORK_LONG_OFF);
+        createProblem(problemArr, EProblem.NETWORK_OFF);
         problemArr.add(EProblem.GSM_SIGNAL_LOST);
         assertTrue(equalProblemArr(problemArr, appState.checkForTrackingNow()));
         clearProblems(problemArr);
 
         createProblem(problemArr, EProblem.GSM_SIGNAL_LOST);
-        problemArr.add(EProblem.NETWORK_LONG_OFF);
-        problemArr.add(EProblem.TRACKING_OFF);
         createProblem(problemArr, EProblem.GPS_OFF);
-//        createProblem(problemArr, EProblem.SWITCH_TO_GPS); // needs tracking on & gps off
         createProblem(problemArr, EProblem.ORDER_ON_TRACKING_OFF);
+        problemArr.remove(EProblem.ORDER_ON_TRACKING_OFF);
+        problemArr.add(EProblem.TRACKING_OFF);
+        problemArr.add(EProblem.NETWORK_OFF);
         assertTrue(equalProblemArr(problemArr, appState.checkForTrackingNow()));
         clearProblems(problemArr);
 
@@ -375,6 +386,9 @@ public class AppState_Test {
         problemArr.add(EProblem.NETWORK_LONG_OFF);
         createProblem(problemArr, EProblem.GPS_OFF);
         createProblem(problemArr, EProblem.SWITCH_TO_GPS); // needs tracking on & gps off
+        problemArr.remove(EProblem.NETWORK_LONG_OFF);
+        problemArr.add(EProblem.NETWORK_OFF);
+        problemArr.remove(SWITCH_TO_GPS);
         assertTrue(equalProblemArr(problemArr, appState.checkForTrackingNow()));
         clearProblems(problemArr);
 
@@ -383,17 +397,17 @@ public class AppState_Test {
         // =========================================================================================
         createProblem(problemArr, EProblem.PERMISSION_LOC_OFF);
         createProblem(problemArr, EProblem.RODO_DENIED);
-        createProblem(problemArr, EProblem.NETWORK_LONG_OFF);
+        createProblem(problemArr, EProblem.NETWORK_OFF);
         createProblem(problemArr, EProblem.GSM_SIGNAL_LOST);
         createProblem(problemArr, EProblem.ORDER_ON_TRACKING_OFF);
         createProblem(problemArr, EProblem.TRACKING_OFF);
         createProblem(problemArr, EProblem.GPS_OFF);
-//        createProblem(problemArr, EProblem.SWITCH_TO_GPS);  // needs tracking on
+        problemArr.remove(EProblem.ORDER_ON_TRACKING_OFF);
         assertTrue(equalProblemArr(problemArr, appState.checkForTrackingNow()));
         clearProblems(problemArr);
     }
 
-    @Test  // FIXME 0: fix unit test
+    @Test
     public void checkForSending() {
         ProblemArr problemArr = new ProblemArr();
         clearProblems(problemArr);          // must be done since phone after first install has many problems
@@ -467,7 +481,7 @@ public class AppState_Test {
         clearProblems(problemArr);
     }
 
-    @Test  // FIXME 0: fix unit test
+    @Test
     public void checkForAuth() {
         ProblemArr problemArr = new ProblemArr();
         clearProblems(problemArr);          // must be done since phone after first install has many problems
@@ -1276,7 +1290,7 @@ public class AppState_Test {
             assertTrue(appState.isDontAskAgain(pInternet));
         }
 
-        // BOTH permissions getAlertDialog granted
+        // BOTH permissions granted
         reqsStorage.setPermissionDenied(pCamera, false);
         reqsStorage.setPermissionDenied(pInternet, false);
         if (Build.VERSION.SDK_INT < 23) {
@@ -1315,7 +1329,7 @@ public class AppState_Test {
         doReturn(false).when(actvMainMock).shouldShowRequestPermissionRationale(pInternet);
         assertTrue(appState.anyDontAskAgain());
 
-        // BOTH permissions getAlertDialog granted
+        // BOTH permissions granted
         reqsStorage.setPermissionDenied(pSms, false);
         reqsStorage.setPermissionDenied(pInternet, false);
         doReturn(false).when(actvMainMock).shouldShowRequestPermissionRationale(pSms);
@@ -1449,6 +1463,10 @@ public class AppState_Test {
                 break;
 
             case NETWORK_LONG_OFF:
+                failOnProblem(NETWORK_OFF, shouldFail);
+                reqsStorage.setTimeServerLost(utilsTime.nowMillis() - config.SERVER_LOST_LONG_MS - 1000);
+                break;
+            case NETWORK_OFF:
                 // TODO 9: see implementation of WiFi checks and correct it here removing redundant instructions
                 if (shouldFail) {
                     doReturn(false).when(wifiManagerSpy).isWifiEnabled();

@@ -28,7 +28,6 @@ import smartloc.truckphone.testTools.MyLog;
 import static org.mockito.Mockito.doNothing;
 import static org.mockito.Mockito.reset;
 import static smartloc.truckphone.main.controller.main.mainLoop.EMainTask.MAINLOOP_REMINDERS;
-import static smartloc.truckphone.main.controller.main.mainLoop.EMainTask.MAINLOOP_REMINDERS_NOTIFICATION;
 
 public class UnitTestMainLoop extends MainLoop {
 
@@ -146,8 +145,8 @@ public class UnitTestMainLoop extends MainLoop {
         // ...........................................................................
         if (!tasksArr.contains(MAINLOOP_REMINDERS))
             doNothing().when(this).reminders();
-        if (!tasksArr.contains(MAINLOOP_REMINDERS_NOTIFICATION))
-            doNothing().when(this).remindersNotification();
+//        if (!tasksArr.contains(MAINLOOP_REMINDERS_NOTIFICATION))
+//            doNothing().when(this).remindersNotification();
 
         // DELETE OLD PACKETS
         // ...........................................................................
@@ -255,11 +254,11 @@ public class UnitTestMainLoop extends MainLoop {
         super.reminders();
     }
 
-    @Override
-    public void remindersNotification() {
-        MyLog.d(TAG, "\t==> remindersNotification()");
-        super.remindersNotification();
-    }
+//    @Override
+//    public void remindersNotification() {
+//        MyLog.d(TAG, "\t==> remindersNotification()");
+//        super.remindersNotification();
+//    }
 
     // DELETE OLD PACKETS
     // ...........................................................................
