@@ -5,6 +5,7 @@ import org.jetbrains.annotations.NotNull;
 import lombok.Builder;
 import smartloc.truckphone.R;
 import smartloc.truckphone.globals.components.model.ProblemArr;
+import smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTracking;
 import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils;
 import smartloc.truckphone.toolsForInstrTests.instrTestUtils.SwitchState;
@@ -263,7 +264,8 @@ public class InstrTestBase_Functional extends InstrTestBase {
         verify(googleGpsOnDialogSpy, times(assertDialogs.googleGpsOn_fromNotification_or_ServerCommand_ShownTimes)).googleAskGpsOn(
                 eq(R.string.dialog_enable_tracking_from_notification_or_server_command),
                 anyInt(),
-                eq(DIALOG_IF_HAS_PROBLEMS));
+                any(EShowAskTracking.class));
+//                eq(DIALOG_IF_HAS_PROBLEMS));
         verify(googleGpsOnDialogSpy, times(assertDialogs.googleGpsOn_startTrackingNow_butHasOtherProblems_ShownTimes)).googleAskGpsOn(
                 eq(R.string.dialog_enable_tracking_startNow_butHasOtherProblems),
                 anyInt(),

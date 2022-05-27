@@ -67,9 +67,9 @@ public class LocActivator {
         eventReport.sendEventPosition(EEventReport.TRACKING_ON);
     }
 
-    public void tryStartStopLocTracker(@Nullable ProblemArr problemsExceptTrackingOff) {
-        if (appState.isLocatingAvailable(problemsExceptTrackingOff))
-            locTracker.startTaskLoop(problemsExceptTrackingOff);
+    public void tryStartStopLocTracker(@Nullable ProblemArr problems) {
+        if (appState.isLocatingAvailable(problems))
+            locTracker.startTaskLoop(problems);
         else
             locTracker.stop();
     }

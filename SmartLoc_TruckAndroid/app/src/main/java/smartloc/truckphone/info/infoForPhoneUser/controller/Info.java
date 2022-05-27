@@ -19,6 +19,7 @@ import smartloc.truckphone.main.controller.main.AppState;
 import smartloc.truckphone.main.controller.main.mainLoop.MainLoop;
 import smartloc.truckphone.main.view.ActvMain;
 
+import static smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTracking.DIALOG_IF_HAS_PROBLEMS_EXCEPT_TRACKING_OFF;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTracking.DIALOG_NEVER;
 
 @Singleton
@@ -412,9 +413,9 @@ public class Info {
             updateButtonTracking();
 
             if (shouldShowAskEnableLocating(problems, eShowProblems)) {
-                if (shouldShowAskEnableTracking(eShowProblems))
+                if (shouldShowLocTrackerStart(eShowProblems))
                     dialogs.dlgLocTrackerStart();
-                else
+                else if (shouldShowAskEnableTracking(eShowProblems, problems))
                     dialogs.askEnableTracking(true, messageFixProblemsId, messageAllFixedId);
             }
         }
@@ -452,7 +453,7 @@ public class Info {
         }
     }
 
-    private boolean shouldShowAskEnableTracking(@NotNull EShowAskTracking eShowAskTracking) {
+    private boolean shouldShowLocTrackerStart(@NotNull EShowAskTracking eShowAskTracking) {
         switch (eShowAskTracking) {
             case DIALOG_ALWAYS:
             case DIALOG_IF_HAS_PROBLEMS:
@@ -464,8 +465,19 @@ public class Info {
                 return false;
 
             default:
-                throw MException.get(EProdException.SWITCH_MISSING_CASE, "shouldShowAskEnableTracking(...)");
+                throw MException.get(EProdException.SWITCH_MISSING_CASE, "shouldShowLocTrackerStart(...)");
         }
+    }
+
+    private boolean shouldShowAskEnableTracking(@NotNull EShowAskTracking eShowProblems,
+                                                @Nullable ProblemArr problems) {
+        if (appState.isTrackingOn())
+            // tracking is on and there are more problems than just GPS off
+            return problems != null && !problems.containsOnly(EProblem.GPS_OFF);
+        else
+            // tracking is off but should be on
+            return !eShowProblems.equals(DIALOG_IF_HAS_PROBLEMS_EXCEPT_TRACKING_OFF);
+
     }
 
     public void askLocTrackerStart() {
