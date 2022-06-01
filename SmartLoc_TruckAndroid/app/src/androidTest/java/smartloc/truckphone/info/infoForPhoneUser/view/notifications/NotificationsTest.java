@@ -121,6 +121,10 @@ public class NotificationsTest extends InstrTestBase {
     @RequiresApi(25)  // for unknown reason UiAutomator never finds text "THANKS" in GoogleGpsDialog on SDK 23,24
     @Test
     public void showAskGps() {
+
+        // UiAutomator never finds GoogleGpsDialog on SDK < 25
+        if (skipOnSdkVersionsUpTo(24)) return;
+
         // CASE: only GPS is off
         realToggleGps(false);
 
@@ -144,6 +148,9 @@ public class NotificationsTest extends InstrTestBase {
     @RequiresApi(25)  // for unknown reason UiAutomator never finds text "THANKS" in GoogleGpsDialog on SDK 23,24
     @Test
     public void showAskSwitchToGps() {
+        // UiAutomator never finds GoogleGpsDialog on SDK < 25
+        if (skipOnSdkVersionsUpTo(24)) return;
+
         realToggleGps(false);
 
         uiShowWaitClick_Notification(
@@ -155,6 +162,8 @@ public class NotificationsTest extends InstrTestBase {
     @RequiresApi(25)  // for unknown reason UiAutomator never finds text "THANKS" in GoogleGpsDialog on SDK 23,24
     @Test
     public void showTapMultipleNotifications() {
+
+        appStateSpy.makeProblem(TRACKING_OFF);
 
         notifications.showAskTracking();
         notifications.showNewOrder();

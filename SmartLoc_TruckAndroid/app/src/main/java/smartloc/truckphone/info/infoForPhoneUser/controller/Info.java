@@ -391,10 +391,13 @@ public class Info {
             notifications.cancelAskGps();
             notifications.cancelAskSwitchToGps();
         } else {
-            if (appState.isOrderUnderWay())
+            if (appState.isOrderUnderWay()) {
+                notifications.cancelAskGps();
                 notifications.showAskSwitchToGps();
-            else
+            } else {
+                notifications.cancelAskSwitchToGps();
                 notifications.showAskGps();
+            }
         }
 
         // REMINDERS notification and dialog

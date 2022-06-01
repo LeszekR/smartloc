@@ -19,6 +19,7 @@ import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.ArgumentMatchers.isNull;
 import static org.mockito.ArgumentMatchers.nullable;
 import static org.mockito.Mockito.doNothing;
+import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.reset;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
@@ -91,21 +92,24 @@ public class InstrTestBase_Functional extends InstrTestBase {
         @Builder.Default public final Boolean gpsOn = null;
         @Builder.Default public final Boolean locAvailableOtherwise = null;
         @Builder.Default public final Boolean appVisible = null;
+        @Builder.Default public final Boolean isOrderUnderWay = null;
 
         public void verifyMe() {
             assert trackingOn != null;
             assert gpsOn != null;
             assert locAvailableOtherwise != null;
             assert appVisible != null;
+            assert isOrderUnderWay != null;
         }
     }
 
-    protected void withSimple(boolean appVisible, boolean gpsOn, boolean trackingOn, boolean locAvailableOtherwise) {
+    protected void withSimple(boolean appVisible, boolean gpsOn, boolean trackingOn, boolean locAvailableOtherwise, boolean isOrderUnderWay) {
         with(WithState.builder()
                 .gpsOn(gpsOn)
                 .trackingOn(trackingOn)
                 .locAvailableOtherwise(locAvailableOtherwise)
                 .appVisible(appVisible)
+                .isOrderUnderWay(isOrderUnderWay)
                 .build()
         );
     }
@@ -145,6 +149,10 @@ public class InstrTestBase_Functional extends InstrTestBase {
             else
                 device.pressHome();
         }
+
+        // IS ORDER UNDER WAY
+        doReturn(withState.isOrderUnderWay).when(appStateSpy).isOrderUnderWay();
+
 
         // Show the new state in UI
         mainThread(() -> infoSpy.trackingAskUpdateStatusNoDialog(appStateSpy.checkForTrackingNow()));
