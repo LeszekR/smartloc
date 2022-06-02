@@ -518,6 +518,7 @@ public class InstrTestBase_Functional extends InstrTestBase {
 
         verify(eventReportSpy, times(assertFinalAppState.eventTrackingOn_ScheduledTimes))
                 .sendEventPosition(eq(TRACKING_ON));
+
         verify(eventReportSpy, times(assertFinalAppState.eventTrackingOff_ScheduledTimes))
                 .sendEventPosition(eq(TRACKING_OFF));
     }
