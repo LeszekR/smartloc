@@ -98,7 +98,7 @@
     <string name="button_main_messages_new">Messages (NEW MESSAGE)</string>
     <string name="button_main_driving_style">Driving style</string>
     <string name="button_main_tracking_enable">Enable GPS tracking</string>
-    <string name="button_tracking_disable">Disable GPS tracking</string>
+    <string name="button_main_tracking_disable">Disable GPS tracking</string>
 
     <!--BASIC BUTTON ANSWERS-->
     <string name="button_yes">Yes</string>

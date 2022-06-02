@@ -59,7 +59,6 @@ import smartloc.truckphone.info.infoForPhoneUser.controller.Info;
 import smartloc.truckphone.info.infoForPhoneUser.controller.Reminders;
 import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.truckphone.info.infoForPhoneUser.view.notifications.Notifications;
-import smartloc.truckphone.info.infoForServer.EEventReport;
 import smartloc.truckphone.info.infoForServer.EventReport;
 import smartloc.truckphone.main.controller.main.Main;
 import smartloc.truckphone.main.controller.main.VisibilityChecker;
@@ -70,8 +69,6 @@ import smartloc.truckphone.main.model.ReqsStorage;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerMailbox;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerPositioned;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerPositionedWaitingRoom;
-import smartloc.truckphone.netGsmComm.model.packet.EPacketToServer;
-import smartloc.truckphone.netGsmComm.model.packet.PacketToServer;
 import smartloc.truckphone.testTools.MyLog;
 import smartloc.truckphone.test_helpers.waiting_counters.WaitingLock;
 import smartloc.truckphone.test_helpers.waiting_counters.WaitingThread;
@@ -268,17 +265,6 @@ public class InstrTestBase {
         device.pressHome();
     }
 
-    protected int nEventsScheduled(@NotNull EEventReport eEventReport) {
-        int n = 0;
-        for (PacketToServer packet : locStorage.getPacketsWaitingForPosition()) {
-            final EPacketToServer ePacketToServer = packet.getEPacketToServer();
-            if (ePacketToServer.getSymbol() == 'e')
-                if (packet.getVars().get(0).equals(eEventReport.getSymbol()))
-                    n++;
-        }
-        return n;
-    }
-
     protected String stringRes(int stringId) {
         return mainSpy.getString(stringId);
     }
@@ -302,8 +288,12 @@ public class InstrTestBase {
      * CLICK VIEW
      */
     // =============================================================================================
-    protected void espressoWaitClick_TextId(int textId) {
+    protected void espressoClick_TextId(int textId) {
         viewWaitWithTextId(textId).perform(click());
+    }
+
+    protected void espressoClick_ButtonTracking() {
+        viewWithId(R.id.button_tracking).perform(click());
     }
 
 
@@ -1115,4 +1105,11 @@ public class InstrTestBase {
             return true;
         }
         return false;
-    }}
+    }
+
+    protected void setDialogStartTracking_delayedTime(int daysExpect, int hoursExpect, int minutesExpect) {
+        viewWithId(R.id.dialog_tracking_spinner_days).perform(setNumberPickerValue(daysExpect));
+        viewWithId(R.id.dialog_tracking_spinner_hours).perform(setNumberPickerValue(hoursExpect));
+        viewWithId(R.id.dialog_tracking_spinner_minutes).perform(setNumberPickerValue(minutesExpect));
+    }
+}

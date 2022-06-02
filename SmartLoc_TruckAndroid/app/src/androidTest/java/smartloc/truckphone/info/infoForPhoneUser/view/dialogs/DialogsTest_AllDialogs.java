@@ -294,9 +294,7 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
         dialogsSpy.dlgLocTrackerStart();
         uiWaitAssertVisible(uiByTextId(R.string.dialog_tracking_start_button_start_now));  // Espresso fails here in ver 30
 
-        viewWithId(R.id.dialog_tracking_spinner_days).perform(setNumberPickerValue(daysExpect));
-        viewWithId(R.id.dialog_tracking_spinner_hours).perform(setNumberPickerValue(hoursExpect));
-        viewWithId(R.id.dialog_tracking_spinner_minutes).perform(setNumberPickerValue(minutesExpect));
+        setDialogStartTracking_delayedTime(daysExpect, hoursExpect, minutesExpect);
         viewWaitWithTextId(R.string.dialog_tracking_start_button_start_delayed).perform(click());
         assertNotExistsWithTextId(R.string.dialog_tracking_start_button_start_delayed);
         verify(appStateSpy, times(1)).checkForTrackingNow();
@@ -398,9 +396,7 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
 
         dialogsSpy.dlgLocTrackerStop();
         uiWaitAssertVisible(uiByTextId(R.string.dialog_tracking_stop_button_dont_stop));
-        viewWithId(R.id.dialog_tracking_spinner_days).perform(setNumberPickerValue(daysExpect));
-        viewWithId(R.id.dialog_tracking_spinner_hours).perform(setNumberPickerValue(hoursExpect));
-        viewWithId(R.id.dialog_tracking_spinner_minutes).perform(setNumberPickerValue(minutesExpect));
+        setDialogStartTracking_delayedTime(daysExpect, hoursExpect, minutesExpect);
         viewWaitWithTextId(R.string.dialog_tracking_stop_button_stop).perform(click());
         assertNotExistsWithTextId(R.string.dialog_tracking_stop_button_stop);
 

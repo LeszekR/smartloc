@@ -15,8 +15,8 @@ import static org.mockito.ArgumentMatchers.anyLong;
 import static org.mockito.ArgumentMatchers.isNull;
 import static org.mockito.Mockito.doNothing;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.GPS_OFF;
+import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.MESSAGE_NEW;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.ORDER_NEW;
-import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.SWITCH_TO_GPS;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.TRACKING_OFF;
 import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.makeProblemArr;
 
@@ -73,7 +73,7 @@ public class NotificationsTest extends InstrTestBase {
                 () -> notifications.showAskReminders(),
                 R.string.notif_reminders_title,
                 R.string.dialog_reminders_ok);
-        espressoWaitClick_TextId(R.string.dialog_button_ok);
+        espressoClick_TextId(R.string.dialog_button_ok);
         deviceWaitForGone(uiByTextContainsId(R.string.dialog_reminders_ok));
 
 
@@ -163,28 +163,28 @@ public class NotificationsTest extends InstrTestBase {
     @Test
     public void showTapMultipleNotifications() {
 
+        // UiAutomator never finds GoogleGpsDialog on SDK < 25
+        if (skipOnSdkVersionsUpTo(24)) return;
+
         appStateSpy.makeProblem(TRACKING_OFF);
 
         notifications.showAskTracking();
         notifications.showNewOrder();
-        notifications.showAskSwitchToGps();
-//        notifications.showNewMessage();
+        notifications.showNewMessage();
         notifications.showAskReminders();
         notifications.showAskGps();
 
         uiCheckTapNotifAndDialog(ORDER_NEW.notifTitle, stringRes(R.string.activity_orders_all_title), false);
 
         realToggleGps(false);
-        // FIXME 0: GPS_OFF notification stays in notifications tray after successful click!
         uiCheckTapNotifAndDialog(GPS_OFF.notifTitle, getGoogleGpsCancelText(), true);
-        uiCheckTapNotifAndDialog(SWITCH_TO_GPS.notifTitle, getGoogleGpsCancelText(), true);
 
         realToggleGps(true);
         appStateSpy.makeProblem(TRACKING_OFF);
         uiCheckTapNotifAndDialog(TRACKING_OFF.notifTitle, stringRes(R.string.dialog_button_cancel), true);
 
         uiCheckTapNotifAndDialog(R.string.notif_reminders_title, stringRes(R.string.dialog_button_cancel), true);
-//        uiCheckTapNotifAndDialog(MESSAGE_NEW.notifTxt, stringRes(R.string.activity_messages_title), false);
+        uiCheckTapNotifAndDialog(MESSAGE_NEW.notifTxt, stringRes(R.string.activity_messages_title), false);
     }
 
 }

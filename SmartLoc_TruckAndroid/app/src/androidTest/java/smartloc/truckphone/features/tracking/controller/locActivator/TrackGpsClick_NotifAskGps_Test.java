@@ -10,7 +10,7 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.reset;
 
-public class LocActivator_NotifAskGps_Test extends InstrTestBase_Functional {
+public class TrackGpsClick_NotifAskGps_Test extends InstrTestBase_Functional {
 
 
     @Test

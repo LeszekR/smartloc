@@ -81,7 +81,7 @@
     <string name="button_main_messages_new">Wiadomości (NOWA)</string>
     <string name="button_main_driving_style">Mój styl jazdy</string>
     <string name="button_main_tracking_enable">Włącz zapis trasy GPS</string>
-    <string name="button_tracking_disable">Wyłącz zapis trasy GPS</string>
+    <string name="button_main_tracking_disable">Wyłącz zapis trasy GPS</string>
 
     <!--BASIC BUTTON ANSWERS-->
     <string name="button_yes">Tak</string>

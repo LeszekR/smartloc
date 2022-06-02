@@ -15,6 +15,7 @@ import static org.junit.Assert.assertNotNull;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyBoolean;
 import static org.mockito.ArgumentMatchers.anyInt;
+import static org.mockito.ArgumentMatchers.anyLong;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.ArgumentMatchers.isNull;
 import static org.mockito.ArgumentMatchers.nullable;
@@ -194,23 +195,24 @@ public class InstrTestBase_Functional extends InstrTestBase {
     }
 
     protected void startAppLoops(boolean startMainLoop, boolean startLocTracker) {
-        if (startMainLoop)
+        if (startMainLoop) {
             mainLoopSpy.startTaskLoop(null);
-        else {
+            reset(mainLoopSpy, mainLoopEngineSpy);
+        } else {
             mainLoopSpy.doNothingExceptInTasks();
-            doNothing().when(mainLoopEngineSpy).startLoop(any(), anyInt());
-            doNothing().when(mainLoopEngineSpy).startLoop(isNull(), anyInt());
+            doNothing().when(mainLoopEngineSpy).startLoop(any(), anyLong());
+            doNothing().when(mainLoopEngineSpy).startLoop(isNull(), anyLong());
         }
 
-        if (startLocTracker)
+        if (startLocTracker) {
             locTrackerSpy.startTaskLoop(null);
+            reset(locTrackerSpy, locationManagerSpy);
+        }
 
+        // wait for both loops to start before resetting the spies
         if (startMainLoop || startLocTracker) {
-            // wait for both loops to start before resetting the spies
             final int delayInstant = (int) config.DELAY_INSTANT_RUN_ONCE;
             justBlockAndWait(delayInstant * 2, delayInstant);
-
-            reset(mainLoopSpy, mainLoopEngineSpy, locTrackerSpy, locationManagerSpy);
         }
     }
 
@@ -222,7 +224,6 @@ public class InstrTestBase_Functional extends InstrTestBase {
     protected void clickNotifAskGps() {
         uiWaitClick_Notification(R.string.problem_gps_off_notif_text);
     }
-
 
     // GoogleGpsOn dialog
     protected void clickGoogleGpsOn_TurnGpsOn() {
@@ -239,6 +240,23 @@ public class InstrTestBase_Functional extends InstrTestBase {
                 GoogleGps_CLICKED);
         uiWaitClick_byTextsContained(true, true, getGoogleGpsCancelText());
         joinWaitingThread(waitingThread);
+    }
+
+    protected void clickButtonTrackingEnable_Now() {
+        uiWaitClick_textIdContains(R.string.button_main_tracking_enable);
+        uiWaitClick_textIdContains(R.string.dialog_tracking_start_button_start_now);
+    }
+
+    protected void clickButtonTrackingEnable_Later() {
+        uiWaitClick_textIdContains(R.string.button_main_tracking_enable);
+        setDialogStartTracking_delayedTime(1, 2, 3);
+        uiWaitClick_textIdContains(R.string.dialog_tracking_start_button_start_delayed);
+    }
+
+    protected void clickButtonTrackingStop_Disable() {
+        uiWaitClick_textIdContains(R.string.button_main_tracking_disable);
+        setDialogStartTracking_delayedTime(1, 2, 3);
+        uiWaitClick_textIdContains(R.string.dialog_tracking_stop_button_stop);
     }
 
 
@@ -323,7 +341,7 @@ public class InstrTestBase_Functional extends InstrTestBase {
     @Builder
     public static class AssertDialogs {
         @Builder.Default final Integer googleGpsOn_fromNotification_or_ServerCommand_ShownTimes = null;
-//        @Builder.Default final Integer googleGpsOn_TrackingOnButHasProblems_ShownTimes = null;
+        //        @Builder.Default final Integer googleGpsOn_TrackingOnButHasProblems_ShownTimes = null;
         @Builder.Default final Integer googleGpsOn_startTrackingNow_butHasOtherProblems_ShownTimes = null;
         @Builder.Default final Integer googleGpsOn_fixForLaterTrackingStart_ShownTimes = null;
         @Builder.Default final Integer locTrackerStart_ShownTimes = null;
@@ -498,8 +516,10 @@ public class InstrTestBase_Functional extends InstrTestBase {
 
         assertEquals(locStorage.getTrackingAutoActivateDate() > 0, assertFinalAppState.isSetAutoStartLocActivator);
 
-        assertEquals(assertFinalAppState.eventTrackingOn_ScheduledTimes.intValue(), nEventsScheduled(TRACKING_ON));
-        assertEquals(assertFinalAppState.eventTrackingOff_ScheduledTimes.intValue(), nEventsScheduled(TRACKING_OFF));
+        verify(eventReportSpy, times(assertFinalAppState.eventTrackingOn_ScheduledTimes))
+                .sendEventPosition(eq(TRACKING_ON));
+        verify(eventReportSpy, times(assertFinalAppState.eventTrackingOff_ScheduledTimes))
+                .sendEventPosition(eq(TRACKING_OFF));
     }
 
     protected enum EColorTrackingButton {GREEN, YELLOW, RED}
