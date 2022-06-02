@@ -17,7 +17,6 @@ import org.jetbrains.annotations.NotNull;
 import javax.inject.Singleton;
 
 import lombok.Setter;
-import smartloc.truckphone.R;
 import smartloc.truckphone.features.tracking.controller.LocActivator;
 import smartloc.truckphone.globals.components.activityComponents.BaseActivity;
 import smartloc.truckphone.globals.components.model.ProblemArr;
@@ -26,9 +25,6 @@ import smartloc.truckphone.main.controller.main.AppState;
 import smartloc.truckphone.main.controller.main.VisibilityChecker;
 import smartloc.truckphone.test_helpers.waiting_counters.WaitingLock;
 
-import static android.app.Activity.RESULT_CANCELED;
-import static android.app.Activity.RESULT_OK;
-import static smartloc.truckphone.globals.utils.UtilStatic.showToast;
 import static smartloc.truckphone.test_helpers.waiting_counters.EWaiter.GoogleGps_CLICKED;
 
 /**
@@ -134,10 +130,10 @@ public class GoogleGpsOnDialog {
      */
     public void onGpsRequestResult(@NotNull Context context, int resultCode) {
 
-        if (resultCode == RESULT_OK)
-            showToast(context, R.string.toast_gps_on);
-        else if (resultCode == RESULT_CANCELED)
-            showToast(context, R.string.toast_gps_refused);
+//        if (resultCode == RESULT_OK)
+//            showToast(context, R.string.toast_gps_on);
+//        else if (resultCode == RESULT_CANCELED)
+//            showToast(context, R.string.toast_gps_refused);
 
         final ProblemArr problems = appState.checkForTrackingNow();
 

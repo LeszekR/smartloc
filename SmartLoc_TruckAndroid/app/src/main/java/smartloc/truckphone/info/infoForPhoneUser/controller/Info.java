@@ -395,8 +395,8 @@ public class Info {
                 notifications.cancelAskGps();
                 notifications.showAskSwitchToGps();
             } else {
-                notifications.cancelAskSwitchToGps();
                 notifications.showAskGps();
+                notifications.cancelAskSwitchToGps();
             }
         }
 

@@ -3,8 +3,11 @@ package smartloc.truckphone.features.tracking.controller.locActivator;
 import org.junit.Test;
 
 import smartloc.truckphone.R;
+import smartloc.truckphone.globals.components.model.ProblemArr;
 import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestSuperclasses.InstrTestBase_Functional;
 
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.reset;
 
 public class LocActivator_NotifAskGps_Test extends InstrTestBase_Functional {
@@ -61,6 +64,7 @@ public class LocActivator_NotifAskGps_Test extends InstrTestBase_Functional {
         // WHEN
         // ...........................................................
         clickNotifAskGps();
+        uiWaitAssertAppVisible();
 
 
         // THEN
@@ -395,7 +399,7 @@ public class LocActivator_NotifAskGps_Test extends InstrTestBase_Functional {
      */
     // =============================================================================================
     @Test
-    public void n05_appVisible_gpsOff_trackingOn_locationAvailable() {
+    public void n05_appVisible_gpsOff_trackingOn_locationAvailable__when_GoogleGps_on() {
 
         with(
                 WithState.builder()
@@ -414,6 +418,7 @@ public class LocActivator_NotifAskGps_Test extends InstrTestBase_Functional {
         // ...........................................................
         clickNotifAskGps();
         clickGoogleGpsOn_TurnGpsOn();
+        uiWaitAssertAppVisible();
 
 
         // THEN
@@ -475,28 +480,20 @@ public class LocActivator_NotifAskGps_Test extends InstrTestBase_Functional {
     }
 
     @Test
-    public void n06_appVisible_gpsOff_trackingOn_locationUnavailable__when_GoogleGps_cancel() {
-
-        // UiAutomator never finds GoogleGpsDialog on SDK < 25
-        if (skipOnSdkVersionsUpTo(24)) return;
-
-        // Scenario:
-        // - app is visible
-        // - GPS is off
-        // - tracking is on
-        // - locating is not available due to denied loc permission (reasons other than GPS and tracking)
-        // - MainLoop having discovered GPS off has also shown GPS_OFF notification
-        // ==> now we click the GPS_OFF notification it and check what happens
+    public void n05_appVisible_gpsOff_trackingOn_locationAvailable__when_GoogleGps_cancel() {
 
         with(
                 WithState.builder()
                         .appVisible(true)
                         .gpsOn(false)
                         .trackingOn(true)
-                        .locAvailableOtherwise(false)
+                        .locAvailableOtherwise(true)
                         .isOrderUnderWay(false)
                         .build()
         );
+        notificationsSpy.showAskGps();
+        reset(notificationsSpy);
+        doReturn(false).when(appStateSpy).isNetLocatingAvailable(any(ProblemArr.class));
 
 
         // WHEN
@@ -648,6 +645,96 @@ public class LocActivator_NotifAskGps_Test extends InstrTestBase_Functional {
                         .isProblemsTrackingFixed(true)
                         .isSetAutoStartLocActivator(false)
                         .colorToggleTrackingButton(EColorTrackingButton.GREEN)
+                        .eventTrackingOn_ScheduledTimes(0)
+                        .eventTrackingOff_ScheduledTimes(0)
+                        .build()
+        );
+    }
+
+    @Test
+    public void n06_appVisible_gpsOff_trackingOn_locationUnavailable__when_GoogleGps_cancel() {
+
+        // UiAutomator never finds GoogleGpsDialog on SDK < 25
+        if (skipOnSdkVersionsUpTo(24)) return;
+
+        // Scenario:
+        // - app is visible
+        // - GPS is off
+        // - tracking is on
+        // - locating is not available due to denied loc permission (reasons other than GPS and tracking)
+        // - MainLoop having discovered GPS off has also shown GPS_OFF notification
+        // ==> now we click the GPS_OFF notification it and check what happens
+
+        with(
+                WithState.builder()
+                        .appVisible(true)
+                        .gpsOn(false)
+                        .trackingOn(true)
+                        .locAvailableOtherwise(false)
+                        .isOrderUnderWay(false)
+                        .build()
+        );
+
+
+        // WHEN
+        // ...........................................................
+        clickNotifAskGps();
+        clickGoogleGpsOn_Cancel();
+        uiWaitAssertAppVisible();
+
+
+        // THEN
+        // ...........................................................
+        assertUiCalls(
+                AssertNotifications.builder()
+                        .notifAskGps_ShownTimes(1)
+                        .notifSwitchToGps_ShownTimes(0)
+                        .notifAskTracking_ShownTimes(0)
+                        // ...........................
+                        .notifAskGps_CancelledTimes(0)
+                        .notifSwitchToGps_CancelledTimes(1)
+                        .notifAskTracking_CancelledTimes(1)
+                        .build(),
+                AssertDialogs.builder()
+                        .googleGpsOn_fromNotification_or_ServerCommand_ShownTimes(1)
+                        .googleGpsOn_startTrackingNow_butHasOtherProblems_ShownTimes(0)
+                        .googleGpsOn_fixForLaterTrackingStart_ShownTimes(0)
+                        .locTrackerStart_ShownTimes(0)
+                        .locTrackerStop_ShownTimes(0)
+                        .dialog_AskFixTrackingGeneral_ShownTimes(0)
+                        .dialog_AskFixTrackingDuringOrder_ShownTimes(0)
+                        .dialog_AskFixTrackingFixOtherProblems_ShownTimes(0)
+                        .dialog_AskFixTrackingLater_ShownTimes(0)
+                        .reminders_ShownTimes(0)
+                        .build()
+        );
+
+        assertBackendCalls(
+                AssertLocTracker.builder()
+                        .locTracker_StartedTimes(0)
+                        .locTracker_StoppedTimes(1)
+                        .build(),
+                AssertMainLoop.builder()
+                        .mainLoopTrackAutoActivation_EnabledTimes(0)
+                        .mainLoopTrackAutoActivation_DisabledTimes(0)
+                        .build(),
+                AssertLocActivator.builder()
+                        .hasSavedTrackingAutoActivation(false)
+                        .build(),
+                AssertSchedulerPositioned.builder()
+                        .eventReport_TRACKING_ON_ScheduledTimes(0)
+                        .eventReport_TRACKING_OFF_ScheduledTimes(0)
+                        .build()
+        );
+
+        assertFinalApplicationState(
+                AssertFinalAppState.builder()
+                        .isGpsOn(false)
+                        .isTrackingOn(true)
+                        .isLocTrackerRunning(false)
+                        .isProblemsTrackingFixed(false)
+                        .isSetAutoStartLocActivator(false)
+                        .colorToggleTrackingButton(EColorTrackingButton.YELLOW)
                         .eventTrackingOn_ScheduledTimes(0)
                         .eventTrackingOff_ScheduledTimes(0)
                         .build()
@@ -1573,21 +1660,593 @@ public class LocActivator_NotifAskGps_Test extends InstrTestBase_Functional {
         );
     }
 
-//    @Test
-//    @Ignore("implement part of planned tests here")
-//    public void n14_appNotVisible_gpsOff_trackingOn_locationUnavailable() {
-//        throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
-//    }
-//
-//    @Test
-//    @Ignore("implement part of planned tests here")
-//    public void n15_appNotVisible_gpsOff_trackingOff_locationAvailable() {
-//        throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
-//    }
-//
-//    @Test
-//    @Ignore("implement part of planned tests here")
-//    public void n16_appNotVisible_gpsOff_trackingOff_locationUnavailable() {
-//        throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
-//    }
+    @Test
+    public void n14_appNotVisible_gpsOff_trackingOn_locationUnavailable__when_GoogleGps_on() {
+
+        // UiAutomator never finds GoogleGpsDialog on SDK < 25
+        if (skipOnSdkVersionsUpTo(24)) return;
+
+        // Scenario:
+        // - tracking is on
+        // - but the user turned GPS off
+        // - locating is NOT available due to other problems too
+        // - order is under way
+        // ==> now we
+        // - click the GPS_OFF notification
+        // - turn GPS on
+        // and check what happens
+
+        with(
+                WithState.builder()
+                        .appVisible(false)
+                        .gpsOn(false)
+                        .trackingOn(true)
+                        .locAvailableOtherwise(false)
+                        .isOrderUnderWay(true)
+                        .build()
+        );
+        notificationsSpy.showAskGps();
+        reset(notificationsSpy, locTrackerSpy);
+
+
+        // WHEN
+        // ...........................................................
+        clickNotifAskGps();
+        clickGoogleGpsOn_TurnGpsOn();
+        uiWaitAssertAppVisible();
+
+
+        // THEN
+        // ...........................................................
+        assertUiCalls(
+                AssertNotifications.builder()
+                        .notifAskGps_ShownTimes(0)
+                        .notifSwitchToGps_ShownTimes(0)
+                        .notifAskTracking_ShownTimes(0)
+                        // ...........................
+                        .notifAskGps_CancelledTimes(1)
+                        .notifSwitchToGps_CancelledTimes(1)
+                        .notifAskTracking_CancelledTimes(1)
+                        .build(),
+                AssertDialogs.builder()
+                        .googleGpsOn_fromNotification_or_ServerCommand_ShownTimes(1)
+                        .googleGpsOn_startTrackingNow_butHasOtherProblems_ShownTimes(0)
+                        .googleGpsOn_fixForLaterTrackingStart_ShownTimes(0)
+                        .locTrackerStart_ShownTimes(0)
+                        .locTrackerStop_ShownTimes(0)
+                        .dialog_AskFixTrackingGeneral_ShownTimes(0)
+                        .dialog_AskFixTrackingDuringOrder_ShownTimes(0)
+                        .dialog_AskFixTrackingFixOtherProblems_ShownTimes(0)
+                        .dialog_AskFixTrackingLater_ShownTimes(0)
+                        .reminders_ShownTimes(0)
+                        .build()
+        );
+
+        // LocTracker will remain running - only on Network location in absence of GPS
+        // To see why: AppState.isLocatingAvailable()
+        assertBackendCalls(
+                AssertLocTracker.builder()
+                        .locTracker_StartedTimes(0)
+                        .locTracker_StoppedTimes(1)
+                        .build(),
+                AssertMainLoop.builder()
+                        .mainLoopTrackAutoActivation_EnabledTimes(0)
+                        .mainLoopTrackAutoActivation_DisabledTimes(0)
+                        .build(),
+                AssertLocActivator.builder()
+                        .hasSavedTrackingAutoActivation(false)
+                        .build(),
+                AssertSchedulerPositioned.builder()
+                        .eventReport_TRACKING_ON_ScheduledTimes(0)
+                        .eventReport_TRACKING_OFF_ScheduledTimes(0)
+                        .build()
+        );
+
+        //Tracking button YELLOW - since only net-location available now
+        assertFinalApplicationState(
+                AssertFinalAppState.builder()
+                        .isGpsOn(true)
+                        .isTrackingOn(true)
+                        .isLocTrackerRunning(false)
+                        .isProblemsTrackingFixed(false)
+                        .isSetAutoStartLocActivator(false)
+                        .colorToggleTrackingButton(EColorTrackingButton.GREEN)
+                        .eventTrackingOn_ScheduledTimes(0)
+                        .eventTrackingOff_ScheduledTimes(0)
+                        .build()
+        );
+    }
+
+    @Test
+    public void n14_appNotVisible_gpsOff_trackingOn_locationUnavailable__when_GoogleGps_cancel() {
+
+        // UiAutomator never finds GoogleGpsDialog on SDK < 25
+        if (skipOnSdkVersionsUpTo(24)) return;
+
+        // Scenario:
+        // - tracking is on
+        // - but the user turned GPS off
+        // - locating is NOT available due to other problems too
+        // - order is under way
+        // ==> now we
+        // - click the GPS_OFF notification
+        // - cancel GPS and leave it off
+        // and check what happens
+
+        with(
+                WithState.builder()
+                        .appVisible(false)
+                        .gpsOn(false)
+                        .trackingOn(true)
+                        .locAvailableOtherwise(false)
+                        .isOrderUnderWay(true)
+                        .build()
+        );
+        notificationsSpy.showAskGps();
+        reset(notificationsSpy, locTrackerSpy);
+
+
+        // WHEN
+        // ...........................................................
+        clickNotifAskGps();
+        clickGoogleGpsOn_Cancel();
+        uiWaitAssertAppVisible();
+
+
+        // THEN
+        // ...........................................................
+        assertUiCalls(
+                AssertNotifications.builder()
+                        .notifAskGps_ShownTimes(0)
+                        .notifSwitchToGps_ShownTimes(1)
+                        .notifAskTracking_ShownTimes(0)
+                        // ...........................
+                        .notifAskGps_CancelledTimes(1)
+                        .notifSwitchToGps_CancelledTimes(0)
+                        .notifAskTracking_CancelledTimes(1)
+                        .build(),
+                AssertDialogs.builder()
+                        .googleGpsOn_fromNotification_or_ServerCommand_ShownTimes(1)
+                        .googleGpsOn_startTrackingNow_butHasOtherProblems_ShownTimes(0)
+                        .googleGpsOn_fixForLaterTrackingStart_ShownTimes(0)
+                        .locTrackerStart_ShownTimes(0)
+                        .locTrackerStop_ShownTimes(0)
+                        .dialog_AskFixTrackingGeneral_ShownTimes(0)
+                        .dialog_AskFixTrackingDuringOrder_ShownTimes(0)
+                        .dialog_AskFixTrackingFixOtherProblems_ShownTimes(0)
+                        .dialog_AskFixTrackingLater_ShownTimes(0)
+                        .reminders_ShownTimes(0)
+                        .build()
+        );
+
+        // LocTracker will remain running - only on Network location in absence of GPS
+        // To see why: AppState.isLocatingAvailable()
+        assertBackendCalls(
+                AssertLocTracker.builder()
+                        .locTracker_StartedTimes(0)
+                        .locTracker_StoppedTimes(1)
+                        .build(),
+                AssertMainLoop.builder()
+                        .mainLoopTrackAutoActivation_EnabledTimes(0)
+                        .mainLoopTrackAutoActivation_DisabledTimes(0)
+                        .build(),
+                AssertLocActivator.builder()
+                        .hasSavedTrackingAutoActivation(false)
+                        .build(),
+                AssertSchedulerPositioned.builder()
+                        .eventReport_TRACKING_ON_ScheduledTimes(0)
+                        .eventReport_TRACKING_OFF_ScheduledTimes(0)
+                        .build()
+        );
+
+        //Tracking button YELLOW - since only net-location available now
+        assertFinalApplicationState(
+                AssertFinalAppState.builder()
+                        .isGpsOn(false)
+                        .isTrackingOn(true)
+                        .isLocTrackerRunning(false)
+                        .isProblemsTrackingFixed(false)
+                        .isSetAutoStartLocActivator(false)
+                        .colorToggleTrackingButton(EColorTrackingButton.YELLOW)
+                        .eventTrackingOn_ScheduledTimes(0)
+                        .eventTrackingOff_ScheduledTimes(0)
+                        .build()
+        );
+    }
+
+    @Test
+    public void n15_appNotVisible_gpsOff_trackingOff_locationAvailable__when_GoogleGps_on() {
+
+        // UiAutomator never finds GoogleGpsDialog on SDK < 25
+        if (skipOnSdkVersionsUpTo(24)) return;
+
+        // Scenario:
+        // - GPs is off
+        // - MainLoop has shown notification GPS_OFF
+        // - tracking was on but the user turned it off
+        // - locating is available NO other problems
+        // - no order is under way
+        // ==> now we
+        // - click the GPS_OFF notification
+        // - turn GPS on
+        // and check what happens
+
+        with(
+                WithState.builder()
+                        .appVisible(false)
+                        .gpsOn(false)
+                        .trackingOn(false)
+                        .locAvailableOtherwise(false)
+                        .isOrderUnderWay(false)
+                        .build()
+        );
+        notificationsSpy.showAskGps();
+        notificationsSpy.showAskTracking();
+        reset(notificationsSpy, locTrackerSpy);
+
+
+        // WHEN
+        // ...........................................................
+        clickNotifAskGps();
+        clickGoogleGpsOn_TurnGpsOn();
+        uiWaitAssertAppVisible();
+
+
+        // THEN
+        // ...........................................................
+        assertUiCalls(
+                AssertNotifications.builder()
+                        .notifAskGps_ShownTimes(0)
+                        .notifSwitchToGps_ShownTimes(0)
+                        .notifAskTracking_ShownTimes(1)
+                        // ...........................
+                        .notifAskGps_CancelledTimes(1)
+                        .notifSwitchToGps_CancelledTimes(1)
+                        .notifAskTracking_CancelledTimes(0)
+                        .build(),
+                AssertDialogs.builder()
+                        .googleGpsOn_fromNotification_or_ServerCommand_ShownTimes(1)
+                        .googleGpsOn_startTrackingNow_butHasOtherProblems_ShownTimes(0)
+                        .googleGpsOn_fixForLaterTrackingStart_ShownTimes(0)
+                        .locTrackerStart_ShownTimes(0)
+                        .locTrackerStop_ShownTimes(0)
+                        .dialog_AskFixTrackingGeneral_ShownTimes(0)
+                        .dialog_AskFixTrackingDuringOrder_ShownTimes(0)
+                        .dialog_AskFixTrackingFixOtherProblems_ShownTimes(0)
+                        .dialog_AskFixTrackingLater_ShownTimes(0)
+                        .reminders_ShownTimes(0)
+                        .build()
+        );
+
+        // LocTracker will remain running - only on Network location in absence of GPS
+        // To see why: AppState.isLocatingAvailable()
+        assertBackendCalls(
+                AssertLocTracker.builder()
+                        .locTracker_StartedTimes(0)
+                        .locTracker_StoppedTimes(1)
+                        .build(),
+                AssertMainLoop.builder()
+                        .mainLoopTrackAutoActivation_EnabledTimes(0)
+                        .mainLoopTrackAutoActivation_DisabledTimes(0)
+                        .build(),
+                AssertLocActivator.builder()
+                        .hasSavedTrackingAutoActivation(false)
+                        .build(),
+                AssertSchedulerPositioned.builder()
+                        .eventReport_TRACKING_ON_ScheduledTimes(0)
+                        .eventReport_TRACKING_OFF_ScheduledTimes(0)
+                        .build()
+        );
+
+        //Tracking button YELLOW - since only net-location available now
+        assertFinalApplicationState(
+                AssertFinalAppState.builder()
+                        .isGpsOn(true)
+                        .isTrackingOn(false)
+                        .isLocTrackerRunning(false)
+                        .isProblemsTrackingFixed(false)
+                        .isSetAutoStartLocActivator(false)
+                        .colorToggleTrackingButton(EColorTrackingButton.RED)
+                        .eventTrackingOn_ScheduledTimes(0)
+                        .eventTrackingOff_ScheduledTimes(0)
+                        .build()
+        );
+    }
+
+    @Test
+    public void n15_appNotVisible_gpsOff_trackingOff_locationAvailable__when_GoogleGps_cancel() {
+
+        // UiAutomator never finds GoogleGpsDialog on SDK < 25
+        if (skipOnSdkVersionsUpTo(24)) return;
+
+        // Scenario:
+        // - GPs is off
+        // - MainLoop has shown notification GPS_OFF
+        // - tracking was on but the user turned it off
+        // - locating is available NO other problems
+        // - no order is under way
+        // ==> now we
+        // - click the GPS_OFF notification
+        // - but cancel and leave GPS off
+        // and check what happens
+
+        with(
+                WithState.builder()
+                        .appVisible(false)
+                        .gpsOn(false)
+                        .trackingOn(false)
+                        .locAvailableOtherwise(false)
+                        .isOrderUnderWay(false)
+                        .build()
+        );
+        notificationsSpy.showAskGps();
+        notificationsSpy.showAskTracking();
+        reset(notificationsSpy, locTrackerSpy);
+
+
+        // WHEN
+        // ...........................................................
+        clickNotifAskGps();
+        clickGoogleGpsOn_Cancel();
+        uiWaitAssertAppVisible();
+
+
+        // THEN
+        // ...........................................................
+        assertUiCalls(
+                AssertNotifications.builder()
+                        .notifAskGps_ShownTimes(1)
+                        .notifSwitchToGps_ShownTimes(0)
+                        .notifAskTracking_ShownTimes(1)
+                        // ...........................
+                        .notifAskGps_CancelledTimes(0)
+                        .notifSwitchToGps_CancelledTimes(1)
+                        .notifAskTracking_CancelledTimes(0)
+                        .build(),
+                AssertDialogs.builder()
+                        .googleGpsOn_fromNotification_or_ServerCommand_ShownTimes(1)
+                        .googleGpsOn_startTrackingNow_butHasOtherProblems_ShownTimes(0)
+                        .googleGpsOn_fixForLaterTrackingStart_ShownTimes(0)
+                        .locTrackerStart_ShownTimes(0)
+                        .locTrackerStop_ShownTimes(0)
+                        .dialog_AskFixTrackingGeneral_ShownTimes(0)
+                        .dialog_AskFixTrackingDuringOrder_ShownTimes(0)
+                        .dialog_AskFixTrackingFixOtherProblems_ShownTimes(0)
+                        .dialog_AskFixTrackingLater_ShownTimes(0)
+                        .reminders_ShownTimes(0)
+                        .build()
+        );
+
+        // LocTracker will remain running - only on Network location in absence of GPS
+        // To see why: AppState.isLocatingAvailable()
+        assertBackendCalls(
+                AssertLocTracker.builder()
+                        .locTracker_StartedTimes(0)
+                        .locTracker_StoppedTimes(1)
+                        .build(),
+                AssertMainLoop.builder()
+                        .mainLoopTrackAutoActivation_EnabledTimes(0)
+                        .mainLoopTrackAutoActivation_DisabledTimes(0)
+                        .build(),
+                AssertLocActivator.builder()
+                        .hasSavedTrackingAutoActivation(false)
+                        .build(),
+                AssertSchedulerPositioned.builder()
+                        .eventReport_TRACKING_ON_ScheduledTimes(0)
+                        .eventReport_TRACKING_OFF_ScheduledTimes(0)
+                        .build()
+        );
+
+        //Tracking button YELLOW - since only net-location available now
+        assertFinalApplicationState(
+                AssertFinalAppState.builder()
+                        .isGpsOn(false)
+                        .isTrackingOn(false)
+                        .isLocTrackerRunning(false)
+                        .isProblemsTrackingFixed(false)
+                        .isSetAutoStartLocActivator(false)
+                        .colorToggleTrackingButton(EColorTrackingButton.RED)
+                        .eventTrackingOn_ScheduledTimes(0)
+                        .eventTrackingOff_ScheduledTimes(0)
+                        .build()
+        );
+    }
+
+    @Test
+    public void n16_appNotVisible_gpsOff_trackingOff_locationUnavailable__when_GoogleGps_on() {
+
+        // UiAutomator never finds GoogleGpsDialog on SDK < 25
+        if (skipOnSdkVersionsUpTo(24)) return;
+
+        // Scenario:
+        // - GPs is off
+        // - MainLoop has shown notification GPS_OFF
+        // - tracking was on but the user turned it off
+        // - locating is NOT available due to other problems
+        // - no order is under way
+        // ==> now we
+        // - click the GPS_OFF notification
+        // - turn GPS on
+        // and check what happens
+
+        with(
+                WithState.builder()
+                        .appVisible(false)
+                        .gpsOn(false)
+                        .trackingOn(false)
+                        .locAvailableOtherwise(false)
+                        .isOrderUnderWay(false)
+                        .build()
+        );
+        notificationsSpy.showAskGps();
+        notificationsSpy.showAskTracking();
+        reset(notificationsSpy, locTrackerSpy);
+
+
+        // WHEN
+        // ...........................................................
+        clickNotifAskGps();
+        clickGoogleGpsOn_TurnGpsOn();
+        uiWaitAssertAppVisible();
+
+
+        // THEN
+        // ...........................................................
+        assertUiCalls(
+                AssertNotifications.builder()
+                        .notifAskGps_ShownTimes(0)
+                        .notifSwitchToGps_ShownTimes(0)
+                        .notifAskTracking_ShownTimes(1)
+                        // ...........................
+                        .notifAskGps_CancelledTimes(1)
+                        .notifSwitchToGps_CancelledTimes(1)
+                        .notifAskTracking_CancelledTimes(0)
+                        .build(),
+                AssertDialogs.builder()
+                        .googleGpsOn_fromNotification_or_ServerCommand_ShownTimes(1)
+                        .googleGpsOn_startTrackingNow_butHasOtherProblems_ShownTimes(0)
+                        .googleGpsOn_fixForLaterTrackingStart_ShownTimes(0)
+                        .locTrackerStart_ShownTimes(0)
+                        .locTrackerStop_ShownTimes(0)
+                        .dialog_AskFixTrackingGeneral_ShownTimes(0)
+                        .dialog_AskFixTrackingDuringOrder_ShownTimes(0)
+                        .dialog_AskFixTrackingFixOtherProblems_ShownTimes(0)
+                        .dialog_AskFixTrackingLater_ShownTimes(0)
+                        .reminders_ShownTimes(0)
+                        .build()
+        );
+
+        // LocTracker will remain running - only on Network location in absence of GPS
+        // To see why: AppState.isLocatingAvailable()
+        assertBackendCalls(
+                AssertLocTracker.builder()
+                        .locTracker_StartedTimes(0)
+                        .locTracker_StoppedTimes(1)
+                        .build(),
+                AssertMainLoop.builder()
+                        .mainLoopTrackAutoActivation_EnabledTimes(0)
+                        .mainLoopTrackAutoActivation_DisabledTimes(0)
+                        .build(),
+                AssertLocActivator.builder()
+                        .hasSavedTrackingAutoActivation(false)
+                        .build(),
+                AssertSchedulerPositioned.builder()
+                        .eventReport_TRACKING_ON_ScheduledTimes(0)
+                        .eventReport_TRACKING_OFF_ScheduledTimes(0)
+                        .build()
+        );
+
+        //Tracking button YELLOW - since only net-location available now
+        assertFinalApplicationState(
+                AssertFinalAppState.builder()
+                        .isGpsOn(true)
+                        .isTrackingOn(false)
+                        .isLocTrackerRunning(false)
+                        .isProblemsTrackingFixed(false)
+                        .isSetAutoStartLocActivator(false)
+                        .colorToggleTrackingButton(EColorTrackingButton.RED)
+                        .eventTrackingOn_ScheduledTimes(0)
+                        .eventTrackingOff_ScheduledTimes(0)
+                        .build()
+        );
+    }
+
+    @Test
+    public void n16_appNotVisible_gpsOff_trackingOff_locationUnavailable__when_GoogleGps_cancel() {
+
+        // UiAutomator never finds GoogleGpsDialog on SDK < 25
+        if (skipOnSdkVersionsUpTo(24)) return;
+
+        // Scenario:
+        // - GPs is off
+        // - MainLoop has shown notification GPS_OFF
+        // - tracking was on but the user turned it off
+        // - locating is NOT available due to other problems
+        // - no order is under way
+        // ==> now we
+        // - click the GPS_OFF notification
+        // - cancel and leave GPS off
+        // and check what happens
+
+        with(
+                WithState.builder()
+                        .appVisible(false)
+                        .gpsOn(false)
+                        .trackingOn(false)
+                        .locAvailableOtherwise(false)
+                        .isOrderUnderWay(false)
+                        .build()
+        );
+        notificationsSpy.showAskGps();
+        notificationsSpy.showAskTracking();
+        reset(notificationsSpy, locTrackerSpy);
+
+
+        // WHEN
+        // ...........................................................
+        clickNotifAskGps();
+        clickGoogleGpsOn_Cancel();
+        uiWaitAssertAppVisible();
+
+
+        // THEN
+        // ...........................................................
+        assertUiCalls(
+                AssertNotifications.builder()
+                        .notifAskGps_ShownTimes(1)
+                        .notifSwitchToGps_ShownTimes(0)
+                        .notifAskTracking_ShownTimes(1)
+                        // ...........................
+                        .notifAskGps_CancelledTimes(0)
+                        .notifSwitchToGps_CancelledTimes(1)
+                        .notifAskTracking_CancelledTimes(0)
+                        .build(),
+                AssertDialogs.builder()
+                        .googleGpsOn_fromNotification_or_ServerCommand_ShownTimes(1)
+                        .googleGpsOn_startTrackingNow_butHasOtherProblems_ShownTimes(0)
+                        .googleGpsOn_fixForLaterTrackingStart_ShownTimes(0)
+                        .locTrackerStart_ShownTimes(0)
+                        .locTrackerStop_ShownTimes(0)
+                        .dialog_AskFixTrackingGeneral_ShownTimes(0)
+                        .dialog_AskFixTrackingDuringOrder_ShownTimes(0)
+                        .dialog_AskFixTrackingFixOtherProblems_ShownTimes(0)
+                        .dialog_AskFixTrackingLater_ShownTimes(0)
+                        .reminders_ShownTimes(0)
+                        .build()
+        );
+
+        // LocTracker will remain running - only on Network location in absence of GPS
+        // To see why: AppState.isLocatingAvailable()
+        assertBackendCalls(
+                AssertLocTracker.builder()
+                        .locTracker_StartedTimes(0)
+                        .locTracker_StoppedTimes(1)
+                        .build(),
+                AssertMainLoop.builder()
+                        .mainLoopTrackAutoActivation_EnabledTimes(0)
+                        .mainLoopTrackAutoActivation_DisabledTimes(0)
+                        .build(),
+                AssertLocActivator.builder()
+                        .hasSavedTrackingAutoActivation(false)
+                        .build(),
+                AssertSchedulerPositioned.builder()
+                        .eventReport_TRACKING_ON_ScheduledTimes(0)
+                        .eventReport_TRACKING_OFF_ScheduledTimes(0)
+                        .build()
+        );
+
+        //Tracking button YELLOW - since only net-location available now
+        assertFinalApplicationState(
+                AssertFinalAppState.builder()
+                        .isGpsOn(false)
+                        .isTrackingOn(false)
+                        .isLocTrackerRunning(false)
+                        .isProblemsTrackingFixed(false)
+                        .isSetAutoStartLocActivator(false)
+                        .colorToggleTrackingButton(EColorTrackingButton.RED)
+                        .eventTrackingOn_ScheduledTimes(0)
+                        .eventTrackingOff_ScheduledTimes(0)
+                        .build()
+        );
+    }
 }
