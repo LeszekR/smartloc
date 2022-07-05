@@ -1,5 +1,7 @@
 package smartloc.truckphone.features.tracking.controller.locTracker;
 
+import android.location.Location;
+
 import org.junit.Test;
 
 import smartloc.truckphone.features.tracking.model.Position;
@@ -46,7 +48,7 @@ public class LocTracker_StartStopSpeed_Test extends InstrTestBase_LocTracker {
 
         locReceiverGpsSpy.startTracking(intervalSavePosSlow);
         justBlockAndWait((int) (intervalSavePosSlow * 3.5), waitInterval);
-        verify(locReceiverGpsSpy, times(3)).onLocationChanged(any());
+        verify(locReceiverGpsSpy, times(3)).onLocationChanged(any(Location.class));
     }
 
 

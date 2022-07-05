@@ -9,6 +9,7 @@ build types and product flavors, and override settings in the main/ app manifest
 top-level build.gradle file.
  */
 apply plugin: 'com.android.application'
+apply plugin: 'kotlin-android'
 
 // ==================================================================================================
 int MILLIS_IN_MINUTE = 1000 * 60
@@ -16,6 +17,7 @@ int minutesSinceEpoch = System.currentTimeMillis() / MILLIS_IN_MINUTE
 
 android {
     compileSdkVersion rootProject.ext.compileSdkVersion
+//    buildToolsVersion rootProject.ext.buildToolsVersion
 
     defaultConfig {
         applicationId "smartloc.truckphone"
@@ -30,9 +32,11 @@ android {
         // app alarms and preserve system power, but the system will retain the previous API
         // behavior for your app if your target API level is lower than "19".
         // https://developer.android.com/guide/practices/compatibility#java
-        targetSdkVersion 28
+        targetSdkVersion 32
 //        targetSdkVersion rootProject.ext.targetSdkVersion
         versionName rootProject.ext.versionName
+
+        multiDexEnabled true
 
         vectorDrawables.useSupportLibrary = true
 
@@ -187,9 +191,6 @@ android {
     }
 
     // finish lint regardless of errors
-    lintOptions {
-        abortOnError false
-    }
     // Make sure to add language apks configuration manually as there is bug with 3.2.0-alpha14
     // and 3.2.0-alpha15 versions, none of them generates language configuration apks.
     // Open app/build.gradle and add the following inside the android {} block:
@@ -198,6 +199,9 @@ android {
         language {
             enableSplit = true
         }
+    }
+    lint {
+        abortOnError false
     }
 //    splits {
 //        // When using splits in tools 21 and above, resConfigs should not contain any densities.
@@ -252,7 +256,6 @@ android {
 //            }
 //        }
 //   }
-//    buildToolsVersion '28.0.3'
 }
 
 // ==================================================================================================
@@ -276,6 +279,9 @@ android {
 
 // ==================================================================================================
 dependencies {
+    // KOTLIN
+    implementation "androidx.multidex:multidex:2.0.1"
+
 //    implementation fileTree(include: ['*.jar'], dir: 'libs')
 //    implementation 'com.android.support:appcompat-v7:28.0.0'
 //    implementation 'com.android.support:support-v4:28.0.0'
@@ -301,7 +307,7 @@ dependencies {
     implementation 'androidx.appcompat:appcompat:1.1.0'
     implementation 'androidx.constraintlayout:constraintlayout:1.1.3'
     implementation 'androidx.localbroadcastmanager:localbroadcastmanager:1.0.0'
-    implementation 'org.jetbrains:annotations-java5:18.0.0'
+//    implementation 'org.jetbrains:annotations-java5:18.0.0'
 
     // https://github.com/android/testing-samples/tree/master/ui/espresso/IdlingResourceSample
     //This dependency and its implementation are added to the app under test but are not needed in
@@ -475,6 +481,9 @@ dependencies {
 //    androidTestImplementation "com.android.support.test.uiautomator:uiautomator-v18:${rootProject.ext.uiAutomatorV18Version}"
 
     androidTestUtil 'androidx.test:orchestrator:1.3.0'
+    implementation "androidx.core:core-ktx:+"
+    implementation "androidx.lifecycle:lifecycle-viewmodel-ktx:2.2.0"
+    implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk7:$kotlin_version"
 }
 
 IDevice.metaClass.setZeroScale {
@@ -483,6 +492,9 @@ IDevice.metaClass.setZeroScale {
 
 // ==================================================================================================
 apply plugin: 'com.google.gms.google-services'
+repositories {
+    mavenCentral()
+}
 
 
 //// ==================================================================================================

@@ -13,6 +13,8 @@ import org.jetbrains.annotations.Nullable;
 import javax.inject.Inject;
 
 import androidx.core.content.ContextCompat;
+import androidx.lifecycle.ViewModel;
+import androidx.lifecycle.ViewModelProvider;
 import smartloc.truckphone.R;
 import smartloc.truckphone.features.drivingStyle.view.ActvDrivingStyle;
 import smartloc.truckphone.features.messages.controller.MessageUIUtility;
@@ -60,6 +62,9 @@ public class ActvMain extends BaseActivity {
     protected void onCreate(Bundle savedInstanceState) {
         ((Main) getApplicationContext()).appGraph.inject(this);
         super.onCreate(savedInstanceState);
+
+        ViewModel viewModel = new ViewModelProvider(this).get(ActvMainViewModel.class);
+
         addDebugButton();
     }
 
