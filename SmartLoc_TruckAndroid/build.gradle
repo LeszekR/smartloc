@@ -10,8 +10,8 @@
 buildscript {
 
     // Kotlin - this var must be declared before dependencies, so it is placed out of ext block
-    ext.kotlin_version = '1.4.10'
-//    ext.kotlin_version = '1.6.0'
+//    ext.kotlin_version = '1.4.10'
+    ext.kotlin_version = '1.6.0'
 
     /**
      * The repositories block configures the repositories Gradle uses to

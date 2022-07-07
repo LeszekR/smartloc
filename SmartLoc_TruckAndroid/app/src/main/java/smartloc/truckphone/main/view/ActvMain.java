@@ -13,7 +13,6 @@ import org.jetbrains.annotations.Nullable;
 import javax.inject.Inject;
 
 import androidx.core.content.ContextCompat;
-import androidx.lifecycle.ViewModel;
 import androidx.lifecycle.ViewModelProvider;
 import smartloc.truckphone.R;
 import smartloc.truckphone.features.drivingStyle.view.ActvDrivingStyle;
@@ -24,6 +23,7 @@ import smartloc.truckphone.features.orders.view.ActvOrdersAll;
 import smartloc.truckphone.features.tracking.controller.LocActivator;
 import smartloc.truckphone.globals.components.activityComponents.BaseActivity;
 import smartloc.truckphone.globals.utils.Util;
+import smartloc.truckphone.info.infoForPhoneUser.controller.Info;
 import smartloc.truckphone.info.infoForPhoneUser.model.EServerStatus;
 import smartloc.truckphone.main.controller.language.LanguageCodes;
 import smartloc.truckphone.main.controller.main.AppState;
@@ -47,13 +47,12 @@ public class ActvMain extends BaseActivity {
     }
 
     @Inject protected AppState appState;
+    @Inject protected Info info;
     @Inject protected MainLoop mainLoop;
     @Inject protected LocActivator locActivator;
     @Inject protected MessageUIUtility messageUIUtility;
     @Inject protected Util util;
     @Inject protected DebugSettings debugSettings;
-
-    private Intent intent;
 
 
     // ACTIVITY LIFE CYCLE
@@ -63,7 +62,17 @@ public class ActvMain extends BaseActivity {
         ((Main) getApplicationContext()).appGraph.inject(this);
         super.onCreate(savedInstanceState);
 
-        ViewModel viewModel = new ViewModelProvider(this).get(ActvMainViewModel.class);
+        ActvMainViewModel viewModel = new ViewModelProvider(this).get(ActvMainViewModel.class);
+        info.setActvMainViewModel(viewModel);
+
+        viewModel.getButtonTrackingLiveData().observe(
+                this,
+                dataButtonTracking -> setButtonTextAndColor(
+                        findViewById(R.id.button_tracking),
+                        dataButtonTracking.getTextId(),
+                        dataButtonTracking.getColorId()
+                )
+        );
 
         addDebugButton();
     }
@@ -71,7 +80,7 @@ public class ActvMain extends BaseActivity {
     @Override
     public void onResume() {
         super.onResume();
-        updateButtonTracking();
+        info.updateButtonTracking();
         updateButtonServer();
         // TODO 1: uncomment when appState hasNewMessage() and hasNewOrder() are implemented
 //        updateButtonMessages();
@@ -135,27 +144,9 @@ public class ActvMain extends BaseActivity {
 
     // PUBLIC
     //==============================================================================================
-    public void updateButtonTracking() {
-        final Button trackingButton = findViewById(R.id.button_tracking);
-
-        if (!appState.isTrackingOn())
-            setButtonTextAndColor(trackingButton,
-                    R.string.button_main_tracking_enable,
-                    R.color.background_button_main_alarm);
-
-        else if (!appState.isGpsOn() && appState.isNetAvailable())
-            setButtonTextAndColor(trackingButton,
-                    R.string.button_main_tracking_disable,
-                    R.color.background_button_main_warning);
-
-        else
-            setButtonTextAndColor(trackingButton,
-                    R.string.button_main_tracking_disable,
-                    R.color.background_button_main_ok);
-    }
-
+    // TODO 1: refactor to LiveData - updateButtonMessages
+    // TODO 1: TEST updateButtonMessages()
     public void updateButtonMessages() {
-        // TODO 1: TEST updateButtonMessages()
         final Button messagesButton = findViewById(R.id.button_messages_main);
 
         if (appState.hasNewMsg())
@@ -168,8 +159,9 @@ public class ActvMain extends BaseActivity {
                     R.color.background_button_main_ok);
     }
 
+    // TODO 1: refactor to LiveData - updateButtonOrdersAll
+    // TODO 1: TEST updateButtonOrdersAll()
     public void updateButtonOrdersAll() {
-        // TODO 1: TEST updateButtonOrdersAll()
         final Button ordersButton = findViewById(R.id.button_all_orders);
 
         if (appState.hasNewMsg())
@@ -182,6 +174,7 @@ public class ActvMain extends BaseActivity {
                     R.color.background_button_main_ok);
     }
 
+    // TODO 1: refactor to LiveData - updateButtonServer
     // TODO 1: TEST updateButtonServer()
     public void updateButtonServer() {
         final ImageButton serverButton = findViewById(R.id.but_server);
@@ -211,13 +204,13 @@ public class ActvMain extends BaseActivity {
         setButtonColor(button, colorId);
     }
 
-    private void setButtonColor(@NotNull Button button, @Nullable Integer colorId) {
+    private void setButtonColor(@NotNull Button button, @NotNull Integer colorId) {
         button.getBackground().setColorFilter(
                 ContextCompat.getColor(main, colorId),
                 PorterDuff.Mode.MULTIPLY);
     }
 
-    private void setButtonTextAndColor(@NotNull Button button, int stringId, @Nullable Integer colorId) {
+    private void setButtonTextAndColor(@NotNull Button button, int stringId, @NotNull Integer colorId) {
         button.setText(stringId);
         setButtonColor(button, colorId);
     }
@@ -257,12 +250,9 @@ public class ActvMain extends BaseActivity {
 
         Button button = findViewById(R.id.button_exit);
         button.setOnLongClickListener(
-                new View.OnLongClickListener() {
-                    @Override
-                    public boolean onLongClick(View view) {
-                        startActivity(new Intent(activity, ActvDebug.class));
-                        return false;
-                    }
+                view -> {
+                    startActivity(new Intent(activity, ActvDebug.class));
+                    return false;
                 }
         );
     }

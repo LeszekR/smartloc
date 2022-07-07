@@ -1,31 +1,35 @@
 package smartloc.truckphone.main.view
 
+import android.provider.ContactsContract
+import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
-import dagger.internal.DoubleCheck.lazy
+import lombok.Getter
+import org.jetbrains.annotations.NotNull
+import smartloc.truckphone.R
 import smartloc.truckphone.main.controller.main.AppState
+import javax.inject.Inject
+import javax.inject.Singleton
 
+class ActvMainViewModel() : ViewModel() {
 
-class ActvMainViewModel(val appState: AppState) : ViewModel() {
+    // TU PRZERWAŁEM
+    // https://kotlinlang.org/docs/basic-types.html#operations
 
-    enum class EButtonTrackingState {
-        BUT_TRACKING_OFF,
-        BUT_TRACKING_ON_GPS_OFF,
-        BUT_TRACKING_ON_GPS_ON
-    }
-
-    private val buttonTrackingLiveData: MutableLiveData<EButtonTrackingState> by lazy {
-        MutableLiveData<eButtonTrackingState>().also {
-            setTrackingButtonState()
+    private val buttonTrackingLiveData: MutableLiveData<DataButtonTracking> by lazy {
+        MutableLiveData<DataButtonTracking>().also {
+            it.value = DataButtonTracking(
+                R.string.button_main_tracking_disable,
+                R.color.background_button_main_ok
+            )
         }
     }
 
-    private fun setTrackingButtonState(): EButtonTrackingState {
-        return if (!appState.isTrackingOn)
-            EButtonTrackingState.BUT_TRACKING_OFF
-        else if (!appState.isGpsOn && appState.isNetAvailable)
-            EButtonTrackingState.BUT_TRACKING_ON_GPS_OFF
-        else
-            EButtonTrackingState.BUT_TRACKING_ON_GPS_ON
+    fun getButtonTrackingLiveData(): LiveData<DataButtonTracking> {
+        return buttonTrackingLiveData;
+    }
+
+    fun updateButtonTracking(@NotNull dataButtonTracking: DataButtonTracking) {
+        buttonTrackingLiveData.postValue(dataButtonTracking)
     }
 }

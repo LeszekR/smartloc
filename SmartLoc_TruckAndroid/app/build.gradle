@@ -368,7 +368,7 @@ dependencies {
 
 
     // ..LOMBOK.....................................................................................
-    def lombok_version = '1.18.16'
+    def lombok_version = '1.18.24'
     //noinspection AnnotationProcessorOnCompilePath
     compileOnly "org.projectlombok:lombok:$lombok_version"
     annotationProcessor "org.projectlombok:lombok:$lombok_version"

@@ -6,6 +6,7 @@ import org.jetbrains.annotations.Nullable;
 import javax.inject.Singleton;
 
 import lombok.Setter;
+import smartloc.truckphone.R;
 import smartloc.truckphone.exceptions.EProdException;
 import smartloc.truckphone.exceptions.MException;
 import smartloc.truckphone.globals.components.model.ProblemArr;
@@ -18,6 +19,8 @@ import smartloc.truckphone.info.infoForPhoneUser.view.sounds.Sound;
 import smartloc.truckphone.main.controller.main.AppState;
 import smartloc.truckphone.main.controller.main.mainLoop.MainLoop;
 import smartloc.truckphone.main.view.ActvMain;
+import smartloc.truckphone.main.view.ActvMainViewModel;
+import smartloc.truckphone.main.view.DataButtonTracking;
 
 import static smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTracking.DIALOG_IF_HAS_PROBLEMS_EXCEPT_TRACKING_OFF;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTracking.DIALOG_NEVER;
@@ -27,6 +30,7 @@ public class Info {
 
     private final String TAG = getClass().getSimpleName() + "@" + this.hashCode();
 
+    @Setter private ActvMainViewModel actvMainViewModel = null;
     private final AppState appState;
     private final Dialogs dialogs;
     private final GoogleGpsOnDialog googleGpsOnDialog;
@@ -492,8 +496,28 @@ public class Info {
     }
 
     public void updateButtonTracking() {
-        if (appState.isMainActvVisible())
-            ((ActvMain) appState.getCurrActivity()).updateButtonTracking();
+        if (actvMainViewModel == null)
+            return;
+
+        DataButtonTracking dataButtonTracking;
+
+        if (!appState.isTrackingOn())
+            dataButtonTracking = new DataButtonTracking(
+                    R.string.button_main_tracking_enable,
+                    R.color.background_button_main_alarm
+            );
+        else if (!appState.isGpsOn() && appState.isNetAvailable())
+            dataButtonTracking = new DataButtonTracking(
+                    R.string.button_main_tracking_disable,
+                    R.color.background_button_main_warning
+            );
+        else
+            dataButtonTracking = new DataButtonTracking(
+                    R.string.button_main_tracking_disable,
+                    R.color.background_button_main_ok
+            );
+
+        actvMainViewModel.updateButtonTracking(dataButtonTracking);
     }
 
 

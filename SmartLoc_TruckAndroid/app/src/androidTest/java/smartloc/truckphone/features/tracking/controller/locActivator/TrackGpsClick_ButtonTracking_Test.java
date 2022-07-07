@@ -7,7 +7,6 @@ import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTest
 public class TrackGpsClick_ButtonTracking_Test extends InstrTestBase_Functional {
 
 
-
     /**
      * APP VISIBLE - GPS ON
      */

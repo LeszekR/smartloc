@@ -28,6 +28,7 @@ import smartloc.truckphone.main.controller.main.mainLoop.EMainTask;
 import smartloc.truckphone.main.controller.main.mainLoop.MainLoopEngine;
 import smartloc.truckphone.main.model.MainStorage;
 import smartloc.truckphone.main.model.ReqsStorage;
+import smartloc.truckphone.main.view.ActvMainViewModel;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.Sender;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerPositionedWaitingRoom;
 import smartloc.truckphone.toolsForUnitTests.unitTestImplementations.unitTestOverrideClasses.UnitTestDialogs;
@@ -50,6 +51,8 @@ import static smartloc.truckphone.toolsForUnitTests.unitTestUtils.UnitTestUtils.
 public class MainLoop_remindersTask_Test {
 
     private final String TAG = getClass().getSimpleName() + "@" + this.hashCode();
+
+    private ActvMainViewModel actvMainViewModel;
 
     private Main main;
     private Config config;
