@@ -24,7 +24,6 @@ import smartloc.truckphone.features.tracking.controller.LocActivator;
 import smartloc.truckphone.globals.components.activityComponents.BaseActivity;
 import smartloc.truckphone.globals.utils.Util;
 import smartloc.truckphone.info.infoForPhoneUser.controller.Info;
-import smartloc.truckphone.info.infoForPhoneUser.model.EServerStatus;
 import smartloc.truckphone.main.controller.language.LanguageCodes;
 import smartloc.truckphone.main.controller.main.AppState;
 import smartloc.truckphone.main.controller.main.Main;
@@ -73,6 +72,14 @@ public class ActvMain extends BaseActivity {
                         dataButtonTracking.getColorId()
                 )
         );
+        viewModel.getButtonServerLiveData().observe(
+                this,
+                dataButtonServer -> setButtonIconAndColor(
+                        findViewById(R.id.but_server),
+                        dataButtonServer.getIconId(),
+                        dataButtonServer.getColorId()
+                )
+        );
 
         addDebugButton();
     }
@@ -80,8 +87,12 @@ public class ActvMain extends BaseActivity {
     @Override
     public void onResume() {
         super.onResume();
+
+        // Those must be checked here since they depend on settings which can be changed by the user
+        // or else out of the app - hence ViewModel.LiveDatas can hold stale data at the moment
         info.updateButtonTracking();
-        updateButtonServer();
+        info.updateButtonServer();
+
         // TODO 1: uncomment when appState hasNewMessage() and hasNewOrder() are implemented
 //        updateButtonMessages();
 //        updateButtonOrdersAll();
@@ -172,31 +183,6 @@ public class ActvMain extends BaseActivity {
             setButtonTextAndColor(ordersButton,
                     R.string.button_main_all_orders,
                     R.color.background_button_main_ok);
-    }
-
-    // TODO 1: refactor to LiveData - updateButtonServer
-    // TODO 1: TEST updateButtonServer()
-    public void updateButtonServer() {
-        final ImageButton serverButton = findViewById(R.id.but_server);
-
-        EServerStatus serverStatus = appState.getServerStatus();
-
-        switch (serverStatus) {
-            case HTTP_OK:
-                setButtonIconAndColor(serverButton,
-                        R.drawable.icons8_online_48,
-                        R.color.background_button_main_ok);
-                break;
-            case SMS_OK:
-                setButtonIconAndColor(serverButton,
-                        R.drawable.icons8_online_48,
-                        R.color.background_button_main_warning);
-                break;
-            case OUT:
-                setButtonIconAndColor(serverButton,
-                        R.drawable.icons8_offline_48,
-                        R.color.background_button_main_alarm);
-        }
     }
 
     private void setButtonIconAndColor(@NotNull ImageButton button, int iconId, @Nullable Integer colorId) {

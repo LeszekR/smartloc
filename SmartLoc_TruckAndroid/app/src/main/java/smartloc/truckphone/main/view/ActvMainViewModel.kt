@@ -32,4 +32,22 @@ class ActvMainViewModel() : ViewModel() {
     fun updateButtonTracking(@NotNull dataButtonTracking: DataButtonTracking) {
         buttonTrackingLiveData.postValue(dataButtonTracking)
     }
+
+
+    private val buttonServerLiveData: MutableLiveData<DataButtonServer> by lazy {
+        MutableLiveData<DataButtonServer>().also {
+            it.value = DataButtonServer(
+                R.drawable.icons8_offline_48,
+                R.color.background_button_main_alarm
+            )
+        }
+    }
+
+    fun getButtonServerLiveData(): LiveData<DataButtonServer> {
+        return buttonServerLiveData;
+    }
+
+    fun updateButtonServer(@NotNull dataButtonServer: DataButtonServer) {
+        buttonServerLiveData.postValue(dataButtonServer)
+    }
 }

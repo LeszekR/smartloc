@@ -12,6 +12,7 @@ import smartloc.truckphone.exceptions.MException;
 import smartloc.truckphone.globals.components.model.ProblemArr;
 import smartloc.truckphone.globals.utils.Util;
 import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
+import smartloc.truckphone.info.infoForPhoneUser.model.EServerStatus;
 import smartloc.truckphone.info.infoForPhoneUser.view.dialogs.DialogFrag_ProgressAuth;
 import smartloc.truckphone.info.infoForPhoneUser.view.dialogs.Dialogs;
 import smartloc.truckphone.info.infoForPhoneUser.view.notifications.Notifications;
@@ -20,6 +21,7 @@ import smartloc.truckphone.main.controller.main.AppState;
 import smartloc.truckphone.main.controller.main.mainLoop.MainLoop;
 import smartloc.truckphone.main.view.ActvMain;
 import smartloc.truckphone.main.view.ActvMainViewModel;
+import smartloc.truckphone.main.view.DataButtonServer;
 import smartloc.truckphone.main.view.DataButtonTracking;
 
 import static smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTracking.DIALOG_IF_HAS_PROBLEMS_EXCEPT_TRACKING_OFF;
@@ -199,10 +201,10 @@ public class Info {
         // TODO 1: TEST when app is visible
         //  - server-button is updated
         //  - server-status dialog is shown
+        updateButtonServer();
+
         // If app is visible - immediately show the user the server status
         if (appState.isAppVisible()) {
-            updateMainButtonServer(problems);
-
             // infoServerStatus() will show dialog which will check the problems by itself
             // This is necessary since the dialog may not be first in Dialogs.dialogQueue and then,
             // between this call and actual showing the dialog the problems may have changed or
@@ -232,16 +234,6 @@ public class Info {
                 notifications.showAskReminders();
         } else
             checkCancelRemindersNotif();
-    }
-
-    // TODO 1: TEST
-    //  - server status showing bad + server now is ok => updates server button to green + shows dialog server ok
-    //  - server status showing ok + server now is ok => shows dialog server ok
-    //  - server status showing bad + server now is ok => updates server button to red + shows dialog server bad
-    //  - server status showing bad + server now is bad => shows dialog server bad
-    private void updateMainButtonServer(@Nullable ProblemArr problems) {
-        if (appState.isMainActvVisible())
-            ((ActvMain) appState.getCurrActivity()).updateButtonServer();
     }
 
     // SENDER
@@ -499,27 +491,49 @@ public class Info {
         if (actvMainViewModel == null)
             return;
 
-        DataButtonTracking dataButtonTracking;
+        int textId, colorId;
 
-        if (!appState.isTrackingOn())
-            dataButtonTracking = new DataButtonTracking(
-                    R.string.button_main_tracking_enable,
-                    R.color.background_button_main_alarm
-            );
-        else if (!appState.isGpsOn() && appState.isNetAvailable())
-            dataButtonTracking = new DataButtonTracking(
-                    R.string.button_main_tracking_disable,
-                    R.color.background_button_main_warning
-            );
-        else
-            dataButtonTracking = new DataButtonTracking(
-                    R.string.button_main_tracking_disable,
-                    R.color.background_button_main_ok
-            );
-
-        actvMainViewModel.updateButtonTracking(dataButtonTracking);
+        if (!appState.isTrackingOn()) {
+            textId = R.string.button_main_tracking_enable;
+            colorId = R.color.background_button_main_alarm;
+        } else if (!appState.isGpsOn() && appState.isNetAvailable()) {
+            textId = R.string.button_main_tracking_disable;
+            colorId = R.color.background_button_main_warning;
+        } else {
+            textId = R.string.button_main_tracking_disable;
+            colorId = R.color.background_button_main_ok;
+        }
+        actvMainViewModel.updateButtonTracking(new DataButtonTracking(textId, colorId));
     }
 
+    // TODO 1: TEST
+    //  - server status showing bad + server now is ok => updates server button to green + shows dialog server ok
+    //  - server status showing ok + server now is ok => shows dialog server ok
+    //  - server status showing bad + server now is ok => updates server button to red + shows dialog server bad
+    //  - server status showing bad + server now is bad => shows dialog server bad
+    public void updateButtonServer() {
+        if (actvMainViewModel == null)
+            return;
+
+        EServerStatus serverStatus = appState.getServerStatus();
+
+        int iconId, colorId;
+        switch (serverStatus) {
+            case HTTP_OK:
+                iconId = R.drawable.icons8_online_48;
+                colorId = R.color.background_button_main_ok;
+                break;
+            case SMS_OK:
+                iconId = R.drawable.icons8_online_48;
+                colorId = R.color.background_button_main_warning;
+                break;
+            case OUT:
+            default:
+                iconId = R.drawable.icons8_offline_48;
+                colorId = R.color.background_button_main_alarm;
+        }
+        actvMainViewModel.updateButtonServer(new DataButtonServer(iconId, colorId));
+    }
 
     // NETWORK */
     // ==============================================================================================
