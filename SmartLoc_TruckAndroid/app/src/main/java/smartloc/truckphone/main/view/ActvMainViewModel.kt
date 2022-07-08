@@ -18,9 +18,7 @@ class ActvMainViewModel() : ViewModel() {
 
     private val buttonTrackingLiveData: MutableLiveData<DataButtonTracking> by lazy {
         MutableLiveData<DataButtonTracking>().also {
-            it.value = DataButtonTracking(
-                R.string.button_main_tracking_disable,
-                R.color.background_button_main_ok
+            it.value = DataButtonTracking(R.string.button_main_init_no_text, null
             )
         }
     }
@@ -36,10 +34,7 @@ class ActvMainViewModel() : ViewModel() {
 
     private val buttonServerLiveData: MutableLiveData<DataButtonServer> by lazy {
         MutableLiveData<DataButtonServer>().also {
-            it.value = DataButtonServer(
-                R.drawable.icons8_offline_48,
-                R.color.background_button_main_alarm
-            )
+            it.value = DataButtonServer(null, null)
         }
     }
 

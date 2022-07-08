@@ -185,23 +185,22 @@ public class ActvMain extends BaseActivity {
                     R.color.background_button_main_ok);
     }
 
-    private void setButtonIconAndColor(@NotNull ImageButton button, int iconId, @Nullable Integer colorId) {
-        button.setImageDrawable(getResources().getDrawable(iconId));
-        setButtonColor(button, colorId);
-    }
-
-    private void setButtonColor(@NotNull Button button, @NotNull Integer colorId) {
-        button.getBackground().setColorFilter(
-                ContextCompat.getColor(main, colorId),
-                PorterDuff.Mode.MULTIPLY);
-    }
-
-    private void setButtonTextAndColor(@NotNull Button button, int stringId, @NotNull Integer colorId) {
+    private void setButtonTextAndColor(@NotNull Button button,
+                                       @NotNull Integer stringId,
+                                       @Nullable Integer colorId) {
         button.setText(stringId);
-        setButtonColor(button, colorId);
+        setViewColor(button, colorId);
     }
 
-    private void setButtonColor(@NotNull ImageButton button, @Nullable Integer colorId) {
+    private void setButtonIconAndColor(@NotNull ImageButton button,
+                                       @Nullable Integer iconId,
+                                       @Nullable Integer colorId) {
+
+        button.setImageDrawable(iconId == null ? null : getResources().getDrawable(iconId));
+        setViewColor(button, colorId);
+    }
+
+    private void setViewColor(@NotNull View button, @Nullable Integer colorId) {
         if (colorId != null)
             button.getBackground().setColorFilter(
                     ContextCompat.getColor(main, colorId),
@@ -209,6 +208,24 @@ public class ActvMain extends BaseActivity {
         else
             button.getBackground().setColorFilter(null);
     }
+
+//    private void setViewColor(@NotNull Button button, @Nullable Integer colorId) {
+//        if (colorId != null)
+//            button.getBackground().setColorFilter(
+//                    ContextCompat.getColor(main, colorId),
+//                    PorterDuff.Mode.MULTIPLY);
+//        else
+//            button.getBackground().setColorFilter(null);
+//    }
+//
+//    private void setViewColor(@NotNull ImageButton button, @Nullable Integer colorId) {
+//        if (colorId != null)
+//            button.getBackground().setColorFilter(
+//                    ContextCompat.getColor(main, colorId),
+//                    PorterDuff.Mode.MULTIPLY);
+//        else
+//            button.getBackground().setColorFilter(null);
+//    }
 
 
     // PRIVATE

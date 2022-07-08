@@ -208,9 +208,9 @@ public class Main extends Application implements Application.ActivityLifecycleCa
 
         MyLog.v(TAG, "Initializing.");
 
-        // Start the loop of regular sending data, requests, turning on activityComponents, etc.
-        // - everything that will be done in regular intervals set in time-interval variables
-        // associated with each of corresponding activityComponents.
+        // Start loop of regular actions: sending data, sending requests, turning on
+        // activityComponents, etc. - everything that will be done in regular intervals set in
+        // time-interval variables associated with each of the corresponding activityComponents.
         appGraph.mainLoop().startTaskLoop(null);
     }
 

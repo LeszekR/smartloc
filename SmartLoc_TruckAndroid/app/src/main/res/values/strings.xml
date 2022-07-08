@@ -91,6 +91,7 @@
     <string name="button_de">DE</string>
 
     <!--MAIN MENU BUTTONS-->
+    <string name="button_main_init_no_text">( ... )</string>
     <string name="button_main_current_order">Current order</string>
     <string name="button_main_all_orders">All orders</string>
     <string name="button_main_all_orders_new">All orders (NEW ORDER)</string>
