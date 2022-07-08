@@ -21,8 +21,8 @@ import smartloc.truckphone.main.controller.main.AppState;
 import smartloc.truckphone.main.controller.main.mainLoop.MainLoop;
 import smartloc.truckphone.main.view.ActvMain;
 import smartloc.truckphone.main.view.ActvMainViewModel;
-import smartloc.truckphone.main.view.DataButtonServer;
-import smartloc.truckphone.main.view.DataButtonTracking;
+import smartloc.truckphone.main.view.DataButtonIcon;
+import smartloc.truckphone.main.view.DataButtonText;
 
 import static smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTracking.DIALOG_IF_HAS_PROBLEMS_EXCEPT_TRACKING_OFF;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTracking.DIALOG_NEVER;
@@ -96,13 +96,12 @@ public class Info {
             //  + plays sound
             sound.playSound();
 
-            if (appState.isMainActvVisible())
-                // TODO 4: TEST when app VISIBLE and ActvMain VISIBLE then new msg
-                //  + changes Messages-button to yellow
-                //  + changes Messages-button text to text with "NEW MESSAGE"
-                updateMainButtonMessages();
+            // TODO 4: TEST when app VISIBLE and ActvMain VISIBLE then new msg
+            //  + changes Messages-button to yellow
+            //  + changes Messages-button text to text with "NEW MESSAGE"
+            updateButtonMessages();
 
-            else if (appState.isMsgsVisible()) {
+            if (appState.isMsgsVisible()) {
                 // TODO 1: implement update ActvMessages with new message
                 // TODO 1: TEST when app VISIBLE + ActvMessgaes VISIBLE then new message
                 //  + appears in ActvMessages
@@ -116,19 +115,13 @@ public class Info {
         //  + cancels new-msg notification
         notifications.cancelNewMessage();
 
-        if (appState.isMainActvVisible()) {
-            // TODO 2: TEST when app VISIBLE + ActvMain VISIBLE then SHOWING new msg
-            //  + changes Messages-button to green
-            //  + changes Messages-button text to one WITHOUT "NEW MESSAGE"
-            updateMainButtonMessages();
-        }
+        // TODO 2: TEST when app VISIBLE + ActvMain VISIBLE then SHOWING new msg
+        //  + changes Messages-button to green
+        //  + changes Messages-button text to one WITHOUT "NEW MESSAGE"
+        updateButtonMessages();
 
         // TODO 3: add support for badges ICONS.addLaunchNewMsgsNo;
         // ICONS.decrLaunchNewMsgsNo;
-    }
-
-    private void updateMainButtonMessages() {
-        ((ActvMain) appState.getCurrActivity()).updateButtonMessages();
     }
 
 
@@ -150,13 +143,12 @@ public class Info {
             //  + plays sound
             sound.playSound();
 
-            if (appState.isMainActvVisible())
-                // TODO 2: TEST when app VISIBLE and ActvMain VISIBLE then new order
-                //  + changes orders-all-button to yellow
-                //  + changes orders-all-button text to text with "NEW ORDER"
-                updateMainButtonOrdersAll();
+            // TODO 2: TEST when app VISIBLE and ActvMain VISIBLE then new order
+            //  + changes orders-all-button to yellow
+            //  + changes orders-all-button text to text with "NEW ORDER"
+            updateButtonOrdersAll();
 
-            else if (appState.isAllOrdersVisible()) {
+            if (appState.isAllOrdersVisible()) {
                 // TODO 1: implement update ActvOrdersAll with new order
                 // TODO 1: TEST when app VISIBLE + ActvOrdersAll VISIBLE then new order
                 //  + appears in ActvOrdersAll
@@ -170,12 +162,10 @@ public class Info {
         //  + cancels new-order notification
         notifications.cancelNewOrder();
 
-        if (appState.isMainActvVisible()) {
-            // TODO 2: TEST when app VISIBLE + ActvMain VISIBLE then OPENING new order
-            //  + changes orders-all-button to green
-            //  + changes orders-all-button text to one WITHOUT "NEW ORDER"
-            updateMainButtonOrdersAll();
-        }
+        // TODO 2: TEST when app VISIBLE + ActvMain VISIBLE then OPENING new order
+        //  + changes orders-all-button to green
+        //  + changes orders-all-button text to one WITHOUT "NEW ORDER"
+        updateButtonOrdersAll();
 
         // TODO 3: add support for badges ICONS.addLaunchNewMsgsNo;
         // ICONS.decrLaunchNewMsgsNo;
@@ -187,10 +177,6 @@ public class Info {
 
     public void cantCopyFromUnreadOrder() {
         dialogs.dlgCantCopyFromUnreadOrd();
-    }
-
-    private void updateMainButtonOrdersAll() {
-        ((ActvMain) appState.getCurrActivity()).updateButtonOrdersAll();
     }
 
 
@@ -503,7 +489,7 @@ public class Info {
             textId = R.string.button_main_tracking_disable;
             colorId = R.color.background_button_main_ok;
         }
-        actvMainViewModel.updateButtonTracking(new DataButtonTracking(textId, colorId));
+        actvMainViewModel.updateButtonTracking(new DataButtonText(textId, colorId));
     }
 
     // TODO 1: TEST
@@ -532,7 +518,39 @@ public class Info {
                 iconId = R.drawable.icons8_offline_48;
                 colorId = R.color.background_button_main_alarm;
         }
-        actvMainViewModel.updateButtonServer(new DataButtonServer(iconId, colorId));
+        actvMainViewModel.updateButtonServer(new DataButtonIcon(iconId, colorId));
+    }
+
+    // TODO 1: TEST updateButtonMessages()
+    public void updateButtonMessages() {
+        if (actvMainViewModel == null)
+            return;
+
+        int textId, colorId;
+        if (appState.hasNewMsg()) {
+            textId = R.string.button_main_messages_new;
+            colorId = R.color.background_button_main_warning;
+        } else {
+            textId = R.string.button_main_messages;
+            colorId = R.color.background_button_main_ok;
+        }
+        actvMainViewModel.updateButtonMessages(new DataButtonText(textId, colorId));
+    }
+
+    // TODO 1: TEST updateButtonOrdersAll()
+    public void updateButtonOrdersAll() {
+        if (actvMainViewModel == null)
+            return;
+
+        int textId, colorId;
+        if (appState.hasNewOrder()) {
+            textId = R.string.button_main_all_orders_new;
+            colorId = R.color.background_button_main_warning;
+        } else {
+            textId = R.string.button_main_all_orders;
+            colorId = R.color.background_button_main_ok;
+        }
+        actvMainViewModel.updateButtonOrders(new DataButtonText(textId, colorId));
     }
 
     // NETWORK */

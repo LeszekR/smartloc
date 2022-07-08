@@ -34,11 +34,8 @@ import smartloc.truckphone.testTools.DebugSettings;
 
 public class ActvMain extends BaseActivity {
 
-    //Constants
-    private static final String LOG_TAG = "ActvMain";
-    private static final String EXIT_DIALOG_TAG = "EXIT_DIALOG";
-    private static final String TRACKING_DIALOG_TAG = "tracking_time_dialog_fragment";
-    private static final String DIALOG_TURN_TRACKING_ON_TAG = "dialog_turn_tracking_on";
+    private static final String TAG = "ActvMain";
+
 
     @Override
     protected int getLayoutID() {
@@ -60,7 +57,11 @@ public class ActvMain extends BaseActivity {
     protected void onCreate(Bundle savedInstanceState) {
         ((Main) getApplicationContext()).appGraph.inject(this);
         super.onCreate(savedInstanceState);
+        observeViewModel();
+        addDebugButton();
+    }
 
+    private void observeViewModel() {
         ActvMainViewModel viewModel = new ViewModelProvider(this).get(ActvMainViewModel.class);
         info.setActvMainViewModel(viewModel);
 
@@ -80,8 +81,22 @@ public class ActvMain extends BaseActivity {
                         dataButtonServer.getColorId()
                 )
         );
-
-        addDebugButton();
+        viewModel.getButtonMessagesLiveData().observe(
+                this,
+                dataButtonMessages -> setButtonTextAndColor(
+                        findViewById(R.id.button_messages_main),
+                        dataButtonMessages.getTextId(),
+                        dataButtonMessages.getColorId()
+                )
+        );
+        viewModel.getButtonOrdersLiveData().observe(
+                this,
+                dataButtonOrders -> setButtonTextAndColor(
+                        findViewById(R.id.button_all_orders),
+                        dataButtonOrders.getTextId(),
+                        dataButtonOrders.getColorId()
+                )
+        );
     }
 
     @Override
@@ -89,13 +104,9 @@ public class ActvMain extends BaseActivity {
         super.onResume();
 
         // Those must be checked here since they depend on settings which can be changed by the user
-        // or else out of the app - hence ViewModel.LiveDatas can hold stale data at the moment
+        // or else out of the app - hence ViewModel.LiveData's can hold stale data at the moment
         info.updateButtonTracking();
         info.updateButtonServer();
-
-        // TODO 1: uncomment when appState hasNewMessage() and hasNewOrder() are implemented
-//        updateButtonMessages();
-//        updateButtonOrdersAll();
     }
 
     // LANGUAGE BUTTONS ONCLICK
@@ -153,38 +164,8 @@ public class ActvMain extends BaseActivity {
     }
 
 
-    // PUBLIC
+    // PRIVATE
     //==============================================================================================
-    // TODO 1: refactor to LiveData - updateButtonMessages
-    // TODO 1: TEST updateButtonMessages()
-    public void updateButtonMessages() {
-        final Button messagesButton = findViewById(R.id.button_messages_main);
-
-        if (appState.hasNewMsg())
-            setButtonTextAndColor(messagesButton,
-                    R.string.button_main_messages_new,
-                    R.color.background_button_main_warning);
-        else
-            setButtonTextAndColor(messagesButton,
-                    R.string.button_main_messages,
-                    R.color.background_button_main_ok);
-    }
-
-    // TODO 1: refactor to LiveData - updateButtonOrdersAll
-    // TODO 1: TEST updateButtonOrdersAll()
-    public void updateButtonOrdersAll() {
-        final Button ordersButton = findViewById(R.id.button_all_orders);
-
-        if (appState.hasNewMsg())
-            setButtonTextAndColor(ordersButton,
-                    R.string.button_main_all_orders_new,
-                    R.color.background_button_main_warning);
-        else
-            setButtonTextAndColor(ordersButton,
-                    R.string.button_main_all_orders,
-                    R.color.background_button_main_ok);
-    }
-
     private void setButtonTextAndColor(@NotNull Button button,
                                        @NotNull Integer stringId,
                                        @Nullable Integer colorId) {
@@ -208,24 +189,6 @@ public class ActvMain extends BaseActivity {
         else
             button.getBackground().setColorFilter(null);
     }
-
-//    private void setViewColor(@NotNull Button button, @Nullable Integer colorId) {
-//        if (colorId != null)
-//            button.getBackground().setColorFilter(
-//                    ContextCompat.getColor(main, colorId),
-//                    PorterDuff.Mode.MULTIPLY);
-//        else
-//            button.getBackground().setColorFilter(null);
-//    }
-//
-//    private void setViewColor(@NotNull ImageButton button, @Nullable Integer colorId) {
-//        if (colorId != null)
-//            button.getBackground().setColorFilter(
-//                    ContextCompat.getColor(main, colorId),
-//                    PorterDuff.Mode.MULTIPLY);
-//        else
-//            button.getBackground().setColorFilter(null);
-//    }
 
 
     // PRIVATE
