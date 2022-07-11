@@ -19,6 +19,7 @@ import smartloc.truckphone.info.infoForPhoneUser.controller.Info;
 import smartloc.truckphone.info.infoForPhoneUser.controller.Reminders;
 import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.truckphone.main.controller.main.AppState;
+import smartloc.truckphone.main.controller.main.VisibilityChecker;
 import smartloc.truckphone.main.model.ReqsStorage;
 import smartloc.truckphone.testTools.MyLog;
 
@@ -94,6 +95,7 @@ public class Dialogs {
 
     private final AppState appState;
     private final ReqsStorage reqsStorage;
+    private final VisibilityChecker visibilityChecker;
 
     /**
      * Only protected for tests
@@ -135,10 +137,12 @@ public class Dialogs {
 
 
     public Dialogs(@NonNull AppState appState,
-                   @NotNull ReqsStorage reqsStorage) {
+                   @NotNull ReqsStorage reqsStorage,
+                   @NotNull VisibilityChecker visibilityChecker) {
 
         this.appState = appState;
         this.reqsStorage = reqsStorage;
+        this.visibilityChecker = visibilityChecker;
 
         // When the app gets killed by OS and restored from recent-apps we must first set
         // last dialog's params here. Otherwise, if the dialog requires injection and was showing
@@ -236,6 +240,12 @@ public class Dialogs {
      * <tt>protected</tt> only for test implementation : test.smartloc.truckphone.testImplementations.SpyDialogs
      */
     protected void showDialogById(@NotNull String dialogId) {
+        visibilityChecker.getActivity().runOnUiThread(
+                () -> showDialogByIdRaw(dialogId)
+        );
+    }
+
+    private void showDialogByIdRaw(@NotNull String dialogId) {
 
         // This must NOT be moved in createDialog() because it sets the dialogs params which
         // in case of killing and restoring the app by Android OS will be serialized and

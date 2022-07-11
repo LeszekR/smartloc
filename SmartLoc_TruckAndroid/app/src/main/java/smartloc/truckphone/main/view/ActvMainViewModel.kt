@@ -13,7 +13,9 @@ class ActvMainViewModel() : ViewModel() {
 
     private val buttonTrackingLiveData: MutableLiveData<DataButtonText> by lazy {
         MutableLiveData<DataButtonText>().also {
-            it.value = DataButtonText(R.string.button_main_init_no_text, null
+            it.value = DataButtonText(
+                R.string.button_main_init_no_text,
+                null
             )
         }
     }
@@ -42,7 +44,7 @@ class ActvMainViewModel() : ViewModel() {
         MutableLiveData<DataButtonText>().also {
             it.value = DataButtonText(           
                 R.string.button_main_messages,
-                R.color.background_button_main_ok)
+                null)
         }
     }
     fun getButtonMessagesLiveData(): LiveData<DataButtonText> {
@@ -57,7 +59,7 @@ class ActvMainViewModel() : ViewModel() {
         MutableLiveData<DataButtonText>().also {
             it.value = DataButtonText(           
                 R.string.button_main_all_orders,
-                R.color.background_button_main_ok)
+                null)
         }
     }
     fun getButtonOrdersLiveData(): LiveData<DataButtonText> {

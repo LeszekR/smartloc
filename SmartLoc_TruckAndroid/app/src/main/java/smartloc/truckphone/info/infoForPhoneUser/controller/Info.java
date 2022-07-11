@@ -526,13 +526,14 @@ public class Info {
         if (actvMainViewModel == null)
             return;
 
-        int textId, colorId;
+        int textId;
+        Integer colorId;
         if (appState.hasNewMsg()) {
             textId = R.string.button_main_messages_new;
             colorId = R.color.background_button_main_warning;
         } else {
             textId = R.string.button_main_messages;
-            colorId = R.color.background_button_main_ok;
+            colorId = null;
         }
         actvMainViewModel.updateButtonMessages(new DataButtonText(textId, colorId));
     }
@@ -542,13 +543,14 @@ public class Info {
         if (actvMainViewModel == null)
             return;
 
-        int textId, colorId;
+        int textId;
+        Integer colorId;
         if (appState.hasNewOrder()) {
             textId = R.string.button_main_all_orders_new;
             colorId = R.color.background_button_main_warning;
         } else {
             textId = R.string.button_main_all_orders;
-            colorId = R.color.background_button_main_ok;
+            colorId = null;
         }
         actvMainViewModel.updateButtonOrders(new DataButtonText(textId, colorId));
     }

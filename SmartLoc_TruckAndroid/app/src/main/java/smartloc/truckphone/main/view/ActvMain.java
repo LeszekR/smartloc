@@ -57,14 +57,13 @@ public class ActvMain extends BaseActivity {
     protected void onCreate(Bundle savedInstanceState) {
         ((Main) getApplicationContext()).appGraph.inject(this);
         super.onCreate(savedInstanceState);
-        observeViewModel();
+        runOnUiThread(this::observeViewModel);
         addDebugButton();
     }
 
     private void observeViewModel() {
         ActvMainViewModel viewModel = new ViewModelProvider(this).get(ActvMainViewModel.class);
         info.setActvMainViewModel(viewModel);
-
         viewModel.getButtonTrackingLiveData().observe(
                 this,
                 dataButtonTracking -> setButtonTextAndColor(
@@ -104,7 +103,8 @@ public class ActvMain extends BaseActivity {
         super.onResume();
 
         // Those must be checked here since they depend on settings which can be changed by the user
-        // or else out of the app - hence ViewModel.LiveData's can hold stale data at the moment
+        // or other (out of the app) - hence ViewModel.LiveData's may be holding stale data at the
+        // moment
         info.updateButtonTracking();
         info.updateButtonServer();
     }

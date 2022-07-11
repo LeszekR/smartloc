@@ -201,8 +201,9 @@ public class UnitTestAppModule extends AppModule {
     @Singleton
     @Provides
     protected Dialogs provideDialogs(@NonNull AppState appState,
-                                     @NotNull ReqsStorage reqsStorage) {
-        return Mockito.spy(new UnitTestDialogs(appState, reqsStorage));
+                                     @NotNull ReqsStorage reqsStorage,
+                                     @NotNull VisibilityChecker visibilityChecker) {
+        return Mockito.spy(new UnitTestDialogs(appState, reqsStorage, visibilityChecker));
     }
 
     @Override

@@ -728,15 +728,16 @@ public class AppState_Test {
         testActivityVisibility(new ActvMain(), new ActvMessages(), appState::isMsgsVisible);
     }
 
+    // TODO 1: remove after refactoring ActvQuickMessages to ViewModel
     @Test
     public void isQuickMsgsVisible() {
         testActivityVisibility(new ActvMain(), new ActvMessagesQuick(), appState::isQuickMsgsVisible);
     }
 
-    @Test
-    public void isMainActvVisible() {
-        testActivityVisibility(new ActvMessages(), new ActvMain(), appState::isMainActvVisible);
-    }
+//    @Test
+//    public void isMainActvVisible() {
+//        testActivityVisibility(new ActvMessages(), new ActvMain(), appState::isMainActvVisible);
+//    }
 
     @Test
     public void isAllOrdersVisible() {

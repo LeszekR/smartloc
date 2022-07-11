@@ -256,8 +256,9 @@ public class AppModule {
     @Provides
     protected Dialogs provideDialogs(
             @NonNull AppState appState,
-            @NotNull ReqsStorage reqsStorage) {
-        return new Dialogs(appState, reqsStorage);
+            @NotNull ReqsStorage reqsStorage,
+            @NotNull VisibilityChecker visibilityChecker) {
+        return new Dialogs(appState, reqsStorage, visibilityChecker);
     }
 
     @Singleton
