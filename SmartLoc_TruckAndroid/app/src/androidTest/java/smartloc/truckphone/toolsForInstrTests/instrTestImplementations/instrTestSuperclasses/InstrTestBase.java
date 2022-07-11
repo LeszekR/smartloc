@@ -630,7 +630,6 @@ public class InstrTestBase {
 
         boolean isOn = ((LocationManager) mainSpy.getSystemService(Context.LOCATION_SERVICE)).isProviderEnabled(LocationManager.GPS_PROVIDER);
         if (isOn == switchState.equals(ON)) {
-//            closeDialog.run();
             return;
         }
 

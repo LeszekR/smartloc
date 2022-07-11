@@ -384,13 +384,10 @@ public class Info {
 
         // REMINDERS notification and dialog
         // ...........................................................
-        if (problems == null)
-            checkCancelRemindersNotif();
-        else if (problems.containsOnly(EProblem.GPS_OFF, EProblem.TRACKING_OFF))
-            checkCancelRemindersNotif();
+        if (appState.checkForReminders() == null)
+            cancelNotifDialogReminders();
         else
-            notifications.showAskReminders();
-
+            showNotifReminders();
 
         // BUTTON TRACKING AND DIALOG_LOC_TRACKER_START
         // ...........................................................

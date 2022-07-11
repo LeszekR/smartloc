@@ -101,8 +101,6 @@ public class Reminders implements ILoopTaskSuccessChecker {
 
         if (problems == null)
             showReminders(null, true);
-
-//        showReminders(problems, true);
     }
 
     /**

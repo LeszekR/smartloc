@@ -117,7 +117,7 @@ public class MainLoop_remindersTask_Test {
 
 
     // =============================================================================================
-    @Test  // FIXME 0: fix unit test
+    @Test
     public void remindersTask_appNotVisible() {
 
         makeAppVisible(false);
@@ -136,7 +136,6 @@ public class MainLoop_remindersTask_Test {
         incrementTime(11L);
         doReturn(null).when(appStateMock).checkForReminders();
         mainLoopSpy.runAllTasks();
-        // TU PRZERWAEM - fix the test
         assertReminderTasksDialogNotif(
                 false, config.INTERVAL_REMINDER, 0, 0,
                 false, 0, 1);

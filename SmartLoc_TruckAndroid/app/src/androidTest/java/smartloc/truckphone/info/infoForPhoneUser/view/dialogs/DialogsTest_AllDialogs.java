@@ -440,10 +440,10 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
         // with problems, clicked CANCEL
         // ...........................................................
         appStateSpy.prepProblems(problemArr);
-        dialogsSpy.askEnableTracking(
+        mainThread(() -> dialogsSpy.askEnableTracking(
                 false, R.string.dialog_enable_tracking_from_notification_or_server_command,
                 R.string.dialog_enable_tracking_now_fixed
-        );
+        ));
 
         viewWaitWithTextId(R.string.dialog_enable_tracking_from_notification_or_server_command).check(isShowing());
         assertNotExistsWithTextId(R.string.dialog_enable_tracking_now_fixed);
@@ -454,10 +454,10 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
         // with problems, clicked each PROBLEM one-by-one
         // ...........................................................
         appStateSpy.prepProblems(problemArr);
-        dialogsSpy.askEnableTracking(
+        mainThread(() -> dialogsSpy.askEnableTracking(
                 false, R.string.dialog_enable_tracking_from_notification_or_server_command,
                 R.string.dialog_enable_tracking_now_fixed
-        );
+        ));
         uiWaitAssertVisible(uiByTextId(R.string.dialog_enable_tracking_from_notification_or_server_command)); // Espresso fails here in ver 30
 
         tapFixProblem(RODO_DENIED);

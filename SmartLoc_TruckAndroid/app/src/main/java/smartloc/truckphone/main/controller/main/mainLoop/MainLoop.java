@@ -321,8 +321,6 @@ public class MainLoop extends TaskRunner<Void> {
 
         reminderProblems.clear();
         reminderProblems.addAllElementsUnique(reqsProblems);
-        reminderProblems.addAllElementsUnique(serverProblems);
-        reminderProblems.addAllElementsUnique(trackProblems);
         boolean runOnStart = info.shouldRunRemindersOnStart(reminderProblems);
         remindersToggle(runOnStart);
 
@@ -359,8 +357,7 @@ public class MainLoop extends TaskRunner<Void> {
 
         if (util.isArrayEmpty(reminderProblems)) {
             getTask(MAINLOOP_REMINDERS).setActive(false);
-//            getTask(MAINLOOP_REMINDERS_NOTIFICATION).setActive(false);
-            info.cancelNotifDialogReminders();
+//            info.cancelNotifDialogReminders();
 
         } else {
             // "runOnStart=true" achieves this: each new reminders makes reminders window appear
@@ -375,20 +372,21 @@ public class MainLoop extends TaskRunner<Void> {
             // will restore EMainTask.REMINDER.interval to its LoopTask.successInterval
 
             // Here reminders dialog will be shown (if runOnStart=true then immediately)
-//            if (!getTask(MAINLOOP_REMINDERS).isActive() || runOnStart)
             enableTaskRepsUnlimited(MAINLOOP_REMINDERS, runOnStart, runOnStart);
-
-            // Here reminders notification will be shown (if runOnStart=true then immediately)
-//            if (!getTask(MAINLOOP_REMINDERS_NOTIFICATION).isActive())
-//                enableTaskRepsUnlimited(MAINLOOP_REMINDERS_NOTIFICATION, true, true);
-//            enableTaskRepsUnlimited(MAINLOOP_REMINDERS_NOTIFICATION, runOnStart, runOnStart);
+//            info.showNotifReminders();
         }
     }
 
     public void remindersSetProblemsAndToggle(@Nullable ProblemArr problems) {
         reminderProblems.clear();
         reminderProblems.addAllElementsUnique(problems);
+
         remindersToggle(true);
+
+        if (util.isArrayEmpty(reminderProblems))
+            info.cancelNotifDialogReminders();
+        else
+            info.showNotifReminders();
     }
 
     public void slowDownReminders() {
