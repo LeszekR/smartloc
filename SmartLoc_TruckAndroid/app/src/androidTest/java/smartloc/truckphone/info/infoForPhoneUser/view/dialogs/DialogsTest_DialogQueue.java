@@ -35,31 +35,32 @@ import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EPro
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.RODO_DENIED;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.SWITCH_TO_GPS;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.TRACKING_OFF;
+import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.mainThread;
 import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.makeProblemArr;
 import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.waitTimeMs;
 
 public class DialogsTest_DialogQueue extends InstrTestBaseEspresso {
 
 //    // SCHEDULED AT QUEUE FRONT
-//    /* 1 */ dialogsSpy.askPhoneNo();
-//    /* 1 */ dialogsSpy.dlgLocTrackerStart();
-//    /* 1 */ dialogsSpy.dlgCantCopyFromUnreadOrd();
-//    /* 1 */ dialogsSpy.infoZeroCurrOrders();
-//    /* 1 */ dialogsSpy.dlgAskDoExit();
-//    /* 1 */ dialogsSpy.dlgAskDoNotExit();
-//    /* 1 */ dialogsSpy.dlgLocTrackerStop();
+//    /* 1 */ mainThread(() -> dialogsSpy.askPhoneNo());
+//    /* 1 */ mainThread(() -> dialogsSpy.dlgLocTrackerStart());
+//    /* 1 */ mainThread(() -> dialogsSpy.dlgCantCopyFromUnreadOrd());
+//    /* 1 */ mainThread(() -> dialogsSpy.infoZeroCurrOrders());
+//    /* 1 */ mainThread(() -> dialogsSpy.dlgAskDoExit());
+//    /* 1 */ mainThread(() -> dialogsSpy.dlgAskDoNotExit());
+//    /* 1 */ mainThread(() -> dialogsSpy.dlgLocTrackerStop());
 //    /* 1 */ dialogsSpy.askEnableTracking(true, R.string.dialog_enable_tracking_mainactivity, R.string.dialog_enable_tracking_all_fixed);
-//    /* 1 */ dialogsSpy.askRodo();
+//    /* 1 */ mainThread(() -> dialogsSpy.askRodo());
 //
 //    // SCHEDULED AT QUEUE END
-//    /* 100 */ dialogsSpy.askInstallGoogle();
-//    /* 100 */ dialogsSpy.askTurnOnGoogle();
-//    /* 100 */ dialogsSpy.dlgAskPermissionsAll();
-//    /* 100 */ dialogsSpy.dlgShowAuthProgres();
-//    /* 100 */ dialogsSpy.infoServerStatus();
-//    /* 100 */ dialogsSpy.dlgAskEnableNetwork();
-//    /* 100 */ dialogsSpy.dlgAskEnableCamera();
-//    /* 100 */ dialogsSpy.dlgAskEnableGallery();
+//    /* 100 */ mainThread(() -> dialogsSpy.askInstallGoogle());
+//    /* 100 */ mainThread(() -> dialogsSpy.askTurnOnGoogle());
+//    /* 100 */ mainThread(() -> dialogsSpy.dlgAskPermissionsAll());
+//    /* 100 */ mainThread(() -> dialogsSpy.dlgShowAuthProgres());
+//    /* 100 */ mainThread(() -> dialogsSpy.infoServerStatus());
+//    /* 100 */ mainThread(() -> dialogsSpy.dlgAskEnableNetwork());
+//    /* 100 */ mainThread(() -> dialogsSpy.dlgAskEnableCamera());
+//    /* 100 */ mainThread(() -> dialogsSpy.dlgAskEnableGallery());
 //    /* 100 */ dialogsSpy.dlgAskEnableAuth(null);
 //    /* 100 */ dialogsSpy.askEnableTracking(false, R.string.dialog_enable_tracking_wont_start_until_fix, R.string.dialog_enable_tracking_all_fixed);
 
@@ -70,9 +71,10 @@ public class DialogsTest_DialogQueue extends InstrTestBaseEspresso {
 
         // SCHEDULED AT QUEUE FRONT
         // ...........................................................
-        dialogsSpy.infoZeroCurrOrders();
-        dialogsSpy.dlgAskDoExit();
+        mainThread(() -> dialogsSpy.infoZeroCurrOrders());
+        mainThread(() -> dialogsSpy.dlgAskDoExit());
 
+        // TU PRZERWAŁEM - dialogs show in reversed sequence
         viewWaitWithTextId(R.string.dialog_info_zero_curr_orders).check(isShowing());
         viewWaitWithTextId(R.string.dialog_button_ok).perform(click());
 
@@ -83,8 +85,8 @@ public class DialogsTest_DialogQueue extends InstrTestBaseEspresso {
 
         // SCHEDULED AT QUEUE END
         // ...........................................................
-        dialogsSpy.infoZeroCurrOrders();
-        dialogsSpy.infoServerStatus();
+        mainThread(() -> dialogsSpy.infoZeroCurrOrders());
+        mainThread(() -> dialogsSpy.infoServerStatus());
 
         viewWaitWithTextId(R.string.dialog_info_zero_curr_orders).check(isShowing());
         viewWaitWithTextId(R.string.dialog_button_ok).perform(click());
@@ -96,9 +98,9 @@ public class DialogsTest_DialogQueue extends InstrTestBaseEspresso {
     public void withTwoDialogsScheduled__whenScheduleAnother_asLast__itShows_last() {
         // ask...() dialogs check if problem persists before show, and do not show if it doesn't
         appStateSpy.prepProblems(makeProblemArr(GOOGLE_MISSING, PERMISSIONS_ANY_OFF));
-        dialogsSpy.dlgAskDoNotExit();          // Dialogs schedule it FIRST in dialogQueue
-        dialogsSpy.askInstallGoogle();      // Dialogs schedule it LAST in dialogQueue
-        dialogsSpy.dlgAskPermissionsAll();     // Dialogs schedule it LAST in dialogQueue
+        mainThread(() -> dialogsSpy.dlgAskDoNotExit());          // Dialogs schedule it FIRST in dialogQueue
+        mainThread(() -> dialogsSpy.askInstallGoogle());      // Dialogs schedule it LAST in dialogQueue
+        mainThread(() -> dialogsSpy.dlgAskPermissionsAll());     // Dialogs schedule it LAST in dialogQueue
 
         viewWaitWithTextId(R.string.dialog_really_quit).check(isShowing());
         viewWaitWithTextId(R.string.dialog_button_dont_quit).perform(click());
@@ -114,9 +116,9 @@ public class DialogsTest_DialogQueue extends InstrTestBaseEspresso {
         // ask...() dialogs check if problem persists before show, and do not show if it doesn't
         appStateSpy.prepProblems(makeProblemArr(GOOGLE_MISSING, PERMISSIONS_ANY_OFF));
 
-        dialogsSpy.askInstallGoogle();      // Dialogs schedule it LAST in dialogQueue
-        dialogsSpy.dlgAskPermissionsAll();     // Dialogs schedule it LAST in dialogQueue
-        dialogsSpy.dlgAskDoNotExit();          // Dialogs schedule it FIRST in dialogQueue
+        mainThread(() -> dialogsSpy.askInstallGoogle());      // Dialogs schedule it LAST in dialogQueue
+        mainThread(() -> dialogsSpy.dlgAskPermissionsAll());     // Dialogs schedule it LAST in dialogQueue
+        mainThread(() -> dialogsSpy.dlgAskDoNotExit());          // Dialogs schedule it FIRST in dialogQueue
 
         viewWaitWithTextId(GOOGLE_MISSING.dialogTxt).check(isShowing());
         viewWaitWithTextId(R.string.dialog_button_cancel).perform(click());
@@ -135,11 +137,11 @@ public class DialogsTest_DialogQueue extends InstrTestBaseEspresso {
         appStateSpy.prepProblems(makeProblemArr(GOOGLE_OFF, PERMISSIONS_ANY_OFF));
 
         // 1.
-        dialogsSpy.dlgAskDoExit();
+        mainThread(() -> dialogsSpy.dlgAskDoExit());
         // 2.
-        dialogsSpy.askTurnOnGoogle();
+        mainThread(() -> dialogsSpy.askTurnOnGoogle());
         // 3.
-        dialogsSpy.dlgAskEnableNetwork();
+        mainThread(() -> dialogsSpy.dlgAskEnableNetwork());
 
         // let's fix the problem befor askTurnOnGoogle() shows - so it should not show
         assertTrue(appStateSpy.hasProblem(GOOGLE_OFF));
@@ -165,19 +167,19 @@ public class DialogsTest_DialogQueue extends InstrTestBaseEspresso {
         appStateSpy.prepProblems(makeProblemArr(GOOGLE_MISSING, PERMISSIONS_ANY_OFF));
 
         // 1
-        dialogsSpy.dlgAskDoNotExit();          // should show
+        mainThread(() -> dialogsSpy.dlgAskDoNotExit());          // should show
         // 2
-        dialogsSpy.askInstallGoogle();      // should show - and we click fix the problem here
+        mainThread(() -> dialogsSpy.askInstallGoogle());      // should show - and we click fix the problem here
         // 3
-        dialogsSpy.dlgAskPermissionsAll();     // should show
+        mainThread(() -> dialogsSpy.dlgAskPermissionsAll());     // should show
         // 4
-        dialogsSpy.askInstallGoogle();      // should NOT SHOW - the problem has been fixed by now
+        mainThread(() -> dialogsSpy.askInstallGoogle());      // should NOT SHOW - the problem has been fixed by now
         // 5
-        dialogsSpy.infoServerStatus();  // should show - DialogFrag_Problems_ServerStatus has ok message, so will show alson on null problems
+        mainThread(() -> dialogsSpy.infoServerStatus());  // should show - DialogFrag_Problems_ServerStatus has ok message, so will show alson on null problems
         // 6
-        dialogsSpy.askInstallGoogle();      // should NOT SHOW - the problem has been fixed by now
+        mainThread(() -> dialogsSpy.askInstallGoogle());      // should NOT SHOW - the problem has been fixed by now
         // 7
-        dialogsSpy.infoServerStatus();  // should NOT SHOW - it has been dropped in Dialogs.showNextDialog() because prev instance returned true from dropWaitingBrothers()
+        mainThread(() -> dialogsSpy.infoServerStatus());  // should NOT SHOW - it has been dropped in Dialogs.showNextDialog() because prev instance returned true from dropWaitingBrothers());
 
 
         // 1. should SHOW
@@ -215,7 +217,7 @@ public class DialogsTest_DialogQueue extends InstrTestBaseEspresso {
                 PERMISSION_FILES_OFF,
                 PERMISSION_CAMERA_OFF
         ));
-        dialogsSpy.dlgAskEnableCamera();
+        mainThread(() -> dialogsSpy.dlgAskEnableCamera());
 
         viewWaitWithTextId(R.string.dialog_problems_camera).check(isShowing());
         viewWaitWithTextId(R.string.dialog_button_cancel).perform(click());
@@ -229,7 +231,7 @@ public class DialogsTest_DialogQueue extends InstrTestBaseEspresso {
                 PERMISSION_NET_OFF,
                 NETWORK_LONG_OFF
         ));
-        dialogsSpy.dlgAskEnableAuth();
+        mainThread(() -> dialogsSpy.dlgAskEnableAuth());
 
         viewWaitWithTextId(R.string.dialog_problems_auth).check(isShowing());
         tapFixProblem(PERMISSIONS_ANY_OFF);
@@ -246,7 +248,7 @@ public class DialogsTest_DialogQueue extends InstrTestBaseEspresso {
 
     @Test
     public void whenProblemsNotFound__shows_noProblemsVersion_andNeverCallsRepeat() {
-        dialogsSpy.infoServerStatus();
+        mainThread(() -> dialogsSpy.infoServerStatus());
         viewWaitWithTextId(R.string.dialog_problems_server_ok).check(isShowing());
         viewWaitWithTextId(R.string.dialog_button_ok).perform(click());
 
@@ -260,7 +262,7 @@ public class DialogsTest_DialogQueue extends InstrTestBaseEspresso {
         appStateSpy.prepProblems(makeProblemArr(
                 NETWORK_OFF
         ));
-        dialogsSpy.infoServerStatus();
+        mainThread(() -> dialogsSpy.infoServerStatus());
 
         viewWaitWithTextId(R.string.dialog_problems_server_out).check(isShowing());
         viewWaitWithProblem(NETWORK_OFF).perform(click());
@@ -274,7 +276,7 @@ public class DialogsTest_DialogQueue extends InstrTestBaseEspresso {
 
     @Test
     public void whenNullProblemsFound__andNotNullStringAllFixed__shows_noProblemsVersion_immediately() {
-        dialogsSpy.dlgAskEnableAuth();
+        mainThread(() -> dialogsSpy.dlgAskEnableAuth());
         uiWaitAssertVisible(uiByTextId(R.string.dialog_problems_auth_ok));
         viewWaitWithTextId(R.string.dialog_button_ok).check(isShowing());
     }
@@ -287,8 +289,8 @@ public class DialogsTest_DialogQueue extends InstrTestBaseEspresso {
         // not because it looked for it before it had a chance to show, but because it really
         // never showed. (debug DialogFrag_Problems.onDetach() - you'll see it is called after
         // first assertion here)
-        dialogsSpy.dlgAskEnableGallery();
-        dialogsSpy.dlgAskEnableNetwork();
+        mainThread(() -> dialogsSpy.dlgAskEnableGallery());
+        mainThread(() -> dialogsSpy.dlgAskEnableNetwork());
 
         assertNotExistsWithTextId(R.string.dialog_problems_files);
         viewWaitWithTextId(R.string.dialog_problems_network).check(isShowing());
@@ -300,12 +302,12 @@ public class DialogsTest_DialogQueue extends InstrTestBaseEspresso {
     // =============================================================================================
     @Test
     public void with_infoMessageDialog_multipleScheduled__onlyFirstShows() {
-        dialogsSpy.dlgCantCopyFromUnreadOrd();
-        dialogsSpy.infoZeroCurrOrders();
-        dialogsSpy.dlgCantCopyFromUnreadOrd();
-        dialogsSpy.dlgCantCopyFromUnreadOrd();
-        dialogsSpy.infoZeroCurrOrders();
-        dialogsSpy.infoZeroCurrOrders();
+        mainThread(() -> dialogsSpy.dlgCantCopyFromUnreadOrd());
+        mainThread(() -> dialogsSpy.infoZeroCurrOrders());
+        mainThread(() -> dialogsSpy.dlgCantCopyFromUnreadOrd());
+        mainThread(() -> dialogsSpy.dlgCantCopyFromUnreadOrd());
+        mainThread(() -> dialogsSpy.infoZeroCurrOrders());
+        mainThread(() -> dialogsSpy.infoZeroCurrOrders());
 
         viewWaitWithTextId(R.string.dialog_info_cant_copy_unread_order).check(isShowing());
         viewWaitWithTextId(R.string.dialog_button_ok).perform(click());
@@ -336,19 +338,19 @@ public class DialogsTest_DialogQueue extends InstrTestBaseEspresso {
         appStateSpy.prepProblems(makeProblemArr(GOOGLE_MISSING, PERMISSIONS_ANY_OFF));
 
         // 1
-        dialogsSpy.dlgAskDoNotExit();          // should show
+        mainThread(() -> dialogsSpy.dlgAskDoNotExit());          // should show
         // 2
-        dialogsSpy.askInstallGoogle();      // should show - we click CANCEL
+        mainThread(() -> dialogsSpy.askInstallGoogle());      // should show - we click CANCEL
         // 3
-        dialogsSpy.dlgAskPermissionsAll();     // should show
+        mainThread(() -> dialogsSpy.dlgAskPermissionsAll());     // should show
         // 4
-        dialogsSpy.askInstallGoogle();      // should NOT show - problems still not fixed (cancelled) - BUT we clicked CANCEL
+        mainThread(() -> dialogsSpy.askInstallGoogle());      // should NOT show - problems still not fixed (cancelled) - BUT we clicked CANCEL
         // 5
-        dialogsSpy.infoServerStatus();      // should show - DialogFrag_Problems_ServerStatus has ok message, so will show also on null problems
+        mainThread(() -> dialogsSpy.infoServerStatus());      // should show - DialogFrag_Problems_ServerStatus has ok message, so will show also on null problems
         // 6
-        dialogsSpy.askInstallGoogle();      // should NOT show - clicked cancel - eveh though problems still not fixed (cancelled) - we click FIX
+        mainThread(() -> dialogsSpy.askInstallGoogle());      // should NOT show - clicked cancel - eveh though problems still not fixed (cancelled) - we click FIX
         // 7
-        dialogsSpy.infoServerStatus();      // should NOT show - clicked cancel - we just fixed GOOGLE_MISSING problem in askInstallGoogle() dialog above
+        mainThread(() -> dialogsSpy.infoServerStatus());      // should NOT show - clicked cancel - we just fixed GOOGLE_MISSING problem in askInstallGoogle()); dialog above
 
 
         // 1. should SHOW
@@ -390,9 +392,12 @@ public class DialogsTest_DialogQueue extends InstrTestBaseEspresso {
         long timeStartMs = System.currentTimeMillis();
         long offsetMs = (int) (waitTimeMs() * 2);
 
-        showDialogOnTime(timeStartMs + offsetMs, () -> dialogsSpy.dlgCantCopyFromUnreadOrd(), "dlgCantCopyFromUnreadOrd");
-        showDialogOnTime(timeStartMs + offsetMs, () -> dialogsSpy.infoZeroCurrOrders(), "infoZeroCurrOrders");
-        showDialogOnTime(timeStartMs + offsetMs, () -> dialogsSpy.dlgAskDoExit(), "dlgAskDoExit");
+//        showDialogOnTime(timeStartMs + offsetMs, () -> dialogsSpy.dlgCantCopyFromUnreadOrd(), "dlgCantCopyFromUnreadOrd");
+//        showDialogOnTime(timeStartMs + offsetMs, () -> dialogsSpy.infoZeroCurrOrders(), "infoZeroCurrOrders");
+//        showDialogOnTime(timeStartMs + offsetMs, () -> dialogsSpy.dlgAskDoExit(), "dlgAskDoExit");
+        showDialogOnTime(timeStartMs + offsetMs, () -> mainThread(() -> dialogsSpy.dlgCantCopyFromUnreadOrd()), "dlgCantCopyFromUnreadOrd");
+        showDialogOnTime(timeStartMs + offsetMs, () -> mainThread(() -> dialogsSpy.infoZeroCurrOrders()), "infoZeroCurrOrders");
+        showDialogOnTime(timeStartMs + offsetMs, () -> mainThread(() -> dialogsSpy.dlgAskDoExit()), "dlgAskDoExit");
 
         // leave time for the first dialog to show
         appIsShowing = false;
@@ -433,11 +438,11 @@ public class DialogsTest_DialogQueue extends InstrTestBaseEspresso {
                 SWITCH_TO_GPS
         ));
 
-        dialogsSpy.askEnableTracking(
+        mainThread(() -> dialogsSpy.askEnableTracking(
                 false,
                 R.string.dialog_enable_tracking_during_order,
                 R.string.dialog_enable_tracking_now_fixed
-        );
+        ));
 
         viewWaitWithTextId(R.string.dialog_enable_tracking_during_order).check(isShowing());
         viewWaitWithProblem(PERMISSIONS_ANY_OFF).check(isShowing());

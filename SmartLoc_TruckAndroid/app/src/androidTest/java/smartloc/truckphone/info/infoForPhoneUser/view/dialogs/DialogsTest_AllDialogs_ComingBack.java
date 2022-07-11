@@ -17,6 +17,7 @@ import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EPro
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.NETWORK_LONG_OFF;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.PERMISSIONS_ANY_OFF;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.PERMISSION_FILES_OFF;
+import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.mainThread;
 import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.makeProblemArr;
 
 public class DialogsTest_AllDialogs_ComingBack extends InstrTestBase {
@@ -41,8 +42,8 @@ public class DialogsTest_AllDialogs_ComingBack extends InstrTestBase {
 
 
         // schedule multiple dialogs
-        dialogsSpy.dlgAskDoExit();
-        dialogsSpy.askInstallGoogle();
+        mainThread(() -> dialogsSpy.dlgAskDoExit());;
+        mainThread(() -> dialogsSpy.askInstallGoogle());;
         dialogsSpy.askEnableTracking(false, R.string.dialog_enable_tracking_from_notification_or_server_command, R.string.dialog_enable_tracking_now_fixed);
 
         // check first dialog shows
@@ -94,9 +95,9 @@ public class DialogsTest_AllDialogs_ComingBack extends InstrTestBase {
         device.pressHome();
 
         // schedule some dialogs
-        dialogsSpy.dlgAskEnableNetwork();          // should show as second - FIFO
-        dialogsSpy.dlgAskEnableGallery();          // should show as third - FIFO
-        dialogsSpy.dlgCantCopyFromUnreadOrd();     // should show as first - is scheduled LIFO
+        mainThread(() -> dialogsSpy.dlgAskEnableNetwork());;          // should show as second - FIFO
+        mainThread(() -> dialogsSpy.dlgAskEnableGallery());;          // should show as third - FIFO
+        mainThread(() -> dialogsSpy.dlgCantCopyFromUnreadOrd());;     // should show as first - is scheduled LIFO
 
         // come back to top
         uiReturnToApplicationFromRecent();
@@ -127,8 +128,8 @@ public class DialogsTest_AllDialogs_ComingBack extends InstrTestBase {
 //
 //
 //        // schedule multiple dialogs
-//        dialogsSpy.dlgAskDoExit();
-//        dialogsSpy.askInstallGoogle();
+//        mainThread(() -> dialogsSpy.dlgAskDoExit());;
+//        mainThread(() -> dialogsSpy.askInstallGoogle());;
 //        dialogsSpy.askEnableTracking(false, R.string.dialog_enable_tracking_general, R.string.dialog_enable_tracking_now_fixed);
 //
 //        // check first dialog shows

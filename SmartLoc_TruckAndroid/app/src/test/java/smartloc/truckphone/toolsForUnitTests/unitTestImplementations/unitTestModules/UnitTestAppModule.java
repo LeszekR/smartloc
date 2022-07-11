@@ -194,16 +194,15 @@ public class UnitTestAppModule extends AppModule {
     @Provides
     protected GoogleGpsOnDialog provideGoogleGpsOnDialog(@NonNull AppState appState,
                                                          @NotNull VisibilityChecker visibilityChecker) {
-        return Mockito.spy(new GoogleGpsOnDialog(appState, visibilityChecker));
+        return Mockito.spy(new GoogleGpsOnDialog(appState));
     }
 
     @Override
     @Singleton
     @Provides
     protected Dialogs provideDialogs(@NonNull AppState appState,
-                                     @NotNull ReqsStorage reqsStorage,
-                                     @NotNull VisibilityChecker visibilityChecker) {
-        return Mockito.spy(new UnitTestDialogs(appState, reqsStorage, visibilityChecker));
+                                     @NotNull ReqsStorage reqsStorage) {
+        return Mockito.spy(new UnitTestDialogs(appState, reqsStorage));
     }
 
     @Override

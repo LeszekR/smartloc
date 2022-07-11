@@ -22,7 +22,6 @@ import smartloc.truckphone.globals.components.activityComponents.BaseActivity;
 import smartloc.truckphone.globals.components.model.ProblemArr;
 import smartloc.truckphone.info.infoForPhoneUser.view.dialogs.Dialogs;
 import smartloc.truckphone.main.controller.main.AppState;
-import smartloc.truckphone.main.controller.main.VisibilityChecker;
 import smartloc.truckphone.test_helpers.waiting_counters.WaitingLock;
 
 import static smartloc.truckphone.test_helpers.waiting_counters.EWaiter.GoogleGps_CLICKED;
@@ -47,7 +46,6 @@ public class GoogleGpsOnDialog {
     public static final int REQUEST_CODE_ASK_GPS = 999;
 
     private final AppState appState;
-    private final VisibilityChecker visibilityChecker;
 
     @Setter private Info info;
     @Setter private LocActivator locActivator;
@@ -57,12 +55,8 @@ public class GoogleGpsOnDialog {
     private EShowAskTracking eShowProblems;
 
 
-    public GoogleGpsOnDialog(
-            @NotNull AppState appState,
-            @NotNull VisibilityChecker visibilityChecker) {
-
+    public GoogleGpsOnDialog(@NotNull AppState appState) {
         this.appState = appState;
-        this.visibilityChecker = visibilityChecker;
     }
 
     /**
@@ -90,7 +84,7 @@ public class GoogleGpsOnDialog {
         locationRequest.setFastestInterval(5000);
         locationRequest.setPriority(LocationRequest.PRIORITY_HIGH_ACCURACY);
 
-        final SettingsClient client = LocationServices.getSettingsClient(visibilityChecker.getActivity());
+        final SettingsClient client = LocationServices.getSettingsClient(appState.getCurrActivity());
 //        final SettingsClient client = LocationServices.getSettingsClient(actvMain);
 
         final LocationSettingsRequest request = new LocationSettingsRequest.Builder()
@@ -107,22 +101,25 @@ public class GoogleGpsOnDialog {
 //            int i = 0;
 //        });
 
-        task.addOnFailureListener(visibilityChecker.getActivity(), e -> {
-            if (e instanceof ResolvableApiException) {
-                // GPS is off, but this can be fixed by showing the user a dialog.
-                try {
-                    // 1. shows the dialog by calling startResolutionForResult()
-                    // 2. async gets the result in BaseActivity.onActivityResult() where calls
-                    //    onGpsRequestResult() here to update tracking status and show
-                    //    tracking-problems-dialog if should
-                    ((ResolvableApiException) e).startResolutionForResult(
-                            visibilityChecker.getActivity(),
-                            REQUEST_CODE_ASK_GPS);
-                } catch (IntentSender.SendIntentException sendEx) {
-                    // Ignore the error.
-                }
-            }
-        });
+        appState.getCurrActivity().runOnUiThread(
+                () -> {
+                    task.addOnFailureListener(appState.getCurrActivity(), e -> {
+                        if (e instanceof ResolvableApiException) {
+                            // GPS is off, but this can be fixed by showing the user a dialog.
+                            try {
+                                // 1. shows the dialog by calling startResolutionForResult()
+                                // 2. async gets the result in BaseActivity.onActivityResult() where calls
+                                //    onGpsRequestResult() here to update tracking status and show
+                                //    tracking-problems-dialog if should
+                                ((ResolvableApiException) e).startResolutionForResult(
+                                        appState.getCurrActivity(),
+                                        REQUEST_CODE_ASK_GPS);
+                            } catch (IntentSender.SendIntentException sendEx) {
+                                // Ignore the error.
+                            }
+                        }
+                    });
+                });
     }
 
     /**

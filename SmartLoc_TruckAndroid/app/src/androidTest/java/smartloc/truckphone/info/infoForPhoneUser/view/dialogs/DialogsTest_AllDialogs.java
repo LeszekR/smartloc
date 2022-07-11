@@ -90,7 +90,7 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
         String message = mainSpy.getString(R.string.dialog_info_cant_copy_unread_order);
         String buttonText = mainSpy.getString(R.string.dialog_button_ok);
 
-        dialogsSpy.dlgCantCopyFromUnreadOrd();
+        mainThread(() -> dialogsSpy.dlgCantCopyFromUnreadOrd());
 
         uiWaitAssertVisible(uiByText(message));
         viewWithText_checkedIsShowing(buttonText).perform(click());
@@ -102,7 +102,7 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
         String message = mainSpy.getString(R.string.dialog_info_zero_curr_orders);
         String buttonText = mainSpy.getString(R.string.dialog_button_ok);
 
-        dialogsSpy.infoZeroCurrOrders();
+        mainThread(() -> dialogsSpy.infoZeroCurrOrders());
 
         uiWaitAssertVisible(uiByText(message));
         viewWithText_checkedIsShowing(buttonText).perform(click());
@@ -113,7 +113,7 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
     public void showAuthProgres() {
         when(appStateSpy.isAuthCheckerWorking()).thenReturn(true);
 
-        dialogsSpy.dlgShowAuthProgres();
+        mainThread(() -> dialogsSpy.dlgShowAuthProgres());
 
         // Espresso hangs on ProgressBars - we must replace animated drawable with static one
         stopPasswordProgressAnimation();
@@ -153,7 +153,7 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
         );
 
         appStateSpy.prepProblems(problems);
-        dialogsSpy.askReminders();
+        mainThread(() -> dialogsSpy.askReminders());
 
         viewWaitWithTextId(R.string.dialog_reminders_with_problems).check(isShowing());
 
@@ -196,7 +196,7 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
                 PERMISSION_SMS_OFF
         ));
 
-        dialogsSpy.infoServerStatus();
+        mainThread(() -> dialogsSpy.infoServerStatus());
         assertTrue(dialogsSpy.getDialogShowingNow() instanceof DialogFrag_Problems_ServerStatus);
 
         tapFixProblem(RODO_DENIED);
@@ -226,7 +226,7 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
                 GOOGLE_OFF,
                 PERMISSION_SMS_OFF
         ));
-        dialogsSpy.infoServerStatus();
+        mainThread(() -> dialogsSpy.infoServerStatus());
 
         viewWaitWithTextId(R.string.dialog_problems_server_out).check(isShowing());
         viewWaitWithTextId(R.string.dialog_button_cancel).check(isShowing());
@@ -268,7 +268,8 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
 
         // Cancel
         // ...........................................................
-        dialogsSpy.dlgLocTrackerStart();
+        mainThread(() -> dialogsSpy.dlgLocTrackerStart());
+        ;
         viewWaitWithTextId(R.string.dialog_button_cancel).perform(click());
         assertNotExistsWithTextId(R.string.dialog_tracking_start_button_start_now);
 
@@ -291,7 +292,7 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
         int minutesExpect = 48;
         Date dateExpect = new Date(daysExpect * config.ONE_DAY + hoursExpect * config.ONE_HOUR + minutesExpect * config.ONE_MINUTE);
 
-        dialogsSpy.dlgLocTrackerStart();
+        mainThread(() -> dialogsSpy.dlgLocTrackerStart());
         uiWaitAssertVisible(uiByTextId(R.string.dialog_tracking_start_button_start_now));  // Espresso fails here in ver 30
 
         setDialogStartTracking_delayedTime(daysExpect, hoursExpect, minutesExpect);
@@ -328,7 +329,7 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
         doNothing().when(locTrackerSpy).startTaskLoop(isNull());
         doNothing().when(eventReportSpy).sendEventPosition(eq(EEventReport.TRACKING_ON));
 
-        dialogsSpy.dlgLocTrackerStart();
+        mainThread(() -> dialogsSpy.dlgLocTrackerStart());
         viewWaitWithTextId(R.string.dialog_tracking_start_button_start_now).perform(click());
         assertNotExistsWithTextId(R.string.dialog_tracking_start_button_start_now);
 
@@ -368,7 +369,8 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
         // ...........................................................
         /**/
         verify(locTrackerSpy, never()).stop();
-        dialogsSpy.dlgLocTrackerStop();
+        mainThread(() -> dialogsSpy.dlgLocTrackerStop());
+        ;
         viewWaitWithTextId(R.string.dialog_tracking_stop_button_dont_stop).perform(click());
         assertNotExistsWithTextId(R.string.dialog_tracking_stop_button_dont_stop);
         verify(locActivatorSpy, never()).disableAutoActivation();
@@ -394,7 +396,8 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
         int hoursExpect = 23;
         int minutesExpect = 59;
 
-        dialogsSpy.dlgLocTrackerStop();
+        mainThread(() -> dialogsSpy.dlgLocTrackerStop());
+        ;
         uiWaitAssertVisible(uiByTextId(R.string.dialog_tracking_stop_button_dont_stop));
         setDialogStartTracking_delayedTime(daysExpect, hoursExpect, minutesExpect);
         viewWaitWithTextId(R.string.dialog_tracking_stop_button_stop).perform(click());
@@ -483,7 +486,8 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
                 NETWORK_LONG_OFF,
                 GSM_SIGNAL_LOST
         ));
-        dialogsSpy.dlgAskEnableNetwork();
+        mainThread(() -> dialogsSpy.dlgAskEnableNetwork());
+        ;
         viewWaitWithTextId(R.string.dialog_problems_network).check(isShowing());
 
         tapFixProblem(PERMISSIONS_ANY_OFF);
@@ -501,7 +505,8 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
                 PERMISSION_FILES_OFF,
                 PERMISSION_CAMERA_OFF
         ));
-        dialogsSpy.dlgAskEnableCamera();
+        mainThread(() -> dialogsSpy.dlgAskEnableCamera());
+        ;
         viewWaitWithTextId(R.string.dialog_problems_camera).check(isShowing());
 
         tapFixProblem(PERMISSION_FILES_OFF);
@@ -525,14 +530,16 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
 
         // Cancel
         // ...........................................................
-        dialogsSpy.dlgAskEnableGallery();
+        mainThread(() -> dialogsSpy.dlgAskEnableGallery());
+        ;
         viewWaitWithTextId(R.string.dialog_problems_files).check(isShowing());
         onView(withText(R.string.dialog_button_cancel)).perform(click());
         assertNotExistsWithTextId(R.string.dialog_problems_files_ok);
 
         // Fix - no message, the dialog just disappears
         // ...........................................................
-        dialogsSpy.dlgAskEnableGallery();
+        mainThread(() -> dialogsSpy.dlgAskEnableGallery());
+        ;
         uiWaitAssertVisible(uiByTextId(R.string.dialog_problems_files));  // Espresso fails here in ver 30
 
         tapFixProblem(PERMISSION_FILES_OFF);
@@ -548,7 +555,8 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
                 GOOGLE_MISSING,
                 GOOGLE_OFF
         ));
-        dialogsSpy.dlgAskEnableAuth();
+        mainThread(() -> dialogsSpy.dlgAskEnableAuth());
+        ;
         viewWaitWithTextId(R.string.dialog_problems_auth).check(isShowing());
 
         tapFixProblem(PERMISSIONS_ANY_OFF);
@@ -570,7 +578,8 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
         reqsStorage.setRodoAccepted(false);
         assertFalse(appStateSpy.isRodoAccepted());
 
-        dialogsSpy.askRodo();
+        mainThread(() -> dialogsSpy.askRodo());
+        ;
         viewWaitWithTextId(R.string.dialog_rodo_message).check(isShowing());
 
         viewWaitWithTextId(R.string.rodo_accept_button_text).perform(click());
@@ -585,7 +594,8 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
 //        doNothing().when(testMain).exitWithLocationSave();
         doNothing().when(mainSpy).exitNoLocationSave();
 
-        dialogsSpy.askRodo();
+        mainThread(() -> dialogsSpy.askRodo());
+        ;
         uiWaitAssertVisible(uiByTextId(R.string.dialog_rodo_message));  // Espresso fails here in ver 30
 
         viewWaitWithTextId(R.string.dialog_rodo_reject_button_text).perform(click());
@@ -607,14 +617,16 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
         doNothing().when(mainSpy).exitNoLocationSave();
 
         // clear saved dialog state from prev tests
-        dialogsSpy.askPhoneNo();
+        mainThread(() -> dialogsSpy.askPhoneNo());
+        ;
         viewWithId(R.id.phone_number_edit_text).perform(clearText());
         viewWaitWithTextId(R.string.dialog_button_quit_smartloc).perform(click());
 
 
         // Tapped CANCEL
         // ...........................................................
-        dialogsSpy.askPhoneNo();
+        mainThread(() -> dialogsSpy.askPhoneNo());
+        ;
         uiWaitAssertVisible(uiByTextId(R.string.dialog_phone_first_declare));
 
         viewWaitWithTextId(R.string.dialog_phone_first_declare).check(isShowing());
@@ -635,7 +647,8 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
         // bad phone - button "OK" disabled
         // correct phone - button "OK" enabled
         // click "OK": check reqsStorage for phone No
-        dialogsSpy.askPhoneNo();
+        mainThread(() -> dialogsSpy.askPhoneNo());
+        ;
         uiWaitAssertVisible(uiByTextId(R.string.dialog_phone_first_declare));  // Espresso fails here in ver 30
         viewWaitWithTextId(R.string.dialog_button_quit_smartloc).check(matches(withTextColor(R.color.dialog_button_enabled_text)));
 
@@ -685,7 +698,8 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
 
         // open again while still phone not saved
         // - last edit should show on opening again (until phone is saved in storage)
-        dialogsSpy.askPhoneNo();
+        mainThread(() -> dialogsSpy.askPhoneNo());
+        ;
         uiWaitAssertVisible(uiByTextId(R.string.dialog_phone_first_declare));
         viewWithId(R.id.phone_country_code_spinner).check(matches(withSpinnerText(countryName)));
         viewWithId(R.id.phone_number_edit_text).check(matches(withText(phoneNoPurged)));
@@ -696,7 +710,8 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
         String phoneNo, countryName, countryCode;
 
         // phone correct - SAVE
-        dialogsSpy.askPhoneNo();
+        mainThread(() -> dialogsSpy.askPhoneNo());
+        ;
         uiWaitAssertVisible(uiByTextId(R.string.dialog_phone_first_declare));  // Espresso fails here in ver 30
 
         countryName = "DK";
@@ -726,7 +741,8 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
         String newCountryName = "RS";
         String newCountryCode = "381";
 
-        dialogsSpy.askPhoneNo();
+        mainThread(() -> dialogsSpy.askPhoneNo());
+        ;
         uiWaitAssertVisible(uiByTextId(R.string.dialog_phone_change)); // Espresso fails here in ver 30
         assertNotExistsWithTextId(R.string.dialog_phone_first_declare);
         assertNotExistsWithTextId(R.string.dialog_button_quit_smartloc);
@@ -749,7 +765,8 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
         assertEquals(countryCode + phoneNo, reqsStorage.getPhoneNo());
 
         // until saved new - old phoneNo should show in dialog (unsaved edit should be ignored)
-        dialogsSpy.askPhoneNo();
+        mainThread(() -> dialogsSpy.askPhoneNo());
+        ;
         uiWaitAssertVisible(uiByTextId(R.string.dialog_phone_change)); // Espresso fails here in ver 30
         viewWithId(R.id.phone_country_code_spinner).check(matches(withSpinnerText(countryName)));
         viewWithId(R.id.phone_number_edit_text).check(matches(withText(phoneNo)));
@@ -769,7 +786,8 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
         assertEquals(newCountryCode + newPhoneNo, reqsStorage.getPhoneNo());
 
         // only now last edit should appear since it is already saved
-        dialogsSpy.askPhoneNo();
+        mainThread(() -> dialogsSpy.askPhoneNo());
+        ;
         uiWaitAssertVisible(uiByTextId(R.string.dialog_phone_change)); // Espresso fails here in ver 30
         viewWithId(R.id.phone_country_code_spinner).check(matches(withSpinnerText(newCountryName)));
         viewWithId(R.id.phone_number_edit_text).check(matches(withText(newPhoneNo)));
@@ -781,14 +799,16 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
         assertTrue(appStateSpy.hasProblem(GOOGLE_MISSING));
 
         // Cancel
-        dialogsSpy.askInstallGoogle();
+        mainThread(() -> dialogsSpy.askInstallGoogle());
+        ;
         viewWaitWithTextId(GOOGLE_MISSING.dialogTxt).check(matches(isDisplayed()));
         viewWaitWithTextId(R.string.dialog_button_fix_problem).check(matches(isDisplayed()));
         viewWaitWithTextId(R.string.dialog_button_cancel).perform(click());
         assertTrue(appStateSpy.hasProblem(GOOGLE_MISSING));
 
         // Fix
-        dialogsSpy.askInstallGoogle();
+        mainThread(() -> dialogsSpy.askInstallGoogle());
+        ;
         viewWaitWithTextId(GOOGLE_MISSING.dialogTxt).check(matches(isDisplayed()));
         viewWaitWithTextId(R.string.dialog_button_fix_problem).perform(click());
         assertFalse(appStateSpy.hasProblem(GOOGLE_MISSING));
@@ -800,14 +820,14 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
         assertTrue(appStateSpy.hasProblem(GOOGLE_OFF));
 
         // Cancel
-        dialogsSpy.askTurnOnGoogle();
+        mainThread(() -> dialogsSpy.askTurnOnGoogle());
         viewWaitWithTextId(GOOGLE_OFF.dialogTxt).check(matches(isDisplayed()));
         viewWaitWithTextId(R.string.dialog_button_fix_problem).check(matches(isDisplayed()));
         viewWaitWithTextId(R.string.dialog_button_cancel).perform(click());
         assertTrue(appStateSpy.hasProblem(GOOGLE_OFF));
 
         // Fix
-        dialogsSpy.askTurnOnGoogle();
+        mainThread(() -> dialogsSpy.askTurnOnGoogle());
         uiWaitAssertVisible(uiByTextId(GOOGLE_OFF.dialogTxt)); // Espresso fails here in ver 30
         viewWaitWithTextId(GOOGLE_OFF.dialogTxt).check(matches(isDisplayed()));
         viewWaitWithTextId(R.string.dialog_button_fix_problem).perform(click());
@@ -820,14 +840,15 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
         assertTrue(appStateSpy.hasProblem(PERMISSIONS_ANY_OFF));
 
         // Cancel
-        dialogsSpy.dlgAskPermissionsAll();
+        mainThread(() -> dialogsSpy.dlgAskPermissionsAll());
         viewWaitWithTextId(PERMISSIONS_ANY_OFF.dialogTxt).check(matches(isDisplayed()));
         viewWaitWithTextId(R.string.dialog_button_fix_problem).check(matches(isDisplayed()));
         viewWaitWithTextId(R.string.dialog_button_cancel).perform(click());
         assertTrue(appStateSpy.hasProblem(PERMISSIONS_ANY_OFF));
 
         // Fix
-        dialogsSpy.dlgAskPermissionsAll();
+        mainThread(() -> dialogsSpy.dlgAskPermissionsAll());
+        ;
         viewWaitWithTextId(PERMISSIONS_ANY_OFF.dialogTxt).check(matches(isDisplayed()));
         viewWaitWithTextId(R.string.dialog_button_fix_problem).perform(click());
         assertFalse(appStateSpy.hasProblem(PERMISSIONS_ANY_OFF));
@@ -840,14 +861,16 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
         doNothing().when(mainSpy).exitWithLocationSave();
 
         // Cancel
-        dialogsSpy.dlgAskDoExit();
+        mainThread(() -> dialogsSpy.dlgAskDoExit());
+        ;
         viewWaitWithTextId(R.string.dialog_quit).check(matches(isDisplayed()));
         viewWaitWithTextId(R.string.dialog_button_quit_smartloc).check(matches(isDisplayed()));
         viewWaitWithTextId(R.string.dialog_button_dont_quit).perform(click());
         verify(mainSpy, never()).exitWithLocationSave();
 
         // Quit
-        dialogsSpy.dlgAskDoExit();
+        mainThread(() -> dialogsSpy.dlgAskDoExit());
+        ;
         viewWaitWithTextId(R.string.dialog_button_quit_smartloc).perform(click());
         verify(mainSpy, times(1)).exitWithLocationSave();
     }
@@ -857,14 +880,16 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
         doNothing().when(mainSpy).exitWithLocationSave();
 
         // Cancel
-        dialogsSpy.dlgAskDoNotExit();
+        mainThread(() -> dialogsSpy.dlgAskDoNotExit());
+        ;
         uiWaitAssertVisible(uiByTextId(R.string.dialog_really_quit));  // Espresso fails here in ver 30
         viewWaitWithTextId(R.string.dialog_button_quit_smartloc).check(matches(isDisplayed()));
         viewWaitWithTextId(R.string.dialog_button_dont_quit).perform(click());
         verify(mainSpy, never()).exitWithLocationSave();
 
         // Quit
-        dialogsSpy.dlgAskDoNotExit();
+        mainThread(() -> dialogsSpy.dlgAskDoNotExit());
+        ;
         uiWaitAssertVisible(uiByTextId(R.string.dialog_button_quit_smartloc));
         viewWaitWithTextId(R.string.dialog_button_quit_smartloc).perform(click());
         verify(mainSpy, times(1)).exitWithLocationSave();
@@ -888,18 +913,21 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
      * https://www.reddit.com/r/androiddev/comments/9vl9s8/test_progress_dialog_with_espresso/
      */
     private void stopPasswordProgressAnimation() {
-        DialogFrag_ProgressAuth dialog = ((DialogFrag_ProgressAuth) dialogsSpy.getDialogShowingNow());
+//        DialogFrag_ProgressAuth dialog = ((DialogFrag_ProgressAuth) dialogsSpy.getDialogShowingNow()
         WaitingThread waitingThread = new WaitingThread(100, 2000) {
             ProgressBar progressBar;
 
             public boolean task() {
-                return dialog.getProgressPassword() != null;
+                DialogFrag_ProgressAuth dialog = ((DialogFrag_ProgressAuth) dialogsSpy.getDialogShowingNow());
+                return dialog != null && dialog.getProgressPassword() != null;
             }
         };
         waitingThread.start();
         WaitingUtils.joinWaitingThread(waitingThread);
         Drawable notAnimatedDrawable = ContextCompat.getDrawable(visibilityChecker.getActivity(), R.drawable.main_but_exit);
 //        Drawable notAnimatedDrawable = ContextCompat.getDrawable(activityTestRule.getActivity(), R.drawable.main_but_exit);
-        dialog.getProgressPassword().setIndeterminateDrawable(notAnimatedDrawable);
+        ((DialogFrag_ProgressAuth) dialogsSpy.getDialogShowingNow())
+                .getProgressPassword().setIndeterminateDrawable(notAnimatedDrawable);
+//        dialog.getProgressPassword().setIndeterminateDrawable(notAnimatedDrawable);
     }
 }

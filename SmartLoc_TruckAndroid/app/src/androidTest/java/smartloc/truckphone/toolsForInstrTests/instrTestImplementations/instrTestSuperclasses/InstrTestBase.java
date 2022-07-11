@@ -259,6 +259,8 @@ public class InstrTestBase {
 
     @After
     public void tearDown() {
+        mainLoopSpy.stop();
+        locTrackerSpy.stop();
         // If exception was thrown by Espresso then here we may still have running WaitingThread
         WaitingUtils.killThread(waitingThread);
         WaitingLock.deactivate();

@@ -91,11 +91,11 @@ public class MainLoop_remindersTask_Test {
         reqsStorage = appGraph.reqsStorage();
         Util util = appGraph.util();
 
-        dialogsSpy = spy(new UnitTestDialogs(appStateMock, reqsStorage, visibilityCheckerMock));
+        dialogsSpy = spy(new UnitTestDialogs(appStateMock, reqsStorage));
         remindersSpy = spy(new Reminders(appStateMock, dialogsSpy, reqsStorage));
         notificationsSpy = spy(new Notifications(main));
         soundSpy = spy(new Sound(main));
-        googleGpsOnDialogSpy = spy(new GoogleGpsOnDialog(appStateMock, visibilityCheckerMock));
+        googleGpsOnDialogSpy = spy(new GoogleGpsOnDialog(appStateMock));
         infoSpy = spy(new Info(appStateMock, dialogsSpy, googleGpsOnDialogSpy, notificationsSpy, remindersSpy, soundSpy, util));
         mainLoopSpy = spy(new UnitTestMainLoop(config, utilsTimeMock, appStateMock, mainStorage,
                 mainLoopEngineMock, locTrackerMock, locActivatorMock, infoSpy, remindersSpy,

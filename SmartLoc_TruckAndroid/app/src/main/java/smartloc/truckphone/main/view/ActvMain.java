@@ -57,7 +57,7 @@ public class ActvMain extends BaseActivity {
     protected void onCreate(Bundle savedInstanceState) {
         ((Main) getApplicationContext()).appGraph.inject(this);
         super.onCreate(savedInstanceState);
-        runOnUiThread(this::observeViewModel);
+        observeViewModel();
         addDebugButton();
     }
 

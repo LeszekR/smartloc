@@ -35,6 +35,7 @@ import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EPro
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.PERMISSION_LOC_OFF;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.RODO_DENIED;
 import static smartloc.truckphone.info.infoForPhoneUser.view.dialogs.DialogFrag_Problems.brothersId_Problems;
+import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.mainThread;
 import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.makeProblemArr;
 
 public class Reminders_Test extends InstrTestBase {
@@ -94,7 +95,7 @@ public class Reminders_Test extends InstrTestBase {
         appStateSpy.prepProblems(problems);
         reqsStorage.setReminders(null);
 
-        reminders.showReminders(problems, false);
+        mainThread(() -> reminders.showReminders(problems, false));
 
         assertNotExistsWithTextId(R.string.dialog_reminders_with_problems);
         viewWaitWithTextId(R.string.dialog_reminders_ok).check(isShowing());
@@ -116,7 +117,7 @@ public class Reminders_Test extends InstrTestBase {
         reqsStorage.setReminders(null);
         String remindersStr = problems.convertToString();
 
-        reminders.showReminders(problems, false);
+        mainThread(() -> reminders.showReminders(problems, false));
 
         uiWaitAssertVisible(uiByTextId(R.string.dialog_reminders_with_problems)); // Espresso fails here in ver 30
         assertTrue(reminders.hasSuccess(EMainTask.MAINLOOP_REMINDERS));
@@ -137,7 +138,7 @@ public class Reminders_Test extends InstrTestBase {
         problems.add(PASSWORD_MISSING);
         appStateSpy.prepProblems(problems);
 
-        reminders.showReminders(problems, false);
+        mainThread(() -> reminders.showReminders(problems, false));
 
         assertFalse(reminders.hasSuccess(EMainTask.MAINLOOP_REMINDERS));
         assertNotEquals(problems.convertToString(), reqsStorage.getReminders());
@@ -152,7 +153,7 @@ public class Reminders_Test extends InstrTestBase {
         problems.clear();
         appStateSpy.prepProblems(problems);
 
-        reminders.showReminders(problems, false);
+        mainThread(() -> reminders.showReminders(problems, false));
 
         assertFalse(reminders.hasSuccess(EMainTask.MAINLOOP_REMINDERS));
         assertNotNull(reqsStorage.getReminders());
@@ -166,7 +167,7 @@ public class Reminders_Test extends InstrTestBase {
 
         // first we show any other dialog to prevent first-scheduled reminders from
         // showing and purging Dialogs.dialogQueue from its brothers
-        dialogsSpy.dlgAskDoExit();
+        mainThread(() -> dialogsSpy.dlgAskDoExit());
 
         // 1.
         problems = makeProblemArr(
@@ -174,20 +175,20 @@ public class Reminders_Test extends InstrTestBase {
                 PERMISSION_LOC_OFF,
                 PASSWORD_MISSING);
         appStateSpy.prepProblems(problems);
-        reminders.showReminders(problems, false);
+        mainThread(() -> reminders.showReminders(problems, false));
 
         // 2.
-        reminders.showReminders(problems, false);
+        mainThread(() -> reminders.showReminders(problems, false));
 
         // 3.
         problems.remove(PERMISSION_LOC_OFF);
         appStateSpy.prepProblems(problems);
-        reminders.showReminders(problems, false);
+        mainThread(() -> reminders.showReminders(problems, false));
 
         // 4.
         problems = makeProblemArr(RODO_DENIED);
         appStateSpy.prepProblems(problems);
-        reminders.showReminders(problems, false);
+        mainThread(() -> reminders.showReminders(problems, false));
 
         // close dialog on top
         viewWaitWithTextId(R.string.dialog_button_dont_quit).perform(click());
@@ -323,10 +324,10 @@ public class Reminders_Test extends InstrTestBase {
         // to stop showing askReminders() immediately but force adding it to dialogQueue instead
         // IMPORTANT: you must close this dialog after app comes to front from notification click
         // see: showNotifReminders_tapNotif_assertReminders() below
-        dialogsSpy.dlgAskDoExit();
+        mainThread(() -> dialogsSpy.dlgAskDoExit());
 
         // simulate other reminders waiting to show (just one, Reminders drop others on scheduling new)
-        dialogsSpy.askReminders();
+        mainThread(() -> dialogsSpy.askReminders());
 
         assertEquals(1, dialogsSpy.countBrothers(brothersId));
         uiWaitAssertVisible(uiByTextId(R.string.dialog_button_dont_quit));

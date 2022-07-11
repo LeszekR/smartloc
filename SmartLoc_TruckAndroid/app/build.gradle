@@ -33,6 +33,7 @@ android {
         // behavior for your app if your target API level is lower than "19".
         // https://developer.android.com/guide/practices/compatibility#java
         targetSdkVersion 32
+//        targetSdkVersion 32
 //        targetSdkVersion rootProject.ext.targetSdkVersion
         versionName rootProject.ext.versionName
 

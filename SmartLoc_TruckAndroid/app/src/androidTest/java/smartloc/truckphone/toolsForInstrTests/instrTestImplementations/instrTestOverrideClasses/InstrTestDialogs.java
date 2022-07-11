@@ -5,16 +5,14 @@ import org.jetbrains.annotations.NotNull;
 import androidx.annotation.NonNull;
 import smartloc.truckphone.info.infoForPhoneUser.view.dialogs.Dialogs;
 import smartloc.truckphone.main.controller.main.AppState;
-import smartloc.truckphone.main.controller.main.VisibilityChecker;
 import smartloc.truckphone.main.model.ReqsStorage;
 
 public class InstrTestDialogs extends Dialogs {
 
     public InstrTestDialogs(
             @NonNull AppState appState,
-            @NotNull ReqsStorage reqsStorage,
-            @NotNull VisibilityChecker visibilityChecker) {
-        super(appState, reqsStorage, visibilityChecker);
+            @NotNull ReqsStorage reqsStorage) {
+        super(appState, reqsStorage);
     }
 
 //    public DialogQueue getDialogQueue() {

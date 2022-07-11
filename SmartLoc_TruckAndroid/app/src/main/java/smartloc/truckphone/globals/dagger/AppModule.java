@@ -249,16 +249,15 @@ public class AppModule {
     @Provides
     protected GoogleGpsOnDialog provideGoogleGpsOnDialog(@NonNull AppState appState,
                                                          @NotNull VisibilityChecker visibilityChecker) {
-        return new GoogleGpsOnDialog(appState, visibilityChecker);
+        return new GoogleGpsOnDialog(appState);
     }
 
     @Singleton
     @Provides
     protected Dialogs provideDialogs(
             @NonNull AppState appState,
-            @NotNull ReqsStorage reqsStorage,
-            @NotNull VisibilityChecker visibilityChecker) {
-        return new Dialogs(appState, reqsStorage, visibilityChecker);
+            @NotNull ReqsStorage reqsStorage) {
+        return new Dialogs(appState, reqsStorage);
     }
 
     @Singleton
