@@ -21,7 +21,7 @@ android {
 
     defaultConfig {
         applicationId "smartloc.truckphone"
-        minSdkVersion 18
+        minSdkVersion 19
         // The targetSdkVersion attribute does not prevent your app from being installed on
         // platform versions that are higher than the specified value, but it is important because
         // it indicates to the system whether your app should inherit behavior changes in newer
@@ -126,19 +126,19 @@ android {
             dimension 'stage'
             versionNameSuffix "-dev"
 //            applicationIdSuffix '.dev'
-            minSdkVersion 15
+            minSdkVersion 19
             resConfigs 'pl', 'en', 'hdpi'
 //            // To avoid using legacy multidex when building from the command line,
 //            // set minSdkVersion to 21 or higher. When using Android Studio 2.3 or higher,
 //            // the build automatically avoids legacy multidex when deploying to a device running
 //            // API level 21 or higher—regardless of what you set as your minSdkVersion.
-//            minSdkVersion 21
+//            minSdkVersion 19
         }
         // include all language and density versions for full range of APKs in the final bundle
         prod {
             dimension 'stage'
             versionNameSuffix "-prod"
-            minSdkVersion 15
+            minSdkVersion 19
             // If you've configured the defaultConfig block for the release version of
             // your app, you can leave this block empty and Gradle uses configurations in
             // the defaultConfig block instead. You still need to create this flavor.
@@ -147,20 +147,20 @@ android {
         uiAutomator {
             dimension "stage"
             versionNameSuffix "-uiauto"
-            minSdkVersion 18
+            minSdkVersion 19
         }
 //        // Do NOT differentiate for api versions - the app does not differ in its features for any version
 //        // dimension: api version
 //        // ..........................................
 //        api15 {
 //            dimension 'api'
-//            minSdkVersion 15
-//            targetSdkVersion 15
+//            minSdkVersion 19
+//            targetSdkVersion 18
 //            maxSdkVersion 17
 //        }
 //        api18 {
 //            dimension 'api'
-//            minSdkVersion 18
+//            minSdkVersion 19
 //        }
     }
     testOptions {
