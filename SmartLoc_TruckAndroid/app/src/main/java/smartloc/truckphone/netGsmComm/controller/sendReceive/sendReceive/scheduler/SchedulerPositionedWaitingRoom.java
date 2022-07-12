@@ -9,7 +9,6 @@ import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import io.reactivex.Scheduler;
 import smartloc.truckphone.features.tracking.model.LocStorage;
 import smartloc.truckphone.globals.components.taskRunner.IELoopTask;
 import smartloc.truckphone.globals.components.taskRunner.ILoopTaskSuccessChecker;

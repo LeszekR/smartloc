@@ -671,37 +671,50 @@ public class InstrTestBase {
 
         util.openPhoneSettings(EPhoneSettings.MOBILE_DATA);
 
-        List<UiObject2> switchList;
-        UiObject2 switchGSM;
-
         if (isSdkVersionMin(28)) {
             uiWaitClick_byTextsContained(true, false, "Network & internet");
             uiWaitClick_byTextsContained(true, false, "obile network");
+//            uiWaitAssertGone(By.textContains("obile network"));
         } else if (isSdkVersionMin(26)) {
             uiWaitClick_byTextsContained(true, false, "ata usage");
             uiWaitClick_byTextsContained(true, false, "ata usage");
+            uiWaitAssertGone(By.textContains("ata usage"));
         } else {
             uiWaitClick_byTextsContained(true, false, "ata usage");
+            uiWaitAssertGone(By.textContains("ata usage"));
         }
 
-        switchList = uiWaitFindManyBy(By.clazz("android.widget.Switch"));
-        if (switchList.size() == 0)
-            switchList = uiWaitFindManyBy(By.res("com.android.settings:id/switchWidget"));
-        switchGSM = switchList.get(0);
+//        List<UiObject2> switchList;
+//        UiObject2 switchGSM;
+//
+//        switchList = uiWaitFindManyBy(By.clazz("android.widget.Switch"));
+//        if (switchList == null || switchList.size() == 0)
+//            switchList = uiWaitFindManyBy(By.res("com.android.settings:id/switchWidget"));
+//
+//        assert switchList != null && switchList.size() > 0;
+//
+//        switchGSM = switchList.get(0);
 
-        switch (switchState) {
-            case ON:
-                if (!switchGSM.isChecked())
-                    switchGSM.click();
-                break;
-            case OFF:
-                if (switchGSM.isChecked())
-                    switchGSM.click();
-                break;
+        UiObject switchGSM = device.findObject(new UiSelector().className("android.widget.Switch"));
+
+        try {
+            switch (switchState) {
+                case ON:
+                    if (!switchGSM.isChecked())
+                        switchGSM.click();
+                    break;
+                case OFF:
+                    if (switchGSM.isChecked())
+                        switchGSM.click();
+                    break;
+            }
+        } catch (UiObjectNotFoundException e) {
+            e.printStackTrace();
+            fail();
         }
 
 //        if (!isSdkVersionExactly(28))  nie: 24,25,26,28,29,30
-        uiWaitClick_byTextsContained(false, false, "OK");
+//        uiWaitClick_byTextsContained(false, false, "OK");
 
         uiGoBackToApp(isVisible);
     }
