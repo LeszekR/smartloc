@@ -134,7 +134,7 @@ public class AppState_Test {
 
     @Before
     public void setUp() {
-        MockitoAnnotations.initMocks(this);
+        MockitoAnnotations.openMocks(this);
 
         mainStorage = spy(new MainStorage(main));
         reqsStorage = spy(new ReqsStorage(main));

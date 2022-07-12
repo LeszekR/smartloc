@@ -241,7 +241,6 @@ public class InstrTestBase {
 
         reset(mainSpy, /*appStateSpy,*/ problemFixerSpy, eventReportSpy, locActivatorSpy,
                 dialogsSpy, notificationsSpy, locTrackerSpy, mainLoopSpy, remindersSpy);
-//        reset(mainSpy, mainLoopSpy, appStateSpy, problemFixerSpy, dialogsSpy, locTrackerSpy);
 
         // this must be done AFTER appStateSpy reset
         appStateSpy.killProblemsAll();
@@ -533,13 +532,19 @@ public class InstrTestBase {
     }
 
     protected boolean uiWaitIsAppVisible() {
+        long timeStart = System.currentTimeMillis();
         waitingThread_A = WaitingUtils.justStartWaitingWithTask(
                 3,  // it's only to try several times - the real timeout goes on in device.wait()
                 1,  // it's only to try several times - the real timeout goes on in device.wait()
                 () -> deviceWaitForVisible(By.pkg(PACKAGE_NAME).depth(0)));
         WaitingUtils.joinWaitingThread(waitingThread_A);
 
-        return deviceWaitForVisible(By.pkg(PACKAGE_NAME).depth(0));
+        final Boolean success = deviceWaitForVisible(By.pkg(PACKAGE_NAME).depth(0));
+
+        long timeEnd = System.currentTimeMillis();
+        MyLog.d(TAG, ":::waitTime::: " + (timeEnd - timeStart) + " ms");
+
+        return success;
     }
 
     protected void uiGoToBackground_AndBackToTop() {

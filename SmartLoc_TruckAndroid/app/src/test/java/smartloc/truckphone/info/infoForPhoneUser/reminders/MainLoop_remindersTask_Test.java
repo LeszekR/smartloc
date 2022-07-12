@@ -82,7 +82,7 @@ public class MainLoop_remindersTask_Test {
 
     @Before
     public void setUp() throws Exception {
-        MockitoAnnotations.initMocks(this);
+        MockitoAnnotations.openMocks(this);
 
         AppGraph appGraph = Main.getMainContext().appGraph;
         main = appGraph.main();

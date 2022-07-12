@@ -73,18 +73,32 @@ public class InstrTestUtils {
         InstrumentationRegistry.getInstrumentation().runOnMainSync(runnable);
     }
 
+//    private static int waitTimeoutDynamic;
+//    private static int waitTimeoutTotal;
+//    private static int waitTimeoutAttempts = 0;
+//
+//    /**
+//     * Dynamically adjusts UiAutomator wait timeout to current machine and config speed
+//     */
+//    public static void setWaitTimeoutDynamic(int newTimeout) {
+//        waitTimeoutAttempts++;
+//        waitTimeoutTotal += newTimeout;
+//        waitTimeoutDynamic =  waitTimeoutTotal / waitTimeoutAttempts;
+//        MyLog.d(TAG, ":::waitTime-SET::: attempt=" + waitTimeoutAttempts + ", total=" + waitTimeoutTotal + ", dynamic=" + waitTimeoutDynamic + " ms");
+//    }
+
     public static int waitTimeMs() {
-        int multi;
-        int version = Build.VERSION.SDK_INT;
-        if (version <= 24)
-            multi = 6;
-        else if (version < 30)
-            multi = 3;
-        else if (version == 30)
-            multi = 4;
-        else
-            multi = 3;
-        return (Util.isEmulator() ? multi : 1) * LAUNCH_TIMEOUT_MS;
+            double multi;
+            int version = Build.VERSION.SDK_INT;
+            if (version <= 24)
+                multi = 2;
+            else if (version < 30)
+                multi = 1.5;
+            else if (version == 30)
+                multi = 1.5;
+            else
+                multi = 2;
+        return (int) ((Util.isEmulator() ? multi : 1) * LAUNCH_TIMEOUT_MS);
     }
 
     public static ProblemArr makeProblemArr(@Nullable EProblem... problems) {
