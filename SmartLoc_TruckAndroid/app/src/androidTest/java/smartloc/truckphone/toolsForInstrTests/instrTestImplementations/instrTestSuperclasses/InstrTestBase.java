@@ -671,34 +671,21 @@ public class InstrTestBase {
                     && (telephonyManager.getDataState() != TelephonyManager.DATA_DISCONNECTED);
         else
             isOn = telephonyManager.isDataEnabled();
+
         if (isOn == switchState.equals(ON))
             return;
 
         util.openPhoneSettings(EPhoneSettings.MOBILE_DATA);
 
         if (isSdkVersionMin(28)) {
-            uiWaitClick_byTextsContained(true, false, "Network & internet");
-            uiWaitClick_byTextsContained(true, false, "obile network");
-//            uiWaitAssertGone(By.textContains("obile network"));
+            uiWaitClick_byTextsContained(true, true, "Network & internet");
+            uiWaitClick_byTextsContained(true, true, "obile network");
         } else if (isSdkVersionMin(26)) {
-            uiWaitClick_byTextsContained(true, false, "ata usage");
-            uiWaitClick_byTextsContained(true, false, "ata usage");
-            uiWaitAssertGone(By.textContains("ata usage"));
+            uiWaitClick_byTextsContained(true, true, "ata usage");
+            uiWaitClick_byTextsContained(true, true, "ata usage");
         } else {
-            uiWaitClick_byTextsContained(true, false, "ata usage");
-            uiWaitAssertGone(By.textContains("ata usage"));
+            uiWaitClick_byTextsContained(true, true, "ata usage");
         }
-
-//        List<UiObject2> switchList;
-//        UiObject2 switchGSM;
-//
-//        switchList = uiWaitFindManyBy(By.clazz("android.widget.Switch"));
-//        if (switchList == null || switchList.size() == 0)
-//            switchList = uiWaitFindManyBy(By.res("com.android.settings:id/switchWidget"));
-//
-//        assert switchList != null && switchList.size() > 0;
-//
-//        switchGSM = switchList.get(0);
 
         UiObject switchGSM = device.findObject(new UiSelector().className("android.widget.Switch"));
 
@@ -899,7 +886,8 @@ public class InstrTestBase {
             if (hasIt) {
                 uiWaitFindBy(uiByTextContains(tx)).click();
                 if (waitTillGone)
-                    uiWaitAssertGone(uiByTextContains(tx));
+                    device.waitForWindowUpdate(PACKAGE_NAME, waitTimeMs());
+//                    uiWaitAssertGone(uiByTextContains(tx));
                 break;
             }
         }

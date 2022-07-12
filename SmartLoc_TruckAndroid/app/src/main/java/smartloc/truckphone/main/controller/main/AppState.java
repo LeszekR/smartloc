@@ -48,7 +48,6 @@ import smartloc.truckphone.main.controller.main.mainLoop.EMainTask;
 import smartloc.truckphone.main.controller.requirements.Permissions;
 import smartloc.truckphone.main.model.MainStorage;
 import smartloc.truckphone.main.model.ReqsStorage;
-import smartloc.truckphone.main.view.ActvMain;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.ESendNowMode;
 import smartloc.truckphone.netGsmComm.model.SendStorage;
 import smartloc.truckphone.netGsmComm.model.packet.PacketToServer;
@@ -60,6 +59,7 @@ import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EPro
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.GOOGLE_MISSING;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.GOOGLE_OFF;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.GPS_OFF;
+import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.GSM_SIGNAL_LOST;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.HTTP_CONN_TIMEOUT;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.HTTP_SERV_NOT_FOUND;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.NETWORK_LONG_OFF;
@@ -78,7 +78,6 @@ import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EPro
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.SERV_INTERNAL_ERR;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.SERV_PASSWORD_REJECT;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.SERV_PHONE_UNKNOWN_TO_SERVER;
-import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.GSM_SIGNAL_LOST;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.TRACKING_OFF;
 import static smartloc.truckphone.info.infoForPhoneUser.model.EServerStatus.HTTP_OK;
 import static smartloc.truckphone.info.infoForPhoneUser.model.EServerStatus.OUT;
@@ -298,7 +297,8 @@ public class AppState {
 
     private ProblemArr checkForTracking(boolean ignoreTrackingOn) {
         ProblemArr problemsTrackingItself = new ProblemArr();
-        if (!ignoreTrackingOn) problemsTrackingItself = checkForFeature(REQUIREMENTS_TRACKING_ITSELF);
+        if (!ignoreTrackingOn)
+            problemsTrackingItself = checkForFeature(REQUIREMENTS_TRACKING_ITSELF);
         ProblemArr problemsTrackingAny = checkForFeature(REQUIREMENTS_TRACKING_ANY);
         ProblemArr problemsTrackingGps = checkForFeature(REQUIREMENTS_TRACKING_GPS);
         ProblemArr problemsTrackingNet = checkForFeature(REQUIREMENTS_TRACKING_NET);
@@ -777,8 +777,11 @@ public class AppState {
         if (Build.VERSION.SDK_INT < 26)
             return (telephonyManager.getSimState() == TelephonyManager.SIM_STATE_READY)
                     && (telephonyManager.getDataState() != TelephonyManager.DATA_DISCONNECTED);
-        else
+        else if (ActivityCompat.checkSelfPermission(main,
+                Manifest.permission.READ_PHONE_STATE) == PackageManager.PERMISSION_GRANTED)
             return telephonyManager.isDataEnabled();
+        else
+            return false;
     }
 
     public boolean hasGsmSignal() {

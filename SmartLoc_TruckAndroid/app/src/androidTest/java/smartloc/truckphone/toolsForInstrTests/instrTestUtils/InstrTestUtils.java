@@ -91,11 +91,11 @@ public class InstrTestUtils {
             double multi;
             int version = Build.VERSION.SDK_INT;
             if (version <= 24)
-                multi = 2;
+                multi = 3;
             else if (version < 30)
-                multi = 1.5;
+                multi = 2;
             else if (version == 30)
-                multi = 1.5;
+                multi = 2;
             else
                 multi = 2;
         return (int) ((Util.isEmulator() ? multi : 1) * LAUNCH_TIMEOUT_MS);
