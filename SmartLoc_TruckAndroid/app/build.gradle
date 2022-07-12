@@ -33,8 +33,6 @@ android {
         // behavior for your app if your target API level is lower than "19".
         // https://developer.android.com/guide/practices/compatibility#java
         targetSdkVersion 32
-//        targetSdkVersion 32
-//        targetSdkVersion rootProject.ext.targetSdkVersion
         versionName rootProject.ext.versionName
 
         multiDexEnabled true
@@ -66,29 +64,18 @@ android {
     buildTypes {
         debug {
             // set to 'false' to speed up the build in debug mode
-            // set to 'true' to have the code shrank as in release version
-            // shrink the resources
             shrinkResources false
-            // shrink the code
             minifyEnabled false
 
-//            // set to 'false' not to use Proguard but "experimental code shrinker that's built into
-//            // the Android plugin for Gradle. This shrinker supports Instant Run, unlike ProGuard."
-//            // source: https://developer.android.com/studio/build/shrink-code
-            //useProguard false
-            // Commented out due to Gradle sync issue:
-            // INFO: DSL element 'useProguard' is obsolete and will be removed soon. Use 'android.enableR8' in gradle.properties to switch between R8 and Proguard.
-
-//            ext.enableCrashlytics = false
+            ext.enableCrashlytics = false
 
             // allow caching (?) and thus speed up the build
             ext.alwaysUpdateBuildId = true
         }
         release {
             // make APK as small as possible and as difficult to reverse engineer as possible
-            // shrink the resources
+            // set to 'true' to have the code shrank as in release version
             shrinkResources true
-            // shrink the code
             minifyEnabled true
 
             // Proguard not only shrinks code and resources but also obfuscates and optimizes the code
@@ -119,20 +106,18 @@ android {
     flavorDimensions 'stage'
 //    flavorDimensions 'stage', 'api'
     productFlavors {
-        // dimension: stage
-        // ..........................................
         // exclude language and density versions for quicker build while developing
         dev {
             dimension 'stage'
             versionNameSuffix "-dev"
-//            applicationIdSuffix '.dev'
+            minSdkVersion 19
+            resConfigs 'en', 'hdpi'
+        }
+        uiAutomator {
+            dimension "stage"
+            versionNameSuffix "-uiauto"
             minSdkVersion 19
             resConfigs 'pl', 'en', 'hdpi'
-//            // To avoid using legacy multidex when building from the command line,
-//            // set minSdkVersion to 21 or higher. When using Android Studio 2.3 or higher,
-//            // the build automatically avoids legacy multidex when deploying to a device running
-//            // API level 21 or higher—regardless of what you set as your minSdkVersion.
-//            minSdkVersion 19
         }
         // include all language and density versions for full range of APKs in the final bundle
         prod {
@@ -144,24 +129,6 @@ android {
             // the defaultConfig block instead. You still need to create this flavor.
             // Otherwise, all variants use the "dev" flavor configurations.
         }
-        uiAutomator {
-            dimension "stage"
-            versionNameSuffix "-uiauto"
-            minSdkVersion 19
-        }
-//        // Do NOT differentiate for api versions - the app does not differ in its features for any version
-//        // dimension: api version
-//        // ..........................................
-//        api15 {
-//            dimension 'api'
-//            minSdkVersion 19
-//            targetSdkVersion 18
-//            maxSdkVersion 17
-//        }
-//        api18 {
-//            dimension 'api'
-//            minSdkVersion 19
-//        }
     }
     testOptions {
         // Necessary for tests calling e.g. java.util.Log (like UtilStatic.logNamePid)
