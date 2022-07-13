@@ -7,14 +7,10 @@ import android.os.SystemClock;
 
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-import org.powermock.api.mockito.PowerMockito;
 import org.robolectric.Shadows;
 
 import java.lang.reflect.Field;
 import java.lang.reflect.Modifier;
-import java.time.Clock;
-import java.time.Instant;
-import java.time.ZoneId;
 import java.util.Arrays;
 
 import androidx.test.core.app.ApplicationProvider;
@@ -25,10 +21,9 @@ import smartloc.truckphone.globals.components.taskRunner.LoopTask;
 import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.truckphone.toolsForUnitTests.unitTestImplementations.unitTestOverrideClasses.UnitTestConfig;
 
-import static org.mockito.Mockito.when;
+import static smartloc.truckphone.globals.utils.UtilStatic.isRobolectricTest;
 import static smartloc.truckphone.globals.utils.UtilStatic.minVersion_JELLY_BEAN;
 import static smartloc.truckphone.main.controller.requirements.Permissions.TEST_PERMISSIONS_ALL;
-import static smartloc.truckphone.globals.utils.UtilStatic.isRobolectricTest;
 
 public final class UnitTestUtils {
 
@@ -192,25 +187,25 @@ public final class UnitTestUtils {
         return c;
     }
 
-    public static void mockTimeEpoch(String dateTime) {
-        PowerMockito.mockStatic(System.class);
-        Instant instant = Clock.fixed(Instant.parse(dateTime), ZoneId.of("UTC")).instant();
-        when(System.currentTimeMillis()).thenReturn(instant.toEpochMilli());
-//        when(SystemClock.elapsedRealtime()).thenReturn(instant.toEpochMilli());
-    }
-
-    public static void mockMillis(long millis) {
-//        PowerMockito.mockStatic(Instant.class);
+//    public static void mockTimeEpoch(String dateTime) {
+//        PowerMockito.mockStatic(System.class);
+//        Instant instant = Clock.fixed(Instant.parse(dateTime), ZoneId.of("UTC")).instant();
+//        when(System.currentTimeMillis()).thenReturn(instant.toEpochMilli());
+////        when(SystemClock.elapsedRealtime()).thenReturn(instant.toEpochMilli());
+//    }
+//
+//    public static void mockMillis(long millis) {
+////        PowerMockito.mockStatic(Instant.class);
+////        final Instant instant = Instant.ofEpochMilli(millis);
+////        when(Instant.now().toEpochMilli()).thenReturn(instant.toEpochMilli());
+//////        doReturn(instant.toEpochMilli()).when(Instant.now().toEpochMilli());
+//
+//        PowerMockito.mockStatic(System.class);
 //        final Instant instant = Instant.ofEpochMilli(millis);
-//        when(Instant.now().toEpochMilli()).thenReturn(instant.toEpochMilli());
-////        doReturn(instant.toEpochMilli()).when(Instant.now().toEpochMilli());
-
-        PowerMockito.mockStatic(System.class);
-        final Instant instant = Instant.ofEpochMilli(millis);
-        when(System.currentTimeMillis()).thenReturn(instant.toEpochMilli());
-//        when(SystemClock.elapsedRealtime()).thenReturn(instant.toEpochMilli());
-//        doReturn(instant.toEpochMilli()).when(timeNowMillis());
-    }
+//        when(System.currentTimeMillis()).thenReturn(instant.toEpochMilli());
+////        when(SystemClock.elapsedRealtime()).thenReturn(instant.toEpochMilli());
+////        doReturn(instant.toEpochMilli()).when(timeNowMillis());
+//    }
 
     public static void prepTask(@NotNull UnitTestConfig fConfig, boolean active, @Nullable Integer nReps, long timeNextRun, LoopTask task) {
         prepTaskWithInterval(fConfig, active, nReps, timeNextRun, task.getInterval(), task);

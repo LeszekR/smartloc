@@ -15,6 +15,7 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.junit.Before;
 import org.junit.FixMethodOrder;
+import org.junit.Ignore;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.junit.runners.MethodSorters;
@@ -36,7 +37,6 @@ import smartloc.truckphone.exceptions.MException;
 import smartloc.truckphone.features.geofencing.model.GeofStorage;
 import smartloc.truckphone.features.messages.model.MessagesStorage;
 import smartloc.truckphone.features.messages.view.ActvMessages;
-import smartloc.truckphone.features.messages.view.ActvMessagesQuick;
 import smartloc.truckphone.features.orders.model.Order;
 import smartloc.truckphone.features.orders.model.OrdersStorage;
 import smartloc.truckphone.features.orders.view.ActvOrdersAll;
@@ -63,6 +63,7 @@ import smartloc.truckphone.testTools.DebugSettings;
 import smartloc.truckphone.toolsForUnitTests.unitTestUtils.EUnitTestException;
 
 import static android.Manifest.permission.INTERNET;
+import static android.Manifest.permission.READ_PHONE_STATE;
 import static androidx.test.core.app.ApplicationProvider.getApplicationContext;
 import static com.google.android.gms.common.ConnectionResult.SERVICE_DISABLED;
 import static com.google.android.gms.common.ConnectionResult.SERVICE_MISSING;
@@ -95,6 +96,7 @@ import static smartloc.truckphone.main.controller.requirements.EServerErr.ERR_SE
 import static smartloc.truckphone.main.controller.requirements.EServerErr.ERR_SERV_PASSWORD_REJECT;
 import static smartloc.truckphone.main.controller.requirements.EServerErr.ERR_SERV_PHONE_UNKNOWN;
 import static smartloc.truckphone.toolsForUnitTests.unitTestUtils.UnitTestUtils.makeProblemArr;
+import static smartloc.truckphone.toolsForUnitTests.unitTestUtils.UnitTestUtils.roboGrantPermissions;
 
 @RunWith(RobolectricTestRunner.class)
 @FixMethodOrder(MethodSorters.NAME_ASCENDING)
@@ -723,27 +725,27 @@ public class AppState_Test {
         }
     }
 
-    @Test
-    public void isMsgsVisible() {
-        testActivityVisibility(new ActvMain(), new ActvMessages(), appState::isMsgsVisible);
-    }
-
-    // TODO 1: remove after refactoring ActvQuickMessages to ViewModel
-    @Test
-    public void isQuickMsgsVisible() {
-        testActivityVisibility(new ActvMain(), new ActvMessagesQuick(), appState::isQuickMsgsVisible);
-    }
-
+//    @Test
+//    public void isMsgsVisible() {
+//        testActivityVisibility(new ActvMain(), new ActvMessages(), appState::isMsgsVisible);
+//    }
+//
+//    // TODO 1: remove after refactoring ActvQuickMessages to ViewModel
+//    @Test
+//    public void isQuickMsgsVisible() {
+//        testActivityVisibility(new ActvMain(), new ActvMessagesQuick(), appState::isQuickMsgsVisible);
+//    }
+//
 //    @Test
 //    public void isMainActvVisible() {
 //        testActivityVisibility(new ActvMessages(), new ActvMain(), appState::isMainActvVisible);
 //    }
-
-    @Test
-    public void isAllOrdersVisible() {
-        testActivityVisibility(new ActvMain(), new ActvOrdersAll(), appState::isAllOrdersVisible);
-    }
-
+//
+//    @Test
+//    public void isAllOrdersVisible() {
+//        testActivityVisibility(new ActvMain(), new ActvOrdersAll(), appState::isAllOrdersVisible);
+//    }
+//
 //    @Test  // TODO 1: make test
 //    public void isCurrentOrderVisible() {
 //        // TODO 9: add check for id of the visible order - for now only temporarily it is NOT checked
@@ -826,7 +828,9 @@ public class AppState_Test {
         assertFalse(appState.isTrackingOn());
     }
 
+    @Ignore("stop ignoring when GeofStorage is fully implemented")
     @Test
+    // TODO 2 test: stop ignoring when GeofStorage is fully implemented
     public void isFastTracking() {
         assertFalse(appState.isFastTracking());
 
@@ -901,9 +905,9 @@ public class AppState_Test {
         assertFalse(appState.hasWifiSignal());
     }
 
-    @org.robolectric.annotation.Config(minSdk = 15, maxSdk = 25)
+    @org.robolectric.annotation.Config(minSdk = 19, maxSdk = 25)
     @Test
-    public void isGsmDataOn_SDK15() {
+    public void isGsmDataOn_SDK_19_25() {
         // sim-state NOT ready, data NOT sconnected
         // ...........................................................
         doReturn(TelephonyManager.SIM_STATE_NOT_READY).when(telephonyManager).getSimState();
@@ -968,9 +972,11 @@ public class AppState_Test {
         assertTrue(appState.isGsmDataOn());
     }
 
-    @org.robolectric.annotation.Config(minSdk = 26, maxSdk = 28)
+    @org.robolectric.annotation.Config(minSdk = 26, maxSdk = 30)
     @Test
-    public void isGsmDataOn_SDK28() {
+    public void isGsmDataOn_SDK_26_30() {
+        roboGrantPermissions(READ_PHONE_STATE);
+
         doReturn(false).when(telephonyManager).isDataEnabled();
         assertFalse(appState.isGsmDataOn());
 
@@ -1047,6 +1053,7 @@ public class AppState_Test {
     @org.robolectric.annotation.Config(minSdk = 26, maxSdk = 28)
     @Test
     public void isNetAvailable() {
+        roboGrantPermissions(READ_PHONE_STATE);
         ShadowApplication shadowApp = extract(main);
         shadowApp.grantPermissions(INTERNET);
         ShadowWifiInfo shadowWifiInfo = shadowOf(wifiManager.getConnectionInfo());
@@ -1138,6 +1145,7 @@ public class AppState_Test {
         assertTrue(appState.isNetAvailable());
     }
 
+    @Ignore("make test if needed")
     @Test
     public void isRoamingEnabled() {
         // TODO 1: make test if needed
@@ -1240,7 +1248,7 @@ public class AppState_Test {
     }
 
     @Test
-    @org.robolectric.annotation.Config(sdk = {16, 18, 22, 23, 28})
+    @org.robolectric.annotation.Config(sdk = {19, 22, 23, 28})
     public void isDontAskAgain() {
         final String pCamera = Manifest.permission.CAMERA;
         final String pInternet = Manifest.permission.INTERNET;

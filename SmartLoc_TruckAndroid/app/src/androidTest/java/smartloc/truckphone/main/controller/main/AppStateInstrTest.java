@@ -42,7 +42,7 @@ public class AppStateInstrTest extends InstrTestBaseUiAuto_AppLaunched {
 
 
     // =============================================================================================
-    @Test  // FIXME 0: fix test on ver 28
+    @Test
     public void gsmDataOnTest() {
         uiGsmDataSwitch(SwitchState.OFF);
         assertFalse(appStateSpy.isGsmDataOn());

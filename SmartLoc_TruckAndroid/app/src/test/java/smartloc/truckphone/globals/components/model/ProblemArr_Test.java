@@ -2,20 +2,15 @@ package smartloc.truckphone.globals.components.model;
 
 import org.junit.Before;
 import org.junit.Test;
-import org.junit.runner.RunWith;
-import org.powermock.api.mockito.PowerMockito;
-import org.powermock.core.classloader.annotations.PrepareForTest;
-import org.powermock.modules.junit4.PowerMockRunner;
 
 import java.util.ArrayList;
 
 import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
-import smartloc.truckphone.main.controller.main.Main;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
-import static org.mockito.Mockito.when;
+import static smartloc.truckphone.globals.configuration.StringConstants.SAVED_LIST_SEPARATOR;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.FIREBASE_MISSING;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.GOOGLE_MISSING;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.GOOGLE_OFF;
@@ -28,16 +23,15 @@ import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EPro
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.SERVER_OUT;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.SERV_INTERNAL_ERR;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.TRACKING_OFF;
-import static smartloc.truckphone.globals.configuration.StringConstants.SAVED_LIST_SEPARATOR;
 
-@RunWith(PowerMockRunner.class)
-@PrepareForTest(Main.class)
+//@RunWith(PowerMockRunner.class)
+//@PrepareForTest(Main.class)
 public class ProblemArr_Test {
 
     @Before
     public void setUp() {
-        PowerMockito.mockStatic(Main.class);
-        when(Main.getMainContext()).thenReturn(new Main());
+//        PowerMockito.mockStatic(Main.class);
+//        when(Main.getMainContext()).thenReturn(new Main());
     }
 
     @Test

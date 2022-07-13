@@ -6,6 +6,7 @@ import org.junit.Ignore;
 import org.junit.runner.RunWith;
 import org.junit.runners.MethodSorters;
 import org.robolectric.RobolectricTestRunner;
+import org.robolectric.android.internal.LocalPermissionGranter;
 import org.robolectric.annotation.Config;
 
 import androidx.test.core.app.ApplicationProvider;
@@ -70,6 +71,13 @@ public class UnitTestBaseRobo {
 
         appStateSpy.killProblemsAll();
         appGraph.debugSettings().doDebugInit();
+    }
+
+
+    protected void roboGrantPermissions(String... permissions) {
+        LocalPermissionGranter localPermissionGranter = new LocalPermissionGranter();
+        localPermissionGranter.addPermissions(permissions);
+        localPermissionGranter.requestPermissions();
     }
 //
 //    @Ignore ("base class for others to inherit and run tests, ignore here to stop showing red during tests")
