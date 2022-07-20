@@ -33,7 +33,7 @@ buildscript {
      * version 3.2.0 as a classpath dependency.
      */
     dependencies {
-        classpath 'com.android.tools.build:gradle:7.2.1'
+        classpath 'com.android.tools.build:gradle:7.0.4'
 //        classpath 'com.google.gms:google-services:4.10.2'
         classpath 'com.google.gms:google-services:4.3.13'
         classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
@@ -45,6 +45,8 @@ buildscript {
 
 
 plugins {
+    id 'org.jetbrains.kotlin.plugin.lombok' version '1.7.10'
+    id 'io.freefair.lombok' version '5.3.0'
     id "io.freefair.android-lombok" version "4.0.1"
 }
 
@@ -102,10 +104,9 @@ task clean(type: Delete) {
 ext {
 
     // Sdk and tools
-    compileSdkVersion = 32
+    minSdkVersion = 21
     targetSdkVersion = 32
-//    buildToolsVersion = 32
-    minSdkVersion = 19
+//    buildToolsVersion = "$targetSdkVersion"
 
     //Default config and flavors
     versionCode = 1
@@ -123,6 +124,8 @@ ext {
 
     // Unit tests
     testImplementationVersion = 'junit:junit:4.12'
+    mockitoVersion = '3.4.6'  // do NOT upgrade until minSdkVersion is lower than 24
+//    mockitoVersion = '4.6.1'
 
     // Instrumented tests
     espressoCoreVersion = '2.2.2'

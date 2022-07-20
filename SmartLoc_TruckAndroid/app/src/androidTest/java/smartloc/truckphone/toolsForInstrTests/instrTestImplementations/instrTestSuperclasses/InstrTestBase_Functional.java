@@ -242,21 +242,32 @@ public class InstrTestBase_Functional extends InstrTestBase {
         joinWaitingThread(waitingThread);
     }
 
-    protected void clickButtonTrackingEnable_Now() {
+    protected void clickButtonTracking_Enable_Now() {
         uiWaitClick_textIdContains(R.string.button_main_tracking_enable);
         uiWaitClick_textIdContains(R.string.dialog_tracking_start_button_start_now);
     }
 
-    protected void clickButtonTrackingEnable_Later() {
+    protected void clickButtonTracking_Enable_Later() {
         uiWaitClick_textIdContains(R.string.button_main_tracking_enable);
         setDialogStartTracking_delayedTime(1, 2, 3);
         uiWaitClick_textIdContains(R.string.dialog_tracking_start_button_start_delayed);
     }
 
-    protected void clickButtonTrackingStop_Disable() {
+    protected void clickButtonTracking_Enable_Cancel() {
+        uiWaitClick_textIdContains(R.string.button_main_tracking_enable);
+        uiWaitClick_textIdContains(R.string.dialog_button_cancel);
+    }
+
+    protected void clickButtonTracking_Disable_Now() {
         uiWaitClick_textIdContains(R.string.button_main_tracking_disable);
         setDialogStartTracking_delayedTime(1, 2, 3);
         uiWaitClick_textIdContains(R.string.dialog_tracking_stop_button_stop);
+    }
+
+    protected void clickButtonTrackingStop_Disable_Cancel() {
+        uiWaitClick_textIdContains(R.string.button_main_tracking_disable);
+        setDialogStartTracking_delayedTime(1, 2, 3);
+        uiWaitClick_textIdContains(R.string.dialog_button_cancel);
     }
 
 
