@@ -76,12 +76,12 @@ public class LocTracker_ReleaseWaitingPackets_Test extends InstrTestBase_LocTrac
         // - next packet is always waiting for position in waitingRoom (simulated by hasSuccess()) -
         //   regardless of that they just were released - new ones must've been scheduled
         doReturn(true).when(appStateSpy).isTrackingOn();
-        doReturn(null).when(appStateSpy).checkForTrackingNow();
+        doReturn(null).when(appStateSpy).checkForLocatingNow();
         doReturn(false).when(waitingRoomSpy).hasSuccess(LOCTRACK_RELEASE_PACKETS_WITH_LOCATION);
 
         // WHEN - LocTracker task RELEASE_PACKETS_WAITING_FOR_POSITION enabled
         waitingThread_A = justStartWaiting(timeoutMs_A, waitInterval);
-        locTrackerSpy.releasePacketsWaitingForLocation(appStateSpy.checkForTrackingNow());
+        locTrackerSpy.releasePacketsWaitingForLocation(appStateSpy.checkForLocatingNow());
 
         // THEN - LocTracker task RELEASE_PACKETS_WAITING_FOR_POSITION
         // - MainLoop is not involved in keeping timeout
@@ -126,12 +126,12 @@ public class LocTracker_ReleaseWaitingPackets_Test extends InstrTestBase_LocTrac
         // - SchedulerPositionedWaitingRoom receiving new packet waiting for position before
         //   LocTracker task RELEASE_PACKETS_WAITING_FOR_POSITION finished running
         doReturn(null).when(locReceiverSpy).getLastGoodLocation();
-        doReturn(null).when(appStateSpy).checkForTrackingNow();
+        doReturn(null).when(appStateSpy).checkForLocatingNow();
         locStorage.clearPacketsWaitingForPosition();
 
         // WHEN - LocTracker task RELEASE_PACKETS_WAITING_FOR_POSITION runs
         waitingThread_A = justStartWaiting(timeoutMs_A, waitInterval);
-        locTrackerSpy.releasePacketsWaitingForLocation(appStateSpy.checkForTrackingNow());
+        locTrackerSpy.releasePacketsWaitingForLocation(appStateSpy.checkForLocatingNow());
 
         // THEN - LocTracker task RELEASE_PACKETS_WAITING_FOR_POSITION
         // - runs once
@@ -360,7 +360,7 @@ public class LocTracker_ReleaseWaitingPackets_Test extends InstrTestBase_LocTrac
         schedulerPositionedSpy.scheduleConfirmMessageReceived(5);
         schedulerPositionedSpy.scheduleEventReportId(EEventReport.MESSAGE_READ, 555);
         schedulerPositionedSpy.scheduleCurrentPositionReport();
-        verify(locTrackerSpy, times(3)).releasePacketsWaitingForLocation(appStateSpy.checkForTrackingNow());
+        verify(locTrackerSpy, times(3)).releasePacketsWaitingForLocation(appStateSpy.checkForLocatingNow());
         // ........
         assertEquals(nPackets, locStorage.getPacketsWaitingForPosition().size());
         assertTrue(locStorage.readActive(makeStorageId_active(LOCTRACK_RELEASE_PACKETS_WITH_LOCATION), false));
@@ -469,7 +469,7 @@ public class LocTracker_ReleaseWaitingPackets_Test extends InstrTestBase_LocTrac
         schedulerPositionedSpy.scheduleConfirmMessageReceived(5);
         schedulerPositionedSpy.scheduleEventReportId(EEventReport.MESSAGE_READ, 555);
         schedulerPositionedSpy.scheduleCurrentPositionReport();
-        verify(locTrackerSpy, times(3)).releasePacketsWaitingForLocation(appStateSpy.checkForTrackingNow());
+        verify(locTrackerSpy, times(3)).releasePacketsWaitingForLocation(appStateSpy.checkForLocatingNow());
         // ........
         assertEquals(nPackets, locStorage.getPacketsWaitingForPosition().size());
         assertTrue(locStorage.readActive(makeStorageId_active(LOCTRACK_RELEASE_PACKETS_WITH_LOCATION), false));
@@ -593,8 +593,8 @@ public class LocTracker_ReleaseWaitingPackets_Test extends InstrTestBase_LocTrac
         locStorage.setTrackingEnabled(false);
         assertFalse(appStateSpy.isTrackingOn());
         // ........
-        assertEquals(1, appStateSpy.checkForTrackingNow().size());
-        assertEquals(EProblem.TRACKING_OFF, appStateSpy.checkForTrackingNow().get(0));
+        assertEquals(1, appStateSpy.checkForLocatingNow().size());
+        assertEquals(EProblem.TRACKING_OFF, appStateSpy.checkForLocatingNow().get(0));
 
 
         // WHEN app is recreated

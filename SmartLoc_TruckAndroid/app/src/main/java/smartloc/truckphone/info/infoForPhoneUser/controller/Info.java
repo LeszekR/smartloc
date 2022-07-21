@@ -330,7 +330,7 @@ public class Info {
             trackingAskUpdateStatus(
                     messageFixProblemsId,
                     messageAllFixedId,
-                    appState.checkForTrackingNow(),
+                    appState.checkForLocatingNow(),
                     eShowProblems);
     }
 

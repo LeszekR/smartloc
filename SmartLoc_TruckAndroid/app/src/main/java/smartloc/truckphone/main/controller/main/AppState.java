@@ -180,21 +180,21 @@ public class AppState {
 
         REQUIREMENTS_REMINDERS = joinReqsArrays(
                 REQUIREMENTS_SERVER_ALL,
-                REQUIREMENTS_TRACKING_ANY,
-                REQUIREMENTS_TRACKING_GPS,
-                REQUIREMENTS_TRACKING_NET,
-                REQUIREMENTS_TRACKING_ITSELF,
+                REQUIREMENTS_LOCATING_ANY,
+                REQUIREMENTS_LOCATING_GPS,
+                REQUIREMENTS_LOCATING_NET,
+                REQUIREMENTS_TRACKING,
                 REQUIREMENTS_SENDING);
 
-        REQUIREMENTS_TRACKING_GPS_ALL = joinReqsArrays(
-                REQUIREMENTS_TRACKING_ANY,
-                REQUIREMENTS_TRACKING_GPS,
-                REQUIREMENTS_TRACKING_ITSELF);
+        REQUIREMENTS_LOCATING_GPS_ALL = joinReqsArrays(
+                REQUIREMENTS_LOCATING_ANY,
+                REQUIREMENTS_LOCATING_GPS,
+                REQUIREMENTS_TRACKING);
 
-        REQUIREMENTS_TRACKING_NET_ALL = joinReqsArrays(
-                REQUIREMENTS_TRACKING_ANY,
-                REQUIREMENTS_TRACKING_NET,
-                REQUIREMENTS_TRACKING_ITSELF);
+        REQUIREMENTS_LOCATING_NET_ALL = joinReqsArrays(
+                REQUIREMENTS_LOCATING_ANY,
+                REQUIREMENTS_LOCATING_NET,
+                REQUIREMENTS_TRACKING);
     }
 
     private EProblem[] joinReqsArrays(@NotNull EProblem[]... problemCheckLists) {
@@ -283,61 +283,58 @@ public class AppState {
      * Returns all currently found problems preventing locating BUT IGNORES tracking-on / off.
      */
     @Nullable
-    public ProblemArr checkForTrackingNow() {
-        return checkForTracking(false);
+    public ProblemArr checkForLocatingNow() {
+        return checkForLocating(false);
     }
 
     /**
      * Returns all currently found problems preventing locating INCLUDING tracking-on / off.
      */
     @Nullable
-    public ProblemArr checkForTrackingLater() {
-        return checkForTracking(true);
+    public ProblemArr checkForLocatingLater() {
+        return checkForLocating(true);
     }
 
-    private ProblemArr checkForTracking(boolean ignoreTrackingOn) {
-        ProblemArr problemsTrackingItself = new ProblemArr();
+    private ProblemArr checkForLocating(boolean ignoreTrackingOn) {
+        ProblemArr problemsTracking = new ProblemArr();
         if (!ignoreTrackingOn)
-            problemsTrackingItself = checkForFeature(REQUIREMENTS_TRACKING_ITSELF);
-        ProblemArr problemsTrackingAny = checkForFeature(REQUIREMENTS_TRACKING_ANY);
-        ProblemArr problemsTrackingGps = checkForFeature(REQUIREMENTS_TRACKING_GPS);
-        ProblemArr problemsTrackingNet = checkForFeature(REQUIREMENTS_TRACKING_NET);
+            problemsTracking = checkForFeature(REQUIREMENTS_TRACKING);
+        ProblemArr problemsLocatingAny = checkForFeature(REQUIREMENTS_LOCATING_ANY);
+        ProblemArr problemsLocatingGps = checkForFeature(REQUIREMENTS_LOCATING_GPS);
+        ProblemArr problemsLocatingNet = checkForFeature(REQUIREMENTS_LOCATING_NET);
 
         ProblemArr problems = new ProblemArr().prepForProblemList();
-        problems.addAllElementsUnique(problemsTrackingItself);
-        problems.addAllElementsUnique(problemsTrackingAny);
-        problems.addAllElementsUnique(problemsTrackingGps);
-        problems.addAllElementsUnique(problemsTrackingNet);
+        problems.addAllElementsUnique(problemsTracking);
+        problems.addAllElementsUnique(problemsLocatingAny);
+        problems.addAllElementsUnique(problemsLocatingGps);
+        problems.addAllElementsUnique(problemsLocatingNet);
 
         return problems.isEmpty() ? null : problems;
     }
 
     // Theese are created in constructor by combining all three following server-connect-problem arrays
-    public final EProblem[] REQUIREMENTS_TRACKING_GPS_ALL;
-    public final EProblem[] REQUIREMENTS_TRACKING_NET_ALL;
+    public final EProblem[] REQUIREMENTS_LOCATING_GPS_ALL;
+    public final EProblem[] REQUIREMENTS_LOCATING_NET_ALL;
 
     // Location Services is part of the Google Play services APK. Since it's hard to anticipate
     // the state of the user's device, you should always check that the APK is installed before you
     // attempt to connect to Location Services.
     // https://docs.huihoo.com/android/4.4/training/location/retrieve-current.html
-    private final EProblem[] REQUIREMENTS_TRACKING_ANY = {
+    private final EProblem[] REQUIREMENTS_LOCATING_ANY = {
             PERMISSION_LOC_OFF,
             RODO_DENIED,
-//            TRACKING_OFF,
             GOOGLE_MISSING,
             GOOGLE_OFF
-//            ORDER_ON_TRACKING_OFF,
-//            SWITCH_TO_GPS
     };
-    private final EProblem[] REQUIREMENTS_TRACKING_GPS = {
+    private final EProblem[] REQUIREMENTS_LOCATING_GPS = {
             GPS_OFF
     };
-    private final EProblem[] REQUIREMENTS_TRACKING_NET = {
+    private final EProblem[] REQUIREMENTS_LOCATING_NET = {
             PERMISSION_NET_OFF,
             NETWORK_OFF,
             GSM_SIGNAL_LOST
     };
-    private final EProblem[] REQUIREMENTS_TRACKING_ITSELF = {
+    private final EProblem[] REQUIREMENTS_TRACKING = {
             TRACKING_OFF
     };
 
@@ -735,19 +732,19 @@ public class AppState {
     // IS LOCATING POSSIBLE
     // ==============================================================================================
     public boolean isLocatingAvailableCheck() {
-        return isLocatingAvailable(checkForTrackingNow());
+        return isLocatingAvailable(checkForLocatingNow());
     }
 
-    public boolean isLocatingAvailable(@androidx.annotation.Nullable ProblemArr problems) {
+    public boolean isLocatingAvailable(@Nullable ProblemArr problems) {
         return problems == null || isGpsLocatingAvailable(problems) || isNetLocatingAvailable(problems);
     }
 
-    public boolean isGpsLocatingAvailable(@androidx.annotation.Nullable ProblemArr problems) {
-        return problems == null || problems.containsNone(REQUIREMENTS_TRACKING_GPS_ALL);
+    public boolean isGpsLocatingAvailable(@Nullable ProblemArr problems) {
+        return problems == null || problems.containsNone(REQUIREMENTS_LOCATING_GPS_ALL);
     }
 
-    public boolean isNetLocatingAvailable(@androidx.annotation.Nullable ProblemArr problems) {
-        return problems == null || problems.containsNone(REQUIREMENTS_TRACKING_NET_ALL);
+    public boolean isNetLocatingAvailable(@Nullable ProblemArr problems) {
+        return problems == null || problems.containsNone(REQUIREMENTS_LOCATING_NET_ALL);
     }
 
 

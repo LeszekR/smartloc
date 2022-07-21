@@ -16,7 +16,7 @@ public class DialogFrag_Problems_EnableTracking extends DialogFrag_Problems {
         //   the problem, because tracking will be turned on by LocActivator - here we only inform
         //   the user in advance that once LocActivator fires tracking will not work unless the user
         //   fixed the problems shown in this dialog now
-        setCheckProblemArrCall(appState::checkForTrackingLater);
+        setCheckProblemArrCall(appState::checkForLocatingLater);
     }
 
     @Override

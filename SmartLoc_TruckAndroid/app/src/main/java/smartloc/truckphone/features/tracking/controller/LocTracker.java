@@ -131,7 +131,7 @@ public class LocTracker extends TaskRunner<Location> {
     @Override
     @Nullable
     protected ProblemArr checkProblems() {
-        return appState.checkForTrackingNow();
+        return appState.checkForLocatingNow();
     }
 
     /**

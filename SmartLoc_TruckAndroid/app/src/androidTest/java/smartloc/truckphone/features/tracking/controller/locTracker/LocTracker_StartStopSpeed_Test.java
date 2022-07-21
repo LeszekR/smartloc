@@ -582,7 +582,7 @@ public class LocTracker_StartStopSpeed_Test extends InstrTestBase_LocTracker {
 
         // LOC-RECEIVER-GPS
         // ...........................................................
-        assertNull(appStateSpy.checkForTrackingNow());
+        assertNull(appStateSpy.checkForLocatingNow());
         // WITH
         // - tracking slow
         // - no problems for tracking
@@ -662,9 +662,9 @@ public class LocTracker_StartStopSpeed_Test extends InstrTestBase_LocTracker {
         // - tracking slow
         // ...........................................................
         appStateSpy.prepProblems(InstrTestUtils.makeProblemArr(GPS_OFF));
-        assertNotNull(appStateSpy.checkForTrackingNow());
-        assertTrue(appStateSpy.checkForTrackingNow().containsAny(appStateSpy.REQUIREMENTS_TRACKING_GPS_ALL));
-        assertFalse(appStateSpy.checkForTrackingNow().containsAny(appStateSpy.REQUIREMENTS_TRACKING_NET_ALL));
+        assertNotNull(appStateSpy.checkForLocatingNow());
+        assertTrue(appStateSpy.checkForLocatingNow().containsAny(appStateSpy.REQUIREMENTS_LOCATING_GPS_ALL));
+        assertFalse(appStateSpy.checkForLocatingNow().containsAny(appStateSpy.REQUIREMENTS_LOCATING_NET_ALL));
         // ...........
         waitingThread_A = justStartWaiting(timeoutMs_A, waitInterval);
         waitingThread_B = justStartWaiting(timeoutMs_B, waitInterval);
@@ -724,7 +724,7 @@ public class LocTracker_StartStopSpeed_Test extends InstrTestBase_LocTracker {
         // WITH NO PROBLEMS
         // ...........................................................
         appStateSpy.killProblemsAll();
-        assertNull(appStateSpy.checkForTrackingNow());
+        assertNull(appStateSpy.checkForLocatingNow());
 
 
         // WHEN start locating
@@ -755,8 +755,8 @@ public class LocTracker_StartStopSpeed_Test extends InstrTestBase_LocTracker {
         // - but WITH net-location problems
         // ...........................................................
         appStateSpy.prepProblems(InstrTestUtils.makeProblemArr(GSM_SIGNAL_LOST));
-        assertFalse(appStateSpy.checkForTrackingNow().containsAny(appStateSpy.REQUIREMENTS_TRACKING_GPS_ALL));
-        assertTrue(appStateSpy.checkForTrackingNow().containsAny(appStateSpy.REQUIREMENTS_TRACKING_NET_ALL));
+        assertFalse(appStateSpy.checkForLocatingNow().containsAny(appStateSpy.REQUIREMENTS_LOCATING_GPS_ALL));
+        assertTrue(appStateSpy.checkForLocatingNow().containsAny(appStateSpy.REQUIREMENTS_LOCATING_NET_ALL));
 
 
         // WHEN start locating
@@ -784,8 +784,8 @@ public class LocTracker_StartStopSpeed_Test extends InstrTestBase_LocTracker {
         // WITH GPS HAS PROBLEMS - BUT NETWORK LOCATION HAS NO PROBLEMS
         // ...........................................................
         appStateSpy.prepProblems(InstrTestUtils.makeProblemArr(GPS_OFF));
-        assertTrue(appStateSpy.checkForTrackingNow().containsAny(appStateSpy.REQUIREMENTS_TRACKING_GPS_ALL));
-        assertFalse(appStateSpy.checkForTrackingNow().containsAny(appStateSpy.REQUIREMENTS_TRACKING_NET_ALL));
+        assertTrue(appStateSpy.checkForLocatingNow().containsAny(appStateSpy.REQUIREMENTS_LOCATING_GPS_ALL));
+        assertFalse(appStateSpy.checkForLocatingNow().containsAny(appStateSpy.REQUIREMENTS_LOCATING_NET_ALL));
 
         // WHEN start locating
         // ...........
@@ -814,8 +814,8 @@ public class LocTracker_StartStopSpeed_Test extends InstrTestBase_LocTracker {
         // WITH GPS HAS PROBLEMS - BUT NETWORK LOCATION HAS NO PROBLEMS
         // ...........................................................
         appStateSpy.prepProblems(InstrTestUtils.makeProblemArr(GPS_OFF, GSM_SIGNAL_LOST));
-        assertTrue(appStateSpy.checkForTrackingNow().containsAny(appStateSpy.REQUIREMENTS_TRACKING_GPS_ALL));
-        assertTrue(appStateSpy.checkForTrackingNow().containsAny(appStateSpy.REQUIREMENTS_TRACKING_NET_ALL));
+        assertTrue(appStateSpy.checkForLocatingNow().containsAny(appStateSpy.REQUIREMENTS_LOCATING_GPS_ALL));
+        assertTrue(appStateSpy.checkForLocatingNow().containsAny(appStateSpy.REQUIREMENTS_LOCATING_NET_ALL));
 
         // WHEN start locating
         // ...........

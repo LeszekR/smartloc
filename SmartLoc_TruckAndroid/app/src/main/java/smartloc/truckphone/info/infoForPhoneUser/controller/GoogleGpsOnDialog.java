@@ -67,7 +67,7 @@ public class GoogleGpsOnDialog {
      *     turn it on without going to phone Settings,</li>
      *     <li>once the dialog returned the result (asynchronously) it calls
      *     {@link Info#trackingAskUpdateStatus(int, Integer, ProblemArr, EShowAskTracking)}</li>
-     *     <li>that dialog, while preparing to show, calls {@link AppState#checkForTrackingNow()} and
+     *     <li>that dialog, while preparing to show, calls {@link AppState#checkForLocatingNow()} and
      *     if any tracking problems are found - shows the {@link Dialogs#askEnableTracking(boolean, int, Integer)}</li>
      * </ul>
      */
@@ -132,7 +132,7 @@ public class GoogleGpsOnDialog {
 //        else if (resultCode == RESULT_CANCELED)
 //            showToast(context, R.string.toast_gps_refused);
 
-        final ProblemArr problems = appState.checkForTrackingNow();
+        final ProblemArr problems = appState.checkForLocatingNow();
 
         info.trackingAskUpdateStatus(
                 messageFixProblemsId,

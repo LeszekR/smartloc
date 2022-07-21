@@ -297,7 +297,7 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
         setDialogStartTracking_delayedTime(daysExpect, hoursExpect, minutesExpect);
         viewWaitWithTextId(R.string.dialog_tracking_start_button_start_delayed).perform(click());
         assertNotExistsWithTextId(R.string.dialog_tracking_start_button_start_delayed);
-        verify(appStateSpy, times(1)).checkForTrackingNow();
+        verify(appStateSpy, times(1)).checkForLocatingNow();
 
         // resulting method calls
         verify(locActivatorSpy, never()).disableAutoActivation();
@@ -333,7 +333,7 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
         assertNotExistsWithTextId(R.string.dialog_tracking_start_button_start_now);
 
         // resulting method calls
-        verify(appStateSpy, times(2)).checkForTrackingNow(); // another call added to one in prev case int the test
+        verify(appStateSpy, times(2)).checkForLocatingNow(); // another call added to one in prev case int the test
         verify(locActivatorSpy, times(1)).disableAutoActivation();
         verify(locActivatorSpy, times(1)).enableTracking(isNull());
         // n times remains unchanged here (1 call was made in previous section)

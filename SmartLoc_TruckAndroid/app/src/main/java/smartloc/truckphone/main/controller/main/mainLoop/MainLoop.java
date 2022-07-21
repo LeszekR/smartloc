@@ -317,7 +317,7 @@ public class MainLoop extends TaskRunner<Void> {
 
         // TODO 9: if reqsProblems prevent the rest of tasks from running - stop running remaining tasks here
         serverProblems = appState.checkForServer();
-        trackProblems = appState.checkForTrackingNow();
+        trackProblems = appState.checkForLocatingNow();
 
         reminderProblems.clear();
         reminderProblems.addAllElementsUnique(reqsProblems);

@@ -140,9 +140,11 @@ public class SchedulerPositioned {
 
     // MAILBOX - FOR PACKETS WAITING FOR FRESH POSITION
     // ==============================================================================================
+
     /**
      * Will update tracking status in UI but will NOT ask the user to fix possible tracking problems.
      * It must be done before calling <tt>scheduleCurrentPositionReport()</tt>.
+     *
      * @see SchedulerPositioned#scheduleWithPosition(PacketToServer)
      */
     public void scheduleEventReport(@NonNull EEventReport report) {
@@ -153,6 +155,7 @@ public class SchedulerPositioned {
     /**
      * Will update tracking status in UI but will NOT ask the user to fix possible tracking problems.
      * It must be done before calling <tt>scheduleCurrentPositionReport()</tt>.
+     *
      * @see SchedulerPositioned#scheduleWithPosition(PacketToServer)
      */
     public void scheduleEventReportId(@NonNull EEventReport report, long id) {
@@ -165,9 +168,11 @@ public class SchedulerPositioned {
     // TODO 1: check and probably replace packetToServerHandler_Message with
     //  packetToServerHandler_MessageWithImage, and remove packetToServerHandler_MessageWithImage
     //  as redundant - or make Bitmap photo @NotNull and keep both
+
     /**
      * Will update tracking status in UI but will NOT ask the user to fix possible tracking problems.
      * It must be done before calling <tt>scheduleCurrentPositionReport()</tt>.
+     *
      * @see SchedulerPositioned#scheduleWithPosition(PacketToServer)
      */
     public void scheduleMessage(@NonNull String text, @Nullable Bitmap photo, int textMessageID) {
@@ -182,6 +187,7 @@ public class SchedulerPositioned {
 
     /**
      * Will update tracking status in UI but will NOT ask the user to fix possible tracking problems.
+     *
      * @see SchedulerPositioned#scheduleWithPosition(PacketToServer)
      */
     public void scheduleConfirmMessageReceived(int textMessageID) {
@@ -191,6 +197,7 @@ public class SchedulerPositioned {
 
     /**
      * Will update tracking status in UI but will NOT ask the user to fix possible tracking problems.
+     *
      * @see SchedulerPositioned#scheduleWithPosition(PacketToServer)
      */
     public void scheduleConfirmMessageViewed(int textMessageID) {
@@ -201,6 +208,7 @@ public class SchedulerPositioned {
     /**
      * Will update tracking status in UI but will NOT ask the user to fix possible tracking problems.
      * It must be done before calling <tt>scheduleCurrentPositionReport()</tt>.
+     *
      * @see SchedulerPositioned#scheduleWithPosition(PacketToServer)
      */
     public void scheduleCurrentPositionReport() {
@@ -211,6 +219,7 @@ public class SchedulerPositioned {
 
     // PRIVATE
     // ==============================================================================================
+
     /**
      * After scheduling the <tt>Packet</tt> will also update tracking status in UI.
      * <br><br>
@@ -222,13 +231,12 @@ public class SchedulerPositioned {
      * Only{@link EventReport#sendEventPosition(EEventReport)} will show the user dialog calling to
      * fix the problems before scheduling its {@link PacketToServer} as this request clearly
      * communicates to the user the wish from its superiors to provide current location.
-    */
+     */
     private void scheduleWithPosition(PacketToServer packet) {
         waitingRoom.addPacket(packet);
-        final ProblemArr problems = appState.checkForTrackingNow();
+        final ProblemArr problems = appState.checkForLocatingNow();
         locTracker.releasePacketsWaitingForLocation(problems);
-//        if (!isPositionRequest(packet))
-            info.trackingAskUpdateStatusNoDialog(problems);
+        info.trackingAskUpdateStatusNoDialog(problems);
     }
 
     private boolean isPositionRequest(@NotNull PacketToServer packet) {

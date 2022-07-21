@@ -156,7 +156,7 @@ public class InstrTestBase_Functional extends InstrTestBase {
 
 
         // Show the new state in UI
-        mainThread(() -> infoSpy.trackingAskUpdateStatusNoDialog(appStateSpy.checkForTrackingNow()));
+        mainThread(() -> infoSpy.trackingAskUpdateStatusNoDialog(appStateSpy.checkForLocatingNow()));
 
 
         // CHECK EVERYTHING IS SET PROPERLY
@@ -167,7 +167,7 @@ public class InstrTestBase_Functional extends InstrTestBase {
         assertEquals(!withState.gpsOn, appStateSpy.hasProblem(EProblem.GPS_OFF));
         // .....................................................................
         boolean locatingPossibleStill;
-        final ProblemArr trackProblems = appStateSpy.checkForTrackingNow();
+        final ProblemArr trackProblems = appStateSpy.checkForLocatingNow();
         if (trackProblems == null)
             locatingPossibleStill = true;
         else {
@@ -312,13 +312,13 @@ public class InstrTestBase_Functional extends InstrTestBase {
                 anyInt(),
                 eq(DIALOG_IF_HAS_PROBLEMS_EXCEPT_TRACKING_OFF));
 
-        verify(dialogsSpy, times(assertDialogs.dialog_AskFixTrackingGeneral_ShownTimes))
+        verify(dialogsSpy, times(assertDialogs.dialog_AskFixTrackingNonSpecificMsg_ShownTimes))
                 .askEnableTracking(anyBoolean(), eq(R.string.dialog_enable_tracking_from_notification_or_server_command), anyInt());
         verify(dialogsSpy, times(assertDialogs.dialog_AskFixTrackingDuringOrder_ShownTimes))
                 .askEnableTracking(anyBoolean(), eq(R.string.dialog_enable_tracking_during_order), anyInt());
-        verify(dialogsSpy, times(assertDialogs.dialog_AskFixTrackingFixOtherProblems_ShownTimes))
+        verify(dialogsSpy, times(assertDialogs.dialog_AskFixTrackingOnButOtherProblems_ShownTimes))
                 .askEnableTracking(anyBoolean(), eq(R.string.dialog_enable_tracking_startNow_butHasOtherProblems), anyInt());
-        verify(dialogsSpy, times(assertDialogs.dialog_AskFixTrackingLater_ShownTimes))
+        verify(dialogsSpy, times(assertDialogs.dialog_AskFixTrackingForLater_ShownTimes))
                 .askEnableTracking(anyBoolean(), eq(R.string.dialog_enable_tracking_enableLater), anyInt());
 
         verify(dialogsSpy, times(assertDialogs.locTrackerStart_ShownTimes)).dlgLocTrackerStart();
@@ -357,10 +357,10 @@ public class InstrTestBase_Functional extends InstrTestBase {
         @Builder.Default final Integer googleGpsOn_fixForLaterTrackingStart_ShownTimes = null;
         @Builder.Default final Integer locTrackerStart_ShownTimes = null;
         @Builder.Default final Integer locTrackerStop_ShownTimes = null;
-        @Builder.Default final Integer dialog_AskFixTrackingGeneral_ShownTimes = null;
+        @Builder.Default final Integer dialog_AskFixTrackingNonSpecificMsg_ShownTimes = null;
         @Builder.Default final Integer dialog_AskFixTrackingDuringOrder_ShownTimes = null;
-        @Builder.Default final Integer dialog_AskFixTrackingLater_ShownTimes = null;
-        @Builder.Default final Integer dialog_AskFixTrackingFixOtherProblems_ShownTimes = null;
+        @Builder.Default final Integer dialog_AskFixTrackingForLater_ShownTimes = null;
+        @Builder.Default final Integer dialog_AskFixTrackingOnButOtherProblems_ShownTimes = null;
         @Builder.Default final Integer reminders_ShownTimes = null;
 
         public void verifyMe() {
@@ -370,10 +370,10 @@ public class InstrTestBase_Functional extends InstrTestBase {
             assert googleGpsOn_fixForLaterTrackingStart_ShownTimes != null;
             assert locTrackerStart_ShownTimes != null;
             assert locTrackerStop_ShownTimes != null;
-            assert dialog_AskFixTrackingGeneral_ShownTimes != null;
+            assert dialog_AskFixTrackingNonSpecificMsg_ShownTimes != null;
             assert dialog_AskFixTrackingDuringOrder_ShownTimes != null;
-            assert dialog_AskFixTrackingLater_ShownTimes != null;
-            assert dialog_AskFixTrackingFixOtherProblems_ShownTimes != null;
+            assert dialog_AskFixTrackingForLater_ShownTimes != null;
+            assert dialog_AskFixTrackingOnButOtherProblems_ShownTimes != null;
             assert reminders_ShownTimes != null;
         }
     }
@@ -510,7 +510,7 @@ public class InstrTestBase_Functional extends InstrTestBase {
 
         assertEquals(assertFinalAppState.isGpsOn, appStateSpy.isGpsOn());
         assertEquals(assertFinalAppState.isTrackingOn, appStateSpy.isTrackingOn());
-        assertEquals(assertFinalAppState.isProblemsTrackingFixed, appStateSpy.checkForTrackingNow() == null);
+        assertEquals(assertFinalAppState.isProblemsTrackingFixed, appStateSpy.checkForLocatingNow() == null);
         assertEquals(assertFinalAppState.isLocTrackerRunning, locReceiverSpy.isRunning());
 
         switch (assertFinalAppState.colorToggleTrackingButton) {

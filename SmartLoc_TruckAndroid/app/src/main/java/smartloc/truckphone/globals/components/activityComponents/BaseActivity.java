@@ -227,7 +227,7 @@ public abstract class BaseActivity
 
         // App is visible and GPS is on - we need to call tryStartStopLocTracker synchronously here
         if (!willStartTrackingAsynchronously)
-            locActivator.tryStartStopLocTracker(appState.checkForTrackingNow());
+            locActivator.tryStartStopLocTracker(appState.checkForLocatingNow());
     }
 
     private boolean isIntentAction(int actionId) {

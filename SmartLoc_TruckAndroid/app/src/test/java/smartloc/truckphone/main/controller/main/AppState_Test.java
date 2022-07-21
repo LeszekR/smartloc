@@ -318,51 +318,51 @@ public class AppState_Test {
 
         // NO PROBLEM
         // =========================================================================================
-        assertNull(appState.checkForTrackingNow());
+        assertNull(appState.checkForLocatingNow());
 
 
         // SINGLE PROBLEM
         // =========================================================================================
         createProblem(problemArr, EProblem.PERMISSION_LOC_OFF);
-        assertTrue(equalProblemArr(problemArr, appState.checkForTrackingNow()));
+        assertTrue(equalProblemArr(problemArr, appState.checkForLocatingNow()));
         clearProblems(problemArr);
 
         createProblem(problemArr, EProblem.RODO_DENIED);
-        assertTrue(equalProblemArr(problemArr, appState.checkForTrackingNow()));
+        assertTrue(equalProblemArr(problemArr, appState.checkForLocatingNow()));
         clearProblems(problemArr);
 
         createProblem(problemArr, EProblem.NETWORK_OFF);
         problemArr.add(EProblem.GSM_SIGNAL_LOST);  // when  NETWORK_OFF we also get SIGNAL_LOST problem
-        assertTrue(equalProblemArr(problemArr, appState.checkForTrackingNow()));
+        assertTrue(equalProblemArr(problemArr, appState.checkForLocatingNow()));
         clearProblems(problemArr);
 
         createProblem(problemArr, EProblem.GSM_SIGNAL_LOST);
         problemArr.add(EProblem.NETWORK_LONG_OFF);  // when SIGNAL_LOST we also get NETWORK_OFF problem
         problemArr.add(NETWORK_OFF);  // when NETWORK_LONG_OFF we also get NETWORK_OFF problem
         problemArr.remove(EProblem.NETWORK_LONG_OFF);  // checkForTracking() ignores NETWORK_LONG_OFF
-        assertTrue(equalProblemArr(problemArr, appState.checkForTrackingNow()));
+        assertTrue(equalProblemArr(problemArr, appState.checkForLocatingNow()));
         clearProblems(problemArr);
 
         createProblem(problemArr, EProblem.ORDER_ON_TRACKING_OFF);
         problemArr.add(EProblem.TRACKING_OFF);
         problemArr.remove(EProblem.ORDER_ON_TRACKING_OFF);  // checkForTracking() ignores ORDER_ON_TRACKING_OFF
-        assertTrue(equalProblemArr(problemArr, appState.checkForTrackingNow()));
+        assertTrue(equalProblemArr(problemArr, appState.checkForLocatingNow()));
         clearProblems(problemArr);
 
         createProblem(problemArr, EProblem.TRACKING_OFF);
-        assertTrue(equalProblemArr(problemArr, appState.checkForTrackingNow()));
+        assertTrue(equalProblemArr(problemArr, appState.checkForLocatingNow()));
         clearProblems(problemArr);
 
         createProblem(problemArr, EProblem.GPS_OFF);
         createProblem(problemArr, PERMISSION_NET_OFF);
         problemArr.add(NETWORK_OFF);  // when PERMISSION_NET_OFF we also get NETWORK_OFF problem
-        assertTrue(equalProblemArr(problemArr, appState.checkForTrackingNow()));
+        assertTrue(equalProblemArr(problemArr, appState.checkForLocatingNow()));
         clearProblems(problemArr);
 
         createProblem(problemArr, EProblem.SWITCH_TO_GPS);
         problemArr.add(EProblem.GPS_OFF);
         problemArr.remove(SWITCH_TO_GPS);  // our mock AppState creates GPS_OFF to achieve SWITCH_TO_GPS
-        assertTrue(equalProblemArr(problemArr, appState.checkForTrackingNow()));
+        assertTrue(equalProblemArr(problemArr, appState.checkForLocatingNow()));
         clearProblems(problemArr);
 
 
@@ -372,7 +372,7 @@ public class AppState_Test {
         createProblem(problemArr, EProblem.RODO_DENIED);
         createProblem(problemArr, EProblem.NETWORK_OFF);
         problemArr.add(EProblem.GSM_SIGNAL_LOST);
-        assertTrue(equalProblemArr(problemArr, appState.checkForTrackingNow()));
+        assertTrue(equalProblemArr(problemArr, appState.checkForLocatingNow()));
         clearProblems(problemArr);
 
         createProblem(problemArr, EProblem.GSM_SIGNAL_LOST);
@@ -381,7 +381,7 @@ public class AppState_Test {
         problemArr.remove(EProblem.ORDER_ON_TRACKING_OFF);
         problemArr.add(EProblem.TRACKING_OFF);
         problemArr.add(EProblem.NETWORK_OFF);
-        assertTrue(equalProblemArr(problemArr, appState.checkForTrackingNow()));
+        assertTrue(equalProblemArr(problemArr, appState.checkForLocatingNow()));
         clearProblems(problemArr);
 
         createProblem(problemArr, EProblem.GSM_SIGNAL_LOST);
@@ -391,7 +391,7 @@ public class AppState_Test {
         problemArr.remove(EProblem.NETWORK_LONG_OFF);
         problemArr.add(EProblem.NETWORK_OFF);
         problemArr.remove(SWITCH_TO_GPS);
-        assertTrue(equalProblemArr(problemArr, appState.checkForTrackingNow()));
+        assertTrue(equalProblemArr(problemArr, appState.checkForLocatingNow()));
         clearProblems(problemArr);
 
 
@@ -405,7 +405,7 @@ public class AppState_Test {
         createProblem(problemArr, EProblem.TRACKING_OFF);
         createProblem(problemArr, EProblem.GPS_OFF);
         problemArr.remove(EProblem.ORDER_ON_TRACKING_OFF);
-        assertTrue(equalProblemArr(problemArr, appState.checkForTrackingNow()));
+        assertTrue(equalProblemArr(problemArr, appState.checkForLocatingNow()));
         clearProblems(problemArr);
     }
 

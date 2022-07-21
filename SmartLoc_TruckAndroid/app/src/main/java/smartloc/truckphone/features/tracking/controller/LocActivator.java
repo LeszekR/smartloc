@@ -105,6 +105,8 @@ public class LocActivator {
         );
 
         locStorage.setTrackingAutoActivateDate(activateDate);
+
+        mainLoop.enableTaskSingleRun(EMainTask.MAINLOOP_AUTOSTART_TRACKING, false, false);
     }
 
     /**
