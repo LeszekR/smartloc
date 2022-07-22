@@ -4,11 +4,11 @@ import org.jetbrains.annotations.Nullable;
 
 import smartloc.truckphone.features.tracking.controller.LocTracker;
 
-public class DialogFrag_Problems_EnableTracking extends DialogFrag_Problems {
+public class DialogFrag_Problems_FixLocating extends DialogFrag_Problems {
 
-    public DialogFrag_Problems_EnableTracking() {
+    public DialogFrag_Problems_FixLocating() {
         super();
-        setParentDialogCall(dialogs::repeatAskEnableTracking);
+        setParentDialogCall(dialogs::repeatAskFixLocating);
 
         // We exclude TRACKING_OFF from the problems because this dialog is shown:
         // - either after tracking was just turned on - then the problem does not exist now
@@ -21,7 +21,7 @@ public class DialogFrag_Problems_EnableTracking extends DialogFrag_Problems {
 
     @Override
     public String brothersId() {
-        return brothersId_EnableTracking(messageFixProblemsId, messageAllFixedId);
+        return brothersId_FixLocating(messageFixProblemsId, messageAllFixedId);
     }
 
     /**
@@ -35,9 +35,9 @@ public class DialogFrag_Problems_EnableTracking extends DialogFrag_Problems {
         return true;
     }
 
-    public static String brothersId_EnableTracking(int messageFixProblemsId, @Nullable Integer messageAllFixedId) {
+    public static String brothersId_FixLocating(int messageFixProblemsId, @Nullable Integer messageAllFixedId) {
         return makeBrothersId(
-                DialogFrag_Problems_EnableTracking.class.getName(),
+                DialogFrag_Problems_FixLocating.class.getName(),
                 messageFixProblemsId,
                 messageAllFixedId);
     }

@@ -44,7 +44,7 @@ public class DialogsTest_AllDialogs_ComingBack extends InstrTestBase {
         // schedule multiple dialogs
         mainThread(() -> dialogsSpy.dlgAskDoExit());;
         mainThread(() -> dialogsSpy.askInstallGoogle());;
-        dialogsSpy.askEnableTracking(false, R.string.dialog_enable_tracking_from_notification_or_server_command, R.string.dialog_enable_tracking_now_fixed);
+        dialogsSpy.askFixLocating(false, R.string.dialog_enable_tracking_from_notification_or_server_command, R.string.dialog_enable_tracking_now_fixed);
 
         // check first dialog shows
         // ...........................................................
@@ -130,7 +130,7 @@ public class DialogsTest_AllDialogs_ComingBack extends InstrTestBase {
 //        // schedule multiple dialogs
 //        mainThread(() -> dialogsSpy.dlgAskDoExit());;
 //        mainThread(() -> dialogsSpy.askInstallGoogle());;
-//        dialogsSpy.askEnableTracking(false, R.string.dialog_enable_tracking_general, R.string.dialog_enable_tracking_now_fixed);
+//        dialogsSpy.askFixLocating(false, R.string.dialog_enable_tracking_general, R.string.dialog_enable_tracking_now_fixed);
 //
 //        // check first dialog shows
 //        // This is NO-PARAMS DIALOG - DOES NOT need field injection in Dialogs.inject()

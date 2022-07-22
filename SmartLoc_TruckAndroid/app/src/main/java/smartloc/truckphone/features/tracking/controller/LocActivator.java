@@ -87,8 +87,6 @@ public class LocActivator {
         // will always release waiting packets with NULL position, because it only provides real one
         // when tracking is enabled.
         locStorage.setTrackingEnabled(false);
-
-        mainLoop.enableTaskSingleRun(EMainTask.MAINLOOP_AUTOSTART_TRACKING, false, false);
     }
 
     /**

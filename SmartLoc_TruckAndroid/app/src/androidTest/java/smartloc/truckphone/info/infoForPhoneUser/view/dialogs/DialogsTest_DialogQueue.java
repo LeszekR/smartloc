@@ -49,7 +49,7 @@ public class DialogsTest_DialogQueue extends InstrTestBaseEspresso {
 //    /* 1 */ mainThread(() -> dialogsSpy.dlgAskDoExit());
 //    /* 1 */ mainThread(() -> dialogsSpy.dlgAskDoNotExit());
 //    /* 1 */ mainThread(() -> dialogsSpy.dlgLocTrackerStop());
-//    /* 1 */ dialogsSpy.askEnableTracking(true, R.string.dialog_enable_tracking_mainactivity, R.string.dialog_enable_tracking_all_fixed);
+//    /* 1 */ dialogsSpy.askFixLocating(true, R.string.dialog_enable_tracking_mainactivity, R.string.dialog_enable_tracking_all_fixed);
 //    /* 1 */ mainThread(() -> dialogsSpy.askRodo());
 //
 //    // SCHEDULED AT QUEUE END
@@ -62,7 +62,7 @@ public class DialogsTest_DialogQueue extends InstrTestBaseEspresso {
 //    /* 100 */ mainThread(() -> dialogsSpy.dlgAskEnableCamera());
 //    /* 100 */ mainThread(() -> dialogsSpy.dlgAskEnableGallery());
 //    /* 100 */ dialogsSpy.dlgAskEnableAuth(null);
-//    /* 100 */ dialogsSpy.askEnableTracking(false, R.string.dialog_enable_tracking_wont_start_until_fix, R.string.dialog_enable_tracking_all_fixed);
+//    /* 100 */ dialogsSpy.askFixLocating(false, R.string.dialog_enable_tracking_wont_start_until_fix, R.string.dialog_enable_tracking_all_fixed);
 
     // MULTIPLE DIALOGS
     // =============================================================================================
@@ -175,7 +175,7 @@ public class DialogsTest_DialogQueue extends InstrTestBaseEspresso {
         // 4
         mainThread(() -> dialogsSpy.askInstallGoogle());      // should NOT SHOW - the problem has been fixed by now
         // 5
-        mainThread(() -> dialogsSpy.infoServerStatus());  // should show - DialogFrag_Problems_ServerStatus has ok message, so will show alson on null problems
+        mainThread(() -> dialogsSpy.infoServerStatus());  // should show - DialogFrag_Problems_FixServerConn has ok message, so will show alson on null problems
         // 6
         mainThread(() -> dialogsSpy.askInstallGoogle());      // should NOT SHOW - the problem has been fixed by now
         // 7
@@ -346,7 +346,7 @@ public class DialogsTest_DialogQueue extends InstrTestBaseEspresso {
         // 4
         mainThread(() -> dialogsSpy.askInstallGoogle());      // should NOT show - problems still not fixed (cancelled) - BUT we clicked CANCEL
         // 5
-        mainThread(() -> dialogsSpy.infoServerStatus());      // should show - DialogFrag_Problems_ServerStatus has ok message, so will show also on null problems
+        mainThread(() -> dialogsSpy.infoServerStatus());      // should show - DialogFrag_Problems_FixServerConn has ok message, so will show also on null problems
         // 6
         mainThread(() -> dialogsSpy.askInstallGoogle());      // should NOT show - clicked cancel - eveh though problems still not fixed (cancelled) - we click FIX
         // 7
@@ -438,7 +438,7 @@ public class DialogsTest_DialogQueue extends InstrTestBaseEspresso {
                 SWITCH_TO_GPS
         ));
 
-        mainThread(() -> dialogsSpy.askEnableTracking(
+        mainThread(() -> dialogsSpy.askFixLocating(
                 false,
                 R.string.dialog_enable_tracking_during_order,
                 R.string.dialog_enable_tracking_now_fixed

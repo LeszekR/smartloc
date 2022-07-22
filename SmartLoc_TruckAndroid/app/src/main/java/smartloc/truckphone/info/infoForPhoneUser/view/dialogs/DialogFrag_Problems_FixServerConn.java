@@ -11,12 +11,12 @@ import smartloc.truckphone.main.model.ReqsStorage;
 import smartloc.truckphone.R;
 import smartloc.truckphone.testTools.DebugSettings;
 
-public class DialogFrag_Problems_ServerStatus extends DialogFrag_Problems {
+public class DialogFrag_Problems_FixServerConn extends DialogFrag_Problems {
 
     @Setter private ReqsStorage reqsStorage;
     @Setter private UtilsTime utilsTime;
 
-    public DialogFrag_Problems_ServerStatus() {
+    public DialogFrag_Problems_FixServerConn() {
         super();
         reqsStorage = main.appGraph.reqsStorage();
         utilsTime = main.appGraph.utilsTime();
@@ -36,7 +36,7 @@ public class DialogFrag_Problems_ServerStatus extends DialogFrag_Problems {
      */
     @NotNull
     public static String brothersId_ServerStatus() {
-        return makeBrothersId(DialogFrag_Problems_ServerStatus.class);
+        return makeBrothersId(DialogFrag_Problems_FixServerConn.class);
     }
 
     @Override

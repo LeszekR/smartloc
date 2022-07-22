@@ -397,8 +397,8 @@ public class Info {
             if (shouldShowAskEnableLocating(problems, eShowProblems)) {
                 if (shouldShowLocTrackerStart(eShowProblems))
                     dialogs.dlgLocTrackerStart();
-                else if (shouldShowAskEnableTracking(eShowProblems, problems))
-                    dialogs.askEnableTracking(true, messageFixProblemsId, messageAllFixedId);
+                else if (shouldShowAskFixLocating(eShowProblems, problems))
+                    dialogs.askFixLocating(true, messageFixProblemsId, messageAllFixedId);
             }
         }
     }
@@ -451,15 +451,22 @@ public class Info {
         }
     }
 
-    private boolean shouldShowAskEnableTracking(@NotNull EShowAskTracking eShowProblems,
-                                                @Nullable ProblemArr problems) {
-        if (appState.isTrackingOn())
-            // tracking is on and there are more problems than just GPS off
-            return problems != null && !problems.containsOnly(EProblem.GPS_OFF);
-        else
-            // tracking is off but should be on
-            return !eShowProblems.equals(DIALOG_IF_HAS_PROBLEMS_EXCEPT_TRACKING_OFF);
+    private boolean shouldShowAskFixLocating(@NotNull EShowAskTracking eShowProblems,
+                                             @Nullable ProblemArr problems) {
 
+        if (problems == null)
+            return false;
+
+        // tracking is on and there are more problems than just GPS off
+        if (appState.isTrackingOn())
+            return !problems.containsOnly(EProblem.GPS_OFF);
+
+        // tracking is OFF on purpose but there are other problems which will prevent it from enabling
+        if (eShowProblems.equals(DIALOG_IF_HAS_PROBLEMS_EXCEPT_TRACKING_OFF))
+            return !problems.containsOnly(EProblem.TRACKING_OFF);
+
+        // there are problems which will prevent locating now or on tracking auto-start
+        return true;
     }
 
     public void askLocTrackerStart() {

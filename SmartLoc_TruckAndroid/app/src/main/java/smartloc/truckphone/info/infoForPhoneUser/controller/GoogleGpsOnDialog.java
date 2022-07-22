@@ -68,7 +68,7 @@ public class GoogleGpsOnDialog {
      *     <li>once the dialog returned the result (asynchronously) it calls
      *     {@link Info#trackingAskUpdateStatus(int, Integer, ProblemArr, EShowAskTracking)}</li>
      *     <li>that dialog, while preparing to show, calls {@link AppState#checkForLocatingNow()} and
-     *     if any tracking problems are found - shows the {@link Dialogs#askEnableTracking(boolean, int, Integer)}</li>
+     *     if any tracking problems are found - shows the {@link Dialogs#askFixLocating(boolean, int, Integer)}</li>
      * </ul>
      */
     public void googleAskGpsOn(int messageFixProblemsId,

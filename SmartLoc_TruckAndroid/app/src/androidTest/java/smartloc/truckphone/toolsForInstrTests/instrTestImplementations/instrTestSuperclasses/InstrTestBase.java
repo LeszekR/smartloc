@@ -1100,6 +1100,8 @@ public class InstrTestBase {
         String cancelText;
         if (isSdkVersionExactly(27))
             cancelText = "CANCEL";
+        else if (isSdkVersionExactly(23))
+            cancelText = "NO THANKS";
         else
             cancelText = "THANKS";
         return cancelText;

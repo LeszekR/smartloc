@@ -36,8 +36,8 @@ import static smartloc.truckphone.info.infoForPhoneUser.view.dialogs.DialogFrag_
 import static smartloc.truckphone.info.infoForPhoneUser.view.dialogs.DialogFrag_LocTrackerStop.brothersId_LocTrackerStop;
 import static smartloc.truckphone.info.infoForPhoneUser.view.dialogs.DialogFrag_Problem_SingleFix.brothersId_SingleFix;
 import static smartloc.truckphone.info.infoForPhoneUser.view.dialogs.DialogFrag_Problems.brothersId_Problems;
-import static smartloc.truckphone.info.infoForPhoneUser.view.dialogs.DialogFrag_Problems_EnableTracking.brothersId_EnableTracking;
-import static smartloc.truckphone.info.infoForPhoneUser.view.dialogs.DialogFrag_Problems_ServerStatus.brothersId_ServerStatus;
+import static smartloc.truckphone.info.infoForPhoneUser.view.dialogs.DialogFrag_Problems_FixLocating.brothersId_FixLocating;
+import static smartloc.truckphone.info.infoForPhoneUser.view.dialogs.DialogFrag_Problems_FixServerConn.brothersId_ServerStatus;
 import static smartloc.truckphone.info.infoForPhoneUser.view.dialogs.DialogFrag_ProgressAuth.brothersId_ProgressAuth;
 
 /**
@@ -377,14 +377,14 @@ public class Dialogs {
         }
 
         // SPECIALISED CLASSES that still need dynamic setting of some fields
-        else if (dialogClass.equals(DialogFrag_Problems_EnableTracking.class.getName())) {
-            ((DialogFrag_Problems_EnableTracking) dialog).setMessageFixProblemsId(messageFixProblemsId);
-            ((DialogFrag_Problems_EnableTracking) dialog).setMessageAllFixedId(messageAllFixedId);
+        else if (dialogClass.equals(DialogFrag_Problems_FixLocating.class.getName())) {
+            ((DialogFrag_Problems_FixLocating) dialog).setMessageFixProblemsId(messageFixProblemsId);
+            ((DialogFrag_Problems_FixLocating) dialog).setMessageAllFixedId(messageAllFixedId);
         }
 
         // EXCLUDE CLASSES INHERITING AFTER DialogFrag_Problems BUT NOT NEEDING ANY INJECTION
         // THROW IF NOT ONE OF THEM
-        else if (!dialogClass.equals(DialogFrag_Problems_ServerStatus.class.getName()))
+        else if (!dialogClass.equals(DialogFrag_Problems_FixServerConn.class.getName()))
             throw MException.get(EProdException.DIALOG_UNKNOWN_INJECTION, dialogClass);
     }
 
@@ -500,9 +500,9 @@ public class Dialogs {
 
 
     // ---------------------------------------------------------------------------------------------
-    public synchronized void askEnableTracking(boolean showFirst,
-                                               int messageFixProblemsId,
-                                               @Nullable Integer messageAllFixedId) {
+    public synchronized void askFixLocating(boolean showFirst,
+                                            int messageFixProblemsId,
+                                            @Nullable Integer messageAllFixedId) {
 
         // We store custom elements of this dialog in reqsStorage because some problem fixes
         // navigate the user to Settings. While Settings are on the screen the app can get killed.
@@ -512,10 +512,10 @@ public class Dialogs {
         reqsStorage.saveAskTrackingMsgId_FixProblems(messageFixProblemsId);
         reqsStorage.saveAskTrackingMsgId_AllFixed(messageAllFixedId);
 
-        scheduleAskEnableTracking(showFirst, messageFixProblemsId, messageAllFixedId);
+        scheduleAskFixLocating(showFirst, messageFixProblemsId, messageAllFixedId);
     }
 
-    public void repeatAskEnableTracking() {
+    public void repeatAskFixLocating() {
         // We store custom elements of this dialog in reqsStorage because some problem fixes
         // navigate the user to Settings. While Settings are on the screen the app can get killed.
         // Since DialogFrag_MultiProblem calls itself back to front after a fix (see docs and code there)
@@ -531,15 +531,15 @@ public class Dialogs {
 //        if (messageFixProblemsId == 0 || messageAllFixedId == 0)
             throw MException.get(EProdException.FAILED_TO_READ_ASK_TRACKING_MESSAGE_IDS, TAG);
 
-        scheduleAskEnableTracking(true, messageFixProblemsId, messageAllFixedId);
+        scheduleAskFixLocating(true, messageFixProblemsId, messageAllFixedId);
     }
 
-    private void scheduleAskEnableTracking(boolean showFirst,
-                                           int messageFixProblemsId,
-                                           @Nullable Integer messageAllFixedId) {
+    private void scheduleAskFixLocating(boolean showFirst,
+                                        int messageFixProblemsId,
+                                        @Nullable Integer messageAllFixedId) {
         scheduleDialog(
                 showFirst,
-                brothersId_EnableTracking(messageFixProblemsId, messageAllFixedId));
+                brothersId_FixLocating(messageFixProblemsId, messageAllFixedId));
     }
 
     // ---------------------------------------------------------------------------------------------

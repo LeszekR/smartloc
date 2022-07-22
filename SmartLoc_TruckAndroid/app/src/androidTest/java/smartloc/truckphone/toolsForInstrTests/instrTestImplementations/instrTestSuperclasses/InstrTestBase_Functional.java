@@ -312,14 +312,14 @@ public class InstrTestBase_Functional extends InstrTestBase {
                 anyInt(),
                 eq(DIALOG_IF_HAS_PROBLEMS_EXCEPT_TRACKING_OFF));
 
-        verify(dialogsSpy, times(assertDialogs.dialog_AskFixTrackingNonSpecificMsg_ShownTimes))
-                .askEnableTracking(anyBoolean(), eq(R.string.dialog_enable_tracking_from_notification_or_server_command), anyInt());
-        verify(dialogsSpy, times(assertDialogs.dialog_AskFixTrackingDuringOrder_ShownTimes))
-                .askEnableTracking(anyBoolean(), eq(R.string.dialog_enable_tracking_during_order), anyInt());
-        verify(dialogsSpy, times(assertDialogs.dialog_AskFixTrackingOnButOtherProblems_ShownTimes))
-                .askEnableTracking(anyBoolean(), eq(R.string.dialog_enable_tracking_startNow_butHasOtherProblems), anyInt());
-        verify(dialogsSpy, times(assertDialogs.dialog_AskFixTrackingForLater_ShownTimes))
-                .askEnableTracking(anyBoolean(), eq(R.string.dialog_enable_tracking_enableLater), anyInt());
+        verify(dialogsSpy, times(assertDialogs.dialog_AskFixLocatingNonSpecificMsg_ShownTimes))
+                .askFixLocating(anyBoolean(), eq(R.string.dialog_enable_tracking_from_notification_or_server_command), anyInt());
+        verify(dialogsSpy, times(assertDialogs.dialog_AskFixLocatingDuringOrder_ShownTimes))
+                .askFixLocating(anyBoolean(), eq(R.string.dialog_enable_tracking_during_order), anyInt());
+        verify(dialogsSpy, times(assertDialogs.dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes))
+                .askFixLocating(anyBoolean(), eq(R.string.dialog_enable_tracking_startNow_butHasOtherProblems), anyInt());
+        verify(dialogsSpy, times(assertDialogs.dialog_AskFixLocatingForLater_ShownTimes))
+                .askFixLocating(anyBoolean(), eq(R.string.dialog_enable_tracking_enableLater), anyInt());
 
         verify(dialogsSpy, times(assertDialogs.locTrackerStart_ShownTimes)).dlgLocTrackerStart();
         verify(dialogsSpy, times(assertDialogs.locTrackerStop_ShownTimes)).dlgLocTrackerStop();
@@ -357,10 +357,10 @@ public class InstrTestBase_Functional extends InstrTestBase {
         @Builder.Default final Integer googleGpsOn_fixForLaterTrackingStart_ShownTimes = null;
         @Builder.Default final Integer locTrackerStart_ShownTimes = null;
         @Builder.Default final Integer locTrackerStop_ShownTimes = null;
-        @Builder.Default final Integer dialog_AskFixTrackingNonSpecificMsg_ShownTimes = null;
-        @Builder.Default final Integer dialog_AskFixTrackingDuringOrder_ShownTimes = null;
-        @Builder.Default final Integer dialog_AskFixTrackingForLater_ShownTimes = null;
-        @Builder.Default final Integer dialog_AskFixTrackingOnButOtherProblems_ShownTimes = null;
+        @Builder.Default final Integer dialog_AskFixLocatingNonSpecificMsg_ShownTimes = null;
+        @Builder.Default final Integer dialog_AskFixLocatingDuringOrder_ShownTimes = null;
+        @Builder.Default final Integer dialog_AskFixLocatingForLater_ShownTimes = null;
+        @Builder.Default final Integer dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes = null;
         @Builder.Default final Integer reminders_ShownTimes = null;
 
         public void verifyMe() {
@@ -370,10 +370,10 @@ public class InstrTestBase_Functional extends InstrTestBase {
             assert googleGpsOn_fixForLaterTrackingStart_ShownTimes != null;
             assert locTrackerStart_ShownTimes != null;
             assert locTrackerStop_ShownTimes != null;
-            assert dialog_AskFixTrackingNonSpecificMsg_ShownTimes != null;
-            assert dialog_AskFixTrackingDuringOrder_ShownTimes != null;
-            assert dialog_AskFixTrackingForLater_ShownTimes != null;
-            assert dialog_AskFixTrackingOnButOtherProblems_ShownTimes != null;
+            assert dialog_AskFixLocatingNonSpecificMsg_ShownTimes != null;
+            assert dialog_AskFixLocatingDuringOrder_ShownTimes != null;
+            assert dialog_AskFixLocatingForLater_ShownTimes != null;
+            assert dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes != null;
             assert reminders_ShownTimes != null;
         }
     }
@@ -525,7 +525,10 @@ public class InstrTestBase_Functional extends InstrTestBase {
                 break;
         }
 
-        assertEquals(locStorage.getTrackingAutoActivateDate() > 0, assertFinalAppState.isSetAutoStartLocActivator);
+        assertEquals(
+                locStorage.getTrackingAutoActivateDate() > 0,
+                assertFinalAppState.isSetAutoStartLocActivator
+        );
 
         verify(eventReportSpy, times(assertFinalAppState.eventTrackingOn_ScheduledTimes))
                 .sendEventPosition(eq(TRACKING_ON));

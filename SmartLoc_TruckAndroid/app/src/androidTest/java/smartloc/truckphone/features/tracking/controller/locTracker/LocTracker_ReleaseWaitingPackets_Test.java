@@ -489,7 +489,7 @@ public class LocTracker_ReleaseWaitingPackets_Test extends InstrTestBase_LocTrac
         // .......
         verify(infoSpy, times(nPackets)).trackingAskUpdateStatusNoDialog(any());
 //        verify(infoSpy, times(nPackets - 1)).trackingAskUpdateStatusNoDialog(any());
-        verify(dialogsSpy, never()).askEnableTracking(anyBoolean(), anyInt(), isNull());
+        verify(dialogsSpy, never()).askFixLocating(anyBoolean(), anyInt(), isNull());
         reset(infoSpy, dialogsSpy);
         // .......
         assertTrue(taskLocReleasePackets.isActive());

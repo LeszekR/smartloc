@@ -127,7 +127,7 @@ public class DialogFrag_Problems extends DialogFragBase {
      * Separate method for getting <tt>DialogParamsBuilder</tt> to make it possible for inheriting
      * classes to add buttons.
      *
-     * @see DialogFrag_Problems_EnableTracking
+     * @see DialogFrag_Problems_FixLocating
      */
     @NotNull
     protected DialogParams.DialogParamsBuilder getDialogParamsBuilder() {

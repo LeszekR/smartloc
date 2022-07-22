@@ -38,6 +38,7 @@ import static org.mockito.ArgumentMatchers.isNull;
 import static org.mockito.Mockito.doNothing;
 import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.reset;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -197,7 +198,7 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
         ));
 
         mainThread(() -> dialogsSpy.infoServerStatus());
-        assertTrue(dialogsSpy.getDialogShowingNow() instanceof DialogFrag_Problems_ServerStatus);
+        assertTrue(dialogsSpy.getDialogShowingNow() instanceof DialogFrag_Problems_FixServerConn);
 
         tapFixProblem(RODO_DENIED);
         tapFixProblem(PHONE_MISSING);
@@ -253,7 +254,7 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
     public void locTrackerStart() {
         ProblemArr problems = makeProblemArr(TRACKING_OFF);
         appStateSpy.prepProblems(problems);
-        doReturn(true).when(appStateSpy).isGpsOn();
+        mainLoopSpy.doNothingExceptInTasks();
 
         // prepare app with tracking disabled
         locStorage.setTrackingEnabled(false);
@@ -389,6 +390,7 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
         doNothing().when(mainLoopSpy).enableTaskSingleRun(eq(EMainTask.MAINLOOP_AUTOSTART_TRACKING), anyBoolean(), anyBoolean());
         doNothing().when(eventReportSpy).sendEventPosition(eq(EEventReport.TRACKING_OFF));
         appStateSpy.realCheckProblems(TRACKING_OFF);
+        reset(locActivatorSpy);
 
         int daysExpect = 7;
         int hoursExpect = 23;
@@ -428,7 +430,7 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
                 NETWORK_LONG_OFF,  // but NETWORK_LONG_OFF will never be shown since it does not affect tracking
                 GSM_SIGNAL_LOST,
                 ORDER_ON_TRACKING_OFF,
-                TRACKING_OFF,  // but TRACKING_OFF will never be shown among problems - see: comment in DialogFrag_Problems_EnableTracking constructor
+                TRACKING_OFF,  // but TRACKING_OFF will never be shown among problems - see: comment in DialogFrag_Problems_FixLocating constructor
                 GPS_OFF,
                 SWITCH_TO_GPS  // but SWITCH_TO_GPS will never be shown covered by its parent GPS_OFF
         );
@@ -437,7 +439,7 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
         // with problems, clicked CANCEL
         // ...........................................................
         appStateSpy.prepProblems(problemArr);
-        mainThread(() -> dialogsSpy.askEnableTracking(
+        mainThread(() -> dialogsSpy.askFixLocating(
                 false, R.string.dialog_enable_tracking_from_notification_or_server_command,
                 R.string.dialog_enable_tracking_now_fixed
         ));
@@ -451,7 +453,7 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
         // with problems, clicked each PROBLEM one-by-one
         // ...........................................................
         appStateSpy.prepProblems(problemArr);
-        mainThread(() -> dialogsSpy.askEnableTracking(
+        mainThread(() -> dialogsSpy.askFixLocating(
                 false, R.string.dialog_enable_tracking_from_notification_or_server_command,
                 R.string.dialog_enable_tracking_now_fixed
         ));

@@ -24,6 +24,7 @@ import smartloc.truckphone.R;
 import smartloc.truckphone.features.messages.view.ActvMessages;
 import smartloc.truckphone.features.orders.view.ActvOrdersAll;
 import smartloc.truckphone.globals.components.activityComponents.BaseActivity;
+import smartloc.truckphone.globals.utils.UtilStatic;
 import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.truckphone.main.view.ActvMain;
 
@@ -142,6 +143,7 @@ public class Notifications {
         );
     }
 
+    @RequiresApi(api = Build.VERSION_CODES.M)
     private void makeAndShowNotification(@NotNull String channelId,
                                          int priority,
                                          int notifId,
@@ -170,9 +172,11 @@ public class Notifications {
 //            requestCode  = (int) (System.currentTimeMillis() & 0xfffffff);
 
         // https://stackoverflow.com/questions/11551195/intent-from-notification-does-not-have-extras
-        PendingIntent pendingIntent = PendingIntent.getActivity(
-                context, notifId, intent,
-                PendingIntent.FLAG_UPDATE_CURRENT);
+        int flags = PendingIntent.FLAG_UPDATE_CURRENT;
+        if (UtilStatic.isSdkVersionMin(31))
+            flags |= PendingIntent.FLAG_IMMUTABLE;
+
+        PendingIntent pendingIntent = PendingIntent.getActivity(context, notifId, intent, flags);
 
         showNotification(
                 channelId, priority, notifId,
@@ -182,7 +186,7 @@ public class Notifications {
 
     @NotNull
     protected Intent makeIntentForActivity(@NotNull Class<? extends BaseActivity> activityClass,
-                                         @Nullable Integer actionId) {
+                                           @Nullable Integer actionId) {
 
         final Intent intent = new Intent(context, activityClass);
 
@@ -246,7 +250,9 @@ public class Notifications {
     // =============================================================================================
     // TODO 9: create notification for foreground service SmartLoc use FLAG_FOREGROUND_SERVICE
 
-    /** REQUIREMENTS (MAINLOOP_REMINDERS) */
+    /**
+     * REQUIREMENTS (MAINLOOP_REMINDERS)
+     */
     public void showAskReminders() {
         makeAndShowNotification(
                 CHANNEL_ID_REQUIREMENTS,

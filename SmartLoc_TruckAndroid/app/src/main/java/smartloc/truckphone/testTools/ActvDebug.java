@@ -234,7 +234,7 @@ public class ActvDebug extends BaseActivity {
         /* 4 */
         dialogs.dlgLocTrackerStop();
         /* 3 */
-        dialogs.askEnableTracking(true, R.string.dialog_enable_tracking_startNow_butHasOtherProblems, R.string.dialog_enable_tracking_now_fixed);
+        dialogs.askFixLocating(true, R.string.dialog_enable_tracking_startNow_butHasOtherProblems, R.string.dialog_enable_tracking_now_fixed);
         /* 2 */
         dialogs.askRodo();
 
@@ -260,7 +260,7 @@ public class ActvDebug extends BaseActivity {
         /* 100 */
         dialogs.dlgAskEnableAuth();
         /* 100 */
-        dialogs.askEnableTracking(false, R.string.dialog_enable_tracking_enableLater, R.string.dialog_enable_tracking_now_fixed);
+        dialogs.askFixLocating(false, R.string.dialog_enable_tracking_enableLater, R.string.dialog_enable_tracking_now_fixed);
     }
 
     public void buttonAskReminders(View view) {
@@ -303,28 +303,28 @@ public class ActvDebug extends BaseActivity {
 
     public void buttonEnableTrackingClick(View view) {
         DebugSettings.NO_PROBLEMS = true;
-        dialogs.askEnableTracking(
+        dialogs.askFixLocating(
                 false, R.string.dialog_enable_tracking_during_order,
                 R.string.dialog_enable_tracking_now_fixed
         );
         DebugSettings.NO_PROBLEMS = false;
 
-        dialogs.askEnableTracking(
+        dialogs.askFixLocating(
                 false, R.string.dialog_enable_tracking_during_order,
                 R.string.dialog_enable_tracking_now_fixed
         );
 
-        dialogs.askEnableTracking(
+        dialogs.askFixLocating(
                 false, R.string.dialog_enable_tracking_enableLater,
                 R.string.dialog_enable_tracking_now_fixed
         );
 
-        dialogs.askEnableTracking(
+        dialogs.askFixLocating(
                 false, R.string.dialog_enable_tracking_from_notification_or_server_command,
                 R.string.dialog_enable_tracking_now_fixed
         );
 
-        dialogs.askEnableTracking(
+        dialogs.askFixLocating(
                 false, R.string.dialog_enable_tracking_startNow_butHasOtherProblems,
                 R.string.dialog_enable_tracking_now_fixed
         );
@@ -332,31 +332,31 @@ public class ActvDebug extends BaseActivity {
 
     public void buttonEnableTrackingHasStopClick(View view) {
 
-        dialogs.askEnableTracking(
+        dialogs.askFixLocating(
                 false,
                 R.string.dialog_enable_tracking_during_order,
                 R.string.dialog_enable_tracking_now_fixed
         );
 
-        dialogs.askEnableTracking(
+        dialogs.askFixLocating(
                 false,
                 R.string.dialog_enable_tracking_enableLater,
                 R.string.dialog_enable_tracking_now_fixed
         );
 
-        dialogs.askEnableTracking(
+        dialogs.askFixLocating(
                 false, R.string.dialog_enable_tracking_from_notification_or_server_command,
                 R.string.dialog_enable_tracking_now_fixed
         );
 
-        dialogs.askEnableTracking(
+        dialogs.askFixLocating(
                 false, R.string.dialog_enable_tracking_startNow_butHasOtherProblems,
                 R.string.dialog_enable_tracking_now_fixed
         );
 
         // should show as second dialog because of attr: showFirst=true
         DebugSettings.NO_PROBLEMS = true;
-        dialogs.askEnableTracking(
+        dialogs.askFixLocating(
                 true, R.string.dialog_enable_tracking_during_order,
                 R.string.dialog_enable_tracking_now_fixed
         );
