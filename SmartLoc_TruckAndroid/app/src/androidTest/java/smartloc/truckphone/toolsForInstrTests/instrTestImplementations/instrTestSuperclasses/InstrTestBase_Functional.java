@@ -20,7 +20,6 @@ import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.ArgumentMatchers.isNull;
 import static org.mockito.ArgumentMatchers.nullable;
 import static org.mockito.Mockito.doNothing;
-import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.reset;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
@@ -93,24 +92,24 @@ public class InstrTestBase_Functional extends InstrTestBase {
         @Builder.Default public final Boolean gpsOn = null;
         @Builder.Default public final Boolean locAvailableOtherwise = null;
         @Builder.Default public final Boolean appVisible = null;
-        @Builder.Default public final Boolean isOrderUnderWay = null;
+//        @Builder.Default public final Boolean isOrderUnderWay = null;
 
         public void verifyMe() {
             assert trackingOn != null;
             assert gpsOn != null;
             assert locAvailableOtherwise != null;
             assert appVisible != null;
-            assert isOrderUnderWay != null;
+//            assert isOrderUnderWay != null;
         }
     }
 
-    protected void withSimple(boolean appVisible, boolean gpsOn, boolean trackingOn, boolean locAvailableOtherwise, boolean isOrderUnderWay) {
+    protected void withSimple(boolean appVisible, boolean gpsOn, boolean trackingOn, boolean locAvailableOtherwise) {
         with(WithState.builder()
                 .gpsOn(gpsOn)
                 .trackingOn(trackingOn)
                 .locAvailableOtherwise(locAvailableOtherwise)
                 .appVisible(appVisible)
-                .isOrderUnderWay(isOrderUnderWay)
+//                // .isOrderUnderWay(isOrderUnderWay)
                 .build()
         );
     }
@@ -151,8 +150,8 @@ public class InstrTestBase_Functional extends InstrTestBase {
                 device.pressHome();
         }
 
-        // IS ORDER UNDER WAY
-        doReturn(withState.isOrderUnderWay).when(appStateSpy).isOrderUnderWay();
+//        // IS ORDER UNDER WAY
+//        doReturn(withState.isOrderUnderWay).when(appStateSpy)// .isOrderUnderWay();
 
 
         // Show the new state in UI
@@ -269,7 +268,7 @@ public class InstrTestBase_Functional extends InstrTestBase {
         setDialogStartTracking_delayedTime(1, 2, 3);
         uiWaitClick_textIdContains(R.string.dialog_tracking_stop_button_dont_stop);
     }
-    protected void clickButtonTracking_FixOrDisable_Now() {
+    protected void clickButtonTracking_FixOrDisable_StopNow() {
         uiWaitClick_textIdContains(R.string.button_main_tracking_disable_or_fix);
         setDialogStartTracking_delayedTime(1, 2, 3);
         uiWaitClick_textIdContains(R.string.dialog_tracking_stop_button_stop);
@@ -326,6 +325,10 @@ public class InstrTestBase_Functional extends InstrTestBase {
                 eq(R.string.dialog_enable_tracking_enableLater),
                 anyInt(),
                 eq(DIALOG_IF_HAS_PROBLEMS_EXCEPT_TRACKING_OFF));
+        verify(googleGpsOnDialogSpy, times(assertDialogs.googleGpsOn_isBetterWithGps_ShownTimes)).googleAskGpsOn(
+                eq(R.string.dialog_enable_tracking_switch_to_gps),
+                anyInt(),
+                eq(DIALOG_IF_HAS_PROBLEMS_EXCEPT_TRACKING_OFF));
 
         verify(dialogsSpy, times(assertDialogs.dialog_AskFixLocatingNonSpecificMsg_ShownTimes))
                 .askFixLocating(anyBoolean(), eq(R.string.dialog_enable_tracking_from_notification_or_server_command), anyInt());
@@ -349,16 +352,16 @@ public class InstrTestBase_Functional extends InstrTestBase {
         @Builder.Default final Integer notifAskGps_CancelledTimes = null;
         @Builder.Default final Integer notifAskTracking_ShownTimes = null;
         @Builder.Default final Integer notifAskTracking_CancelledTimes = null;
-        @Builder.Default final Integer notifSwitchToGps_ShownTimes = null;
-        @Builder.Default final Integer notifSwitchToGps_CancelledTimes = null;
+//        @Builder.Default final Integer notifSwitchToGps_ShownTimes = null;
+//        @Builder.Default final Integer notifSwitchToGps_CancelledTimes = null;
 
         public void verifyMe() {
             assert notifAskGps_ShownTimes != null;
             assert notifAskGps_CancelledTimes != null;
             assert notifAskTracking_ShownTimes != null;
             assert notifAskTracking_CancelledTimes != null;
-            assert notifSwitchToGps_ShownTimes != null;
-            assert notifSwitchToGps_CancelledTimes != null;
+//            assert notifSwitchToGps_ShownTimes != null;
+//            assert notifSwitchToGps_CancelledTimes != null;
         }
     }
 
@@ -370,6 +373,7 @@ public class InstrTestBase_Functional extends InstrTestBase {
         //        @Builder.Default final Integer googleGpsOn_TrackingOnButHasProblems_ShownTimes = null;
         @Builder.Default final Integer googleGpsOn_startTrackingNow_butHasOtherProblems_ShownTimes = null;
         @Builder.Default final Integer googleGpsOn_fixForLaterTrackingStart_ShownTimes = null;
+        @Builder.Default final Integer googleGpsOn_isBetterWithGps_ShownTimes = null;
         @Builder.Default final Integer locTrackerStart_ShownTimes = null;
         @Builder.Default final Integer locTrackerStop_ShownTimes = null;
         @Builder.Default final Integer dialog_AskFixLocatingNonSpecificMsg_ShownTimes = null;
@@ -383,6 +387,7 @@ public class InstrTestBase_Functional extends InstrTestBase {
 //            assert googleGpsOn_TrackingOnButHasProblems_ShownTimes != null;
             assert googleGpsOn_startTrackingNow_butHasOtherProblems_ShownTimes != null;
             assert googleGpsOn_fixForLaterTrackingStart_ShownTimes != null;
+            assert googleGpsOn_isBetterWithGps_ShownTimes != null;
             assert locTrackerStart_ShownTimes != null;
             assert locTrackerStop_ShownTimes != null;
             assert dialog_AskFixLocatingNonSpecificMsg_ShownTimes != null;

@@ -3,7 +3,6 @@ package smartloc.truckphone.info.infoForPhoneUser.view.dialogs;
 import org.jetbrains.annotations.NotNull;
 
 import smartloc.truckphone.R;
-import smartloc.truckphone.globals.components.model.ProblemArr;
 
 import static smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTracking.DIALOG_IF_HAS_PROBLEMS_EXCEPT_TRACKING_OFF;
 import static smartloc.truckphone.info.infoForPhoneUser.view.dialogs.DialogParams.addButton;
@@ -70,12 +69,15 @@ public class DialogFrag_LocTrackerStop extends DialogFragBaseLocTracker {
     }
 
     protected void butCancelOnClick() {
-        ProblemArr problems = appState.checkForLocatingNow();
-        if (!appState.isLocatingAvailable(problems))
-            info.trackingAskUpdateStatus(
+        if (!appState.isLocatingAvailableCheck())
+            info.askGpsAndProblemsFix(
                     R.string.dialog_enable_tracking_startNow_butHasOtherProblems,
                     R.string.dialog_enable_tracking_now_fixed,
-                    problems,
+                    DIALOG_IF_HAS_PROBLEMS_EXCEPT_TRACKING_OFF);
+        else if (!appState.isGpsOn())
+            info.askGpsAndProblemsFix(
+                    R.string.dialog_enable_tracking_switch_to_gps,
+                    R.string.dialog_enable_tracking_now_fixed,
                     DIALOG_IF_HAS_PROBLEMS_EXCEPT_TRACKING_OFF);
     }
 }

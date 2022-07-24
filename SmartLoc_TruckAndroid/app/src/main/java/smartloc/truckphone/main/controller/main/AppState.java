@@ -20,7 +20,6 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Arrays;
-import java.util.List;
 
 import javax.inject.Singleton;
 
@@ -33,7 +32,6 @@ import smartloc.truckphone.features.geofencing.model.GeofStorage;
 import smartloc.truckphone.features.messages.model.MessagesStorage;
 import smartloc.truckphone.features.messages.view.ActvMessages;
 import smartloc.truckphone.features.messages.view.ActvMessagesQuick;
-import smartloc.truckphone.features.orders.model.Order;
 import smartloc.truckphone.features.orders.model.OrdersStorage;
 import smartloc.truckphone.features.orders.view.ActvOrderCurrent;
 import smartloc.truckphone.features.orders.view.ActvOrdersAll;
@@ -209,7 +207,7 @@ public class AppState {
 
 
     // TODO 9: finish when all atomic app-state methods are ready so can be used here
-    // // (marker for Excel filter only) {
+    // (marker for Excel filter only) {
     //     ...follow sheet "app_state" here;
     //     Enum dialogType {Sender_DLG, Server_DLG, Tracking_DLG, …};
     //     var HashMap<Enum.dialogType, bool> dialogStates;
@@ -477,7 +475,7 @@ public class AppState {
             // ORDER UNDER WAY BUT TRACKING IS OFF
             // =====================================================================================
             case ORDER_ON_TRACKING_OFF:
-                return !isTrackingOn() && isOrderUnderWay();
+                return !isTrackingOn() /*&& isOrderUnderWay()*/;
 
 
             // PERMISSIONS
@@ -669,20 +667,20 @@ public class AppState {
         throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
     }
 
-    public boolean isOrderUnderWay() {
-        List<Order> orderList = ordersStorage.getCurrentOrders();
-
-        if (orderList == null)
-            return false;
-
-        final long timeNow = utilsTime.currentTimestamp();
-        for (Order order : orderList)
-            if (!order.isUnloaded() && order.getLoadingDate() - timeNow < config.ORDER_TRACKING_LOADING_ADVANCE)
-                return true;
-
-        return false;
-    }
-
+//    public boolean isOrderUnderWay() {
+//        List<Order> orderList = ordersStorage.getCurrentOrders();
+//
+//        if (orderList == null)
+//            return false;
+//
+//        final long timeNow = utilsTime.currentTimestamp();
+//        for (Order order : orderList)
+//            if (!order.isUnloaded() && order.getLoadingDate() - timeNow < config.ORDER_TRACKING_LOADING_ADVANCE)
+//                return true;
+//
+//        return false;
+//    }
+//
     public boolean hasOrdBeenRead(int ord) {
         //     return STORAGE.getOrderHasBeenRead (ord);
         throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);

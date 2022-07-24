@@ -779,7 +779,7 @@ public class AppState_Test {
 //    }
 //
 //    @Test  // TODO 1: make test
-//    public void isOrderUnderWay() {
+//    public void// .isOrderUnderWay() {
 //        throw MException.get(EUnitTestException.UNIMPLEMENTED_METHOD_TO_BE_TESTED, "not implemented", TAG);
 //    }
 //

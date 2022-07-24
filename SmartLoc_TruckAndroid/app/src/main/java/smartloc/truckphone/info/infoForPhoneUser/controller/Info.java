@@ -369,18 +369,10 @@ public class Info {
 
         // GPS notification
         // ...........................................................
-        if (appState.isGpsOn()) {
+        if (appState.isGpsOn())
             notifications.cancelAskGps();
-//            notifications.cancelAskSwitchToGps();
-        } else {
-//            if (appState.isOrderUnderWay()) {
-//                notifications.cancelAskGps();
-//                notifications.showAskSwitchToGps();
-//            } else {
-                notifications.showAskGps();
-//                notifications.cancelAskSwitchToGps();
-//            }
-        }
+        else
+            notifications.showAskGps();
 
         // REMINDERS notification and dialog
         // ...........................................................
