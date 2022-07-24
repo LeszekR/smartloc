@@ -35,6 +35,7 @@ import static org.mockito.ArgumentMatchers.anyBoolean;
 import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.ArgumentMatchers.isNull;
+import static org.mockito.ArgumentMatchers.nullable;
 import static org.mockito.Mockito.doNothing;
 import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.never;
@@ -326,8 +327,7 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
         // Start immediately
         // ...........................................................
         appStateSpy.killProblemsAll();
-        doNothing().when(locTrackerSpy).startTaskLoop(any(ProblemArr.class));
-        doNothing().when(locTrackerSpy).startTaskLoop(isNull());
+        doNothing().when(locTrackerSpy).startTaskLoop(nullable(ProblemArr.class));
         doNothing().when(eventReportSpy).sendEventPosition(eq(EEventReport.TRACKING_ON));
 
         mainThread(() -> dialogsSpy.dlgLocTrackerStart());

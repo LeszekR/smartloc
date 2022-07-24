@@ -981,15 +981,14 @@ public class TrackGpsClick_ButtonTracking_Test extends InstrTestBase_Functional 
                         .gpsOn(false)
                         .trackingOn(true)
                         .locAvailableOtherwise(true)
-                        // // .isOrderUnderWay(false)
                         .build()
         );
 
 
         // WHEN
         // ...........................................................
-        clickButtonTracking_Disable_Cancel();
-        uiWaitClickButtonCancel();
+        clickButtonTracking_FixOrDisable_Cancel();
+        clickGoogleGpsOn_Cancel();
         uiWaitAssertAppVisible();
 
 
@@ -998,19 +997,18 @@ public class TrackGpsClick_ButtonTracking_Test extends InstrTestBase_Functional 
         assertUiCalls(
                 AssertNotifications.builder()
                         .notifAskGps_ShownTimes(1)
-                        // .notifSwitchToGps_ShownTimes(0)
                         .notifAskTracking_ShownTimes(0)
                         // ...........................
                         .notifAskGps_CancelledTimes(0)
-                        // .notifSwitchToGps_CancelledTimes(1)
                         .notifAskTracking_CancelledTimes(1)
                         .build(),
                 AssertDialogs.builder()
-                        .googleGpsOn_fromNotification_or_ServerCommand_ShownTimes(1)
+                        .googleGpsOn_fromNotification_or_ServerCommand_ShownTimes(0)
                         .googleGpsOn_startTrackingNow_butHasOtherProblems_ShownTimes(0)
                         .googleGpsOn_fixForLaterTrackingStart_ShownTimes(0)
+                        .googleGpsOn_isBetterWithGps_ShownTimes(1)
                         .locTrackerStart_ShownTimes(0)
-                        .locTrackerStop_ShownTimes(0)
+                        .locTrackerStop_ShownTimes(1)
                         .dialog_AskFixLocatingNonSpecificMsg_ShownTimes(0)
                         .dialog_AskFixLocatingDuringOrder_ShownTimes(0)
                         .dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes(0)
@@ -1021,8 +1019,8 @@ public class TrackGpsClick_ButtonTracking_Test extends InstrTestBase_Functional 
 
         assertBackendCalls(
                 AssertLocTracker.builder()
-                        .locTracker_StartedTimes(0)
-                        .locTracker_StoppedTimes(1)
+                        .locTracker_StartedTimes(1)
+                        .locTracker_StoppedTimes(0)
                         .build(),
                 AssertMainLoop.builder()
                         .mainLoopTrackAutoActivation_EnabledTimes(0)
@@ -1041,7 +1039,7 @@ public class TrackGpsClick_ButtonTracking_Test extends InstrTestBase_Functional 
                 AssertFinalAppState.builder()
                         .isGpsOn(false)
                         .isTrackingOn(true)
-                        .isLocTrackerRunning(false)
+                        .isLocTrackerRunning(true)
                         .isProblemsTrackingFixed(false)
                         .isSetAutoStartLocActivator(false)
                         .colorToggleTrackingButton(EColorTrackingButton.COLOR_WARNING)
