@@ -264,9 +264,24 @@ public class InstrTestBase_Functional extends InstrTestBase {
         uiWaitClick_textIdContains(R.string.dialog_tracking_stop_button_stop);
     }
 
-    protected void clickButtonTrackingStop_Disable_Cancel() {
+    protected void clickButtonTracking_Disable_Cancel() {
         uiWaitClick_textIdContains(R.string.button_main_tracking_disable);
         setDialogStartTracking_delayedTime(1, 2, 3);
+        uiWaitClick_textIdContains(R.string.dialog_tracking_stop_button_dont_stop);
+    }
+    protected void clickButtonTracking_FixOrDisable_Now() {
+        uiWaitClick_textIdContains(R.string.button_main_tracking_disable_or_fix);
+        setDialogStartTracking_delayedTime(1, 2, 3);
+        uiWaitClick_textIdContains(R.string.dialog_tracking_stop_button_stop);
+    }
+
+    protected void clickButtonTracking_FixOrDisable_Cancel() {
+        uiWaitClick_textIdContains(R.string.button_main_tracking_disable_or_fix);
+        setDialogStartTracking_delayedTime(1, 2, 3);
+        uiWaitClick_textIdContains(R.string.dialog_tracking_stop_button_dont_stop);
+    }
+
+    protected void uiWaitClickButtonCancel() {
         uiWaitClick_textIdContains(R.string.dialog_button_cancel);
     }
 
@@ -286,8 +301,8 @@ public class InstrTestBase_Functional extends InstrTestBase {
         verify(notificationsSpy, times(assertNotifications.notifAskGps_ShownTimes)).showAskGps();
         verify(notificationsSpy, times(assertNotifications.notifAskGps_CancelledTimes)).cancelAskGps();
 
-        verify(notificationsSpy, times(assertNotifications.notifSwitchToGps_ShownTimes)).showAskSwitchToGps();
-        verify(notificationsSpy, times(assertNotifications.notifSwitchToGps_CancelledTimes)).cancelAskSwitchToGps();
+//        verify(notificationsSpy, times(assertNotifications.notifSwitchToGps_ShownTimes)).showAskSwitchToGps();
+//        verify(notificationsSpy, times(assertNotifications.notifSwitchToGps_CancelledTimes)).cancelAskSwitchToGps();
 
         verify(notificationsSpy, times(assertNotifications.notifAskTracking_ShownTimes)).showAskTracking();
         verify(notificationsSpy, times(assertNotifications.notifAskTracking_CancelledTimes)).cancelAskTracking();
@@ -514,13 +529,13 @@ public class InstrTestBase_Functional extends InstrTestBase {
         assertEquals(assertFinalAppState.isLocTrackerRunning, locReceiverSpy.isRunning());
 
         switch (assertFinalAppState.colorToggleTrackingButton) {
-            case GREEN:
+            case COLOR_OK:
                 espressoAssertTrackingButtonColorOk();
                 break;
-            case YELLOW:
+            case COLOR_WARNING:
                 espressoAssertTrackingButtonColorWarning();
                 break;
-            case RED:
+            case COLOR_ALARM:
                 espressoAssertTrackingButtonColorAlarm();
                 break;
         }
@@ -537,5 +552,5 @@ public class InstrTestBase_Functional extends InstrTestBase {
                 .sendEventPosition(eq(TRACKING_OFF));
     }
 
-    protected enum EColorTrackingButton {GREEN, YELLOW, RED}
+    protected enum EColorTrackingButton {COLOR_OK, COLOR_WARNING, COLOR_ALARM}
 }

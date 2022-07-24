@@ -36,6 +36,7 @@ import androidx.annotation.Nullable;
 import lombok.Setter;
 import smartloc.truckphone.globals.configuration.Config;
 import smartloc.truckphone.globals.utils.Util;
+import smartloc.truckphone.globals.utils.UtilStatic;
 import smartloc.truckphone.main.controller.main.Main;
 import smartloc.truckphone.main.model.ReqsStorage;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerOutbox;
@@ -232,7 +233,7 @@ public class RawSenderHttp {
         HttpsURLConnection urlConnection;
 
         // DEBUG on emulator - we set self-signed apache cert as trusted
-        if (Util.isEmulator()) {
+        if (UtilStatic.isEmulator()) {
             String serverAddress = config.SERVER_URL.replace("***", config.SERVER_IP_EMULATOR);
             URL url = new URL(serverAddress);
             urlConnection = makeURLConnWithLocalSelfSignedCA(url);

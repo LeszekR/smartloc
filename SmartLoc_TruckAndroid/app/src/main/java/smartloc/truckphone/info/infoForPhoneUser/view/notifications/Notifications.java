@@ -345,20 +345,20 @@ public class Notifications {
     }
 
     // ...........................................................
-    public void showAskSwitchToGps() {
-//        new Intent(android.provider.Settings.ACTION_SETTINGS)
-        makeAndShowNotification(
-                CHANNEL_ID_TRACKING,
-                NotificationCompat.PRIORITY_DEFAULT,
-                R.id.notif_ask_switch_to_gps,
-                ActvMain.class,
-                EProblem.SWITCH_TO_GPS,
-                R.id.action_switch_to_gps);
-    }
-
-    public void cancelAskSwitchToGps() {
-        cancelNotification(R.id.notif_ask_switch_to_gps);
-    }
+//    public void showAskSwitchToGps() {
+////        new Intent(android.provider.Settings.ACTION_SETTINGS)
+//        makeAndShowNotification(
+//                CHANNEL_ID_TRACKING,
+//                NotificationCompat.PRIORITY_DEFAULT,
+//                R.id.notif_ask_switch_to_gps,
+//                ActvMain.class,
+//                EProblem.SWITCH_TO_GPS,
+//                R.id.action_switch_to_gps);
+//    }
+//
+//    public void cancelAskSwitchToGps() {
+//        cancelNotification(R.id.notif_ask_switch_to_gps);
+//    }
 
     /**
      * GPS

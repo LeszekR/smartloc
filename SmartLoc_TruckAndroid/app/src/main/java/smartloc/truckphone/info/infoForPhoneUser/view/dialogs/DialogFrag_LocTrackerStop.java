@@ -3,6 +3,7 @@ package smartloc.truckphone.info.infoForPhoneUser.view.dialogs;
 import org.jetbrains.annotations.NotNull;
 
 import smartloc.truckphone.R;
+import smartloc.truckphone.globals.components.model.ProblemArr;
 
 import static smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTracking.DIALOG_IF_HAS_PROBLEMS_EXCEPT_TRACKING_OFF;
 import static smartloc.truckphone.info.infoForPhoneUser.view.dialogs.DialogParams.addButton;
@@ -43,12 +44,11 @@ public class DialogFrag_LocTrackerStop extends DialogFragBaseLocTracker {
                         v -> butStopTrackingOnClick()))
                 .buttonCancel(addButton(
                         getString(R.string.dialog_tracking_stop_button_dont_stop),
-                        null))
+                        v -> butCancelOnClick()))
                 .build();
     }
 
     protected void butStopTrackingOnClick() {
-        // TODO 9: refactor stop-tracking - old methods, all need corrections
         int days = daysPicker.getValue();
         int hours = hoursPicker.getValue();
         int minutes = minutesPicker.getValue();
@@ -67,5 +67,15 @@ public class DialogFrag_LocTrackerStop extends DialogFragBaseLocTracker {
                 R.string.dialog_enable_tracking_enableLater,
                 R.string.dialog_enable_tracking_later_fixed,
                 DIALOG_IF_HAS_PROBLEMS_EXCEPT_TRACKING_OFF);
+    }
+
+    protected void butCancelOnClick() {
+        ProblemArr problems = appState.checkForLocatingNow();
+        if (!appState.isLocatingAvailable(problems))
+            info.trackingAskUpdateStatus(
+                    R.string.dialog_enable_tracking_startNow_butHasOtherProblems,
+                    R.string.dialog_enable_tracking_now_fixed,
+                    problems,
+                    DIALOG_IF_HAS_PROBLEMS_EXCEPT_TRACKING_OFF);
     }
 }

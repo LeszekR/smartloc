@@ -23,7 +23,7 @@ import smartloc.truckphone.exceptions.EProdException;
 import smartloc.truckphone.exceptions.MException;
 import smartloc.truckphone.globals.components.model.ProblemArr;
 import smartloc.truckphone.globals.components.taskRunner.LoopTask;
-import smartloc.truckphone.globals.utils.Util;
+import smartloc.truckphone.globals.utils.UtilStatic;
 import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.truckphone.main.controller.main.Main;
 import smartloc.truckphone.testTools.MyLog;
@@ -98,7 +98,7 @@ public class InstrTestUtils {
                 multi = 2;
             else
                 multi = 2;
-        return (int) ((Util.isEmulator() ? multi : 1) * LAUNCH_TIMEOUT_MS);
+        return (int) ((UtilStatic.isEmulator() ? multi : 1) * LAUNCH_TIMEOUT_MS);
     }
 
     public static ProblemArr makeProblemArr(@Nullable EProblem... problems) {

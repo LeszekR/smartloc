@@ -371,15 +371,15 @@ public class Info {
         // ...........................................................
         if (appState.isGpsOn()) {
             notifications.cancelAskGps();
-            notifications.cancelAskSwitchToGps();
+//            notifications.cancelAskSwitchToGps();
         } else {
-            if (appState.isOrderUnderWay()) {
-                notifications.cancelAskGps();
-                notifications.showAskSwitchToGps();
-            } else {
+//            if (appState.isOrderUnderWay()) {
+//                notifications.cancelAskGps();
+//                notifications.showAskSwitchToGps();
+//            } else {
                 notifications.showAskGps();
-                notifications.cancelAskSwitchToGps();
-            }
+//                notifications.cancelAskSwitchToGps();
+//            }
         }
 
         // REMINDERS notification and dialog
@@ -486,8 +486,11 @@ public class Info {
         if (!appState.isTrackingOn()) {
             textId = R.string.button_main_tracking_enable;
             colorId = R.color.background_button_main_alarm;
+        } else if (!appState.isLocatingAvailableCheck()) {
+            textId = R.string.button_main_tracking_disable_or_fix;
+            colorId = R.color.background_button_main_warning;
         } else if (!appState.isGpsOn() && appState.isNetAvailable()) {
-            textId = R.string.button_main_tracking_disable;
+            textId = R.string.button_main_tracking_disable_or_fix;
             colorId = R.color.background_button_main_warning;
         } else {
             textId = R.string.button_main_tracking_disable;

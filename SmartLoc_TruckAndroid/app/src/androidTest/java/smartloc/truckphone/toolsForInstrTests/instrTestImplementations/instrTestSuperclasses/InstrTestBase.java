@@ -52,7 +52,6 @@ import smartloc.truckphone.features.tracking.model.LocStorage;
 import smartloc.truckphone.globals.dagger.AppGraph;
 import smartloc.truckphone.globals.utils.EPhoneSettings;
 import smartloc.truckphone.globals.utils.Util;
-import smartloc.truckphone.globals.utils.UtilStatic;
 import smartloc.truckphone.globals.utils.UtilsTime;
 import smartloc.truckphone.info.infoForPhoneUser.controller.GoogleGpsOnDialog;
 import smartloc.truckphone.info.infoForPhoneUser.controller.Info;
@@ -109,6 +108,7 @@ import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
 import static org.mockito.Mockito.reset;
+import static smartloc.truckphone.globals.utils.UtilStatic.isEmulator;
 import static smartloc.truckphone.globals.utils.UtilStatic.isSdkVersionExactly;
 import static smartloc.truckphone.globals.utils.UtilStatic.isSdkVersionMax;
 import static smartloc.truckphone.globals.utils.UtilStatic.isSdkVersionMin;
@@ -278,7 +278,7 @@ public class InstrTestBase {
     protected void cancelAllNotifications() {
         notifications.cancelAskReminders();
         notifications.cancelAskGps();
-        notifications.cancelAskSwitchToGps();
+//        notifications.cancelAskSwitchToGps();
         notifications.cancelAskTracking();
         notifications.cancelNewMessage();
         notifications.cancelNewOrder();
@@ -1109,7 +1109,8 @@ public class InstrTestBase {
 
     protected boolean skipOnSdkVersionsUpTo(int version) {
         // UiAutomator never finds GoogleGpsDialog on SDK < 25
-        if (UtilStatic.isSdkVersionMax(version)) {
+        // This happens on AS emulators, to be checked whether will work properly on real device
+        if (isSdkVersionMax(version) && isEmulator()) {
             MyLog.d(TAG, "Test skipped: UiAutomator never finds GoogleGpsDialog on SDK < " + version + 1);
             return true;
         }

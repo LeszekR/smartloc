@@ -100,6 +100,7 @@
     <string name="button_main_driving_style">Driving style</string>
     <string name="button_main_tracking_enable">Enable GPS tracking</string>
     <string name="button_main_tracking_disable">Disable GPS tracking</string>
+    <string name="button_main_tracking_disable_or_fix">Fix or disable GPS tracking</string>
 
     <!--BASIC BUTTON ANSWERS-->
     <string name="button_yes">Yes</string>

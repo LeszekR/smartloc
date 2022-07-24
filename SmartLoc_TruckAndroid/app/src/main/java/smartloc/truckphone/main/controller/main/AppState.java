@@ -52,7 +52,6 @@ import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.ESendNo
 import smartloc.truckphone.netGsmComm.model.SendStorage;
 import smartloc.truckphone.netGsmComm.model.packet.PacketToServer;
 import smartloc.truckphone.testTools.DebugSettings;
-import smartloc.truckphone.testTools.MyLog;
 
 import static smartloc.truckphone.globals.components.taskRunner.TaskRunnerStorage.makeStorageId_interval;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.FIREBASE_MISSING;
@@ -91,7 +90,6 @@ import static smartloc.truckphone.main.controller.requirements.EServerErr.ERR_SE
 import static smartloc.truckphone.main.controller.requirements.Permissions.PHONE_NO_PERMISSIONS_ARR;
 import static smartloc.truckphone.main.model.ReqsStorage.SERVER_AVAILABLE;
 import static smartloc.truckphone.netGsmComm.model.packet.EPacketToServer.POSITION_REPORT;
-import static smartloc.truckphone.testTools.MyLog.cleanName;
 
 
 @Singleton
@@ -284,7 +282,7 @@ public class AppState {
      */
     @Nullable
     public ProblemArr checkForLocatingNow() {
-        return checkForLocating(false);
+        return checkForLocating(ECheckTracking.CHECK_TRACKING_ON);
     }
 
     /**
@@ -292,12 +290,14 @@ public class AppState {
      */
     @Nullable
     public ProblemArr checkForLocatingLater() {
-        return checkForLocating(true);
+        return checkForLocating(ECheckTracking.IGNORE_TRACKING_ON);
     }
 
-    private ProblemArr checkForLocating(boolean ignoreTrackingOn) {
+    private enum ECheckTracking {IGNORE_TRACKING_ON, CHECK_TRACKING_ON}
+
+    private ProblemArr checkForLocating(ECheckTracking ignoreTrackingOn) {
         ProblemArr problemsTracking = new ProblemArr();
-        if (!ignoreTrackingOn)
+        if (ignoreTrackingOn == ECheckTracking.CHECK_TRACKING_ON)
             problemsTracking = checkForFeature(REQUIREMENTS_TRACKING);
         ProblemArr problemsLocatingAny = checkForFeature(REQUIREMENTS_LOCATING_ANY);
         ProblemArr problemsLocatingGps = checkForFeature(REQUIREMENTS_LOCATING_GPS);
@@ -712,7 +712,6 @@ public class AppState {
     }
 
     public boolean isTrackingOn() {
-        MyLog.d(TAG, "LocStorage hash: " + cleanName(locStorage));
         return locStorage.getTrackingEnabled();
     }
 

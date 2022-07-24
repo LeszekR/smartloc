@@ -60,10 +60,10 @@ public class NotificationsTest extends InstrTestBase {
                 () -> notifications.showAskGps(),
                 () -> notifications.cancelAskGps());
 
-        uiCheckShowCancelNotification(
-                R.string.problem_switch_to_gps_notif_title,
-                () -> notifications.showAskSwitchToGps(),
-                () -> notifications.cancelAskSwitchToGps());
+//        uiCheckShowCancelNotification(
+//                R.string.problem_switch_to_gps_notif_title,
+//                () -> notifications.showAskSwitchToGps(),
+//                () -> notifications.cancelAskSwitchToGps());
     }
 
     @Test  // FIXED: 22-03-31
@@ -145,19 +145,19 @@ public class NotificationsTest extends InstrTestBase {
     }
 
 
-    @RequiresApi(25)  // for unknown reason UiAutomator never finds text "THANKS" in GoogleGpsDialog on SDK 23,24
-    @Test
-    public void showAskSwitchToGps() {
-        // UiAutomator never finds GoogleGpsDialog on SDK < 25
-        if (skipOnSdkVersionsUpTo(24)) return;
-
-        realToggleGps(false);
-
-        uiShowWaitClick_Notification(
-                () -> notifications.showAskSwitchToGps(),
-                R.string.problem_switch_to_gps_notif_title,
-                getGoogleGpsCancelText());
-    }
+//    @RequiresApi(25)  // for unknown reason UiAutomator never finds text "THANKS" in GoogleGpsDialog on SDK 23,24
+//    @Test
+//    public void showAskSwitchToGps() {
+//        // UiAutomator never finds GoogleGpsDialog on SDK < 25
+//        if (skipOnSdkVersionsUpTo(24)) return;
+//
+//        realToggleGps(false);
+//
+//        uiShowWaitClick_Notification(
+//                () -> notifications.showAskSwitchToGps(),
+//                R.string.problem_switch_to_gps_notif_title,
+//                getGoogleGpsCancelText());
+//    }
 
     @RequiresApi(25)  // for unknown reason UiAutomator never finds text "THANKS" in GoogleGpsDialog on SDK 23,24
     @Test

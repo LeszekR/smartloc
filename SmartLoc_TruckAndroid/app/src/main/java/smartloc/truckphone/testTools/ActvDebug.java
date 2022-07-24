@@ -147,11 +147,11 @@ public class ActvDebug extends BaseActivity {
     }
 
     public void buttonNotifAskSwitchToGps(View view) {
-        if (showingNotifAskSwitchToGps)
-            notifications.cancelAskSwitchToGps();
-        else
-            notifications.showAskSwitchToGps();
-        showingNotifAskSwitchToGps = !showingNotifAskSwitchToGps;
+//        if (showingNotifAskSwitchToGps)
+//            notifications.cancelAskSwitchToGps();
+//        else
+//            notifications.showAskSwitchToGps();
+//        showingNotifAskSwitchToGps = !showingNotifAskSwitchToGps;
     }
 
     public void buttonNotifAskNetwork(View view) {
