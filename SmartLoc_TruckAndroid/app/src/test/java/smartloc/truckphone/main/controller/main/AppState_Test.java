@@ -905,7 +905,7 @@ public class AppState_Test {
         assertFalse(appState.hasWifiSignal());
     }
 
-    @org.robolectric.annotation.Config(minSdk = 19, maxSdk = 25)
+    @org.robolectric.annotation.Config(minSdk = 21, maxSdk = 25)
     @Test
     public void isGsmDataOn_SDK_19_25() {
         // sim-state NOT ready, data NOT sconnected
@@ -1248,7 +1248,7 @@ public class AppState_Test {
     }
 
     @Test
-    @org.robolectric.annotation.Config(sdk = {19, 22, 23, 28})
+    @org.robolectric.annotation.Config(sdk = {21, 22, 23, 28})
     public void isDontAskAgain() {
         final String pCamera = Manifest.permission.CAMERA;
         final String pInternet = Manifest.permission.INTERNET;

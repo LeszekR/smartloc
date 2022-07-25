@@ -308,7 +308,7 @@ public class LocTracker_ScheduleWaitingPackets_Test extends InstrTestBase_LocTra
         schedulerPositionedSpy.scheduleCurrentPositionReport();
         schedulerPositionedSpy.scheduleConfirmMessageReceived(2);
         schedulerPositionedSpy.scheduleConfirmMessageViewed(2);
-        schedulerPositionedSpy.scheduleEventReportId(EEventReport.MESSAGE_RECEIVED, 2);
+        schedulerPositionedSpy.scheduleEventReportId(EEventReport.MESSAGE_RECEIVED, 2, true);
         // ........
         verify(locTrackerSpy, never()).releaseWaitingPacketsNow();
         verify(locTrackerSpy, never()).releaseWaitingPacketsTaskCallback();
@@ -632,7 +632,7 @@ public class LocTracker_ScheduleWaitingPackets_Test extends InstrTestBase_LocTra
         schedulerPositionedSpy.scheduleCurrentPositionReport();
         schedulerPositionedSpy.scheduleConfirmMessageReceived(2);
         schedulerPositionedSpy.scheduleConfirmMessageViewed(2);
-        schedulerPositionedSpy.scheduleEventReportId(EEventReport.MESSAGE_RECEIVED, 2);
+        schedulerPositionedSpy.scheduleEventReportId(EEventReport.MESSAGE_RECEIVED, 2, true);
         schedulerPositionedSpy.scheduleMessage("Hallo", null, 999);
         // ........
         int nPackets = 6;
@@ -828,7 +828,7 @@ public class LocTracker_ScheduleWaitingPackets_Test extends InstrTestBase_LocTra
 
         // WHEN packet waiting for location scheduled
         // ........
-        schedulerPositionedSpy.scheduleEventReport(EEventReport.TRACKING_ON);
+        schedulerPositionedSpy.scheduleEventReport(EEventReport.TRACKING_ON, true);
         schedulerPositionedSpy.scheduleCurrentPositionReport();
         // ........
         final int nPackets = 2;
@@ -926,7 +926,7 @@ public class LocTracker_ScheduleWaitingPackets_Test extends InstrTestBase_LocTra
 
         // WHEN packet waiting for location scheduled
         // ........
-        schedulerPositionedSpy.scheduleEventReport(EEventReport.TRACKING_ON);
+        schedulerPositionedSpy.scheduleEventReport(EEventReport.TRACKING_ON, true);
         // .......
         int nPackets = 1;
         assertEquals(nPackets, locStorage.getPacketsWaitingForPosition().size());
@@ -1144,7 +1144,7 @@ public class LocTracker_ScheduleWaitingPackets_Test extends InstrTestBase_LocTra
         // ........
         int nPackets = 3;
         schedulerPositionedSpy.scheduleConfirmMessageReceived(5);
-        schedulerPositionedSpy.scheduleEventReportId(EEventReport.MESSAGE_READ, 555);
+        schedulerPositionedSpy.scheduleEventReportId(EEventReport.MESSAGE_READ, 555, true);
         schedulerPositionedSpy.scheduleCurrentPositionReport();
         // ........
         assertEquals(nPackets, locStorage.getPacketsWaitingForPosition().size());

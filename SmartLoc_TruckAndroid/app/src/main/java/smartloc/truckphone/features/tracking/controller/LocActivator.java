@@ -58,13 +58,13 @@ public class LocActivator {
 
     public void autoStartTracking(@Nullable ProblemArr problems) {
         if (locStorage.getTrackingAutoActivateDate() <= utilsTime.nowMillis())
-            enableTracking(problems);
+            enableTracking(problems, true);
     }
 
-    public void enableTracking(@Nullable ProblemArr problemsExceptTrackingOff) {
+    public void enableTracking(@Nullable ProblemArr problemsExceptTrackingOff, boolean updateUi) {
         locStorage.setTrackingEnabled(true);
         tryStartStopLocTracker(problemsExceptTrackingOff);
-        eventReport.sendEventPosition(EEventReport.TRACKING_ON);
+        eventReport.sendEventPosition(EEventReport.TRACKING_ON, updateUi);
     }
 
     public void tryStartStopLocTracker(@Nullable ProblemArr problems) {
@@ -76,7 +76,7 @@ public class LocActivator {
 
     public void disableTracking() {
         // send event first, before you stop LocTracker
-        eventReport.sendEventPosition(EEventReport.TRACKING_OFF);
+        eventReport.sendEventPosition(EEventReport.TRACKING_OFF, false);
 
         // Stop LocTracker before setting it disabled in LocStorage.
         // Here any packets waiting for position will be released with best obtainable location.

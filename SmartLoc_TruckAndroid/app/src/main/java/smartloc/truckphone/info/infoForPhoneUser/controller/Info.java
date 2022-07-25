@@ -21,8 +21,8 @@ import smartloc.truckphone.main.controller.main.AppState;
 import smartloc.truckphone.main.controller.main.mainLoop.MainLoop;
 import smartloc.truckphone.main.view.ActvMain;
 import smartloc.truckphone.main.view.ActvMainViewModel;
-import smartloc.truckphone.main.view.DataButtonIcon;
-import smartloc.truckphone.main.view.DataButtonText;
+import smartloc.truckphone.main.view.DataButtonWithIcon;
+import smartloc.truckphone.main.view.DataButtonWithText;
 
 import static smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTracking.DIALOG_IF_HAS_PROBLEMS_EXCEPT_TRACKING_OFF;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTracking.DIALOG_NEVER;
@@ -489,10 +489,10 @@ public class Info {
             textId = R.string.button_main_tracking_disable_or_fix;
             colorId = R.color.background_button_main_warning;
         } else {
-            textId = R.string.button_main_tracking_disable;
+            textId =    R.string.button_main_tracking_disable;
             colorId = R.color.background_button_main_ok;
         }
-        actvMainViewModel.updateButtonTracking(new DataButtonText(textId, colorId));
+        actvMainViewModel.updateButtonTracking(new DataButtonWithText(textId, colorId));
     }
 
     // TODO 1: TEST
@@ -521,7 +521,7 @@ public class Info {
                 iconId = R.drawable.icons8_offline_48;
                 colorId = R.color.background_button_main_alarm;
         }
-        actvMainViewModel.updateButtonServer(new DataButtonIcon(iconId, colorId));
+        actvMainViewModel.updateButtonServer(new DataButtonWithIcon(iconId, colorId));
     }
 
     // TODO 1: TEST updateButtonMessages()
@@ -538,7 +538,7 @@ public class Info {
             textId = R.string.button_main_messages;
             colorId = null;
         }
-        actvMainViewModel.updateButtonMessages(new DataButtonText(textId, colorId));
+        actvMainViewModel.updateButtonMessages(new DataButtonWithText(textId, colorId));
     }
 
     // TODO 1: TEST updateButtonOrdersAll()
@@ -555,7 +555,7 @@ public class Info {
             textId = R.string.button_main_all_orders;
             colorId = null;
         }
-        actvMainViewModel.updateButtonOrders(new DataButtonText(textId, colorId));
+        actvMainViewModel.updateButtonOrders(new DataButtonWithText(textId, colorId));
     }
 
     // NETWORK */

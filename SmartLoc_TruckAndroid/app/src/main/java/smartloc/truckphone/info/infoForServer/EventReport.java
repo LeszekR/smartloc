@@ -15,11 +15,11 @@ public class EventReport {
         this.schedulerPositioned = schedulerPositioned;
     }
 
-    public void sendEventPosition(EEventReport report) {
-        schedulerPositioned.scheduleEventReport(report);
+    public void sendEventPosition(EEventReport report, boolean updateUi) {
+        schedulerPositioned.scheduleEventReport(report, updateUi);
     }
 
-    public void sendEventPositionId(EEventReport report, long id) {
-        schedulerPositioned.scheduleEventReportId(report, id);
+    public void sendEventPositionId(EEventReport report, long id, boolean updateUi) {
+        schedulerPositioned.scheduleEventReportId(report, id, updateUi);
     }
 }

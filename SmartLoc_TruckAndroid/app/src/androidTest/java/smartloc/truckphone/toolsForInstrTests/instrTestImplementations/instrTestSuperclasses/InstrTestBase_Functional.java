@@ -300,23 +300,15 @@ public class InstrTestBase_Functional extends InstrTestBase {
         verify(notificationsSpy, times(assertNotifications.notifAskGps_ShownTimes)).showAskGps();
         verify(notificationsSpy, times(assertNotifications.notifAskGps_CancelledTimes)).cancelAskGps();
 
-//        verify(notificationsSpy, times(assertNotifications.notifSwitchToGps_ShownTimes)).showAskSwitchToGps();
-//        verify(notificationsSpy, times(assertNotifications.notifSwitchToGps_CancelledTimes)).cancelAskSwitchToGps();
-
         verify(notificationsSpy, times(assertNotifications.notifAskTracking_ShownTimes)).showAskTracking();
         verify(notificationsSpy, times(assertNotifications.notifAskTracking_CancelledTimes)).cancelAskTracking();
 
 
         // DIALOGS
-//        verify(googleGpsOnDialogSpy, times(assertDialogs.googleGpsOn_TrackingOnButHasProblems_ShownTimes)).googleAskGpsOn(
-//                eq(R.string.dialog_enable_tracking_from_notification_or_server_command),
-//                anyInt(),
-//                eq(DIALOG_IF_TRACKING_ON_BUT_HAS_PROBLEMS));
         verify(googleGpsOnDialogSpy, times(assertDialogs.googleGpsOn_fromNotification_or_ServerCommand_ShownTimes)).googleAskGpsOn(
                 eq(R.string.dialog_enable_tracking_from_notification_or_server_command),
                 anyInt(),
                 any(EShowAskTracking.class));
-//                eq(DIALOG_IF_HAS_PROBLEMS));
         verify(googleGpsOnDialogSpy, times(assertDialogs.googleGpsOn_startTrackingNow_butHasOtherProblems_ShownTimes)).googleAskGpsOn(
                 eq(R.string.dialog_enable_tracking_startNow_butHasOtherProblems),
                 anyInt(),
@@ -328,7 +320,7 @@ public class InstrTestBase_Functional extends InstrTestBase {
         verify(googleGpsOnDialogSpy, times(assertDialogs.googleGpsOn_isBetterWithGps_ShownTimes)).googleAskGpsOn(
                 eq(R.string.dialog_enable_tracking_switch_to_gps),
                 anyInt(),
-                eq(DIALOG_IF_HAS_PROBLEMS_EXCEPT_TRACKING_OFF));
+                eq(DIALOG_IF_HAS_PROBLEMS));
 
         verify(dialogsSpy, times(assertDialogs.dialog_AskFixLocatingNonSpecificMsg_ShownTimes))
                 .askFixLocating(anyBoolean(), eq(R.string.dialog_enable_tracking_from_notification_or_server_command), anyInt());
@@ -434,10 +426,10 @@ public class InstrTestBase_Functional extends InstrTestBase {
         // - scheduleSendWithLocation / sendNowNoLocation EventReport packet
         // ...........................................................
         nScheduleEventReport_TRACKING_ON += assertSchedulerPositioned.eventReport_TRACKING_ON_ScheduledTimes;
-        verify(schedulerPositionedSpy, times(nScheduleEventReport_TRACKING_ON)).scheduleEventReport(TRACKING_ON);
+        verify(schedulerPositionedSpy, times(nScheduleEventReport_TRACKING_ON)).scheduleEventReport(TRACKING_ON, false);
 
         nScheduleEventReport_TRACKING_OFF += assertSchedulerPositioned.eventReport_TRACKING_OFF_ScheduledTimes;
-        verify(schedulerPositionedSpy, times(nScheduleEventReport_TRACKING_OFF)).scheduleEventReport(TRACKING_OFF);
+        verify(schedulerPositionedSpy, times(nScheduleEventReport_TRACKING_OFF)).scheduleEventReport(TRACKING_OFF, false);
 
 
         // - save tracking-activation time in LocStorage
@@ -551,10 +543,10 @@ public class InstrTestBase_Functional extends InstrTestBase {
         );
 
         verify(eventReportSpy, times(assertFinalAppState.eventTrackingOn_ScheduledTimes))
-                .sendEventPosition(eq(TRACKING_ON));
+                .sendEventPosition(eq(TRACKING_ON), eq(false));
 
         verify(eventReportSpy, times(assertFinalAppState.eventTrackingOff_ScheduledTimes))
-                .sendEventPosition(eq(TRACKING_OFF));
+                .sendEventPosition(eq(TRACKING_OFF), eq(false));
     }
 
     protected enum EColorTrackingButton {COLOR_OK, COLOR_WARNING, COLOR_ALARM}

@@ -145,24 +145,24 @@ public class SchedulerPositioned {
      * Will update tracking status in UI but will NOT ask the user to fix possible tracking problems.
      * It must be done before calling <tt>scheduleCurrentPositionReport()</tt>.
      *
-     * @see SchedulerPositioned#scheduleWithPosition(PacketToServer)
+     * @see SchedulerPositioned#scheduleWithPosition(PacketToServer, boolean)
      */
-    public void scheduleEventReport(@NonNull EEventReport report) {
+    public void scheduleEventReport(@NonNull EEventReport report, boolean updateUi) {
         PacketToServer packet = packetToServerHandler_EventReport.build(report.getSymbol());
-        scheduleWithPosition(packet);
+        scheduleWithPosition(packet, updateUi);
     }
 
     /**
      * Will update tracking status in UI but will NOT ask the user to fix possible tracking problems.
      * It must be done before calling <tt>scheduleCurrentPositionReport()</tt>.
      *
-     * @see SchedulerPositioned#scheduleWithPosition(PacketToServer)
+     * @see SchedulerPositioned#scheduleWithPosition(PacketToServer, boolean)
      */
-    public void scheduleEventReportId(@NonNull EEventReport report, long id) {
+    public void scheduleEventReportId(@NonNull EEventReport report, long id, boolean updateUi) {
         PacketToServer packet = packetToServerHandler_EventReport.build(
                 report.getSymbol(),
                 Long.toString(id));
-        scheduleWithPosition(packet);
+        scheduleWithPosition(packet, updateUi);
     }
 
     // TODO 1: check and probably replace packetToServerHandler_Message with
@@ -173,11 +173,11 @@ public class SchedulerPositioned {
      * Will update tracking status in UI but will NOT ask the user to fix possible tracking problems.
      * It must be done before calling <tt>scheduleCurrentPositionReport()</tt>.
      *
-     * @see SchedulerPositioned#scheduleWithPosition(PacketToServer)
+     * @see SchedulerPositioned#scheduleWithPosition(PacketToServer, boolean)
      */
     public void scheduleMessage(@NonNull String text, @Nullable Bitmap photo, int textMessageID) {
         PacketToServer packet = packetToServerHandler_MessageWithImage.build(text, photo, textMessageID);
-        scheduleWithPosition(packet);
+        scheduleWithPosition(packet, false);
     }
 
 //    public void schedulePasswordRequest(@NonNull String firebaseId) {
@@ -188,32 +188,32 @@ public class SchedulerPositioned {
     /**
      * Will update tracking status in UI but will NOT ask the user to fix possible tracking problems.
      *
-     * @see SchedulerPositioned#scheduleWithPosition(PacketToServer)
+     * @see SchedulerPositioned#scheduleWithPosition(PacketToServer, boolean)
      */
     public void scheduleConfirmMessageReceived(int textMessageID) {
         PacketToServer packet = packetToServerHandler_ConfirmMessageReception.build(textMessageID);
-        scheduleWithPosition(packet);
+        scheduleWithPosition(packet, true);
     }
 
     /**
      * Will update tracking status in UI but will NOT ask the user to fix possible tracking problems.
      *
-     * @see SchedulerPositioned#scheduleWithPosition(PacketToServer)
+     * @see SchedulerPositioned#scheduleWithPosition(PacketToServer, boolean)
      */
     public void scheduleConfirmMessageViewed(int textMessageID) {
         PacketToServer packet = packetToServerHandler_ConfirmMessageView.build(textMessageID);
-        scheduleWithPosition(packet);
+        scheduleWithPosition(packet, false);
     }
 
     /**
      * Will update tracking status in UI but will NOT ask the user to fix possible tracking problems.
      * It must be done before calling <tt>scheduleCurrentPositionReport()</tt>.
      *
-     * @see SchedulerPositioned#scheduleWithPosition(PacketToServer)
+     * @see SchedulerPositioned#scheduleWithPosition(PacketToServer, boolean)
      */
     public void scheduleCurrentPositionReport() {
         PacketToServer packet = packetToServerHandler_PositionReport.buildEmpty();
-        scheduleWithPosition(packet);
+        scheduleWithPosition(packet, true);
     }
 
 
@@ -223,20 +223,22 @@ public class SchedulerPositioned {
     /**
      * After scheduling the <tt>Packet</tt> will also update tracking status in UI.
      * <br><br>
-     * Apart from calls from {@link EventReport#sendEventPosition(EEventReport)}
+     * Apart from calls from {@link EventReport#sendEventPosition(EEventReport, boolean)}
      * it will not harass the user with the dialog asking to fix possible tracking problems here.
      * The user will be asked to fix them independently in {@link Reminders} called regularly
      * from {@link MainLoop}.
      * <br><br>
-     * Only{@link EventReport#sendEventPosition(EEventReport)} will show the user dialog calling to
+     * Only{@link EventReport#sendEventPosition(EEventReport, boolean)} will show the user dialog calling to
      * fix the problems before scheduling its {@link PacketToServer} as this request clearly
      * communicates to the user the wish from its superiors to provide current location.
      */
-    private void scheduleWithPosition(PacketToServer packet) {
+    private void scheduleWithPosition(PacketToServer packet, boolean updateUi) {
         waitingRoom.addPacket(packet);
         final ProblemArr problems = appState.checkForLocatingNow();
         locTracker.releasePacketsWaitingForLocation(problems);
-        info.trackingAskUpdateStatusNoDialog(problems);
+
+        if (updateUi)
+            info.trackingAskUpdateStatusNoDialog(problems);
     }
 
     private boolean isPositionRequest(@NotNull PacketToServer packet) {

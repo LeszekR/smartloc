@@ -4,6 +4,7 @@ import org.jetbrains.annotations.NotNull;
 
 import smartloc.truckphone.R;
 
+import static smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTracking.DIALOG_IF_HAS_PROBLEMS;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTracking.DIALOG_IF_HAS_PROBLEMS_EXCEPT_TRACKING_OFF;
 import static smartloc.truckphone.info.infoForPhoneUser.view.dialogs.DialogParams.addButton;
 
@@ -73,11 +74,11 @@ public class DialogFrag_LocTrackerStop extends DialogFragBaseLocTracker {
             info.askGpsAndProblemsFix(
                     R.string.dialog_enable_tracking_startNow_butHasOtherProblems,
                     R.string.dialog_enable_tracking_now_fixed,
-                    DIALOG_IF_HAS_PROBLEMS_EXCEPT_TRACKING_OFF);
+                    DIALOG_IF_HAS_PROBLEMS);
         else if (!appState.isGpsOn())
             info.askGpsAndProblemsFix(
                     R.string.dialog_enable_tracking_switch_to_gps,
                     R.string.dialog_enable_tracking_now_fixed,
-                    DIALOG_IF_HAS_PROBLEMS_EXCEPT_TRACKING_OFF);
+                    DIALOG_IF_HAS_PROBLEMS);
     }
 }

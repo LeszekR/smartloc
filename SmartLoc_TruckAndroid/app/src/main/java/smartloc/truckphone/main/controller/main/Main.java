@@ -448,7 +448,7 @@ public class Main extends Application implements Application.ActivityLifecycleCa
 
 
     public void exitWithLocationSave() {
-        eventReport.sendEventPosition(EEventReport.APP_STOP);
+        eventReport.sendEventPosition(EEventReport.APP_STOP, true);
 
         // Give EventReport a chance to get location and report app-kill.
         // TODO 1: this is TEMP only! replace the handler with

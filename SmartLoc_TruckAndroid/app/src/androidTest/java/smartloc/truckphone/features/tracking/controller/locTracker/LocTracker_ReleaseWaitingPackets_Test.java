@@ -358,7 +358,7 @@ public class LocTracker_ReleaseWaitingPackets_Test extends InstrTestBase_LocTrac
         // ........
         int nPackets = 3;
         schedulerPositionedSpy.scheduleConfirmMessageReceived(5);
-        schedulerPositionedSpy.scheduleEventReportId(EEventReport.MESSAGE_READ, 555);
+        schedulerPositionedSpy.scheduleEventReportId(EEventReport.MESSAGE_READ, 555, true);
         schedulerPositionedSpy.scheduleCurrentPositionReport();
         verify(locTrackerSpy, times(3)).releasePacketsWaitingForLocation(appStateSpy.checkForLocatingNow());
         // ........
@@ -467,7 +467,7 @@ public class LocTracker_ReleaseWaitingPackets_Test extends InstrTestBase_LocTrac
         // ........
         int nPackets = 3;
         schedulerPositionedSpy.scheduleConfirmMessageReceived(5);
-        schedulerPositionedSpy.scheduleEventReportId(EEventReport.MESSAGE_READ, 555);
+        schedulerPositionedSpy.scheduleEventReportId(EEventReport.MESSAGE_READ, 555, true);
         schedulerPositionedSpy.scheduleCurrentPositionReport();
         verify(locTrackerSpy, times(3)).releasePacketsWaitingForLocation(appStateSpy.checkForLocatingNow());
         // ........
@@ -580,7 +580,7 @@ public class LocTracker_ReleaseWaitingPackets_Test extends InstrTestBase_LocTrac
         // ........
         final int nPackets = 2;
         schedulerPositionedSpy.scheduleConfirmMessageViewed(5);
-        schedulerPositionedSpy.scheduleEventReport(EEventReport.TRACKING_ON);
+        schedulerPositionedSpy.scheduleEventReport(EEventReport.TRACKING_ON, true);
         assertEquals(nPackets, locStorage.getPacketsWaitingForPosition().size());
         // ........ APP KILL
         waitingThread_A = justStartWaiting(timeoutMs_A);
@@ -678,7 +678,7 @@ public class LocTracker_ReleaseWaitingPackets_Test extends InstrTestBase_LocTrac
         // ........
         final int nPackets = 2;
         schedulerPositionedSpy.scheduleConfirmMessageViewed(5);
-        schedulerPositionedSpy.scheduleEventReport(EEventReport.TRACKING_ON);
+        schedulerPositionedSpy.scheduleEventReport(EEventReport.TRACKING_ON, true);
 
 
         // WHEN the app (and LocTracker) was KILLED before releasing the packets
@@ -766,7 +766,7 @@ public class LocTracker_ReleaseWaitingPackets_Test extends InstrTestBase_LocTrac
         // ........
         final int nPackets = 2;
         schedulerPositionedSpy.scheduleCurrentPositionReport();
-        schedulerPositionedSpy.scheduleEventReportId(EEventReport.TRACKING_ON, 333);
+        schedulerPositionedSpy.scheduleEventReportId(EEventReport.TRACKING_ON, 333, true);
         // ........
 //        instrTestLocationManagerSpy.stopLoop(locReceiverGpsSpy);
         appKill();
@@ -859,7 +859,7 @@ public class LocTracker_ReleaseWaitingPackets_Test extends InstrTestBase_LocTrac
         // ........
         final int nPackets = 2;
         schedulerPositionedSpy.scheduleCurrentPositionReport();
-        schedulerPositionedSpy.scheduleEventReportId(EEventReport.TRACKING_ON, 333);
+        schedulerPositionedSpy.scheduleEventReportId(EEventReport.TRACKING_ON, 333, true);
         // ........
 //        instrTestLocationManagerSpy.stopLoop(locReceiverGpsSpy);
         appKill();

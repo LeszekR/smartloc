@@ -11,61 +11,61 @@ class ActvMainViewModel() : ViewModel() {
     // TU PRZERWAŁEM
     // https://kotlinlang.org/docs/basic-types.html#operations
 
-    private val buttonTrackingLiveData: MutableLiveData<DataButtonText> by lazy {
-        MutableLiveData<DataButtonText>().also {
-            it.value = DataButtonText(
+    private val buttonTrackingLiveData: MutableLiveData<DataButtonWithText> by lazy {
+        MutableLiveData<DataButtonWithText>().also {
+            it.value = DataButtonWithText(
                 R.string.button_main_init_no_text,
                 null
             )
         }
     }
-    fun getButtonTrackingLiveData(): LiveData<DataButtonText> {
+    fun getButtonTrackingLiveData(): LiveData<DataButtonWithText> {
         return buttonTrackingLiveData;
     }
-    fun updateButtonTracking(@NotNull dataButtonText: DataButtonText) {
-        buttonTrackingLiveData.postValue(dataButtonText)
+    fun updateButtonTracking(@NotNull dataButtonWithText: DataButtonWithText) {
+        buttonTrackingLiveData.postValue(dataButtonWithText)
     }
 
 
-    private val buttonServerLiveData: MutableLiveData<DataButtonIcon> by lazy {
-        MutableLiveData<DataButtonIcon>().also {
-            it.value = DataButtonIcon(null, null)
+    private val buttonServerLiveData: MutableLiveData<DataButtonWithIcon> by lazy {
+        MutableLiveData<DataButtonWithIcon>().also {
+            it.value = DataButtonWithIcon(null, null)
         }
     }
-    fun getButtonServerLiveData(): LiveData<DataButtonIcon> {
+    fun getButtonServerLiveData(): LiveData<DataButtonWithIcon> {
         return buttonServerLiveData;
     }
-    fun updateButtonServer(@NotNull dataButtonIcon: DataButtonIcon) {
-        buttonServerLiveData.postValue(dataButtonIcon)
+    fun updateButtonServer(@NotNull dataButtonWithIcon: DataButtonWithIcon) {
+        buttonServerLiveData.postValue(dataButtonWithIcon)
     }
 
 
-    private val buttonMessagesLiveData: MutableLiveData<DataButtonText> by lazy {
-        MutableLiveData<DataButtonText>().also {
-            it.value = DataButtonText(           
+    private val buttonMessagesLiveData: MutableLiveData<DataButtonWithText> by lazy {
+        MutableLiveData<DataButtonWithText>().also {
+            it.value = DataButtonWithText(
                 R.string.button_main_messages,
                 null)
         }
     }
-    fun getButtonMessagesLiveData(): LiveData<DataButtonText> {
+    fun getButtonMessagesLiveData(): LiveData<DataButtonWithText> {
         return buttonMessagesLiveData;
     }
-    fun updateButtonMessages(@NotNull dataButtonText: DataButtonText) {
-        buttonMessagesLiveData.postValue(dataButtonText)
+    fun updateButtonMessages(@NotNull dataButtonWithText: DataButtonWithText) {
+        buttonMessagesLiveData.postValue(dataButtonWithText)
     }
 
 
-    private val buttonOrdersLiveData: MutableLiveData<DataButtonText> by lazy {
-        MutableLiveData<DataButtonText>().also {
-            it.value = DataButtonText(           
+    private val buttonOrdersLiveData: MutableLiveData<DataButtonWithText> by lazy {
+        MutableLiveData<DataButtonWithText>().also {
+            it.value = DataButtonWithText(
                 R.string.button_main_all_orders,
                 null)
         }
     }
-    fun getButtonOrdersLiveData(): LiveData<DataButtonText> {
+    fun getButtonOrdersLiveData(): LiveData<DataButtonWithText> {
         return buttonOrdersLiveData;
     }
-    fun updateButtonOrders(@NotNull dataButtonText: DataButtonText) {
-        buttonOrdersLiveData.postValue(dataButtonText)
+    fun updateButtonOrders(@NotNull dataButtonWithText: DataButtonWithText) {
+        buttonOrdersLiveData.postValue(dataButtonWithText)
     }
 }
