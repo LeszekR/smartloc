@@ -276,7 +276,7 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
 
         // resulting method calls
         verify(locActivatorSpy, never()).disableAutoActivation();
-        verify(locActivatorSpy, never()).enableTracking(isNull(), true);
+        verify(locActivatorSpy, never()).enableTracking(isNull(), eq(false));
         verify(locActivatorSpy, never()).setEnableTrackingAfter(acInt.capture(), acInt.capture(), acInt.capture());
         verify(appStateSpy, times(1)).checkForLocatingNow();
 
@@ -375,7 +375,7 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
         viewWaitWithTextId(R.string.dialog_tracking_stop_button_dont_stop).perform(click());
         assertNotExistsWithTextId(R.string.dialog_tracking_stop_button_dont_stop);
         verify(locActivatorSpy, never()).disableAutoActivation();
-        verify(locActivatorSpy, never()).enableTracking(isNull(), true);
+        verify(locActivatorSpy, never()).enableTracking(isNull(), eq(false));
         verify(locActivatorSpy, never()).setEnableTrackingAfter(acInt.capture(), acInt.capture(), acInt.capture());
 
         // app state after cancel
