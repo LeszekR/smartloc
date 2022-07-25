@@ -5,7 +5,7 @@ import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTest
 public class ActvMainTest extends InstrTestBase {
 
 //    @Test  // TODO 1: make test
-//    public void updateButtonTracking() {
+//    public void updateButtonTrackingCheck() {
 //        throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
 //    }
 //

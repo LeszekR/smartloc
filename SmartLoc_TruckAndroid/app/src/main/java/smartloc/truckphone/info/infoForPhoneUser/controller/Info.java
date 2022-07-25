@@ -384,7 +384,7 @@ public class Info {
         // BUTTON TRACKING AND DIALOG_LOC_TRACKER_START
         // ...........................................................
         if (appState.isAppVisible()) {
-            updateButtonTracking();
+            updateButtonTracking(problems);
 
             if (shouldShowAskEnableLocating(problems, eShowProblems)) {
                 if (shouldShowLocTrackerStart(eShowProblems))
@@ -469,7 +469,11 @@ public class Info {
         dialogs.dlgLocTrackerStop();
     }
 
-    public void updateButtonTracking() {
+    public void updateButtonTrackingCheck() {
+        updateButtonTracking(appState.checkForLocatingNow());
+    }
+
+    public void updateButtonTracking(@Nullable ProblemArr problems) {
         if (actvMainViewModel == null)
             return;
 
@@ -478,9 +482,9 @@ public class Info {
         if (!appState.isTrackingOn()) {
             textId = R.string.button_main_tracking_enable;
             colorId = R.color.background_button_main_alarm;
-        } else if (!appState.isLocatingAvailableCheck()) {
+        } else if (!appState.isLocatingAvailable(problems)) {
             textId = R.string.button_main_tracking_disable_or_fix;
-            colorId = R.color.background_button_main_warning;
+            colorId = R.color.background_button_main_alarm;
         } else if (!appState.isGpsOn() && appState.isNetAvailable()) {
             textId = R.string.button_main_tracking_disable_or_fix;
             colorId = R.color.background_button_main_warning;

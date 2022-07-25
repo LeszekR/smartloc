@@ -326,6 +326,7 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
 
         // Start immediately
         // ...........................................................
+        reset(appStateSpy);
         appStateSpy.killProblemsAll();
         doNothing().when(locTrackerSpy).startTaskLoop(nullable(ProblemArr.class));
         doNothing().when(eventReportSpy).sendEventPosition(eq(EEventReport.TRACKING_ON));
@@ -335,7 +336,7 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
         assertNotExistsWithTextId(R.string.dialog_tracking_start_button_start_now);
 
         // resulting method calls
-        verify(appStateSpy, times(3)).checkForLocatingNow(); // another call added to one in prev case int the test
+        verify(appStateSpy, times(1)).checkForLocatingNow();
         verify(locActivatorSpy, times(1)).disableAutoActivation();
         verify(locActivatorSpy, times(1)).enableTracking(isNull());
         // n times remains unchanged here (1 call was made in previous section)
