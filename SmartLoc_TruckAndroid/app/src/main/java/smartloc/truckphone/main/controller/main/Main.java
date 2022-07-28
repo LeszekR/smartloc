@@ -141,12 +141,9 @@ public class Main extends Application implements Application.ActivityLifecycleCa
     // ACTIVITY LIFE-CYCLE CALLBACKS
     //==============================================================================================
     public void onActivityCreated(@NonNull Activity activity, Bundle bundle) {
-//        MyLog.d(TAG, "===> Main.onActivityCreated()");
-//        waitPermisRodoPhoneGoogle();
     }
 
     public void onActivityStarted(@NotNull Activity activity) {
-//        MyLog.d(TAG, "===> Main.onActivityStarted()");
     }
 
     public void onActivityResumed(@NotNull Activity activity) {
@@ -159,29 +156,14 @@ public class Main extends Application implements Application.ActivityLifecycleCa
          * {@link Dialogs#dialogQueue} in time before the app went to background and now need to
          * be shown as soon as the app comes back.
          */
-//        MyLog.d(TAG, "+++> MAIN: BEFORE CALLING info.showRestoredDialog()");
         if (appState.isComingFromBackground() && info.noDialogOnTop()) {
-//            MyLog.d(TAG, "+++> MAIN: ACTUALLY CALLING info.showRestoredDialog()");
             DebugSettings.NO_PROBLEMS = false;
             info.showRestoredDialog();
         }
-
-        // TODO 9: do NOT remove, uncomment and refactor or remove while implementing new check-permissions-etc
-        // Permissions, RODO, phone No and Google are checked regularly in Main.triggerUpdateOfEverything()
-        // but in case an activity is resumed between that loop cycles here they are additionally
-        // checked the moment the activity resumes.
-        // Those two calls to waitPermisRodoPhoneGoogle() will not lock each other since
-        // waitForPermissions and waitForInput prevent multi-calls to associated UI windows.
-//        if (waitPermisRodoPhoneGoogle()) return;
-
-        // TODO 9: do NOT remove, uncomment and refactor or remove while implementing new server-status monitor and presentation
-//        showLastNetworkError(activity);
     }
 
     public void onActivityPaused(@NotNull Activity activity) {
         visibilityChecker.stopVisibility(activity);
-//        setWaitForPermissions(false);
-//        setWaitForInput(false);
     }
 
     @Override

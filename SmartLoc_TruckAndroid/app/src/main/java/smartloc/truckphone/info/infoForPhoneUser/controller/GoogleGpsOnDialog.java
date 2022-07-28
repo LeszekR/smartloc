@@ -3,6 +3,8 @@ package smartloc.truckphone.info.infoForPhoneUser.controller;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentSender;
+import android.os.Handler;
+import android.os.Looper;
 
 import com.google.android.gms.common.api.ResolvableApiException;
 import com.google.android.gms.location.LocationRequest;
@@ -127,18 +129,14 @@ public class GoogleGpsOnDialog {
      */
     public void onGpsRequestResult(@NotNull Context context, int resultCode) {
 
-//        if (resultCode == RESULT_OK)
-//            showToast(context, R.string.toast_gps_on);
-//        else if (resultCode == RESULT_CANCELED)
-//            showToast(context, R.string.toast_gps_refused);
-
         final ProblemArr problems = appState.checkForLocatingNow();
 
-        info.trackingAskUpdateStatus(
+        new Handler(Looper.getMainLooper()).post(() -> info.trackingAskUpdateStatus(
                 messageFixProblemsId,
                 messageAllFixedId,
                 problems,
-                eShowProblems);
+                eShowProblems)
+        );
 
         if (appState.isLocatingAvailable(problems))
             // TODO 9: if anything is to happen asynchronously from here to when LocTracker starts

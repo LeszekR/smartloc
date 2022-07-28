@@ -24,9 +24,7 @@ public class VisibilityChecker {
 
 
     @Inject
-    public VisibilityChecker() {
-        System.out.println( ">>>>> CREATED VisibilityChecker(): isGoneToBackground = " + isGoneToBackground);
-    }
+    public VisibilityChecker() {}
 
     public void startVisibility(@NotNull FragmentActivity activity) {
         activityReferences++;
@@ -55,7 +53,6 @@ public class VisibilityChecker {
      * The flag will be set to <tt>true</tt> next time the app goes to background.
      */
     public boolean wasGoneToBackground() {
-//        System.out.println(">>>>> wasGoneToBackground(): isGoneToBackground = " + isGoneToBackground);
         boolean comingBack = isGoneToBackground;
         isGoneToBackground = false;
         return comingBack;

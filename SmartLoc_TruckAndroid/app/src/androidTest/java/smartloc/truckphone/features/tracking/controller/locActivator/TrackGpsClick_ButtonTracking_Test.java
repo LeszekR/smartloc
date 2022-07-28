@@ -989,6 +989,7 @@ public class TrackGpsClick_ButtonTracking_Test extends InstrTestBase_Functional 
         // ...........................................................
         clickButtonTracking_FixOrDisable_StopNow();
         clickGoogleGpsOn_Cancel();
+        uiWaitClickButtonCancel();
         uiWaitAssertAppVisible();
 
 
@@ -1012,7 +1013,7 @@ public class TrackGpsClick_ButtonTracking_Test extends InstrTestBase_Functional 
                         .dialog_AskFixLocatingNonSpecificMsg_ShownTimes(0)
                         .dialog_AskFixLocatingDuringOrder_ShownTimes(0)
                         .dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes(0)
-                        .dialog_AskFixLocatingForLater_ShownTimes(0)
+                        .dialog_AskFixLocatingForLater_ShownTimes(1)
                         .reminders_ShownTimes(0)
                         .build()
         );
@@ -1150,6 +1151,7 @@ public class TrackGpsClick_ButtonTracking_Test extends InstrTestBase_Functional 
         // ...........................................................
         clickButtonTracking_FixOrDisable_Cancel();
         clickGoogleGpsOn_Cancel();
+        uiWaitClickButtonCancel();
         uiWaitAssertAppVisible();
 
 
@@ -1172,7 +1174,7 @@ public class TrackGpsClick_ButtonTracking_Test extends InstrTestBase_Functional 
                         .locTrackerStop_ShownTimes(1)
                         .dialog_AskFixLocatingNonSpecificMsg_ShownTimes(0)
                         .dialog_AskFixLocatingDuringOrder_ShownTimes(0)
-                        .dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes(0)
+                        .dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes(1)
                         .dialog_AskFixLocatingForLater_ShownTimes(0)
                         .reminders_ShownTimes(0)
                         .build()
@@ -1230,6 +1232,7 @@ public class TrackGpsClick_ButtonTracking_Test extends InstrTestBase_Functional 
         // ...........................................................
         clickButtonTracking_FixOrDisable_Cancel();
         clickGoogleGpsOn_TurnGpsOn();
+        uiWaitClickButtonCancel();
         uiWaitAssertAppVisible();
 
 
@@ -1252,7 +1255,7 @@ public class TrackGpsClick_ButtonTracking_Test extends InstrTestBase_Functional 
                         .locTrackerStop_ShownTimes(1)
                         .dialog_AskFixLocatingNonSpecificMsg_ShownTimes(0)
                         .dialog_AskFixLocatingDuringOrder_ShownTimes(0)
-                        .dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes(0)
+                        .dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes(1)
                         .dialog_AskFixLocatingForLater_ShownTimes(0)
                         .reminders_ShownTimes(0)
                         .build()
@@ -1311,6 +1314,7 @@ public class TrackGpsClick_ButtonTracking_Test extends InstrTestBase_Functional 
         // ...........................................................
         clickButtonTracking_FixOrDisable_StopNow();
         clickGoogleGpsOn_Cancel();
+        uiWaitClickButtonCancel();
         uiWaitAssertAppVisible();
 
 
@@ -1334,7 +1338,7 @@ public class TrackGpsClick_ButtonTracking_Test extends InstrTestBase_Functional 
                         .dialog_AskFixLocatingNonSpecificMsg_ShownTimes(0)
                         .dialog_AskFixLocatingDuringOrder_ShownTimes(0)
                         .dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes(0)
-                        .dialog_AskFixLocatingForLater_ShownTimes(0)
+                        .dialog_AskFixLocatingForLater_ShownTimes(1)
                         .reminders_ShownTimes(0)
                         .build()
         );
@@ -1392,6 +1396,7 @@ public class TrackGpsClick_ButtonTracking_Test extends InstrTestBase_Functional 
         // ...........................................................
         clickButtonTracking_FixOrDisable_StopNow();
         clickGoogleGpsOn_TurnGpsOn();
+        uiWaitClickButtonCancel();
         uiWaitAssertAppVisible();
 
 
@@ -1415,7 +1420,7 @@ public class TrackGpsClick_ButtonTracking_Test extends InstrTestBase_Functional 
                         .dialog_AskFixLocatingNonSpecificMsg_ShownTimes(0)
                         .dialog_AskFixLocatingDuringOrder_ShownTimes(0)
                         .dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes(0)
-                        .dialog_AskFixLocatingForLater_ShownTimes(0)
+                        .dialog_AskFixLocatingForLater_ShownTimes(1)
                         .reminders_ShownTimes(0)
                         .build()
         );
@@ -1452,6 +1457,7 @@ public class TrackGpsClick_ButtonTracking_Test extends InstrTestBase_Functional 
         );
     }
 
+    // =============================================================================================
     @Test
     public void appVisible_gpsOff_trackingOff_locationAvailable__TrackingStartCancel() {
 
@@ -1612,114 +1618,499 @@ public class TrackGpsClick_ButtonTracking_Test extends InstrTestBase_Functional 
         );
     }
 
-//    @Test
-//    public void appVisible_gpsOff_trackingOff_locationUnavailable__when_GoogleGps_on() {
-//
-//        // UiAutomator never finds GoogleGpsDialog on SDK < 25
-//        if (skipOnSdkVersionsUpTo(24)) return;
-//
-//        // Scenario:
-//        // - GPS is off
-//        // - tracking is off
-//        // - locating is NOT available also due to other problems
-//        // ==> now we
-//        // - click the GPS_OFF notification
-//        // - click OK in GoogleGps dialog
-//        // and check what happens
-//
-//        with(
-//                WithState.builder()
-//                        .appVisible(true)
-//                        .gpsOn(false)
-//                        .trackingOn(false)
-//                        .locAvailableOtherwise(false)
-//                        // // .isOrderUnderWay(false)
-//                        .build()
-//        );
-//        notificationsSpy.showAskGps();
-//        notificationsSpy.showAskTracking();
-//        reset(notificationsSpy);
-//
-//
-//        // WHEN
-//        // ...........................................................
-//        clickNotifAskGps();
-//        clickGoogleGpsOn_TurnGpsOn();
-//        uiWaitAssertAppVisible();
-//
-//
-//        // THEN
-//        // ...........................................................
-//        assertUiCalls(
-//                AssertNotifications.builder()
-//                        .notifAskGps_ShownTimes(0)
-//                        // .notifSwitchToGps_ShownTimes(0)
-//                        .notifAskTracking_ShownTimes(1)
-//                        // ...........................
-//                        .notifAskGps_CancelledTimes(1)
-//                        // .notifSwitchToGps_CancelledTimes(1)
-//                        .notifAskTracking_CancelledTimes(0)
-//                        .build(),
-//                AssertDialogs.builder()
-//                        .googleGpsOn_fromNotification_or_ServerCommand_ShownTimes(1)
-//                        .googleGpsOn_startTrackingNow_butHasOtherProblems_ShownTimes(0)
-//                        .googleGpsOn_fixForLaterTrackingStart_ShownTimes(0)
-//                        .locTrackerStart_ShownTimes(0)
-//                        .locTrackerStop_ShownTimes(0)
-//                        .dialog_AskFixLocatingNonSpecificMsg_ShownTimes(0)
-//                        .dialog_AskFixLocatingDuringOrder_ShownTimes(0)
-//                        .dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes(0)
-//                        .dialog_AskFixLocatingForLater_ShownTimes(0)
-//                        .reminders_ShownTimes(0)
-//                        .build()
-//        );
-//
-//        assertBackendCalls(
-//                AssertLocTracker.builder()
-//                        .locTracker_StartedTimes(0)
-//                        .locTracker_StoppedTimes(1)
-//                        .build(),
-//                AssertMainLoop.builder()
-//                        .mainLoopTrackAutoActivation_EnabledTimes(0)
-//                        .mainLoopTrackAutoActivation_DisabledTimes(0)
-//                        .build(),
-//                AssertLocActivator.builder()
-//                        .hasSavedTrackingAutoActivation(false)
-//                        .build(),
-//                AssertSchedulerPositioned.builder()
-//                        .eventReport_TRACKING_ON_ScheduledTimes(0)
-//                        .eventReport_TRACKING_OFF_ScheduledTimes(0)
-//                        .build()
-//        );
-//
-//        assertFinalApplicationState(
-//                AssertFinalAppState.builder()
-//                        .isGpsOn(true)
-//                        .isTrackingOn(false)
-//                        .isLocTrackerRunning(false)
-//                        .isProblemsTrackingFixed(false)
-//                        .isSetAutoStartLocActivator(false)
-//                        .colorToggleTrackingButton(EColorTrackingButton.COLOR_ALARM)
-//                        .eventTrackingOn_ScheduledTimes(0)
-//                        .eventTrackingOff_ScheduledTimes(0)
-//                        .build()
-//        );
-//    }
+    @Test
+    public void appVisible_gpsOff_trackingOff_locationAvailable__TrackingStartNow_GoogleGpsTurnOn() {
+
+        // UiAutomator never finds GoogleGpsDialog on SDK < 25
+        if (skipOnSdkVersionsUpTo(24)) return;
+
+        with(
+                WithState.builder()
+                        .appVisible(true)
+                        .gpsOn(false)
+                        .trackingOn(false)
+                        .locAvailableOtherwise(true)
+                        .build()
+        );
+        mainLoopSpy.doNothingExceptInTasks();
+
+
+        // WHEN
+        // ...........................................................
+        clickButtonTracking_Enable_Now();
+        clickGoogleGpsOn_TurnGpsOn();
+        uiWaitAssertAppVisible();
+
+
+        // THEN
+        // ...........................................................
+        assertUiCalls(
+                AssertNotifications.builder()
+                        .notifAskGps_ShownTimes(0)
+                        .notifAskTracking_ShownTimes(0)
+                        // ...........................
+                        .notifAskGps_CancelledTimes(1)
+                        .notifAskTracking_CancelledTimes(1)
+                        .build(),
+                AssertDialogs.builder()
+                        .googleGpsOn_fromNotification_or_ServerCommand_ShownTimes(0)
+                        .googleGpsOn_startTrackingNow_butHasOtherProblems_ShownTimes(1)
+                        .googleGpsOn_fixForLaterTrackingStart_ShownTimes(0)
+                        .googleGpsOn_isBetterWithGps_ShownTimes(0)
+                        .locTrackerStart_ShownTimes(1)
+                        .locTrackerStop_ShownTimes(0)
+                        .dialog_AskFixLocatingNonSpecificMsg_ShownTimes(0)
+                        .dialog_AskFixLocatingDuringOrder_ShownTimes(0)
+                        .dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes(0)
+                        .dialog_AskFixLocatingForLater_ShownTimes(0)
+                        .reminders_ShownTimes(0)
+                        .build()
+        );
+
+        assertBackendCalls(
+                AssertLocTracker.builder()
+                        .locTracker_StartedTimes(2)
+                        .locTracker_StoppedTimes(0)
+                        .build(),
+                AssertMainLoop.builder()
+                        .mainLoopTrackAutoActivation_EnabledTimes(0)
+                        .mainLoopTrackAutoActivation_DisabledTimes(0)
+                        .build(),
+                AssertLocActivator.builder()
+                        .hasSavedTrackingAutoActivation(false)
+                        .build(),
+                AssertSchedulerPositioned.builder()
+                        .eventReport_TRACKING_ON_ScheduledTimes(1)
+                        .eventReport_TRACKING_OFF_ScheduledTimes(0)
+                        .build()
+        );
+
+        assertFinalApplicationState(
+                AssertFinalAppState.builder()
+                        .isGpsOn(true)
+                        .isTrackingOn(true)
+                        .isLocTrackerRunning(true)
+                        .isProblemsTrackingFixed(true)
+                        .isSetAutoStartLocActivator(false)
+                        .colorToggleTrackingButton(EColorTrackingButton.COLOR_OK)
+                        .eventTrackingOn_ScheduledTimes(1)
+                        .eventTrackingOff_ScheduledTimes(0)
+                        .build()
+        );
+    }
+
+    @Test
+    public void appVisible_gpsOff_trackingOff_locationAvailable__TrackingStartLater_GoogleGpsCancel() {
+
+        // UiAutomator never finds GoogleGpsDialog on SDK < 25
+        if (skipOnSdkVersionsUpTo(24)) return;
+
+        with(
+                WithState.builder()
+                        .appVisible(true)
+                        .gpsOn(false)
+                        .trackingOn(false)
+                        .locAvailableOtherwise(true)
+                        .build()
+        );
+        mainLoopSpy.doNothingExceptInTasks();
+
+
+        // WHEN
+        // ...........................................................
+        clickButtonTracking_Enable_Later();
+        clickGoogleGpsOn_Cancel();
+        uiWaitClickButtonCancel();
+        uiWaitAssertAppVisible();
+
+
+        // THEN
+        // ...........................................................
+        assertUiCalls(
+                AssertNotifications.builder()
+                        .notifAskGps_ShownTimes(1)
+                        .notifAskTracking_ShownTimes(1)
+                        // ...........................
+                        .notifAskGps_CancelledTimes(0)
+                        .notifAskTracking_CancelledTimes(0)
+                        .build(),
+                AssertDialogs.builder()
+                        .googleGpsOn_fromNotification_or_ServerCommand_ShownTimes(0)
+                        .googleGpsOn_startTrackingNow_butHasOtherProblems_ShownTimes(0)
+                        .googleGpsOn_fixForLaterTrackingStart_ShownTimes(1)
+                        .googleGpsOn_isBetterWithGps_ShownTimes(0)
+                        .locTrackerStart_ShownTimes(1)
+                        .locTrackerStop_ShownTimes(0)
+                        .dialog_AskFixLocatingNonSpecificMsg_ShownTimes(0)
+                        .dialog_AskFixLocatingDuringOrder_ShownTimes(0)
+                        .dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes(0)
+                        .dialog_AskFixLocatingForLater_ShownTimes(1)
+                        .reminders_ShownTimes(0)
+                        .build()
+        );
+
+        assertBackendCalls(
+                AssertLocTracker.builder()
+                        .locTracker_StartedTimes(0)
+                        .locTracker_StoppedTimes(1)
+                        .build(),
+                AssertMainLoop.builder()
+                        .mainLoopTrackAutoActivation_EnabledTimes(1)
+                        .mainLoopTrackAutoActivation_DisabledTimes(0)
+                        .build(),
+                AssertLocActivator.builder()
+                        .hasSavedTrackingAutoActivation(true)
+                        .build(),
+                AssertSchedulerPositioned.builder()
+                        .eventReport_TRACKING_ON_ScheduledTimes(0)
+                        .eventReport_TRACKING_OFF_ScheduledTimes(0)
+                        .build()
+        );
+
+        assertFinalApplicationState(
+                AssertFinalAppState.builder()
+                        .isGpsOn(false)
+                        .isTrackingOn(false)
+                        .isLocTrackerRunning(false)
+                        .isProblemsTrackingFixed(false)
+                        .isSetAutoStartLocActivator(true)
+                        .colorToggleTrackingButton(EColorTrackingButton.COLOR_ALARM)
+                        .eventTrackingOn_ScheduledTimes(0)
+                        .eventTrackingOff_ScheduledTimes(0)
+                        .build()
+        );
+    }
+
+    @Test
+    public void appVisible_gpsOff_trackingOff_locationAvailable__TrackingStartLater_GoogleGpsTurnOn() {
+
+        // UiAutomator never finds GoogleGpsDialog on SDK < 25
+        if (skipOnSdkVersionsUpTo(24)) return;
+
+        with(
+                WithState.builder()
+                        .appVisible(true)
+                        .gpsOn(false)
+                        .trackingOn(false)
+                        .locAvailableOtherwise(true)
+                        .build()
+        );
+        mainLoopSpy.doNothingExceptInTasks();
+
+
+        // WHEN
+        // ...........................................................
+        clickButtonTracking_Enable_Later();
+        clickGoogleGpsOn_TurnGpsOn();
+        uiWaitAssertAppVisible();
+
+
+        // THEN
+        // ...........................................................
+        assertUiCalls(
+                AssertNotifications.builder()
+                        .notifAskGps_ShownTimes(0)
+                        .notifAskTracking_ShownTimes(1)
+                        // ...........................
+                        .notifAskGps_CancelledTimes(1)
+                        .notifAskTracking_CancelledTimes(0)
+                        .build(),
+                AssertDialogs.builder()
+                        .googleGpsOn_fromNotification_or_ServerCommand_ShownTimes(0)
+                        .googleGpsOn_startTrackingNow_butHasOtherProblems_ShownTimes(0)
+                        .googleGpsOn_fixForLaterTrackingStart_ShownTimes(1)
+                        .googleGpsOn_isBetterWithGps_ShownTimes(0)
+                        .locTrackerStart_ShownTimes(1)
+                        .locTrackerStop_ShownTimes(0)
+                        .dialog_AskFixLocatingNonSpecificMsg_ShownTimes(0)
+                        .dialog_AskFixLocatingDuringOrder_ShownTimes(0)
+                        .dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes(0)
+                        .dialog_AskFixLocatingForLater_ShownTimes(0)
+                        .reminders_ShownTimes(0)
+                        .build()
+        );
+
+        assertBackendCalls(
+                AssertLocTracker.builder()
+                        .locTracker_StartedTimes(0)
+                        .locTracker_StoppedTimes(1)
+                        .build(),
+                AssertMainLoop.builder()
+                        .mainLoopTrackAutoActivation_EnabledTimes(1)
+                        .mainLoopTrackAutoActivation_DisabledTimes(0)
+                        .build(),
+                AssertLocActivator.builder()
+                        .hasSavedTrackingAutoActivation(true)
+                        .build(),
+                AssertSchedulerPositioned.builder()
+                        .eventReport_TRACKING_ON_ScheduledTimes(0)
+                        .eventReport_TRACKING_OFF_ScheduledTimes(0)
+                        .build()
+        );
+
+        assertFinalApplicationState(
+                AssertFinalAppState.builder()
+                        .isGpsOn(true)
+                        .isTrackingOn(false)
+                        .isLocTrackerRunning(false)
+                        .isProblemsTrackingFixed(false)
+                        .isSetAutoStartLocActivator(true)
+                        .colorToggleTrackingButton(EColorTrackingButton.COLOR_ALARM)
+                        .eventTrackingOn_ScheduledTimes(0)
+                        .eventTrackingOff_ScheduledTimes(0)
+                        .build()
+        );
+    }
+
+    // =============================================================================================
+    @Test
+    public void appVisible_gpsOff_trackingOff_locationUnavailable__TrackingStartCancel() {
+
+        // UiAutomator never finds GoogleGpsDialog on SDK < 25
+        if (skipOnSdkVersionsUpTo(24)) return;
+
+        with(
+                WithState.builder()
+                        .appVisible(true)
+                        .gpsOn(false)
+                        .trackingOn(false)
+                        .locAvailableOtherwise(false)
+                        .build()
+        );
+
+
+        // WHEN
+        // ...........................................................
+        clickButtonTracking_Enable_Cancel();
+        uiWaitAssertAppVisible();
+
+
+        // THEN
+        // ...........................................................
+        assertUiCalls(
+                AssertNotifications.builder()
+                        .notifAskGps_ShownTimes(0)
+                        .notifAskTracking_ShownTimes(0)
+                        // ...........................
+                        .notifAskGps_CancelledTimes(0)
+                        .notifAskTracking_CancelledTimes(0)
+                        .build(),
+                AssertDialogs.builder()
+                        .googleGpsOn_fromNotification_or_ServerCommand_ShownTimes(0)
+                        .googleGpsOn_startTrackingNow_butHasOtherProblems_ShownTimes(0)
+                        .googleGpsOn_fixForLaterTrackingStart_ShownTimes(0)
+                        .googleGpsOn_isBetterWithGps_ShownTimes(0)
+                        .locTrackerStart_ShownTimes(1)
+                        .locTrackerStop_ShownTimes(0)
+                        .dialog_AskFixLocatingNonSpecificMsg_ShownTimes(0)
+                        .dialog_AskFixLocatingDuringOrder_ShownTimes(0)
+                        .dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes(0)
+                        .dialog_AskFixLocatingForLater_ShownTimes(0)
+                        .reminders_ShownTimes(0)
+                        .build()
+        );
+
+        assertBackendCalls(
+                AssertLocTracker.builder()
+                        .locTracker_StartedTimes(0)
+                        .locTracker_StoppedTimes(0)
+                        .build(),
+                AssertMainLoop.builder()
+                        .mainLoopTrackAutoActivation_EnabledTimes(0)
+                        .mainLoopTrackAutoActivation_DisabledTimes(0)
+                        .build(),
+                AssertLocActivator.builder()
+                        .hasSavedTrackingAutoActivation(false)
+                        .build(),
+                AssertSchedulerPositioned.builder()
+                        .eventReport_TRACKING_ON_ScheduledTimes(0)
+                        .eventReport_TRACKING_OFF_ScheduledTimes(0)
+                        .build()
+        );
+
+        assertFinalApplicationState(
+                AssertFinalAppState.builder()
+                        .isGpsOn(false)
+                        .isTrackingOn(false)
+                        .isLocTrackerRunning(false)
+                        .isProblemsTrackingFixed(false)
+                        .isSetAutoStartLocActivator(false)
+                        .colorToggleTrackingButton(EColorTrackingButton.COLOR_ALARM)
+                        .eventTrackingOn_ScheduledTimes(0)
+                        .eventTrackingOff_ScheduledTimes(0)
+                        .build()
+        );
+    }
+
+    @Test
+    public void appVisible_gpsOff_trackingOff_locationUnavailable__TrackingStartNow_GoogleGpsCancel() {
+
+        // UiAutomator never finds GoogleGpsDialog on SDK < 25
+        if (skipOnSdkVersionsUpTo(24)) return;
+
+        with(
+                WithState.builder()
+                        .appVisible(true)
+                        .gpsOn(false)
+                        .trackingOn(false)
+                        .locAvailableOtherwise(false)
+                        .build()
+        );
+        mainLoopSpy.doNothingExceptInTasks();
+
+
+        // WHEN
+        // ...........................................................
+        clickButtonTracking_Enable_Now();
+        clickGoogleGpsOn_Cancel();
+        uiWaitClickButtonCancel();
+        uiWaitAssertAppVisible();
+
+
+        // THEN
+        // ...........................................................
+        assertUiCalls(
+                AssertNotifications.builder()
+                        .notifAskGps_ShownTimes(1)
+                        .notifAskTracking_ShownTimes(0)
+                        // ...........................
+                        .notifAskGps_CancelledTimes(0)
+                        .notifAskTracking_CancelledTimes(1)
+                        .build(),
+                AssertDialogs.builder()
+                        .googleGpsOn_fromNotification_or_ServerCommand_ShownTimes(0)
+                        .googleGpsOn_startTrackingNow_butHasOtherProblems_ShownTimes(1)
+                        .googleGpsOn_fixForLaterTrackingStart_ShownTimes(0)
+                        .googleGpsOn_isBetterWithGps_ShownTimes(0)
+                        .locTrackerStart_ShownTimes(1)
+                        .locTrackerStop_ShownTimes(0)
+                        .dialog_AskFixLocatingNonSpecificMsg_ShownTimes(0)
+                        .dialog_AskFixLocatingDuringOrder_ShownTimes(0)
+                        .dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes(1)
+                        .dialog_AskFixLocatingForLater_ShownTimes(0)
+                        .reminders_ShownTimes(0)
+                        .build()
+        );
+
+        assertBackendCalls(
+                AssertLocTracker.builder()
+                        .locTracker_StartedTimes(0)
+                        .locTracker_StoppedTimes(2)
+                        .build(),
+                AssertMainLoop.builder()
+                        .mainLoopTrackAutoActivation_EnabledTimes(0)
+                        .mainLoopTrackAutoActivation_DisabledTimes(0)
+                        .build(),
+                AssertLocActivator.builder()
+                        .hasSavedTrackingAutoActivation(false)
+                        .build(),
+                AssertSchedulerPositioned.builder()
+                        .eventReport_TRACKING_ON_ScheduledTimes(1)
+                        .eventReport_TRACKING_OFF_ScheduledTimes(0)
+                        .build()
+        );
+
+        assertFinalApplicationState(
+                AssertFinalAppState.builder()
+                        .isGpsOn(false)
+                        .isTrackingOn(true)
+                        .isLocTrackerRunning(false)
+                        .isProblemsTrackingFixed(false)
+                        .isSetAutoStartLocActivator(false)
+                        .colorToggleTrackingButton(EColorTrackingButton.COLOR_ALARM)
+                        .eventTrackingOn_ScheduledTimes(1)
+                        .eventTrackingOff_ScheduledTimes(0)
+                        .build()
+        );
+    }
+
+    @Test
+    public void appVisible_gpsOff_trackingOff_locationUnavailable__TrackingStartNow_GoogleGpsTurnOn() {
+
+        // UiAutomator never finds GoogleGpsDialog on SDK < 25
+        if (skipOnSdkVersionsUpTo(24)) return;
+
+        with(
+                WithState.builder()
+                        .appVisible(true)
+                        .gpsOn(false)
+                        .trackingOn(false)
+                        .locAvailableOtherwise(false)
+                        .build()
+        );
+        mainLoopSpy.doNothingExceptInTasks();
+
+
+        // WHEN
+        // ...........................................................
+        clickButtonTracking_Enable_Now();
+        clickGoogleGpsOn_TurnGpsOn();
+        uiWaitClickButtonCancel();
+        uiWaitAssertAppVisible();
+
+
+        // THEN
+        // ...........................................................
+        assertUiCalls(
+                AssertNotifications.builder()
+                        .notifAskGps_ShownTimes(0)
+                        .notifAskTracking_ShownTimes(0)
+                        // ...........................
+                        .notifAskGps_CancelledTimes(1)
+                        .notifAskTracking_CancelledTimes(1)
+                        .build(),
+                AssertDialogs.builder()
+                        .googleGpsOn_fromNotification_or_ServerCommand_ShownTimes(0)
+                        .googleGpsOn_startTrackingNow_butHasOtherProblems_ShownTimes(1)
+                        .googleGpsOn_fixForLaterTrackingStart_ShownTimes(0)
+                        .googleGpsOn_isBetterWithGps_ShownTimes(0)
+                        .locTrackerStart_ShownTimes(1)
+                        .locTrackerStop_ShownTimes(0)
+                        .dialog_AskFixLocatingNonSpecificMsg_ShownTimes(0)
+                        .dialog_AskFixLocatingDuringOrder_ShownTimes(0)
+                        .dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes(1)
+                        .dialog_AskFixLocatingForLater_ShownTimes(0)
+                        .reminders_ShownTimes(0)
+                        .build()
+        );
+
+        assertBackendCalls(
+                AssertLocTracker.builder()
+                        .locTracker_StartedTimes(0)
+                        .locTracker_StoppedTimes(2)
+                        .build(),
+                AssertMainLoop.builder()
+                        .mainLoopTrackAutoActivation_EnabledTimes(0)
+                        .mainLoopTrackAutoActivation_DisabledTimes(0)
+                        .build(),
+                AssertLocActivator.builder()
+                        .hasSavedTrackingAutoActivation(false)
+                        .build(),
+                AssertSchedulerPositioned.builder()
+                        .eventReport_TRACKING_ON_ScheduledTimes(1)
+                        .eventReport_TRACKING_OFF_ScheduledTimes(0)
+                        .build()
+        );
+
+        assertFinalApplicationState(
+                AssertFinalAppState.builder()
+                        .isGpsOn(true)
+                        .isTrackingOn(true)
+                        .isLocTrackerRunning(false)
+                        .isProblemsTrackingFixed(false)
+                        .isSetAutoStartLocActivator(false)
+                        .colorToggleTrackingButton(EColorTrackingButton.COLOR_ALARM)
+                        .eventTrackingOn_ScheduledTimes(1)
+                        .eventTrackingOff_ScheduledTimes(0)
+                        .build()
+        );
+    }
 
 //    @Test
-//    public void appVisible_gpsOff_trackingOff_locationUnavailable__when_GoogleGps_cancel() {
+//    public void appVisible_gpsOff_trackingOff_locationUnavailable__TrackingStartLater_GoogleGpsCancel() {
 //
 //        // UiAutomator never finds GoogleGpsDialog on SDK < 25
 //        if (skipOnSdkVersionsUpTo(24)) return;
-//
-//        // Scenario:
-//        // - GPS is off
-//        // - tracking is off
-//        // - locating is NOT available also due to other problems
-//        // ==> now we
-//        // - click the GPS_OFF notification
-//        // - cancel GoogleGps dialog
-//        // and check what happens
 //
 //        with(
 //                WithState.builder()
@@ -1727,17 +2118,14 @@ public class TrackGpsClick_ButtonTracking_Test extends InstrTestBase_Functional 
 //                        .gpsOn(false)
 //                        .trackingOn(false)
 //                        .locAvailableOtherwise(false)
-//                        // // .isOrderUnderWay(false)
 //                        .build()
 //        );
-//        notificationsSpy.showAskGps();
-//        notificationsSpy.showAskTracking();
-//        reset(notificationsSpy);
+//        mainLoopSpy.doNothingExceptInTasks();
 //
 //
 //        // WHEN
 //        // ...........................................................
-//        clickNotifAskGps();
+//        clickButtonTracking_Enable_Later();
 //        clickGoogleGpsOn_Cancel();
 //        uiWaitAssertAppVisible();
 //
@@ -1747,18 +2135,17 @@ public class TrackGpsClick_ButtonTracking_Test extends InstrTestBase_Functional 
 //        assertUiCalls(
 //                AssertNotifications.builder()
 //                        .notifAskGps_ShownTimes(1)
-//                        // .notifSwitchToGps_ShownTimes(0)
 //                        .notifAskTracking_ShownTimes(1)
 //                        // ...........................
 //                        .notifAskGps_CancelledTimes(0)
-//                        // .notifSwitchToGps_CancelledTimes(1)
 //                        .notifAskTracking_CancelledTimes(0)
 //                        .build(),
 //                AssertDialogs.builder()
-//                        .googleGpsOn_fromNotification_or_ServerCommand_ShownTimes(1)
+//                        .googleGpsOn_fromNotification_or_ServerCommand_ShownTimes(0)
 //                        .googleGpsOn_startTrackingNow_butHasOtherProblems_ShownTimes(0)
-//                        .googleGpsOn_fixForLaterTrackingStart_ShownTimes(0)
-//                        .locTrackerStart_ShownTimes(0)
+//                        .googleGpsOn_fixForLaterTrackingStart_ShownTimes(1)
+//                        .googleGpsOn_isBetterWithGps_ShownTimes(0)
+//                        .locTrackerStart_ShownTimes(1)
 //                        .locTrackerStop_ShownTimes(0)
 //                        .dialog_AskFixLocatingNonSpecificMsg_ShownTimes(0)
 //                        .dialog_AskFixLocatingDuringOrder_ShownTimes(0)
@@ -1774,11 +2161,11 @@ public class TrackGpsClick_ButtonTracking_Test extends InstrTestBase_Functional 
 //                        .locTracker_StoppedTimes(1)
 //                        .build(),
 //                AssertMainLoop.builder()
-//                        .mainLoopTrackAutoActivation_EnabledTimes(0)
+//                        .mainLoopTrackAutoActivation_EnabledTimes(1)
 //                        .mainLoopTrackAutoActivation_DisabledTimes(0)
 //                        .build(),
 //                AssertLocActivator.builder()
-//                        .hasSavedTrackingAutoActivation(false)
+//                        .hasSavedTrackingAutoActivation(true)
 //                        .build(),
 //                AssertSchedulerPositioned.builder()
 //                        .eventReport_TRACKING_ON_ScheduledTimes(0)
@@ -1792,7 +2179,88 @@ public class TrackGpsClick_ButtonTracking_Test extends InstrTestBase_Functional 
 //                        .isTrackingOn(false)
 //                        .isLocTrackerRunning(false)
 //                        .isProblemsTrackingFixed(false)
-//                        .isSetAutoStartLocActivator(false)
+//                        .isSetAutoStartLocActivator(true)
+//                        .colorToggleTrackingButton(EColorTrackingButton.COLOR_ALARM)
+//                        .eventTrackingOn_ScheduledTimes(0)
+//                        .eventTrackingOff_ScheduledTimes(0)
+//                        .build()
+//        );
+//    }
+//
+//    @Test
+//    public void appVisible_gpsOff_trackingOff_locationUnavailable__TrackingStartLater_GoogleGpsTurnOn() {
+//
+//        // UiAutomator never finds GoogleGpsDialog on SDK < 25
+//        if (skipOnSdkVersionsUpTo(24)) return;
+//
+//        with(
+//                WithState.builder()
+//                        .appVisible(true)
+//                        .gpsOn(false)
+//                        .trackingOn(false)
+//                        .locAvailableOtherwise(false)
+//                        .build()
+//        );
+//        mainLoopSpy.doNothingExceptInTasks();
+//
+//
+//        // WHEN
+//        // ...........................................................
+//        clickButtonTracking_Enable_Later();
+//        clickGoogleGpsOn_TurnGpsOn();
+//        uiWaitAssertAppVisible();
+//
+//
+//        // THEN
+//        // ...........................................................
+//        assertUiCalls(
+//                AssertNotifications.builder()
+//                        .notifAskGps_ShownTimes(0)
+//                        .notifAskTracking_ShownTimes(1)
+//                        // ...........................
+//                        .notifAskGps_CancelledTimes(1)
+//                        .notifAskTracking_CancelledTimes(0)
+//                        .build(),
+//                AssertDialogs.builder()
+//                        .googleGpsOn_fromNotification_or_ServerCommand_ShownTimes(0)
+//                        .googleGpsOn_startTrackingNow_butHasOtherProblems_ShownTimes(0)
+//                        .googleGpsOn_fixForLaterTrackingStart_ShownTimes(1)
+//                        .googleGpsOn_isBetterWithGps_ShownTimes(0)
+//                        .locTrackerStart_ShownTimes(1)
+//                        .locTrackerStop_ShownTimes(0)
+//                        .dialog_AskFixLocatingNonSpecificMsg_ShownTimes(0)
+//                        .dialog_AskFixLocatingDuringOrder_ShownTimes(0)
+//                        .dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes(0)
+//                        .dialog_AskFixLocatingForLater_ShownTimes(0)
+//                        .reminders_ShownTimes(0)
+//                        .build()
+//        );
+//
+//        assertBackendCalls(
+//                AssertLocTracker.builder()
+//                        .locTracker_StartedTimes(0)
+//                        .locTracker_StoppedTimes(1)
+//                        .build(),
+//                AssertMainLoop.builder()
+//                        .mainLoopTrackAutoActivation_EnabledTimes(1)
+//                        .mainLoopTrackAutoActivation_DisabledTimes(0)
+//                        .build(),
+//                AssertLocActivator.builder()
+//                        .hasSavedTrackingAutoActivation(true)
+//                        .build(),
+//                AssertSchedulerPositioned.builder()
+//                        .eventReport_TRACKING_ON_ScheduledTimes(0)
+//                        .eventReport_TRACKING_OFF_ScheduledTimes(0)
+//                        .build()
+//        );
+//
+//        assertFinalApplicationState(
+//                AssertFinalAppState.builder()
+//                        .isGpsOn(true)
+//                        .isTrackingOn(false)
+//                        .isLocTrackerRunning(false)
+//                        .isProblemsTrackingFixed(false)
+//                        .isSetAutoStartLocActivator(true)
 //                        .colorToggleTrackingButton(EColorTrackingButton.COLOR_ALARM)
 //                        .eventTrackingOn_ScheduledTimes(0)
 //                        .eventTrackingOff_ScheduledTimes(0)

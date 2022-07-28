@@ -75,14 +75,14 @@ public abstract class BaseActivity
     protected void onResume() {
         super.onResume();
         currentActivity = this;
-        main.onActivityResumed(this);
+//        main.onActivityResumed(this);
         runIntentAction();
     }
 
     @Override
     protected void onPause() {
         super.onPause();
-        main.onActivityPaused(this);
+//        main.onActivityPaused(this);
         currentActivity = null;
     }
 
@@ -97,6 +97,8 @@ public abstract class BaseActivity
     //==============================================================================================
     @Override
     public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
+        super. onRequestPermissionsResult(requestCode, permissions, grantResults);
+
         if (requestCode == StringConstants.PERMISSIONS_REQUEST_CODE) {
 
             // if request for permissions has not been cancelled ...
@@ -255,20 +257,4 @@ public abstract class BaseActivity
     public boolean isDontAskAgainChecked() {
         return dontAskAgainChecked;
     }
-
-
-//    //    public void setReturnFromCallback(boolean returnFromCallback) {
-//        this.returnFromCallback = returnFromCallback;
-//    }
-//    //    public boolean isReturnFromCallback() {
-//        return returnFromCallback;
-//    }
-//
-//
-//    //    public void setReturnFromSettings(boolean value) {
-//        returnFromSettings = value;
-//    }
-//    //    public boolean isReturnFromSettings() {
-//        return returnFromSettings;
-//    }
 }
