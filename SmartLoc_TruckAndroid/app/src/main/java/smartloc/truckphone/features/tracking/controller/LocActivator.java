@@ -57,8 +57,8 @@ public class LocActivator {
 
 
     public void autoStartTracking(@Nullable ProblemArr problems) {
-        if (locStorage.getTrackingAutoActivateDate() <= utilsTime.nowMillis())
-            enableTracking(problems, true);
+        if (locStorage.getTrackingAutoActivateDate() <= utilsTime.nowMillis() && !appState.isTrackingOn())
+            enableTracking(problems, false);
     }
 
     public void enableTracking(@Nullable ProblemArr problemsExceptTrackingOff, boolean updateUi) {

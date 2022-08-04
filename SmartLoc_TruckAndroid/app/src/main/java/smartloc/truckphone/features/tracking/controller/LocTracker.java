@@ -281,7 +281,7 @@ public class LocTracker extends TaskRunner<Location> {
      * <li> else - cancels the notification and updates button "Tracking" to green. </li> </ul>
      * <p><br>
      * <tt>EXPLANATION what MainLoop.RELEASE_LOCATION_PACKETS_ON_TIMEOUT</tt> does:
-     * <br>1. waits for {@link Config#TIMEOUT_RELEASE_LOCATION_PACKETS_ON_TIMEOUT}
+     * <br>1. waits for {@link Config#TIMEOUT_RELEASE_PACKETS_ON_RESTORED_LOCATION}
      * <br>2. if by the time the timeout expired it has not been disabled then it calls
      * {@link LocTracker#releaseWaitingPacketsNow()}
      * <br>- now all packets waiting for location get released - either with last location (if fresh
@@ -316,7 +316,7 @@ public class LocTracker extends TaskRunner<Location> {
         else if (appState.isLocatingAvailable(problems)) {
             // We
             // - start counting attempts to get location with desired accuracy
-            // - check the 0 - not to restart on another call if it is already running
+            // - check the 0 - not to restart the count on another call if it is already counting
             if (nRepsAdjustAccuracy == 0)
                 nRepsAdjustAccuracy = config.N_REPS_ADJUST_LOC_ACCURACY;
 

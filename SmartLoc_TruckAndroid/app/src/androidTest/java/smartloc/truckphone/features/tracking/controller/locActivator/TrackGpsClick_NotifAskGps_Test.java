@@ -14,7 +14,7 @@ public class TrackGpsClick_NotifAskGps_Test extends InstrTestBase_Functional {
 
 
     @Test
-    public void a00_setApplicationState_Test() {
+    public void setApplicationState_Test() {
         withSimple(true, true, true, true);
         withSimple(true, true, true, false);
         withSimple(true, true, false, true);
@@ -42,7 +42,7 @@ public class TrackGpsClick_NotifAskGps_Test extends InstrTestBase_Functional {
      */
     // =============================================================================================
     @Test
-    public void n01_appVisible_gpsOn_trackingOn_locationAvailable() {
+    public void appVisible_gpsOn_trackingOn_locationAvailable() {
 
         with(
                 WithState.builder()
@@ -50,7 +50,6 @@ public class TrackGpsClick_NotifAskGps_Test extends InstrTestBase_Functional {
                         .gpsOn(true)
                         .trackingOn(true)
                         .locAvailableOtherwise(true)
-                        // // .isOrderUnderWay(false)
                         .build()
         );
 
@@ -75,7 +74,6 @@ public class TrackGpsClick_NotifAskGps_Test extends InstrTestBase_Functional {
                         .notifAskTracking_ShownTimes(0)
                         // ...........................
                         .notifAskGps_CancelledTimes(1)
-                        // .notifSwitchToGps_CancelledTimes(1)
                         .notifAskTracking_CancelledTimes(1)
                         .build(),
                 AssertDialogs.builder()
@@ -126,7 +124,7 @@ public class TrackGpsClick_NotifAskGps_Test extends InstrTestBase_Functional {
     }
 
     @Test
-    public void n02_appVisible_gpsOn_trackingOn_locationUnavailable_Cancel() {
+    public void appVisible_gpsOn_trackingOn_locationUnavailable_Cancel() {
 
         // Scenario:
         // - tracking is on
@@ -143,7 +141,6 @@ public class TrackGpsClick_NotifAskGps_Test extends InstrTestBase_Functional {
                         .gpsOn(true)
                         .trackingOn(true)
                         .locAvailableOtherwise(false)
-                        // // .isOrderUnderWay(false)
                         .build()
         );
         notificationsSpy.showAskGps();
@@ -165,7 +162,6 @@ public class TrackGpsClick_NotifAskGps_Test extends InstrTestBase_Functional {
                         .notifAskTracking_ShownTimes(0)
                         // ...........................
                         .notifAskGps_CancelledTimes(1)
-                        // .notifSwitchToGps_CancelledTimes(1)
                         .notifAskTracking_CancelledTimes(1)
                         .build(),
                 AssertDialogs.builder()
@@ -216,7 +212,7 @@ public class TrackGpsClick_NotifAskGps_Test extends InstrTestBase_Functional {
     }
 
     @Test
-    public void n03_appVisible_gpsOn_trackingOff_locationAvailable() {
+    public void appVisible_gpsOn_trackingOff_locationAvailable() {
 
         // Scenario:
         // - tracking is off
@@ -233,7 +229,6 @@ public class TrackGpsClick_NotifAskGps_Test extends InstrTestBase_Functional {
                         .gpsOn(true)
                         .trackingOn(false)
                         .locAvailableOtherwise(true)
-                        // // .isOrderUnderWay(false)
                         .build()
         );
         notificationsSpy.showAskGps();
@@ -254,7 +249,6 @@ public class TrackGpsClick_NotifAskGps_Test extends InstrTestBase_Functional {
                         .notifAskTracking_ShownTimes(1)
                         // ...........................
                         .notifAskGps_CancelledTimes(1)
-                        // .notifSwitchToGps_CancelledTimes(1)
                         .notifAskTracking_CancelledTimes(0)
                         .build(),
                 AssertDialogs.builder()
@@ -305,7 +299,7 @@ public class TrackGpsClick_NotifAskGps_Test extends InstrTestBase_Functional {
     }
 
     @Test
-    public void n04_appVisible_gpsOn_trackingOff_locationUnavailable() {
+    public void appVisible_gpsOn_trackingOff_locationUnavailable() {
 
         // Scenario:
         // - tracking is off
@@ -322,7 +316,6 @@ public class TrackGpsClick_NotifAskGps_Test extends InstrTestBase_Functional {
                         .gpsOn(true)
                         .trackingOn(false)
                         .locAvailableOtherwise(false)
-                        // // .isOrderUnderWay(false)
                         .build()
         );
         notificationsSpy.showAskGps();
@@ -344,7 +337,6 @@ public class TrackGpsClick_NotifAskGps_Test extends InstrTestBase_Functional {
                         .notifAskTracking_ShownTimes(1)
                         // ...........................
                         .notifAskGps_CancelledTimes(1)
-                        // .notifSwitchToGps_CancelledTimes(1)
                         .notifAskTracking_CancelledTimes(0)
                         .build(),
                 AssertDialogs.builder()
@@ -400,7 +392,7 @@ public class TrackGpsClick_NotifAskGps_Test extends InstrTestBase_Functional {
      */
     // =============================================================================================
     @Test
-    public void n05_appVisible_gpsOff_trackingOn_locationAvailable__when_GoogleGps_on() {
+    public void appVisible_gpsOff_trackingOn_locationAvailable__when_GoogleGps_on() {
 
         with(
                 WithState.builder()
@@ -408,7 +400,6 @@ public class TrackGpsClick_NotifAskGps_Test extends InstrTestBase_Functional {
                         .gpsOn(false)
                         .trackingOn(true)
                         .locAvailableOtherwise(true)
-                        // // .isOrderUnderWay(false)
                         .build()
         );
         notificationsSpy.showAskGps();
@@ -430,7 +421,6 @@ public class TrackGpsClick_NotifAskGps_Test extends InstrTestBase_Functional {
                         .notifAskTracking_ShownTimes(0)
                         // ...........................
                         .notifAskGps_CancelledTimes(1)
-                        // .notifSwitchToGps_CancelledTimes(1)
                         .notifAskTracking_CancelledTimes(1)
                         .build(),
                 AssertDialogs.builder()
@@ -481,7 +471,7 @@ public class TrackGpsClick_NotifAskGps_Test extends InstrTestBase_Functional {
     }
 
     @Test
-    public void n05_appVisible_gpsOff_trackingOn_locationAvailable__when_GoogleGps_Cancel() {
+    public void appVisible_gpsOff_trackingOn_locationAvailable__when_GoogleGps_Cancel() {
 
         if (skipOnSdkVersionsUpTo(24))
             return;
@@ -492,7 +482,6 @@ public class TrackGpsClick_NotifAskGps_Test extends InstrTestBase_Functional {
                         .gpsOn(false)
                         .trackingOn(true)
                         .locAvailableOtherwise(true)
-                        // // .isOrderUnderWay(false)
                         .build()
         );
         notificationsSpy.showAskGps();
@@ -515,7 +504,6 @@ public class TrackGpsClick_NotifAskGps_Test extends InstrTestBase_Functional {
                         .notifAskTracking_ShownTimes(0)
                         // ...........................
                         .notifAskGps_CancelledTimes(0)
-                        // .notifSwitchToGps_CancelledTimes(1)
                         .notifAskTracking_CancelledTimes(1)
                         .build(),
                 AssertDialogs.builder()
@@ -566,7 +554,7 @@ public class TrackGpsClick_NotifAskGps_Test extends InstrTestBase_Functional {
     }
 
     @Test
-    public void n06_appVisible_gpsOff_trackingOn_locationUnavailable__when_GoogleGps_on() {
+    public void appVisible_gpsOff_trackingOn_locationUnavailable__when_GoogleGps_on() {
 
         // UiAutomator never finds GoogleGpsDialog on SDK < 25
         if (skipOnSdkVersionsUpTo(24)) return;
@@ -585,7 +573,6 @@ public class TrackGpsClick_NotifAskGps_Test extends InstrTestBase_Functional {
                         .gpsOn(false)
                         .trackingOn(true)
                         .locAvailableOtherwise(true)
-                        // // .isOrderUnderWay(false)
                         .build()
         );
 
@@ -605,7 +592,6 @@ public class TrackGpsClick_NotifAskGps_Test extends InstrTestBase_Functional {
                         .notifAskTracking_ShownTimes(0)
                         // ...........................
                         .notifAskGps_CancelledTimes(1)
-                        // .notifSwitchToGps_CancelledTimes(1)
                         .notifAskTracking_CancelledTimes(1)
                         .build(),
                 AssertDialogs.builder()
@@ -656,7 +642,7 @@ public class TrackGpsClick_NotifAskGps_Test extends InstrTestBase_Functional {
     }
 
     @Test
-    public void n06_appVisible_gpsOff_trackingOn_locationUnavailable__when_GoogleGps_cancel() {
+    public void appVisible_gpsOff_trackingOn_locationUnavailable__when_GoogleGps_cancel() {
 
         // UiAutomator never finds GoogleGpsDialog on SDK < 25
         if (skipOnSdkVersionsUpTo(24)) return;
@@ -675,7 +661,6 @@ public class TrackGpsClick_NotifAskGps_Test extends InstrTestBase_Functional {
                         .gpsOn(false)
                         .trackingOn(true)
                         .locAvailableOtherwise(false)
-                        // // .isOrderUnderWay(false)
                         .build()
         );
 
@@ -684,6 +669,7 @@ public class TrackGpsClick_NotifAskGps_Test extends InstrTestBase_Functional {
         // ...........................................................
         clickNotifAskGps();
         clickGoogleGpsOn_Cancel();
+        uiWaitClickButtonCancel();
         uiWaitAssertAppVisible();
 
 
@@ -695,7 +681,6 @@ public class TrackGpsClick_NotifAskGps_Test extends InstrTestBase_Functional {
                         .notifAskTracking_ShownTimes(0)
                         // ...........................
                         .notifAskGps_CancelledTimes(0)
-                        // .notifSwitchToGps_CancelledTimes(1)
                         .notifAskTracking_CancelledTimes(1)
                         .build(),
                 AssertDialogs.builder()
@@ -705,7 +690,7 @@ public class TrackGpsClick_NotifAskGps_Test extends InstrTestBase_Functional {
                         .googleGpsOn_isBetterWithGps_ShownTimes(0)
                         .locTrackerStart_ShownTimes(0)
                         .locTrackerStop_ShownTimes(0)
-                        .dialog_AskFixLocatingNonSpecificMsg_ShownTimes(0)
+                        .dialog_AskFixLocatingNonSpecificMsg_ShownTimes(1)
                         .dialog_AskFixLocatingDuringOrder_ShownTimes(0)
                         .dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes(0)
                         .dialog_AskFixLocatingForLater_ShownTimes(0)
@@ -746,7 +731,7 @@ public class TrackGpsClick_NotifAskGps_Test extends InstrTestBase_Functional {
     }
 
     @Test
-    public void n07_appVisible_gpsOff_trackingOff_locationAvailable__when_GoogleGps_on() {
+    public void appVisible_gpsOff_trackingOff_locationAvailable__when_GoogleGps_on() {
 
         // UiAutomator never finds GoogleGpsDialog on SDK < 25
         if (skipOnSdkVersionsUpTo(24)) return;
@@ -764,7 +749,6 @@ public class TrackGpsClick_NotifAskGps_Test extends InstrTestBase_Functional {
                         .gpsOn(false)
                         .trackingOn(false)
                         .locAvailableOtherwise(true)
-                        // // .isOrderUnderWay(false)
                         .build()
         );
         notificationsSpy.showAskGps();
@@ -787,7 +771,6 @@ public class TrackGpsClick_NotifAskGps_Test extends InstrTestBase_Functional {
                         .notifAskTracking_ShownTimes(1)
                         // ...........................
                         .notifAskGps_CancelledTimes(1)
-                        // .notifSwitchToGps_CancelledTimes(1)
                         .notifAskTracking_CancelledTimes(0)
                         .build(),
                 AssertDialogs.builder()
@@ -838,7 +821,7 @@ public class TrackGpsClick_NotifAskGps_Test extends InstrTestBase_Functional {
     }
 
     @Test
-    public void n07_appVisible_gpsOff_trackingOff_locationAvailable__when_GoogleGps_cancel() {
+    public void appVisible_gpsOff_trackingOff_locationAvailable__when_GoogleGps_cancel() {
 
         // UiAutomator never finds GoogleGpsDialog on SDK < 25
         if (skipOnSdkVersionsUpTo(24)) return;
@@ -855,7 +838,6 @@ public class TrackGpsClick_NotifAskGps_Test extends InstrTestBase_Functional {
                         .gpsOn(false)
                         .trackingOn(false)
                         .locAvailableOtherwise(true)
-                        // // .isOrderUnderWay(false)
                         .build()
         );
         notificationsSpy.showAskGps();
@@ -867,6 +849,7 @@ public class TrackGpsClick_NotifAskGps_Test extends InstrTestBase_Functional {
         // ...........................................................
         clickNotifAskGps();
         clickGoogleGpsOn_Cancel();
+        uiWaitClickButtonCancel();
         uiWaitAssertAppVisible();
 
 
@@ -878,7 +861,6 @@ public class TrackGpsClick_NotifAskGps_Test extends InstrTestBase_Functional {
                         .notifAskTracking_ShownTimes(1)
                         // ...........................
                         .notifAskGps_CancelledTimes(0)
-                        // .notifSwitchToGps_CancelledTimes(1)
                         .notifAskTracking_CancelledTimes(0)
                         .build(),
                 AssertDialogs.builder()
@@ -888,7 +870,7 @@ public class TrackGpsClick_NotifAskGps_Test extends InstrTestBase_Functional {
                         .googleGpsOn_isBetterWithGps_ShownTimes(0)
                         .locTrackerStart_ShownTimes(0)
                         .locTrackerStop_ShownTimes(0)
-                        .dialog_AskFixLocatingNonSpecificMsg_ShownTimes(0)
+                        .dialog_AskFixLocatingNonSpecificMsg_ShownTimes(1)
                         .dialog_AskFixLocatingDuringOrder_ShownTimes(0)
                         .dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes(0)
                         .dialog_AskFixLocatingForLater_ShownTimes(0)
@@ -929,7 +911,7 @@ public class TrackGpsClick_NotifAskGps_Test extends InstrTestBase_Functional {
     }
 
     @Test
-    public void n08_appVisible_gpsOff_trackingOff_locationUnavailable__when_GoogleGps_on() {
+    public void appVisible_gpsOff_trackingOff_locationUnavailable__when_GoogleGps_on() {
 
         // UiAutomator never finds GoogleGpsDialog on SDK < 25
         if (skipOnSdkVersionsUpTo(24)) return;
@@ -949,7 +931,6 @@ public class TrackGpsClick_NotifAskGps_Test extends InstrTestBase_Functional {
                         .gpsOn(false)
                         .trackingOn(false)
                         .locAvailableOtherwise(false)
-                        // // .isOrderUnderWay(false)
                         .build()
         );
         notificationsSpy.showAskGps();
@@ -961,6 +942,7 @@ public class TrackGpsClick_NotifAskGps_Test extends InstrTestBase_Functional {
         // ...........................................................
         clickNotifAskGps();
         clickGoogleGpsOn_TurnGpsOn();
+        uiWaitClickButtonCancel();
         uiWaitAssertAppVisible();
 
 
@@ -972,7 +954,6 @@ public class TrackGpsClick_NotifAskGps_Test extends InstrTestBase_Functional {
                         .notifAskTracking_ShownTimes(1)
                         // ...........................
                         .notifAskGps_CancelledTimes(1)
-                        // .notifSwitchToGps_CancelledTimes(1)
                         .notifAskTracking_CancelledTimes(0)
                         .build(),
                 AssertDialogs.builder()
@@ -982,7 +963,7 @@ public class TrackGpsClick_NotifAskGps_Test extends InstrTestBase_Functional {
                         .googleGpsOn_isBetterWithGps_ShownTimes(0)
                         .locTrackerStart_ShownTimes(0)
                         .locTrackerStop_ShownTimes(0)
-                        .dialog_AskFixLocatingNonSpecificMsg_ShownTimes(0)
+                        .dialog_AskFixLocatingNonSpecificMsg_ShownTimes(1)
                         .dialog_AskFixLocatingDuringOrder_ShownTimes(0)
                         .dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes(0)
                         .dialog_AskFixLocatingForLater_ShownTimes(0)
@@ -1023,7 +1004,7 @@ public class TrackGpsClick_NotifAskGps_Test extends InstrTestBase_Functional {
     }
 
     @Test
-    public void n08_appVisible_gpsOff_trackingOff_locationUnavailable__when_GoogleGps_cancel() {
+    public void appVisible_gpsOff_trackingOff_locationUnavailable__when_GoogleGps_cancel() {
 
         // UiAutomator never finds GoogleGpsDialog on SDK < 25
         if (skipOnSdkVersionsUpTo(24)) return;
@@ -1043,7 +1024,6 @@ public class TrackGpsClick_NotifAskGps_Test extends InstrTestBase_Functional {
                         .gpsOn(false)
                         .trackingOn(false)
                         .locAvailableOtherwise(false)
-                        // // .isOrderUnderWay(false)
                         .build()
         );
         notificationsSpy.showAskGps();
@@ -1055,6 +1035,7 @@ public class TrackGpsClick_NotifAskGps_Test extends InstrTestBase_Functional {
         // ...........................................................
         clickNotifAskGps();
         clickGoogleGpsOn_Cancel();
+        uiWaitClickButtonCancel();
         uiWaitAssertAppVisible();
 
 
@@ -1066,7 +1047,6 @@ public class TrackGpsClick_NotifAskGps_Test extends InstrTestBase_Functional {
                         .notifAskTracking_ShownTimes(1)
                         // ...........................
                         .notifAskGps_CancelledTimes(0)
-                        // .notifSwitchToGps_CancelledTimes(1)
                         .notifAskTracking_CancelledTimes(0)
                         .build(),
                 AssertDialogs.builder()
@@ -1076,7 +1056,7 @@ public class TrackGpsClick_NotifAskGps_Test extends InstrTestBase_Functional {
                         .googleGpsOn_isBetterWithGps_ShownTimes(0)
                         .locTrackerStart_ShownTimes(0)
                         .locTrackerStop_ShownTimes(0)
-                        .dialog_AskFixLocatingNonSpecificMsg_ShownTimes(0)
+                        .dialog_AskFixLocatingNonSpecificMsg_ShownTimes(1)
                         .dialog_AskFixLocatingDuringOrder_ShownTimes(0)
                         .dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes(0)
                         .dialog_AskFixLocatingForLater_ShownTimes(0)
@@ -1121,7 +1101,7 @@ public class TrackGpsClick_NotifAskGps_Test extends InstrTestBase_Functional {
      */
     // =============================================================================================
     @Test
-    public void n09_appNotVisible_gpsOn_trackingOn_locationAvailable() {
+    public void appNotVisible_gpsOn_trackingOn_locationAvailable() {
 
         // Scenario:
         // - locating is now available
@@ -1137,7 +1117,6 @@ public class TrackGpsClick_NotifAskGps_Test extends InstrTestBase_Functional {
                         .gpsOn(true)
                         .trackingOn(true)
                         .locAvailableOtherwise(true)
-                        // // .isOrderUnderWay(false)
                         .build()
         );
         notificationsSpy.showAskGps();
@@ -1158,7 +1137,6 @@ public class TrackGpsClick_NotifAskGps_Test extends InstrTestBase_Functional {
                         .notifAskTracking_ShownTimes(0)
                         // ...........................
                         .notifAskGps_CancelledTimes(1)
-                        // .notifSwitchToGps_CancelledTimes(1)
                         .notifAskTracking_CancelledTimes(1)
                         .build(),
                 AssertDialogs.builder()
@@ -1209,7 +1187,7 @@ public class TrackGpsClick_NotifAskGps_Test extends InstrTestBase_Functional {
     }
 
     @Test
-    public void n10_appNotVisible_gpsOn_trackingOn_locationUnavailable() {
+    public void appNotVisible_gpsOn_trackingOn_locationUnavailable() {
 
         // Scenario:
         // - tracking is on
@@ -1226,7 +1204,6 @@ public class TrackGpsClick_NotifAskGps_Test extends InstrTestBase_Functional {
                         .gpsOn(true)
                         .trackingOn(true)
                         .locAvailableOtherwise(true)
-                        // // .isOrderUnderWay(false)
                         .build()
         );
         notificationsSpy.showAskGps();
@@ -1247,7 +1224,6 @@ public class TrackGpsClick_NotifAskGps_Test extends InstrTestBase_Functional {
                         .notifAskTracking_ShownTimes(0)
                         // ...........................
                         .notifAskGps_CancelledTimes(1)
-                        // .notifSwitchToGps_CancelledTimes(1)
                         .notifAskTracking_CancelledTimes(1)
                         .build(),
                 AssertDialogs.builder()
@@ -1298,7 +1274,7 @@ public class TrackGpsClick_NotifAskGps_Test extends InstrTestBase_Functional {
     }
 
     @Test
-    public void n11_appNotVisible_gpsOn_trackingOff_locationAvailable() {
+    public void appNotVisible_gpsOn_trackingOff_locationAvailable() {
 
         // Scenario:
         // - tracking is off
@@ -1315,7 +1291,6 @@ public class TrackGpsClick_NotifAskGps_Test extends InstrTestBase_Functional {
                         .gpsOn(true)
                         .trackingOn(false)
                         .locAvailableOtherwise(true)
-                        // // .isOrderUnderWay(false)
                         .build()
         );
         notificationsSpy.showAskGps();
@@ -1336,7 +1311,6 @@ public class TrackGpsClick_NotifAskGps_Test extends InstrTestBase_Functional {
                         .notifAskTracking_ShownTimes(1)
                         // ...........................
                         .notifAskGps_CancelledTimes(1)
-                        // .notifSwitchToGps_CancelledTimes(1)
                         .notifAskTracking_CancelledTimes(0)
                         .build(),
                 AssertDialogs.builder()
@@ -1387,7 +1361,7 @@ public class TrackGpsClick_NotifAskGps_Test extends InstrTestBase_Functional {
     }
 
     @Test
-    public void n12_appNotVisible_gpsOn_trackingOff_locationUnavailable() {
+    public void appNotVisible_gpsOn_trackingOff_locationUnavailable() {
 
         // Scenario:
         // - tracking is off
@@ -1404,7 +1378,6 @@ public class TrackGpsClick_NotifAskGps_Test extends InstrTestBase_Functional {
                         .gpsOn(true)
                         .trackingOn(false)
                         .locAvailableOtherwise(false)
-                        // // .isOrderUnderWay(false)
                         .build()
         );
         notificationsSpy.showAskGps();
@@ -1426,7 +1399,6 @@ public class TrackGpsClick_NotifAskGps_Test extends InstrTestBase_Functional {
                         .notifAskTracking_ShownTimes(1)
                         // ...........................
                         .notifAskGps_CancelledTimes(1)
-                        // .notifSwitchToGps_CancelledTimes(1)
                         .notifAskTracking_CancelledTimes(0)
                         .build(),
                 AssertDialogs.builder()
@@ -1482,7 +1454,7 @@ public class TrackGpsClick_NotifAskGps_Test extends InstrTestBase_Functional {
      */
     // =============================================================================================
     @Test
-    public void n13_appNotVisible_gpsOff_trackingOn_locationAvailable__when_GoogleGps_on() {
+    public void appNotVisible_gpsOff_trackingOn_locationAvailable__when_GoogleGps_on() {
 
         // Scenario:
         // - locating is now available except for GPS-off
@@ -1498,7 +1470,6 @@ public class TrackGpsClick_NotifAskGps_Test extends InstrTestBase_Functional {
                         .gpsOn(false)
                         .trackingOn(true)
                         .locAvailableOtherwise(true)
-                        // // .isOrderUnderWay(false)
                         .build()
         );
         notificationsSpy.showAskGps();
@@ -1520,7 +1491,6 @@ public class TrackGpsClick_NotifAskGps_Test extends InstrTestBase_Functional {
                         .notifAskTracking_ShownTimes(0)
                         // ...........................
                         .notifAskGps_CancelledTimes(1)
-                        // .notifSwitchToGps_CancelledTimes(1)
                         .notifAskTracking_CancelledTimes(1)
                         .build(),
                 AssertDialogs.builder()
@@ -1571,7 +1541,7 @@ public class TrackGpsClick_NotifAskGps_Test extends InstrTestBase_Functional {
     }
 
     @Test
-    public void n13_appNotVisible_gpsOff_trackingOn_locationAvailable__when_GoogleGps_cancel() {
+    public void appNotVisible_gpsOff_trackingOn_locationAvailable__when_GoogleGps_cancel() {
 
         // UiAutomator never finds GoogleGpsDialog on SDK < 25
         if (skipOnSdkVersionsUpTo(24)) return;
@@ -1590,7 +1560,6 @@ public class TrackGpsClick_NotifAskGps_Test extends InstrTestBase_Functional {
                         .gpsOn(false)
                         .trackingOn(true)
                         .locAvailableOtherwise(true)
-                        // // .isOrderUnderWay(false)
                         .build()
         );
         notificationsSpy.showAskGps();
@@ -1612,7 +1581,6 @@ public class TrackGpsClick_NotifAskGps_Test extends InstrTestBase_Functional {
                         .notifAskTracking_ShownTimes(0)
                         // ...........................
                         .notifAskGps_CancelledTimes(0)
-                        // .notifSwitchToGps_CancelledTimes(1)
                         .notifAskTracking_CancelledTimes(1)
                         .build(),
                 AssertDialogs.builder()
@@ -1666,7 +1634,7 @@ public class TrackGpsClick_NotifAskGps_Test extends InstrTestBase_Functional {
     }
 
     @Test
-    public void n14_appNotVisible_gpsOff_trackingOn_locationUnavailable__when_GoogleGps_On() {
+    public void appNotVisible_gpsOff_trackingOn_locationUnavailable__when_GoogleGps_On() {
 
         // UiAutomator never finds GoogleGpsDialog on SDK < 25
         if (skipOnSdkVersionsUpTo(24)) return;
@@ -1687,7 +1655,6 @@ public class TrackGpsClick_NotifAskGps_Test extends InstrTestBase_Functional {
                         .gpsOn(false)
                         .trackingOn(true)
                         .locAvailableOtherwise(false)
-                        // .isOrderUnderWay(true)
                         .build()
         );
         notificationsSpy.showAskGps();
@@ -1698,6 +1665,7 @@ public class TrackGpsClick_NotifAskGps_Test extends InstrTestBase_Functional {
         // ...........................................................
         clickNotifAskGps();
         clickGoogleGpsOn_TurnGpsOn();
+        uiWaitClickButtonCancel();
         uiWaitAssertAppVisible();
 
 
@@ -1709,7 +1677,6 @@ public class TrackGpsClick_NotifAskGps_Test extends InstrTestBase_Functional {
                         .notifAskTracking_ShownTimes(0)
                         // ...........................
                         .notifAskGps_CancelledTimes(1)
-                        // .notifSwitchToGps_CancelledTimes(1)
                         .notifAskTracking_CancelledTimes(1)
                         .build(),
                 AssertDialogs.builder()
@@ -1719,7 +1686,7 @@ public class TrackGpsClick_NotifAskGps_Test extends InstrTestBase_Functional {
                         .googleGpsOn_isBetterWithGps_ShownTimes(0)
                         .locTrackerStart_ShownTimes(0)
                         .locTrackerStop_ShownTimes(0)
-                        .dialog_AskFixLocatingNonSpecificMsg_ShownTimes(0)
+                        .dialog_AskFixLocatingNonSpecificMsg_ShownTimes(1)
                         .dialog_AskFixLocatingDuringOrder_ShownTimes(0)
                         .dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes(0)
                         .dialog_AskFixLocatingForLater_ShownTimes(0)
@@ -1763,7 +1730,7 @@ public class TrackGpsClick_NotifAskGps_Test extends InstrTestBase_Functional {
     }
 
     @Test
-    public void n14_appNotVisible_gpsOff_trackingOn_locationUnavailable__when_GoogleGps_cancel() {
+    public void appNotVisible_gpsOff_trackingOn_locationUnavailable__when_GoogleGps_cancel() {
 
         // UiAutomator never finds GoogleGpsDialog on SDK < 25
         if (skipOnSdkVersionsUpTo(24)) return;
@@ -1794,6 +1761,7 @@ public class TrackGpsClick_NotifAskGps_Test extends InstrTestBase_Functional {
         // ...........................................................
         clickNotifAskGps();
         clickGoogleGpsOn_Cancel();
+        uiWaitClickButtonCancel();
         uiWaitAssertAppVisible();
 
 
@@ -1814,7 +1782,7 @@ public class TrackGpsClick_NotifAskGps_Test extends InstrTestBase_Functional {
                         .googleGpsOn_isBetterWithGps_ShownTimes(0)
                         .locTrackerStart_ShownTimes(0)
                         .locTrackerStop_ShownTimes(0)
-                        .dialog_AskFixLocatingNonSpecificMsg_ShownTimes(0)
+                        .dialog_AskFixLocatingNonSpecificMsg_ShownTimes(1)
                         .dialog_AskFixLocatingDuringOrder_ShownTimes(0)
                         .dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes(0)
                         .dialog_AskFixLocatingForLater_ShownTimes(0)
@@ -1858,7 +1826,7 @@ public class TrackGpsClick_NotifAskGps_Test extends InstrTestBase_Functional {
     }
 
     @Test
-    public void n15_appNotVisible_gpsOff_trackingOff_locationAvailable__when_GoogleGps_on() {
+    public void appNotVisible_gpsOff_trackingOff_locationAvailable__when_GoogleGps_on() {
 
         // UiAutomator never finds GoogleGpsDialog on SDK < 25
         if (skipOnSdkVersionsUpTo(24)) return;
@@ -1880,7 +1848,6 @@ public class TrackGpsClick_NotifAskGps_Test extends InstrTestBase_Functional {
                         .gpsOn(false)
                         .trackingOn(false)
                         .locAvailableOtherwise(false)
-                        // // .isOrderUnderWay(false)
                         .build()
         );
         notificationsSpy.showAskGps();
@@ -1892,6 +1859,7 @@ public class TrackGpsClick_NotifAskGps_Test extends InstrTestBase_Functional {
         // ...........................................................
         clickNotifAskGps();
         clickGoogleGpsOn_TurnGpsOn();
+        uiWaitClickButtonCancel();
         uiWaitAssertAppVisible();
 
 
@@ -1903,7 +1871,6 @@ public class TrackGpsClick_NotifAskGps_Test extends InstrTestBase_Functional {
                         .notifAskTracking_ShownTimes(1)
                         // ...........................
                         .notifAskGps_CancelledTimes(1)
-                        // .notifSwitchToGps_CancelledTimes(1)
                         .notifAskTracking_CancelledTimes(0)
                         .build(),
                 AssertDialogs.builder()
@@ -1913,7 +1880,7 @@ public class TrackGpsClick_NotifAskGps_Test extends InstrTestBase_Functional {
                         .googleGpsOn_isBetterWithGps_ShownTimes(0)
                         .locTrackerStart_ShownTimes(0)
                         .locTrackerStop_ShownTimes(0)
-                        .dialog_AskFixLocatingNonSpecificMsg_ShownTimes(0)
+                        .dialog_AskFixLocatingNonSpecificMsg_ShownTimes(1)
                         .dialog_AskFixLocatingDuringOrder_ShownTimes(0)
                         .dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes(0)
                         .dialog_AskFixLocatingForLater_ShownTimes(0)
@@ -1957,7 +1924,7 @@ public class TrackGpsClick_NotifAskGps_Test extends InstrTestBase_Functional {
     }
 
     @Test
-    public void n15_appNotVisible_gpsOff_trackingOff_locationAvailable__when_GoogleGps_cancel() {
+    public void appNotVisible_gpsOff_trackingOff_locationAvailable__when_GoogleGps_cancel() {
 
         // UiAutomator never finds GoogleGpsDialog on SDK < 25
         if (skipOnSdkVersionsUpTo(24)) return;
@@ -1979,7 +1946,6 @@ public class TrackGpsClick_NotifAskGps_Test extends InstrTestBase_Functional {
                         .gpsOn(false)
                         .trackingOn(false)
                         .locAvailableOtherwise(false)
-                        // // .isOrderUnderWay(false)
                         .build()
         );
         notificationsSpy.showAskGps();
@@ -1991,6 +1957,7 @@ public class TrackGpsClick_NotifAskGps_Test extends InstrTestBase_Functional {
         // ...........................................................
         clickNotifAskGps();
         clickGoogleGpsOn_Cancel();
+        uiWaitClickButtonCancel();
         uiWaitAssertAppVisible();
 
 
@@ -2002,7 +1969,6 @@ public class TrackGpsClick_NotifAskGps_Test extends InstrTestBase_Functional {
                         .notifAskTracking_ShownTimes(1)
                         // ...........................
                         .notifAskGps_CancelledTimes(0)
-                        // .notifSwitchToGps_CancelledTimes(1)
                         .notifAskTracking_CancelledTimes(0)
                         .build(),
                 AssertDialogs.builder()
@@ -2012,7 +1978,7 @@ public class TrackGpsClick_NotifAskGps_Test extends InstrTestBase_Functional {
                         .googleGpsOn_isBetterWithGps_ShownTimes(0)
                         .locTrackerStart_ShownTimes(0)
                         .locTrackerStop_ShownTimes(0)
-                        .dialog_AskFixLocatingNonSpecificMsg_ShownTimes(0)
+                        .dialog_AskFixLocatingNonSpecificMsg_ShownTimes(1)
                         .dialog_AskFixLocatingDuringOrder_ShownTimes(0)
                         .dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes(0)
                         .dialog_AskFixLocatingForLater_ShownTimes(0)
@@ -2056,7 +2022,7 @@ public class TrackGpsClick_NotifAskGps_Test extends InstrTestBase_Functional {
     }
 
     @Test
-    public void n16_appNotVisible_gpsOff_trackingOff_locationUnavailable__when_GoogleGps_on() {
+    public void appNotVisible_gpsOff_trackingOff_locationUnavailable__when_GoogleGps_on() {
 
         // UiAutomator never finds GoogleGpsDialog on SDK < 25
         if (skipOnSdkVersionsUpTo(24)) return;
@@ -2078,7 +2044,6 @@ public class TrackGpsClick_NotifAskGps_Test extends InstrTestBase_Functional {
                         .gpsOn(false)
                         .trackingOn(false)
                         .locAvailableOtherwise(false)
-                        // // .isOrderUnderWay(false)
                         .build()
         );
         notificationsSpy.showAskGps();
@@ -2090,6 +2055,7 @@ public class TrackGpsClick_NotifAskGps_Test extends InstrTestBase_Functional {
         // ...........................................................
         clickNotifAskGps();
         clickGoogleGpsOn_TurnGpsOn();
+        uiWaitClickButtonCancel();
         uiWaitAssertAppVisible();
 
 
@@ -2101,7 +2067,6 @@ public class TrackGpsClick_NotifAskGps_Test extends InstrTestBase_Functional {
                         .notifAskTracking_ShownTimes(1)
                         // ...........................
                         .notifAskGps_CancelledTimes(1)
-                        // .notifSwitchToGps_CancelledTimes(1)
                         .notifAskTracking_CancelledTimes(0)
                         .build(),
                 AssertDialogs.builder()
@@ -2111,7 +2076,7 @@ public class TrackGpsClick_NotifAskGps_Test extends InstrTestBase_Functional {
                         .googleGpsOn_isBetterWithGps_ShownTimes(0)
                         .locTrackerStart_ShownTimes(0)
                         .locTrackerStop_ShownTimes(0)
-                        .dialog_AskFixLocatingNonSpecificMsg_ShownTimes(0)
+                        .dialog_AskFixLocatingNonSpecificMsg_ShownTimes(1)
                         .dialog_AskFixLocatingDuringOrder_ShownTimes(0)
                         .dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes(0)
                         .dialog_AskFixLocatingForLater_ShownTimes(0)
@@ -2155,7 +2120,7 @@ public class TrackGpsClick_NotifAskGps_Test extends InstrTestBase_Functional {
     }
 
     @Test
-    public void n16_appNotVisible_gpsOff_trackingOff_locationUnavailable__when_GoogleGps_cancel() {
+    public void appNotVisible_gpsOff_trackingOff_locationUnavailable__when_GoogleGps_cancel() {
 
         // UiAutomator never finds GoogleGpsDialog on SDK < 25
         if (skipOnSdkVersionsUpTo(24)) return;
@@ -2177,7 +2142,6 @@ public class TrackGpsClick_NotifAskGps_Test extends InstrTestBase_Functional {
                         .gpsOn(false)
                         .trackingOn(false)
                         .locAvailableOtherwise(false)
-                        // // .isOrderUnderWay(false)
                         .build()
         );
         notificationsSpy.showAskGps();
@@ -2189,6 +2153,7 @@ public class TrackGpsClick_NotifAskGps_Test extends InstrTestBase_Functional {
         // ...........................................................
         clickNotifAskGps();
         clickGoogleGpsOn_Cancel();
+        uiWaitClickButtonCancel();
         uiWaitAssertAppVisible();
 
 
@@ -2200,7 +2165,6 @@ public class TrackGpsClick_NotifAskGps_Test extends InstrTestBase_Functional {
                         .notifAskTracking_ShownTimes(1)
                         // ...........................
                         .notifAskGps_CancelledTimes(0)
-                        // .notifSwitchToGps_CancelledTimes(1)
                         .notifAskTracking_CancelledTimes(0)
                         .build(),
                 AssertDialogs.builder()
@@ -2210,7 +2174,7 @@ public class TrackGpsClick_NotifAskGps_Test extends InstrTestBase_Functional {
                         .googleGpsOn_isBetterWithGps_ShownTimes(0)
                         .locTrackerStart_ShownTimes(0)
                         .locTrackerStop_ShownTimes(0)
-                        .dialog_AskFixLocatingNonSpecificMsg_ShownTimes(0)
+                        .dialog_AskFixLocatingNonSpecificMsg_ShownTimes(1)
                         .dialog_AskFixLocatingDuringOrder_ShownTimes(0)
                         .dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes(0)
                         .dialog_AskFixLocatingForLater_ShownTimes(0)

@@ -94,6 +94,7 @@ public class InstrTestLocTracker extends LocTracker {
     }
 
     @Override
+    @NotNull
     public LoopTask getTask(@NotNull IELoopTask id) {
         return super.getTask(id);
     }

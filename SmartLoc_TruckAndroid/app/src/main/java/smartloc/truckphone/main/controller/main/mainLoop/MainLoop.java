@@ -20,13 +20,11 @@ import smartloc.truckphone.main.controller.main.AppState;
 import smartloc.truckphone.main.model.MainStorage;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.Sender;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerPositionedWaitingRoom;
-import smartloc.truckphone.test_helpers.waiting_counters.WaitingLock;
 
 import static smartloc.truckphone.main.controller.main.mainLoop.EMainTask.MAINLOOP_RELEASE_LOCATION_PACKETS_ON_TIMEOUT;
 import static smartloc.truckphone.main.controller.main.mainLoop.EMainTask.MAINLOOP_RELEASE_PACKETS_ON_RESTORED_LOCATION;
 import static smartloc.truckphone.main.controller.main.mainLoop.EMainTask.MAINLOOP_REMINDERS;
 import static smartloc.truckphone.main.controller.main.mainLoop.EMainTask.MAINLOOP_SLOW_DOWN_TRACKING;
-import static smartloc.truckphone.test_helpers.waiting_counters.EWaiter.MainLoop_CHECK_REQUIREMENTS;
 
 
 @Singleton
@@ -158,14 +156,6 @@ public class MainLoop extends TaskRunner<Void> {
                 null,
                 this::checkTracking);
 
-        // Will start tracking soon after problems that stopped it have been fixed
-        addPermanentTask(
-                EMainTask.MAINLOOP_TRY_START_STOP_TRACKING,
-                config.INTERVAL_TRY_START_TRACKING,
-                null,
-                null,
-                this::tryStartStopTracking);
-
         // Will restore tracking ON when timeout for tracking off expired (the user cannot turn
         // tracking off forever - they are forced to set time of tracking restoration; if they
         // want to keep tracking off they must repeat setting the time; the app does not allow
@@ -179,6 +169,14 @@ public class MainLoop extends TaskRunner<Void> {
                 null,
                 this::tryAutoStartTracking,
                 false);
+
+        // Will start tracking soon after problems that stopped it have been fixed
+        addPermanentTask(
+                EMainTask.MAINLOOP_TRY_START_STOP_TRACKING,
+                config.INTERVAL_TRY_START_TRACKING,
+                null,
+                null,
+                this::tryStartStopTracking);
 
         // Prevents tracking from running fast forever. Any code that speeds-up tracking and fails
         // to slow it down is here supported with auto-slow-down after timeout.
@@ -290,6 +288,13 @@ public class MainLoop extends TaskRunner<Void> {
                 null,
                 null,
                 this::deleteOldMsgs);
+
+        addPermanentTask(
+                EMainTask.MAINLOOP_UPDATE_UI,
+                config.INTERVAL_CHECK_REQUIREMENTS_NORMAL,
+                null,
+                null,
+                this::updateUi);
     }
 
     public void setSlowDownTrackingTimeout(long timeout) {
@@ -312,24 +317,19 @@ public class MainLoop extends TaskRunner<Void> {
      */
     // ...........................................................................
     protected void checkRequirements() {
-        // TODO 1: - tidy up the mess with requirements categories - what where should be checked
-        reqsProblems = appState.checkForReminders();
 
+        // TODO 1: - tidy up the mess with requirements categories - what where should be checked
         // TODO 9: if reqsProblems prevent the rest of tasks from running - stop running remaining tasks here
         serverProblems = appState.checkForServer();
         trackProblems = appState.checkForLocatingNow();
+        reqsProblems = appState.checkForReminders();
 
         reminderProblems.clear();
         reminderProblems.addAllElementsUnique(reqsProblems);
         boolean runOnStart = info.shouldRunRemindersOnStart(reminderProblems);
         remindersToggle(runOnStart);
 
-        // TODO 1: make sure that if tracking is on but gps off - EProblem switch-to-gps is used
-        // If tracking has problems they will trigger Reminders. There the user will be
-        // reminded about them and get buttons to fix them
-        info.trackingAskUpdateStatusNoDialog(trackProblems);
-
-        WaitingLock.unlock(TAG, "checkRequirements_DONE", MainLoop_CHECK_REQUIREMENTS);
+//        WaitingLock.unlock(TAG, "checkRequirements_DONE", MainLoop_CHECK_REQUIREMENTS);
 
         // TODO 1:
         //  przestawić rodo na koniec sprawdzania - żeby można było wysłac na serwer odmowę rodo
@@ -396,7 +396,7 @@ public class MainLoop extends TaskRunner<Void> {
     protected void slowDownCheckReqs() {
         // reqsProblems ...
         // TODO 9: only check problems still not checked in checkRequirements
-// serverProblems = ...
+        // serverProblems = ...
         // TODO 1: implement method or restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "slowDownCheckReqs", TAG);
     }
 
@@ -431,8 +431,24 @@ public class MainLoop extends TaskRunner<Void> {
         //  got scrapped and no location info was sent back to the server).
 
         // TODO 9: only check problems still not checked in checkRequirements, checkServer
-// trackProblems = ...
+        // trackProblems = ...
         // TODO 1: implement method or restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "checkTracking", TAG);
+    }
+
+    /**
+     *
+     */
+    protected void tryAutoStartTracking() {
+        locActivator.autoStartTracking(trackProblems);
+
+        // TODO 0: design and code
+        //  - separate from button ServerStatus (app can work and gather data in the absence of server conn)
+        //  - new button AppStatus
+        //  - GREEN if no problems, RED if app has problems, YELLOW if the only problem is GPS off
+        //  - the user clicks and gets Reminders dialog to see and fix all app's problems
+        //  - Reminders remember the time and will not show in another hour
+        //  - (this will allow also to see and fix tracking problems)
+        //  - (this will make it possible to see Reminders anytime, not waiting another hour for them to show)
     }
 
     // 1. trackProblems MUST be checked just prior to running this task - it is done by task MAINLOOP_CHECK_TRACKING
@@ -453,19 +469,6 @@ public class MainLoop extends TaskRunner<Void> {
         // will have unregistered it with LocationManager.
         //
         locActivator.tryStartStopLocTracker(trackProblems);
-    }
-
-    protected void tryAutoStartTracking() {
-        locActivator.autoStartTracking(trackProblems);
-
-        // TODO 0: design and code
-        //  - separate from button ServerStatus (app can work and gather data in the absence of server conn)
-        //  - new button AppStatus
-        //  - GREEN if no problems, RED if app has problems, YELLOW if the only problem is GPS off
-        //  - the user clicks and gets Reminders dialog to see and fix all app's problems
-        //  - Reminders remember the time and will not show in another hour
-        //  - (this will allow also to see and fix tracking problems)
-        //  - (this will make it possible to see Reminders anytime, not waiting another hour for them to show)
     }
 
     protected void slowDownTracking() {
@@ -570,5 +573,12 @@ public class MainLoop extends TaskRunner<Void> {
 
     protected void deleteOldMsgs() {
         // TODO 1: implement method or restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "deleteOldMsgs", TAG);
+    }
+
+    protected void updateUi() {
+        // TU PRZERWAŁEM - tests will fail now - this is new, update UI separated from checkRequirements
+        // If tracking has problems they will trigger Reminders. There the user will be
+        // reminded about them and get buttons to fix them
+        info.trackingAskUpdateStatusNoDialog(trackProblems);
     }
 }

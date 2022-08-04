@@ -1122,4 +1122,8 @@ public class InstrTestBase {
         viewWithId(R.id.dialog_tracking_spinner_hours).perform(setNumberPickerValue(hoursExpect));
         viewWithId(R.id.dialog_tracking_spinner_minutes).perform(setNumberPickerValue(minutesExpect));
     }
+
+    protected void uiWaitClickButtonCancel() {
+        uiWaitClick_textIdContains(R.string.dialog_button_cancel);
+    }
 }

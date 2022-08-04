@@ -93,7 +93,7 @@ public class WaitingLock {
 
     public static boolean isIdle(EWaiter waiter) {
         if (!active)
-            throw MException.get(EWaitingException.WAITING_LOCK_NOT_ACTIVATED, TAG);
+            throw MException.get(EWaitingException.WAITING_LOCK_NOT_ACTIVATED, TAG + ": " + waiter.name());
 
         LockCounter waitingLock = instance.getWaitingCounter(waiter);
 

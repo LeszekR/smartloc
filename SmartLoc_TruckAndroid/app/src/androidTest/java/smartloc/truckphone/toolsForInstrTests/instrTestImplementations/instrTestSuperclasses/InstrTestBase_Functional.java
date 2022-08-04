@@ -280,10 +280,6 @@ public class InstrTestBase_Functional extends InstrTestBase {
         uiWaitClick_textIdContains(R.string.dialog_tracking_stop_button_dont_stop);
     }
 
-    protected void uiWaitClickButtonCancel() {
-        uiWaitClick_textIdContains(R.string.dialog_button_cancel);
-    }
-
 
     /**
      * THEN UI - UI elements changes assertions

@@ -24,10 +24,12 @@ import smartloc.truckphone.main.model.MainStorage;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.Sender;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerPositionedWaitingRoom;
 import smartloc.truckphone.testTools.MyLog;
+import smartloc.truckphone.test_helpers.waiting_counters.WaitingLock;
 
 import static org.mockito.Mockito.doNothing;
 import static org.mockito.Mockito.reset;
 import static smartloc.truckphone.main.controller.main.mainLoop.EMainTask.MAINLOOP_REMINDERS;
+import static smartloc.truckphone.test_helpers.waiting_counters.EWaiter.MainLoop_RUNALLTASKS;
 
 public class UnitTestMainLoop extends MainLoop {
 
@@ -47,6 +49,7 @@ public class UnitTestMainLoop extends MainLoop {
         super(config, utilsTime, appState, mainStorage, mainLoopEngine, locTracker, locActivator, info, reminders, waitingRoom, sender, util);
     }
 
+    @NotNull
     public LoopTask getTask(@NotNull IELoopTask id) {
         return super.getTask(id);
     }
@@ -54,6 +57,12 @@ public class UnitTestMainLoop extends MainLoop {
     @Override
     protected Class<Void> getParameterClass() {
         return Void.class;
+    }
+
+    @Override
+    public void runAllTasks() {
+        super.runAllTasks();
+        WaitingLock.unlock(TAG, "MainLoop.runAllTasks()", MainLoop_RUNALLTASKS);
     }
 
     /**
@@ -152,6 +161,11 @@ public class UnitTestMainLoop extends MainLoop {
         // ...........................................................................
         if (!tasksArr.contains(EMainTask.MAINLOOP_DELETE_OLD_MSGS))
             doNothing().when(this).deleteOldMsgs();
+
+        // UPDATE UI
+        // ...........................................................................
+        if (!tasksArr.contains(EMainTask.MAINLOOP_UPDATE_UI))
+            doNothing().when(this).updateUi();
     }
 
     @Override
@@ -265,5 +279,12 @@ public class UnitTestMainLoop extends MainLoop {
     @Override
     public void deleteOldMsgs() {
         MyLog.d(TAG, "\t==> deleteOldMsgs()");
+    }
+
+    // UPDATE UI
+    // ...........................................................................
+    @Override
+    public void updateUi() {
+        MyLog.d(TAG, "\t==> updateUi()");
     }
 }

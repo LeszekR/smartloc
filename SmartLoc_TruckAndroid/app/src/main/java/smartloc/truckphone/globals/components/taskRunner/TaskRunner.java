@@ -335,7 +335,7 @@ public abstract class TaskRunner<T> {
      * <br>Example of such implementation: {@link MainLoop}.
      * <br><br>Will throw when used with implementations requiring non-null input.
      */
-    public final synchronized void runAllTasks() {
+    public /*final*/ synchronized void runAllTasks() {
         if (!isVoidInputType)
             throw MException.get(EProdException.NULL_INPUT_FOR_NONNULL_TASK_RUNNER, TAG);
         runAllTasks(null);
@@ -856,6 +856,7 @@ public abstract class TaskRunner<T> {
             task.readParams();
     }
 
+    @NotNull
     protected LoopTask getTask(@NotNull IELoopTask id) {
         for (LoopTask task : tasks)
             if (task.id.equals(id))

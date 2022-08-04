@@ -3,7 +3,7 @@ package smartloc.truckphone.test_helpers.waiting_counters;
 public enum EWaiter {
 
     GoogleGps_CLICKED(false),
-    MainLoop_CHECK_REQUIREMENTS(false),
+//    MainLoop_CHECK_REQUIREMENTS(false),
     Activity_RESUME(false),
     Activity_DESTROY(false),
     MainServiceLoc_START(false),
@@ -13,6 +13,7 @@ public enum EWaiter {
     MainServiceLoc_DESTROY(false),
     RestartBroadcast_SENT(false),
     UiTracking_UPDATED(true),
+    MainLoop_RUNALLTASKS(true),
 
     // optional - called NOT in tests but in production code - to react to Android actions
     // that are out of our control.

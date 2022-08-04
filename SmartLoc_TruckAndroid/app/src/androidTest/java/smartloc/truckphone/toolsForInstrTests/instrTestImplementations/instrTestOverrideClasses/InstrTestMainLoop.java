@@ -48,6 +48,7 @@ public class InstrTestMainLoop extends MainLoop {
                 info, reminders, waitingRoom, sender, util);
     }
 
+    @NotNull
     public LoopTask getTask(@NotNull IELoopTask id) {
         return super.getTask(id);
     }
@@ -153,6 +154,11 @@ public class InstrTestMainLoop extends MainLoop {
         // ...........................................................................
         if (!tasksArr.contains(EMainTask.MAINLOOP_DELETE_OLD_MSGS))
             doNothing().when(this).deleteOldMsgs();
+
+        // UPDATE UI
+        // ...........................................................................
+        if (!tasksArr.contains(EMainTask.MAINLOOP_UPDATE_UI))
+            doNothing().when(this).updateUi();
     }
 
     @Override
@@ -266,6 +272,13 @@ public class InstrTestMainLoop extends MainLoop {
     @Override
     public void deleteOldMsgs() {
         MyLog.d(TAG, "\t==> deleteOldMsgs()");
+    }
+
+    // UPDATE UI
+    // ...........................................................................
+    @Override
+    public void updateUi() {
+        MyLog.d(TAG, "\t==> updateUi()");
     }
 }
 

@@ -18,6 +18,7 @@ import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EPro
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.MESSAGE_NEW;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.ORDER_NEW;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.TRACKING_OFF;
+import static smartloc.truckphone.main.controller.main.mainLoop.EMainTask.MAINLOOP_REMINDERS;
 import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.makeProblemArr;
 
 public class NotificationsTest extends InstrTestBase {
@@ -104,6 +105,7 @@ public class NotificationsTest extends InstrTestBase {
     }
 
     @RequiresApi(25)  // for unknown reason UiAutomator never finds text "THANKS" in GoogleGpsDialog on SDK 23,24
+    @Test
     public void showAskTracking() {
         // prevent showing GoogleGpsDialog
         assertTrue(appStateSpy.isGpsOn());
@@ -166,6 +168,7 @@ public class NotificationsTest extends InstrTestBase {
         // UiAutomator never finds GoogleGpsDialog on SDK < 25
         if (skipOnSdkVersionsUpTo(24)) return;
 
+        mainLoopSpy.doNothingExceptInTasks(MAINLOOP_REMINDERS);
         appStateSpy.makeProblem(TRACKING_OFF);
 
         notifications.showAskTracking();
@@ -178,12 +181,14 @@ public class NotificationsTest extends InstrTestBase {
 
         realToggleGps(false);
         uiCheckTapNotifAndDialog(GPS_OFF.notifTitle, getGoogleGpsCancelText(), true);
+        uiWaitClickButtonCancel();
 
         realToggleGps(true);
-        appStateSpy.makeProblem(TRACKING_OFF);
+//        appStateSpy.makeProblem(TRACKING_OFF);
         uiCheckTapNotifAndDialog(TRACKING_OFF.notifTitle, stringRes(R.string.dialog_button_cancel), true);
 
         uiCheckTapNotifAndDialog(R.string.notif_reminders_title, stringRes(R.string.dialog_button_cancel), true);
+
         uiCheckTapNotifAndDialog(MESSAGE_NEW.notifTxt, stringRes(R.string.activity_messages_title), false);
     }
 
