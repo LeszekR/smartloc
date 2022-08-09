@@ -143,7 +143,6 @@ public class Notifications {
         );
     }
 
-    @RequiresApi(api = Build.VERSION_CODES.M)
     private void makeAndShowNotification(@NotNull String channelId,
                                          int priority,
                                          int notifId,

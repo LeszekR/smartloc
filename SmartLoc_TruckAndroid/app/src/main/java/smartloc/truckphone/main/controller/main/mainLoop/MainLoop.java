@@ -16,6 +16,7 @@ import smartloc.truckphone.globals.utils.Util;
 import smartloc.truckphone.globals.utils.UtilsTime;
 import smartloc.truckphone.info.infoForPhoneUser.controller.Info;
 import smartloc.truckphone.info.infoForPhoneUser.controller.Reminders;
+import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.truckphone.main.controller.main.AppState;
 import smartloc.truckphone.main.model.MainStorage;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.Sender;
@@ -43,6 +44,16 @@ public class MainLoop extends TaskRunner<Void> {
     private ProblemArr reqsProblems = null;
     private ProblemArr serverProblems = null;
     private ProblemArr trackProblems = null;
+
+
+    // TODO 0: design and code
+    //  - separate from button ServerStatus (app can work and gather data in the absence of server conn)
+    //  - new button AppStatus
+    //  - GREEN if no problems, RED if app has problems, YELLOW if the only problem is GPS off
+    //  - the user clicks and gets Reminders dialog to see and fix all app's problems
+    //  - Reminders remember the time and will not show in another hour
+    //  - (this will allow also to see and fix tracking problems)
+    //  - (this will make it possible to see Reminders anytime, not waiting another hour for them to show)
 
 
     public MainLoop(
@@ -271,15 +282,6 @@ public class MainLoop extends TaskRunner<Void> {
                 this::reminders,
                 false);
 
-//        addRepsUnlimitedTask(
-//                MAINLOOP_REMINDERS_NOTIFICATION,
-//                config.INTERVAL_CHECK_REQUIREMENTS_NORMAL,
-//                null,
-//                null,
-//                this::remindersNotification,
-//                false);
-
-
         // DELETE OLD PACKETS
         // ...........................................................................
         addPermanentTask(
@@ -311,13 +313,11 @@ public class MainLoop extends TaskRunner<Void> {
 
     /** CALLBACKS */
     // ==============================================================================================
-
     /**
      * REQUIREMENTS
      */
     // ...........................................................................
     protected void checkRequirements() {
-
         // TODO 1: - tidy up the mess with requirements categories - what where should be checked
         // TODO 9: if reqsProblems prevent the rest of tasks from running - stop running remaining tasks here
         serverProblems = appState.checkForServer();
@@ -357,36 +357,23 @@ public class MainLoop extends TaskRunner<Void> {
 
         if (util.isArrayEmpty(reminderProblems)) {
             getTask(MAINLOOP_REMINDERS).setActive(false);
-//            info.cancelNotifDialogReminders();
 
         } else {
+            // MainLoop.setSuccessDependantTask() (TaskRunner impl. method) will keep EMainTask.REMINDER
+            // interval short until Reminders dialog is shown successfully - at which moment MainLoop
+            // will restore EMainTask.REMINDER.interval to its LoopTask.successInterval
+            enableTaskRepsUnlimited(MAINLOOP_REMINDERS, false, false);
+
             // "runOnStart=true" achieves this: each new reminders makes reminders window appear
             // immediately even if has been shown less than reminders-interval before in MainLoop;
+            // it makes the following MAINLOOP_REMINDERS task show the dialog
             //
             // "runOnStart=false" will prevent reminders to show immediately if the problems have
             // not changed and reminders-task is enabled already - in which case reminders will be
             // shown at its next interval.
-            //
-            // MainLoop.setSuccessDependantTask() (TaskRunner impl. method) will keep EMainTask.REMINDER
-            // interval short until Reminders dialog is shown successfully - at which moment MainLoop
-            // will restore EMainTask.REMINDER.interval to its LoopTask.successInterval
-
-            // Here reminders dialog will be shown (if runOnStart=true then immediately)
-            enableTaskRepsUnlimited(MAINLOOP_REMINDERS, runOnStart, runOnStart);
-//            info.showNotifReminders();
+            if (runOnStart)
+                getTask(MAINLOOP_REMINDERS).setTimeNextRun(0);
         }
-    }
-
-    public void remindersSetProblemsAndToggle(@Nullable ProblemArr problems) {
-        reminderProblems.clear();
-        reminderProblems.addAllElementsUnique(problems);
-
-        remindersToggle(true);
-
-        if (util.isArrayEmpty(reminderProblems))
-            info.cancelNotifDialogReminders();
-        else
-            info.showNotifReminders();
     }
 
     public void slowDownReminders() {
@@ -435,24 +422,15 @@ public class MainLoop extends TaskRunner<Void> {
         // TODO 1: implement method or restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "checkTracking", TAG);
     }
 
-    /**
-     *
-     */
     protected void tryAutoStartTracking() {
         locActivator.autoStartTracking(trackProblems);
 
-        // TODO 0: design and code
-        //  - separate from button ServerStatus (app can work and gather data in the absence of server conn)
-        //  - new button AppStatus
-        //  - GREEN if no problems, RED if app has problems, YELLOW if the only problem is GPS off
-        //  - the user clicks and gets Reminders dialog to see and fix all app's problems
-        //  - Reminders remember the time and will not show in another hour
-        //  - (this will allow also to see and fix tracking problems)
-        //  - (this will make it possible to see Reminders anytime, not waiting another hour for them to show)
+        if (appState.isTrackingOn()) {
+            trackProblems.remove(EProblem.TRACKING_OFF);
+            reqsProblems.remove(EProblem.TRACKING_OFF);
+        }
     }
 
-    // 1. trackProblems MUST be checked just prior to running this task - it is done by task MAINLOOP_CHECK_TRACKING
-    // 2. LocTracker will not start if current problems make it impossible
     protected void tryStartStopTracking() {
         // 1. We start LocTracker here if anything other than tracking off prevented it from running
         //   and now the problems have just been fixed.
@@ -468,6 +446,7 @@ public class MainLoop extends TaskRunner<Void> {
         // LocTrackerEngine will think it is running, while incorrectly since the OS (possibly)
         // will have unregistered it with LocationManager.
         //
+        // If LocTracker is running it will NOT be restarted, it will just keep running
         locActivator.tryStartStopLocTracker(trackProblems);
     }
 
@@ -551,34 +530,29 @@ public class MainLoop extends TaskRunner<Void> {
      */
     // ...........................................................................
     protected void reminders() {
-        // reminderProblems have just been checked in checkRequirements - we just pass the
-        // ProblemArr here to save resources and not repeat the check
-
         if (reminderProblems.size() == 0)
-            getTask(MAINLOOP_REMINDERS).setActive(false);
+            info.cancelNotifDialogReminders();
         else
-            info.scheduleShowReminders(reminderProblems, false);
+            info.showNotifDialogReminders(reminderProblems, false);
     }
-
-//    protected void remindersNotification() {
-//        // reminderProblems have just been checked in checkRequirements - we just read the
-//        // ProblemArr here to save resources and not repeat the check
-//
-//        if (reminderProblems.size() == 0)
-//            info.cancelNotifDialogReminders();
-//        else
-//            info.showNotifReminders();
-//    }
-
 
     protected void deleteOldMsgs() {
         // TODO 1: implement method or restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "deleteOldMsgs", TAG);
     }
 
     protected void updateUi() {
-        // TU PRZERWAŁEM - tests will fail now - this is new, update UI separated from checkRequirements
-        // If tracking has problems they will trigger Reminders. There the user will be
-        // reminded about them and get buttons to fix them
         info.trackingAskUpdateStatusNoDialog(trackProblems);
+    }
+
+
+    /**
+     * This method is only called from notification via Reminders
+     */
+    // ==============================================================================================
+    public void remindersSetProblemsAndToggle(@Nullable ProblemArr problems) {
+        reminderProblems.clear();
+        if (problems != null) reminderProblems.addAll(problems);
+        remindersToggle(true);
+        reminders();
     }
 }

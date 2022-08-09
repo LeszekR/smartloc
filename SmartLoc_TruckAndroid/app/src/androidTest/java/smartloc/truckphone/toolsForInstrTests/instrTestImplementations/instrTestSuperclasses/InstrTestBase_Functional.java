@@ -52,13 +52,13 @@ public class InstrTestBase_Functional extends InstrTestBase {
     // - app visible / notVisible
 
     // METHOD_WHEN - Actions
+    // - Notifications turn GPS on
     // - click button "Tracking" -> enable now
     // - click button "Tracking" -> enable later
     // - click button "Tracking" -> disable and start later
     // - MainLoop tracking-auto-activation
     // - Reminders / DialogFragProblems_EnableTracking fix tracking off
     // - Notifications turn tracking on
-    // - Notifications turn GPS on
 
     // METHOD_THEN_UI - UI elements influenced
     // - notification show-cancel
@@ -294,10 +294,12 @@ public class InstrTestBase_Functional extends InstrTestBase {
 
         // NOTIFICATIONS
         verify(notificationsSpy, times(assertNotifications.notifAskGps_ShownTimes)).showAskGps();
-        verify(notificationsSpy, times(assertNotifications.notifAskGps_CancelledTimes)).cancelAskGps();
-
         verify(notificationsSpy, times(assertNotifications.notifAskTracking_ShownTimes)).showAskTracking();
+        verify(notificationsSpy, times(assertNotifications.notifAskReminders_ShownTimes)).showAskReminders();
+
+        verify(notificationsSpy, times(assertNotifications.notifAskGps_CancelledTimes)).cancelAskGps();
         verify(notificationsSpy, times(assertNotifications.notifAskTracking_CancelledTimes)).cancelAskTracking();
+        verify(notificationsSpy, times(assertNotifications.notifAskReminders_CancelledTimes)).cancelAskReminders();
 
 
         // DIALOGS
@@ -340,16 +342,16 @@ public class InstrTestBase_Functional extends InstrTestBase {
         @Builder.Default final Integer notifAskGps_CancelledTimes = null;
         @Builder.Default final Integer notifAskTracking_ShownTimes = null;
         @Builder.Default final Integer notifAskTracking_CancelledTimes = null;
-//        @Builder.Default final Integer notifSwitchToGps_ShownTimes = null;
-//        @Builder.Default final Integer notifSwitchToGps_CancelledTimes = null;
+        @Builder.Default final Integer notifAskReminders_ShownTimes = null;
+        @Builder.Default final Integer notifAskReminders_CancelledTimes = null;
 
         public void verifyMe() {
             assert notifAskGps_ShownTimes != null;
             assert notifAskGps_CancelledTimes != null;
             assert notifAskTracking_ShownTimes != null;
             assert notifAskTracking_CancelledTimes != null;
-//            assert notifSwitchToGps_ShownTimes != null;
-//            assert notifSwitchToGps_CancelledTimes != null;
+            assert notifAskReminders_ShownTimes != null;
+            assert notifAskReminders_CancelledTimes != null;
         }
     }
 

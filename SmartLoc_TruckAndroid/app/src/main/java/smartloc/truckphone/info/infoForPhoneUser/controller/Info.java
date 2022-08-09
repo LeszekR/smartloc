@@ -367,6 +367,7 @@ public class Info {
         else
             notifications.showAskTracking();
 
+
         // GPS notification
         // ...........................................................
         if (appState.isGpsOn())
@@ -374,14 +375,8 @@ public class Info {
         else
             notifications.showAskGps();
 
-        // REMINDERS notification and dialog
-        // ...........................................................
-        if (appState.checkForReminders() == null)
-            cancelNotifDialogReminders();
-        else
-            showNotifReminders();
 
-        // BUTTON TRACKING AND DIALOG_LOC_TRACKER_START
+        // BUTTON TRACKING AND DIALOGS
         // ...........................................................
         if (appState.isAppVisible()) {
             updateButtonTracking(problems);
@@ -636,10 +631,6 @@ public class Info {
         return reminders.shouldRunOnStart(reminderProblems);
     }
 
-    public void scheduleShowReminders(ProblemArr reminderProblems, boolean showImmediately) {
-        reminders.showReminders(reminderProblems, showImmediately);
-    }
-
     /**
      * Must ONLY to be called in {@link ActvMain} by notification created in {@link Notifications#showAskReminders()}.
      * <br><br>
@@ -651,13 +642,17 @@ public class Info {
         reminders.checkShowReminders();
     }
 
+    public void showNotifDialogReminders(ProblemArr reminderProblems, boolean showImmediately) {
+        reminders.showReminders(reminderProblems, showImmediately);
+        notifications.showAskReminders();
+    }
+
     public void cancelNotifDialogReminders() {
         dialogs.dropDialog(Reminders.makeBrotherRemindersName());
         notifications.cancelAskReminders();
     }
 
     public void showNotifReminders() {
-        notifications.showAskReminders();
     }
 
     public void askDoExit() {

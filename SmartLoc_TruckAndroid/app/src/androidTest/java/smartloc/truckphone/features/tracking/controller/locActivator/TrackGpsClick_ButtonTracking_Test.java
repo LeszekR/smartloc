@@ -37,9 +37,11 @@ public class TrackGpsClick_ButtonTracking_Test extends InstrTestBase_Functional 
                 AssertNotifications.builder()
                         .notifAskGps_ShownTimes(0)
                         .notifAskTracking_ShownTimes(1)
+                        .notifAskReminders_ShownTimes(0)
                         // ...........................
                         .notifAskGps_CancelledTimes(1)
                         .notifAskTracking_CancelledTimes(0)
+                        .notifAskReminders_CancelledTimes(0)
                         .build(),
                 AssertDialogs.builder()
                         .googleGpsOn_fromNotification_or_ServerCommand_ShownTimes(0)
@@ -114,9 +116,11 @@ public class TrackGpsClick_ButtonTracking_Test extends InstrTestBase_Functional 
                 AssertNotifications.builder()
                         .notifAskGps_ShownTimes(0)
                         .notifAskTracking_ShownTimes(0)
+                        .notifAskReminders_ShownTimes(0)
                         // ...........................
                         .notifAskGps_CancelledTimes(0)
                         .notifAskTracking_CancelledTimes(0)
+                        .notifAskReminders_CancelledTimes(0)
                         .build(),
                 AssertDialogs.builder()
                         .googleGpsOn_fromNotification_or_ServerCommand_ShownTimes(0)
@@ -196,9 +200,11 @@ public class TrackGpsClick_ButtonTracking_Test extends InstrTestBase_Functional 
                 AssertNotifications.builder()
                         .notifAskGps_ShownTimes(0)
                         .notifAskTracking_ShownTimes(1)
+                        .notifAskReminders_ShownTimes(0)
                         // ...........................
                         .notifAskGps_CancelledTimes(1)
                         .notifAskTracking_CancelledTimes(0)
+                        .notifAskReminders_CancelledTimes(0)
                         .build(),
                 AssertDialogs.builder()
                         .googleGpsOn_fromNotification_or_ServerCommand_ShownTimes(0)
@@ -279,10 +285,12 @@ public class TrackGpsClick_ButtonTracking_Test extends InstrTestBase_Functional 
                 AssertNotifications.builder()
                         .notifAskGps_ShownTimes(0)
                         .notifAskTracking_ShownTimes(0)
+                        .notifAskReminders_ShownTimes(0)
                         // ...........................
                         .notifAskGps_CancelledTimes(1)
                         // .notifSwitchToGps_CancelledTimes(1)
                         .notifAskTracking_CancelledTimes(1)
+                        .notifAskReminders_CancelledTimes(0)
                         .build(),
                 AssertDialogs.builder()
                         .googleGpsOn_fromNotification_or_ServerCommand_ShownTimes(0)
@@ -358,9 +366,11 @@ public class TrackGpsClick_ButtonTracking_Test extends InstrTestBase_Functional 
                 AssertNotifications.builder()
                         .notifAskGps_ShownTimes(0)
                         .notifAskTracking_ShownTimes(0)
+                        .notifAskReminders_ShownTimes(0)
                         // ...........................
                         .notifAskGps_CancelledTimes(0)
                         .notifAskTracking_CancelledTimes(0)
+                        .notifAskReminders_CancelledTimes(0)
                         .build(),
                 AssertDialogs.builder()
                         .googleGpsOn_fromNotification_or_ServerCommand_ShownTimes(0)
@@ -435,9 +445,11 @@ public class TrackGpsClick_ButtonTracking_Test extends InstrTestBase_Functional 
                 AssertNotifications.builder()
                         .notifAskGps_ShownTimes(0)
                         .notifAskTracking_ShownTimes(0)
+                        .notifAskReminders_ShownTimes(0)
                         // ...........................
                         .notifAskGps_CancelledTimes(1)
                         .notifAskTracking_CancelledTimes(1)
+                        .notifAskReminders_CancelledTimes(0)
                         .build(),
                 AssertDialogs.builder()
                         .googleGpsOn_fromNotification_or_ServerCommand_ShownTimes(0)
@@ -513,9 +525,11 @@ public class TrackGpsClick_ButtonTracking_Test extends InstrTestBase_Functional 
                 AssertNotifications.builder()
                         .notifAskGps_ShownTimes(0)
                         .notifAskTracking_ShownTimes(0)
+                        .notifAskReminders_ShownTimes(0)
                         // ...........................
                         .notifAskGps_CancelledTimes(0)
                         .notifAskTracking_CancelledTimes(0)
+                        .notifAskReminders_CancelledTimes(0)
                         .build(),
                 AssertDialogs.builder()
                         .googleGpsOn_fromNotification_or_ServerCommand_ShownTimes(0)
@@ -591,9 +605,11 @@ public class TrackGpsClick_ButtonTracking_Test extends InstrTestBase_Functional 
                 AssertNotifications.builder()
                         .notifAskGps_ShownTimes(0)
                         .notifAskTracking_ShownTimes(0)
+                        .notifAskReminders_ShownTimes(0)
                         // ...........................
                         .notifAskGps_CancelledTimes(1)
                         .notifAskTracking_CancelledTimes(1)
+                        .notifAskReminders_CancelledTimes(0)
                         .build(),
                 AssertDialogs.builder()
                         .googleGpsOn_fromNotification_or_ServerCommand_ShownTimes(0)
@@ -669,10 +685,12 @@ public class TrackGpsClick_ButtonTracking_Test extends InstrTestBase_Functional 
                 AssertNotifications.builder()
                         .notifAskGps_ShownTimes(0)
                         .notifAskTracking_ShownTimes(1)
+                        .notifAskReminders_ShownTimes(0)
                         // ...........................
                         .notifAskGps_CancelledTimes(1)
                         // .notifSwitchToGps_CancelledTimes(1)
                         .notifAskTracking_CancelledTimes(0)
+                        .notifAskReminders_CancelledTimes(0)
                         .build(),
                 AssertDialogs.builder()
                         .googleGpsOn_fromNotification_or_ServerCommand_ShownTimes(0)
@@ -749,10 +767,12 @@ public class TrackGpsClick_ButtonTracking_Test extends InstrTestBase_Functional 
                 AssertNotifications.builder()
                         .notifAskGps_ShownTimes(0)
                         .notifAskTracking_ShownTimes(1)
+                        .notifAskReminders_ShownTimes(0)
                         // ...........................
                         .notifAskGps_CancelledTimes(1)  // EventReport calls info too
                         // .notifSwitchToGps_CancelledTimes(1)
                         .notifAskTracking_CancelledTimes(0)
+                        .notifAskReminders_CancelledTimes(0)
                         .build(),
                 AssertDialogs.builder()
                         .googleGpsOn_fromNotification_or_ServerCommand_ShownTimes(0)
@@ -837,9 +857,11 @@ public class TrackGpsClick_ButtonTracking_Test extends InstrTestBase_Functional 
                 AssertNotifications.builder()
                         .notifAskGps_ShownTimes(1)
                         .notifAskTracking_ShownTimes(0)
+                        .notifAskReminders_ShownTimes(0)
                         // ...........................
                         .notifAskGps_CancelledTimes(0)
                         .notifAskTracking_CancelledTimes(1)
+                        .notifAskReminders_CancelledTimes(0)
                         .build(),
                 AssertDialogs.builder()
                         .googleGpsOn_fromNotification_or_ServerCommand_ShownTimes(0)
@@ -917,9 +939,11 @@ public class TrackGpsClick_ButtonTracking_Test extends InstrTestBase_Functional 
                 AssertNotifications.builder()
                         .notifAskGps_ShownTimes(0)
                         .notifAskTracking_ShownTimes(0)
+                        .notifAskReminders_ShownTimes(0)
                         // ...........................
                         .notifAskGps_CancelledTimes(1)
                         .notifAskTracking_CancelledTimes(1)
+                        .notifAskReminders_CancelledTimes(0)
                         .build(),
                 AssertDialogs.builder()
                         .googleGpsOn_fromNotification_or_ServerCommand_ShownTimes(0)
@@ -999,9 +1023,11 @@ public class TrackGpsClick_ButtonTracking_Test extends InstrTestBase_Functional 
                 AssertNotifications.builder()
                         .notifAskGps_ShownTimes(1)
                         .notifAskTracking_ShownTimes(1)
+                        .notifAskReminders_ShownTimes(0)
                         // ...........................
                         .notifAskGps_CancelledTimes(0)
                         .notifAskTracking_CancelledTimes(0)
+                        .notifAskReminders_CancelledTimes(0)
                         .build(),
                 AssertDialogs.builder()
                         .googleGpsOn_fromNotification_or_ServerCommand_ShownTimes(0)
@@ -1080,9 +1106,11 @@ public class TrackGpsClick_ButtonTracking_Test extends InstrTestBase_Functional 
                 AssertNotifications.builder()
                         .notifAskGps_ShownTimes(0)
                         .notifAskTracking_ShownTimes(1)
+                        .notifAskReminders_ShownTimes(0)
                         // ...........................
                         .notifAskGps_CancelledTimes(1)
                         .notifAskTracking_CancelledTimes(0)
+                        .notifAskReminders_CancelledTimes(0)
                         .build(),
                 AssertDialogs.builder()
                         .googleGpsOn_fromNotification_or_ServerCommand_ShownTimes(0)
@@ -1161,9 +1189,11 @@ public class TrackGpsClick_ButtonTracking_Test extends InstrTestBase_Functional 
                 AssertNotifications.builder()
                         .notifAskGps_ShownTimes(1)
                         .notifAskTracking_ShownTimes(0)
+                        .notifAskReminders_ShownTimes(0)
                         // ...........................
                         .notifAskGps_CancelledTimes(0)
                         .notifAskTracking_CancelledTimes(1)
+                        .notifAskReminders_CancelledTimes(0)
                         .build(),
                 AssertDialogs.builder()
                         .googleGpsOn_fromNotification_or_ServerCommand_ShownTimes(0)
@@ -1242,9 +1272,11 @@ public class TrackGpsClick_ButtonTracking_Test extends InstrTestBase_Functional 
                 AssertNotifications.builder()
                         .notifAskGps_ShownTimes(0)
                         .notifAskTracking_ShownTimes(0)
+                        .notifAskReminders_ShownTimes(0)
                         // ...........................
                         .notifAskGps_CancelledTimes(1)
                         .notifAskTracking_CancelledTimes(1)
+                        .notifAskReminders_CancelledTimes(0)
                         .build(),
                 AssertDialogs.builder()
                         .googleGpsOn_fromNotification_or_ServerCommand_ShownTimes(0)
@@ -1324,9 +1356,11 @@ public class TrackGpsClick_ButtonTracking_Test extends InstrTestBase_Functional 
                 AssertNotifications.builder()
                         .notifAskGps_ShownTimes(1)
                         .notifAskTracking_ShownTimes(1)
+                        .notifAskReminders_ShownTimes(0)
                         // ...........................
                         .notifAskGps_CancelledTimes(0)
                         .notifAskTracking_CancelledTimes(0)
+                        .notifAskReminders_CancelledTimes(0)
                         .build(),
                 AssertDialogs.builder()
                         .googleGpsOn_fromNotification_or_ServerCommand_ShownTimes(0)
@@ -1406,9 +1440,11 @@ public class TrackGpsClick_ButtonTracking_Test extends InstrTestBase_Functional 
                 AssertNotifications.builder()
                         .notifAskGps_ShownTimes(0)
                         .notifAskTracking_ShownTimes(1)
+                        .notifAskReminders_ShownTimes(0)
                         // ...........................
                         .notifAskGps_CancelledTimes(1)
                         .notifAskTracking_CancelledTimes(0)
+                        .notifAskReminders_CancelledTimes(0)
                         .build(),
                 AssertDialogs.builder()
                         .googleGpsOn_fromNotification_or_ServerCommand_ShownTimes(0)
@@ -1486,9 +1522,11 @@ public class TrackGpsClick_ButtonTracking_Test extends InstrTestBase_Functional 
                 AssertNotifications.builder()
                         .notifAskGps_ShownTimes(0)
                         .notifAskTracking_ShownTimes(0)
+                        .notifAskReminders_ShownTimes(0)
                         // ...........................
                         .notifAskGps_CancelledTimes(0)
                         .notifAskTracking_CancelledTimes(0)
+                        .notifAskReminders_CancelledTimes(0)
                         .build(),
                 AssertDialogs.builder()
                         .googleGpsOn_fromNotification_or_ServerCommand_ShownTimes(0)
@@ -1567,9 +1605,11 @@ public class TrackGpsClick_ButtonTracking_Test extends InstrTestBase_Functional 
                 AssertNotifications.builder()
                         .notifAskGps_ShownTimes(1)
                         .notifAskTracking_ShownTimes(0)
+                        .notifAskReminders_ShownTimes(0)
                         // ...........................
                         .notifAskGps_CancelledTimes(0)
                         .notifAskTracking_CancelledTimes(1)
+                        .notifAskReminders_CancelledTimes(0)
                         .build(),
                 AssertDialogs.builder()
                         .googleGpsOn_fromNotification_or_ServerCommand_ShownTimes(0)
@@ -1648,9 +1688,11 @@ public class TrackGpsClick_ButtonTracking_Test extends InstrTestBase_Functional 
                 AssertNotifications.builder()
                         .notifAskGps_ShownTimes(0)
                         .notifAskTracking_ShownTimes(0)
+                        .notifAskReminders_ShownTimes(0)
                         // ...........................
                         .notifAskGps_CancelledTimes(1)
                         .notifAskTracking_CancelledTimes(1)
+                        .notifAskReminders_CancelledTimes(0)
                         .build(),
                 AssertDialogs.builder()
                         .googleGpsOn_fromNotification_or_ServerCommand_ShownTimes(0)
@@ -1730,9 +1772,11 @@ public class TrackGpsClick_ButtonTracking_Test extends InstrTestBase_Functional 
                 AssertNotifications.builder()
                         .notifAskGps_ShownTimes(1)
                         .notifAskTracking_ShownTimes(1)
+                        .notifAskReminders_ShownTimes(0)
                         // ...........................
                         .notifAskGps_CancelledTimes(0)
                         .notifAskTracking_CancelledTimes(0)
+                        .notifAskReminders_CancelledTimes(0)
                         .build(),
                 AssertDialogs.builder()
                         .googleGpsOn_fromNotification_or_ServerCommand_ShownTimes(0)
@@ -1811,9 +1855,11 @@ public class TrackGpsClick_ButtonTracking_Test extends InstrTestBase_Functional 
                 AssertNotifications.builder()
                         .notifAskGps_ShownTimes(0)
                         .notifAskTracking_ShownTimes(1)
+                        .notifAskReminders_ShownTimes(0)
                         // ...........................
                         .notifAskGps_CancelledTimes(1)
                         .notifAskTracking_CancelledTimes(0)
+                        .notifAskReminders_CancelledTimes(0)
                         .build(),
                 AssertDialogs.builder()
                         .googleGpsOn_fromNotification_or_ServerCommand_ShownTimes(0)
@@ -1891,9 +1937,11 @@ public class TrackGpsClick_ButtonTracking_Test extends InstrTestBase_Functional 
                 AssertNotifications.builder()
                         .notifAskGps_ShownTimes(0)
                         .notifAskTracking_ShownTimes(0)
+                        .notifAskReminders_ShownTimes(0)
                         // ...........................
                         .notifAskGps_CancelledTimes(0)
                         .notifAskTracking_CancelledTimes(0)
+                        .notifAskReminders_CancelledTimes(0)
                         .build(),
                 AssertDialogs.builder()
                         .googleGpsOn_fromNotification_or_ServerCommand_ShownTimes(0)
@@ -1973,9 +2021,11 @@ public class TrackGpsClick_ButtonTracking_Test extends InstrTestBase_Functional 
                 AssertNotifications.builder()
                         .notifAskGps_ShownTimes(1)
                         .notifAskTracking_ShownTimes(0)
+                        .notifAskReminders_ShownTimes(0)
                         // ...........................
                         .notifAskGps_CancelledTimes(0)
                         .notifAskTracking_CancelledTimes(1)
+                        .notifAskReminders_CancelledTimes(0)
                         .build(),
                 AssertDialogs.builder()
                         .googleGpsOn_fromNotification_or_ServerCommand_ShownTimes(0)
@@ -2055,9 +2105,11 @@ public class TrackGpsClick_ButtonTracking_Test extends InstrTestBase_Functional 
                 AssertNotifications.builder()
                         .notifAskGps_ShownTimes(0)
                         .notifAskTracking_ShownTimes(0)
+                        .notifAskReminders_ShownTimes(0)
                         // ...........................
                         .notifAskGps_CancelledTimes(1)
                         .notifAskTracking_CancelledTimes(1)
+                        .notifAskReminders_CancelledTimes(0)
                         .build(),
                 AssertDialogs.builder()
                         .googleGpsOn_fromNotification_or_ServerCommand_ShownTimes(0)
@@ -2137,9 +2189,11 @@ public class TrackGpsClick_ButtonTracking_Test extends InstrTestBase_Functional 
                 AssertNotifications.builder()
                         .notifAskGps_ShownTimes(1)
                         .notifAskTracking_ShownTimes(1)
+                        .notifAskReminders_ShownTimes(0)
                         // ...........................
                         .notifAskGps_CancelledTimes(0)
                         .notifAskTracking_CancelledTimes(0)
+                        .notifAskReminders_CancelledTimes(0)
                         .build(),
                 AssertDialogs.builder()
                         .googleGpsOn_fromNotification_or_ServerCommand_ShownTimes(0)
@@ -2219,9 +2273,11 @@ public class TrackGpsClick_ButtonTracking_Test extends InstrTestBase_Functional 
                 AssertNotifications.builder()
                         .notifAskGps_ShownTimes(0)
                         .notifAskTracking_ShownTimes(1)
+                        .notifAskReminders_ShownTimes(0)
                         // ...........................
                         .notifAskGps_CancelledTimes(1)
                         .notifAskTracking_CancelledTimes(0)
+                        .notifAskReminders_CancelledTimes(0)
                         .build(),
                 AssertDialogs.builder()
                         .googleGpsOn_fromNotification_or_ServerCommand_ShownTimes(0)
