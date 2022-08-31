@@ -253,20 +253,6 @@ public class InstrTestMainLoop extends MainLoop {
         super.sendOldPacketsNow();
     }
 
-    // MAINLOOP_REMINDERS
-    // ...........................................................................
-    @Override
-    public void reminders() {
-        MyLog.d(TAG, "\t==> reminders()");
-        super.reminders();
-    }
-
-//    @Override
-//    public void remindersNotification() {
-//        MyLog.d(TAG, "\t==> remindersNotification()");
-//        super.remindersNotification();
-//    }
-
     // DELETE OLD PACKETS
     // ...........................................................................
     @Override
@@ -279,6 +265,15 @@ public class InstrTestMainLoop extends MainLoop {
     @Override
     public void updateUi() {
         MyLog.d(TAG, "\t==> updateUi()");
+        super.updateUi();
+    }
+
+    // MAINLOOP_REMINDERS
+    // ...........................................................................
+    @Override
+    public void reminders() {
+        MyLog.d(TAG, "\t==> reminders()");
+        super.reminders();
     }
 }
 

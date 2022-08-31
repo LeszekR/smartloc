@@ -504,10 +504,11 @@ public class MainLoop extends TaskRunner<Void> {
         if (util.isArrayEmpty(reqsProblems)) {
             getTask(MAINLOOP_REMINDERS).setActive(false);
 
-        } else {
+        } else if (!getTask(MAINLOOP_REMINDERS).isActive()) {
             // MainLoop.setSuccessDependantTask() (TaskRunner impl. method) will keep EMainTask.REMINDER
             // interval short until Reminders dialog is shown successfully - at which moment MainLoop
             // will restore EMainTask.REMINDER.interval to its LoopTask.successInterval
+//            enableTaskRepsUnlimited(MAINLOOP_REMINDERS, runOnStart, runOnStart);
             enableTaskRepsUnlimited(MAINLOOP_REMINDERS, false, false);
 
             // "runOnStart=true" achieves this: each new reminders makes reminders window appear
@@ -518,7 +519,8 @@ public class MainLoop extends TaskRunner<Void> {
             // not changed and reminders-task is enabled already - in which case reminders will be
             // shown at its next interval.
             if (runOnStart)
-                getTask(MAINLOOP_REMINDERS).setTimeNextRun(0);
+                getTask(MAINLOOP_REMINDERS).callback.run();
+//                getTask(MAINLOOP_REMINDERS).setTimeNextRun(0);
         }
     }
 
@@ -528,10 +530,6 @@ public class MainLoop extends TaskRunner<Void> {
 
     public void remindersSetProblemsAndToggle(@Nullable ProblemArr problems) {
         reqsProblems = problems;
-
-//        if (problems != null)
-//            reqsProblems.addAll(problems);
-
         remindersToggle(true);
         reminders();
     }
