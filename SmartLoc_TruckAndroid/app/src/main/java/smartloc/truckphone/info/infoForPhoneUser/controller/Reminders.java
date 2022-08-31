@@ -72,7 +72,7 @@ public class Reminders implements ILoopTaskSuccessChecker {
         return success;
     }
 
-    public boolean shouldRunOnStart(@NotNull ProblemArr newProblems) {
+    public boolean shouldRunOnStart(@Nullable ProblemArr newProblems) {
         MyLog.v(TAG, "::::>> shouldRunOnStart() = " + problems.missesElementFrom(newProblems));
         return problems.missesElementFrom(newProblems);
     }

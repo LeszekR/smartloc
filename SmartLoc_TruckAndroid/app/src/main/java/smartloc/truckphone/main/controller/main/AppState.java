@@ -119,10 +119,102 @@ public class AppState {
 
     @Setter private boolean isAuthCheckerWorking;
 
+    // all requirements of the app
+    private final EProblem[] REQUIREMENTS_SERVER_COMMON = {
+            RODO_DENIED,
+            PHONE_MISSING,
+            PASSWORD_MISSING,
+            GSM_SIGNAL_LOST,
+            SERV_PHONE_UNKNOWN_TO_SERVER,
+            SERV_ACTIVATE_WINDOW_EXPIRED,
+            SERV_PASSWORD_REJECT
+    };
+    private final EProblem[] REQUIREMENTS_SERVER_HTTP = {
+            PERMISSION_NET_OFF,
+            NETWORK_OFF,
+//            NETWORK_LONG_OFF,
+            HTTP_CONN_TIMEOUT,
+            HTTP_SERV_NOT_FOUND,
+            SERV_INTERNAL_ERR,
+            GOOGLE_MISSING,
+            GOOGLE_OFF
+    };
+    private final EProblem[] REQUIREMENTS_SERVER_SMS = {
+            PERMISSION_SMS_OFF,
+    };
+    private final EProblem[] REQUIREMENTS_LOCATING_ANY = {
+            PERMISSION_LOC_OFF,
+            RODO_DENIED,
+            GOOGLE_MISSING,
+            GOOGLE_OFF
+    };
+    private final EProblem[] REQUIREMENTS_LOCATING_GPS = {
+            GPS_OFF
+    };
+    private final EProblem[] REQUIREMENTS_LOCATING_NET = {
+            PERMISSION_NET_OFF,
+            NETWORK_OFF,
+            GSM_SIGNAL_LOST
+    };
+    private final EProblem[] REQUIREMENTS_TRACKING = {
+            TRACKING_OFF
+    };
+    private final EProblem[] REQUIREMENTS_SENDING = {
+            PERMISSION_NET_OFF,
+            PERMISSION_SMS_OFF,
+            RODO_DENIED,
+            PHONE_MISSING,
+            PASSWORD_MISSING,
+            NETWORK_LONG_OFF,
+            GSM_SIGNAL_LOST
+    };
+    private final EProblem[] REQUIREMENTS_AUTH = {
+            PERMISSION_NET_OFF,
+            NETWORK_LONG_OFF,
+            GSM_SIGNAL_LOST,
+            GOOGLE_MISSING,
+            GOOGLE_OFF
+    };
+    private final EProblem[] REQUIREMENTS_NETWORK = {
+            PERMISSION_NET_OFF,
+            NETWORK_LONG_OFF,
+            GSM_SIGNAL_LOST
+    };
+    private final EProblem[] REQUIREMENTS_CAMERA = {
+            PERMISSION_FILES_OFF,
+            PERMISSION_CAMERA_OFF
+    };
+    private final EProblem[] REQUIREMENTS_FILES = {
+            PERMISSION_FILES_OFF
+    };
 
-    // CONSTRUCTOR
+
+    // Requirement groups
+    private final EProblem[] REQUIREMENT_group_SERVER_ALL = joinReqsArrays(
+            REQUIREMENTS_SERVER_COMMON,
+            REQUIREMENTS_SERVER_HTTP,
+            REQUIREMENTS_SERVER_SMS
+    );
+    private final EProblem[] REQUIREMENT_group_REMINDERS = joinReqsArrays(
+            REQUIREMENT_group_SERVER_ALL,
+            REQUIREMENTS_LOCATING_ANY,
+            REQUIREMENTS_LOCATING_GPS,
+            REQUIREMENTS_LOCATING_NET,
+            REQUIREMENTS_TRACKING,
+            REQUIREMENTS_SENDING
+    );
+    public final EProblem[] REQUIREMENT_group_LOCATING_GPS_ALL = joinReqsArrays(
+            REQUIREMENTS_LOCATING_ANY,
+            REQUIREMENTS_LOCATING_GPS,
+            REQUIREMENTS_TRACKING
+    );
+    public final EProblem[] REQUIREMENT_group_LOCATING_NET_ALL = joinReqsArrays(
+            REQUIREMENTS_LOCATING_ANY,
+            REQUIREMENTS_LOCATING_NET,
+            REQUIREMENTS_TRACKING);
+
+
     // ==============================================================================================
-//    @Inject
     public AppState(
             @NotNull TelephonyManager telephonyManager,
             @NotNull ILocationManagerWrapper locationManagerWrapper,
@@ -168,124 +260,28 @@ public class AppState {
         this.visibilityChecker = visibilityChecker;
 
         this.debugSettings = debugSettings;
-
-        REQUIREMENTS_SERVER_ALL = joinReqsArrays(
-                REQUIREMENTS_SERVER_COMMON,
-                REQUIREMENTS_SERVER_HTTP,
-                REQUIREMENTS_SERVER_SMS);
-
-        REQUIREMENTS_REMINDERS = joinReqsArrays(
-                REQUIREMENTS_SERVER_ALL,
-                REQUIREMENTS_LOCATING_ANY,
-                REQUIREMENTS_LOCATING_GPS,
-                REQUIREMENTS_LOCATING_NET,
-                REQUIREMENTS_TRACKING,
-                REQUIREMENTS_SENDING);
-
-        REQUIREMENTS_LOCATING_GPS_ALL = joinReqsArrays(
-                REQUIREMENTS_LOCATING_ANY,
-                REQUIREMENTS_LOCATING_GPS,
-                REQUIREMENTS_TRACKING);
-
-        REQUIREMENTS_LOCATING_NET_ALL = joinReqsArrays(
-                REQUIREMENTS_LOCATING_ANY,
-                REQUIREMENTS_LOCATING_NET,
-                REQUIREMENTS_TRACKING);
     }
-
-    private EProblem[] joinReqsArrays(@NotNull EProblem[]... problemCheckLists) {
-        ProblemArr requirements = new ProblemArr();
-        for (EProblem[] problemCheckList : problemCheckLists)
-            requirements.addAllElementsUnique(Arrays.asList(problemCheckList));
-
-        EProblem[] problemArray = new EProblem[requirements.size()];
-        for (int i = 0; i < requirements.size(); i++)
-            problemArray[i] = requirements.get(i);
-
-        return problemArray;
-    }
-
-
-    // TODO 9: finish when all atomic app-state methods are ready so can be used here
-    // (marker for Excel filter only) {
-    //     ...follow sheet "app_state" here;
-    //     Enum dialogType {Sender_DLG, Server_DLG, Tracking_DLG, …};
-    //     var HashMap<Enum.dialogType, bool> dialogStates;
-    //     dialogStates.put (Sender_DLG, true);
-    //     dialogStates.put (Server_DLG, true);
-    //     dialogStates.put (Tracking_DLG, true);
-    //     …;
-    // }
 
 
     /**
      * REQUIREMENTS
      */
     // =============================================================================================
-    private final EProblem[] REQUIREMENTS_REMINDERS;
-
     @Nullable
     public ProblemArr checkForReminders() {
-        return checkForFeature(REQUIREMENTS_REMINDERS);
+        return checkForFeature(REQUIREMENT_group_REMINDERS);
     }
 
-    /**
-     * Check problems that block tracking
-     */
-    // ---------------------------------------------------------------------------------------------
-
-    /**
-     * Checks problems that block connection to app server over http or sms
-     */
-    // ---------------------------------------------------------------------------------------------
     @Nullable
     public ProblemArr checkForServer() {
-        return checkForFeature(REQUIREMENTS_SERVER_ALL);
+        return checkForFeature(REQUIREMENT_group_SERVER_ALL);
     }
 
-    // This array is created in constructor by combining all three following server-connect-problem arrays
-    private final EProblem[] REQUIREMENTS_SERVER_ALL;
-
-    private final EProblem[] REQUIREMENTS_SERVER_COMMON = {
-            RODO_DENIED,
-            PHONE_MISSING,
-            PASSWORD_MISSING,
-            GSM_SIGNAL_LOST,
-            SERV_PHONE_UNKNOWN_TO_SERVER,
-            SERV_ACTIVATE_WINDOW_EXPIRED,
-            SERV_PASSWORD_REJECT
-    };
-    private final EProblem[] REQUIREMENTS_SERVER_HTTP = {
-            PERMISSION_NET_OFF,
-            NETWORK_OFF,
-//            NETWORK_LONG_OFF,
-            HTTP_CONN_TIMEOUT,
-            HTTP_SERV_NOT_FOUND,
-            SERV_INTERNAL_ERR,
-            GOOGLE_MISSING,
-            GOOGLE_OFF
-    };
-    private final EProblem[] REQUIREMENTS_SERVER_SMS = {
-            PERMISSION_SMS_OFF,
-    };
-
-
-    /**
-     * Check problems that block tracking
-     */
-    // ---------------------------------------------------------------------------------------------
-
-    /**
-     * Returns all currently found problems preventing locating BUT IGNORES tracking-on / off.
-     */
     @Nullable
     public ProblemArr checkForLocatingNow() {
         return checkForLocating(ECheckTracking.CHECK_TRACKING_ON);
     }
 
-    /**
-     * Returns all currently found problems preventing locating INCLUDING tracking-on / off.
-     */
     @Nullable
     public ProblemArr checkForLocatingLater() {
         return checkForLocating(ECheckTracking.IGNORE_TRACKING_ON);
@@ -310,93 +306,33 @@ public class AppState {
         return problems.isEmpty() ? null : problems;
     }
 
-    // Theese are created in constructor by combining all three following server-connect-problem arrays
-    public final EProblem[] REQUIREMENTS_LOCATING_GPS_ALL;
-    public final EProblem[] REQUIREMENTS_LOCATING_NET_ALL;
-
-    // Location Services is part of the Google Play services APK. Since it's hard to anticipate
-    // the state of the user's device, you should always check that the APK is installed before you
-    // attempt to connect to Location Services.
-    // https://docs.huihoo.com/android/4.4/training/location/retrieve-current.html
-    private final EProblem[] REQUIREMENTS_LOCATING_ANY = {
-            PERMISSION_LOC_OFF,
-            RODO_DENIED,
-            GOOGLE_MISSING,
-            GOOGLE_OFF
-    };
-    private final EProblem[] REQUIREMENTS_LOCATING_GPS = {
-            GPS_OFF
-    };
-    private final EProblem[] REQUIREMENTS_LOCATING_NET = {
-            PERMISSION_NET_OFF,
-            NETWORK_OFF,
-            GSM_SIGNAL_LOST
-    };
-    private final EProblem[] REQUIREMENTS_TRACKING = {
-            TRACKING_OFF
-    };
-
-
-    /**
-     * Checks problems preventing sending data to server
-     */
-    // ---------------------------------------------------------------------------------------------
     @Nullable
     public ProblemArr checkForSending() {
         return checkForFeature(REQUIREMENTS_SENDING);
     }
 
-    private final EProblem[] REQUIREMENTS_SENDING = {
-            PERMISSION_NET_OFF,
-            PERMISSION_SMS_OFF,
-            RODO_DENIED,
-            PHONE_MISSING,
-            PASSWORD_MISSING,
-            NETWORK_LONG_OFF,
-            GSM_SIGNAL_LOST
-    };
-
-
-    /**
-     * Checks problems that prevent getting Firebase authentication token
-     */
-    // ---------------------------------------------------------------------------------------------
     @Nullable
     public ProblemArr checkForAuth() {
         return checkForFeature(REQUIREMENTS_AUTH);
     }
 
-    private final EProblem[] REQUIREMENTS_AUTH = {
-            PERMISSION_NET_OFF,
-            NETWORK_LONG_OFF,
-            GSM_SIGNAL_LOST,
-            GOOGLE_MISSING,
-            GOOGLE_OFF
-    };
-
-
-    /**
-     * Checks problems that prevent saving files - necessary to save pic received in a message
-     */
-    // ---------------------------------------------------------------------------------------------
     // TODO 9: test checkForNetwork
     @Nullable
     public ProblemArr checkForNetwork() {
         return checkForFeature(REQUIREMENTS_NETWORK);
     }
 
-    private final EProblem[] REQUIREMENTS_NETWORK = {
-            PERMISSION_NET_OFF,
-            NETWORK_LONG_OFF,
-            GSM_SIGNAL_LOST
-    };
+    @Nullable
+    public ProblemArr checkForCamera() {
+        return checkForFeature(REQUIREMENTS_CAMERA);
+    }
 
+    @Nullable
+    public ProblemArr checkForFiles() {
+        return checkForFeature(REQUIREMENTS_FILES);
+    }
 
-//    /**
-//     * Checks problems that signal incoming messages
-//     */
-//    // ---------------------------------------------------------------------------------------------
-//    @Nullable
+    //    @Nullable
 //    public ProblemArr checkForMsgOrder() {
 //        return checkForFeature(REQUIREMENTS_MSG_ORDER);
 //    }
@@ -406,41 +342,6 @@ public class AppState {
 //            ORDER_NEW
 //    };
 
-
-    /**
-     * Checks problems that block using phone camera - necessary to make a pic and send it
-     * immediately in a text message
-     */
-    // ---------------------------------------------------------------------------------------------
-    private final EProblem[] REQUIREMENTS_CAMERA = {
-            PERMISSION_FILES_OFF,
-            PERMISSION_CAMERA_OFF
-    };
-
-    @Nullable
-    public ProblemArr checkForCamera() {
-        return checkForFeature(REQUIREMENTS_CAMERA);
-    }
-
-
-    /**
-     * Checks problems that prevent saving files - necessary to save pic received in a message
-     */
-    // ---------------------------------------------------------------------------------------------
-    @Nullable
-    public ProblemArr checkForFiles() {
-        return checkForFeature(REQUIREMENTS_FILES);
-    }
-
-    private final EProblem[] REQUIREMENTS_FILES = {
-            PERMISSION_FILES_OFF
-    };
-
-
-    /**
-     * REQUIREMENTS - PRIVATE TOOLS
-     */
-    // =============================================================================================
     @Nullable
     private ProblemArr checkForFeature(@NotNull EProblem[] eProblemArr) {
         ProblemArr problems = null;
@@ -457,6 +358,11 @@ public class AppState {
         return problems;
     }
 
+
+    /**
+     * REQUIREMENTS - PRIVATE TOOLS
+     */
+    // =============================================================================================
     public boolean hasProblem(EProblem problem) {
         switch (problem) {
 
@@ -667,7 +573,7 @@ public class AppState {
         throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
     }
 
-//    public boolean isOrderUnderWay() {
+    //    public boolean isOrderUnderWay() {
 //        List<Order> orderList = ordersStorage.getCurrentOrders();
 //
 //        if (orderList == null)
@@ -737,11 +643,11 @@ public class AppState {
     }
 
     public boolean isGpsLocatingAvailable(@Nullable ProblemArr problems) {
-        return problems == null || problems.containsNone(REQUIREMENTS_LOCATING_GPS_ALL);
+        return problems == null || problems.containsNone(REQUIREMENT_group_LOCATING_GPS_ALL);
     }
 
     public boolean isNetLocatingAvailable(@Nullable ProblemArr problems) {
-        return problems == null || problems.containsNone(REQUIREMENTS_LOCATING_NET_ALL);
+        return problems == null || problems.containsNone(REQUIREMENT_group_LOCATING_NET_ALL);
     }
 
 
@@ -944,5 +850,19 @@ public class AppState {
         long defaultVal = config.INTERVAL_CHECK_REQUIREMENTS_NORMAL;
         long interval = mainStorage.readInterval(makeStorageId_interval(EMainTask.MAINLOOP_CHECK_REQUIREMENTS), defaultVal);
         return interval < defaultVal;
+    }
+
+
+    // =============================================================================================
+    private EProblem[] joinReqsArrays(@NotNull EProblem[]... problemCheckLists) {
+        ProblemArr requirements = new ProblemArr();
+        for (EProblem[] problemCheckList : problemCheckLists)
+            requirements.addAllElementsUnique(Arrays.asList(problemCheckList));
+
+        EProblem[] problemArray = new EProblem[requirements.size()];
+        for (int i = 0; i < requirements.size(); i++)
+            problemArray[i] = requirements.get(i);
+
+        return problemArray;
     }
 }

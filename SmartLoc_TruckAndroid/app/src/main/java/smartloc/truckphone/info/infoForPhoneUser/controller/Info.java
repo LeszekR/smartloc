@@ -627,7 +627,7 @@ public class Info {
     // ==============================================================================================
     // DONE directly in MainLoop -> Reminders - to keep both call to showReminders and
     // Reminders successChecker in one place
-    public boolean shouldRunRemindersOnStart(ProblemArr reminderProblems) {
+    public boolean shouldRunRemindersOnStart(@Nullable ProblemArr reminderProblems) {
         return reminders.shouldRunOnStart(reminderProblems);
     }
 
@@ -642,7 +642,7 @@ public class Info {
         reminders.checkShowReminders();
     }
 
-    public void showNotifDialogReminders(ProblemArr reminderProblems, boolean showImmediately) {
+    public void showNotifDialogReminders(@Nullable ProblemArr reminderProblems, boolean showImmediately) {
         reminders.showReminders(reminderProblems, showImmediately);
         notifications.showAskReminders();
     }

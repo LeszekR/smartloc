@@ -26,6 +26,10 @@ import static android.Manifest.permission.ACCESS_FINE_LOCATION;
  */
 public interface ILocationManagerWrapper {
 
+    // Location Services is part of the Google Play services APK. Since it's hard to anticipate
+    // the state of the user's device, you should always check that the APK is installed before you
+    // attempt to connect to Location Services.
+    // https://docs.huihoo.com/android/4.4/training/location/retrieve-current.html
     @RequiresPermission(anyOf = {ACCESS_COARSE_LOCATION, ACCESS_FINE_LOCATION})
     void requestLocationUpdates(String provider, long minTime, float minDistance,
                                 LocationListener listener);
