@@ -6,7 +6,6 @@ import java.util.ArrayList;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.annotation.VisibleForTesting;
 import lombok.Getter;
 import smartloc.truckphone.globals.components.model.ProblemArr;
 import smartloc.truckphone.globals.components.taskRunner.IELoopTask;
@@ -127,10 +126,12 @@ public class FakeTaskRunnerVoid extends TaskRunner<Void> {
         super.setAllTasksNrepsIntervalTime(tasksReadyToRun, timeNow);
     }
 
-    @VisibleForTesting(otherwise = VisibleForTesting.PRIVATE)
-    @Override
-    public ArrayList<LoopTask> getRunList(long timeNow) {
-        return super.getRunList(timeNow);
+//    @VisibleForTesting(otherwise = VisibleForTesting.PRIVATE)
+//    @Override
+    public ArrayList<LoopTask> getRunListForTest(long timeNow) {
+        fillRunList(timeNow);
+        return tasksToRun;
+//        return super.fillRunList(timeNow);
     }
 
     public LoopTask getOneTask(@NotNull IELoopTask id) {

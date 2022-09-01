@@ -75,7 +75,6 @@ public class ReqsStorage extends StorageBase {
         commitLong(EReqsStorage.TIME_SERVER_LOST, timeLost == null ? SERVER_AVAILABLE : timeLost);
     }
 
-    @Nullable
     public Long getTimeServerLost() {
         return readLong(EReqsStorage.TIME_SERVER_LOST, SERVER_AVAILABLE);
     }

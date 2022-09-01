@@ -230,9 +230,7 @@ public class InstrTestBase {
         mainLoopSpy.stop();
         mainLoopSpy.doNothingExceptInTasks();
         locTrackerSpy.stop();
-        mainStorage.getSharedPreferences().edit().clear();
-        reqsStorage.getSharedPreferences().edit().clear();
-        locStorage.getSharedPreferences().edit().clear();
+        clearStorage();
 
         // stop MainLoop from showing reminders dialog at loop start
         mainLoopSpy.getTask(EMainTask.MAINLOOP_REMINDERS).setTimeNextRun(Integer.MAX_VALUE);
@@ -260,10 +258,24 @@ public class InstrTestBase {
     public void tearDown() {
         mainLoopSpy.stop();
         locTrackerSpy.stop();
+
+        // Next test app class constructors will receive clean storage - without old ones:
+        // - dialogs,
+        // - reminders,
+        // - nextRunTimes,
+        // etc
+        clearStorage();
+
         // If exception was thrown by Espresso then here we may still have running WaitingThread
         WaitingUtils.killThread(waitingThread);
         WaitingLock.deactivate();
         device.pressHome();
+    }
+
+    private void clearStorage() {
+        mainStorage.getSharedPreferences().edit().clear();
+        reqsStorage.getSharedPreferences().edit().clear();
+        locStorage.getSharedPreferences().edit().clear();
     }
 
     protected String stringRes(int stringId) {

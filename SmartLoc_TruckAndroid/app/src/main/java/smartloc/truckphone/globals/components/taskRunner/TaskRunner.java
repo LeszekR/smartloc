@@ -357,7 +357,7 @@ public abstract class TaskRunner<T> {
         long timeNow = timeMillisNow();
 
         /*ArrayList<LoopTask> runList = */
-        getRunList(timeNow);
+        fillRunList(timeNow);
 
         // time has changed, but for now we plan with old interval
         loopNextTime = timeNow + loopInterval;
@@ -395,21 +395,18 @@ public abstract class TaskRunner<T> {
      *                <tt>loopInterval</tt> is shortened accordingly. To avoid this happening
      *                EVERY TIME after <tt>runAllTasks()</tt> (running tasks always takes time) - time
      *                of <tt>runAllTasks()</tt> start is passed as reference point.
-     * @return <tt>ArrayList</tt> of {@link LoopTask}s that should run now - not used in <tt>TaskRunner</tt>
-     * but used in tests
      */
-    protected ArrayList<LoopTask> getRunList(long timeNow) {
-//        ArrayList<LoopTask> tasksReadyToRun = new ArrayList<>();
+    protected void fillRunList(long timeNow) {
 
         synchronized (this) {
             // TODO test-cleanup: remove log after tests
-            logTaskRunner(TAG, "  === TaskRuner.getRunList() ==> time: " + getTimeMs() + " =================");
+            logTaskRunner(TAG, "  === TaskRuner.fillRunList() ==> time: " + getTimeMs() + " =================");
 
             for (LoopTask task : tasks)
                 if (task.isActive() && isTaskDue(task, timeNow))
                     tasksToRun.add(task);
         }
-        return tasksToRun;
+//        return tasksToRun;
     }
 
     /**
@@ -756,8 +753,6 @@ public abstract class TaskRunner<T> {
      * - to avoid calling twice  {@link TaskRunner#adjustEngineSpeedIfShould(boolean, ProblemArr, Long)}.
      * <br>(Otherwise it will be called both in <tt>disableTask()</tt> and at the end of
      * {@link TaskRunner#runAllTasks(Object)} immediately one by one)
-     *
-     * @param id
      */
     public /*final*/ synchronized void disableTask(@NotNull IELoopTask... taskIds) {
 

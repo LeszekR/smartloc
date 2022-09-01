@@ -30,7 +30,7 @@ public class TaskRunnerMeth_setTasksNrepsIntervalTime_Test extends UnitTestBase_
         // ...........................................................
         prepTask(fConfig, true, 100, timeNow, void_4_nReps_3_runSetter);
         assertTrue(void_4_nReps_3_runSetter.isActive());
-        runnerVoid.setAllTasksNrepsIntervalTime(runnerVoid.getRunList(timeNow), timeNow);
+        runnerVoid.setAllTasksNrepsIntervalTime(runnerVoid.getRunListForTest(timeNow), timeNow);
         assertTrue(void_4_nReps_3_runSetter.isActive());
 
         // with multi nReps
@@ -38,7 +38,7 @@ public class TaskRunnerMeth_setTasksNrepsIntervalTime_Test extends UnitTestBase_
         restoreTaskSuccessInterval(void_4_nReps_3_runSetter);
         prepTask(fConfig, true, 10, timeNow, void_4_nReps_3_runSetter);
         assertTrue(void_4_nReps_3_runSetter.isActive());
-        runnerVoid.setAllTasksNrepsIntervalTime(runnerVoid.getRunList(timeNow), timeNow);
+        runnerVoid.setAllTasksNrepsIntervalTime(runnerVoid.getRunListForTest(timeNow), timeNow);
         assertTrue(void_4_nReps_3_runSetter.isActive());
 
         // with 1 nReps
@@ -46,7 +46,7 @@ public class TaskRunnerMeth_setTasksNrepsIntervalTime_Test extends UnitTestBase_
         restoreTaskSuccessInterval(void_4_nReps_3_runSetter);
         prepTask(fConfig, true, 1, timeNow, void_4_nReps_3_runSetter);
         assertTrue(void_4_nReps_3_runSetter.isActive());
-        runnerVoid.setAllTasksNrepsIntervalTime(runnerVoid.getRunList(timeNow), timeNow);
+        runnerVoid.setAllTasksNrepsIntervalTime(runnerVoid.getRunListForTest(timeNow), timeNow);
         assertTrue(void_4_nReps_3_runSetter.isActive());
     }
 
@@ -63,21 +63,21 @@ public class TaskRunnerMeth_setTasksNrepsIntervalTime_Test extends UnitTestBase_
         // ...........................................................
         prepTask(fConfig, true, 100, timeNow, void_4_nReps_3_runSetter);
         assertTrue(void_4_nReps_3_runSetter.isActive());
-        runnerVoid.setAllTasksNrepsIntervalTime(runnerVoid.getRunList(timeNow), timeNow);
+        runnerVoid.setAllTasksNrepsIntervalTime(runnerVoid.getRunListForTest(timeNow), timeNow);
         assertTrue(void_4_nReps_3_runSetter.isActive());
 
         // with multi nReps - TASK KEEPS RUNNING
         // ...........................................................
         prepTask(fConfig, true, 10, timeNow, void_4_nReps_3_runSetter);
         assertTrue(void_4_nReps_3_runSetter.isActive());
-        runnerVoid.setAllTasksNrepsIntervalTime(runnerVoid.getRunList(timeNow), timeNow);
+        runnerVoid.setAllTasksNrepsIntervalTime(runnerVoid.getRunListForTest(timeNow), timeNow);
         assertTrue(void_4_nReps_3_runSetter.isActive());
 
         // with 1 nReps - ONLY HERE TASK GETS DISABLED
         // ...........................................................
         prepTask(fConfig, true, 1, timeNow, void_4_nReps_3_runSetter);
         assertTrue(void_4_nReps_3_runSetter.isActive());
-        runnerVoid.setAllTasksNrepsIntervalTime(runnerVoid.getRunList(timeNow), timeNow);
+        runnerVoid.setAllTasksNrepsIntervalTime(runnerVoid.getRunListForTest(timeNow), timeNow);
         assertFalse(void_4_nReps_3_runSetter.isActive());
     }
 
@@ -94,7 +94,7 @@ public class TaskRunnerMeth_setTasksNrepsIntervalTime_Test extends UnitTestBase_
         // with null nReps
         // ...........................................................
         prepTask(fConfig, true, 100, timeNow, void_4_nReps_3_runSetter);
-        runnerVoid.setAllTasksNrepsIntervalTime(runnerVoid.getRunList(timeNow), timeNow);
+        runnerVoid.setAllTasksNrepsIntervalTime(runnerVoid.getRunListForTest(timeNow), timeNow);
         assertTrue(void_4_nReps_3_runSetter.isActive());
         assertEquals(baseInterval, void_4_nReps_3_runSetter.getInterval());
         assertEquals(baseInterval + timeNow, void_4_nReps_3_runSetter.getTimeNextRun());
@@ -103,7 +103,7 @@ public class TaskRunnerMeth_setTasksNrepsIntervalTime_Test extends UnitTestBase_
         // ...........................................................
         restoreTaskSuccessInterval(void_4_nReps_3_runSetter);
         prepTask(fConfig, true, 10, timeNow, void_4_nReps_3_runSetter);
-        runnerVoid.setAllTasksNrepsIntervalTime(runnerVoid.getRunList(timeNow), timeNow);
+        runnerVoid.setAllTasksNrepsIntervalTime(runnerVoid.getRunListForTest(timeNow), timeNow);
         assertTrue(void_4_nReps_3_runSetter.isActive());
         assertEquals(baseInterval, void_4_nReps_3_runSetter.getInterval());
         assertEquals(baseInterval + timeNow, void_4_nReps_3_runSetter.getTimeNextRun());
@@ -112,7 +112,7 @@ public class TaskRunnerMeth_setTasksNrepsIntervalTime_Test extends UnitTestBase_
         // ...........................................................
         restoreTaskSuccessInterval(void_4_nReps_3_runSetter);
         prepTask(fConfig, true, 1, timeNow, void_4_nReps_3_runSetter);
-        runnerVoid.setAllTasksNrepsIntervalTime(runnerVoid.getRunList(timeNow), timeNow);
+        runnerVoid.setAllTasksNrepsIntervalTime(runnerVoid.getRunListForTest(timeNow), timeNow);
         assertTrue(void_4_nReps_3_runSetter.isActive());
         assertEquals(baseInterval, void_4_nReps_3_runSetter.getInterval());
         assertEquals(baseInterval + timeNow, void_4_nReps_3_runSetter.getTimeNextRun());
@@ -132,7 +132,7 @@ public class TaskRunnerMeth_setTasksNrepsIntervalTime_Test extends UnitTestBase_
         // ...........................................................
         prepTask(fConfig, true, 100, timeNow, void_4_nReps_3_runSetter);
         void_4_nReps_3_runSetter.setInterval(baseInterval);
-        runnerVoid.setAllTasksNrepsIntervalTime(runnerVoid.getRunList(timeNow), timeNow);
+        runnerVoid.setAllTasksNrepsIntervalTime(runnerVoid.getRunListForTest(timeNow), timeNow);
         assertTrue(void_4_nReps_3_runSetter.isActive());
         assertEquals(baseInterval, void_4_nReps_3_runSetter.getInterval());
         assertEquals(baseInterval + timeNow, void_4_nReps_3_runSetter.getTimeNextRun());
@@ -142,7 +142,7 @@ public class TaskRunnerMeth_setTasksNrepsIntervalTime_Test extends UnitTestBase_
         restoreTaskSuccessInterval(void_4_nReps_3_runSetter);
         prepTask(fConfig, true, 10, timeNow, void_4_nReps_3_runSetter);
         void_4_nReps_3_runSetter.setInterval(baseInterval);
-        runnerVoid.setAllTasksNrepsIntervalTime(runnerVoid.getRunList(timeNow), timeNow);
+        runnerVoid.setAllTasksNrepsIntervalTime(runnerVoid.getRunListForTest(timeNow), timeNow);
         assertTrue(void_4_nReps_3_runSetter.isActive());
         assertEquals(baseInterval, void_4_nReps_3_runSetter.getInterval());
         assertEquals(baseInterval + timeNow, void_4_nReps_3_runSetter.getTimeNextRun());
@@ -152,7 +152,7 @@ public class TaskRunnerMeth_setTasksNrepsIntervalTime_Test extends UnitTestBase_
         restoreTaskSuccessInterval(void_4_nReps_3_runSetter);
         prepTask(fConfig, true, 1, timeNow, void_4_nReps_3_runSetter);
         void_4_nReps_3_runSetter.setInterval(baseInterval);
-        runnerVoid.setAllTasksNrepsIntervalTime(runnerVoid.getRunList(timeNow), timeNow);
+        runnerVoid.setAllTasksNrepsIntervalTime(runnerVoid.getRunListForTest(timeNow), timeNow);
         assertTrue(void_4_nReps_3_runSetter.isActive());
         assertEquals(baseInterval, void_4_nReps_3_runSetter.getInterval());
         assertEquals(baseInterval + timeNow, void_4_nReps_3_runSetter.getTimeNextRun());
@@ -173,7 +173,7 @@ public class TaskRunnerMeth_setTasksNrepsIntervalTime_Test extends UnitTestBase_
         // ...........................................................
         prepTask(fConfig, true, 100, timeNow, void_4_nReps_3_runSetter);
         void_4_nReps_3_runSetter.setInterval(baseInterval);
-        runnerVoid.setAllTasksNrepsIntervalTime(runnerVoid.getRunList(timeNow), timeNow);
+        runnerVoid.setAllTasksNrepsIntervalTime(runnerVoid.getRunListForTest(timeNow), timeNow);
         assertTrue(void_4_nReps_3_runSetter.isActive());
         assertEquals(successInterval, void_4_nReps_3_runSetter.getInterval());
         assertEquals(successInterval + timeNow, void_4_nReps_3_runSetter.getTimeNextRun());
@@ -182,7 +182,7 @@ public class TaskRunnerMeth_setTasksNrepsIntervalTime_Test extends UnitTestBase_
         // ...........................................................
         prepTask(fConfig, true, 10, timeNow, void_4_nReps_3_runSetter);
         void_4_nReps_3_runSetter.setInterval(baseInterval);
-        runnerVoid.setAllTasksNrepsIntervalTime(runnerVoid.getRunList(timeNow), timeNow);
+        runnerVoid.setAllTasksNrepsIntervalTime(runnerVoid.getRunListForTest(timeNow), timeNow);
         assertTrue(void_4_nReps_3_runSetter.isActive());
         assertEquals(successInterval, void_4_nReps_3_runSetter.getInterval());
         assertEquals(successInterval + timeNow, void_4_nReps_3_runSetter.getTimeNextRun());
@@ -191,7 +191,7 @@ public class TaskRunnerMeth_setTasksNrepsIntervalTime_Test extends UnitTestBase_
         // ...........................................................
         prepTask(fConfig, true, 1, timeNow, void_4_nReps_3_runSetter);
         void_4_nReps_3_runSetter.setInterval(baseInterval);
-        runnerVoid.setAllTasksNrepsIntervalTime(runnerVoid.getRunList(timeNow), timeNow);
+        runnerVoid.setAllTasksNrepsIntervalTime(runnerVoid.getRunListForTest(timeNow), timeNow);
         assertFalse(void_4_nReps_3_runSetter.isActive());
         assertEquals(baseInterval, void_4_nReps_3_runSetter.getInterval());
         assertEquals(timeNow, void_4_nReps_3_runSetter.getTimeNextRun());
@@ -216,7 +216,7 @@ public class TaskRunnerMeth_setTasksNrepsIntervalTime_Test extends UnitTestBase_
 //        assertTrue(void_4_nReps_3_storeTime_runSetter.isActive());
 //
 //        // when
-//        runnerVoid.getRunList(timeNow);
+//        runnerVoid.fillRunList(timeNow);
 //
 //        // then
 //        assertFalse(void_4_nReps_3_storeTime_runSetter.isActive());
@@ -243,7 +243,7 @@ public class TaskRunnerMeth_setTasksNrepsIntervalTime_Test extends UnitTestBase_
 //        taskOwnerWithSuccess.getShouldRunMap().put(EFakeTask.VOID_4_NREPS_3_RUNSETTER, true);
 //
 //        // when
-//        runnerVoid.getRunList(timeNow);
+//        runnerVoid.fillRunList(timeNow);
 //
 //        // then
 //        assertTrue(void_4_nReps_3_storeTime_runSetter.isActive());
@@ -268,7 +268,7 @@ public class TaskRunnerMeth_setTasksNrepsIntervalTime_Test extends UnitTestBase_
 //        assertFalse(void_4_nReps_3_storeTime_runSetter.isActive());
 //
 //        // when
-//        runnerVoid.getRunList(timeNow);
+//        runnerVoid.fillRunList(timeNow);
 //
 //        // then
 //        assertFalse(void_4_nReps_3_storeTime_runSetter.isActive());

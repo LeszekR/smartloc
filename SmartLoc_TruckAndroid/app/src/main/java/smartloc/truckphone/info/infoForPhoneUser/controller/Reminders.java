@@ -18,7 +18,6 @@ import smartloc.truckphone.main.controller.main.AppState;
 import smartloc.truckphone.main.controller.main.mainLoop.MainLoop;
 import smartloc.truckphone.main.model.ReqsStorage;
 import smartloc.truckphone.main.view.ActvMain;
-import smartloc.truckphone.testTools.MyLog;
 
 import static smartloc.truckphone.info.infoForPhoneUser.view.dialogs.DialogFrag_Problems.brothersId_Problems;
 
@@ -73,7 +72,7 @@ public class Reminders implements ILoopTaskSuccessChecker {
     }
 
     public boolean shouldRunOnStart(@Nullable ProblemArr newProblems) {
-        MyLog.v(TAG, "::::>> shouldRunOnStart() = " + problems.missesElementFrom(newProblems));
+//        MyLog.v(TAG, "::::>> shouldRunOnStart() = " + problems.missesElementFrom(newProblems));
         return problems.missesElementFrom(newProblems);
     }
 
@@ -150,7 +149,7 @@ public class Reminders implements ILoopTaskSuccessChecker {
         dialogs.dropDialog(makeBrotherRemindersName());
 
         if (immediately)
-            // Notification should call Reminders immediately
+            // Notification should call Reminders immediately - at the front of dialogQueue
             dialogs.repeatReminders();
 
         else

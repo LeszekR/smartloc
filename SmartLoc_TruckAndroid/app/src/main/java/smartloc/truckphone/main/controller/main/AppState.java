@@ -120,10 +120,15 @@ public class AppState {
     @Setter private boolean isAuthCheckerWorking;
 
     // all requirements of the app
-    private final EProblem[] REQUIREMENTS_SERVER_COMMON = {
+    private final EProblem[] REQUIREMENTS_APP = {
             RODO_DENIED,
             PHONE_MISSING,
             PASSWORD_MISSING,
+            GOOGLE_MISSING,
+            GOOGLE_OFF
+    };
+
+    private final EProblem[] REQUIREMENTS_SERVER_COMMON = {
             GSM_SIGNAL_LOST,
             SERV_PHONE_UNKNOWN_TO_SERVER,
             SERV_ACTIVATE_WINDOW_EXPIRED,
@@ -135,13 +140,20 @@ public class AppState {
 //            NETWORK_LONG_OFF,
             HTTP_CONN_TIMEOUT,
             HTTP_SERV_NOT_FOUND,
-            SERV_INTERNAL_ERR,
+            SERV_INTERNAL_ERR
+    };
+    private final EProblem[] REQUIREMENTS_SERVER_SMS = {
+            PERMISSION_SMS_OFF
+    };
+    private final EProblem[] REQUIREMENTS_AUTH = {
+            PERMISSION_NET_OFF,
+            NETWORK_LONG_OFF,
+            GSM_SIGNAL_LOST,
             GOOGLE_MISSING,
             GOOGLE_OFF
     };
-    private final EProblem[] REQUIREMENTS_SERVER_SMS = {
-            PERMISSION_SMS_OFF,
-    };
+
+
     private final EProblem[] REQUIREMENTS_LOCATING_ANY = {
             PERMISSION_LOC_OFF,
             RODO_DENIED,
@@ -159,6 +171,7 @@ public class AppState {
     private final EProblem[] REQUIREMENTS_TRACKING = {
             TRACKING_OFF
     };
+
     private final EProblem[] REQUIREMENTS_SENDING = {
             PERMISSION_NET_OFF,
             PERMISSION_SMS_OFF,
@@ -167,13 +180,6 @@ public class AppState {
             PASSWORD_MISSING,
             NETWORK_LONG_OFF,
             GSM_SIGNAL_LOST
-    };
-    private final EProblem[] REQUIREMENTS_AUTH = {
-            PERMISSION_NET_OFF,
-            NETWORK_LONG_OFF,
-            GSM_SIGNAL_LOST,
-            GOOGLE_MISSING,
-            GOOGLE_OFF
     };
     private final EProblem[] REQUIREMENTS_NETWORK = {
             PERMISSION_NET_OFF,
@@ -191,17 +197,10 @@ public class AppState {
 
     // Requirement groups
     private final EProblem[] REQUIREMENT_group_SERVER_ALL = joinReqsArrays(
+            REQUIREMENTS_APP,
             REQUIREMENTS_SERVER_COMMON,
             REQUIREMENTS_SERVER_HTTP,
             REQUIREMENTS_SERVER_SMS
-    );
-    private final EProblem[] REQUIREMENT_group_REMINDERS = joinReqsArrays(
-            REQUIREMENT_group_SERVER_ALL,
-            REQUIREMENTS_LOCATING_ANY,
-            REQUIREMENTS_LOCATING_GPS,
-            REQUIREMENTS_LOCATING_NET,
-            REQUIREMENTS_TRACKING,
-            REQUIREMENTS_SENDING
     );
     public final EProblem[] REQUIREMENT_group_LOCATING_GPS_ALL = joinReqsArrays(
             REQUIREMENTS_LOCATING_ANY,
@@ -211,7 +210,16 @@ public class AppState {
     public final EProblem[] REQUIREMENT_group_LOCATING_NET_ALL = joinReqsArrays(
             REQUIREMENTS_LOCATING_ANY,
             REQUIREMENTS_LOCATING_NET,
-            REQUIREMENTS_TRACKING);
+            REQUIREMENTS_TRACKING
+    );
+    public final EProblem[] REQUIREMENT_group_REMINDERS = joinReqsArrays(
+            REQUIREMENT_group_SERVER_ALL,
+            REQUIREMENTS_LOCATING_ANY,
+            REQUIREMENTS_LOCATING_GPS,
+            REQUIREMENTS_LOCATING_NET,
+            REQUIREMENTS_TRACKING,
+            REQUIREMENTS_SENDING
+    );
 
 
     // ==============================================================================================
@@ -267,6 +275,11 @@ public class AppState {
      * REQUIREMENTS
      */
     // =============================================================================================
+    @Nullable
+    public ProblemArr checkForAppRequirements() {
+        return checkForFeature(REQUIREMENTS_APP);
+    }
+
     @Nullable
     public ProblemArr checkForReminders() {
         return checkForFeature(REQUIREMENT_group_REMINDERS);
@@ -507,7 +520,9 @@ public class AppState {
         ProblemArr problemArr = checkForServer();
         if (problemArr == null || problemArr.isEmpty())
             return HTTP_OK;
-        if (problemArr.containsAny(REQUIREMENTS_SERVER_COMMON))
+        if (problemArr.containsAny(REQUIREMENTS_APP))
+            return OUT;
+        else if (problemArr.containsAny(REQUIREMENTS_SERVER_COMMON))
             return OUT;
         else if (problemArr.containsNone(REQUIREMENTS_SERVER_HTTP))
             return HTTP_OK;
