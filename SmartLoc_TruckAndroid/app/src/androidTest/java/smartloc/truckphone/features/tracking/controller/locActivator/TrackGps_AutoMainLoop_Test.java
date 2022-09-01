@@ -19,7 +19,7 @@ public class TrackGps_AutoMainLoop_Test extends InstrTestBase_Functional {
         mainLoopSpy.doNothingExceptInTasks(
                 EMainTask.MAINLOOP_CHECK_REQUIREMENTS,
                 EMainTask.MAINLOOP_CHECK_TRACKING,
-                EMainTask.MAINLOOP_AUTOSTART_TRACKING,
+//                EMainTask.MAINLOOP_AUTOSTART_TRACKING,
                 EMainTask.MAINLOOP_UPDATE_UI,
                 EMainTask.MAINLOOP_REMINDERS
         );

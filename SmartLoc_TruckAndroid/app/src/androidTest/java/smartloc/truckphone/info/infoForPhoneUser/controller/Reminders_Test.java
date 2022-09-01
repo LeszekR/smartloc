@@ -207,8 +207,6 @@ public class Reminders_Test extends InstrTestBase {
     public void notifCheckShowReminders_withProblems() {
 
         mainLoopSpy.doNothingExceptInTasks(EMainTask.MAINLOOP_REMINDERS);
-//        mainLoopSpy.doNothingExceptInTasks(EMainTask.MAINLOOP_REMINDERS, EMainTask.MAINLOOP_REMINDERS_NOTIFICATION);
-//        doNothing().when(mainLoopSpy).runAllTasks();
         doNothing().when(mainLoopEngineSpy).startLoop(isNull(), anyLong());
         doNothing().when(mainLoopEngineSpy).startLoop(any(ProblemArr.class), anyLong());
 

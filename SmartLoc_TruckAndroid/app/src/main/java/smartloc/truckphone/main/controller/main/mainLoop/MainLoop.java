@@ -13,6 +13,7 @@ import smartloc.truckphone.features.tracking.controller.LocActivator;
 import smartloc.truckphone.features.tracking.controller.LocTracker;
 import smartloc.truckphone.features.tracking.controller.locReceiver.LocReceiver;
 import smartloc.truckphone.globals.components.model.ProblemArr;
+import smartloc.truckphone.globals.components.taskRunner.LoopTask;
 import smartloc.truckphone.globals.components.taskRunner.TaskRunner;
 import smartloc.truckphone.globals.configuration.Config;
 import smartloc.truckphone.globals.utils.Util;
@@ -48,7 +49,8 @@ public class MainLoop extends TaskRunner<Void> {
     private ProblemArr locatingProblems = null;
     private ProblemArr reminderProblems = null;
 
-    final List<EProblem> reminderProblemsScopeList;
+    final private List<EProblem> reminderProblemsScopeList;
+    private LoopTask taskReminders;
 
 
     // TODO 0: design and code
@@ -180,13 +182,13 @@ public class MainLoop extends TaskRunner<Void> {
         // the time to be longer that max tracking-off time)
         // TODO 2: make sure that whey turning tracking off the user cannot set tracking restore
         //  time longer that we allow in Config
-        addSingleRunTask(
-                EMainTask.MAINLOOP_AUTOSTART_TRACKING,
-                config.INTERVAL_AUTOSTART_TRACKING,
-                null,
-                null,
-                this::tryAutoStartTracking,
-                false);
+//        addSingleRunTask(
+//                EMainTask.MAINLOOP_AUTOSTART_TRACKING,
+//                config.INTERVAL_AUTOSTART_TRACKING,
+//                null,
+//                null,
+//                this::tryAutoStartTracking,
+//                false);
 
         // Will start tracking soon after problems that stopped it have been fixed
         addPermanentTask(
@@ -305,6 +307,8 @@ public class MainLoop extends TaskRunner<Void> {
                 Reminders.class,
                 this::reminders,
                 false);
+
+        taskReminders = getTask(MAINLOOP_REMINDERS);
     }
 
     public void setSlowDownTrackingTimeout(long timeout) {
@@ -333,8 +337,6 @@ public class MainLoop extends TaskRunner<Void> {
         appProblems = appState.checkForAppRequirements();
         serverProblems = appState.checkForServer();
         locatingProblems = appState.checkForLocatingNow();
-
-        collectReminderProblems(appProblems, serverProblems, locatingProblems);
     }
 
 
@@ -372,32 +374,42 @@ public class MainLoop extends TaskRunner<Void> {
         //  got scrapped and no location info was sent back to the server).
     }
 
-    protected void tryAutoStartTracking() {
-        locActivator.autoStartTracking(locatingProblems);
-
-        if (appState.isTrackingOn()) {
-            if (locatingProblems != null)
-                locatingProblems.remove(EProblem.TRACKING_OFF);
-        }
-    }
+//    protected void tryAutoStartTracking() {
+//        locActivator.tryAutoStartTracking(locatingProblems);
+//
+//        if (appState.isTrackingOn()) {
+//            if (locatingProblems != null)
+//                locatingProblems.remove(EProblem.TRACKING_OFF);
+//        }
+//    }
 
     protected void tryStartStopTracking() {
-        // 1. We start LocTracker here if anything other than tracking off prevented it from running
-        //   and now the problems have just been fixed.
-        //
-        // 2. We stop LocTracker here if the user turned off anything that LocTracker depends on
-        // (GPS, permission, etc).
-        // We do not want LocTracker to be registered with LocationManager for hours on end
-        // in case GPS, permission, etc are off - out of fear that OS might kill the connection
-        // (we do not know what OS does in such a case).
-        // If we do not stop LocTracker then its engine will keep its var isRunning=true, and
-        // that will prevent LocTracker from registering itself with LocationManager. In such
-        // scenario LocTracker will simply not start after the user turned GPS back on -
-        // LocTrackerEngine will think it is running, while incorrectly since the OS (possibly)
-        // will have unregistered it with LocationManager.
-        //
-        // If LocTracker is running it will NOT be restarted, it will just keep running
-        locActivator.tryStartStopLocTracker(locatingProblems);
+        if (appState.isTrackingOn())
+            // 1. We start LocTracker here if anything other than tracking off prevented it from running
+            //   and now the problems have just been fixed.
+            //
+            // 2. We stop LocTracker here if the user turned off anything that LocTracker depends on
+            // (GPS, permission, etc).
+            // We do not want LocTracker to be registered with LocationManager for hours on end
+            // in case GPS, permission, etc are off - out of fear that OS might kill the connection
+            // (we do not know what OS does in such a case).
+            // If we do not stop LocTracker then its engine will keep its var isRunning=true, and
+            // that will prevent LocTracker from registering itself with LocationManager. In such
+            // scenario LocTracker will simply not start after the user turned GPS back on -
+            // LocTrackerEngine will think it is running, while incorrectly since the OS (possibly)
+            // will have unregistered it with LocationManager.
+            //
+            // If LocTracker is running it will NOT be restarted, it will just keep running
+            locActivator.tryStartStopLocTracker(locatingProblems);
+
+        else {
+            locActivator.tryAutoStartTracking(locatingProblems);
+
+            if (appState.isTrackingOn()) {
+                if (locatingProblems != null)
+                    locatingProblems.remove(EProblem.TRACKING_OFF);
+            }
+        }
     }
 
     protected void slowDownTracking() {
@@ -492,12 +504,14 @@ public class MainLoop extends TaskRunner<Void> {
     protected void updateUi() {
         info.trackingAskUpdateStatusNoDialog(locatingProblems);
 
+        // current state of reminderProblems after LocActivator possibly started LocTracker
+        collectReminderProblems(appProblems, serverProblems, locatingProblems);
+
         // If
         // - remainders are not scheduled in this run of runAllTasks()
         // - but new reminder problems are found
         // reminders() will be run immediately
         final boolean runOnStart = info.shouldRunRemindersOnStart(reminderProblems);
-
         remindersToggle(runOnStart);
     }
 
@@ -540,14 +554,14 @@ public class MainLoop extends TaskRunner<Void> {
         if (util.isArrayEmpty(reminderProblems)) {
             // if MAINLOOP_REMINDERS is in tasksToRun then after this it will not be run
             // because TaskRunner.runAllTasks() checks each task for being active just prior to running it
-            getTask(MAINLOOP_REMINDERS).setActive(false);
+            taskReminders.setActive(false);
 
         } else {
 
             // MainLoop.setSuccessDependantTask() (TaskRunner impl. method) will keep EMainTask.REMINDER
             // interval short until Reminders dialog is shown successfully - at which moment MainLoop
             // will restore EMainTask.REMINDER.interval to its LoopTask.successInterval
-            if (!getTask(MAINLOOP_REMINDERS).isActive())
+            if (!taskReminders.isActive())
                 enableTaskRepsUnlimited(MAINLOOP_REMINDERS, false, false);
 
             // "runOnStart=true" achieves this: each new reminders makes reminders window appear
@@ -564,18 +578,17 @@ public class MainLoop extends TaskRunner<Void> {
                 // - tasksToRun are empty between runAllTasks() (cleared in TaskRunner.runAllTasks()) - we must call it here
                 // - tasksToRun are filled during runAllTasks() but do not contain MAINLOOP_REMINDERS - we must call it here
                 // - tasksToRun are filled during runAllTasks() and contain MAINLOOP_REMINDERS - it will run right now anyway
-                if (!tasksToRun.contains(getTask(MAINLOOP_REMINDERS)))
-                    reminders();
+                if (!tasksToRun.contains(taskReminders))
+                    runTaskInstantly(taskReminders, timeMillisNow());
         }
     }
 
     public void slowDownReminders() {
-        getTask(MAINLOOP_REMINDERS).setInterval(getTask(MAINLOOP_REMINDERS).successInterval);
+        taskReminders.setInterval(taskReminders.successInterval);
     }
 
     public void remindersSetProblemsAndToggle(@Nullable ProblemArr problems) {
         reminderProblems = problems;
         remindersToggle(true);
-        reminders();
     }
 }

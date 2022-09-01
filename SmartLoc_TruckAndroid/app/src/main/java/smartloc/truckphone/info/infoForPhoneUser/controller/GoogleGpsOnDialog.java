@@ -155,7 +155,7 @@ public class GoogleGpsOnDialog {
             // - save resources - unregister LocTrackerEngine in LocationManager
             locActivator.tryStartStopLocTracker(problems);
 
-        WaitingLock.unlock(TAG, "onGpsRequestResult", GoogleGps_CLICKED);
+            WaitingLock.unlock(TAG, "onGpsRequestResult", GoogleGps_CLICKED);
     }
 
 }

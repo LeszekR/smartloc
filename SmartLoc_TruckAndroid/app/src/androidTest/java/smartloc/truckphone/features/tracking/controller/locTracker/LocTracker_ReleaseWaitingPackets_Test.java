@@ -8,7 +8,6 @@ import org.junit.Test;
 
 import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.truckphone.info.infoForServer.EEventReport;
-import smartloc.truckphone.main.controller.main.mainLoop.EMainTask;
 import smartloc.truckphone.testTools.MyLog;
 import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestSuperclasses.InstrTestBase_LocTracker;
 
@@ -23,7 +22,6 @@ import static org.mockito.ArgumentMatchers.anyFloat;
 import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.ArgumentMatchers.anyLong;
 import static org.mockito.ArgumentMatchers.anyString;
-import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.ArgumentMatchers.isNull;
 import static org.mockito.Mockito.doNothing;
 import static org.mockito.Mockito.doReturn;
@@ -160,7 +158,7 @@ public class LocTracker_ReleaseWaitingPackets_Test extends InstrTestBase_LocTrac
         timeoutMs_B = timeoutMs_A
                 /* 3 */ + intervalReleasePack / 2;
 
-        doNothing().when(mainLoopSpy).enableTaskSingleRun(eq(EMainTask.MAINLOOP_AUTOSTART_TRACKING), anyBoolean(), anyBoolean());
+//        doNothing().when(mainLoopSpy).enableTaskSingleRun(eq(EMainTask.MAINLOOP_AUTOSTART_TRACKING), anyBoolean(), anyBoolean());
         prepTask(config, false, 0, 0, taskLocReleasePackets);
 
         // WITH

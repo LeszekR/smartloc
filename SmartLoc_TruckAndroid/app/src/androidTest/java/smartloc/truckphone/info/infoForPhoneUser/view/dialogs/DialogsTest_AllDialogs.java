@@ -13,7 +13,6 @@ import smartloc.truckphone.R;
 import smartloc.truckphone.globals.components.model.ProblemArr;
 import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.truckphone.info.infoForServer.EEventReport;
-import smartloc.truckphone.main.controller.main.mainLoop.EMainTask;
 import smartloc.truckphone.test_helpers.waiting_counters.WaitingThread;
 import smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils;
 import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestSuperclasses.InstrTestBaseUiAuto_AppLaunched;
@@ -31,7 +30,6 @@ import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.ArgumentMatchers.anyBoolean;
 import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.ArgumentMatchers.isNull;
@@ -276,7 +274,7 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
 
         // resulting method calls
         verify(locActivatorSpy, never()).disableAutoActivation();
-        verify(locActivatorSpy, never()).enableTracking(isNull(), eq(false));
+        verify(locActivatorSpy, never()).enableTracking(isNull());
         verify(locActivatorSpy, never()).setEnableTrackingAfter(acInt.capture(), acInt.capture(), acInt.capture());
         verify(appStateSpy, times(1)).checkForLocatingNow();
 
@@ -304,7 +302,7 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
 
         // resulting method calls
         verify(locActivatorSpy, never()).disableAutoActivation();
-        verify(locActivatorSpy, never()).enableTracking(isNull(), eq(true));
+        verify(locActivatorSpy, never()).enableTracking(isNull());
         verify(locActivatorSpy, times(1)).setEnableTrackingAfter(acInt.capture(), acInt.capture(), acInt.capture());
         List<Integer> ints = acInt.getAllValues();
         int days = ints.get(0);
@@ -338,7 +336,7 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
         // resulting method calls
         verify(appStateSpy, times(3)).checkForLocatingNow();
         verify(locActivatorSpy, times(1)).disableAutoActivation();
-        verify(locActivatorSpy, times(1)).enableTracking(isNull(), eq(false));
+        verify(locActivatorSpy, times(1)).enableTracking(isNull());
         // n times remains unchanged here (1 call was made in previous section)
         verify(locActivatorSpy, times(1)).setEnableTrackingAfter(acInt.capture(), acInt.capture(), acInt.capture());
 
@@ -375,7 +373,7 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
         viewWaitWithTextId(R.string.dialog_tracking_stop_button_dont_stop).perform(click());
         assertNotExistsWithTextId(R.string.dialog_tracking_stop_button_dont_stop);
         verify(locActivatorSpy, never()).disableAutoActivation();
-        verify(locActivatorSpy, never()).enableTracking(isNull(), eq(false));
+        verify(locActivatorSpy, never()).enableTracking(isNull());
         verify(locActivatorSpy, never()).setEnableTrackingAfter(acInt.capture(), acInt.capture(), acInt.capture());
 
         // app state after cancel
@@ -389,7 +387,7 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
         // Stop tracking
         // ...........................................................
         doNothing().when(locTrackerSpy).stop();
-        doNothing().when(mainLoopSpy).enableTaskSingleRun(eq(EMainTask.MAINLOOP_AUTOSTART_TRACKING), anyBoolean(), anyBoolean());
+//        doNothing().when(mainLoopSpy).enableTaskSingleRun(eq(EMainTask.MAINLOOP_AUTOSTART_TRACKING), anyBoolean(), anyBoolean());
         doNothing().when(eventReportSpy).sendEventPosition(eq(EEventReport.TRACKING_OFF), eq(true));
         appStateSpy.realCheckProblems(TRACKING_OFF);
         reset(locActivatorSpy);
@@ -418,7 +416,7 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
         // app state after stop tracking
         assertFalse(appStateSpy.isTrackingOn());
         verify(locTrackerSpy, times(1)).stop();
-        verify(mainLoopSpy, times(1)).enableTaskSingleRun(eq(EMainTask.MAINLOOP_AUTOSTART_TRACKING), eq(false), eq(false));
+//        verify(mainLoopSpy, times(1)).enableTaskSingleRun(eq(EMainTask.MAINLOOP_AUTOSTART_TRACKING), eq(false), eq(false));
         verify(eventReportSpy, times(1)).sendEventPosition(eq(EEventReport.TRACKING_OFF), eq(false));
         assertTrue(isNotifShowing(R.id.notif_ask_tracking));
         viewWithId(R.id.button_tracking).check(matches(matchesBackgroundColor(R.color.background_button_main_alarm)));

@@ -302,6 +302,7 @@ public class AppState {
 
     private enum ECheckTracking {IGNORE_TRACKING_ON, CHECK_TRACKING_ON}
 
+    @Nullable
     private ProblemArr checkForLocating(ECheckTracking ignoreTrackingOn) {
         ProblemArr problemsTracking = new ProblemArr();
         if (ignoreTrackingOn == ECheckTracking.CHECK_TRACKING_ON)
@@ -651,6 +652,16 @@ public class AppState {
     // ==============================================================================================
     public boolean isLocatingAvailableCheck() {
         return isLocatingAvailable(checkForLocatingNow());
+    }
+
+    public boolean isLocatingAvailableExceptTracking(@Nullable ProblemArr problems) {
+        if (problems == null)
+            return true;
+
+        final ProblemArr problemsExceptTracking = new ProblemArr();
+        problemsExceptTracking.addAll(problems);
+        problemsExceptTracking.remove(TRACKING_OFF);
+        return isLocatingAvailable(problemsExceptTracking);
     }
 
     public boolean isLocatingAvailable(@Nullable ProblemArr problems) {

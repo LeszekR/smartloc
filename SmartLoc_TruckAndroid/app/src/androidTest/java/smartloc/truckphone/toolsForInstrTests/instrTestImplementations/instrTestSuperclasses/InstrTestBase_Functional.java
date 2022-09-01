@@ -27,7 +27,6 @@ import static smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTrack
 import static smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTracking.DIALOG_IF_HAS_PROBLEMS_EXCEPT_TRACKING_OFF;
 import static smartloc.truckphone.info.infoForServer.EEventReport.TRACKING_OFF;
 import static smartloc.truckphone.info.infoForServer.EEventReport.TRACKING_ON;
-import static smartloc.truckphone.main.controller.main.mainLoop.EMainTask.MAINLOOP_AUTOSTART_TRACKING;
 import static smartloc.truckphone.test_helpers.waiting_counters.EWaiter.GoogleGps_CLICKED;
 import static smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils.joinWaitingThread;
 import static smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils.justBlockAndWait;
@@ -435,13 +434,13 @@ public class InstrTestBase_Functional extends InstrTestBase {
         assertEquals(assertLocActivator.hasSavedTrackingAutoActivation, locStorage.getTrackingAutoActivateDate() > 0);
 
 
-        // - MainLoop tracking-auto-activation on / off
-        // ...........................................................
-        nMainLoopTrackAutoActivation_Enable += assertMainLoop.mainLoopTrackAutoActivation_EnabledTimes;
-        verify(mainLoopSpy, times(nMainLoopTrackAutoActivation_Enable)).enableTaskSingleRun(eq(MAINLOOP_AUTOSTART_TRACKING), anyBoolean(), anyBoolean());
-
-        nMainLoopTrackAutoActivation_Disable += assertMainLoop.mainLoopTrackAutoActivation_DisabledTimes;
-        verify(mainLoopSpy, times(nMainLoopTrackAutoActivation_Disable)).disableTask(MAINLOOP_AUTOSTART_TRACKING);
+//        // - MainLoop tracking-auto-activation on / off
+//        // ...........................................................
+//        nMainLoopTrackAutoActivation_Enable += assertMainLoop.mainLoopTrackAutoActivation_EnabledTimes;
+//        verify(mainLoopSpy, times(nMainLoopTrackAutoActivation_Enable)).enableTaskSingleRun(eq(MAINLOOP_AUTOSTART_TRACKING), anyBoolean(), anyBoolean());
+//
+//        nMainLoopTrackAutoActivation_Disable += assertMainLoop.mainLoopTrackAutoActivation_DisabledTimes;
+//        verify(mainLoopSpy, times(nMainLoopTrackAutoActivation_Disable)).disableTask(MAINLOOP_AUTOSTART_TRACKING);
     }
 
     @Builder

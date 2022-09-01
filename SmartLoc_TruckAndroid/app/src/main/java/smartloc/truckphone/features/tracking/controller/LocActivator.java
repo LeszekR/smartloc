@@ -14,10 +14,10 @@ import smartloc.truckphone.globals.components.model.ProblemArr;
 import smartloc.truckphone.globals.configuration.Config;
 import smartloc.truckphone.globals.utils.UtilsTime;
 import smartloc.truckphone.info.infoForPhoneUser.controller.GoogleGpsOnDialog;
+import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.truckphone.info.infoForServer.EEventReport;
 import smartloc.truckphone.info.infoForServer.EventReport;
 import smartloc.truckphone.main.controller.main.AppState;
-import smartloc.truckphone.main.controller.main.mainLoop.EMainTask;
 import smartloc.truckphone.main.controller.main.mainLoop.MainLoop;
 
 /**
@@ -56,19 +56,20 @@ public class LocActivator {
     }
 
 
-    public void autoStartTracking(@Nullable ProblemArr problems) {
+    public void tryAutoStartTracking(@Nullable ProblemArr problems) {
         if (locStorage.getTrackingAutoActivateDate() <= utilsTime.nowMillis() && !appState.isTrackingOn())
-            enableTracking(problems, false);
+            enableTracking(problems);
     }
 
-    public void enableTracking(@Nullable ProblemArr problemsExceptTrackingOff, boolean updateUi) {
+    public void enableTracking(@Nullable ProblemArr problems) {
         locStorage.setTrackingEnabled(true);
-        tryStartStopLocTracker(problemsExceptTrackingOff);
-        eventReport.sendEventPosition(EEventReport.TRACKING_ON, updateUi);
+        if (problems != null) problems.remove(EProblem.TRACKING_OFF);
+        tryStartStopLocTracker(problems);
+        eventReport.sendEventPosition(EEventReport.TRACKING_ON, false);
     }
 
     public void tryStartStopLocTracker(@Nullable ProblemArr problems) {
-        if (appState.isLocatingAvailable(problems))
+        if (appState.isLocatingAvailableExceptTracking(problems))
             locTracker.startTaskLoop(problems);
         else
             locTracker.stop();
@@ -103,8 +104,8 @@ public class LocActivator {
         );
 
         locStorage.setTrackingAutoActivateDate(activateDate);
-
-        mainLoop.enableTaskSingleRun(EMainTask.MAINLOOP_AUTOSTART_TRACKING, false, false);
+//
+//        mainLoop.enableTaskSingleRun(EMainTask.MAINLOOP_AUTOSTART_TRACKING, false, false);
     }
 
     /**

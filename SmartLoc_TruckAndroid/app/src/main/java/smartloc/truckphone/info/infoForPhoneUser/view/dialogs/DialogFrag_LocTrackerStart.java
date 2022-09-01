@@ -51,7 +51,7 @@ public class DialogFrag_LocTrackerStart extends DialogFragBaseLocTracker {
 
     private void butStartNowOnClick() {
         locActivator.disableAutoActivation();
-        locActivator.enableTracking(appState.checkForLocatingLater(), false);
+        locActivator.enableTracking(appState.checkForLocatingLater());
 
         // Dialog will only show if at the time it should show on the screen it gets any problems
         // from AppState. If no problems are found the dialog will not show. We cannot determine

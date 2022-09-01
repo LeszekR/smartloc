@@ -127,8 +127,8 @@ public class UnitTestMainLoop extends MainLoop {
             doNothing().when(this).checkTracking();
         if (!tasksArr.contains(EMainTask.MAINLOOP_TRY_START_STOP_TRACKING))
             doNothing().when(this).tryStartStopTracking();
-        if (!tasksArr.contains(EMainTask.MAINLOOP_AUTOSTART_TRACKING))
-            doNothing().when(this).tryAutoStartTracking();
+//        if (!tasksArr.contains(EMainTask.MAINLOOP_AUTOSTART_TRACKING))
+//            doNothing().when(this).tryAutoStartTracking();
         if (!tasksArr.contains(EMainTask.MAINLOOP_SLOW_DOWN_TRACKING))
             doNothing().when(this).slowDownTracking();
 
@@ -207,12 +207,12 @@ public class UnitTestMainLoop extends MainLoop {
         MyLog.d(TAG, "\t==> tryStartStopTracking()");
         super.tryStartStopTracking();
     }
-
-    @Override
-    public void tryAutoStartTracking() {
-        MyLog.d(TAG, "\t==> autoStartTracking()");
-        super.tryAutoStartTracking();
-    }
+//
+//    @Override
+//    public void tryAutoStartTracking() {
+//        MyLog.d(TAG, "\t==> tryAutoStartTracking()");
+//        super.tryAutoStartTracking();
+//    }
 
     @Override
     public void slowDownTracking() {

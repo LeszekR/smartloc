@@ -406,7 +406,6 @@ public abstract class TaskRunner<T> {
                 if (task.isActive() && isTaskDue(task, timeNow))
                     tasksToRun.add(task);
         }
-//        return tasksToRun;
     }
 
     /**
@@ -452,7 +451,7 @@ public abstract class TaskRunner<T> {
         getTask(id).callback.run();
     }
 
-    private void runTaskInstantly(@NotNull LoopTask task, long timeNow) {
+    protected void runTaskInstantly(@NotNull LoopTask task, long timeNow) {
         if (!isVoidInputType) {
             // DO NOT run input-dependent task DIRECTLY - instead make it due now - that will restart
             // TaskRunnerEngine which will first yield input for the task before running it.
@@ -465,15 +464,6 @@ public abstract class TaskRunner<T> {
             runTask(task.id, null);
             setTaskNrepsIntervalTime(task, timeNow);
         }
-
-        //        if (isVoidInputType) {
-//            runTask(task.id, null);
-//            setTaskNrepsIntervalTime(task, timeNow);
-//        } else {
-//            // DO NOT run input-dependent task DIRECTLY - instead make it due now - that will restart
-//            // TaskRunnerEngine which will first yield input for the task before running it.
-//            task.setTimeNextRun(-1);
-//        }
     }
 
 
