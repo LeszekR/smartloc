@@ -29,7 +29,7 @@ public class DialogQueueTest extends InstrTestBase {
 
         addDialog(DialogFrag_AskDoExit.brothersId_AskDoExit());
         addDialog(DialogFrag_InfoMessage.brothersId_InfoMessage(1));
-        addDialog(DialogFrag_Problem_SingleFix.brothersId_SingleFix(EProblem.NETWORK_LONG_OFF));
+        addDialog(DialogFrag_Problem_SingleFix.brothersId_SingleFix(EProblem.NETWORK_OFF));
         addDialog(DialogFrag_InfoMessage.brothersId_InfoMessage(2456));
         addDialog(DialogFrag_Problems.brothersId_Problems(88, 999));
         addDialog(DialogFrag_LocTrackerStart.brothersId_LocTrackerStart());

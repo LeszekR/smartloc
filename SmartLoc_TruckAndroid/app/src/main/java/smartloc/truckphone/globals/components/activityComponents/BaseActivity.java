@@ -17,7 +17,6 @@ import smartloc.truckphone.globals.configuration.Config;
 import smartloc.truckphone.globals.configuration.StringConstants;
 import smartloc.truckphone.globals.utils.EPhoneSettings;
 import smartloc.truckphone.globals.utils.Util;
-import smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTracking;
 import smartloc.truckphone.info.infoForPhoneUser.controller.GoogleGpsOnDialog;
 import smartloc.truckphone.info.infoForPhoneUser.controller.Info;
 import smartloc.truckphone.main.controller.main.AppState;
@@ -26,7 +25,6 @@ import smartloc.truckphone.main.model.ReqsStorage;
 import smartloc.truckphone.testTools.MyLog;
 
 import static smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTracking.DIALOG_IF_HAS_PROBLEMS;
-import static smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTracking.DIALOG_IF_HAS_PROBLEMS_EXCEPT_TRACKING_OFF;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.GoogleGpsOnDialog.REQUEST_CODE_ASK_GPS;
 
 
@@ -202,13 +200,13 @@ public abstract class BaseActivity
             info.actionNotifShowReminder();
 
         else if (isIntentAction(R.id.action_turn_on_gps))
-            trackingInfoAndTryStart(DIALOG_IF_HAS_PROBLEMS_EXCEPT_TRACKING_OFF);
+            trackingInfoAndTryStart();
 
         else if (isIntentAction(R.id.action_switch_to_gps))
-            trackingInfoAndTryStart(DIALOG_IF_HAS_PROBLEMS_EXCEPT_TRACKING_OFF);
+            trackingInfoAndTryStart();
 
         else if (isIntentAction(R.id.action_turn_on_tracking))
-            trackingInfoAndTryStart(DIALOG_IF_HAS_PROBLEMS);
+            trackingInfoAndTryStart();
 
         else if (isIntentAction(R.id.action_turn_on_network))
             util.openPhoneSettings(EPhoneSettings.MOBILE_DATA);
@@ -216,7 +214,7 @@ public abstract class BaseActivity
         intent = null;
     }
 
-    private void trackingInfoAndTryStart(EShowAskTracking eShowAskTracking) {
+    private void trackingInfoAndTryStart() {
         // We memorize if GoogleGpsDialog will show in a moment. The dialog will call
         // LocActivator.tryStartStopLocTracker() asynchronously on receiving user decision
         final boolean willStartTrackingAsynchronously = info.shouldShowGoogleGpsDialog();
@@ -225,7 +223,7 @@ public abstract class BaseActivity
         info.askGpsAndProblemsFix(
                 R.string.dialog_enable_tracking_from_notification_or_server_command,
                 R.string.dialog_enable_tracking_now_fixed,
-                eShowAskTracking);
+                DIALOG_IF_HAS_PROBLEMS);
 
         // App is visible and GPS is on - we need to call tryStartStopLocTracker synchronously here
         if (!willStartTrackingAsynchronously)

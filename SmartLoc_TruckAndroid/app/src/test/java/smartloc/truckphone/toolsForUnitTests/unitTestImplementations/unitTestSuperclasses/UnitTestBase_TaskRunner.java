@@ -42,7 +42,7 @@ public class UnitTestBase_TaskRunner {
     // possible problems
 //    PERMISSION_LOC_OFF,
 //    RODO_DENIED,
-//    NETWORK_LONG_OFF,
+//    NETWORK_OFF,
 //    SIGNAL_LOST,
 //    ORDER_ON_TRACKING_OFF,
 //    TRACKING_OFF,

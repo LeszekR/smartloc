@@ -20,7 +20,7 @@ import static org.mockito.Mockito.reset;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
-import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.NETWORK_LONG_OFF;
+import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.NETWORK_OFF;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.PERMISSION_LOC_OFF;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.RODO_DENIED;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.TRACKING_OFF;
@@ -71,7 +71,7 @@ public class LocTracker_OtherMethods_Test extends UnitTestBase_LocTracker {
         expectedProblems = makeProblemArr(
                 PERMISSION_LOC_OFF,
                 RODO_DENIED,
-                NETWORK_LONG_OFF,
+                NETWORK_OFF,
                 TRACKING_OFF);
         when(appStateMock.checkForLocatingNow()).thenReturn(expectedProblems);
 

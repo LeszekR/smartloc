@@ -48,7 +48,7 @@ import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EPro
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.GSM_SIGNAL_LOST;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.HTTP_CONN_TIMEOUT;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.HTTP_SERV_NOT_FOUND;
-import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.NETWORK_LONG_OFF;
+import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.NETWORK_OFF;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.ORDER_ON_TRACKING_OFF;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.PASSWORD_MISSING;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.PERMISSIONS_ANY_OFF;
@@ -143,7 +143,7 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
                 SERV_ACTIVATE_WINDOW_EXPIRED,
                 SERV_PASSWORD_REJECT,
                 PERMISSION_NET_OFF,
-                NETWORK_LONG_OFF,
+                NETWORK_OFF,
                 HTTP_CONN_TIMEOUT,
                 HTTP_SERV_NOT_FOUND,
                 SERV_INTERNAL_ERR,
@@ -160,7 +160,7 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
         tapFixProblem(PHONE_MISSING);
         tapFixProblem(RODO_DENIED);
         tapFixProblem(PERMISSIONS_ANY_OFF);
-        tapFixProblem(NETWORK_LONG_OFF);
+        tapFixProblem(NETWORK_OFF);
         tapFixProblem(GSM_SIGNAL_LOST);
         tapFixProblem(GOOGLE_MISSING);
         tapFixProblem(GOOGLE_OFF);
@@ -182,18 +182,25 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
                 RODO_DENIED,
                 PHONE_MISSING,
                 PASSWORD_MISSING,
+                GOOGLE_MISSING,
+                GOOGLE_OFF,
+
+                TRACKING_OFF,  // this will NOT show - not in REQUIREMENTS_SERVER_
+                SWITCH_TO_GPS,  // this will NOT show - not in REQUIREMENTS_SERVER_
+                GPS_OFF,  // this will NOT show - not in REQUIREMENTS_SERVER_
+
                 GSM_SIGNAL_LOST,
                 SERV_PHONE_UNKNOWN_TO_SERVER,
                 SERV_ACTIVATE_WINDOW_EXPIRED,
                 SERV_PASSWORD_REJECT,
-                PERMISSION_NET_OFF,
-                NETWORK_LONG_OFF,  // this will NOT show - not in REQUIREMENTS_SERVER_
+
+                PERMISSION_NET_OFF,  // this will show under umbrella PERMISSIONS_ANY_OFF
+                NETWORK_OFF,
                 HTTP_CONN_TIMEOUT,
                 HTTP_SERV_NOT_FOUND,
                 SERV_INTERNAL_ERR,
-                GOOGLE_MISSING,
-                GOOGLE_OFF,
-                PERMISSION_SMS_OFF
+
+                PERMISSION_SMS_OFF  // this will show under umbrella PERMISSIONS_ANY_OFF
         ));
 
         mainThread(() -> dialogsSpy.infoServerStatus());
@@ -202,7 +209,7 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
         tapFixProblem(RODO_DENIED);
         tapFixProblem(PHONE_MISSING);
         tapFixProblem(PERMISSIONS_ANY_OFF);
-//        tapFixProblem(NETWORK_LONG_OFF);  // this will not show - see above
+        tapFixProblem(NETWORK_OFF);
         tapFixProblem(GSM_SIGNAL_LOST);
         tapFixProblem(GOOGLE_MISSING);
         tapFixProblem(GOOGLE_OFF);
@@ -427,7 +434,7 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
         ProblemArr problemArr = makeProblemArr(
                 PERMISSION_LOC_OFF,
                 RODO_DENIED,
-                NETWORK_LONG_OFF,  // but NETWORK_LONG_OFF will never be shown since it does not affect tracking
+                NETWORK_OFF,  // but NETWORK_OFF will never be shown since it does not affect tracking
                 GSM_SIGNAL_LOST,
                 ORDER_ON_TRACKING_OFF,
                 TRACKING_OFF,  // but TRACKING_OFF will never be shown among problems - see: comment in DialogFrag_Problems_FixLocating constructor
@@ -465,7 +472,7 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
 //        tapFixProblem(TRACKING_OFF);  // this problem should never show here
         tapFixProblem(GPS_OFF);
 //        tapFixProblem(SWITCH_TO_GPS);  // this problem should never show here
-//        tapFixProblem(NETWORK_LONG_OFF);  // this problem should never show here
+        tapFixProblem(NETWORK_OFF);  // this problem should never show here
         // ...now all problems should have been fixed...
 
 
@@ -482,14 +489,14 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
     public void askEnableNetwork() {
         appStateSpy.prepProblems(makeProblemArr(
                 PERMISSION_NET_OFF,
-                NETWORK_LONG_OFF,
+                NETWORK_OFF,
                 GSM_SIGNAL_LOST
         ));
         mainThread(() -> dialogsSpy.dlgAskEnableNetwork());
         viewWaitWithTextId(R.string.dialog_problems_network).check(isShowing());
 
         tapFixProblem(PERMISSIONS_ANY_OFF);
-        tapFixProblem(NETWORK_LONG_OFF);
+        tapFixProblem(NETWORK_OFF);
         tapFixProblem(GSM_SIGNAL_LOST);
 
         viewWaitWithTextId(R.string.dialog_problems_network_ok).check(isShowing());
@@ -545,7 +552,7 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
     public void askEnableAuth() {
         appStateSpy.prepProblems(makeProblemArr(
                 PERMISSION_NET_OFF,
-                NETWORK_LONG_OFF,
+                NETWORK_OFF,
                 GSM_SIGNAL_LOST,
                 GOOGLE_MISSING,
                 GOOGLE_OFF
@@ -554,7 +561,7 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
         viewWaitWithTextId(R.string.dialog_problems_auth).check(isShowing());
 
         tapFixProblem(PERMISSIONS_ANY_OFF);
-        tapFixProblem(NETWORK_LONG_OFF);
+        tapFixProblem(NETWORK_OFF);
         tapFixProblem(GSM_SIGNAL_LOST);
         tapFixProblem(GOOGLE_MISSING);
         tapFixProblem(GOOGLE_OFF);

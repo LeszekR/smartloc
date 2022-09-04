@@ -137,7 +137,6 @@ public class AppState {
     private final EProblem[] REQUIREMENTS_SERVER_HTTP = {
             PERMISSION_NET_OFF,
             NETWORK_OFF,
-//            NETWORK_LONG_OFF,
             HTTP_CONN_TIMEOUT,
             HTTP_SERV_NOT_FOUND,
             SERV_INTERNAL_ERR
@@ -147,7 +146,7 @@ public class AppState {
     };
     private final EProblem[] REQUIREMENTS_AUTH = {
             PERMISSION_NET_OFF,
-            NETWORK_LONG_OFF,
+            NETWORK_OFF,
             GSM_SIGNAL_LOST,
             GOOGLE_MISSING,
             GOOGLE_OFF
@@ -178,12 +177,12 @@ public class AppState {
             RODO_DENIED,
             PHONE_MISSING,
             PASSWORD_MISSING,
-            NETWORK_LONG_OFF,
+            NETWORK_OFF,
             GSM_SIGNAL_LOST
     };
     private final EProblem[] REQUIREMENTS_NETWORK = {
             PERMISSION_NET_OFF,
-            NETWORK_LONG_OFF,
+            NETWORK_OFF,
             GSM_SIGNAL_LOST
     };
     private final EProblem[] REQUIREMENTS_CAMERA = {
@@ -218,7 +217,8 @@ public class AppState {
             REQUIREMENTS_LOCATING_GPS,
             REQUIREMENTS_LOCATING_NET,
             REQUIREMENTS_TRACKING,
-            REQUIREMENTS_SENDING
+            REQUIREMENTS_SENDING,
+            new EProblem[]{NETWORK_LONG_OFF}
     );
 
 
@@ -292,7 +292,7 @@ public class AppState {
 
     @Nullable
     public ProblemArr checkForLocatingNow() {
-        return checkForLocating(ECheckTracking.CHECK_TRACKING_ON);
+        return checkForLocating(ECheckTracking.DO_CHECK_TRACKING_ON);
     }
 
     @Nullable
@@ -300,12 +300,12 @@ public class AppState {
         return checkForLocating(ECheckTracking.IGNORE_TRACKING_ON);
     }
 
-    private enum ECheckTracking {IGNORE_TRACKING_ON, CHECK_TRACKING_ON}
+    private enum ECheckTracking {IGNORE_TRACKING_ON, DO_CHECK_TRACKING_ON}
 
     @Nullable
     private ProblemArr checkForLocating(ECheckTracking ignoreTrackingOn) {
         ProblemArr problemsTracking = new ProblemArr();
-        if (ignoreTrackingOn == ECheckTracking.CHECK_TRACKING_ON)
+        if (ignoreTrackingOn == ECheckTracking.DO_CHECK_TRACKING_ON)
             problemsTracking = checkForFeature(REQUIREMENTS_TRACKING);
         ProblemArr problemsLocatingAny = checkForFeature(REQUIREMENTS_LOCATING_ANY);
         ProblemArr problemsLocatingGps = checkForFeature(REQUIREMENTS_LOCATING_GPS);
@@ -652,16 +652,6 @@ public class AppState {
     // ==============================================================================================
     public boolean isLocatingAvailableCheck() {
         return isLocatingAvailable(checkForLocatingNow());
-    }
-
-    public boolean isLocatingAvailableExceptTracking(@Nullable ProblemArr problems) {
-        if (problems == null)
-            return true;
-
-        final ProblemArr problemsExceptTracking = new ProblemArr();
-        problemsExceptTracking.addAll(problems);
-        problemsExceptTracking.remove(TRACKING_OFF);
-        return isLocatingAvailable(problemsExceptTracking);
     }
 
     public boolean isLocatingAvailable(@Nullable ProblemArr problems) {

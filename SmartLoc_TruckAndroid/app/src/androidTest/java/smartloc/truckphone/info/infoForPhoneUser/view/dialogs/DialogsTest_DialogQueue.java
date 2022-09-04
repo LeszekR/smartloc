@@ -24,7 +24,6 @@ import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EPro
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.GOOGLE_OFF;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.GPS_OFF;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.GSM_SIGNAL_LOST;
-import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.NETWORK_LONG_OFF;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.NETWORK_OFF;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.ORDER_ON_TRACKING_OFF;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.PERMISSIONS_ANY_OFF;
@@ -229,7 +228,7 @@ public class DialogsTest_DialogQueue extends InstrTestBaseEspresso {
     public void whenProblemsFound__shows_theProblems__andAfterProblemFix_returnsImmediately() {
         appStateSpy.prepProblems(makeProblemArr(
                 PERMISSION_NET_OFF,
-                NETWORK_LONG_OFF
+                NETWORK_OFF
         ));
         mainThread(() -> dialogsSpy.dlgAskEnableAuth());
 
@@ -237,7 +236,7 @@ public class DialogsTest_DialogQueue extends InstrTestBaseEspresso {
         tapFixProblem(PERMISSIONS_ANY_OFF);
 
         viewWaitWithTextId(R.string.dialog_problems_auth).check(isShowing());
-        tapFixProblem(NETWORK_LONG_OFF);
+        tapFixProblem(NETWORK_OFF);
 
         uiWaitAssertVisible(uiByTextId(R.string.dialog_problems_auth_ok));
         viewWaitWithTextId(R.string.dialog_button_ok).perform(click());
@@ -283,7 +282,7 @@ public class DialogsTest_DialogQueue extends InstrTestBaseEspresso {
 
     @Test
     public void whenNullProblemsFound__andNullStringAllFixed__neverShowsAgain() {
-        appStateSpy.prepProblems(makeProblemArr(NETWORK_LONG_OFF));
+        appStateSpy.prepProblems(makeProblemArr(NETWORK_OFF));
 
         // We show another dialog for the test to prove that it never found dlgAskEnableGallery
         // not because it looked for it before it had a chance to show, but because it really
@@ -430,7 +429,7 @@ public class DialogsTest_DialogQueue extends InstrTestBaseEspresso {
         appStateSpy.prepProblems(makeProblemArr(
                 PERMISSION_LOC_OFF,
                 RODO_DENIED,
-                NETWORK_LONG_OFF,
+                NETWORK_OFF,
                 GSM_SIGNAL_LOST,
                 ORDER_ON_TRACKING_OFF,
                 TRACKING_OFF,

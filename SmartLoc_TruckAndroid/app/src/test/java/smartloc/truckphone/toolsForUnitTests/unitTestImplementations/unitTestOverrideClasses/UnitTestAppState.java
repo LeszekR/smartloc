@@ -103,7 +103,7 @@ public class UnitTestAppState extends AppState {
             EProblem.PHONE_MISSING,
             EProblem.PASSWORD_MISSING,
             EProblem.FIREBASE_MISSING,
-            EProblem.NETWORK_LONG_OFF,
+            EProblem.NETWORK_OFF,
             EProblem.SERVER_OUT,
             EProblem.SERVER_SMS_ONLY,
             EProblem.GSM_SIGNAL_LOST,

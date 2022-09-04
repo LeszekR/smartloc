@@ -14,7 +14,7 @@ import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTest
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.GOOGLE_MISSING;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.GOOGLE_OFF;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.GPS_OFF;
-import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.NETWORK_LONG_OFF;
+import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.NETWORK_OFF;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.PERMISSIONS_ANY_OFF;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.PERMISSION_FILES_OFF;
 import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.mainThread;
@@ -87,7 +87,7 @@ public class DialogsTest_AllDialogs_ComingBack extends InstrTestBase {
     @Test  // FIXED 22-03-28
     public void whenComingFromBack__showDialogs_scheduledInBack() {
         appStateSpy.prepProblems(makeProblemArr(
-                NETWORK_LONG_OFF,
+                NETWORK_OFF,
                 PERMISSION_FILES_OFF,
                 GOOGLE_OFF));
 
@@ -107,7 +107,7 @@ public class DialogsTest_AllDialogs_ComingBack extends InstrTestBase {
         uiWaitClick_textIdContains(R.string.dialog_button_ok);
 
         // check if remaining dialogs show properly
-        uiWaitClick_textIdContains(NETWORK_LONG_OFF.problemListTxt);
+        uiWaitClick_textIdContains(NETWORK_OFF.problemListTxt);
         uiWaitClick_textIdContains(PERMISSION_FILES_OFF.problemListTxt);
 
         uiWaitAssertGone(uiByTextId(PERMISSION_FILES_OFF.problemListTxt));

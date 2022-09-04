@@ -69,7 +69,7 @@ public class LocActivator {
     }
 
     public void tryStartStopLocTracker(@Nullable ProblemArr problems) {
-        if (appState.isLocatingAvailableExceptTracking(problems))
+        if (appState.isLocatingAvailable(problems))
             locTracker.startTaskLoop(problems);
         else
             locTracker.stop();
