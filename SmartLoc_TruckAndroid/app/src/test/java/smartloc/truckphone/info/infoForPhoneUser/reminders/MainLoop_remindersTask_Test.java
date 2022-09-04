@@ -98,7 +98,7 @@ public class MainLoop_remindersTask_Test {
         Util util = appGraph.util();
 
         dialogsSpy = spy(new UnitTestDialogs(appStateMock, reqsStorage));
-        remindersSpy = spy(new Reminders(appStateMock, dialogsSpy, reqsStorage));
+        remindersSpy = spy(new Reminders(appStateMock, util, dialogsSpy, reqsStorage));
         notificationsSpy = spy(new Notifications(main));
         soundSpy = spy(new Sound(main));
         googleGpsOnDialogSpy = spy(new GoogleGpsOnDialog(appStateMock));
@@ -336,7 +336,7 @@ public class MainLoop_remindersTask_Test {
     public void remindersTask_transition_VisibleNotVisible() {
 
         long oldTimeNextRun, oldInterval;
-//        doReturn(true).when(remindersSpy).shouldRunOnStart(any(ProblemArr.class));
+//        doReturn(true).when(remindersSpy).shouldRunRemindersNow(any(ProblemArr.class));
         doReturn(makeProblemArr(PERMISSION_LOC_OFF)).when(appStateMock).checkForReminders();
 
         // WITH PROBLEMS - NOT visible => visible

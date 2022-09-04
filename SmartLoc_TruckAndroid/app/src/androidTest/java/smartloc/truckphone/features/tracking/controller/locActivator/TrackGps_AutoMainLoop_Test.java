@@ -26,7 +26,7 @@ public class TrackGps_AutoMainLoop_Test extends InstrTestBase_Functional {
 
         doNothing().when(mainLoopEngineSpy).startLoop(nullable(ProblemArr.class), anyLong());
 
-        locActivatorSpy.setEnableTrackingAfter(0,0,0);
+//        locActivatorSpy.setEnableTrackingAfter(0,0,0);
     }
 
 
@@ -50,7 +50,7 @@ public class TrackGps_AutoMainLoop_Test extends InstrTestBase_Functional {
         // WHEN
         // ...........................................................
         // task MAINLOOP_AUTOSTART_TRACKING will try to start LocTracker
-        // since auto-activate date has been set to new Date(0) here in setUp()
+        // since freshly cleared locStorage will return 0 on getTrackingAutoActivateDate()
         mainLoopSpy.runAllTasks();
 
 

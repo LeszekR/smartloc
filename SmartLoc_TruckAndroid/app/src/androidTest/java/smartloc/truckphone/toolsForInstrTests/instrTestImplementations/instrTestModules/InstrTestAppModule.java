@@ -67,6 +67,7 @@ import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTest
 import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestMainLoop;
 import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestMainLoopEngine;
 import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestProblemFixer;
+import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestReminders;
 
 import static org.mockito.Mockito.spy;
 
@@ -291,10 +292,11 @@ public class InstrTestAppModule extends AppModule {
     @Override
     @Singleton
     @Provides
-    public Reminders provideReminders(@NotNull AppState appState,
-                                      @NotNull Dialogs dialogs,
-                                      @NotNull ReqsStorage reqsStorage) {
-        return spy(new Reminders(appState, dialogs, reqsStorage));
+    public InstrTestReminders provideReminders(@NotNull AppState appState,
+                                               @NotNull Util util,
+                                               @NotNull Dialogs dialogs,
+                                               @NotNull ReqsStorage reqsStorage) {
+        return spy(new InstrTestReminders(appState, util, dialogs, reqsStorage));
     }
 
     @Override

@@ -34,7 +34,7 @@ public class Reminders_Test {
     @Before
     public void setUp() {
         MockitoAnnotations.openMocks(this);
-        reminders = new Reminders(appStateSpy, dialogMock, reqsStorageMock);
+        reminders = new Reminders(appStateSpy, util, dialogMock, reqsStorageMock);
     }
 
     @Test
@@ -45,18 +45,18 @@ public class Reminders_Test {
 
         // NO PROBLEMS
         // ...........................................................
-        assertFalse(reminders.shouldRunOnStart(newProblems));
+        assertFalse(reminders.shouldRunRemindersNow(newProblems));
         reminders.showReminders(newProblems, false);      // here new problems are set in reminders
-        assertFalse(reminders.shouldRunOnStart(newProblems));
+        assertFalse(reminders.shouldRunRemindersNow(newProblems));
 
 
         // SOME PROBLEMS
         // ...........................................................
         newProblems.add(EProblem.RODO_MISSING);
 
-        assertTrue(reminders.shouldRunOnStart(newProblems));
+        assertTrue(reminders.shouldRunRemindersNow(newProblems));
         reminders.showReminders(newProblems, true);      // here new problems are set in reminders
-        assertFalse(reminders.shouldRunOnStart(newProblems));
+        assertFalse(reminders.shouldRunRemindersNow(newProblems));
 
 
         // MORE PROBLEMS
@@ -65,9 +65,9 @@ public class Reminders_Test {
         newProblems.add(EProblem.PASSWORD_MISSING);
         newProblems.add(EProblem.GOOGLE_OFF);
 
-        assertTrue(reminders.shouldRunOnStart(newProblems));
+        assertTrue(reminders.shouldRunRemindersNow(newProblems));
         reminders.showReminders(newProblems, false);      // here new problems are set in reminders
-        assertFalse(reminders.shouldRunOnStart(newProblems));
+        assertFalse(reminders.shouldRunRemindersNow(newProblems));
 
 
         // NEW PROBLEM- BUT NUMBER OF PROBLEMS UNCHANGED
@@ -75,23 +75,23 @@ public class Reminders_Test {
         newProblems.remove(EProblem.PASSWORD_MISSING);
         newProblems.add(EProblem.FIREBASE_MISSING);
 
-        assertTrue(reminders.shouldRunOnStart(newProblems));
+        assertTrue(reminders.shouldRunRemindersNow(newProblems));
         reminders.showReminders(newProblems, true);      // here new problems are set in reminders
-        assertFalse(reminders.shouldRunOnStart(newProblems));
+        assertFalse(reminders.shouldRunRemindersNow(newProblems));
 
 
         // LESS PROBLEMS
         // ...........................................................
         newProblems.remove(EProblem.NETWORK_OFF);
 
-        assertFalse(reminders.shouldRunOnStart(newProblems));
+        assertFalse(reminders.shouldRunRemindersNow(newProblems));
         reminders.showReminders(newProblems, false);      // here new problems are set in reminders
-        assertFalse(reminders.shouldRunOnStart(newProblems));
+        assertFalse(reminders.shouldRunRemindersNow(newProblems));
 
         newProblems.clear();
 
-        assertFalse(reminders.shouldRunOnStart(newProblems));
+        assertFalse(reminders.shouldRunRemindersNow(newProblems));
         reminders.showReminders(newProblems, true);      // here new problems are set in reminders
-        assertFalse(reminders.shouldRunOnStart(newProblems));
+        assertFalse(reminders.shouldRunRemindersNow(newProblems));
     }
 }

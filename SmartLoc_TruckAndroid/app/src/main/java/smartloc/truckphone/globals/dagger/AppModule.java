@@ -270,9 +270,10 @@ public class AppModule {
     @Provides
     public Reminders provideReminders(
             @NotNull AppState appState,
+            @NotNull Util util,
             @NotNull Dialogs dialogs,
             @NotNull ReqsStorage reqsStorage) {
-        return new Reminders(appState, dialogs, reqsStorage);
+        return new Reminders(appState, util, dialogs, reqsStorage);
     }
 
     @Singleton

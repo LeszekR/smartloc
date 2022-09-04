@@ -511,8 +511,8 @@ public class MainLoop extends TaskRunner<Void> {
         // - remainders are not scheduled in this run of runAllTasks()
         // - but new reminder problems are found
         // reminders() will be run immediately
-        final boolean runOnStart = info.shouldRunRemindersOnStart(reminderProblems);
-        remindersToggle(runOnStart);
+        final boolean runRemindersNow = info.shouldRunRemindersNow(reminderProblems);
+        remindersToggle(runRemindersNow);
     }
 
     protected void reminders() {
@@ -549,38 +549,38 @@ public class MainLoop extends TaskRunner<Void> {
         }
     }
 
-    private void remindersToggle(boolean runOnStart) {
+    private void remindersToggle(boolean runRemindersTaskNow) {
 
-        if (util.isArrayEmpty(reminderProblems)) {
+        if (util.isArrayEmpty(reminderProblems))
             // if MAINLOOP_REMINDERS is in tasksToRun then after this it will not be run
             // because TaskRunner.runAllTasks() checks each task for being active just prior to running it
             taskReminders.setActive(false);
 
-        } else {
-
+        else if (!taskReminders.isActive())
             // MainLoop.setSuccessDependantTask() (TaskRunner impl. method) will keep EMainTask.REMINDER
             // interval short until Reminders dialog is shown successfully - at which moment MainLoop
             // will restore EMainTask.REMINDER.interval to its LoopTask.successInterval
-            if (!taskReminders.isActive())
-                enableTaskRepsUnlimited(MAINLOOP_REMINDERS, false, false);
+            enableTaskRepsUnlimited(MAINLOOP_REMINDERS, false, false);
 
-            // "runOnStart=true" achieves this: each new reminders makes reminders window appear
-            // immediately even if has been shown less than reminders-interval before in MainLoop;
-            // it makes the following MAINLOOP_REMINDERS task show the dialog
-            //
-            // "runOnStart=false" will prevent reminders to show immediately if the problems have
-            // not changed and reminders-task is enabled already - in which case reminders will be
-            // shown at its next interval.
-            if (runOnStart)
-                // if tasksToRun contain MAINLOOP_REMINDERS then it will be run in runAllTasks now
-                // and we do not want it to be run twice back-to-back.
-                // We have such cases here:
-                // - tasksToRun are empty between runAllTasks() (cleared in TaskRunner.runAllTasks()) - we must call it here
-                // - tasksToRun are filled during runAllTasks() but do not contain MAINLOOP_REMINDERS - we must call it here
-                // - tasksToRun are filled during runAllTasks() and contain MAINLOOP_REMINDERS - it will run right now anyway
-                if (!tasksToRun.contains(taskReminders))
-                    runTaskInstantly(taskReminders, timeMillisNow());
-        }
+        // "runRemindersTaskNow=true" achieves this: each new reminders makes reminders window appear
+        // immediately even if has been shown less than reminders-interval before in MainLoop;
+        // it makes the following MAINLOOP_REMINDERS task show the dialog
+        //
+        // "runRemindersTaskNow=false" will prevent reminders to show immediately if the problems have
+        // not changed and reminders-task is enabled already - in which case reminders will be
+        // shown at its next interval.
+        //
+        // We run MAINLOOP_REMINDERS both with reminderProblems full or null - since when null
+        // then we want info to cancel the dialog and notification
+        if (runRemindersTaskNow)
+            // if tasksToRun contain MAINLOOP_REMINDERS then it will be run in runAllTasks now
+            // and we do not want it to be run twice back-to-back.
+            // We have such cases here:
+            // - tasksToRun are empty between runAllTasks() (cleared in TaskRunner.runAllTasks()) - we must call it here
+            // - tasksToRun are filled during runAllTasks() but do not contain MAINLOOP_REMINDERS - we must call it here
+            // - tasksToRun are filled during runAllTasks() and contain MAINLOOP_REMINDERS - it will run right now anyway
+            if (!tasksToRun.contains(taskReminders))
+                runTaskInstantly(taskReminders, timeMillisNow());
     }
 
     public void slowDownReminders() {

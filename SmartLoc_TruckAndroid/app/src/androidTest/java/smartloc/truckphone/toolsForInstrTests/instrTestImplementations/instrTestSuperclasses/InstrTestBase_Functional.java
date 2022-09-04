@@ -104,12 +104,12 @@ public class InstrTestBase_Functional extends InstrTestBase {
 
     protected void withSimple(boolean appVisible, boolean gpsOn, boolean trackingOn, boolean locAvailableOtherwise) {
         with(WithState.builder()
-                .gpsOn(gpsOn)
-                .trackingOn(trackingOn)
-                .locAvailableOtherwise(locAvailableOtherwise)
-                .appVisible(appVisible)
+                        .gpsOn(gpsOn)
+                        .trackingOn(trackingOn)
+                        .locAvailableOtherwise(locAvailableOtherwise)
+                        .appVisible(appVisible)
 //                // .isOrderUnderWay(isOrderUnderWay)
-                .build()
+                        .build()
         );
     }
 
@@ -156,7 +156,11 @@ public class InstrTestBase_Functional extends InstrTestBase {
 
 
         // Show the new state in UI
-        mainThread(() -> infoSpy.trackingAskUpdateStatusNoDialog(appStateSpy.checkForLocatingNow()));
+        mainThread(() -> {
+                    infoSpy.trackingAskUpdateStatusNoDialog(appStateSpy.checkForLocatingNow());
+                    remindersSpy.setProblemsAndSave(appStateSpy.checkForReminders());
+                }
+        );
 
 
         // CHECK EVERYTHING IS SET PROPERLY
@@ -185,9 +189,9 @@ public class InstrTestBase_Functional extends InstrTestBase {
 
         // RESET MOCKS AND VARS
         // .....................................................................
-        reset(
+        mainThread(() -> reset(
                 mainLoopSpy, mainLoopEngineSpy, locTrackerSpy, locationManagerSpy,
-                notificationsSpy, dialogsSpy, googleGpsOnDialogSpy);
+                notificationsSpy, dialogsSpy, googleGpsOnDialogSpy, remindersSpy));
 
         nLocTrackerStart = nLocTrackerStop = 0;
         nMainLoopTrackAutoActivation_Enable = nMainLoopTrackAutoActivation_Disable = 0;
@@ -222,7 +226,7 @@ public class InstrTestBase_Functional extends InstrTestBase {
      */
     // =============================================================================================
     protected void clickNotifAskGps() {
-        uiWaitClick_Notification(R.string.problem_gps_off_notif_text);
+        uiWaitClick_Notification(R.string.problem_gps_off_notif_title);
     }
 
     // GoogleGpsOn dialog
@@ -269,6 +273,7 @@ public class InstrTestBase_Functional extends InstrTestBase {
         setDialogStartTracking_delayedTime(1, 2, 3);
         uiWaitClick_textIdContains(R.string.dialog_tracking_stop_button_dont_stop);
     }
+
     protected void clickButtonTracking_FixOrDisable_StopNow() {
         uiWaitClick_textIdContains(R.string.button_main_tracking_disable_or_fix);
         setDialogStartTracking_delayedTime(1, 2, 3);

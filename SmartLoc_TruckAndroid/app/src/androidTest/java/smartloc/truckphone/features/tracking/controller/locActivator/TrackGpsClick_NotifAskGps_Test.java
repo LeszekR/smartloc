@@ -2105,7 +2105,7 @@ public class TrackGpsClick_NotifAskGps_Test extends InstrTestBase_Functional {
 
         // THEN
         // ...........................................................
-        assertUiCalls(
+            assertUiCalls(
                 AssertNotifications.builder()
                         .notifAskGps_ShownTimes(0)
                         .notifAskTracking_ShownTimes(1)

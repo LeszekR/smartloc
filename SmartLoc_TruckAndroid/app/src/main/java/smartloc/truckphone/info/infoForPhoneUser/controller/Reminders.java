@@ -12,6 +12,7 @@ import smartloc.truckphone.R;
 import smartloc.truckphone.globals.components.model.ProblemArr;
 import smartloc.truckphone.globals.components.taskRunner.IELoopTask;
 import smartloc.truckphone.globals.components.taskRunner.ILoopTaskSuccessChecker;
+import smartloc.truckphone.globals.utils.Util;
 import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.truckphone.info.infoForPhoneUser.view.dialogs.Dialogs;
 import smartloc.truckphone.main.controller.main.AppState;
@@ -43,6 +44,7 @@ public class Reminders implements ILoopTaskSuccessChecker {
     private final String TAG = getClass().getSimpleName() + "@" + this.hashCode();
 
     private final AppState appState;
+    private final Util util;
     private final Dialogs dialogs;
     private final ReqsStorage reqsStorage;
 
@@ -55,10 +57,12 @@ public class Reminders implements ILoopTaskSuccessChecker {
     @Inject
     public Reminders(
             @NotNull AppState appState,
+            @NotNull Util util,
             @NotNull Dialogs dialogs,
             @NotNull ReqsStorage reqsStorage) {
 
         this.appState = appState;
+        this.util = util;
         this.dialogs = dialogs;
         this.reqsStorage = reqsStorage;
 
@@ -71,9 +75,9 @@ public class Reminders implements ILoopTaskSuccessChecker {
         return success;
     }
 
-    public boolean shouldRunOnStart(@Nullable ProblemArr newProblems) {
-//        MyLog.v(TAG, "::::>> shouldRunOnStart() = " + problems.missesElementFrom(newProblems));
-        return problems.missesElementFrom(newProblems);
+    public boolean shouldRunRemindersNow(@Nullable ProblemArr newProblems) {
+//        MyLog.v(TAG, "::::>> shouldRunRemindersNow() = " + problems.missesElementFrom(newProblems));
+        return  util.isArrayEmpty(newProblems) || problems.missesElementFrom(newProblems);
     }
 
 
@@ -162,7 +166,8 @@ public class Reminders implements ILoopTaskSuccessChecker {
         return brothersId_Problems(R.string.dialog_reminders_with_problems, R.string.dialog_reminders_ok);
     }
 
-    private void setProblemsAndSave(@Nullable ProblemArr newProblems) {
+    /** Only protected for test implementation */
+    protected void setProblemsAndSave(@Nullable ProblemArr newProblems) {
 
         if (newProblems == null) {
             problems.clear();

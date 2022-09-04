@@ -64,7 +64,7 @@ public class Reminders_Test extends InstrTestBase {
         reqsStorage.setReminders(null);
 
         // Do NOT create reminders in setUp() - we need to set ReqsStorage first
-        Reminders reminders = new Reminders(appStateSpy, dialogsSpy, reqsStorage);
+        Reminders reminders = new Reminders(appStateSpy, util, dialogsSpy, reqsStorage);
         assertEquals(0, reminders.getProblems().size());
     }
 
@@ -77,7 +77,7 @@ public class Reminders_Test extends InstrTestBase {
         reqsStorage.setReminders(problems.convertToString());
 
         // Do NOT create reminders in setUp() - we need to set ReqsStorage first
-        Reminders reminders = new Reminders(appStateSpy, dialogsSpy, reqsStorage);
+        Reminders reminders = new Reminders(appStateSpy, util, dialogsSpy, reqsStorage);
         assertTrue(equalProblems(problems, reminders.getProblems()));
     }
 

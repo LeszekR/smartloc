@@ -81,6 +81,7 @@ import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTest
 import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestMainLoop;
 import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestMainLoopEngine;
 import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestProblemFixer;
+import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestReminders;
 import smartloc.truckphone.toolsForInstrTests.instrTestUtils.ColorMatcherBackground;
 import smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils;
 import smartloc.truckphone.toolsForInstrTests.instrTestUtils.SwitchState;
@@ -151,7 +152,7 @@ public class InstrTestBase {
     protected InstrTestLocTracker locTrackerSpy;
     protected InstrTestMainLoopEngine mainLoopEngineSpy;
     protected InstrTestMainLoop mainLoopSpy;
-    protected Reminders remindersSpy;
+    protected InstrTestReminders remindersSpy;
     protected SchedulerMailbox schedulerMailboxSpy;
     protected SchedulerPositioned schedulerPositionedSpy;
     protected SchedulerPositionedWaitingRoom waitingRoomSpy;
@@ -217,7 +218,7 @@ public class InstrTestBase {
         mainSpy = (InstrTestMain) appGraph.main();
         notificationsSpy = appGraph.notifications();
         problemFixerSpy = (InstrTestProblemFixer) appGraph.problemFixer();
-        remindersSpy = appGraph.reminders();
+        remindersSpy = (InstrTestReminders) appGraph.reminders();
         schedulerMailboxSpy = appGraph.schedulerMailbox();
         schedulerPositionedSpy = appGraph.schedulerPositioned();
         utilsTimeSpy = appGraph.utilsTime();
