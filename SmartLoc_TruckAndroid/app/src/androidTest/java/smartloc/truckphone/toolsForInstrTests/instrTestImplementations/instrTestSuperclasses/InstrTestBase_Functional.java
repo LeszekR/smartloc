@@ -113,6 +113,7 @@ public class InstrTestBase_Functional extends InstrTestBase {
         );
     }
 
+    @SuppressWarnings("ConstantConditions")
     protected void with(@NotNull WithState withState) {
         withState.verifyMe();
 
@@ -138,9 +139,10 @@ public class InstrTestBase_Functional extends InstrTestBase {
 //            InstrTestUtils.adbPermissionRevoke(Manifest.permission.ACCESS_FINE_LOCATION);
 
         // APP VISIBILITY
-        // I know, I know - I'm using app class here to prep app state - but using UiAutomator.wait
-        // either fails on some OS versions (too short wait time) or makes the following line take
-        // ages to complete. So - consciously did it, and commented out UiAutomator wait:
+        // I know, I know - I'm using AppState object here to prep AppState mock - but using
+        // UiAutomator.wait either fails on some OS versions (too short wait time) or makes the
+        // following line take ages to complete.
+        // So - consciously did this plus and commented out UiAutomator wait:
 //        if (withState.appVisible != uiWaitIsAppVisible()) {
         if (withState.appVisible != appStateSpy.isAppVisible()) {
             if (withState.appVisible)
