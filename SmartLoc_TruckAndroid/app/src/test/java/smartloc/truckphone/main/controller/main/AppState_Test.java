@@ -82,6 +82,7 @@ import static org.robolectric.Shadows.shadowOf;
 import static org.robolectric.shadow.api.Shadow.extract;
 import static smartloc.truckphone.globals.components.taskRunner.TaskRunnerStorage.makeStorageId_interval;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.GOOGLE_MISSING;
+import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.NETWORK_LONG_OFF;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.NETWORK_OFF;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.PERMISSION_NET_OFF;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.PERMISSION_SMS_OFF;
@@ -622,7 +623,6 @@ public class AppState_Test {
     @Test
     public void getServerStatus() {
         AppState appStateSpy =  spy(appState);
-        ProblemArr problems;
 
         // OUT ON REQUIREMENTS
         returnProblemsOnCheckForServer(appStateSpy, SERV_PHONE_UNKNOWN_TO_SERVER);
@@ -1471,8 +1471,8 @@ public class AppState_Test {
                 reqsStorage.setLastServerErr(lastErr);
                 break;
 
-            case NETWORK_OFF:
-                failOnProblem(NETWORK_OFF, shouldFail);
+            case NETWORK_LONG_OFF:
+                failOnProblem(NETWORK_LONG_OFF, shouldFail);
                 reqsStorage.setTimeServerLost(utilsTime.nowMillis() - config.SERVER_LOST_LONG_MS - 1000);
                 break;
             case NETWORK_OFF:
