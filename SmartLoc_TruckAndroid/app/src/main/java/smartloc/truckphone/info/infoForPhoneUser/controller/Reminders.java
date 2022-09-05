@@ -75,9 +75,20 @@ public class Reminders implements ILoopTaskSuccessChecker {
         return success;
     }
 
+    /** For {@link MainLoop} only - to decide whether to run <tt>MAINLOOP_REMINDERS</tt> task right now.
+     * <br><br>
+     * <tt>MainLoop</tt> should run the task it whenever:
+     * <ul>
+     *     <li>a problem appeared that is not yet on <tt>problems</tt> list here - to show
+     *     <tt>Reminders</tt> dialog immediately (and not wait for next time <tt>Reminders</tt>
+     *     have been scheduled for),</li>
+     *     <li>all reminder problems have just been fixed - to cancel notification and remove
+     *     reminders-dialog from <tt>Dialogs.dialogQueue</tt>.</li>
+     * </ul>
+     */
     public boolean shouldRunRemindersNow(@Nullable ProblemArr newProblems) {
-//        MyLog.v(TAG, "::::>> shouldRunRemindersNow() = " + problems.missesElementFrom(newProblems));
-        return  util.isArrayEmpty(newProblems) || problems.missesElementFrom(newProblems);
+        return  util.isArrayEmpty(problems) != util.isArrayEmpty(newProblems)
+                || problems.missesElementFrom(newProblems);
     }
 
 

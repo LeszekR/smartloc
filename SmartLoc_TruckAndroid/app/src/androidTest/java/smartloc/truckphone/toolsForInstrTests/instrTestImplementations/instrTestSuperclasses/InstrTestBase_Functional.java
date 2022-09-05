@@ -11,6 +11,7 @@ import smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils;
 import smartloc.truckphone.toolsForInstrTests.instrTestUtils.SwitchState;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyBoolean;
@@ -542,6 +543,11 @@ public class InstrTestBase_Functional extends InstrTestBase {
             case COLOR_ALARM:
                 espressoAssertTrackingButtonColorAlarm();
                 break;
+            case APP_NOT_VISIBLE:
+                // We want AssertFinalAppState to require colorToggleTrackingButton
+                // so we will never allow null there, so we need to skip this test whenever
+                // the app is in background
+                assertFalse(appStateSpy.isAppVisible());
         }
 
         assertEquals(
@@ -556,5 +562,5 @@ public class InstrTestBase_Functional extends InstrTestBase {
                 .sendEventPosition(eq(TRACKING_OFF), eq(false));
     }
 
-    protected enum EColorTrackingButton {COLOR_OK, COLOR_WARNING, COLOR_ALARM}
+    protected enum EColorTrackingButton {COLOR_OK, COLOR_WARNING, COLOR_ALARM, APP_NOT_VISIBLE}
 }
