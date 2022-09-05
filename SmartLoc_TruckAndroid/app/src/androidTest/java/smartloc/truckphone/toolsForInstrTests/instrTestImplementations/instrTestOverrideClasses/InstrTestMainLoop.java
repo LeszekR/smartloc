@@ -79,8 +79,9 @@ public class InstrTestMainLoop extends MainLoop {
         assert info != null;
         assert reminders != null;
 
-        super.setDependencies(locTracker, locActivator, info, reminders);
         ((InstrTestMainLoopEngine) mainLoopEngine).reCreateSpyDependencies(this);
+        super.setDependencies(locTracker, locActivator, info, reminders);
+
         tasks.clear();
         super.createTasks();
         restoreTaskParamsFromStorage();

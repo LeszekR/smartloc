@@ -339,7 +339,6 @@ public class MainLoop extends TaskRunner<Void> {
         locatingProblems = appState.checkForLocatingNow();
     }
 
-
     protected void slowDownCheckReqs() {
         // TODO 9: only check problems still not checked in checkRequirements
         // serverProblems = ...
@@ -502,6 +501,11 @@ public class MainLoop extends TaskRunner<Void> {
      */
     // ...........................................................................
     protected void updateUi() {
+        // If locating has problems we do not show dialog fixLocating here because
+        // - either the app is not visible
+        // - or reminders will show the problems just now if locating problem list has just changed
+        // (Reminders will not show if the problems have not changed and it is still not time to
+        // repeat reminders dialog after it was last shown)
         info.trackingAskUpdateStatusNoDialog(locatingProblems);
 
         // current state of reminderProblems after LocActivator possibly started LocTracker
@@ -510,16 +514,17 @@ public class MainLoop extends TaskRunner<Void> {
         // If
         // - remainders are not scheduled in this run of runAllTasks()
         // - but new reminder problems are found
-        // reminders() will be run immediately
+        // - or reminder problems have just been reduced to none
+        // reminders() will be run immediately and:
+        // - if there are new problems it will show reminders dialog
+        // - if problems have just been fixed it will remove reminders dialog from Dialogs.dialogQueue
+        // and cancel reminders notification
         final boolean runRemindersNow = info.shouldRunRemindersNow(reminderProblems);
         remindersToggle(runRemindersNow);
     }
 
     protected void reminders() {
-        if (util.isArrayEmpty(reminderProblems))
-            info.cancelNotifDialogReminders();
-        else
-            info.showNotifDialogReminders(reminderProblems, false);
+        info.showOrCancelNotifDialogReminders(reminderProblems);
     }
 
 
@@ -579,8 +584,7 @@ public class MainLoop extends TaskRunner<Void> {
             // - tasksToRun are empty between runAllTasks() (cleared in TaskRunner.runAllTasks()) - we must call it here
             // - tasksToRun are filled during runAllTasks() but do not contain MAINLOOP_REMINDERS - we must call it here
             // - tasksToRun are filled during runAllTasks() and contain MAINLOOP_REMINDERS - it will run right now anyway
-            if (!tasksToRun.contains(taskReminders))
-                runTaskInstantly(taskReminders, timeMillisNow());
+            runTaskInstantly(taskReminders, timeMillisNow());
     }
 
     public void slowDownReminders() {

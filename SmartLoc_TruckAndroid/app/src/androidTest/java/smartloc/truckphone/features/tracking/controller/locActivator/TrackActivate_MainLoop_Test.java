@@ -2,31 +2,20 @@ package smartloc.truckphone.features.tracking.controller.locActivator;
 
 import org.junit.Test;
 
-import smartloc.truckphone.globals.components.model.ProblemArr;
 import smartloc.truckphone.main.controller.main.mainLoop.EMainTask;
 import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestSuperclasses.InstrTestBase_Functional;
 
-import static org.mockito.ArgumentMatchers.anyLong;
-import static org.mockito.ArgumentMatchers.nullable;
-import static org.mockito.Mockito.doNothing;
+public class TrackActivate_MainLoop_Test extends InstrTestBase_Functional {
 
-public class TrackGps_AutoMainLoop_Test extends InstrTestBase_Functional {
 
-    @Override
-    public void setUp() {
-        super.setUp();
-
+    private void stopMainLoopDoingExcessTasks() {
         mainLoopSpy.doNothingExceptInTasks(
                 EMainTask.MAINLOOP_CHECK_REQUIREMENTS,
                 EMainTask.MAINLOOP_CHECK_TRACKING,
-//                EMainTask.MAINLOOP_AUTOSTART_TRACKING,
+                EMainTask.MAINLOOP_TRY_START_STOP_TRACKING,
                 EMainTask.MAINLOOP_UPDATE_UI,
                 EMainTask.MAINLOOP_REMINDERS
         );
-
-        doNothing().when(mainLoopEngineSpy).startLoop(nullable(ProblemArr.class), anyLong());
-
-//        locActivatorSpy.setEnableTrackingAfter(0,0,0);
     }
 
 
@@ -87,8 +76,8 @@ public class TrackGps_AutoMainLoop_Test extends InstrTestBase_Functional {
                         .locTracker_StoppedTimes(0)
                         .build(),
                 AssertMainLoop.builder()
-                        .mainLoopTrackAutoActivation_EnabledTimes(0)
-                        .mainLoopTrackAutoActivation_DisabledTimes(0)
+                        // .mainLoopTrackAutoActivation_EnabledTimes(0)
+                        // .mainLoopTrackAutoActivation_DisabledTimes(0)
                         .build(),
                 AssertLocActivator.builder()
                         .hasSavedTrackingAutoActivation(false)
@@ -113,87 +102,88 @@ public class TrackGps_AutoMainLoop_Test extends InstrTestBase_Functional {
         );
     }
 
-//    @Test
-//    public void appVisible_gpsOn_trackingOff_locationUnavailable() {
-//
-//        with(
-//                WithState.builder()
-//                        .appVisible(true)
-//                        .gpsOn(true)
-//                        .trackingOn(false)
-//                        .locAvailableOtherwise(false)
-//                        .build()
-//        );
-//        startAppLoops(false, false);
-//
-//
-//        // WHEN
-//        // ...........................................................
-//        clickButtonTracking_Enable_Now();
-//        uiWaitClickButtonCancel();
-//        uiWaitAssertAppVisible();
-//
-//
-//        // THEN
-//        // ...........................................................
-//        assertUiCalls(
-//                AssertNotifications.builder()
-//                        .notifAskGps_ShownTimes(0)
-//                        .notifAskTracking_ShownTimes(0)
-//                        .notifAskReminders_ShownTimes(0)
-//                        // ...........................
-//                        .notifAskGps_CancelledTimes(1)
-//                        .notifAskTracking_CancelledTimes(1)
-//                        .notifAskReminders_CancelledTimes(0)
-//                        .build(),
-//                AssertDialogs.builder()
-//                        .googleGpsOn_fromNotification_or_ServerCommand_ShownTimes(0)
-//                        .googleGpsOn_startTrackingNow_butHasOtherProblems_ShownTimes(0)
-//                        .googleGpsOn_fixForLaterTrackingStart_ShownTimes(0)
-//                        .googleGpsOn_isBetterWithGps_ShownTimes(0)
-//                        .locTrackerStart_ShownTimes(1)
-//                        .locTrackerStop_ShownTimes(0)
-//                        .dialog_AskFixLocatingNonSpecificMsg_ShownTimes(0)
-//                        .dialog_AskFixLocatingDuringOrder_ShownTimes(0)
-//                        .dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes(1)
-//                        .dialog_AskFixLocatingForLater_ShownTimes(0)
-//                        .reminders_ShownTimes(0)
-//                        .build()
-//        );
-//
-//        assertBackendCalls(
-//                AssertLocTracker.builder()
-//                        .locTracker_StartedTimes(0)
-//                        .locTracker_StoppedTimes(1)
-//                        .build(),
-//                AssertMainLoop.builder()
-//                        .mainLoopTrackAutoActivation_EnabledTimes(0)
-//                        .mainLoopTrackAutoActivation_DisabledTimes(0)
-//                        .build(),
-//                AssertLocActivator.builder()
-//                        .hasSavedTrackingAutoActivation(false)
-//                        .build(),
-//                AssertSchedulerPositioned.builder()
-//                        .eventReport_TRACKING_ON_ScheduledTimes(1)
-//                        .eventReport_TRACKING_OFF_ScheduledTimes(0)
-//                        .build()
-//        );
-//
-//        assertFinalApplicationState(
-//                AssertFinalAppState.builder()
-//                        .isGpsOn(true)
-//                        .isTrackingOn(true)
-//                        .isLocTrackerRunning(false)
-//                        .isProblemsTrackingFixed(false)
-//                        .isSetAutoStartLocActivator(false)
-//                        .colorToggleTrackingButton(EColorTrackingButton.COLOR_ALARM)
-//                        .eventTrackingOn_ScheduledTimes(1)
-//                        .eventTrackingOff_ScheduledTimes(0)
-//                        .build()
-//        );
-//    }
-//
-//
+    @Test
+    public void appVisible_gpsOn_trackingOff_locationUnavailable() {
+
+        with(
+                WithState.builder()
+                        .appVisible(true)
+                        .gpsOn(true)
+                        .trackingOn(false)
+                        .locAvailableOtherwise(false)
+                        .build()
+        );
+        startAppLoops(false, false);
+        stopMainLoopDoingExcessTasks();
+
+
+        // WHEN
+        // ...........................................................
+        // task MAINLOOP_AUTOSTART_TRACKING will try to start LocTracker
+        // since freshly cleared locStorage will return 0 on getTrackingAutoActivateDate()
+        mainLoopSpy.runAllTasks();
+
+
+        // THEN
+        // ...........................................................
+        assertUiCalls(
+                AssertNotifications.builder()
+                        .notifAskGps_ShownTimes(0)
+                        .notifAskTracking_ShownTimes(0)
+                        .notifAskReminders_ShownTimes(0)
+                        // ...........................
+                        .notifAskGps_CancelledTimes(1)
+                        .notifAskTracking_CancelledTimes(1)
+                        .notifAskReminders_CancelledTimes(0)
+                        .build(),
+                AssertDialogs.builder()
+                        .googleGpsOn_fromNotification_or_ServerCommand_ShownTimes(0)
+                        .googleGpsOn_startTrackingNow_butHasOtherProblems_ShownTimes(0)
+                        .googleGpsOn_fixForLaterTrackingStart_ShownTimes(0)
+                        .googleGpsOn_isBetterWithGps_ShownTimes(0)
+                        .locTrackerStart_ShownTimes(0)
+                        .locTrackerStop_ShownTimes(0)
+                        .dialog_AskFixLocatingNonSpecificMsg_ShownTimes(0)
+                        .dialog_AskFixLocatingDuringOrder_ShownTimes(0)
+                        .dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes(0)
+                        .dialog_AskFixLocatingForLater_ShownTimes(0)
+                        .reminders_ShownTimes(0)
+                        .build()
+        );
+
+        assertBackendCalls(
+                AssertLocTracker.builder()
+                        .locTracker_StartedTimes(0)
+                        .locTracker_StoppedTimes(1)
+                        .build(),
+                AssertMainLoop.builder()
+                        // .mainLoopTrackAutoActivation_EnabledTimes(0)
+                        // .mainLoopTrackAutoActivation_DisabledTimes(0)
+                        .build(),
+                AssertLocActivator.builder()
+                        .hasSavedTrackingAutoActivation(false)
+                        .build(),
+                AssertSchedulerPositioned.builder()
+                        .eventReport_TRACKING_ON_ScheduledTimes(1)
+                        .eventReport_TRACKING_OFF_ScheduledTimes(0)
+                        .build()
+        );
+
+        assertFinalApplicationState(
+                AssertFinalAppState.builder()
+                        .isGpsOn(true)
+                        .isTrackingOn(true)
+                        .isLocTrackerRunning(false)
+                        .isProblemsTrackingFixed(false)
+                        .isSetAutoStartLocActivator(false)
+                        .colorToggleTrackingButton(EColorTrackingButton.COLOR_ALARM)
+                        .eventTrackingOn_ScheduledTimes(1)
+                        .eventTrackingOff_ScheduledTimes(0)
+                        .build()
+        );
+    }
+
+
 //    /**
 //     * APP VISIBLE - GPS OFF
 //     */
@@ -255,8 +245,8 @@ public class TrackGps_AutoMainLoop_Test extends InstrTestBase_Functional {
 //                        .locTracker_StoppedTimes(0)
 //                        .build(),
 //                AssertMainLoop.builder()
-//                        .mainLoopTrackAutoActivation_EnabledTimes(0)
-//                        .mainLoopTrackAutoActivation_DisabledTimes(0)
+//                        // .mainLoopTrackAutoActivation_EnabledTimes(0)
+//                        // .mainLoopTrackAutoActivation_DisabledTimes(0)
 //                        .build(),
 //                AssertLocActivator.builder()
 //                        .hasSavedTrackingAutoActivation(false)
@@ -338,8 +328,8 @@ public class TrackGps_AutoMainLoop_Test extends InstrTestBase_Functional {
 //                        .locTracker_StoppedTimes(0)
 //                        .build(),
 //                AssertMainLoop.builder()
-//                        .mainLoopTrackAutoActivation_EnabledTimes(0)
-//                        .mainLoopTrackAutoActivation_DisabledTimes(0)
+//                        // .mainLoopTrackAutoActivation_EnabledTimes(0)
+//                        // .mainLoopTrackAutoActivation_DisabledTimes(0)
 //                        .build(),
 //                AssertLocActivator.builder()
 //                        .hasSavedTrackingAutoActivation(false)
@@ -422,8 +412,8 @@ public class TrackGps_AutoMainLoop_Test extends InstrTestBase_Functional {
 //                        .locTracker_StoppedTimes(2)
 //                        .build(),
 //                AssertMainLoop.builder()
-//                        .mainLoopTrackAutoActivation_EnabledTimes(0)
-//                        .mainLoopTrackAutoActivation_DisabledTimes(0)
+//                        // .mainLoopTrackAutoActivation_EnabledTimes(0)
+//                        // .mainLoopTrackAutoActivation_DisabledTimes(0)
 //                        .build(),
 //                AssertLocActivator.builder()
 //                        .hasSavedTrackingAutoActivation(false)
@@ -506,8 +496,8 @@ public class TrackGps_AutoMainLoop_Test extends InstrTestBase_Functional {
 //                        .locTracker_StoppedTimes(2)
 //                        .build(),
 //                AssertMainLoop.builder()
-//                        .mainLoopTrackAutoActivation_EnabledTimes(0)
-//                        .mainLoopTrackAutoActivation_DisabledTimes(0)
+//                        // .mainLoopTrackAutoActivation_EnabledTimes(0)
+//                        // .mainLoopTrackAutoActivation_DisabledTimes(0)
 //                        .build(),
 //                AssertLocActivator.builder()
 //                        .hasSavedTrackingAutoActivation(false)
@@ -600,8 +590,8 @@ public class TrackGps_AutoMainLoop_Test extends InstrTestBase_Functional {
 //                        .locTracker_StoppedTimes(1)
 //                        .build(),
 //                AssertMainLoop.builder()
-//                        .mainLoopTrackAutoActivation_EnabledTimes(0)
-//                        .mainLoopTrackAutoActivation_DisabledTimes(0)
+//                        // .mainLoopTrackAutoActivation_EnabledTimes(0)
+//                        // .mainLoopTrackAutoActivation_DisabledTimes(0)
 //                        .build(),
 //                AssertLocActivator.builder()
 //                        .hasSavedTrackingAutoActivation(false)
@@ -690,8 +680,8 @@ public class TrackGps_AutoMainLoop_Test extends InstrTestBase_Functional {
 //                        .locTracker_StoppedTimes(1)
 //                        .build(),
 //                AssertMainLoop.builder()
-//                        .mainLoopTrackAutoActivation_EnabledTimes(0)
-//                        .mainLoopTrackAutoActivation_DisabledTimes(0)
+//                        // .mainLoopTrackAutoActivation_EnabledTimes(0)
+//                        // .mainLoopTrackAutoActivation_DisabledTimes(0)
 //                        .build(),
 //                AssertLocActivator.builder()
 //                        .hasSavedTrackingAutoActivation(false)
@@ -794,8 +784,8 @@ public class TrackGps_AutoMainLoop_Test extends InstrTestBase_Functional {
 //                        .locTracker_StoppedTimes(1)
 //                        .build(),
 //                AssertMainLoop.builder()
-//                        .mainLoopTrackAutoActivation_EnabledTimes(0)
-//                        .mainLoopTrackAutoActivation_DisabledTimes(0)
+//                        // .mainLoopTrackAutoActivation_EnabledTimes(0)
+//                        // .mainLoopTrackAutoActivation_DisabledTimes(0)
 //                        .build(),
 //                AssertLocActivator.builder()
 //                        .hasSavedTrackingAutoActivation(false)
@@ -894,8 +884,8 @@ public class TrackGps_AutoMainLoop_Test extends InstrTestBase_Functional {
 //                        .locTracker_StoppedTimes(1)
 //                        .build(),
 //                AssertMainLoop.builder()
-//                        .mainLoopTrackAutoActivation_EnabledTimes(0)
-//                        .mainLoopTrackAutoActivation_DisabledTimes(0)
+//                        // .mainLoopTrackAutoActivation_EnabledTimes(0)
+//                        // .mainLoopTrackAutoActivation_DisabledTimes(0)
 //                        .build(),
 //                AssertLocActivator.builder()
 //                        .hasSavedTrackingAutoActivation(false)
@@ -994,8 +984,8 @@ public class TrackGps_AutoMainLoop_Test extends InstrTestBase_Functional {
 //                        .locTracker_StoppedTimes(1)
 //                        .build(),
 //                AssertMainLoop.builder()
-//                        .mainLoopTrackAutoActivation_EnabledTimes(0)
-//                        .mainLoopTrackAutoActivation_DisabledTimes(0)
+//                        // .mainLoopTrackAutoActivation_EnabledTimes(0)
+//                        // .mainLoopTrackAutoActivation_DisabledTimes(0)
 //                        .build(),
 //                AssertLocActivator.builder()
 //                        .hasSavedTrackingAutoActivation(false)
@@ -1094,8 +1084,8 @@ public class TrackGps_AutoMainLoop_Test extends InstrTestBase_Functional {
 //                        .locTracker_StoppedTimes(1)
 //                        .build(),
 //                AssertMainLoop.builder()
-//                        .mainLoopTrackAutoActivation_EnabledTimes(0)
-//                        .mainLoopTrackAutoActivation_DisabledTimes(0)
+//                        // .mainLoopTrackAutoActivation_EnabledTimes(0)
+//                        // .mainLoopTrackAutoActivation_DisabledTimes(0)
 //                        .build(),
 //                AssertLocActivator.builder()
 //                        .hasSavedTrackingAutoActivation(false)

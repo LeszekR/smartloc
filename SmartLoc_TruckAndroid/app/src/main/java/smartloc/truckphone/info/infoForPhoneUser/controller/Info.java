@@ -642,9 +642,13 @@ public class Info {
         reminders.checkShowReminders();
     }
 
-    public void showNotifDialogReminders(@Nullable ProblemArr reminderProblems, boolean showImmediately) {
-        reminders.showReminders(reminderProblems, showImmediately);
-        notifications.showAskReminders();
+    public void showOrCancelNotifDialogReminders(@Nullable ProblemArr reminderProblems) {
+        if (util.isArrayEmpty(reminderProblems))
+            cancelNotifDialogReminders();
+        else {
+            reminders.showReminders(reminderProblems, false);
+            notifications.showAskReminders();
+        }
     }
 
     public void cancelNotifDialogReminders() {

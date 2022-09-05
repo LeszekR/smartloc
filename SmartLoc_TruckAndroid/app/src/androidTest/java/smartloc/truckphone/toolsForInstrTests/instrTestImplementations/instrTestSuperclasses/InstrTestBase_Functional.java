@@ -17,7 +17,6 @@ import static org.mockito.ArgumentMatchers.anyBoolean;
 import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.ArgumentMatchers.anyLong;
 import static org.mockito.ArgumentMatchers.eq;
-import static org.mockito.ArgumentMatchers.isNull;
 import static org.mockito.ArgumentMatchers.nullable;
 import static org.mockito.Mockito.doNothing;
 import static org.mockito.Mockito.reset;
@@ -158,7 +157,10 @@ public class InstrTestBase_Functional extends InstrTestBase {
         // Show the new state in UI
         mainThread(() -> {
                     infoSpy.trackingAskUpdateStatusNoDialog(appStateSpy.checkForLocatingNow());
-                    remindersSpy.setProblemsAndSave(appStateSpy.checkForReminders());
+
+                    doNothing().when(dialogsSpy).askReminders();
+                    doNothing().when(dialogsSpy).repeatReminders();
+                    infoSpy.showOrCancelNotifDialogReminders(appStateSpy.checkForReminders());
                 }
         );
 
@@ -204,8 +206,9 @@ public class InstrTestBase_Functional extends InstrTestBase {
             reset(mainLoopSpy, mainLoopEngineSpy);
         } else {
             mainLoopSpy.doNothingExceptInTasks();
-            doNothing().when(mainLoopEngineSpy).startLoop(any(), anyLong());
-            doNothing().when(mainLoopEngineSpy).startLoop(isNull(), anyLong());
+            doNothing().when(mainLoopEngineSpy).startLoop(nullable(ProblemArr.class), anyLong());
+//            doNothing().when(mainLoopEngineSpy).startLoop(any(), anyLong());
+//            doNothing().when(mainLoopEngineSpy).startLoop(isNull(), anyLong());
         }
 
         if (startLocTracker) {
@@ -472,12 +475,12 @@ public class InstrTestBase_Functional extends InstrTestBase {
 
     @Builder
     public static class AssertMainLoop {
-        @Builder.Default public final Integer mainLoopTrackAutoActivation_EnabledTimes = null;
-        @Builder.Default public final Integer mainLoopTrackAutoActivation_DisabledTimes = null;
+//        @Builder.Default public final Integer mainLoopTrackAutoActivation_EnabledTimes = null;
+//        @Builder.Default public final Integer mainLoopTrackAutoActivation_DisabledTimes = null;
 
         public void verifyMe() {
-            assert mainLoopTrackAutoActivation_EnabledTimes != null;
-            assert mainLoopTrackAutoActivation_DisabledTimes != null;
+//            assert mainLoopTrackAutoActivation_EnabledTimes != null;
+//            assert mainLoopTrackAutoActivation_DisabledTimes != null;
         }
     }
 

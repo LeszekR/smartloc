@@ -166,8 +166,7 @@ public class Reminders implements ILoopTaskSuccessChecker {
         return brothersId_Problems(R.string.dialog_reminders_with_problems, R.string.dialog_reminders_ok);
     }
 
-    /** Only protected for test implementation */
-    protected void setProblemsAndSave(@Nullable ProblemArr newProblems) {
+    private void setProblemsAndSave(@Nullable ProblemArr newProblems) {
 
         if (newProblems == null) {
             problems.clear();
