@@ -159,7 +159,7 @@ public class AppState {
     // =============================================================================================
     @Nullable
     public ProblemArr checkForAppRequirements() {
-        return checkForFeature(Requirements.APP);
+        return checkForFeature(Requirements.APP_COMMON);
     }
 
     @Nullable
@@ -403,7 +403,7 @@ public class AppState {
         ProblemArr problemArr = checkForServer();
         if (problemArr == null || problemArr.isEmpty())
             return HTTP_OK;
-        if (problemArr.containsAny(Requirements.APP))
+        if (problemArr.containsAny(Requirements.APP_COMMON))
             return OUT;
         else if (problemArr.containsAny(Requirements.SERVER_COMMON))
             return OUT;

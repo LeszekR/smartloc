@@ -31,12 +31,10 @@ import static smartloc.truckphone.main.controller.requirements.EProblem.TRACKING
 public class Requirements {
     
     // all requirements of the app
-    public static final EProblem[] APP = {
+    public static final EProblem[] APP_COMMON = {
             RODO_DENIED,
             PHONE_MISSING,
-            PASSWORD_MISSING,
-            GOOGLE_MISSING,
-            GOOGLE_OFF
+            PASSWORD_MISSING
     };
 
     public static final EProblem[] SERVER_COMMON = {
@@ -107,7 +105,8 @@ public class Requirements {
 
     // Requirement groups
     public static final EProblem[] group_SERVER_ALL = joinReqsArrays(
-            APP,
+            APP_COMMON,
+            AUTH,
             SERVER_COMMON,
             SERVER_HTTP,
             SERVER_SMS

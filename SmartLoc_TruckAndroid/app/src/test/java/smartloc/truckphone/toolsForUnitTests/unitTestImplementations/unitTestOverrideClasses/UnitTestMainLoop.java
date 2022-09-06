@@ -153,7 +153,7 @@ public class UnitTestMainLoop extends MainLoop {
         // MAINLOOP_REMINDERS
         // ...........................................................................
         if (!tasksArr.contains(MAINLOOP_REMINDERS))
-            doNothing().when(this).reminders();
+            doNothing().when(this).remindersDialog();
 //        if (!tasksArr.contains(MAINLOOP_REMINDERS_NOTIFICATION))
 //            doNothing().when(this).remindersNotification();
 
@@ -276,8 +276,8 @@ public class UnitTestMainLoop extends MainLoop {
     }
 
     @Override
-    public void reminders() {
-        MyLog.d(TAG, "\t==> reminders()");
-        super.reminders();
+    public void remindersDialog() {
+        MyLog.d(TAG, "\t==> remindersDialog()");
+        super.remindersDialog();
     }
 }

@@ -306,7 +306,7 @@ public class MainLoop extends TaskRunner<Void> {
                 config.INTERVAL_REMINDER,
                 config.INTERVAL_FAILED_TASK_COMMON,
                 Reminders.class,
-                this::reminders,
+                this::remindersDialog,
                 false);
 
         taskReminders = getTask(MAINLOOP_REMINDERS);
@@ -504,28 +504,34 @@ public class MainLoop extends TaskRunner<Void> {
     protected void updateUi() {
         // If locating has problems we do not show dialog fixLocating here because
         // - either the app is not visible
-        // - or reminders will show the problems just now if locating problem list has just changed
+        // - or remindersDialog will show the problems just now if locating problem list has just changed
         // (Reminders will not show if the problems have not changed and it is still not time to
-        // repeat reminders dialog after it was last shown)
+        // repeat remindersDialog dialog after it was last shown)
         info.trackingAskUpdateStatusNoDialog(locatingProblems);
 
         // current state of reminderProblems after LocActivator possibly started LocTracker
         collectReminderProblems(appProblems, serverProblems, locatingProblems);
 
+        // Reminders notification is shown/cancelled independently of reminders dialog. It always
+        // is shown when there are any reminder problems and cancelled when there are none.
+        final boolean shouldShowRemindersNotif = !util.isArrayEmpty(reminderProblems);
+        info.showCancelRemindersNotif(shouldShowRemindersNotif);
+
         // If
-        // - remainders are not scheduled in this run of runAllTasks()
+        // - remaindersDialog task is not scheduled in this run of runAllTasks()
         // - but new reminder problems are found
         // - or reminder problems have just been reduced to none
-        // reminders() will be run immediately and:
+        // remindersDialog() will be run immediately and:
         // - if there are new problems it will show reminders dialog
         // - if problems have just been fixed it will remove reminders dialog from Dialogs.dialogQueue
-        // and cancel reminders notification
+        // MainLoop does NOT show reminders-ok version of the dialog, it is only shown from notification
+        // if the user fixed the problems but MainLoop.runAllTasks() has not run yet to remove the notification
         final boolean runRemindersNow = info.shouldRunRemindersNow(reminderProblems);
         remindersToggle(runRemindersNow);
     }
 
-    protected void reminders() {
-        info.showOrCancelNotifDialogReminders(reminderProblems);
+    protected void remindersDialog() {
+        info.showRemindersDialog(reminderProblems);
     }
 
 
@@ -542,7 +548,10 @@ public class MainLoop extends TaskRunner<Void> {
             reminderProblems = null;
 
         else {
-            if (reminderProblems == null) reminderProblems = new ProblemArr();
+            if (reminderProblems == null)
+                reminderProblems = new ProblemArr();
+            else
+                reminderProblems.clear();
 
             reminderProblems.addAllElementsUnique(appProblems);
             reminderProblems.addAllElementsUnique(locatingProblems);
@@ -568,12 +577,12 @@ public class MainLoop extends TaskRunner<Void> {
             // will restore EMainTask.REMINDER.interval to its LoopTask.successInterval
             enableTaskRepsUnlimited(MAINLOOP_REMINDERS, false, false);
 
-        // "runRemindersTaskNow=true" achieves this: each new reminders makes reminders window appear
-        // immediately even if has been shown less than reminders-interval before in MainLoop;
+        // "runRemindersTaskNow=true" achieves this: each new remindersDialog makes remindersDialog window appear
+        // immediately even if has been shown less than remindersDialog-interval before in MainLoop;
         // it makes the following MAINLOOP_REMINDERS task show the dialog
         //
-        // "runRemindersTaskNow=false" will prevent reminders to show immediately if the problems have
-        // not changed and reminders-task is enabled already - in which case reminders will be
+        // "runRemindersTaskNow=false" will prevent remindersDialog to show immediately if the problems have
+        // not changed and remindersDialog-task is enabled already - in which case remindersDialog will be
         // shown at its next interval.
         //
         // We run MAINLOOP_REMINDERS both with reminderProblems full or null - since when null

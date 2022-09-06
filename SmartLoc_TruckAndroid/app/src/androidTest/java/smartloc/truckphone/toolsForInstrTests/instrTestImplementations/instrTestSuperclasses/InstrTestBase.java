@@ -232,7 +232,7 @@ public class InstrTestBase {
         locTrackerSpy.stop();
         clearStorage();
 
-        // stop MainLoop from showing reminders dialog at loop start
+        // stop MainLoop from showing remindersDialog dialog at loop start
         mainLoopSpy.getTask(EMainTask.MAINLOOP_REMINDERS).setTimeNextRun(Integer.MAX_VALUE);
 
         cancelAllNotifications();
@@ -261,7 +261,7 @@ public class InstrTestBase {
 
         // Next test app class constructors will receive clean storage - without old ones:
         // - dialogs,
-        // - reminders,
+        // - remindersDialog,
         // - nextRunTimes,
         // etc
         clearStorage();

@@ -232,14 +232,14 @@ public class AppState_Test {
         assertTrue(equalProblemArr(problemArr, appState.checkForServer()));
         clearProblems(problemArr);
 
-        problemArr.add(EProblem.GOOGLE_OFF);  // when no net-permissions we also get NETWORK_OFF problem
-        createProblem(problemArr, EProblem.GOOGLE_MISSING);
-        assertTrue(equalProblemArr(problemArr, appState.checkForServer()));
-        clearProblems(problemArr);
-
-        createProblem(problemArr, EProblem.GOOGLE_OFF);
-        assertTrue(equalProblemArr(problemArr, appState.checkForServer()));
-        clearProblems(problemArr);
+//        problemArr.add(EProblem.GOOGLE_OFF);  // when no net-permissions we also get NETWORK_OFF problem
+//        createProblem(problemArr, EProblem.GOOGLE_MISSING);
+//        assertTrue(equalProblemArr(problemArr, appState.checkForServer()));
+//        clearProblems(problemArr);
+//
+//        createProblem(problemArr, EProblem.GOOGLE_OFF);
+//        assertTrue(equalProblemArr(problemArr, appState.checkForServer()));
+//        clearProblems(problemArr);
 
         createProblem(problemArr, EProblem.PERMISSION_SMS_OFF);
         assertTrue(equalProblemArr(problemArr, appState.checkForServer()));

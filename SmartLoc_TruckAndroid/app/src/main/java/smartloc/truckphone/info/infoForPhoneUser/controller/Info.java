@@ -205,12 +205,12 @@ public class Info {
         // CASE 1: problems == null
         // If server problems existed before and now are fixed:
         // - Reminders will check current problems on their next call and they will not show
-        // - reminders-notification will be cancelled by MainLoop in next call to runAllTasks()
+        // - remindersDialog-notification will be cancelled by MainLoop in next call to runAllTasks()
         // (In case the notification persists while all problems were solved - tapping it will show
         // dialog "All problems are fixed now")
 
         // TODO 2: TEST when problems not null then
-        //  + Reminders.showReminders is called
+        //  + Reminders.showRemindersDialog is called
         //  + notification askReminders is shown
         // CASE 2: problems != null
         if (problems != null) {
@@ -248,8 +248,10 @@ public class Info {
     }
 
     private void checkCancelRemindersNotif() {
-        if (appState.checkForReminders() == null)
-            cancelNotifDialogReminders();
+        if (appState.checkForReminders() == null) {
+            dialogs.dropDialog(Reminders.makeBrotherRemindersName());
+            showCancelRemindersNotif(false);
+        }
     }
 
     // TODO 2: TEST consider testing all methods below, create necessary tests - for those
@@ -484,7 +486,7 @@ public class Info {
             textId = R.string.button_main_tracking_disable_or_fix;
             colorId = R.color.background_button_main_warning;
         } else {
-            textId =    R.string.button_main_tracking_disable;
+            textId = R.string.button_main_tracking_disable;
             colorId = R.color.background_button_main_ok;
         }
         actvMainViewModel.updateButtonTracking(new DataButtonWithText(textId, colorId));
@@ -625,7 +627,7 @@ public class Info {
 
     // MAINLOOP_REMINDERS */
     // ==============================================================================================
-    // DONE directly in MainLoop -> Reminders - to keep both call to showReminders and
+    // DONE directly in MainLoop -> Reminders - to keep both call to showRemindersDialog and
     // Reminders successChecker in one place
     public boolean shouldRunRemindersNow(@Nullable ProblemArr reminderProblems) {
         return reminders.shouldRunRemindersNow(reminderProblems);
@@ -642,21 +644,15 @@ public class Info {
         reminders.checkShowReminders();
     }
 
-    public void showOrCancelNotifDialogReminders(@Nullable ProblemArr reminderProblems) {
-        if (util.isArrayEmpty(reminderProblems))
-            cancelNotifDialogReminders();
-        else {
-            reminders.showReminders(reminderProblems, false);
+    public void showRemindersDialog(@Nullable ProblemArr reminderProblems) {
+        reminders.showReminders(reminderProblems, false);
+    }
+
+    public void showCancelRemindersNotif(boolean show) {
+        if (show)
             notifications.showAskReminders();
-        }
-    }
-
-    public void cancelNotifDialogReminders() {
-        dialogs.dropDialog(Reminders.makeBrotherRemindersName());
-        notifications.cancelAskReminders();
-    }
-
-    public void showNotifReminders() {
+        else
+            notifications.cancelAskReminders();
     }
 
     public void askDoExit() {

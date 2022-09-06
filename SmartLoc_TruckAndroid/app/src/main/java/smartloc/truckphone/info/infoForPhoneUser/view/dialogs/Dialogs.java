@@ -47,7 +47,7 @@ import static smartloc.truckphone.info.infoForPhoneUser.view.dialogs.DialogFrag_
  * <ul>
  *     <li>{@link Info} which is central hub for all UI elements other than <tt>Activities</tt>
  *     providing communication with the user,</li>
- *     <li>{@link Reminders} whose purpose contains direct control over showing reminders dialog
+ *     <li>{@link Reminders} whose purpose contains direct control over showing remindersDialog dialog
  *     and which is part of <tt>smartloc.truckphone.info.infoForPhoneUser</tt> package where
  *     {@link Info} resides.</li>
  * <br><br>
@@ -116,7 +116,7 @@ public class Dialogs {
     //  -> click ok
     //  -> dialog tracking problems should return
     //  -> click fix problem
-    //  -> all problems fixed -> reminders should return
+    //  -> all problems fixed -> remindersDialog should return
 
     // TODO 1: Wątki
     //        -	główny (dialogi)

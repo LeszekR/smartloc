@@ -147,9 +147,7 @@ public class InstrTestMainLoop extends MainLoop {
         // MAINLOOP_REMINDERS
         // ...........................................................................
         if (!tasksArr.contains(MAINLOOP_REMINDERS))
-            doNothing().when(this).reminders();
-//        if (!tasksArr.contains(MAINLOOP_REMINDERS_NOTIFICATION))
-//            doNothing().when(this).remindersNotification();
+            doNothing().when(this).remindersDialog();
 
         // DELETE OLD PACKETS
         // ...........................................................................
@@ -272,9 +270,9 @@ public class InstrTestMainLoop extends MainLoop {
     // MAINLOOP_REMINDERS
     // ...........................................................................
     @Override
-    public void reminders() {
-        MyLog.d(TAG, "\t==> reminders()");
-        super.reminders();
+    public void remindersDialog() {
+        MyLog.d(TAG, "\t==> remindersDialog()");
+        super.remindersDialog();
     }
 }
 

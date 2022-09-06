@@ -63,7 +63,7 @@ public class Reminders_Test extends InstrTestBase {
     public void whenSavedReminders_empty__appStarts_withReminders_empty() {
         reqsStorage.setReminders(null);
 
-        // Do NOT create reminders in setUp() - we need to set ReqsStorage first
+        // Do NOT create remindersDialog in setUp() - we need to set ReqsStorage first
         Reminders reminders = new Reminders(appStateSpy, util, dialogsSpy, reqsStorage);
         assertEquals(0, reminders.getProblems().size());
     }
@@ -76,7 +76,7 @@ public class Reminders_Test extends InstrTestBase {
         problems.add(EProblem.ORDER_NEW);
         reqsStorage.setReminders(problems.convertToString());
 
-        // Do NOT create reminders in setUp() - we need to set ReqsStorage first
+        // Do NOT create remindersDialog in setUp() - we need to set ReqsStorage first
         Reminders reminders = new Reminders(appStateSpy, util, dialogsSpy, reqsStorage);
         assertTrue(equalProblems(problems, reminders.getProblems()));
     }
@@ -165,7 +165,7 @@ public class Reminders_Test extends InstrTestBase {
         Reminders reminders = appGraph.reminders();
         uiLaunchApp();
 
-        // first we show any other dialog to prevent first-scheduled reminders from
+        // first we show any other dialog to prevent first-scheduled remindersDialog from
         // showing and purging Dialogs.dialogQueue from its brothers
         mainThread(() -> dialogsSpy.dlgAskDoExit());
 
@@ -198,7 +198,7 @@ public class Reminders_Test extends InstrTestBase {
         viewWaitWithProblem(RODO_DENIED).check(isShowing());
         viewWaitWithTextId(R.string.dialog_button_cancel).perform(click());
 
-        // all other scheduled reminders should not show
+        // all other scheduled remindersDialog should not show
         assertNotExistsWithTextId(R.string.dialog_reminders_with_problems);
         verify(dialogsSpy, times(5)).dropDialog(eq(makeBrotherRemindersName()));
     }
@@ -220,9 +220,9 @@ public class Reminders_Test extends InstrTestBase {
         //  SCENARIO - WITH on top - withSimple problems
         //  - opening dialog from notification when other dialog is in foreground - new dialog
         //    should appear immediately after closing the visible one
-        //  - reminders show problems
+        //  - remindersDialog show problems
         //  - MainLoop task[MAINLOOP_REMINDERS] timeNextRun is set as now + successInterval
-        //  - previously scheduled Dialogs.askReminders() dialog is dropped after showing reminders from notification
+        //  - previously scheduled Dialogs.askReminders() dialog is dropped after showing remindersDialog from notification
         // ...........................................................
         // APP VISIBLE
         clearRemindersStorage();
@@ -242,9 +242,9 @@ public class Reminders_Test extends InstrTestBase {
 
 
         //  SCENARIO - app visible - NO dialog on top - withSimple problems
-        //  - reminders show problems
+        //  - remindersDialog show problems
         //  - MainLoop task[MAINLOOP_REMINDERS] timeNextRun is set as now + successInterval
-        //  - previously scheduled Dialogs.askReminders() dialog is dropped after showing reminders from notification
+        //  - previously scheduled Dialogs.askReminders() dialog is dropped after showing remindersDialog from notification
         // ...........................................................
         // APP VISIBLE
         clearRemindersStorage();
@@ -273,7 +273,7 @@ public class Reminders_Test extends InstrTestBase {
 
 
         //  SCENARIO - WITH dialog on top - NO problems
-        //  - reminders show ok-message
+        //  - remindersDialog show ok-message
         //  - MainLoop task[MAINLOOP_REMINDERS] is disabled
         //  - previously scheduled Dialogs.askReminders() dialog is dropped
         // ...........................................................
@@ -295,7 +295,7 @@ public class Reminders_Test extends InstrTestBase {
 
 
         //  SCENARIO - with NO dialog on top - NO problems
-        //  - reminders show ok-message
+        //  - remindersDialog show ok-message
         //  - MainLoop task[MAINLOOP_REMINDERS] is disabled
         //  - previously scheduled Dialogs.askReminders() dialog is dropped
         // ...........................................................
@@ -324,7 +324,7 @@ public class Reminders_Test extends InstrTestBase {
         // see: showNotifReminders_tapNotif_assertReminders() below
         mainThread(() -> dialogsSpy.dlgAskDoExit());
 
-        // simulate other reminders waiting to show (just one, Reminders drop others on scheduling new)
+        // simulate other remindersDialog waiting to show (just one, Reminders drop others on scheduling new)
         mainThread(() -> dialogsSpy.askReminders());
 
         assertEquals(1, dialogsSpy.countBrothers(brothersId));
@@ -364,7 +364,7 @@ public class Reminders_Test extends InstrTestBase {
             espressoWaitClick_checkNotShowing_ByTextIds(R.string.dialog_button_dont_quit);
         }
 
-        // ASSERT reminders dialog is showing, and contains required text
+        // ASSERT remindersDialog dialog is showing, and contains required text
         assertTrue(deviceWaitForVisible(uiByTextContainsId(textIdWithProblems)));
 
         // ASSERT MainLoop task[MAINLOOP_REMINDERS] is enabled|disabled as required
@@ -375,7 +375,7 @@ public class Reminders_Test extends InstrTestBase {
         } else
             assertFalse(remindersTask.isActive());
 
-        // ASSERT Reminders have dropped all brothers before showing reminders dialog
+        // ASSERT Reminders have dropped all brothers before showing remindersDialog dialog
         assertEquals(0, dialogsSpy.countBrothers(brothersId));
 
         // close Reminders dialog

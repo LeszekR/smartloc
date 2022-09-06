@@ -28,16 +28,16 @@ public class WaitingUtils {
             WaitingLock.lock(tag, msg, waiter);
     }
 
-    public static synchronized boolean waitForIdle(int delay, int timeout, int interval, EWaiter... waiters) {
-        WaitingThread waitingThread = getWaitingThread(delay, timeout, interval, waiters);
+    public static synchronized boolean waitForIdle(int delayMs, int timeoutMs, int intervalMs, EWaiter... waiters) {
+        WaitingThread waitingThread = getWaitingThread(delayMs, timeoutMs, intervalMs, waiters);
         boolean result = waitingThread.blockAndJustWait(true);
         waitingThread.stopRun();
         return result;
     }
 
     @NonNull
-    public static WaitingThread getWaitingThread(int delay, int timeout, int interval, EWaiter... waiters) {
-        return new WaitingThread(delay, timeout, interval) {
+    public static WaitingThread getWaitingThread(int delayMs, int timeoutMs, int intervalMs, EWaiter... waiters) {
+        return new WaitingThread(delayMs, timeoutMs, intervalMs) {
             public boolean task() {
                 boolean result = true;
                 for (EWaiter waiter : waiters)
@@ -49,12 +49,12 @@ public class WaitingUtils {
 
     public static synchronized WaitingThread lockAndStartWaiting(
             String tag, String msg,
-            int delay, int timeout, int interval, boolean throwOnFail, EWaiter... waiters) {
+            int delayMs, int timeoutMs, int intervalMs, boolean throwOnFail, EWaiter... waiters) {
 
         for (EWaiter waiter : waiters)
             WaitingLock.lock(tag, msg, waiter);
 
-        WaitingThread waitingThread = getWaitingThread(delay, timeout, interval, waiters);
+        WaitingThread waitingThread = getWaitingThread(delayMs, timeoutMs, intervalMs, waiters);
         waitingThread.setThrowOnFail(throwOnFail);
         waitingThread.start();
         return waitingThread;
@@ -65,9 +65,9 @@ public class WaitingUtils {
     }
 
     public static synchronized boolean lockAll_and_waitForIdle(
-            String tag, String msg, int delay, int timeout, int interval, EWaiter... waiters) {
+            String tag, String msg, int delayMs, int timeoutMs, int intervalMs, EWaiter... waiters) {
         lockAll(tag, msg, waiters);
-        return waitForIdle(delay, timeout, interval, waiters);
+        return waitForIdle(delayMs, timeoutMs, intervalMs, waiters);
     }
 
     public static void justBlockAndWait(int waitMs, int intervalMs) {
