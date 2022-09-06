@@ -9,13 +9,13 @@ import lombok.Setter;
 import smartloc.truckphone.features.tracking.controller.LocActivator;
 import smartloc.truckphone.globals.utils.Util;
 import smartloc.truckphone.info.infoForPhoneUser.controller.Info;
-import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
-import smartloc.truckphone.info.infoForPhoneUser.controller.problems.ProblemFixer;
+import smartloc.truckphone.main.controller.requirements.EProblem;
+import smartloc.truckphone.info.infoForPhoneUser.controller.ProblemFixer;
 import smartloc.truckphone.main.controller.main.AppState;
 import smartloc.truckphone.main.controller.main.Main;
 
-import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.DATA_WIPED;
-import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.SERVER_OUT;
+import static smartloc.truckphone.main.controller.requirements.EProblem.DATA_WIPED;
+import static smartloc.truckphone.main.controller.requirements.EProblem.SERVER_OUT;
 
 
 @Singleton

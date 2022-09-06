@@ -3,7 +3,7 @@ package smartloc.truckphone.main.controller.main;
 import org.junit.Before;
 import org.junit.Test;
 
-import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
+import smartloc.truckphone.main.controller.requirements.EProblem;
 import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestLocationManager;
 import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestSuperclasses.InstrTestBaseUiAuto_AppLaunched;
 import smartloc.truckphone.toolsForInstrTests.instrTestUtils.SwitchState;

@@ -24,7 +24,7 @@ import smartloc.truckphone.exceptions.MException;
 import smartloc.truckphone.globals.components.model.ProblemArr;
 import smartloc.truckphone.globals.components.taskRunner.LoopTask;
 import smartloc.truckphone.globals.utils.UtilStatic;
-import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
+import smartloc.truckphone.main.controller.requirements.EProblem;
 import smartloc.truckphone.main.controller.main.Main;
 import smartloc.truckphone.testTools.MyLog;
 import smartloc.truckphone.test_helpers.waiting_counters.WaitingThread;

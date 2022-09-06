@@ -4,6 +4,7 @@ import org.junit.Before;
 import org.junit.Test;
 
 import smartloc.truckphone.R;
+import smartloc.truckphone.main.controller.requirements.EProblem;
 import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestSuperclasses.InstrTestBase;
 import smartloc.truckphone.toolsForInstrTests.instrTestUtils.SwitchState;
 

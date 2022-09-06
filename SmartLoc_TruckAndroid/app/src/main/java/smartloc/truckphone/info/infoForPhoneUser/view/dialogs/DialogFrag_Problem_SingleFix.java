@@ -10,8 +10,8 @@ import java.util.Objects;
 
 import lombok.Setter;
 import smartloc.truckphone.R;
-import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
-import smartloc.truckphone.info.infoForPhoneUser.controller.problems.ProblemFixer;
+import smartloc.truckphone.main.controller.requirements.EProblem;
+import smartloc.truckphone.info.infoForPhoneUser.controller.ProblemFixer;
 import smartloc.truckphone.testTools.DebugSettings;
 
 import static smartloc.truckphone.info.infoForPhoneUser.view.dialogs.DialogParams.addButton;

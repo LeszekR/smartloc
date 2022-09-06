@@ -8,8 +8,9 @@ import org.mockito.MockitoAnnotations;
 import org.robolectric.RobolectricTestRunner;
 
 import smartloc.truckphone.globals.components.model.ProblemArr;
+import smartloc.truckphone.globals.utils.Util;
 import smartloc.truckphone.info.infoForPhoneUser.controller.Reminders;
-import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
+import smartloc.truckphone.main.controller.requirements.EProblem;
 import smartloc.truckphone.info.infoForPhoneUser.view.dialogs.Dialogs;
 import smartloc.truckphone.main.controller.main.AppState;
 import smartloc.truckphone.main.controller.main.Main;
@@ -29,7 +30,7 @@ public class Reminders_Test {
     @Mock Dialogs dialogMock;
     @Mock ReqsStorage reqsStorageMock;
 
-    private final Main main = new Main();
+    private final Util util = new Util(new Main());
 
     @Before
     public void setUp() {
@@ -38,7 +39,7 @@ public class Reminders_Test {
     }
 
     @Test
-    public void shouldRunOnStart() {
+    public void shouldRunRemindersNow() {
 
         doReturn(true).when(appStateSpy).isAppVisible();
         ProblemArr newProblems = new ProblemArr();

@@ -25,7 +25,7 @@ import smartloc.truckphone.features.messages.view.ActvMessages;
 import smartloc.truckphone.features.orders.view.ActvOrdersAll;
 import smartloc.truckphone.globals.components.activityComponents.BaseActivity;
 import smartloc.truckphone.globals.utils.UtilStatic;
-import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
+import smartloc.truckphone.main.controller.requirements.EProblem;
 import smartloc.truckphone.main.view.ActvMain;
 
 import static android.content.Context.NOTIFICATION_SERVICE;

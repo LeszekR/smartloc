@@ -1,4 +1,4 @@
-package smartloc.truckphone.info.infoForPhoneUser.controller.problems;
+package smartloc.truckphone.info.infoForPhoneUser.controller;
 
 import android.content.Intent;
 
@@ -16,9 +16,9 @@ import smartloc.truckphone.features.tracking.controller.LocActivator;
 import smartloc.truckphone.globals.components.model.ProblemArr;
 import smartloc.truckphone.globals.utils.EPhoneSettings;
 import smartloc.truckphone.globals.utils.Util;
-import smartloc.truckphone.info.infoForPhoneUser.controller.Info;
 import smartloc.truckphone.main.controller.main.AppState;
 import smartloc.truckphone.main.controller.main.Main;
+import smartloc.truckphone.main.controller.requirements.EProblem;
 
 import static smartloc.truckphone.BuildConfig.APPLICATION_ID;
 
@@ -36,7 +36,6 @@ public class ProblemFixer {
     protected final Info info;
     protected final LocActivator locActivator;
     protected final Util util;
-//    @Setter protected Info info;
 
     @Setter private ProblemArr problems;
 
@@ -46,6 +45,7 @@ public class ProblemFixer {
             @NonNull AppState appState,
             @NonNull Info info,
             @NonNull LocActivator locActivator, @NotNull Util util) {
+
         this.main = main;
         this.appState = appState;
         this.info = info;

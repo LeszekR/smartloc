@@ -7,7 +7,7 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.Objects;
 
-import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
+import smartloc.truckphone.main.controller.requirements.EProblem;
 import smartloc.truckphone.R;
 
 public class ProblemFixButton extends androidx.appcompat.widget.AppCompatButton {

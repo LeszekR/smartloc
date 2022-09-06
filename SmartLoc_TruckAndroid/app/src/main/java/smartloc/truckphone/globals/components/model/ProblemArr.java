@@ -10,7 +10,7 @@ import java.util.Comparator;
 import java.util.List;
 
 import androidx.annotation.Nullable;
-import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
+import smartloc.truckphone.main.controller.requirements.EProblem;
 
 import static smartloc.truckphone.globals.configuration.StringConstants.SAVED_LIST_SEPARATOR;
 

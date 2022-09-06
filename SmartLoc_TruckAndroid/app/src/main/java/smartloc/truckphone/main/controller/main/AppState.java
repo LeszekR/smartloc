@@ -40,10 +40,11 @@ import smartloc.truckphone.features.tracking.model.LocStorage;
 import smartloc.truckphone.globals.components.model.ProblemArr;
 import smartloc.truckphone.globals.configuration.Config;
 import smartloc.truckphone.globals.utils.UtilsTime;
-import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
 import smartloc.truckphone.info.infoForPhoneUser.model.EServerStatus;
 import smartloc.truckphone.main.controller.main.mainLoop.EMainTask;
+import smartloc.truckphone.main.controller.requirements.EProblem;
 import smartloc.truckphone.main.controller.requirements.Permissions;
+import smartloc.truckphone.main.controller.requirements.Requirements;
 import smartloc.truckphone.main.model.MainStorage;
 import smartloc.truckphone.main.model.ReqsStorage;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.ESendNowMode;
@@ -52,33 +53,15 @@ import smartloc.truckphone.netGsmComm.model.packet.PacketToServer;
 import smartloc.truckphone.testTools.DebugSettings;
 
 import static smartloc.truckphone.globals.components.taskRunner.TaskRunnerStorage.makeStorageId_interval;
-import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.FIREBASE_MISSING;
-import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.GOOGLE_MISSING;
-import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.GOOGLE_OFF;
-import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.GPS_OFF;
-import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.GSM_SIGNAL_LOST;
-import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.HTTP_CONN_TIMEOUT;
-import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.HTTP_SERV_NOT_FOUND;
-import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.NETWORK_LONG_OFF;
-import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.NETWORK_OFF;
-import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.PASSWORD_MISSING;
-import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.PERMISSIONS_ANY_OFF;
-import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.PERMISSION_CAMERA_OFF;
-import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.PERMISSION_FILES_OFF;
-import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.PERMISSION_LOC_OFF;
-import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.PERMISSION_NET_OFF;
-import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.PERMISSION_SMS_OFF;
-import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.PHONE_MISSING;
-import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.RODO_DENIED;
-import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.SERVER_OUT;
-import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.SERV_ACTIVATE_WINDOW_EXPIRED;
-import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.SERV_INTERNAL_ERR;
-import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.SERV_PASSWORD_REJECT;
-import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.SERV_PHONE_UNKNOWN_TO_SERVER;
-import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.TRACKING_OFF;
 import static smartloc.truckphone.info.infoForPhoneUser.model.EServerStatus.HTTP_OK;
 import static smartloc.truckphone.info.infoForPhoneUser.model.EServerStatus.OUT;
 import static smartloc.truckphone.info.infoForPhoneUser.model.EServerStatus.SMS_OK;
+import static smartloc.truckphone.main.controller.requirements.EProblem.FIREBASE_MISSING;
+import static smartloc.truckphone.main.controller.requirements.EProblem.PASSWORD_MISSING;
+import static smartloc.truckphone.main.controller.requirements.EProblem.PERMISSIONS_ANY_OFF;
+import static smartloc.truckphone.main.controller.requirements.EProblem.PHONE_MISSING;
+import static smartloc.truckphone.main.controller.requirements.EProblem.RODO_DENIED;
+import static smartloc.truckphone.main.controller.requirements.EProblem.SERVER_OUT;
 import static smartloc.truckphone.main.controller.requirements.EServerErr.ERR_HTTP_CONN_TIMEOUT;
 import static smartloc.truckphone.main.controller.requirements.EServerErr.ERR_HTTP_SERV_INTERNAL_ERR;
 import static smartloc.truckphone.main.controller.requirements.EServerErr.ERR_HTTP_SERV_NOT_FOUND;
@@ -119,108 +102,6 @@ public class AppState {
 
     @Setter private boolean isAuthCheckerWorking;
 
-    // all requirements of the app
-    private final EProblem[] REQUIREMENTS_APP = {
-            RODO_DENIED,
-            PHONE_MISSING,
-            PASSWORD_MISSING,
-            GOOGLE_MISSING,
-            GOOGLE_OFF
-    };
-
-    private final EProblem[] REQUIREMENTS_SERVER_COMMON = {
-            GSM_SIGNAL_LOST,
-            SERV_PHONE_UNKNOWN_TO_SERVER,
-            SERV_ACTIVATE_WINDOW_EXPIRED,
-            SERV_PASSWORD_REJECT
-    };
-    private final EProblem[] REQUIREMENTS_SERVER_HTTP = {
-            PERMISSION_NET_OFF,
-            NETWORK_OFF,
-            HTTP_CONN_TIMEOUT,
-            HTTP_SERV_NOT_FOUND,
-            SERV_INTERNAL_ERR
-    };
-    private final EProblem[] REQUIREMENTS_SERVER_SMS = {
-            PERMISSION_SMS_OFF
-    };
-    private final EProblem[] REQUIREMENTS_AUTH = {
-            PERMISSION_NET_OFF,
-            NETWORK_OFF,
-            GSM_SIGNAL_LOST,
-            GOOGLE_MISSING,
-            GOOGLE_OFF
-    };
-
-
-    private final EProblem[] REQUIREMENTS_LOCATING_ANY = {
-            PERMISSION_LOC_OFF,
-            RODO_DENIED,
-            GOOGLE_MISSING,
-            GOOGLE_OFF
-    };
-    private final EProblem[] REQUIREMENTS_LOCATING_GPS = {
-            GPS_OFF
-    };
-    private final EProblem[] REQUIREMENTS_LOCATING_NET = {
-            PERMISSION_NET_OFF,
-            NETWORK_OFF,
-            GSM_SIGNAL_LOST
-    };
-    private final EProblem[] REQUIREMENTS_TRACKING = {
-            TRACKING_OFF
-    };
-
-    private final EProblem[] REQUIREMENTS_SENDING = {
-            PERMISSION_NET_OFF,
-            PERMISSION_SMS_OFF,
-            RODO_DENIED,
-            PHONE_MISSING,
-            PASSWORD_MISSING,
-            NETWORK_OFF,
-            GSM_SIGNAL_LOST
-    };
-    private final EProblem[] REQUIREMENTS_NETWORK = {
-            PERMISSION_NET_OFF,
-            NETWORK_OFF,
-            GSM_SIGNAL_LOST
-    };
-    private final EProblem[] REQUIREMENTS_CAMERA = {
-            PERMISSION_FILES_OFF,
-            PERMISSION_CAMERA_OFF
-    };
-    private final EProblem[] REQUIREMENTS_FILES = {
-            PERMISSION_FILES_OFF
-    };
-
-
-    // Requirement groups
-    private final EProblem[] REQUIREMENT_group_SERVER_ALL = joinReqsArrays(
-            REQUIREMENTS_APP,
-            REQUIREMENTS_SERVER_COMMON,
-            REQUIREMENTS_SERVER_HTTP,
-            REQUIREMENTS_SERVER_SMS
-    );
-    public final EProblem[] REQUIREMENT_group_LOCATING_GPS_ALL = joinReqsArrays(
-            REQUIREMENTS_LOCATING_ANY,
-            REQUIREMENTS_LOCATING_GPS,
-            REQUIREMENTS_TRACKING
-    );
-    public final EProblem[] REQUIREMENT_group_LOCATING_NET_ALL = joinReqsArrays(
-            REQUIREMENTS_LOCATING_ANY,
-            REQUIREMENTS_LOCATING_NET,
-            REQUIREMENTS_TRACKING
-    );
-    public final EProblem[] REQUIREMENT_group_REMINDERS = joinReqsArrays(
-            REQUIREMENT_group_SERVER_ALL,
-            REQUIREMENTS_LOCATING_ANY,
-            REQUIREMENTS_LOCATING_GPS,
-            REQUIREMENTS_LOCATING_NET,
-            REQUIREMENTS_TRACKING,
-            REQUIREMENTS_SENDING,
-            new EProblem[]{NETWORK_LONG_OFF}
-    );
-
 
     // ==============================================================================================
     public AppState(
@@ -244,10 +125,11 @@ public class AppState {
 
             @NotNull Permissions permissions,
             @NotNull VisibilityChecker visibilityChecker,
+
             @NotNull DebugSettings debugSettings) {
 
-        this.locationManagerWrapper = locationManagerWrapper;
         this.telephonyManager = telephonyManager;
+        this.locationManagerWrapper = locationManagerWrapper;
         this.wifiManager = wifiManager;
         this.connectivityManager = connectivityManager;
         this.googleApiAvailability = googleApiAvailability;
@@ -277,17 +159,17 @@ public class AppState {
     // =============================================================================================
     @Nullable
     public ProblemArr checkForAppRequirements() {
-        return checkForFeature(REQUIREMENTS_APP);
+        return checkForFeature(Requirements.APP);
     }
 
     @Nullable
     public ProblemArr checkForReminders() {
-        return checkForFeature(REQUIREMENT_group_REMINDERS);
+        return checkForFeature(Requirements.group_REMINDERS);
     }
 
     @Nullable
     public ProblemArr checkForServer() {
-        return checkForFeature(REQUIREMENT_group_SERVER_ALL);
+        return checkForFeature(Requirements.group_SERVER_ALL);
     }
 
     @Nullable
@@ -306,10 +188,10 @@ public class AppState {
     private ProblemArr checkForLocating(ECheckTracking ignoreTrackingOn) {
         ProblemArr problemsTracking = new ProblemArr();
         if (ignoreTrackingOn == ECheckTracking.DO_CHECK_TRACKING_ON)
-            problemsTracking = checkForFeature(REQUIREMENTS_TRACKING);
-        ProblemArr problemsLocatingAny = checkForFeature(REQUIREMENTS_LOCATING_ANY);
-        ProblemArr problemsLocatingGps = checkForFeature(REQUIREMENTS_LOCATING_GPS);
-        ProblemArr problemsLocatingNet = checkForFeature(REQUIREMENTS_LOCATING_NET);
+            problemsTracking = checkForFeature(Requirements.TRACKING);
+        ProblemArr problemsLocatingAny = checkForFeature(Requirements.LOCATING_ANY);
+        ProblemArr problemsLocatingGps = checkForFeature(Requirements.LOCATING_GPS);
+        ProblemArr problemsLocatingNet = checkForFeature(Requirements.LOCATING_NET);
 
         ProblemArr problems = new ProblemArr().prepForProblemList();
         problems.addAllElementsUnique(problemsTracking);
@@ -322,36 +204,36 @@ public class AppState {
 
     @Nullable
     public ProblemArr checkForSending() {
-        return checkForFeature(REQUIREMENTS_SENDING);
+        return checkForFeature(Requirements.SENDING);
     }
 
     @Nullable
     public ProblemArr checkForAuth() {
-        return checkForFeature(REQUIREMENTS_AUTH);
+        return checkForFeature(Requirements.AUTH);
     }
 
     // TODO 9: test checkForNetwork
     @Nullable
     public ProblemArr checkForNetwork() {
-        return checkForFeature(REQUIREMENTS_NETWORK);
+        return checkForFeature(Requirements.NETWORK);
     }
 
     @Nullable
     public ProblemArr checkForCamera() {
-        return checkForFeature(REQUIREMENTS_CAMERA);
+        return checkForFeature(Requirements.CAMERA);
     }
 
     @Nullable
     public ProblemArr checkForFiles() {
-        return checkForFeature(REQUIREMENTS_FILES);
+        return checkForFeature(Requirements.FILES);
     }
 
     //    @Nullable
 //    public ProblemArr checkForMsgOrder() {
-//        return checkForFeature(REQUIREMENTS_MSG_ORDER);
+//        return checkForFeature(Requirements.MSG_ORDER);
 //    }
 //
-//    private final EProblem[] REQUIREMENTS_MSG_ORDER = {
+//    private final EProblem[] Requirements.MSG_ORDER = {
 //            MSG_NEW,
 //            ORDER_NEW
 //    };
@@ -521,13 +403,13 @@ public class AppState {
         ProblemArr problemArr = checkForServer();
         if (problemArr == null || problemArr.isEmpty())
             return HTTP_OK;
-        if (problemArr.containsAny(REQUIREMENTS_APP))
+        if (problemArr.containsAny(Requirements.APP))
             return OUT;
-        else if (problemArr.containsAny(REQUIREMENTS_SERVER_COMMON))
+        else if (problemArr.containsAny(Requirements.SERVER_COMMON))
             return OUT;
-        else if (problemArr.containsNone(REQUIREMENTS_SERVER_HTTP))
+        else if (problemArr.containsNone(Requirements.SERVER_HTTP))
             return HTTP_OK;
-        else if (problemArr.containsNone(REQUIREMENTS_SERVER_SMS))
+        else if (problemArr.containsNone(Requirements.SERVER_SMS))
             return SMS_OK;
         else
             return OUT;
@@ -659,11 +541,11 @@ public class AppState {
     }
 
     public boolean isGpsLocatingAvailable(@Nullable ProblemArr problems) {
-        return problems == null || problems.containsNone(REQUIREMENT_group_LOCATING_GPS_ALL);
+        return problems == null || problems.containsNone(Requirements.group_LOCATING_GPS_ALL);
     }
 
     public boolean isNetLocatingAvailable(@Nullable ProblemArr problems) {
-        return problems == null || problems.containsNone(REQUIREMENT_group_LOCATING_NET_ALL);
+        return problems == null || problems.containsNone(Requirements.group_LOCATING_NET_ALL);
     }
 
 
@@ -717,8 +599,8 @@ public class AppState {
     // TODO 9:  remove or USE IT wherever net is required (or make sure checking for roaming is NOT required or)
     public boolean isRoamingEnabled(final Context context) {
         try {
-            if (Build.VERSION.SDK_INT < 17)
-                return (Settings.System.getInt(context.getContentResolver(), Settings.Secure.DATA_ROAMING, 0) == 1);
+//            if (Build.VERSION.SDK_INT < 17)
+//                return (Settings.System.getInt(context.getContentResolver(), Settings.Secure.DATA_ROAMING, 0) == 1);
             return (Settings.Global.getInt(context.getContentResolver(), Settings.Global.DATA_ROAMING, 0) == 1);
         } catch (Exception ex) {
             return false;
@@ -788,7 +670,7 @@ public class AppState {
     }
 
     public boolean anyDontAskAgain() {
-        for (String permission : permissions.APP_PERMISSIONS_REQUIRED_ARR)
+        for (String permission : Permissions.APP_PERMISSIONS_REQUIRED_ARR)
             if (isDontAskAgain(permission))
                 return true;
         return false;
@@ -866,19 +748,5 @@ public class AppState {
         long defaultVal = config.INTERVAL_CHECK_REQUIREMENTS_NORMAL;
         long interval = mainStorage.readInterval(makeStorageId_interval(EMainTask.MAINLOOP_CHECK_REQUIREMENTS), defaultVal);
         return interval < defaultVal;
-    }
-
-
-    // =============================================================================================
-    private EProblem[] joinReqsArrays(@NotNull EProblem[]... problemCheckLists) {
-        ProblemArr requirements = new ProblemArr();
-        for (EProblem[] problemCheckList : problemCheckLists)
-            requirements.addAllElementsUnique(Arrays.asList(problemCheckList));
-
-        EProblem[] problemArray = new EProblem[requirements.size()];
-        for (int i = 0; i < requirements.size(); i++)
-            problemArray[i] = requirements.get(i);
-
-        return problemArray;
     }
 }

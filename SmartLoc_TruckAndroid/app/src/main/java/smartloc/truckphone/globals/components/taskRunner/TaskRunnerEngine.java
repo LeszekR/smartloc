@@ -14,7 +14,7 @@ import smartloc.truckphone.exceptions.MException;
 import smartloc.truckphone.features.tracking.controller.locReceiver.LocReceiver;
 import smartloc.truckphone.globals.components.model.ProblemArr;
 import smartloc.truckphone.globals.configuration.Config;
-import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
+import smartloc.truckphone.main.controller.requirements.EProblem;
 import smartloc.truckphone.testTools.MyLog;
 
 import static smartloc.truckphone.testTools.MyLog.cleanName;

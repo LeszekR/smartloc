@@ -1,4 +1,4 @@
-package smartloc.truckphone.info.infoForPhoneUser.controller.problems;
+package smartloc.truckphone.main.controller.requirements;
 
 import com.google.android.gms.tasks.RuntimeExecutionException;
 
@@ -269,37 +269,37 @@ public enum EProblem {
     public static final EProblem[] sortList = new EProblem[]{
             DATA_WIPED,
             RODO_MISSING,
-            RODO_DENIED,
+            RODO_DENIED,        // has hiding parents
             PHONE_MISSING,
 
             PERMISSION_FILES_OFF,
-            PERMISSION_NET_OFF,
-            PERMISSION_SMS_OFF,
-            PERMISSION_LOC_OFF,
+            PERMISSION_NET_OFF,  // has umbrella
+            PERMISSION_SMS_OFF,  // has umbrella
+            PERMISSION_LOC_OFF,  // has umbrella
             PERMISSION_CAMERA_OFF,
             PERMISSIONS_ANY_OFF,
 
             NETWORK_OFF,
             NETWORK_LONG_OFF,
-            GOOGLE_MISSING,
-            GOOGLE_OFF,
-            FIREBASE_MISSING,
-            PASSWORD_MISSING,
+            GOOGLE_MISSING,        // has hiding parents
+            GOOGLE_OFF,            // has hiding parents
+            FIREBASE_MISSING,      // has hiding parents
+            PASSWORD_MISSING,      // has hiding parents
 
             GSM_SIGNAL_LOST,
             SERVER_SMS_ONLY,
             SERVER_OUT,
-            HTTP_CONN_TIMEOUT,
-            HTTP_SERV_NOT_FOUND,
-            SERV_INTERNAL_ERR,
-            SERV_PHONE_UNKNOWN_TO_SERVER,
-            SERV_ACTIVATE_WINDOW_EXPIRED,
-            SERV_PASSWORD_REJECT,
+            HTTP_CONN_TIMEOUT,              // has hiding parents
+            HTTP_SERV_NOT_FOUND,            // has hiding parents
+            SERV_INTERNAL_ERR,              // has hiding parents
+            SERV_PHONE_UNKNOWN_TO_SERVER,   // has hiding parents
+            SERV_ACTIVATE_WINDOW_EXPIRED,   // has hiding parents
+            SERV_PASSWORD_REJECT,           // has hiding parents
 
-            ORDER_ON_TRACKING_OFF,
-            TRACKING_OFF,
-            SWITCH_TO_GPS,
-            GPS_OFF,
+            ORDER_ON_TRACKING_OFF,          // has hiding parents
+            TRACKING_OFF,                   // has hiding parents
+            SWITCH_TO_GPS,                  // has hiding parents
+            GPS_OFF,                        // has hiding parents
 
             MESSAGE_NEW,
             ORDER_NEW
@@ -337,31 +337,27 @@ public enum EProblem {
     private static void setHidingParentsAll() {
         // STORAGE
         // ...........................................................
+        RODO_DENIED.setHidingParents(
+                RODO_MISSING);
+
+        FIREBASE_MISSING.setHidingParents(
+                PHONE_MISSING,
+                PERMISSION_NET_OFF, NETWORK_OFF, GSM_SIGNAL_LOST,
+                GOOGLE_MISSING, GOOGLE_OFF
+        );
+
         PASSWORD_MISSING.setHidingParents(
-                PERMISSION_NET_OFF,
                 RODO_DENIED, RODO_MISSING,
                 PHONE_MISSING,
                 FIREBASE_MISSING,
-                NETWORK_OFF, GSM_SIGNAL_LOST,
+                PERMISSION_NET_OFF, NETWORK_OFF, GSM_SIGNAL_LOST,
                 HTTP_CONN_TIMEOUT, HTTP_SERV_NOT_FOUND,
                 SERV_INTERNAL_ERR, SERV_PHONE_UNKNOWN_TO_SERVER, SERV_ACTIVATE_WINDOW_EXPIRED);
-
-        FIREBASE_MISSING.setHidingParents(
-                PERMISSION_NET_OFF,
-                PHONE_MISSING,
-                NETWORK_OFF,
-                GSM_SIGNAL_LOST,
-                GOOGLE_MISSING,
-                GOOGLE_OFF
-        );
-
-        RODO_DENIED.setHidingParents(
-                RODO_MISSING);
 
 
         // CONNECTION
         // ...........................................................
-        GSM_SIGNAL_LOST.setHidingParents(PERMISSION_NET_OFF);
+//        GSM_SIGNAL_LOST.setHidingParents(PERMISSION_NET_OFF);
 
         final EProblem[] group_CONNECTION_PARENT_PROBLEMS = {
                 RODO_MISSING,
@@ -396,23 +392,23 @@ public enum EProblem {
         );
 
         TRACKING_OFF.setHidingParents(
-                PERMISSION_LOC_OFF,
                 RODO_MISSING,
-                RODO_DENIED
+                RODO_DENIED,
+                PERMISSION_LOC_OFF
         );
 
         GPS_OFF.setHidingParents(
-                SWITCH_TO_GPS,
-                PERMISSION_LOC_OFF,
                 RODO_MISSING,
                 RODO_DENIED,
+                SWITCH_TO_GPS,
+                PERMISSION_LOC_OFF,
                 TRACKING_OFF
         );
 
         SWITCH_TO_GPS.setHidingParents(
-                PERMISSION_LOC_OFF,
                 RODO_MISSING,
                 RODO_DENIED,
+                PERMISSION_LOC_OFF,
                 TRACKING_OFF
         );
     }

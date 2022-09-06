@@ -20,10 +20,10 @@ import static org.mockito.Mockito.reset;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
-import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.NETWORK_OFF;
-import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.PERMISSION_LOC_OFF;
-import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.RODO_DENIED;
-import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.TRACKING_OFF;
+import static smartloc.truckphone.main.controller.requirements.EProblem.NETWORK_OFF;
+import static smartloc.truckphone.main.controller.requirements.EProblem.PERMISSION_LOC_OFF;
+import static smartloc.truckphone.main.controller.requirements.EProblem.RODO_DENIED;
+import static smartloc.truckphone.main.controller.requirements.EProblem.TRACKING_OFF;
 import static smartloc.truckphone.toolsForUnitTests.unitTestUtils.UnitTestUtils.makeProblemArr;
 import static smartloc.truckphone.toolsForUnitTests.unitTestUtils.UnitTestUtils.prepTask;
 

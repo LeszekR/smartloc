@@ -6,7 +6,7 @@ import org.junit.Test;
 import androidx.annotation.RequiresApi;
 import smartloc.truckphone.R;
 import smartloc.truckphone.globals.components.model.ProblemArr;
-import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
+import smartloc.truckphone.main.controller.requirements.EProblem;
 import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestSuperclasses.InstrTestBase;
 
 import static org.junit.Assert.assertTrue;
@@ -14,10 +14,10 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyLong;
 import static org.mockito.ArgumentMatchers.isNull;
 import static org.mockito.Mockito.doNothing;
-import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.GPS_OFF;
-import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.MESSAGE_NEW;
-import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.ORDER_NEW;
-import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.TRACKING_OFF;
+import static smartloc.truckphone.main.controller.requirements.EProblem.GPS_OFF;
+import static smartloc.truckphone.main.controller.requirements.EProblem.MESSAGE_NEW;
+import static smartloc.truckphone.main.controller.requirements.EProblem.ORDER_NEW;
+import static smartloc.truckphone.main.controller.requirements.EProblem.TRACKING_OFF;
 import static smartloc.truckphone.main.controller.main.mainLoop.EMainTask.MAINLOOP_REMINDERS;
 import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.makeProblemArr;
 

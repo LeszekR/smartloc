@@ -11,12 +11,12 @@ import smartloc.truckphone.R;
 import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestOverrideClasses.InstrTestDialogs;
 import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestSuperclasses.InstrTestBase;
 
-import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.GOOGLE_MISSING;
-import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.GOOGLE_OFF;
-import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.GPS_OFF;
-import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.NETWORK_OFF;
-import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.PERMISSIONS_ANY_OFF;
-import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.PERMISSION_FILES_OFF;
+import static smartloc.truckphone.main.controller.requirements.EProblem.GOOGLE_MISSING;
+import static smartloc.truckphone.main.controller.requirements.EProblem.GOOGLE_OFF;
+import static smartloc.truckphone.main.controller.requirements.EProblem.GPS_OFF;
+import static smartloc.truckphone.main.controller.requirements.EProblem.NETWORK_OFF;
+import static smartloc.truckphone.main.controller.requirements.EProblem.PERMISSIONS_ANY_OFF;
+import static smartloc.truckphone.main.controller.requirements.EProblem.PERMISSION_FILES_OFF;
 import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.mainThread;
 import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.makeProblemArr;
 

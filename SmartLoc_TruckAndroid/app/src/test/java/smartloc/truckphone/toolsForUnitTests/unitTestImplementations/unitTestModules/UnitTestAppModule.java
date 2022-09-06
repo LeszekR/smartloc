@@ -32,7 +32,7 @@ import smartloc.truckphone.globals.utils.UtilsTime;
 import smartloc.truckphone.info.infoForPhoneUser.controller.GoogleGpsOnDialog;
 import smartloc.truckphone.info.infoForPhoneUser.controller.Info;
 import smartloc.truckphone.info.infoForPhoneUser.controller.Reminders;
-import smartloc.truckphone.info.infoForPhoneUser.controller.problems.ProblemFixer;
+import smartloc.truckphone.info.infoForPhoneUser.controller.ProblemFixer;
 import smartloc.truckphone.info.infoForPhoneUser.view.dialogs.Dialogs;
 import smartloc.truckphone.info.infoForPhoneUser.view.notifications.Notifications;
 import smartloc.truckphone.info.infoForPhoneUser.view.sounds.Sound;
@@ -293,8 +293,8 @@ public class UnitTestAppModule extends AppModule {
     @Provides
     public Reminders provideReminders(
             @NotNull AppState appState,
-            @NotNull Dialogs dialogs,
             @NotNull Util util,
+            @NotNull Dialogs dialogs,
             @NotNull ReqsStorage reqsStorage) {
         return spy(new Reminders(appState, util, dialogs, reqsStorage));
     }

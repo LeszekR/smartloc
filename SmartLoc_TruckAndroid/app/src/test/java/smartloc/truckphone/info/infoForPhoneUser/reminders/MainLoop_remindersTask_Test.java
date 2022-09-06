@@ -45,9 +45,9 @@ import static org.mockito.Mockito.reset;
 import static org.mockito.Mockito.spy;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
-import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.GPS_OFF;
-import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.GSM_SIGNAL_LOST;
-import static smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem.PERMISSION_LOC_OFF;
+import static smartloc.truckphone.main.controller.requirements.EProblem.GPS_OFF;
+import static smartloc.truckphone.main.controller.requirements.EProblem.GSM_SIGNAL_LOST;
+import static smartloc.truckphone.main.controller.requirements.EProblem.PERMISSION_LOC_OFF;
 import static smartloc.truckphone.test_helpers.waiting_counters.EWaiter.MainLoop_RUNALLTASKS;
 import static smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils.joinWaitingThread;
 import static smartloc.truckphone.toolsForUnitTests.unitTestUtils.UnitTestUtils.makeProblemArr;
@@ -108,7 +108,6 @@ public class MainLoop_remindersTask_Test {
                 waitingRoomMock, senderMock, util));
 
         remindersTask = mainLoopSpy.getTask(EMainTask.MAINLOOP_REMINDERS);
-//        remindersNotificationTask = mainLoopSpy.getTask(EMainTask.MAINLOOP_REMINDERS_NOTIFICATION);
 
         // necessary for TaskRunner.enableTask() NOT to set new task.MAINLOOP_REMINDERS.interval
         // when params.taskRestart=false

@@ -12,7 +12,7 @@ import javax.inject.Singleton;
 import androidx.annotation.Nullable;
 import smartloc.truckphone.globals.components.model.JsonEntry;
 import smartloc.truckphone.globals.components.model.StorageBase;
-import smartloc.truckphone.info.infoForPhoneUser.controller.problems.EProblem;
+import smartloc.truckphone.main.controller.requirements.EProblem;
 import smartloc.truckphone.main.controller.main.Main;
 import smartloc.truckphone.main.controller.requirements.EServerErr;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceiveRaw.rawNetwork.LastNetworkRequestStatus;
