@@ -52,11 +52,11 @@ public class InstrTestBase_Functional extends InstrTestBase {
 
     // METHOD_WHEN - Actions
     // - Notifications turn GPS on
-    // - click button "Tracking" -> enable now
-    // - click button "Tracking" -> enable later
-    // - click button "Tracking" -> disable and start later
+    // - click button "Tracking" -> enable now | enable later | disable and start later
     // - MainLoop tracking-auto-activation
+    // *** TODO TU PRZERWAŁEM - continue the tests below
     // - Reminders / DialogFragProblems_EnableTracking fix tracking off
+    // - Reminders / DialogFragProblems_EnableTracking fix GPS off
     // - Notifications turn tracking on
 
     // METHOD_THEN_UI - UI elements influenced
@@ -159,6 +159,11 @@ public class InstrTestBase_Functional extends InstrTestBase {
         mainThread(() -> {
                     infoSpy.trackingAskUpdateStatusNoDialog(appStateSpy.checkForLocatingNow());
                     infoSpy.showCancelRemindersNotif(appStateSpy.checkForReminders() != null);
+
+                    doNothing().when(dialogsSpy).askReminders();
+                    doNothing().when(dialogsSpy).repeatReminders();
+                    doNothing().when(mainLoopEngineSpy).startLoop(nullable(ProblemArr.class), anyLong());
+                    remindersSpy.checkShowReminders();
                 }
         );
 
@@ -189,7 +194,8 @@ public class InstrTestBase_Functional extends InstrTestBase {
 
         // RESET MOCKS AND VARS
         // .....................................................................
-        mainThread(() -> reset(
+        mainThread(() ->
+                reset(
                 mainLoopSpy, mainLoopEngineSpy, locTrackerSpy, locationManagerSpy,
                 notificationsSpy, dialogsSpy, googleGpsOnDialogSpy, remindersSpy));
 
@@ -205,8 +211,6 @@ public class InstrTestBase_Functional extends InstrTestBase {
         } else {
             mainLoopSpy.doNothingExceptInTasks();
             doNothing().when(mainLoopEngineSpy).startLoop(nullable(ProblemArr.class), anyLong());
-//            doNothing().when(mainLoopEngineSpy).startLoop(any(), anyLong());
-//            doNothing().when(mainLoopEngineSpy).startLoop(isNull(), anyLong());
         }
 
         if (startLocTracker) {

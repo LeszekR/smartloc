@@ -97,7 +97,7 @@ public class MainLoop_remindersTask_Test {
         Util util = appGraph.util();
 
         dialogsSpy = spy(new UnitTestDialogs(appStateMock, reqsStorage));
-        remindersSpy = spy(new Reminders(appStateMock, util, dialogsSpy, reqsStorage));
+        remindersSpy = spy(new Reminders(appStateMock, dialogsSpy, reqsStorage));
         notificationsSpy = spy(new Notifications(main));
         soundSpy = spy(new Sound(main));
         googleGpsOnDialogSpy = spy(new GoogleGpsOnDialog(appStateMock));

@@ -35,7 +35,7 @@ public class Reminders_Test {
     @Before
     public void setUp() {
         MockitoAnnotations.openMocks(this);
-        reminders = new Reminders(appStateSpy, util, dialogMock, reqsStorageMock);
+        reminders = new Reminders(appStateSpy, dialogMock, reqsStorageMock);
     }
 
     @Test

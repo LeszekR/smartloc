@@ -55,8 +55,6 @@ public class Main extends Application implements Application.ActivityLifecycleCa
 
     //Constants
     private static final String TAG = "=MainApplication=";
-//    private static final String DIALOG_TAG = "notification_dialog_fragment";
-//    private static final String SHARED_PREFERENCES_NAME = "smartloc.truckphone.storage";
 
     @Getter private static Main mainContext;
 
@@ -115,11 +113,11 @@ public class Main extends Application implements Application.ActivityLifecycleCa
     @Override
     public void onCreate() {
         super.onCreate();
-        mainContext = this;
+
         appGraph = createAppGraph();
         appGraph.inject(this);
 
-        // FOR TESTS ONLY - this changes originally set Main to mock created for tests
+        // NECESSARY FOR TESTS - this changes originally set Main to mock created for tests
         // and since the mock has appGraph field empty after being built with real Main we also
         // must restore the appGraph field here
         mainContext = appGraph.main();

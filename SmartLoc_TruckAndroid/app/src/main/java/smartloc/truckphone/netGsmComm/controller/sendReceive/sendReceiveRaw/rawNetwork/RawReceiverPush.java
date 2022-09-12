@@ -14,6 +14,7 @@ import java.util.Objects;
 import javax.inject.Inject;
 
 import androidx.annotation.NonNull;
+import smartloc.truckphone.main.controller.main.Main;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceiveRaw.RawReceiver;
 import smartloc.truckphone.main.model.ReqsStorage;
 import smartloc.truckphone.testTools.MyLog;
@@ -26,19 +27,28 @@ public class RawReceiverPush extends FirebaseMessagingService {
     //Constants
     private static final String TAG = "RawReceiver_PUSH";
 
-    private final ReqsStorage reqsStorage;
-    private final RawReceiver rawReceiver;
+//    private final ReqsStorage reqsStorage;
+//    private final RawReceiver rawReceiver;
 
 
     // CONSTRUCTOR
     // ==============================================================================================
     @Inject
-    public RawReceiverPush(
-            @NonNull ReqsStorage reqsStorage,
-            @NonNull RawReceiver rawReceiver) {
+    public RawReceiverPush() {
+//    public RawReceiverPush(
+//            @NonNull ReqsStorage reqsStorage,
+//            @NonNull RawReceiver rawReceiver) {
+//
+//        this.reqsStorage = reqsStorage;
+//        this.rawReceiver = rawReceiver;
+    }
 
-        this.reqsStorage = reqsStorage;
-        this.rawReceiver = rawReceiver;
+    private RawReceiver getRawReceiver() {
+        return Main.getMainContext().appGraph.rawReceiver();
+    }
+
+    private ReqsStorage getReqsStorage() {
+        return Main.getMainContext().appGraph.reqsStorage();
     }
 
 
@@ -62,7 +72,7 @@ public class RawReceiverPush extends FirebaseMessagingService {
                 String messageString = messageData.get(COMPOSITE_PACKET_KEY);
                 MyLog.v(TAG, "Received push message: " + messageString);
                 if (messageString != null)
-                    rawReceiver.received(messageString);
+                    getRawReceiver().received(messageString);
             } else
                 MyLog.d(TAG, "Push message doesn't contain key " + COMPOSITE_PACKET_KEY);
         } else
@@ -77,7 +87,7 @@ public class RawReceiverPush extends FirebaseMessagingService {
         requestFirebaseIdFromGoogle();
 
         // TODO 9: move it from here directly to AuthenticationChecker
-        return reqsStorage.getFirebaseId();
+        return getReqsStorage().getFirebaseId();
     }
 
 
@@ -105,7 +115,7 @@ public class RawReceiverPush extends FirebaseMessagingService {
 
     private void firebaseIdReceived(Task<InstanceIdResult> task) {
         String newToken = getNewToken(task);
-        String oldToken = reqsStorage.getFirebaseId();
+        String oldToken = getReqsStorage().getFirebaseId();
 
         if (isFirebaseIdNew(newToken, oldToken))
             setNewFirebaseId(newToken);
@@ -135,7 +145,7 @@ public class RawReceiverPush extends FirebaseMessagingService {
     private void setNewFirebaseId(String token) {
         Log.d(TAG, "New Instance ID token: " + token);
         // TODO 9: add sending new firebaseId to server here
-        reqsStorage.setFirebaseId(token);
-        Log.d(TAG, "FIREBASE INSTANCE ID FROM SHARED PREFERENCES: " + reqsStorage.getFirebaseId());
+        getReqsStorage().setFirebaseId(token);
+        Log.d(TAG, "FIREBASE INSTANCE ID FROM SHARED PREFERENCES: " + getReqsStorage().getFirebaseId());
     }
 }

@@ -293,10 +293,9 @@ public class UnitTestAppModule extends AppModule {
     @Provides
     public Reminders provideReminders(
             @NotNull AppState appState,
-            @NotNull Util util,
             @NotNull Dialogs dialogs,
             @NotNull ReqsStorage reqsStorage) {
-        return spy(new Reminders(appState, util, dialogs, reqsStorage));
+        return spy(new Reminders(appState, dialogs, reqsStorage));
     }
 
     @Override
