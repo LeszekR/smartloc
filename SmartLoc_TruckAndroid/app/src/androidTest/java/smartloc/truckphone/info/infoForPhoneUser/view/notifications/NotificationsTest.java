@@ -181,7 +181,7 @@ public class NotificationsTest extends InstrTestBase {
 
         realToggleGps(false);
         uiCheckTapNotifAndDialog(GPS_OFF.notifTitle, getGoogleGpsCancelText(), true);
-        uiWaitClickButtonCancel();
+        uiWaitClickButtonCancel(null);
 
         realToggleGps(true);
 //        appStateSpy.makeProblem(TRACKING_OFF);

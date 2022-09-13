@@ -191,7 +191,7 @@ public class TrackActivate_ButtonTracking_Test extends InstrTestBase_Functional 
         // WHEN
         // ...........................................................
         clickButtonTracking_FixOrDisable_StopNow();
-        uiWaitClickButtonCancel();
+        uiWaitClickButtonCancel(null);
         uiWaitAssertAppVisible();
 
 
@@ -275,7 +275,7 @@ public class TrackActivate_ButtonTracking_Test extends InstrTestBase_Functional 
         // WHEN
         // ...........................................................
         clickButtonTracking_FixOrDisable_Cancel();
-        uiWaitClickButtonCancel();
+        uiWaitClickButtonCancel(null);
         uiWaitAssertAppVisible();
 
 
@@ -593,7 +593,7 @@ public class TrackActivate_ButtonTracking_Test extends InstrTestBase_Functional 
         // WHEN
         // ...........................................................
         clickButtonTracking_Enable_Now();
-        uiWaitClickButtonCancel();
+        uiWaitClickButtonCancel(null);
         uiWaitAssertAppVisible();
 
 
@@ -753,7 +753,7 @@ public class TrackActivate_ButtonTracking_Test extends InstrTestBase_Functional 
         // WHEN
         // ...........................................................
         clickButtonTracking_Enable_Later();
-        uiWaitClickButtonCancel();
+        uiWaitClickButtonCancel(null);
         uiWaitAssertAppVisible();
 
 
@@ -1008,7 +1008,7 @@ public class TrackActivate_ButtonTracking_Test extends InstrTestBase_Functional 
         // ...........................................................
         clickButtonTracking_FixOrDisable_StopNow();
         clickGoogleGpsOn_Cancel();
-        uiWaitClickButtonCancel();
+        uiWaitClickButtonCancel(null);
         uiWaitAssertAppVisible();
 
 
@@ -1174,7 +1174,7 @@ public class TrackActivate_ButtonTracking_Test extends InstrTestBase_Functional 
         // ...........................................................
         clickButtonTracking_FixOrDisable_Cancel();
         clickGoogleGpsOn_Cancel();
-        uiWaitClickButtonCancel();
+        uiWaitClickButtonCancel(null);
         uiWaitAssertAppVisible();
 
 
@@ -1257,7 +1257,7 @@ public class TrackActivate_ButtonTracking_Test extends InstrTestBase_Functional 
         // ...........................................................
         clickButtonTracking_FixOrDisable_Cancel();
         clickGoogleGpsOn_TurnGpsOn();
-        uiWaitClickButtonCancel();
+        uiWaitClickButtonCancel(null);
         uiWaitAssertAppVisible();
 
 
@@ -1341,7 +1341,7 @@ public class TrackActivate_ButtonTracking_Test extends InstrTestBase_Functional 
         // ...........................................................
         clickButtonTracking_FixOrDisable_StopNow();
         clickGoogleGpsOn_Cancel();
-        uiWaitClickButtonCancel();
+        uiWaitClickButtonCancel(null);
         uiWaitAssertAppVisible();
 
 
@@ -1425,7 +1425,7 @@ public class TrackActivate_ButtonTracking_Test extends InstrTestBase_Functional 
         // ...........................................................
         clickButtonTracking_FixOrDisable_StopNow();
         clickGoogleGpsOn_TurnGpsOn();
-        uiWaitClickButtonCancel();
+        uiWaitClickButtonCancel(null);
         uiWaitAssertAppVisible();
 
 
@@ -1757,7 +1757,7 @@ public class TrackActivate_ButtonTracking_Test extends InstrTestBase_Functional 
         // ...........................................................
         clickButtonTracking_Enable_Later();
         clickGoogleGpsOn_Cancel();
-        uiWaitClickButtonCancel();
+        uiWaitClickButtonCancel(null);
         uiWaitAssertAppVisible();
 
 
@@ -2006,7 +2006,7 @@ public class TrackActivate_ButtonTracking_Test extends InstrTestBase_Functional 
         // ...........................................................
         clickButtonTracking_Enable_Now();
         clickGoogleGpsOn_Cancel();
-        uiWaitClickButtonCancel();
+        uiWaitClickButtonCancel(null);
         uiWaitAssertAppVisible();
 
 
@@ -2090,7 +2090,7 @@ public class TrackActivate_ButtonTracking_Test extends InstrTestBase_Functional 
         // ...........................................................
         clickButtonTracking_Enable_Now();
         clickGoogleGpsOn_TurnGpsOn();
-        uiWaitClickButtonCancel();
+        uiWaitClickButtonCancel(null);
         uiWaitAssertAppVisible();
 
 
@@ -2174,7 +2174,7 @@ public class TrackActivate_ButtonTracking_Test extends InstrTestBase_Functional 
         // ...........................................................
         clickButtonTracking_Enable_Later();
         clickGoogleGpsOn_Cancel();
-        uiWaitClickButtonCancel();
+        uiWaitClickButtonCancel(null);
         uiWaitAssertAppVisible();
 
 
@@ -2258,7 +2258,7 @@ public class TrackActivate_ButtonTracking_Test extends InstrTestBase_Functional 
         // ...........................................................
         clickButtonTracking_Enable_Later();
         clickGoogleGpsOn_TurnGpsOn();
-        uiWaitClickButtonCancel();
+        uiWaitClickButtonCancel(null);
         uiWaitAssertAppVisible();
 
 

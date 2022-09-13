@@ -1121,7 +1121,7 @@ public class InstrTestBase {
 
     protected boolean skipOnSdkVersionsUpTo(int version) {
         // UiAutomator never finds GoogleGpsDialog on SDK < 25
-        // This happens on AS emulators, to be checked whether will work properly on real device
+        // This happens on emulators, to be checked whether will work properly on real device
         if (isSdkVersionMax(version) && isEmulator()) {
             MyLog.d(TAG, "Test skipped: UiAutomator never finds GoogleGpsDialog on SDK < " + version + 1);
             return true;
@@ -1135,7 +1135,15 @@ public class InstrTestBase {
         viewWithId(R.id.dialog_tracking_spinner_minutes).perform(setNumberPickerValue(minutesExpect));
     }
 
-    protected void uiWaitClickButtonCancel() {
+    protected void uiWaitClickButtonCancel(@Nullable Integer dialogText) {
+        if (dialogText != null)
+            uiWaitAssertVisible(uiByTextId(dialogText));
         uiWaitClick_textIdContains(R.string.dialog_button_cancel);
+    }
+
+    protected void uiWaitClickButtonOk(@Nullable Integer dialogText) {
+        if (dialogText != null)
+            uiWaitAssertVisible(uiByTextId(dialogText));
+        uiWaitClick_textIdContains(R.string.dialog_button_ok);
     }
 }

@@ -126,7 +126,7 @@ public class TrackActivate_MainLoop_Test extends InstrTestBase_Functional {
         // task MAINLOOP_AUTOSTART_TRACKING will try to start LocTracker
         // since freshly cleared locStorage will return 0 on getTrackingAutoActivateDate()
         mainLoopSpy.runAllTasks();
-        uiWaitClickButtonCancel();
+        uiWaitClickButtonCancel(null);
 
 
         // THEN
@@ -290,7 +290,7 @@ public class TrackActivate_MainLoop_Test extends InstrTestBase_Functional {
         // task MAINLOOP_AUTOSTART_TRACKING will try to start LocTracker
         // since freshly cleared locStorage will return 0 on getTrackingAutoActivateDate()
         mainLoopSpy.runAllTasks();
-        uiWaitClickButtonCancel();
+        uiWaitClickButtonCancel(null);
 
 
         // THEN

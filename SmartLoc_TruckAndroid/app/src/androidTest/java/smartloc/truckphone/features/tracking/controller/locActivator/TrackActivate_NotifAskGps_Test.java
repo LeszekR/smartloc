@@ -683,7 +683,7 @@ public class TrackActivate_NotifAskGps_Test extends InstrTestBase_Functional {
         // ...........................................................
         clickNotifAskGps();
         clickGoogleGpsOn_Cancel();
-        uiWaitClickButtonCancel();
+        uiWaitClickButtonCancel(null);
         uiWaitAssertAppVisible();
 
 
@@ -867,7 +867,7 @@ public class TrackActivate_NotifAskGps_Test extends InstrTestBase_Functional {
         // ...........................................................
         clickNotifAskGps();
         clickGoogleGpsOn_Cancel();
-        uiWaitClickButtonCancel();
+        uiWaitClickButtonCancel(null);
         uiWaitAssertAppVisible();
 
 
@@ -962,7 +962,7 @@ public class TrackActivate_NotifAskGps_Test extends InstrTestBase_Functional {
         // ...........................................................
         clickNotifAskGps();
         clickGoogleGpsOn_TurnGpsOn();
-        uiWaitClickButtonCancel();
+        uiWaitClickButtonCancel(null);
         uiWaitAssertAppVisible();
 
 
@@ -1057,7 +1057,7 @@ public class TrackActivate_NotifAskGps_Test extends InstrTestBase_Functional {
         // ...........................................................
         clickNotifAskGps();
         clickGoogleGpsOn_Cancel();
-        uiWaitClickButtonCancel();
+        uiWaitClickButtonCancel(null);
         uiWaitAssertAppVisible();
 
 
@@ -1701,7 +1701,7 @@ public class TrackActivate_NotifAskGps_Test extends InstrTestBase_Functional {
         // ...........................................................
         clickNotifAskGps();
         clickGoogleGpsOn_TurnGpsOn();
-        uiWaitClickButtonCancel();
+        uiWaitClickButtonCancel(null);
         uiWaitAssertAppVisible();
 
 
@@ -1799,7 +1799,7 @@ public class TrackActivate_NotifAskGps_Test extends InstrTestBase_Functional {
         // ...........................................................
         clickNotifAskGps();
         clickGoogleGpsOn_Cancel();
-        uiWaitClickButtonCancel();
+        uiWaitClickButtonCancel(null);
         uiWaitAssertAppVisible();
 
 
@@ -1899,7 +1899,7 @@ public class TrackActivate_NotifAskGps_Test extends InstrTestBase_Functional {
         // ...........................................................
         clickNotifAskGps();
         clickGoogleGpsOn_TurnGpsOn();
-        uiWaitClickButtonCancel();
+        uiWaitClickButtonCancel(null);
         uiWaitAssertAppVisible();
 
 
@@ -1999,7 +1999,7 @@ public class TrackActivate_NotifAskGps_Test extends InstrTestBase_Functional {
         // ...........................................................
         clickNotifAskGps();
         clickGoogleGpsOn_Cancel();
-        uiWaitClickButtonCancel();
+        uiWaitClickButtonCancel(null);
         uiWaitAssertAppVisible();
 
 
@@ -2099,7 +2099,7 @@ public class TrackActivate_NotifAskGps_Test extends InstrTestBase_Functional {
         // ...........................................................
         clickNotifAskGps();
         clickGoogleGpsOn_TurnGpsOn();
-        uiWaitClickButtonCancel();
+        uiWaitClickButtonCancel(null);
         uiWaitAssertAppVisible();
 
 
@@ -2199,7 +2199,7 @@ public class TrackActivate_NotifAskGps_Test extends InstrTestBase_Functional {
         // ...........................................................
         clickNotifAskGps();
         clickGoogleGpsOn_Cancel();
-        uiWaitClickButtonCancel();
+        uiWaitClickButtonCancel(null);
         uiWaitAssertAppVisible();
 
 
