@@ -2,6 +2,7 @@ package smartloc.truckphone.features.tracking.controller.locActivator;
 
 import org.junit.Test;
 
+import smartloc.truckphone.R;
 import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestSuperclasses.InstrTestBase_Functional;
 
 public class TrackActivate_ButtonTracking_Test extends InstrTestBase_Functional {
@@ -266,7 +267,6 @@ public class TrackActivate_ButtonTracking_Test extends InstrTestBase_Functional 
                         .gpsOn(true)
                         .trackingOn(true)
                         .locAvailableOtherwise(false)
-                        // // .isOrderUnderWay(false)
                         .build()
         );
         startAppLoops(false, true);
@@ -348,7 +348,6 @@ public class TrackActivate_ButtonTracking_Test extends InstrTestBase_Functional 
                         .gpsOn(true)
                         .trackingOn(false)
                         .locAvailableOtherwise(true)
-                        // // .isOrderUnderWay(false)
                         .build()
         );
         startAppLoops(false, true);
@@ -507,7 +506,6 @@ public class TrackActivate_ButtonTracking_Test extends InstrTestBase_Functional 
                         .gpsOn(true)
                         .trackingOn(false)
                         .locAvailableOtherwise(false)
-                        // // .isOrderUnderWay(false)
                         .build()
         );
         startAppLoops(false, false);
@@ -667,7 +665,6 @@ public class TrackActivate_ButtonTracking_Test extends InstrTestBase_Functional 
                         .gpsOn(true)
                         .trackingOn(false)
                         .locAvailableOtherwise(true)
-                        // // .isOrderUnderWay(false)
                         .build()
         );
         startAppLoops(false, true);
@@ -748,7 +745,6 @@ public class TrackActivate_ButtonTracking_Test extends InstrTestBase_Functional 
                         .gpsOn(true)
                         .trackingOn(false)
                         .locAvailableOtherwise(false)
-                        // // .isOrderUnderWay(false)
                         .build()
         );
         startAppLoops(false, false);
@@ -838,7 +834,6 @@ public class TrackActivate_ButtonTracking_Test extends InstrTestBase_Functional 
                         .gpsOn(false)
                         .trackingOn(true)
                         .locAvailableOtherwise(true)
-                        // // .isOrderUnderWay(false)
                         .build()
         );
         startAppLoops(false, true);
@@ -2325,4 +2320,46 @@ public class TrackActivate_ButtonTracking_Test extends InstrTestBase_Functional 
                         .build()
         );
     }
+
+    // =============================================================================================
+    private void clickButtonTracking_Enable_Now() {
+        uiWaitClick_textIdContains(R.string.button_main_tracking_enable);
+        uiWaitClick_textIdContains(R.string.dialog_tracking_start_button_start_now);
+    }
+
+    private void clickButtonTracking_Enable_Later() {
+        uiWaitClick_textIdContains(R.string.button_main_tracking_enable);
+        setDialogStartTracking_delayedTime(1, 2, 3);
+        uiWaitClick_textIdContains(R.string.dialog_tracking_start_button_start_delayed);
+    }
+
+    private void clickButtonTracking_Enable_Cancel() {
+        uiWaitClick_textIdContains(R.string.button_main_tracking_enable);
+        uiWaitClick_textIdContains(R.string.dialog_button_cancel);
+    }
+
+    private void clickButtonTracking_Disable_Now() {
+        uiWaitClick_textIdContains(R.string.button_main_tracking_disable);
+        setDialogStartTracking_delayedTime(1, 2, 3);
+        uiWaitClick_textIdContains(R.string.dialog_tracking_stop_button_stop);
+    }
+
+    private void clickButtonTracking_Disable_Cancel() {
+        uiWaitClick_textIdContains(R.string.button_main_tracking_disable);
+        setDialogStartTracking_delayedTime(1, 2, 3);
+        uiWaitClick_textIdContains(R.string.dialog_tracking_stop_button_dont_stop);
+    }
+
+    private void clickButtonTracking_FixOrDisable_StopNow() {
+        uiWaitClick_textIdContains(R.string.button_main_tracking_disable_or_fix);
+        setDialogStartTracking_delayedTime(1, 2, 3);
+        uiWaitClick_textIdContains(R.string.dialog_tracking_stop_button_stop);
+    }
+
+    private void clickButtonTracking_FixOrDisable_Cancel() {
+        uiWaitClick_textIdContains(R.string.button_main_tracking_disable_or_fix);
+        setDialogStartTracking_delayedTime(1, 2, 3);
+        uiWaitClick_textIdContains(R.string.dialog_tracking_stop_button_dont_stop);
+    }
+
 }

@@ -385,8 +385,8 @@ public class MainLoop extends TaskRunner<Void> {
 
     protected void tryStartStopTracking() {
         if (appState.isTrackingOn())
-            // 1. We start LocTracker here if anything other than tracking off prevented it from running
-            //   and now the problems have just been fixed.
+            // 1. We start LocTracker here if anything other than tracking off prevented it from
+            // running and now the problems have just been fixed.
             //
             // 2. We stop LocTracker here if the user turned off anything that LocTracker depends on
             // (GPS, permission, etc).
@@ -405,10 +405,8 @@ public class MainLoop extends TaskRunner<Void> {
         else {
             locActivator.tryAutoStartTracking(locatingProblems);
 
-            if (appState.isTrackingOn()) {
-                if (locatingProblems != null)
-                    locatingProblems.remove(EProblem.TRACKING_OFF);
-            }
+            if (appState.isTrackingOn() && locatingProblems != null)
+                locatingProblems.remove(EProblem.TRACKING_OFF);
         }
     }
 
@@ -430,12 +428,14 @@ public class MainLoop extends TaskRunner<Void> {
     /**
      * Gives a chance to the user to fix tracking problems.
      * <br><br>Waits {@link Config#TIMEOUT_RELEASE_PACKETS_ON_RESTORED_LOCATION} for the user
-     * to fix them. During the time will try to release packets every {@link Config#INTERVAL_RELEASE_PACKETS_ON_RESTORED_LOCATION}.
+     * to fix them. During the time will try to release packets every
+     * {@link Config#INTERVAL_RELEASE_PACKETS_ON_RESTORED_LOCATION}.
      * <br><br>Then
      * <ul>
      *     <li>if locating is restored - calls {@link LocTracker#releasePacketsWaitingForLocation(ProblemArr)}
      *     for it to try get fresh location,</li>
-     *     <li>else - releases the packets with any location we can get from {@link LocReceiver#getLastGoodLocation()}</li>.
+     *     <li>else - releases the packets with any location we can get from
+     *     {@link LocReceiver#getLastGoodLocation()}</li>.
      * </ul>
      */
     @SuppressWarnings("ConstantConditions")
@@ -504,16 +504,16 @@ public class MainLoop extends TaskRunner<Void> {
     protected void updateUi() {
         // If locating has problems we do not show dialog fixLocating here because
         // - either the app is not visible
-        // - or remindersDialog will show the problems just now if locating problem list has just changed
-        // (Reminders will not show if the problems have not changed and it is still not time to
-        // repeat remindersDialog dialog after it was last shown)
+        // - or remindersDialog will show the problems just now if locating problem list has just
+        // changed (Reminders will not show if the problems have not changed and it is still not
+        // time to repeat remindersDialog dialog after it was last shown)
         info.trackingAskUpdateStatusNoDialog(locatingProblems);
 
-        // current state of reminderProblems after LocActivator possibly started LocTracker
+        // Current state of reminderProblems after LocActivator possibly started LocTracker
         collectReminderProblems(appProblems, serverProblems, locatingProblems);
 
-        // Reminders notification is shown/cancelled independently of reminders dialog. It always
-        // is shown when there are any reminder problems and cancelled when there are none.
+        // Reminders notification is shown/cancelled independently of reminders dialog. It is shown
+        // always when even one reminder problem is found and cancelled when none is.
         final boolean shouldShowRemindersNotif = !util.isArrayEmpty(reminderProblems);
         info.showCancelRemindersNotif(shouldShowRemindersNotif);
 
@@ -522,10 +522,12 @@ public class MainLoop extends TaskRunner<Void> {
         // - but new reminder problems are found
         // - or reminder problems have just been reduced to none
         // remindersDialog() will be run immediately and:
-        // - if there are new problems it will show reminders dialog
+        // - if there are new problems it will show reminders dialog (if the app is visible)
         // - if problems have just been fixed it will remove reminders dialog from Dialogs.dialogQueue
-        // MainLoop does NOT show reminders-ok version of the dialog, it is only shown from notification
-        // if the user fixed the problems but MainLoop.runAllTasks() has not run yet to remove the notification
+        //
+        // MainLoop does NOT show reminders-ok version of the dialog, it is only shown from
+        // notification if the user has fixed the problems but MainLoop.runAllTasks() has not yet
+        // run to remove the notification.
         final boolean runRemindersNow = info.shouldRunRemindersNow(reminderProblems);
         remindersToggle(runRemindersNow);
     }
@@ -568,7 +570,8 @@ public class MainLoop extends TaskRunner<Void> {
 
         if (util.isArrayEmpty(reminderProblems))
             // if MAINLOOP_REMINDERS is in tasksToRun then after this it will not be run
-            // because TaskRunner.runAllTasks() checks each task for being active just prior to running it
+            // because TaskRunner.runAllTasks() checks each task for being active just prior to
+            // running it
             taskReminders.setActive(false);
 
         else if (!taskReminders.isActive())
@@ -577,15 +580,15 @@ public class MainLoop extends TaskRunner<Void> {
             // will restore EMainTask.REMINDER.interval to its LoopTask.successInterval
             enableTaskRepsUnlimited(MAINLOOP_REMINDERS, false, false);
 
-        // "runRemindersTaskNow=true" achieves this: each new remindersDialog makes remindersDialog window appear
-        // immediately even if has been shown less than remindersDialog-interval before in MainLoop;
-        // it makes the following MAINLOOP_REMINDERS task show the dialog
+        // "runRemindersTaskNow=true" achieves this: each new remindersDialog makes remindersDialog
+        // window appear immediately even if has been shown less than remindersDialog-interval
+        // before in MainLoop; it makes the following MAINLOOP_REMINDERS task show the dialog
         //
-        // "runRemindersTaskNow=false" will prevent remindersDialog to show immediately if the problems have
-        // not changed and remindersDialog-task is enabled already - in which case remindersDialog will be
-        // shown at its next interval.
+        // "runRemindersTaskNow=false" will prevent remindersDialog to show immediately if the
+        // problems have not changed and remindersDialog-task is enabled already - in which case
+        // remindersDialog will be shown at its next interval.
         //
-        // We run MAINLOOP_REMINDERS both with reminderProblems full or null - since when null
+        // We run MAINLOOP_REMINDERS both with reminderProblems full and null - since when null
         // then we want info to cancel the dialog and notification
         if (runRemindersTaskNow)
             // if tasksToRun contain MAINLOOP_REMINDERS then it will be run in runAllTasks now
@@ -597,11 +600,16 @@ public class MainLoop extends TaskRunner<Void> {
             runTaskInstantly(taskReminders, timeMillisNow());
     }
 
-    public void slowDownReminders() {
-        taskReminders.setInterval(taskReminders.successInterval);
-    }
-
     public void remindersSetProblemsAndToggle(@Nullable ProblemArr problems) {
+        // We set MainLoop.task[MAINLOOP_REMINDERS].interval to successInterval since we are showing
+        // remindersDialog right now and remindersDialog' interval depends on showing success - once
+        // shown we slow it down. Slowing-down MUST be done before remindersSetProblemsAndToggle
+        // since only there mainLoop (as TaskRunner) enables the task (if we have problems) during
+        // which it only reads its current interval, never changes it - hence we must set it to
+        // slow-interval prior to enabling. And we do not want remindersDialog-task to be run
+        // shortly after with fast-interval.
+        taskReminders.setInterval(taskReminders.successInterval);
+
         reminderProblems = problems;
         remindersToggle(true);
     }

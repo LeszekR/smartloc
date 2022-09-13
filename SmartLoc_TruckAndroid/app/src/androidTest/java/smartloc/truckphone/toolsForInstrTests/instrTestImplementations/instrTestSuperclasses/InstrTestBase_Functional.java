@@ -136,7 +136,6 @@ public class InstrTestBase_Functional extends InstrTestBase {
         // OTHER PROBLEMS OF LOCATING
         if (!withState.locAvailableOtherwise)
             appStateSpy.makeProblem(EProblem.PERMISSION_LOC_OFF);
-//            InstrTestUtils.adbPermissionRevoke(Manifest.permission.ACCESS_FINE_LOCATION);
 
         // APP VISIBILITY
         // I know, I know - I'm using AppState object here to prep AppState mock - but using
@@ -251,45 +250,6 @@ public class InstrTestBase_Functional extends InstrTestBase {
         joinWaitingThread(waitingThread);
     }
 
-    protected void clickButtonTracking_Enable_Now() {
-        uiWaitClick_textIdContains(R.string.button_main_tracking_enable);
-        uiWaitClick_textIdContains(R.string.dialog_tracking_start_button_start_now);
-    }
-
-    protected void clickButtonTracking_Enable_Later() {
-        uiWaitClick_textIdContains(R.string.button_main_tracking_enable);
-        setDialogStartTracking_delayedTime(1, 2, 3);
-        uiWaitClick_textIdContains(R.string.dialog_tracking_start_button_start_delayed);
-    }
-
-    protected void clickButtonTracking_Enable_Cancel() {
-        uiWaitClick_textIdContains(R.string.button_main_tracking_enable);
-        uiWaitClick_textIdContains(R.string.dialog_button_cancel);
-    }
-
-    protected void clickButtonTracking_Disable_Now() {
-        uiWaitClick_textIdContains(R.string.button_main_tracking_disable);
-        setDialogStartTracking_delayedTime(1, 2, 3);
-        uiWaitClick_textIdContains(R.string.dialog_tracking_stop_button_stop);
-    }
-
-    protected void clickButtonTracking_Disable_Cancel() {
-        uiWaitClick_textIdContains(R.string.button_main_tracking_disable);
-        setDialogStartTracking_delayedTime(1, 2, 3);
-        uiWaitClick_textIdContains(R.string.dialog_tracking_stop_button_dont_stop);
-    }
-
-    protected void clickButtonTracking_FixOrDisable_StopNow() {
-        uiWaitClick_textIdContains(R.string.button_main_tracking_disable_or_fix);
-        setDialogStartTracking_delayedTime(1, 2, 3);
-        uiWaitClick_textIdContains(R.string.dialog_tracking_stop_button_stop);
-    }
-
-    protected void clickButtonTracking_FixOrDisable_Cancel() {
-        uiWaitClick_textIdContains(R.string.button_main_tracking_disable_or_fix);
-        setDialogStartTracking_delayedTime(1, 2, 3);
-        uiWaitClick_textIdContains(R.string.dialog_tracking_stop_button_dont_stop);
-    }
 
 
     /**
