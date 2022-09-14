@@ -105,8 +105,7 @@ public class ActvMain extends BaseActivity {
         // Those must be checked here since they depend on settings which can be changed by the user
         // or other (out of the app) - hence ViewModel.LiveData's may be holding stale data at the
         // moment
-        info.updateButtonTrackingCheck();
-        info.updateButtonServer();
+        info.updateUiAllNoDialog(appState.checkAllRequirements());
     }
 
     // LANGUAGE BUTTONS ONCLICK

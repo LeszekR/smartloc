@@ -3,32 +3,27 @@ package smartloc.truckphone.features.tracking.controller.locActivator;
 import org.junit.Test;
 
 import smartloc.truckphone.R;
-import smartloc.truckphone.main.controller.main.mainLoop.EMainTask;
 import smartloc.truckphone.main.controller.requirements.EProblem;
 import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestSuperclasses.InstrTestBase_Functional;
 
-import static org.mockito.Mockito.reset;
-
 public class TrackActivate_FixTracking_Test extends InstrTestBase_Functional {
 
-    private void mainLoopShowReminders() {
-        problemFixerSpy.setUseRealMethods(true);
-        mainLoopSpy.doNothingExceptInTasks(
-                EMainTask.MAINLOOP_CHECK_REQUIREMENTS,
-                EMainTask.MAINLOOP_CHECK_TRACKING,
-                EMainTask.MAINLOOP_UPDATE_UI,
-                EMainTask.MAINLOOP_REMINDERS
-        );
-        mainLoopSpy.getTask(EMainTask.MAINLOOP_REMINDERS).setTimeNextRun(0);
-        mainLoopSpy.runAllTasks();
-        reset(mainLoopSpy);
-    }
+//    private void mainLoopShowReminders() {
+//        mainLoopSpy.doNothingExceptInTasks(
+//                EMainTask.MAINLOOP_CHECK_REQUIREMENTS,
+//                EMainTask.MAINLOOP_CHECK_TRACKING,
+//                EMainTask.MAINLOOP_UPDATE_UI,
+//                EMainTask.MAINLOOP_REMINDERS
+//        );
+//        mainLoopSpy.getTask(EMainTask.MAINLOOP_REMINDERS).setTimeNextRun(0);
+//        mainLoopSpy.runAllTasks();
+//        reset(mainLoopSpy);
+//    }
 
     @SuppressWarnings("ConstantConditions")
     private void remindersShowAndFixTracking(){
-//        mainLoopShowReminders();
-//        remindersSpy.checkShowReminders();
-        dialogsSpy.askReminders();
+        problemFixerSpy.setUseRealMethods(true);
+        dialogsSpy.repeatReminders();
         uiWaitClick_textIdContains(EProblem.TRACKING_OFF.problemListTxt);
     }
 
@@ -145,12 +140,12 @@ public class TrackActivate_FixTracking_Test extends InstrTestBase_Functional {
         assertUiCalls(
                 AssertNotifications.builder()
                         .notifAskGps_ShownTimes(0)
-                        .notifAskTracking_ShownTimes(0)
-                        .notifAskReminders_ShownTimes(0)
+                        .notifAskTracking_ShownTimes(1)
+                        .notifAskReminders_ShownTimes(1)
                         // ...........................
-                        .notifAskGps_CancelledTimes(1)
-                        .notifAskTracking_CancelledTimes(1)
-                        .notifAskReminders_CancelledTimes(1)
+                        .notifAskGps_CancelledTimes(3)
+                        .notifAskTracking_CancelledTimes(2)
+                        .notifAskReminders_CancelledTimes(2)
                         .build(),
                 AssertDialogs.builder()
                         .googleGpsOn_fromNotification_or_ServerCommand_ShownTimes(0)

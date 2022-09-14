@@ -13,9 +13,10 @@ import java.util.concurrent.Callable;
 import lombok.Setter;
 import smartloc.truckphone.R;
 import smartloc.truckphone.globals.components.model.ProblemArr;
-import smartloc.truckphone.main.controller.requirements.EProblem;
+import smartloc.truckphone.info.infoForPhoneUser.controller.Info;
 import smartloc.truckphone.info.infoForPhoneUser.controller.ProblemFixer;
 import smartloc.truckphone.main.controller.main.AppState;
+import smartloc.truckphone.main.controller.requirements.EProblem;
 import smartloc.truckphone.testTools.DebugSettings;
 
 import static smartloc.truckphone.info.infoForPhoneUser.view.dialogs.DialogParams.addButton;
@@ -41,6 +42,7 @@ import static smartloc.truckphone.info.infoForPhoneUser.view.dialogs.DialogParam
  */
 public class DialogFrag_Problems extends DialogFragBase {
 
+    @NotNull protected final Info info;
     @NotNull protected final ProblemFixer problemFixer;
 
     /**
@@ -88,6 +90,7 @@ public class DialogFrag_Problems extends DialogFragBase {
     public DialogFrag_Problems() {
         super();
         this.problemFixer = main.appGraph.problemFixer();
+        this.info = main.appGraph.info();
         dialogs.inject(this);
     }
 
@@ -123,21 +126,21 @@ public class DialogFrag_Problems extends DialogFragBase {
                 .build();
     }
 
-    /**
-     * Separate method for getting <tt>DialogParamsBuilder</tt> to make it possible for inheriting
-     * classes to add buttons.
-     *
-     * @see DialogFrag_Problems_FixLocating
-     */
-    @NotNull
-    protected DialogParams.DialogParamsBuilder getDialogParamsBuilder() {
-        return DialogParams.builder(
-                R.layout.dialog_problem_multi_fix,
-                getString(messageFixProblemsId))
-                .buttonYes(addButton(
-                        getString(R.string.dialog_button_cancel),
-                        (v) -> butCancelOnClick()));
-    }
+//    /**
+//     * Separate method for getting <tt>DialogParamsBuilder</tt> to make it possible for inheriting
+//     * classes to add buttons.
+//     *
+//     * @see DialogFrag_Problems_FixLocating
+//     */
+//    @NotNull
+//    protected DialogParams.DialogParamsBuilder getDialogParamsBuilder() {
+//        return DialogParams.builder(
+//                R.layout.dialog_problem_multi_fix,
+//                getString(messageFixProblemsId))
+//                .buttonYes(addButton(
+//                        getString(R.string.dialog_button_cancel),
+//                        (v) -> butCancelOnClick()));
+//    }
 
     @Override
     protected void prepViewCustom(@NotNull View view, Bundle savedInstanceState) {
@@ -240,6 +243,9 @@ public class DialogFrag_Problems extends DialogFragBase {
     public void onDetach() {
         // this will trigger Dialogs.showNextDialog() - here fix-dialog will show
         super.onDetach();
+
+        if (!isCancel)
+            info.updateUiAllNoDialog(appState.checkAllRequirements());
 
         // By now the fix-dialog has just been shown in super.onDetach() and polled from
         // Dialogs.dialogQueue.

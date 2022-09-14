@@ -6,6 +6,8 @@ import android.location.LocationManager;
 
 import org.junit.Test;
 
+import smartloc.truckphone.globals.components.model.ProblemArr;
+import smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTracking;
 import smartloc.truckphone.main.controller.requirements.EProblem;
 import smartloc.truckphone.info.infoForServer.EEventReport;
 import smartloc.truckphone.testTools.MyLog;
@@ -23,6 +25,7 @@ import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.ArgumentMatchers.anyLong;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.isNull;
+import static org.mockito.ArgumentMatchers.nullable;
 import static org.mockito.Mockito.doNothing;
 import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.never;
@@ -438,7 +441,7 @@ public class LocTracker_ReleaseWaitingPackets_Test extends InstrTestBase_LocTrac
                 /* 3 */ + intervalReleasePack * 2;
 
         locTrackerSpy.getTasks().remove(taskLocSavePositions);
-        // MainLoop must be off, otherwise checkRequirements will trigger info.trackingAskUpdateStatusNoDialog()
+        // MainLoop must be off, otherwise checkRequirements will trigger info.updateUiTracking()
         mainLoopSpy.doNothingExceptInTasks();
 
 
@@ -485,8 +488,7 @@ public class LocTracker_ReleaseWaitingPackets_Test extends InstrTestBase_LocTrac
         // .......
         joinWaitingThread(waitingThread_A);
         // .......
-        verify(infoSpy, times(nPackets)).trackingAskUpdateStatusNoDialog(any());
-//        verify(infoSpy, times(nPackets - 1)).trackingAskUpdateStatusNoDialog(any());
+        verify(infoSpy, times(nPackets)).updateUiTracking(anyInt(), anyInt(), nullable(ProblemArr.class), any(EShowAskTracking.class));
         verify(dialogsSpy, never()).askFixLocating(anyBoolean(), anyInt(), isNull());
         reset(infoSpy, dialogsSpy);
         // .......

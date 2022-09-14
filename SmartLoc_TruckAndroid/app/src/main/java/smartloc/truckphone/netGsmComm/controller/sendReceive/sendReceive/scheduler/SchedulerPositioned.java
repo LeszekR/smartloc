@@ -13,7 +13,6 @@ import smartloc.truckphone.features.miscServerRequests.controller.ServerCommandE
 import smartloc.truckphone.features.tracking.controller.LocTracker;
 import smartloc.truckphone.features.tracking.model.LocStorage;
 import smartloc.truckphone.features.tracking.model.Position;
-import smartloc.truckphone.globals.components.model.ProblemArr;
 import smartloc.truckphone.globals.configuration.Config;
 import smartloc.truckphone.info.infoForPhoneUser.controller.Info;
 import smartloc.truckphone.info.infoForPhoneUser.controller.Reminders;
@@ -21,6 +20,7 @@ import smartloc.truckphone.info.infoForServer.EEventReport;
 import smartloc.truckphone.info.infoForServer.EventReport;
 import smartloc.truckphone.main.controller.main.AppState;
 import smartloc.truckphone.main.controller.main.mainLoop.MainLoop;
+import smartloc.truckphone.main.controller.requirements.ReminderProblems;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.Receiver;
 import smartloc.truckphone.netGsmComm.model.packet.EPacketFromServer;
 import smartloc.truckphone.netGsmComm.model.packet.EPacketToServer;
@@ -234,11 +234,10 @@ public class SchedulerPositioned {
      */
     private void scheduleWithPosition(PacketToServer packet, boolean updateUi) {
         waitingRoom.addPacket(packet);
-        final ProblemArr problems = appState.checkForLocatingNow();
-        locTracker.releasePacketsWaitingForLocation(problems);
-
+        final ReminderProblems problemsAll = appState.checkAllRequirements();
+        locTracker.releasePacketsWaitingForLocation(problemsAll.locatingProblems);
         if (updateUi)
-            info.trackingAskUpdateStatusNoDialog(problems);
+            info.updateUiAllNoDialog(problemsAll);
     }
 
     private boolean isPositionRequest(@NotNull PacketToServer packet) {

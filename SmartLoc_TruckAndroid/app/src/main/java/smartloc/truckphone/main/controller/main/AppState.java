@@ -20,6 +20,7 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Arrays;
+import java.util.List;
 
 import javax.inject.Singleton;
 
@@ -32,6 +33,7 @@ import smartloc.truckphone.features.geofencing.model.GeofStorage;
 import smartloc.truckphone.features.messages.model.MessagesStorage;
 import smartloc.truckphone.features.messages.view.ActvMessages;
 import smartloc.truckphone.features.messages.view.ActvMessagesQuick;
+import smartloc.truckphone.features.orders.model.Order;
 import smartloc.truckphone.features.orders.model.OrdersStorage;
 import smartloc.truckphone.features.orders.view.ActvOrderCurrent;
 import smartloc.truckphone.features.orders.view.ActvOrdersAll;
@@ -44,6 +46,7 @@ import smartloc.truckphone.info.infoForPhoneUser.model.EServerStatus;
 import smartloc.truckphone.main.controller.main.mainLoop.EMainTask;
 import smartloc.truckphone.main.controller.requirements.EProblem;
 import smartloc.truckphone.main.controller.requirements.Permissions;
+import smartloc.truckphone.main.controller.requirements.ReminderProblems;
 import smartloc.truckphone.main.controller.requirements.Requirements;
 import smartloc.truckphone.main.model.MainStorage;
 import smartloc.truckphone.main.model.ReqsStorage;
@@ -102,6 +105,7 @@ public class AppState {
 
     @Setter private boolean isAuthCheckerWorking;
 
+    private enum ECheckTracking {IGNORE_TRACKING_ON, DO_CHECK_TRACKING_ON}
 
     // ==============================================================================================
     public AppState(
@@ -157,8 +161,39 @@ public class AppState {
      * REQUIREMENTS
      */
     // =============================================================================================
+    @NotNull
+    public ReminderProblems checkAllRequirements() {
+        ProblemArr appProblems = checkForApp();
+        ProblemArr serverProblems = checkForServer();
+        ProblemArr locatingProblems = isOrderUnderWay() ? checkForLocatingNow() : checkForLocatingLater();
+        ProblemArr reminderProblems = collectReminderProblems(appProblems, serverProblems, locatingProblems);
+        return new ReminderProblems(appProblems, serverProblems, locatingProblems, reminderProblems);
+    }
+
     @Nullable
-    public ProblemArr checkForAppRequirements() {
+    private ProblemArr collectReminderProblems(
+            @Nullable ProblemArr appProblems,
+            @Nullable ProblemArr serverProblems,
+            @Nullable ProblemArr locatingProblems) {
+
+        if (appProblems == null && serverProblems == null && locatingProblems == null)
+            return null;
+
+        ProblemArr reminderProblems = new ProblemArr();
+
+        reminderProblems.addAllElementsUnique(appProblems);
+        reminderProblems.addAllElementsUnique(locatingProblems);
+        reminderProblems.addAllElementsUnique(serverProblems);
+
+        for (EProblem problem : reminderProblems)
+            if (!Arrays.asList(Requirements.group_REMINDERS).contains(problem))
+                reminderProblems.remove(problem);
+
+        return reminderProblems;
+    }
+
+    @Nullable
+    public ProblemArr checkForApp() {
         return checkForFeature(Requirements.APP_COMMON);
     }
 
@@ -181,8 +216,6 @@ public class AppState {
     public ProblemArr checkForLocatingLater() {
         return checkForLocating(ECheckTracking.IGNORE_TRACKING_ON);
     }
-
-    private enum ECheckTracking {IGNORE_TRACKING_ON, DO_CHECK_TRACKING_ON}
 
     @Nullable
     private ProblemArr checkForLocating(ECheckTracking ignoreTrackingOn) {
@@ -399,17 +432,16 @@ public class AppState {
         return utilsTime.nowMillis() - reqsStorage.getTimeServerLost() > config.SERVER_LOST_LONG_MS;
     }
 
-    public EServerStatus getServerStatus() {
-        ProblemArr problemArr = checkForServer();
-        if (problemArr == null || problemArr.isEmpty())
+    public EServerStatus getServerStatus(@Nullable ProblemArr problems) {
+        if (problems == null || problems.isEmpty())
             return HTTP_OK;
-        if (problemArr.containsAny(Requirements.APP_COMMON))
+        if (problems.containsAny(Requirements.APP_COMMON))
             return OUT;
-        else if (problemArr.containsAny(Requirements.SERVER_COMMON))
+        else if (problems.containsAny(Requirements.SERVER_COMMON))
             return OUT;
-        else if (problemArr.containsNone(Requirements.SERVER_HTTP))
+        else if (problems.containsNone(Requirements.SERVER_HTTP))
             return HTTP_OK;
-        else if (problemArr.containsNone(Requirements.SERVER_SMS))
+        else if (problems.containsNone(Requirements.SERVER_SMS))
             return SMS_OK;
         else
             return OUT;
@@ -471,20 +503,20 @@ public class AppState {
         throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
     }
 
-    //    public boolean isOrderUnderWay() {
-//        List<Order> orderList = ordersStorage.getCurrentOrders();
-//
-//        if (orderList == null)
-//            return false;
-//
-//        final long timeNow = utilsTime.currentTimestamp();
-//        for (Order order : orderList)
-//            if (!order.isUnloaded() && order.getLoadingDate() - timeNow < config.ORDER_TRACKING_LOADING_ADVANCE)
-//                return true;
-//
-//        return false;
-//    }
-//
+    public boolean isOrderUnderWay() {
+        List<Order> orderList = ordersStorage.getCurrentOrders();
+
+        if (orderList == null)
+            return false;
+
+        final long timeNow = utilsTime.currentTimestamp();
+        for (Order order : orderList)
+            if (!order.isUnloaded() && order.getLoadingDate() - timeNow < config.ORDER_TRACKING_LOADING_ADVANCE)
+                return true;
+
+        return false;
+    }
+
     public boolean hasOrdBeenRead(int ord) {
         //     return STORAGE.getOrderHasBeenRead (ord);
         throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);

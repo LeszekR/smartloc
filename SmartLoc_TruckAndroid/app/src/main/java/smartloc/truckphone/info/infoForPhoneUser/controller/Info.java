@@ -11,7 +11,6 @@ import smartloc.truckphone.exceptions.EProdException;
 import smartloc.truckphone.exceptions.MException;
 import smartloc.truckphone.globals.components.model.ProblemArr;
 import smartloc.truckphone.globals.utils.Util;
-import smartloc.truckphone.main.controller.requirements.EProblem;
 import smartloc.truckphone.info.infoForPhoneUser.model.EServerStatus;
 import smartloc.truckphone.info.infoForPhoneUser.view.dialogs.DialogFrag_ProgressAuth;
 import smartloc.truckphone.info.infoForPhoneUser.view.dialogs.Dialogs;
@@ -19,6 +18,8 @@ import smartloc.truckphone.info.infoForPhoneUser.view.notifications.Notification
 import smartloc.truckphone.info.infoForPhoneUser.view.sounds.Sound;
 import smartloc.truckphone.main.controller.main.AppState;
 import smartloc.truckphone.main.controller.main.mainLoop.MainLoop;
+import smartloc.truckphone.main.controller.requirements.EProblem;
+import smartloc.truckphone.main.controller.requirements.ReminderProblems;
 import smartloc.truckphone.main.view.ActvMain;
 import smartloc.truckphone.main.view.ActvMainViewModel;
 import smartloc.truckphone.main.view.DataButtonWithIcon;
@@ -26,6 +27,7 @@ import smartloc.truckphone.main.view.DataButtonWithText;
 
 import static smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTracking.DIALOG_IF_HAS_PROBLEMS_EXCEPT_TRACKING_OFF;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTracking.DIALOG_NEVER;
+import static smartloc.truckphone.main.controller.requirements.Requirements.group_LOCATING_GPS_ALL;
 
 @Singleton
 public class Info {
@@ -187,7 +189,7 @@ public class Info {
         // TODO 1: TEST when app is visible
         //  - server-button is updated
         //  - server-status dialog is shown
-        updateButtonServer();
+        updateButtonServer(problems);
 
         // If app is visible - immediately show the user the server status
         if (appState.isAppVisible()) {
@@ -302,7 +304,7 @@ public class Info {
      * 1. Shows Google "Turn on GPS" dialog
      * <br>
      * 2. Then on async result calls
-     * {@link Info#trackingAskUpdateStatus(int, Integer, ProblemArr, EShowAskTracking)} which
+     * {@link Info#updateUiTracking(int, Integer, ProblemArr, EShowAskTracking)} which
      * updates tracking status in whole app (notification, tracking button).
      */
     // TODO 0: test askGpsNoDialog()
@@ -315,7 +317,7 @@ public class Info {
      * In case any problems other than gps-off are found also <tt>trackingAskUpdateStatus(...)</tt>
      * will be called there.
      * <br><br>
-     * Else calls {@link Info#trackingAskUpdateStatus(int, Integer, ProblemArr, EShowAskTracking)}
+     * Else calls {@link Info#updateUiTracking(int, Integer, ProblemArr, EShowAskTracking)}
      */
     // TODO 0: test askGpsAndProblemsFix()
     public void askGpsAndProblemsFix(int messageFixProblemsId,
@@ -329,10 +331,10 @@ public class Info {
                     messageAllFixedId,
                     eShowProblems);
         else
-            trackingAskUpdateStatus(
+            updateUiTracking(
                     messageFixProblemsId,
                     messageAllFixedId,
-                    appState.checkForLocatingNow(),
+                    appState.checkForReminders(),
                     eShowProblems);
     }
 
@@ -340,8 +342,31 @@ public class Info {
         return appState.isAppVisible() && !appState.isGpsOn();
     }
 
-    public synchronized void trackingAskUpdateStatusNoDialog(@Nullable ProblemArr problems) {
-        trackingAskUpdateStatus(0, 0, problems, DIALOG_NEVER);
+    public void updateUiAllNoDialog(@NotNull ReminderProblems allProblems) {
+        updateUiTracking(0, 0, allProblems.locatingProblems, DIALOG_NEVER);
+        updateButtonServer(allProblems.serverProblems);
+        showCancelRemindersNotif(util.isArrayEmpty(allProblems.reminderProblems));
+    }
+
+    public synchronized void updateUiTracking(int messageFixProblemsId,
+                                              @Nullable Integer messageAllFixedId,
+                                              @Nullable ProblemArr reminderProblems,
+                                              @NotNull EShowAskTracking eShowProblems) {
+
+        if (reminderProblems == null)
+            reminderProblems = appState.checkForReminders();
+
+        // If there are locatingProblems we do not show dialog fixLocating here because
+        // - either the app is not visible
+        // - or remindersDialog will show the locatingProblems just now if locating problem list has
+        // just changed (Reminders will not show if the locatingProblems have not changed and it is
+        // still not time to repeat remindersDialog dialog after it was last shown)
+        ProblemArr locatingProblems = util.extractSharedProblems(reminderProblems, group_LOCATING_GPS_ALL);
+        trackingAskUpdateStatus(messageFixProblemsId, messageAllFixedId, locatingProblems, eShowProblems);
+
+        // Reminders notification is shown/cancelled independently of reminders dialog. It is shown
+        // always when even one reminder problem is found and cancelled when none is.
+        showCancelRemindersNotif(!util.isArrayEmpty(reminderProblems));
     }
 
     /**
@@ -350,17 +375,17 @@ public class Info {
      *     <li>shows/dismisses notification</li>
      *     <li>sets tracking-button color</li>
      *     <li>in some cases (depending on relation between <tt>problems</tt> and
-     *     <tt>eShowProblems</tt>) shows dialog that asks the user to fix the problems</li>
+     *     <tt>eShowAskTracking</tt>) shows dialog that asks the user to fix the problems</li>
      * </ul>
      *
-     * @param problems      {@link EProblem}s preventing locating
-     * @param eShowProblems controls when to show the ask-fix-problems dialog
-     *                      <br><br>
+     * @param problems         {@link EProblem}s preventing locating
+     * @param eShowAskTracking controls when to show the ask-fix-problems dialog
+     *                         <br><br>
      */
     public synchronized void trackingAskUpdateStatus(int messageFixProblemsId,
                                                      @Nullable Integer messageAllFixedId,
                                                      @Nullable ProblemArr problems,
-                                                     @NotNull EShowAskTracking eShowProblems) {
+                                                     @NotNull EShowAskTracking eShowAskTracking) {
 
         // TRACKING notification
         // ...........................................................
@@ -383,10 +408,10 @@ public class Info {
         if (appState.isAppVisible()) {
             updateButtonTracking(problems);
 
-            if (shouldShowAskEnableLocating(problems, eShowProblems)) {
-                if (shouldShowLocTrackerStart(eShowProblems))
+            if (shouldShowAskEnableLocating(problems, eShowAskTracking)) {
+                if (shouldShowLocTrackerStart(eShowAskTracking))
                     dialogs.dlgLocTrackerStart();
-                else if (shouldShowAskFixLocating(eShowProblems, problems))
+                else if (shouldShowAskFixLocating(eShowAskTracking, problems))
                     dialogs.askFixLocating(true, messageFixProblemsId, messageAllFixedId);
             }
         }
@@ -466,10 +491,6 @@ public class Info {
         dialogs.dlgLocTrackerStop();
     }
 
-    public void updateButtonTrackingCheck() {
-        updateButtonTracking(appState.checkForLocatingNow());
-    }
-
     public void updateButtonTracking(@Nullable ProblemArr problems) {
         if (actvMainViewModel == null)
             return;
@@ -497,11 +518,11 @@ public class Info {
     //  - server status showing ok + server now is ok => shows dialog server ok
     //  - server status showing bad + server now is ok => updates server button to red + shows dialog server bad
     //  - server status showing bad + server now is bad => shows dialog server bad
-    public void updateButtonServer() {
+    public void updateButtonServer(@Nullable ProblemArr problems) {
         if (actvMainViewModel == null)
             return;
 
-        EServerStatus serverStatus = appState.getServerStatus();
+        EServerStatus serverStatus = appState.getServerStatus(problems);
 
         int iconId, colorId;
         switch (serverStatus) {

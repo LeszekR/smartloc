@@ -10,6 +10,7 @@ import java.util.Comparator;
 import java.util.List;
 
 import androidx.annotation.Nullable;
+import smartloc.truckphone.info.infoForPhoneUser.view.dialogs.DialogFrag_Problems;
 import smartloc.truckphone.main.controller.requirements.EProblem;
 
 import static smartloc.truckphone.globals.configuration.StringConstants.SAVED_LIST_SEPARATOR;
@@ -104,7 +105,7 @@ public final class ProblemArr extends ArrayList<EProblem> {
     }
 
     /**
-     * Prepares this <tt>ProblemList</tt> to be shown to the user in {@link ActvProblemList}:
+     * Prepares this <tt>ProblemList</tt> to be shown to the user in {@link DialogFrag_Problems}:
      * <ul>
      *     <li>Removes {@link EProblem}s that depend on other <tt>EProblems</tt> who were found too,
      *     <li>sorts the <tt>EProblems</tt> according to order defined in {@link EProblem} - so the
@@ -114,7 +115,7 @@ public final class ProblemArr extends ArrayList<EProblem> {
      * will be expected  to fix them. After call to <tt>prepForProblemList()</tt> the user will
      * not try and solve a problem that depends on another which is still unsolved.
      * <br><br><b>WARNING</b>:<br>Since problems dependant on others will not show they will persist (the user
-     * will not fix them). Hence it is vital to refresh {@link ActvProblemList} in each
+     * will not fix them). Hence it is vital to refresh {@link DialogFrag_Problems} in each
      * <tt>onResume()</tt> to bring up problems that possibly had been hidden here, and should be
      * shown now once their <tt>hidingParents</tt> were solved.
      *
@@ -144,20 +145,18 @@ public final class ProblemArr extends ArrayList<EProblem> {
     }
 
     /**
-     * Replaces problems that should be presented to the user in {@link ActvProblemList} under
+     * Replaces problems that should be presented to the user in {@link DialogFrag_Problems} under
      * umbrella-<tt>EProblem</tt> containing multiple <tt>EProblems</tt> with the umbrella.
      * <br><br>This way the user will be presented with just one <tt>EProblem</tt> to fix whenever
      * the fix is the same, or requires group action for given group of <tt>EProblems</tt>. The user
      * will be spared dealing with each ingredient problem of the group separately and the list
-     * of problems shown in <tt>ActvProblemList</tt> will be shorter.
+     * of problems shown in <tt>DialogFrag_Problems</tt> will be shorter.
      * <br><br>EXAMPLE:
      * <ul>
      *     <li>
      *         group ={{@link EProblem#PERMISSION_NET_OFF}, {@link EProblem#PERMISSION_NET_OFF}}
      *         <br>umbrella = {@link EProblem#PERMISSIONS_ANY_OFF}
      * </ul>
-     *
-     * @return
      */
     private ProblemArr replaceUmbrellas() {
         ProblemArr hideProblems = null;

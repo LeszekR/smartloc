@@ -108,7 +108,7 @@ public class AppState_Test {
     // source
     // https://github.com/robolectric/robolectric/blob/master/robolectric/src/test/java/org/robolectric/shadows/ShadowConnectivityManagerTest.java
 
-//    private final ILocationManagerWrapper locationManagerSpy = spy((ILocationManagerWrapper) getApplicationContext().getSystemService(Context.LOCATION_SERVICE));
+    //    private final ILocationManagerWrapper locationManagerSpy = spy((ILocationManagerWrapper) getApplicationContext().getSystemService(Context.LOCATION_SERVICE));
     private final TelephonyManager telephonyManager = spy((TelephonyManager) getApplicationContext().getSystemService(Context.TELEPHONY_SERVICE));
     private final WifiManager wifiManager = (WifiManager) getApplicationContext().getSystemService(Context.WIFI_SERVICE);
     private final WifiManager wifiManagerSpy = spy(wifiManager);
@@ -622,35 +622,34 @@ public class AppState_Test {
 
     @Test
     public void getServerStatus() {
-        AppState appStateSpy =  spy(appState);
+        AppState appStateSpy = spy(appState);
 
         // OUT ON REQUIREMENTS
-        returnProblemsOnCheckForServer(appStateSpy, SERV_PHONE_UNKNOWN_TO_SERVER);
-        assertEquals(EServerStatus.OUT, appStateSpy.getServerStatus());
+        assertEquals(EServerStatus.OUT, appStateSpy.getServerStatus(makeProblemArr(
+                SERV_PHONE_UNKNOWN_TO_SERVER)));
 
-        returnProblemsOnCheckForServer(appStateSpy, PHONE_MISSING, SERV_PASSWORD_REJECT);
-        assertEquals(EServerStatus.OUT, appStateSpy.getServerStatus());
+        assertEquals(EServerStatus.OUT, appStateSpy.getServerStatus(makeProblemArr(
+                PHONE_MISSING, SERV_PASSWORD_REJECT)));
 
 
         // OUT ON HTTP AND SMS THOUGH REQUIREMENTS ARE OK
-        returnProblemsOnCheckForServer(appStateSpy, NETWORK_OFF, PERMISSION_SMS_OFF);
-        assertEquals(EServerStatus.OUT, appStateSpy.getServerStatus());
+        assertEquals(EServerStatus.OUT, appStateSpy.getServerStatus(makeProblemArr(
+                NETWORK_OFF, PERMISSION_SMS_OFF)));
 
 
         // HTTP_OK
-        returnProblemsOnCheckForServer(appStateSpy, PERMISSION_SMS_OFF);
-        assertEquals(EServerStatus.HTTP_OK, appStateSpy.getServerStatus());
+        assertEquals(EServerStatus.HTTP_OK, appStateSpy.getServerStatus(makeProblemArr(
+                PERMISSION_SMS_OFF)));
 
-        returnProblemsOnCheckForServer(appStateSpy);
-        assertEquals(EServerStatus.HTTP_OK, appStateSpy.getServerStatus());
+        assertEquals(EServerStatus.HTTP_OK, appStateSpy.getServerStatus(makeProblemArr()));
 
-        doReturn(null).when(appStateSpy).checkForServer();
-        assertEquals(EServerStatus.HTTP_OK, appStateSpy.getServerStatus());
+        assertEquals(EServerStatus.HTTP_OK, appStateSpy.getServerStatus(
+                null));
 
 
         // SMS_OK
-        returnProblemsOnCheckForServer(appStateSpy, NETWORK_OFF, PERMISSION_NET_OFF, GOOGLE_MISSING);
-        assertEquals(EServerStatus.SMS_OK, appStateSpy.getServerStatus());
+        assertEquals(EServerStatus.SMS_OK, appStateSpy.getServerStatus(makeProblemArr(
+                NETWORK_OFF, PERMISSION_NET_OFF, GOOGLE_MISSING)));
     }
 
     private void returnProblemsOnCheckForServer(@NotNull AppState appStateSpy, @Nullable EProblem... eProblems) {
@@ -698,7 +697,7 @@ public class AppState_Test {
         assertFalse(appState.isAppVisible());
     }
 
-    private void testActivityVisibility(FragmentActivity  otherActivity, FragmentActivity activityTested, Callable<Boolean> testMethod) {
+    private void testActivityVisibility(FragmentActivity otherActivity, FragmentActivity activityTested, Callable<Boolean> testMethod) {
         try {
             // ActivityMessages not visible
             assertFalse(testMethod.call());
@@ -1265,7 +1264,7 @@ public class AppState_Test {
             assertFalse(appState.isDontAskAgain(pCamera));
             assertFalse(appState.isDontAskAgain(pInternet));
         }
-        
+
         // CAMERA permission is denied, but without don't ask again
         reqsStorage.setPermissionDenied(pCamera, true);
         if (Build.VERSION.SDK_INT < 23) {

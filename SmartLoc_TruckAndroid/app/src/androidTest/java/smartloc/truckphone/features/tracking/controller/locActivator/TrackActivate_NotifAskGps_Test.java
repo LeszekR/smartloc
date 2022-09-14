@@ -1492,7 +1492,7 @@ public class TrackActivate_NotifAskGps_Test extends InstrTestBase_Functional {
         // - locating is now available except for GPS-off
         // - but the user turned GPS off
         // - just now single position request came - what made SchedulerPositioned call
-        //   Info.trackingAskUpdateStatusNoDialog() => showing notification GPS_OFF
+        //   Info.updateUiTracking() => showing notification GPS_OFF
         // - but MainLoop still did not run its next loop yet so tracking is still on
         // ==> now we click the GPS_OFF notification it and check what happens
 
@@ -1584,7 +1584,7 @@ public class TrackActivate_NotifAskGps_Test extends InstrTestBase_Functional {
         // - locating is now available except for GPS-off
         // - but the user turned GPS off
         // - just now single position request came - what made SchedulerPositioned call
-        //   Info.trackingAskUpdateStatusNoDialog() => showing notification GPS_OFF
+        //   Info.updateUiTracking() => showing notification GPS_OFF
         // - but MainLoop still did not run its next loop yet so tracking is still on
         // ==> now we click the GPS_OFF notification it and check what happens
 

@@ -10,6 +10,7 @@ import java.util.Objects;
 
 import lombok.Setter;
 import smartloc.truckphone.R;
+import smartloc.truckphone.info.infoForPhoneUser.controller.Info;
 import smartloc.truckphone.main.controller.requirements.EProblem;
 import smartloc.truckphone.info.infoForPhoneUser.controller.ProblemFixer;
 import smartloc.truckphone.testTools.DebugSettings;
@@ -18,6 +19,7 @@ import static smartloc.truckphone.info.infoForPhoneUser.view.dialogs.DialogParam
 
 public class DialogFrag_Problem_SingleFix extends DialogFragBase {
 
+    @NotNull protected final Info info;
     @NotNull protected final ProblemFixer problemFixer;
     @Setter
     @NotNull
@@ -27,6 +29,7 @@ public class DialogFrag_Problem_SingleFix extends DialogFragBase {
     public DialogFrag_Problem_SingleFix() {
         super();
         problemFixer = main.appGraph.problemFixer();
+        this.info = main.appGraph.info();
         dialogs.inject(this);
     }
 
@@ -82,6 +85,15 @@ public class DialogFrag_Problem_SingleFix extends DialogFragBase {
             // and instead immediately call next dialog from Dialogs.dialogQueue
             // this will call onDetach() where Dialogs.showNextDialog() is called
             dismiss();
+    }
+
+    @Override
+    public void onDetach() {
+        // this will trigger Dialogs.showNextDialog() - here fix-dialog will show
+        super.onDetach();
+
+        if (!isCancel)
+            info.updateUiAllNoDialog(appState.checkAllRequirements());
     }
 
     private boolean isProblemFixed() {

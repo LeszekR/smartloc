@@ -68,7 +68,7 @@ public class GoogleGpsOnDialog {
      *     <li>if GPS is off - shows Google "Turn on GPS" dialog, giving the user button which will
      *     turn it on without going to phone Settings,</li>
      *     <li>once the dialog returned the result (asynchronously) it calls
-     *     {@link Info#trackingAskUpdateStatus(int, Integer, ProblemArr, EShowAskTracking)}</li>
+     *     {@link Info#updateUiTracking(int, Integer, ProblemArr, EShowAskTracking)}</li>
      *     <li>that dialog, while preparing to show, calls {@link AppState#checkForLocatingNow()} and
      *     if any tracking problems are found - shows the {@link Dialogs#askFixLocating(boolean, int, Integer)}</li>
      * </ul>
@@ -131,7 +131,7 @@ public class GoogleGpsOnDialog {
 
         final ProblemArr problems = appState.checkForLocatingNow();
 
-        new Handler(Looper.getMainLooper()).post(() -> info.trackingAskUpdateStatus(
+        new Handler(Looper.getMainLooper()).post(() -> info.updateUiTracking(
                 messageFixProblemsId,
                 messageAllFixedId,
                 problems,

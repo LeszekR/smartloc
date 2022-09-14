@@ -14,6 +14,8 @@ import android.provider.Settings;
 import android.util.DisplayMetrics;
 import android.view.View;
 
+import org.jetbrains.annotations.NotNull;
+
 import java.io.PrintWriter;
 import java.io.StringWriter;
 import java.util.ArrayList;
@@ -26,7 +28,9 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import smartloc.truckphone.exceptions.EProdException;
 import smartloc.truckphone.exceptions.MException;
+import smartloc.truckphone.globals.components.model.ProblemArr;
 import smartloc.truckphone.main.controller.main.Main;
+import smartloc.truckphone.main.controller.requirements.EProblem;
 
 
 @Singleton
@@ -45,6 +49,21 @@ public class Util {
 
     public boolean isArrayEmpty(@Nullable ArrayList arrayList) {
         return arrayList == null || arrayList.isEmpty();
+    }
+
+    @Nullable
+    public ProblemArr extractSharedProblems(
+            @Nullable ProblemArr problems,
+            @NotNull EProblem[] template) {
+
+        if (problems == null)
+            return null;
+
+        final ProblemArr extractedProblems = new ProblemArr();
+        for (EProblem problem : template)
+            if (!problems.contains(problem))
+                extractedProblems.add(problem);
+        return extractedProblems;
     }
 
     public String translate(int id) {

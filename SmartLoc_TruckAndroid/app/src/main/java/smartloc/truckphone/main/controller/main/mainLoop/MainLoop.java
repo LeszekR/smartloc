@@ -3,9 +3,6 @@ package smartloc.truckphone.main.controller.main.mainLoop;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.Arrays;
-import java.util.List;
-
 import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
@@ -22,7 +19,7 @@ import smartloc.truckphone.info.infoForPhoneUser.controller.Info;
 import smartloc.truckphone.info.infoForPhoneUser.controller.Reminders;
 import smartloc.truckphone.main.controller.main.AppState;
 import smartloc.truckphone.main.controller.requirements.EProblem;
-import smartloc.truckphone.main.controller.requirements.Requirements;
+import smartloc.truckphone.main.controller.requirements.ReminderProblems;
 import smartloc.truckphone.main.model.MainStorage;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.Sender;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerPositionedWaitingRoom;
@@ -45,12 +42,8 @@ public class MainLoop extends TaskRunner<Void> {
     private final LocActivator locActivator;
     private final Sender sender;
 
-    private ProblemArr appProblems = null;
-    private ProblemArr serverProblems = null;
-    private ProblemArr locatingProblems = null;
-    private ProblemArr reminderProblems = null;
+    private ReminderProblems allProblems;
 
-    final private List<EProblem> reminderProblemsScopeList;
     private LoopTask taskReminders;
 
 
@@ -87,7 +80,7 @@ public class MainLoop extends TaskRunner<Void> {
         this.locActivator = locActivator;
         this.sender = sender;
 
-        reminderProblemsScopeList = Arrays.asList(Requirements.group_REMINDERS);
+        allProblems = new ReminderProblems(null, null, null, null);
 
         setDependencies(locTracker, locActivator, info, reminders);
     }
@@ -334,10 +327,7 @@ public class MainLoop extends TaskRunner<Void> {
     protected void checkRequirements() {
         // TODO 1: - tidy up the mess with requirements categories - what where should be checked
         // TODO 9: if reqsProblems prevent the rest of tasks from running - stop running remaining tasks here
-
-        appProblems = appState.checkForAppRequirements();
-        serverProblems = appState.checkForServer();
-        locatingProblems = appState.checkForLocatingNow();
+        allProblems = appState.checkAllRequirements();
     }
 
     protected void slowDownCheckReqs() {
@@ -353,7 +343,7 @@ public class MainLoop extends TaskRunner<Void> {
     // ...........................................................................
     protected void checkServer() {
         // TODO 1: remove the method if redundant, checkForServer() is now done in checkRequirements()
-//        serverProblems = appState.checkForServer();
+//        serverProblems = allProblems.serverProblems;
     }
 
     protected void authentication() {
@@ -400,13 +390,13 @@ public class MainLoop extends TaskRunner<Void> {
             // will have unregistered it with LocationManager.
             //
             // If LocTracker is running it will NOT be restarted, it will just keep running
-            locActivator.tryStartStopLocTracker(locatingProblems);
+            locActivator.tryStartStopLocTracker(allProblems.locatingProblems);
 
         else {
-            locActivator.tryAutoStartTracking(locatingProblems);
+            locActivator.tryAutoStartTracking(allProblems.locatingProblems);
 
-            if (appState.isTrackingOn() && locatingProblems != null)
-                locatingProblems.remove(EProblem.TRACKING_OFF);
+            if (appState.isTrackingOn() && allProblems.locatingProblems != null)
+                allProblems.removeProblem(EProblem.TRACKING_OFF);
         }
     }
 
@@ -442,7 +432,7 @@ public class MainLoop extends TaskRunner<Void> {
     protected void releasePacketsOnRestoredLocation() {
         if (appState.isLocatingAvailableCheck())
             // the task will be disabled when its successChecker - waitingRoom - says no more waiting packets
-            locTracker.releasePacketsWaitingForLocation(locatingProblems);
+            locTracker.releasePacketsWaitingForLocation(allProblems.locatingProblems);
 
         else if (getTask(MAINLOOP_RELEASE_PACKETS_ON_RESTORED_LOCATION).getNReps() == 1) {
             // if this is the last try then we do not wait any longer for fresh location
@@ -502,20 +492,10 @@ public class MainLoop extends TaskRunner<Void> {
      */
     // ...........................................................................
     protected void updateUi() {
-        // If locating has problems we do not show dialog fixLocating here because
-        // - either the app is not visible
-        // - or remindersDialog will show the problems just now if locating problem list has just
-        // changed (Reminders will not show if the problems have not changed and it is still not
-        // time to repeat remindersDialog dialog after it was last shown)
-        info.trackingAskUpdateStatusNoDialog(locatingProblems);
-
         // Current state of reminderProblems after LocActivator possibly started LocTracker
-        collectReminderProblems(appProblems, serverProblems, locatingProblems);
+//        collectReminderProblems(appProblems, serverProblems, locatingProblems);
 
-        // Reminders notification is shown/cancelled independently of reminders dialog. It is shown
-        // always when even one reminder problem is found and cancelled when none is.
-        final boolean shouldShowRemindersNotif = !util.isArrayEmpty(reminderProblems);
-        info.showCancelRemindersNotif(shouldShowRemindersNotif);
+        info.updateUiAllNoDialog(allProblems);
 
         // If
         // - remaindersDialog task is not scheduled in this run of runAllTasks()
@@ -528,12 +508,12 @@ public class MainLoop extends TaskRunner<Void> {
         // MainLoop does NOT show reminders-ok version of the dialog, it is only shown from
         // notification if the user has fixed the problems but MainLoop.runAllTasks() has not yet
         // run to remove the notification.
-        final boolean runRemindersNow = info.shouldRunRemindersNow(reminderProblems);
+        final boolean runRemindersNow = info.shouldRunRemindersNow(allProblems.reminderProblems);
         remindersToggle(runRemindersNow);
     }
 
     protected void remindersDialog() {
-        info.showRemindersDialog(reminderProblems);
+        info.showRemindersDialog(allProblems.reminderProblems);
     }
 
 
@@ -541,34 +521,33 @@ public class MainLoop extends TaskRunner<Void> {
      * REMINDERS TOOLS
      */
     // ==============================================================================================
-    public void collectReminderProblems(
-            @Nullable ProblemArr appProblems,
-            @Nullable ProblemArr serverProblems,
-            @Nullable ProblemArr locatingProblems) {
-
-        if (appProblems == null && serverProblems == null && locatingProblems == null)
-            reminderProblems = null;
-
-        else {
-            if (reminderProblems == null)
-                reminderProblems = new ProblemArr();
-            else
-                reminderProblems.clear();
-
-            reminderProblems.addAllElementsUnique(appProblems);
-            reminderProblems.addAllElementsUnique(locatingProblems);
-            reminderProblems.addAllElementsUnique(serverProblems);
-
-            for (EProblem problem : reminderProblems) {
-                if (!reminderProblemsScopeList.contains(problem))
-                    reminderProblems.remove(problem);
-            }
-        }
-    }
-
+//    public void collectReminderProblems(
+//            @Nullable ProblemArr appProblems,
+//            @Nullable ProblemArr serverProblems,
+//            @Nullable ProblemArr locatingProblems) {
+//
+//        if (appProblems == null && serverProblems == null && locatingProblems == null)
+//            reminderProblems = null;
+//
+//        else {
+//            if (reminderProblems == null)
+//                reminderProblems = new ProblemArr();
+//            else
+//                reminderProblems.clear();
+//
+//            reminderProblems.addAllElementsUnique(appProblems);
+//            reminderProblems.addAllElementsUnique(locatingProblems);
+//            reminderProblems.addAllElementsUnique(serverProblems);
+//
+//            for (EProblem problem : reminderProblems) {
+//                if (!reminderProblemsScopeList.contains(problem))
+//                    reminderProblems.remove(problem);
+//            }
+//        }
+//    }
     private void remindersToggle(boolean runRemindersTaskNow) {
 
-        if (util.isArrayEmpty(reminderProblems))
+        if (util.isArrayEmpty(allProblems.reminderProblems))
             // if MAINLOOP_REMINDERS is in tasksToRun then after this it will not be run
             // because TaskRunner.runAllTasks() checks each task for being active just prior to
             // running it
@@ -610,7 +589,7 @@ public class MainLoop extends TaskRunner<Void> {
         // shortly after with fast-interval.
         taskReminders.setInterval(taskReminders.successInterval);
 
-        reminderProblems = problems;
+        allProblems.reminderProblems = problems;
         remindersToggle(true);
     }
 }
