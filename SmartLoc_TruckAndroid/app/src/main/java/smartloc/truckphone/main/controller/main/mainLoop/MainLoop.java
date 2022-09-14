@@ -42,7 +42,7 @@ public class MainLoop extends TaskRunner<Void> {
     private final LocActivator locActivator;
     private final Sender sender;
 
-    private ReminderProblems allProblems;
+    private ReminderProblems allProblems = new ReminderProblems(null, null, null, null);
 
     private LoopTask taskReminders;
 
@@ -79,8 +79,6 @@ public class MainLoop extends TaskRunner<Void> {
         this.locTracker = locTracker;
         this.locActivator = locActivator;
         this.sender = sender;
-
-        allProblems = new ReminderProblems(null, null, null, null);
 
         setDependencies(locTracker, locActivator, info, reminders);
     }
