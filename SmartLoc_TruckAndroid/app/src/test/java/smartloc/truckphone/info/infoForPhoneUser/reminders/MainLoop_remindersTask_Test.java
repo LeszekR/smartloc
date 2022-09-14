@@ -26,7 +26,6 @@ import smartloc.truckphone.main.controller.main.AppState;
 import smartloc.truckphone.main.controller.main.Main;
 import smartloc.truckphone.main.controller.main.VisibilityChecker;
 import smartloc.truckphone.main.controller.main.mainLoop.EMainTask;
-import smartloc.truckphone.main.controller.main.mainLoop.MainLoopEngine;
 import smartloc.truckphone.main.model.MainStorage;
 import smartloc.truckphone.main.model.ReqsStorage;
 import smartloc.truckphone.main.view.ActvMainViewModel;
@@ -36,7 +35,9 @@ import smartloc.truckphone.test_helpers.waiting_counters.WaitingLock;
 import smartloc.truckphone.test_helpers.waiting_counters.WaitingThread;
 import smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils;
 import smartloc.truckphone.toolsForUnitTests.unitTestImplementations.unitTestOverrideClasses.UnitTestDialogs;
+import smartloc.truckphone.toolsForUnitTests.unitTestImplementations.unitTestOverrideClasses.UnitTestMain;
 import smartloc.truckphone.toolsForUnitTests.unitTestImplementations.unitTestOverrideClasses.UnitTestMainLoop;
+import smartloc.truckphone.toolsForUnitTests.unitTestImplementations.unitTestOverrideClasses.UnitTestMainLoopEngine;
 
 import static org.junit.Assert.assertEquals;
 import static org.mockito.Mockito.doReturn;
@@ -76,7 +77,7 @@ public class MainLoop_remindersTask_Test {
     @Mock private UtilsTime utilsTimeMock;
     @Mock private AppState appStateMock;
     @Mock private VisibilityChecker visibilityCheckerMock;
-    @Mock private MainLoopEngine mainLoopEngineMock;
+    @Mock private UnitTestMainLoopEngine mainLoopEngineMock;
     @Mock private LocTracker locTrackerMock;
     @Mock private LocActivator locActivatorMock;
     @Mock private SchedulerPositionedWaitingRoom waitingRoomMock;
@@ -89,12 +90,27 @@ public class MainLoop_remindersTask_Test {
     public void setUp() throws Exception {
         MockitoAnnotations.openMocks(this);
 
-        AppGraph appGraph = Main.getMainContext().appGraph;
+        // TU PRZERWAEM - make unit test use UnitTestMain etc - otherwise MainLoopEngine runs MainLoop not UnitTestMainLoop
+//        main = new UnitTestMain();
+//        main.onCreate();
+//        AppGraph appGraph = main.appGraph;
+
+//        dialogsSpy = (UnitTestDialogs) appGraph.dialogs();
+//        remindersSpy = appGraph.reminders();
+//        notificationsSpy = appGraph.notifications();
+//        soundSpy = appGraph.sound();
+//        googleGpsOnDialogSpy = appGraph.googleGpsOnDialog();
+//        infoSpy = appGraph.info();
+//        mainLoopSpy = (UnitTestMainLoop) appGraph.mainLoop();
+
+        AppGraph appGraph = UnitTestMain.getMainContext().appGraph;
         main = appGraph.main();
         config = appGraph.config();
         mainStorage = appGraph.mainStorage();
         reqsStorage = appGraph.reqsStorage();
         Util util = appGraph.util();
+
+        mainLoopSpy.stop();
 
         dialogsSpy = spy(new UnitTestDialogs(appStateMock, reqsStorage));
         remindersSpy = spy(new Reminders(appStateMock, dialogsSpy, reqsStorage));
@@ -105,6 +121,8 @@ public class MainLoop_remindersTask_Test {
         mainLoopSpy = spy(new UnitTestMainLoop(config, utilsTimeMock, appStateMock, mainStorage,
                 mainLoopEngineMock, locTrackerMock, locActivatorMock, infoSpy, remindersSpy,
                 waitingRoomMock, senderMock, util));
+        mainLoopSpy.reCreateSpyDependencies(
+                mainLoopEngineMock, locTrackerMock, locActivatorMock, infoSpy, remindersSpy);
 
         remindersTask = mainLoopSpy.getTask(EMainTask.MAINLOOP_REMINDERS);
 
