@@ -79,10 +79,4 @@ public class UnitTestBaseRobo {
         localPermissionGranter.addPermissions(permissions);
         localPermissionGranter.requestPermissions();
     }
-//
-//    @Ignore ("base class for others to inherit and run tests, ignore here to stop showing red during tests")
-//    @Test
-//    public void noTest() {
-//        // only for Android Studio to stop showing it red while running all unit tests
-//    }
 }

@@ -490,9 +490,6 @@ public class MainLoop extends TaskRunner<Void> {
      */
     // ...........................................................................
     protected void updateUi() {
-        // Current state of reminderProblems after LocActivator possibly started LocTracker
-//        collectReminderProblems(appProblems, serverProblems, locatingProblems);
-
         info.updateUiAllNoDialog(allProblems);
 
         // If
@@ -519,30 +516,6 @@ public class MainLoop extends TaskRunner<Void> {
      * REMINDERS TOOLS
      */
     // ==============================================================================================
-//    public void collectReminderProblems(
-//            @Nullable ProblemArr appProblems,
-//            @Nullable ProblemArr serverProblems,
-//            @Nullable ProblemArr locatingProblems) {
-//
-//        if (appProblems == null && serverProblems == null && locatingProblems == null)
-//            reminderProblems = null;
-//
-//        else {
-//            if (reminderProblems == null)
-//                reminderProblems = new ProblemArr();
-//            else
-//                reminderProblems.clear();
-//
-//            reminderProblems.addAllElementsUnique(appProblems);
-//            reminderProblems.addAllElementsUnique(locatingProblems);
-//            reminderProblems.addAllElementsUnique(serverProblems);
-//
-//            for (EProblem problem : reminderProblems) {
-//                if (!reminderProblemsScopeList.contains(problem))
-//                    reminderProblems.remove(problem);
-//            }
-//        }
-//    }
     private void remindersToggle(boolean runRemindersTaskNow) {
 
         if (util.isArrayEmpty(allProblems.reminderProblems))
