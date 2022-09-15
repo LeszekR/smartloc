@@ -8,18 +8,6 @@ import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTest
 
 public class TrackActivate_FixTracking_Test extends InstrTestBase_Functional {
 
-//    private void mainLoopShowReminders() {
-//        mainLoopSpy.doNothingExceptInTasks(
-//                EMainTask.MAINLOOP_CHECK_REQUIREMENTS,
-//                EMainTask.MAINLOOP_CHECK_TRACKING,
-//                EMainTask.MAINLOOP_UPDATE_UI,
-//                EMainTask.MAINLOOP_REMINDERS
-//        );
-//        mainLoopSpy.getTask(EMainTask.MAINLOOP_REMINDERS).setTimeNextRun(0);
-//        mainLoopSpy.runAllTasks();
-//        reset(mainLoopSpy);
-//    }
-
     @SuppressWarnings("ConstantConditions")
     private void remindersShowAndFixTracking(){
         problemFixerSpy.setUseRealMethods(true);

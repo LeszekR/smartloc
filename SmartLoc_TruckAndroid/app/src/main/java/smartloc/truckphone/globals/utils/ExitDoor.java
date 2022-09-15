@@ -1,6 +1,5 @@
 package smartloc.truckphone.globals.utils;
 
-import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
 
@@ -15,7 +14,6 @@ import smartloc.truckphone.info.infoForServer.EEventReport;
 import smartloc.truckphone.info.infoForServer.EventReport;
 import smartloc.truckphone.main.controller.main.AppState;
 import smartloc.truckphone.main.model.ReqsStorage;
-import smartloc.truckphone.main.view.ExitActivity;
 
 @Singleton
 public class ExitDoor {
@@ -92,16 +90,11 @@ public class ExitDoor {
 //        activity.finish();
 //        android.os.Process.killProcess(android.os.Process.myPid());
         //============= Added by Dominik on 05/07/2019 ==========================
-        if (Build.VERSION.SDK_INT >= 21) {
             appState.getCurrActivity().finishAndRemoveTask();
-//            activity.finishAndRemoveTask();
-        } else if (Build.VERSION.SDK_INT >= 16) {
-            appState.getCurrActivity().finishAffinity();
+//            appState.getCurrActivity().finishAffinity();
 //            activity.finishAffinity();
-        } else {
-            ExitActivity.exit(appState.getCurrActivity());
+//            ExitActivity.exit(appState.getCurrActivity());
 //            ExitActivity.exit(activity);
-        }
         //=======================================================================
 
         // TODO 9: - remove System.exit(1) ?

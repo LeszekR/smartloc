@@ -69,7 +69,7 @@ public class GoogleGpsOnDialog {
      *     <li>if GPS is off - shows Google "Turn on GPS" dialog, giving the user button which will
      *     turn it on without going to phone Settings,</li>
      *     <li>once the dialog returned the result (asynchronously) it calls
-     *     {@link Info#updateUiTracking(int, Integer, ProblemArr, EShowAskTracking)}</li>
+     *     {@link Info#updateUiAll}</li>
      *     <li>that dialog, while preparing to show, calls {@link AppState#checkForLocatingNow()} and
      *     if any tracking problems are found - shows the {@link Dialogs#askFixLocating(boolean, int, Integer)}</li>
      * </ul>
@@ -126,12 +126,11 @@ public class GoogleGpsOnDialog {
     }
 
     /**
-     * Only to be used in {@link BaseActivity#onActivityResult(int, int, Intent)}
+     * Only to be used in {@link BaseActivity#onActivityResult(int, int, Intent)}}
      */
     public void onGpsRequestResult(@NotNull Context context, int resultCode) {
 
         final RequirementsProblems problems = appState.checkAllRequirements();
-//        final ProblemArr problems = appState.checkForLocatingNow();
 
         new Handler(Looper.getMainLooper()).post(() -> info.updateUiAll(
                 messageFixProblemsId,
@@ -139,12 +138,6 @@ public class GoogleGpsOnDialog {
                 problems,
                 eShowProblems)
         );
-//        new Handler(Looper.getMainLooper()).post(() -> info.updateUiTracking(
-//                messageFixProblemsId,
-//                messageAllFixedId,
-//                problems,
-//                eShowProblems)
-//        );
 
         if (appState.isLocatingAvailable(problems.locatingProblems))
             // TODO 9: if anything is to happen asynchronously from here to when LocTracker starts
@@ -165,5 +158,4 @@ public class GoogleGpsOnDialog {
 
         WaitingLock.unlock(TAG, "onGpsRequestResult", GoogleGps_CLICKED);
     }
-
 }

@@ -303,7 +303,7 @@ public class Info {
      * 1. Shows Google "Turn on GPS" dialog
      * <br>
      * 2. Then on async result calls
-     * {@link Info#updateUiTracking(int, Integer, ProblemArr, EShowAskTracking)} which
+     * {@link Info#updateUiAll} which
      * updates tracking status in whole app (notification, tracking button).
      */
     // TODO 0: test askGpsNoDialog()
@@ -316,7 +316,7 @@ public class Info {
      * In case any problems other than gps-off are found also <tt>trackingAskUpdateStatus(...)</tt>
      * will be called there.
      * <br><br>
-     * Else calls {@link Info#updateUiTracking(int, Integer, ProblemArr, EShowAskTracking)}
+     * Else calls {@link Info#updateUiAll}
      */
     // TODO 0: test askGpsAndProblemsFix()
     public void askGpsAndProblemsFix(int messageFixProblemsId,
@@ -355,7 +355,6 @@ public class Info {
         // - or remindersDialog will show the locatingProblems just now if locating problem list has
         // just changed (Reminders will not show if the locatingProblems have not changed and it is
         // still not time to repeat remindersDialog dialog after it was last shown)
-//        ProblemArr locatingProblems = util.extractSharedProblems(allProblems.locatingProblems, group_LOCATING_GPS_ALL);
         trackingAskUpdateStatus(
                 messageFixProblemsId,
                 messageAllFixedId,
@@ -406,7 +405,7 @@ public class Info {
         // BUTTON TRACKING AND DIALOGS
         // ...........................................................
         if (appState.isAppVisible()) {
-            updateButtonTracking(problems);
+            trackingButtonUpdate(problems);
 
             if (shouldShowAskEnableLocating(problems, eShowAskTracking)) {
                 if (shouldShowLocTrackerStart(eShowAskTracking))
@@ -491,7 +490,7 @@ public class Info {
         dialogs.dlgLocTrackerStop();
     }
 
-    public void updateButtonTracking(@Nullable ProblemArr problems) {
+    public void trackingButtonUpdate(@Nullable ProblemArr problems) {
         if (actvMainViewModel == null)
             return;
 
