@@ -31,8 +31,8 @@ import smartloc.truckphone.globals.utils.Util;
 import smartloc.truckphone.globals.utils.UtilsTime;
 import smartloc.truckphone.info.infoForPhoneUser.controller.GoogleGpsOnDialog;
 import smartloc.truckphone.info.infoForPhoneUser.controller.Info;
-import smartloc.truckphone.info.infoForPhoneUser.controller.Reminders;
 import smartloc.truckphone.info.infoForPhoneUser.controller.ProblemFixer;
+import smartloc.truckphone.info.infoForPhoneUser.controller.Reminders;
 import smartloc.truckphone.info.infoForPhoneUser.view.dialogs.Dialogs;
 import smartloc.truckphone.info.infoForPhoneUser.view.notifications.Notifications;
 import smartloc.truckphone.info.infoForPhoneUser.view.sounds.Sound;
@@ -116,7 +116,7 @@ public class UnitTestAppModule extends AppModule {
                 config, utilsTime, appState, mainStorage, mainLoopEngine, locTracker, locActivator,
                 info, reminders, waitingRoom, sender, util));
 
-        ((UnitTestMainLoop) mainLoopSpy).reCreateSpyDependencies(mainLoopEngine, locTracker, locActivator, info, reminders);
+        mainLoopSpy.reCreateSpyDependencies(mainLoopEngine, locTracker, locActivator, info, reminders);
 
         return mainLoopSpy;
     }
@@ -275,7 +275,7 @@ public class UnitTestAppModule extends AppModule {
                 config, utilsTime, appState, locStorage, locReceiver,
                 positionFactory, schedulerMailbox, waitingRoom));
 
-        ((UnitTestLocTracker) locTrackerSpy).reCreateSpyDependencies(locReceiver);
+        locTrackerSpy.reCreateSpyDependencies(locReceiver);
 
         return locTrackerSpy;
     }

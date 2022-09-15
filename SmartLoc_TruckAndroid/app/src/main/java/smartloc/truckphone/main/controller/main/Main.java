@@ -115,7 +115,6 @@ public class Main extends Application implements Application.ActivityLifecycleCa
         super.onCreate();
 
         appGraph = createAppGraph();
-        appGraph.inject(this);
 
         // NECESSARY FOR TESTS - this changes originally set Main to mock created for tests
         // and since the mock has appGraph field empty after being built with real Main we also
@@ -130,9 +129,11 @@ public class Main extends Application implements Application.ActivityLifecycleCa
 
 
     protected AppGraph createAppGraph() {
-        return DaggerAppGraph.builder()
+        appGraph = DaggerAppGraph.builder()
                 .mainModule(new MainModule(this))
                 .build();
+        appGraph.inject(this);
+        return appGraph;
     }
 
 
