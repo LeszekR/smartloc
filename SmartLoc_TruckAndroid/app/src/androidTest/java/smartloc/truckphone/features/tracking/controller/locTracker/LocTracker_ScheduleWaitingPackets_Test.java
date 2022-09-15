@@ -6,11 +6,11 @@ import android.location.LocationManager;
 
 import org.junit.Test;
 
-import smartloc.truckphone.globals.components.model.ProblemArr;
 import smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTracking;
-import smartloc.truckphone.main.controller.requirements.EProblem;
 import smartloc.truckphone.info.infoForServer.EEventReport;
 import smartloc.truckphone.main.controller.main.mainLoop.EMainTask;
+import smartloc.truckphone.main.controller.requirements.EProblem;
+import smartloc.truckphone.main.controller.requirements.RequirementsProblems;
 import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestSuperclasses.InstrTestBase_LocTracker;
 
 import static org.junit.Assert.assertEquals;
@@ -24,7 +24,6 @@ import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.ArgumentMatchers.anyLong;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.isNull;
-import static org.mockito.ArgumentMatchers.nullable;
 import static org.mockito.Mockito.doNothing;
 import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.never;
@@ -90,7 +89,7 @@ public class LocTracker_ScheduleWaitingPackets_Test extends InstrTestBase_LocTra
         nRelease = 1;
         verify(locTrackerSpy, times(nRelease)).releasePacketsWaitingForLocation(appStateSpy.checkForLocatingNow());
         // .......
-        verify(infoSpy, times(1)).updateUiTracking(anyInt(), anyInt(), nullable(ProblemArr.class), any(EShowAskTracking.class));
+        verify(infoSpy, times(1)).updateUiAllNoDialog(any(RequirementsProblems.class));
         verify(dialogsSpy, never()).askFixLocating(anyBoolean(), anyInt(), isNull());
         // .......
         assertFalse(taskLocReleasePackets.isActive());
@@ -136,7 +135,8 @@ public class LocTracker_ScheduleWaitingPackets_Test extends InstrTestBase_LocTra
         nRelease = 1;
         verify(locTrackerSpy, times(nRelease)).releasePacketsWaitingForLocation(appStateSpy.checkForLocatingNow());
         // .......
-        verify(infoSpy, times(1)).updateUiTracking(anyInt(), anyInt(), nullable(ProblemArr.class), any(EShowAskTracking.class));
+        verify(infoSpy, times(1)).updateUiAll(anyInt(), anyInt(), any(RequirementsProblems.class), any(EShowAskTracking.class));
+//        verify(infoSpy, times(1)).updateUiTracking(anyInt(), anyInt(), nullable(ProblemArr.class), any(EShowAskTracking.class));
         verify(dialogsSpy, never()).askFixLocating(anyBoolean(), anyInt(), isNull());
         // .......
         assertFalse(taskLocReleasePackets.isActive());
@@ -181,7 +181,8 @@ public class LocTracker_ScheduleWaitingPackets_Test extends InstrTestBase_LocTra
         nRelease = 1;
         verify(locTrackerSpy, times(nRelease)).releasePacketsWaitingForLocation(appStateSpy.checkForLocatingNow());
         // .......
-        verify(infoSpy, times(1)).updateUiTracking(anyInt(), anyInt(), nullable(ProblemArr.class), any(EShowAskTracking.class));
+        verify(infoSpy, times(1)).updateUiAll(anyInt(), anyInt(), any(RequirementsProblems.class), any(EShowAskTracking.class));
+//        verify(infoSpy, times(1)).updateUiTracking(anyInt(), anyInt(), nullable(ProblemArr.class), any(EShowAskTracking.class));
         verify(dialogsSpy, never()).askFixLocating(anyBoolean(), anyInt(), isNull());
         // .......
         assertFalse(taskLocReleasePackets.isActive());
@@ -1113,7 +1114,7 @@ public class LocTracker_ScheduleWaitingPackets_Test extends InstrTestBase_LocTra
                 /* 1 */ timeRestartLocManager + delayInstantLocManager + timeRunTasks + timeRestartLocManager
                 /* 2 */ + (intervalReleasePack + timeRunTasks) * 2 + intervalReleasePack / 3;
         timeoutMs_B =
-                /* 3 */ + timeoutReleasePackets + intervalReleasePack * 3;
+                /* 3 */ +timeoutReleasePackets + intervalReleasePack * 3;
 
         nRelease = 3;  // first release after delayInstantLocManager, then 2 after two intervalReleasePack
 

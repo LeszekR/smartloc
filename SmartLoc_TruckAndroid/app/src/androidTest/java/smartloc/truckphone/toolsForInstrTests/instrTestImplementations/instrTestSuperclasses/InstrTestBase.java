@@ -51,6 +51,7 @@ import smartloc.truckphone.features.tracking.controller.locReceiver.LocReceiverN
 import smartloc.truckphone.features.tracking.model.LocStorage;
 import smartloc.truckphone.globals.dagger.AppGraph;
 import smartloc.truckphone.globals.utils.EPhoneSettings;
+import smartloc.truckphone.globals.utils.ExitDoor;
 import smartloc.truckphone.globals.utils.Util;
 import smartloc.truckphone.globals.utils.UtilsTime;
 import smartloc.truckphone.info.infoForPhoneUser.controller.GoogleGpsOnDialog;
@@ -137,7 +138,8 @@ public class InstrTestBase {
     // spies
     protected AppGraph appGraph;
     protected InstrTestConfig config;
-    protected InstrTestMain mainSpy;
+    protected InstrTestMain main;
+    protected ExitDoor exitDoorSpy;
     protected InstrTestAppState appStateSpy;
     protected UtilsTime utilsTimeSpy;
     protected InstrTestProblemFixer problemFixerSpy;
@@ -165,7 +167,6 @@ public class InstrTestBase {
 
     // UiAutomator
     protected UiDevice device;
-    protected Context context;
 
     protected WaitingThread waitingThread;
 
@@ -214,7 +215,8 @@ public class InstrTestBase {
         locTrackerSpy = (InstrTestLocTracker) appGraph.locTracker();
         mainLoopEngineSpy = (InstrTestMainLoopEngine) appGraph.mainLoopEngine();
         mainLoopSpy = (InstrTestMainLoop) appGraph.mainLoop();
-        mainSpy = (InstrTestMain) appGraph.main();
+        main = (InstrTestMain) appGraph.main();
+        exitDoorSpy =  appGraph.exitDoor();
         notificationsSpy = appGraph.notifications();
         problemFixerSpy = (InstrTestProblemFixer) appGraph.problemFixer();
         remindersSpy = appGraph.reminders();
@@ -237,7 +239,7 @@ public class InstrTestBase {
 
         cancelAllNotifications();
 
-        reset(mainSpy, /*appStateSpy,*/ problemFixerSpy, eventReportSpy, locActivatorSpy,
+        reset(/*mainSpy,*/ /*appStateSpy,*/ problemFixerSpy, eventReportSpy, locActivatorSpy,
                 dialogsSpy, notificationsSpy, locTrackerSpy, mainLoopSpy, remindersSpy);
 
         // this must be done AFTER appStateSpy reset
@@ -245,8 +247,6 @@ public class InstrTestBase {
 
         appGraph.debugSettings().doDebugInit();
 
-        // UiAutomator
-        context = mainSpy;
 
         WaitingLock.activate();
 
@@ -279,7 +279,7 @@ public class InstrTestBase {
     }
 
     protected String stringRes(int stringId) {
-        return mainSpy.getString(stringId);
+        return main.getString(stringId);
     }
 
 
@@ -535,10 +535,10 @@ public class InstrTestBase {
 //        final String launcherPackage = device.getLauncherPackageName();
 
         Intent intent = Objects
-                .requireNonNull(context.getPackageManager().getLaunchIntentForPackage(PACKAGE_NAME))
+                .requireNonNull(main.getPackageManager().getLaunchIntentForPackage(PACKAGE_NAME))
                 .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK);
 
-        context.startActivity(intent);
+        main.startActivity(intent);
 
         uiWaitAssertAppVisible();
     }
@@ -573,8 +573,8 @@ public class InstrTestBase {
             if (Build.VERSION.SDK_INT <= 28) {
 //                Point point = device.getDisplaySizeDp();
 //                device.click(point.x, point.y);
-                int mWidth = mainSpy.getResources().getDisplayMetrics().widthPixels;
-                int mHeight = mainSpy.getResources().getDisplayMetrics().heightPixels;
+                int mWidth = main.getResources().getDisplayMetrics().widthPixels;
+                int mHeight = main.getResources().getDisplayMetrics().heightPixels;
                 device.click(mWidth / 2, mHeight / 2);
             } else {
                 device.pressKeyCode(KeyEvent.KEYCODE_APP_SWITCH);
@@ -600,7 +600,7 @@ public class InstrTestBase {
     }
 
     protected void realToggleGps(boolean on) {
-        ((InstrTestLocationManager) locationManagerSpy).useRealLocationManager(mainSpy);
+        ((InstrTestLocationManager) locationManagerSpy).useRealLocationManager(main);
         appStateSpy.realCheckProblems(GPS_OFF);
 
         if (on) {
@@ -645,7 +645,7 @@ public class InstrTestBase {
 //            }
 //        };
 
-        boolean isOn = ((LocationManager) mainSpy.getSystemService(Context.LOCATION_SERVICE)).isProviderEnabled(LocationManager.GPS_PROVIDER);
+        boolean isOn = ((LocationManager) main.getSystemService(Context.LOCATION_SERVICE)).isProviderEnabled(LocationManager.GPS_PROVIDER);
         if (isOn == switchState.equals(ON)) {
             return;
         }
@@ -676,7 +676,7 @@ public class InstrTestBase {
     protected void uiGsmDataSwitch(SwitchState switchState) {
         final boolean isVisible = appStateSpy.isAppVisible();
 
-        TelephonyManager telephonyManager = ((TelephonyManager) mainSpy.getSystemService(Context.TELEPHONY_SERVICE));
+        TelephonyManager telephonyManager = ((TelephonyManager) main.getSystemService(Context.TELEPHONY_SERVICE));
         boolean isOn;
         if (Build.VERSION.SDK_INT < 26)
             isOn = (telephonyManager.getSimState() == TelephonyManager.SIM_STATE_READY)
@@ -726,7 +726,7 @@ public class InstrTestBase {
     protected void uiWifiSwitch(SwitchState switchState) {
         final boolean waitForAppVisible = appStateSpy.isAppVisible();
 
-        boolean isOn = ((WifiManager) mainSpy.getSystemService(Context.WIFI_SERVICE)).isWifiEnabled();
+        boolean isOn = ((WifiManager) main.getSystemService(Context.WIFI_SERVICE)).isWifiEnabled();
         if (isOn == switchState.equals(ON))
             return;
 

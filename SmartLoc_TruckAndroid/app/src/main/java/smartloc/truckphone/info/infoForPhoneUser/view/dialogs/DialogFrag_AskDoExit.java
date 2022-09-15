@@ -6,10 +6,18 @@ import android.view.View;
 import org.jetbrains.annotations.NotNull;
 
 import smartloc.truckphone.R;
+import smartloc.truckphone.globals.utils.ExitDoor;
 
 import static smartloc.truckphone.info.infoForPhoneUser.view.dialogs.DialogParams.addButton;
 
 public final class DialogFrag_AskDoExit extends DialogFragBase {
+
+    private final ExitDoor exitDoor;
+
+    public DialogFrag_AskDoExit() {
+        super();
+        exitDoor = main.appGraph.exitDoor();
+    }
 
     @Override
     @NotNull
@@ -19,7 +27,7 @@ public final class DialogFrag_AskDoExit extends DialogFragBase {
                 getString(R.string.dialog_quit))
                 .buttonYes(addButton(
                         getString(R.string.dialog_button_quit_smartloc),
-                        (a) -> main.exitWithLocationSave()))
+                        (a) -> exitDoor.exitWithLocationSave()))
                 .buttonNo(addButton(
                         getString(R.string.dialog_button_dont_quit),
                         null))

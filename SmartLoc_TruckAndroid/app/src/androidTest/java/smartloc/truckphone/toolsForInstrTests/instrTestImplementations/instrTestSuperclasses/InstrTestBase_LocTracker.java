@@ -142,8 +142,8 @@ public class InstrTestBase_LocTracker extends InstrTestBase {
         final int oldHashMainLoopEngine = mainLoopEngineSpy.hashCode();
         final int oldHashMainLoop = mainLoopSpy.hashCode();
 
-        locStorage = new LocStorage(mainSpy);
-        mainStorage = new MainStorage(mainSpy);
+        locStorage = new LocStorage(main);
+        mainStorage = new MainStorage(main);
 //        reqsStorage = appGraph.reqsStorage();
 
         waitingRoomSpy = spy(new SchedulerPositionedWaitingRoom(
@@ -156,7 +156,7 @@ public class InstrTestBase_LocTracker extends InstrTestBase {
         GoogleGpsOnDialog googleGpsOnDialogMock = mock(GoogleGpsOnDialog.class);
         locActivatorSpy = new LocActivator(config, appStateSpy, utilsTimeSpy, locTrackerSpy, eventReportSpy, locStorage, googleGpsOnDialogMock);
 
-        Util util = new Util(mainSpy);
+        Util util = new Util(main);
         mainLoopEngineSpy = new InstrTestMainLoopEngine(config);
         mainLoopSpy = spy(new InstrTestMainLoop(
                 config, utilsTimeSpy, appStateSpy, mainStorage, mainLoopEngineSpy,

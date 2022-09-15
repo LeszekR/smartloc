@@ -87,8 +87,8 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
 
     @Test
     public void cantCopyFromUnreadOrd() {
-        String message = mainSpy.getString(R.string.dialog_info_cant_copy_unread_order);
-        String buttonText = mainSpy.getString(R.string.dialog_button_ok);
+        String message = main.getString(R.string.dialog_info_cant_copy_unread_order);
+        String buttonText = main.getString(R.string.dialog_button_ok);
 
         mainThread(() -> dialogsSpy.dlgCantCopyFromUnreadOrd());
 
@@ -99,8 +99,8 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
 
     @Test
     public void infoZeroCurrOrders() {
-        String message = mainSpy.getString(R.string.dialog_info_zero_curr_orders);
-        String buttonText = mainSpy.getString(R.string.dialog_button_ok);
+        String message = main.getString(R.string.dialog_info_zero_curr_orders);
+        String buttonText = main.getString(R.string.dialog_button_ok);
 
         mainThread(() -> dialogsSpy.infoZeroCurrOrders());
 
@@ -590,11 +590,11 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
 
 
         // Reject RODO
-        // ...........................................................
+            // ...........................................................
         reqsStorage.setRodoAccepted(false);
         assertFalse(appStateSpy.isRodoAccepted());
 //        doNothing().when(testMain).exitWithLocationSave();
-        doNothing().when(mainSpy).exitNoLocationSave();
+        doNothing().when(exitDoorSpy).exitNoLocationSave();
 
         mainThread(() -> dialogsSpy.askRodo());
         uiWaitAssertVisible(uiByTextId(R.string.dialog_rodo_message));  // Espresso fails here in ver 30
@@ -602,7 +602,7 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
         viewWaitWithTextId(R.string.dialog_rodo_reject_button_text).perform(click());
         assertNotExistsWithTextId(R.string.dialog_rodo_message);
         assertFalse(appStateSpy.isRodoAccepted());
-        verify(mainSpy, times(1)).exitNoLocationSave();
+        verify(exitDoorSpy, times(1)).exitNoLocationSave();
     }
 
     @Test
@@ -615,7 +615,7 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
         // TODO 9: test askPhoneNo and other dialogs in UiAutomator for situation when some external
         //  action pushed SmartLoc to background - what happens when it comes back to front (sms,
         //  phone call, switching to other app, locking the phone, etc)
-        doNothing().when(mainSpy).exitNoLocationSave();
+        doNothing().when(exitDoorSpy).exitNoLocationSave();
 
         // clear saved dialog state from prev tests
         mainThread(() -> dialogsSpy.askPhoneNo());
@@ -634,7 +634,7 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
 
         viewWaitWithTextId(R.string.dialog_button_quit_smartloc).perform(click());
         assertNull(reqsStorage.getPhoneNo());
-        verify(mainSpy, times(2)).exitNoLocationSave();
+        verify(exitDoorSpy, times(2)).exitNoLocationSave();
         assertNotExistsWithTextId(R.string.dialog_phone_first_declare);
 
 
@@ -684,11 +684,11 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
         // cancel before saving phone
         // - nothing is saved
         // - app is exited
-        doNothing().when(mainSpy).exitNoLocationSave();
+        doNothing().when(exitDoorSpy).exitNoLocationSave();
         countryName = "UA";
         selectSpinnerInDialog(R.id.phone_country_code_spinner, countryName, true);
         viewWaitWithTextId(R.string.dialog_button_quit_smartloc).perform(click());
-        verify(mainSpy, times(3)).exitNoLocationSave();
+        verify(exitDoorSpy, times(3)).exitNoLocationSave();
         assertNotExistsWithTextId(R.string.dialog_phone_change);
         assertNull(dialogsSpy.getDialogShowingNow());
         assertNull(reqsStorage.getPhoneCountryName());
@@ -848,37 +848,37 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
     //                 instrumented tests
     @Test
     public void askDoExit() {
-        doNothing().when(mainSpy).exitWithLocationSave();
+        doNothing().when(exitDoorSpy).exitWithLocationSave();
 
         // Cancel
         mainThread(() -> dialogsSpy.dlgAskDoExit());
         viewWaitWithTextId(R.string.dialog_quit).check(matches(isDisplayed()));
         viewWaitWithTextId(R.string.dialog_button_quit_smartloc).check(matches(isDisplayed()));
         viewWaitWithTextId(R.string.dialog_button_dont_quit).perform(click());
-        verify(mainSpy, never()).exitWithLocationSave();
+        verify(exitDoorSpy, never()).exitWithLocationSave();
 
         // Quit
         mainThread(() -> dialogsSpy.dlgAskDoExit());
         viewWaitWithTextId(R.string.dialog_button_quit_smartloc).perform(click());
-        verify(mainSpy, times(1)).exitWithLocationSave();
+        verify(exitDoorSpy, times(1)).exitWithLocationSave();
     }
 
     @Test
     public void askDoNotExit() {
-        doNothing().when(mainSpy).exitWithLocationSave();
+        doNothing().when(exitDoorSpy).exitWithLocationSave();
 
         // Cancel
         mainThread(() -> dialogsSpy.dlgAskDoNotExit());
         uiWaitAssertVisible(uiByTextId(R.string.dialog_really_quit));  // Espresso fails here in ver 30
         viewWaitWithTextId(R.string.dialog_button_quit_smartloc).check(matches(isDisplayed()));
         viewWaitWithTextId(R.string.dialog_button_dont_quit).perform(click());
-        verify(mainSpy, never()).exitWithLocationSave();
+        verify(exitDoorSpy, never()).exitWithLocationSave();
 
         // Quit
         mainThread(() -> dialogsSpy.dlgAskDoNotExit());
         uiWaitAssertVisible(uiByTextId(R.string.dialog_button_quit_smartloc));
         viewWaitWithTextId(R.string.dialog_button_quit_smartloc).perform(click());
-        verify(mainSpy, times(1)).exitWithLocationSave();
+        verify(exitDoorSpy, times(1)).exitWithLocationSave();
     }
 
 

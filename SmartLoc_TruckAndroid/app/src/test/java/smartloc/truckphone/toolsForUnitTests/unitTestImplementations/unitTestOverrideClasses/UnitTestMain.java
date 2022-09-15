@@ -4,15 +4,17 @@ import org.robolectric.TestLifecycleApplication;
 
 import java.lang.reflect.Method;
 
-import smartloc.truckphone.globals.dagger.AppGraph;
 import smartloc.truckphone.globals.dagger.DaggerAppGraph;
 import smartloc.truckphone.main.controller.main.Main;
+import smartloc.truckphone.testTools.MyLog;
 import smartloc.truckphone.toolsForUnitTests.unitTestImplementations.unitTestModules.UnitTestAppModule;
 import smartloc.truckphone.toolsForUnitTests.unitTestImplementations.unitTestModules.UnitTestMainModule;
 
 public class UnitTestMain extends Main implements TestLifecycleApplication {
 
-    // 2 ways of replacing Application
+    private final String TAG = getClass().getSimpleName() + "@" + this.hashCode();
+
+    // 2 ways of replacing Application for Robolectric
     // - Robolectric custom Main:  http://robolectric.org/custom-test-runner/
     //    - Main must be renamed to TestMain
     //    - TestMain.java must be in the same package as the original Main, only ..src/test/java/... instead of ...srd/main/java/...
@@ -20,19 +22,21 @@ public class UnitTestMain extends Main implements TestLifecycleApplication {
     //    - only annotation on test class needed: @org.robolectric.annotation.Config(application = UnitTestMain.class)
 
     @Override
-    protected AppGraph createAppGraph() {
-        AppGraph appGraph = DaggerAppGraph.builder()
+    protected void createAppGraph() {
+        appGraph = DaggerAppGraph.builder()
                 .mainModule(new UnitTestMainModule(this))
                 .appModule(new UnitTestAppModule())
                 .build();
-
-        // This is necessary for our spy UnitTestMain created in UnitTestMainModule to be injected,
-        // otherwise its stripped of all dependencies after being transformed into Mockito.spy
-        appGraph.inject(appGraph.main());
-
-        return appGraph;
     }
 
+    @Override
+    protected void init() {
+        // We do NOT start MainLoop on app-creation in TESTS.
+        // If you need MainLoop to run in the test then start it after all mocks have been
+        // built and set to do or not do whatever is needed.
+
+        MyLog.v(TAG, "Initializing.");
+    }
     @Override
     public void beforeTest(Method method) {
 

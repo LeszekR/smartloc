@@ -27,6 +27,7 @@ import smartloc.truckphone.features.tracking.model.LocStorage;
 import smartloc.truckphone.features.tracking.model.PositionFactory;
 import smartloc.truckphone.globals.configuration.Config;
 import smartloc.truckphone.globals.dagger.AppModule;
+import smartloc.truckphone.globals.utils.ExitDoor;
 import smartloc.truckphone.globals.utils.Util;
 import smartloc.truckphone.globals.utils.UtilsTime;
 import smartloc.truckphone.info.infoForPhoneUser.controller.GoogleGpsOnDialog;
@@ -87,6 +88,20 @@ public class InstrTestAppModule extends AppModule {
     @Provides
     protected Config provideConfig() {
         return new InstrTestConfig();
+    }
+
+    @Override
+    @Singleton
+    @Provides
+    protected ExitDoor provideExitDoor(
+            @NotNull Config config,
+            @NotNull AppState appState,
+            @NotNull EventReport eventReport,
+            @NotNull LocStorage locStorage,
+            @NotNull ReqsStorage reqsStorage,
+            @NotNull LocActivator locActivator) {
+
+        return spy(new ExitDoor(config, appState, eventReport, locStorage, reqsStorage,locActivator));
     }
 
     @Override

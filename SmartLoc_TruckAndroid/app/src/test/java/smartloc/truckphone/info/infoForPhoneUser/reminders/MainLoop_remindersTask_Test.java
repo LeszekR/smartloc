@@ -1,43 +1,19 @@
 package smartloc.truckphone.info.infoForPhoneUser.reminders;
 
-import org.junit.After;
 import org.junit.Before;
-import org.junit.FixMethodOrder;
 import org.junit.Test;
-import org.junit.runner.RunWith;
-import org.junit.runners.MethodSorters;
-import org.mockito.MockitoAnnotations;
-import org.robolectric.RobolectricTestRunner;
 
 import androidx.annotation.Nullable;
 import smartloc.truckphone.globals.components.taskRunner.LoopTask;
-import smartloc.truckphone.globals.configuration.Config;
-import smartloc.truckphone.globals.dagger.AppGraph;
-import smartloc.truckphone.globals.utils.UtilsTime;
-import smartloc.truckphone.info.infoForPhoneUser.controller.GoogleGpsOnDialog;
-import smartloc.truckphone.info.infoForPhoneUser.controller.Info;
-import smartloc.truckphone.info.infoForPhoneUser.controller.Reminders;
-import smartloc.truckphone.info.infoForPhoneUser.view.notifications.Notifications;
-import smartloc.truckphone.info.infoForPhoneUser.view.sounds.Sound;
-import smartloc.truckphone.main.controller.main.Main;
 import smartloc.truckphone.main.controller.main.mainLoop.EMainTask;
 import smartloc.truckphone.main.controller.requirements.EProblem;
-import smartloc.truckphone.main.model.MainStorage;
-import smartloc.truckphone.main.model.ReqsStorage;
-import smartloc.truckphone.main.view.ActvMainViewModel;
-import smartloc.truckphone.test_helpers.waiting_counters.WaitingLock;
 import smartloc.truckphone.test_helpers.waiting_counters.WaitingThread;
 import smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils;
-import smartloc.truckphone.toolsForUnitTests.unitTestImplementations.unitTestOverrideClasses.UnitTestAppState;
-import smartloc.truckphone.toolsForUnitTests.unitTestImplementations.unitTestOverrideClasses.UnitTestDialogs;
-import smartloc.truckphone.toolsForUnitTests.unitTestImplementations.unitTestOverrideClasses.UnitTestMain;
-import smartloc.truckphone.toolsForUnitTests.unitTestImplementations.unitTestOverrideClasses.UnitTestMainLoop;
-import smartloc.truckphone.toolsForUnitTests.unitTestImplementations.unitTestOverrideClasses.UnitTestMainLoopEngine;
+import smartloc.truckphone.toolsForUnitTests.unitTestImplementations.unitTestSuperclasses.UnitTestBaseRobo;
 
 import static org.junit.Assert.assertEquals;
 import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.never;
-import static org.mockito.Mockito.reset;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static smartloc.truckphone.main.controller.requirements.EProblem.GPS_OFF;
@@ -46,94 +22,25 @@ import static smartloc.truckphone.main.controller.requirements.EProblem.PERMISSI
 import static smartloc.truckphone.test_helpers.waiting_counters.EWaiter.MainLoop_RUNALLTASKS;
 import static smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils.joinWaitingThread;
 import static smartloc.truckphone.toolsForUnitTests.unitTestUtils.UnitTestUtils.makeProblemArr;
-//import org.robolectric.annotation.Config;
 
-@RunWith(RobolectricTestRunner.class)
-@FixMethodOrder(MethodSorters.NAME_ASCENDING)
-@org.robolectric.annotation.Config(application = UnitTestMain.class)
-// http://robolectric.org/configuring/
-public class MainLoop_remindersTask_Test {
+public class MainLoop_remindersTask_Test extends UnitTestBaseRobo {
 
     private final String TAG = getClass().getSimpleName() + "@" + this.hashCode();
-
-    private ActvMainViewModel actvMainViewModel;
-
-    private Main main;
-    private Config config;
-    private MainStorage mainStorage;
-    private ReqsStorage reqsStorage;
-
-    private UnitTestMainLoop mainLoopSpy;
-    private Reminders remindersSpy;
-    private UnitTestDialogs dialogsSpy;
-    private Notifications notificationsSpy;
-    private Sound soundSpy;
-    private Info infoSpy;
-    private GoogleGpsOnDialog googleGpsOnDialogSpy;
-
-    private UnitTestAppState appStateSpy;
-    private UnitTestMainLoopEngine mainLoopEngineSpy;
-    private UtilsTime utilsTimeSpy;
 
     private LoopTask remindersTask;
     private long timeNow;
 
+    @Override
     @Before
-    public void setUp() throws Exception {
-        MockitoAnnotations.openMocks(this);
-
-        AppGraph appGraph = UnitTestMain.getMainContext().appGraph;
-        main = appGraph.main();
-        config = appGraph.config();
-        mainStorage = appGraph.mainStorage();
-        reqsStorage = appGraph.reqsStorage();
-        dialogsSpy = (UnitTestDialogs) appGraph.dialogs();
-        remindersSpy = appGraph.reminders();
-        notificationsSpy = appGraph.notifications();
-        soundSpy = appGraph.sound();
-        googleGpsOnDialogSpy = appGraph.googleGpsOnDialog();
-        infoSpy = appGraph.info();
-        mainLoopSpy = (UnitTestMainLoop) appGraph.mainLoop();
-
-        utilsTimeSpy = appGraph.utilsTime();
-        appStateSpy = (UnitTestAppState) appGraph.appState();
-        mainLoopEngineSpy = (UnitTestMainLoopEngine) appGraph.mainLoopEngine();
-
-        mainLoopSpy.stop();
+    public void setUp() {
+        super.setUp();
         remindersTask = mainLoopSpy.getTask(EMainTask.MAINLOOP_REMINDERS);
 
         // necessary for TaskRunner.enableTask() NOT to set new task.MAINLOOP_REMINDERS.interval
         // when params.taskRestart=false
-        resetMocks();
         doReturn(true).when(mainLoopEngineSpy).isRunning();
-
-        WaitingLock.activate();
     }
 
-    private void resetMocks() {
-        reset(mainLoopSpy, mainLoopEngineSpy, dialogsSpy, remindersSpy, notificationsSpy, infoSpy);
-    }
-
-    @After
-    public void tearDown() {
-        WaitingLock.deactivate();
-    }
-
-
-    // =============================================================================================
-    private void fixAllReminderProblems() {
-        doReturn(null).when(appStateSpy).checkForApp();
-        doReturn(null).when(appStateSpy).checkForServer();
-        doReturn(null).when(appStateSpy).checkForLocatingNow();
-        doReturn(null).when(appStateSpy).checkForLocatingLater();
-    }
-
-    private void makeReminderProblems(@Nullable EProblem... problems) {
-        doReturn(null).when(appStateSpy).checkForApp();
-        doReturn(null).when(appStateSpy).checkForServer();
-        doReturn(makeProblemArr(problems)).when(appStateSpy).checkForLocatingNow();
-        doReturn(makeProblemArr(problems)).when(appStateSpy).checkForLocatingLater();
-    }
 
     @Test
     public void remindersTask_appNotVisible() {
@@ -577,5 +484,19 @@ public class MainLoop_remindersTask_Test {
         verify(notificationsSpy, times(remindNotifCancel)).cancelAskReminders();
 
         resetMocks();
+    }
+
+    private void fixAllReminderProblems() {
+        doReturn(null).when(appStateSpy).checkForApp();
+        doReturn(null).when(appStateSpy).checkForServer();
+        doReturn(null).when(appStateSpy).checkForLocatingNow();
+        doReturn(null).when(appStateSpy).checkForLocatingLater();
+    }
+
+    private void makeReminderProblems(@Nullable EProblem... problems) {
+        doReturn(null).when(appStateSpy).checkForApp();
+        doReturn(null).when(appStateSpy).checkForServer();
+        doReturn(makeProblemArr(problems)).when(appStateSpy).checkForLocatingNow();
+        doReturn(makeProblemArr(problems)).when(appStateSpy).checkForLocatingLater();
     }
 }

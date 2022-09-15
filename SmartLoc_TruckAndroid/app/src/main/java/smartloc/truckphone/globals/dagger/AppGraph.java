@@ -24,6 +24,7 @@ import smartloc.truckphone.features.tracking.controller.locReceiver.LocReceiverN
 import smartloc.truckphone.features.tracking.model.LocStorage;
 import smartloc.truckphone.features.tracking.model.PositionFactory;
 import smartloc.truckphone.globals.configuration.Config;
+import smartloc.truckphone.globals.utils.ExitDoor;
 import smartloc.truckphone.globals.utils.GlobalJavascriptInterface;
 import smartloc.truckphone.globals.utils.Util;
 import smartloc.truckphone.globals.utils.UtilsTime;
@@ -80,6 +81,7 @@ public interface AppGraph {
     Config config();
     UtilsTime utilsTime();
     Util util();
+    ExitDoor exitDoor();
     AppState appState();
 
     MainLoop mainLoop();

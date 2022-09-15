@@ -22,6 +22,7 @@ import java.util.Map;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import smartloc.truckphone.R;
+import smartloc.truckphone.globals.utils.ExitDoor;
 import smartloc.truckphone.main.model.ReqsStorage;
 
 import static smartloc.truckphone.info.infoForPhoneUser.view.dialogs.DialogParams.addButton;
@@ -31,6 +32,7 @@ public class DialogFrag_AskPhoneNo extends DialogFragBase implements AdapterView
     private static final String LOG_TAG = "PHONE_DIALOG";
 
     private final ReqsStorage reqsStorage;
+    private final ExitDoor exitDoor;
 
     private Spinner spinner;
     private EditText editText;
@@ -42,6 +44,7 @@ public class DialogFrag_AskPhoneNo extends DialogFragBase implements AdapterView
 
     public DialogFrag_AskPhoneNo() {
         this.reqsStorage = main.appGraph.reqsStorage();
+        this.exitDoor = main.appGraph.exitDoor();
         countryCodes = new HashMap<>();
         loadCountryCodes();
     }
@@ -157,7 +160,7 @@ public class DialogFrag_AskPhoneNo extends DialogFragBase implements AdapterView
     private View.OnClickListener makeExitOnClickListener() {
         // TODO 9: add confirm exit dialog ?
         return (a) -> {
-            main.exitNoLocationSave();
+            exitDoor.exitNoLocationSave();
         };
     }
 

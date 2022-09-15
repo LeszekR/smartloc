@@ -1,6 +1,5 @@
 package smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestOverrideClasses;
 
-import smartloc.truckphone.globals.dagger.AppGraph;
 import smartloc.truckphone.globals.dagger.DaggerAppGraph;
 import smartloc.truckphone.main.controller.main.Main;
 import smartloc.truckphone.testTools.MyLog;
@@ -12,17 +11,11 @@ public class InstrTestMain extends Main {
     private final String TAG = getClass().getSimpleName() + "@" + this.hashCode();
 
     @Override
-    protected AppGraph createAppGraph() {
-        AppGraph appGraph = DaggerAppGraph.builder()
+    protected void createAppGraph() {
+        appGraph = DaggerAppGraph.builder()
                 .mainModule(new InstrTestMainModule(this))
                 .appModule(new InstrTestAppModule())
                 .build();
-
-        // This is necessary for our spy InstrTestMain created in InstrTestMainModule to be injected,
-        // otherwise its stripped of all dependencies after being transformed into Mockito.spy
-        appGraph.inject(appGraph.main());
-
-        return appGraph;
     }
 
     @Override

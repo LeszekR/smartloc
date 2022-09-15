@@ -93,8 +93,8 @@ public class PermissionsTest extends InstrTestBase {
             // With permissions being shown => rationale window should not appear
             // ..........................................................................
             // Wait for rationale dialog_window and click Grant state_list_button_main
-            device.wait(Until.hasObject(By.text(mainSpy.getString(R.string.permissions_explanation_dialog_title))), waitTimeMs());
-            device.findObject(new UiSelector().text(mainSpy.getString(R.string.permissions_explanation_dialog_positive_button_text)).className("android.widget.Button")).click();
+            device.wait(Until.hasObject(By.text(main.getString(R.string.permissions_explanation_dialog_title))), waitTimeMs());
+            device.findObject(new UiSelector().text(main.getString(R.string.permissions_explanation_dialog_positive_button_text)).className("android.widget.Button")).click();
             device.wait(Until.hasObject(By.res("com.android.packageinstaller:id/permission_message")), waitTimeMs());
 
             // Four dialogs about permissions should be displayed withSimple Don't ask again option (one after another)
@@ -143,10 +143,10 @@ public class PermissionsTest extends InstrTestBase {
             // With 5 dangerous permissions required by app => Settings should show 5 switches
             // ..........................................................................
             // Wait for dialog_window withSimple Settings message
-            device.wait(Until.hasObject(By.text(mainSpy.getString(R.string.disabled_permission_dialog_message))), waitTimeMs());
+            device.wait(Until.hasObject(By.text(main.getString(R.string.disabled_permission_dialog_message))), waitTimeMs());
 
             // Click Settings state_list_button_main
-            device.findObject(new UiSelector().text(mainSpy.getString(R.string.disabled_permission_positive_button_text)).className("android.widget.Button")).click();
+            device.findObject(new UiSelector().text(main.getString(R.string.disabled_permission_positive_button_text)).className("android.widget.Button")).click();
 
             // Wait for Settings activity
             device.wait(Until.hasObject(By.pkg("com.android.settings")), waitTimeMs());
@@ -186,7 +186,7 @@ public class PermissionsTest extends InstrTestBase {
             // With all permissions granted => no dialog should appear
             // ..........................................................................
             // Open permissions and wait
-            device.findObject(new UiSelector().text(mainSpy.getString(R.string.disabled_permission_positive_button_text)).className("android.widget.Button")).click();
+            device.findObject(new UiSelector().text(main.getString(R.string.disabled_permission_positive_button_text)).className("android.widget.Button")).click();
             uiOpenPermissions().click();
             device.wait(Until.hasObject(By.text("SmartLoc")), waitTimeMs());
 

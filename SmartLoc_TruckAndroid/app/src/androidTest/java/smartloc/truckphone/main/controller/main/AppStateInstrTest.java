@@ -24,7 +24,7 @@ public class AppStateInstrTest extends InstrTestBaseUiAuto_AppLaunched {
 
     @Test
     public void gpsOnTest() {
-        ((InstrTestLocationManager) appGraph.locationManager()).useRealLocationManager(mainSpy);
+        ((InstrTestLocationManager) appGraph.locationManager()).useRealLocationManager(main);
         appStateSpy.realCheckProblems(EProblem.GPS_OFF);
 
         uiGpsSwitch(SwitchState.ON);

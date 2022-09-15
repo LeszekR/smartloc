@@ -5,16 +5,19 @@ import android.view.View;
 
 import org.jetbrains.annotations.NotNull;
 
-import smartloc.truckphone.main.model.ReqsStorage;
 import smartloc.truckphone.R;
+import smartloc.truckphone.globals.utils.ExitDoor;
+import smartloc.truckphone.main.model.ReqsStorage;
 
 public class DialogFrag_AskRodo extends DialogFragBase {
 
     private final ReqsStorage reqsStorage;
+    private final ExitDoor exitDoor;
 
 
     public DialogFrag_AskRodo() {
         this.reqsStorage = main.appGraph.reqsStorage();
+        this.exitDoor = main.appGraph.exitDoor();
     }
 
     @Override
@@ -66,8 +69,8 @@ public class DialogFrag_AskRodo extends DialogFragBase {
     private View.OnClickListener makeRejectClickListener() {
         return (v) -> {
             reqsStorage.setRodoAccepted(false);
-            main.exitNoLocationSave();
-//            main.exitWithLocationSave();
+            exitDoor.exitNoLocationSave();
+//            exitDoor.exitWithLocationSave();
         };
     }
 }

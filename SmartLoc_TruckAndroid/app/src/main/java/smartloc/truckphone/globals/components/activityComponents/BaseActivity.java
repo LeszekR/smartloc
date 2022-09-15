@@ -16,6 +16,7 @@ import smartloc.truckphone.features.tracking.controller.LocActivator;
 import smartloc.truckphone.globals.configuration.Config;
 import smartloc.truckphone.globals.configuration.StringConstants;
 import smartloc.truckphone.globals.utils.EPhoneSettings;
+import smartloc.truckphone.globals.utils.ExitDoor;
 import smartloc.truckphone.globals.utils.Util;
 import smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTracking;
 import smartloc.truckphone.info.infoForPhoneUser.controller.GoogleGpsOnDialog;
@@ -37,6 +38,7 @@ public abstract class BaseActivity
     @Inject protected Config config;
     @Inject protected AppState appState;
     @Inject protected Main main;
+    @Inject protected ExitDoor exitDoor;
     @Inject protected Util util;
     @Inject protected Info info;
     @Inject protected LocActivator locActivator;
@@ -171,7 +173,7 @@ public abstract class BaseActivity
                     MyLog.d(LOG_TAG, "Rodo zaakceptowane");
                 } else {
                     MyLog.d(LOG_TAG, "Rodo niezaakceptowane");
-                    main.exitWithLocationSave();
+                    exitDoor.exitWithLocationSave();
                 }
             }
         }

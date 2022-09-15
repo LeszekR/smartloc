@@ -121,7 +121,7 @@ public class InstrTestBase_Functional extends InstrTestBase {
         locTrackerSpy.stop();
         appStateSpy.killProblemsAllExceptLeaveReal(
                 EProblem.TRACKING_OFF, EProblem.GPS_OFF, EProblem.PERMISSION_LOC_OFF);
-        locationManager.useRealLocationManager(mainSpy);
+        locationManager.useRealLocationManager(main);
 
 
         // TRACKING
