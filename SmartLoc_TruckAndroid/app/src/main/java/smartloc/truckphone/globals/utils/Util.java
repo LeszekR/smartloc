@@ -51,20 +51,20 @@ public class Util {
         return arrayList == null || arrayList.isEmpty();
     }
 
-    @Nullable
-    public ProblemArr extractSharedProblems(
-            @Nullable ProblemArr problems,
-            @NotNull EProblem[] template) {
-
-        if (problems == null)
-            return null;
-
-        final ProblemArr extractedProblems = new ProblemArr();
-        for (EProblem problem : template)
-            if (!problems.contains(problem))
-                extractedProblems.add(problem);
-        return extractedProblems;
-    }
+//    @Nullable
+//    public ProblemArr extractSharedProblems(
+//            @Nullable ProblemArr problems,
+//            @NotNull EProblem[] template) {
+//
+//        if (problems == null)
+//            return null;
+//
+//        final ProblemArr extractedProblems = new ProblemArr();
+//        for (EProblem problem : template)
+//            if (!problems.contains(problem))
+//                extractedProblems.add(problem);
+//        return extractedProblems;
+//    }
 
     public String translate(int id) {
         return main.getString(id);

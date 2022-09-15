@@ -20,7 +20,7 @@ import smartloc.truckphone.info.infoForServer.EEventReport;
 import smartloc.truckphone.info.infoForServer.EventReport;
 import smartloc.truckphone.main.controller.main.AppState;
 import smartloc.truckphone.main.controller.main.mainLoop.MainLoop;
-import smartloc.truckphone.main.controller.requirements.ReminderProblems;
+import smartloc.truckphone.main.controller.requirements.RequirementsProblems;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.Receiver;
 import smartloc.truckphone.netGsmComm.model.packet.EPacketFromServer;
 import smartloc.truckphone.netGsmComm.model.packet.EPacketToServer;
@@ -234,10 +234,10 @@ public class SchedulerPositioned {
      */
     private void scheduleWithPosition(PacketToServer packet, boolean updateUi) {
         waitingRoom.addPacket(packet);
-        final ReminderProblems problemsAll = appState.checkAllRequirements();
-        locTracker.releasePacketsWaitingForLocation(problemsAll.locatingProblems);
+        final RequirementsProblems allProblems = appState.checkAllRequirements();
+        locTracker.releasePacketsWaitingForLocation(allProblems.locatingProblems);
         if (updateUi)
-            info.updateUiAllNoDialog(problemsAll);
+            info.updateUiAllNoDialog(allProblems);
     }
 
     private boolean isPositionRequest(@NotNull PacketToServer packet) {

@@ -19,7 +19,7 @@ import smartloc.truckphone.info.infoForPhoneUser.view.sounds.Sound;
 import smartloc.truckphone.main.controller.main.AppState;
 import smartloc.truckphone.main.controller.main.mainLoop.MainLoop;
 import smartloc.truckphone.main.controller.requirements.EProblem;
-import smartloc.truckphone.main.controller.requirements.ReminderProblems;
+import smartloc.truckphone.main.controller.requirements.RequirementsProblems;
 import smartloc.truckphone.main.view.ActvMain;
 import smartloc.truckphone.main.view.ActvMainViewModel;
 import smartloc.truckphone.main.view.DataButtonWithIcon;
@@ -27,7 +27,6 @@ import smartloc.truckphone.main.view.DataButtonWithText;
 
 import static smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTracking.DIALOG_IF_HAS_PROBLEMS_EXCEPT_TRACKING_OFF;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTracking.DIALOG_NEVER;
-import static smartloc.truckphone.main.controller.requirements.Requirements.group_LOCATING_GPS_ALL;
 
 @Singleton
 public class Info {
@@ -189,7 +188,7 @@ public class Info {
         // TODO 1: TEST when app is visible
         //  - server-button is updated
         //  - server-status dialog is shown
-        updateButtonServer(problems);
+        serverButtonUpdate(problems);
 
         // If app is visible - immediately show the user the server status
         if (appState.isAppVisible()) {
@@ -252,7 +251,7 @@ public class Info {
     private void checkCancelRemindersNotif() {
         if (appState.checkForReminders() == null) {
             dialogs.dropDialog(Reminders.makeBrotherRemindersName());
-            showCancelRemindersNotif(false);
+            remindersNotifShowCancel(false);
         }
     }
 
@@ -331,10 +330,10 @@ public class Info {
                     messageAllFixedId,
                     eShowProblems);
         else
-            updateUiTracking(
+            updateUiAll(
                     messageFixProblemsId,
                     messageAllFixedId,
-                    appState.checkForReminders(),
+                    appState.checkAllRequirements(),
                     eShowProblems);
     }
 
@@ -342,31 +341,32 @@ public class Info {
         return appState.isAppVisible() && !appState.isGpsOn();
     }
 
-    public void updateUiAllNoDialog(@NotNull ReminderProblems allProblems) {
-        updateUiTracking(0, 0, allProblems.locatingProblems, DIALOG_NEVER);
-        updateButtonServer(allProblems.serverProblems);
-        showCancelRemindersNotif(util.isArrayEmpty(allProblems.reminderProblems));
+    public void updateUiAllNoDialog(@NotNull RequirementsProblems allProblems) {
+        updateUiAll(0, 0, allProblems, DIALOG_NEVER);
     }
 
-    public synchronized void updateUiTracking(int messageFixProblemsId,
-                                              @Nullable Integer messageAllFixedId,
-                                              @Nullable ProblemArr reminderProblems,
-                                              @NotNull EShowAskTracking eShowProblems) {
-
-        if (reminderProblems == null)
-            reminderProblems = appState.checkForReminders();
+    public void updateUiAll(int messageFixProblemsId,
+                            @Nullable Integer messageAllFixedId,
+                            @NotNull RequirementsProblems allProblems,
+                            @NotNull EShowAskTracking eShowProblems) {
 
         // If there are locatingProblems we do not show dialog fixLocating here because
         // - either the app is not visible
         // - or remindersDialog will show the locatingProblems just now if locating problem list has
         // just changed (Reminders will not show if the locatingProblems have not changed and it is
         // still not time to repeat remindersDialog dialog after it was last shown)
-        ProblemArr locatingProblems = util.extractSharedProblems(reminderProblems, group_LOCATING_GPS_ALL);
-        trackingAskUpdateStatus(messageFixProblemsId, messageAllFixedId, locatingProblems, eShowProblems);
+//        ProblemArr locatingProblems = util.extractSharedProblems(allProblems.locatingProblems, group_LOCATING_GPS_ALL);
+        trackingAskUpdateStatus(
+                messageFixProblemsId,
+                messageAllFixedId,
+                allProblems.locatingProblems,
+                eShowProblems);
+
+        serverButtonUpdate(allProblems.serverProblems);
 
         // Reminders notification is shown/cancelled independently of reminders dialog. It is shown
         // always when even one reminder problem is found and cancelled when none is.
-        showCancelRemindersNotif(!util.isArrayEmpty(reminderProblems));
+        remindersNotifShowCancel(!util.isArrayEmpty(allProblems.reminderProblems));
     }
 
     /**
@@ -518,7 +518,7 @@ public class Info {
     //  - server status showing ok + server now is ok => shows dialog server ok
     //  - server status showing bad + server now is ok => updates server button to red + shows dialog server bad
     //  - server status showing bad + server now is bad => shows dialog server bad
-    public void updateButtonServer(@Nullable ProblemArr problems) {
+    public void serverButtonUpdate(@Nullable ProblemArr problems) {
         if (actvMainViewModel == null)
             return;
 
@@ -669,7 +669,7 @@ public class Info {
         reminders.showReminders(reminderProblems, false);
     }
 
-    public void showCancelRemindersNotif(boolean show) {
+    public void remindersNotifShowCancel(boolean show) {
         if (show)
             notifications.showAskReminders();
         else

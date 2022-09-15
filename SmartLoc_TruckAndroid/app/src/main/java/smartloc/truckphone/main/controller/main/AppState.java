@@ -46,7 +46,7 @@ import smartloc.truckphone.info.infoForPhoneUser.model.EServerStatus;
 import smartloc.truckphone.main.controller.main.mainLoop.EMainTask;
 import smartloc.truckphone.main.controller.requirements.EProblem;
 import smartloc.truckphone.main.controller.requirements.Permissions;
-import smartloc.truckphone.main.controller.requirements.ReminderProblems;
+import smartloc.truckphone.main.controller.requirements.RequirementsProblems;
 import smartloc.truckphone.main.controller.requirements.Requirements;
 import smartloc.truckphone.main.model.MainStorage;
 import smartloc.truckphone.main.model.ReqsStorage;
@@ -162,12 +162,12 @@ public class AppState {
      */
     // =============================================================================================
     @NotNull
-    public ReminderProblems checkAllRequirements() {
+    public RequirementsProblems checkAllRequirements() {
         ProblemArr appProblems = checkForApp();
         ProblemArr serverProblems = checkForServer();
         ProblemArr locatingProblems = isOrderUnderWay() ? checkForLocatingNow() : checkForLocatingLater();
         ProblemArr reminderProblems = collectReminderProblems(appProblems, serverProblems, locatingProblems);
-        return new ReminderProblems(appProblems, serverProblems, locatingProblems, reminderProblems);
+        return new RequirementsProblems(appProblems, serverProblems, locatingProblems, reminderProblems);
     }
 
     @Nullable

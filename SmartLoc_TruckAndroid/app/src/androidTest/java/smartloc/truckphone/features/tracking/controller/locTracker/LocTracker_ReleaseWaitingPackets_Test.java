@@ -6,10 +6,10 @@ import android.location.LocationManager;
 
 import org.junit.Test;
 
-import smartloc.truckphone.globals.components.model.ProblemArr;
 import smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTracking;
-import smartloc.truckphone.main.controller.requirements.EProblem;
 import smartloc.truckphone.info.infoForServer.EEventReport;
+import smartloc.truckphone.main.controller.requirements.EProblem;
+import smartloc.truckphone.main.controller.requirements.RequirementsProblems;
 import smartloc.truckphone.testTools.MyLog;
 import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestSuperclasses.InstrTestBase_LocTracker;
 
@@ -25,7 +25,6 @@ import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.ArgumentMatchers.anyLong;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.isNull;
-import static org.mockito.ArgumentMatchers.nullable;
 import static org.mockito.Mockito.doNothing;
 import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.never;
@@ -488,7 +487,7 @@ public class LocTracker_ReleaseWaitingPackets_Test extends InstrTestBase_LocTrac
         // .......
         joinWaitingThread(waitingThread_A);
         // .......
-        verify(infoSpy, times(nPackets)).updateUiTracking(anyInt(), anyInt(), nullable(ProblemArr.class), any(EShowAskTracking.class));
+        verify(infoSpy, times(nPackets)).updateUiAll(anyInt(), anyInt(), any(RequirementsProblems.class), any(EShowAskTracking.class));
         verify(dialogsSpy, never()).askFixLocating(anyBoolean(), anyInt(), isNull());
         reset(infoSpy, dialogsSpy);
         // .......

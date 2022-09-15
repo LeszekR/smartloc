@@ -6,12 +6,10 @@ import org.junit.FixMethodOrder;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.junit.runners.MethodSorters;
-import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 import org.robolectric.RobolectricTestRunner;
 
-import smartloc.truckphone.features.tracking.controller.LocActivator;
-import smartloc.truckphone.features.tracking.controller.LocTracker;
+import androidx.annotation.Nullable;
 import smartloc.truckphone.globals.components.taskRunner.LoopTask;
 import smartloc.truckphone.globals.configuration.Config;
 import smartloc.truckphone.globals.dagger.AppGraph;
@@ -21,20 +19,18 @@ import smartloc.truckphone.info.infoForPhoneUser.controller.Info;
 import smartloc.truckphone.info.infoForPhoneUser.controller.Reminders;
 import smartloc.truckphone.info.infoForPhoneUser.view.notifications.Notifications;
 import smartloc.truckphone.info.infoForPhoneUser.view.sounds.Sound;
-import smartloc.truckphone.main.controller.main.AppState;
 import smartloc.truckphone.main.controller.main.Main;
-import smartloc.truckphone.toolsForUnitTests.unitTestImplementations.unitTestOverrideClasses.UnitTestMain;
-import smartloc.truckphone.main.controller.main.VisibilityChecker;
 import smartloc.truckphone.main.controller.main.mainLoop.EMainTask;
+import smartloc.truckphone.main.controller.requirements.EProblem;
 import smartloc.truckphone.main.model.MainStorage;
 import smartloc.truckphone.main.model.ReqsStorage;
 import smartloc.truckphone.main.view.ActvMainViewModel;
-import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.Sender;
-import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerPositionedWaitingRoom;
 import smartloc.truckphone.test_helpers.waiting_counters.WaitingLock;
 import smartloc.truckphone.test_helpers.waiting_counters.WaitingThread;
 import smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils;
+import smartloc.truckphone.toolsForUnitTests.unitTestImplementations.unitTestOverrideClasses.UnitTestAppState;
 import smartloc.truckphone.toolsForUnitTests.unitTestImplementations.unitTestOverrideClasses.UnitTestDialogs;
+import smartloc.truckphone.toolsForUnitTests.unitTestImplementations.unitTestOverrideClasses.UnitTestMain;
 import smartloc.truckphone.toolsForUnitTests.unitTestImplementations.unitTestOverrideClasses.UnitTestMainLoop;
 import smartloc.truckphone.toolsForUnitTests.unitTestImplementations.unitTestOverrideClasses.UnitTestMainLoopEngine;
 
@@ -54,7 +50,8 @@ import static smartloc.truckphone.toolsForUnitTests.unitTestUtils.UnitTestUtils.
 
 @RunWith(RobolectricTestRunner.class)
 @FixMethodOrder(MethodSorters.NAME_ASCENDING)
-@org.robolectric.annotation.Config(application = UnitTestMain.class)   // http://robolectric.org/configuring/
+@org.robolectric.annotation.Config(application = UnitTestMain.class)
+// http://robolectric.org/configuring/
 public class MainLoop_remindersTask_Test {
 
     private final String TAG = getClass().getSimpleName() + "@" + this.hashCode();
@@ -74,14 +71,9 @@ public class MainLoop_remindersTask_Test {
     private Info infoSpy;
     private GoogleGpsOnDialog googleGpsOnDialogSpy;
 
-    @Mock private UtilsTime utilsTimeMock;
-    @Mock private AppState appStateMock;
-    @Mock private VisibilityChecker visibilityCheckerMock;
-    @Mock private UnitTestMainLoopEngine mainLoopEngineMock;
-    @Mock private LocTracker locTrackerMock;
-    @Mock private LocActivator locActivatorMock;
-    @Mock private SchedulerPositionedWaitingRoom waitingRoomMock;
-    @Mock private Sender senderMock;
+    private UnitTestAppState appStateSpy;
+    private UnitTestMainLoopEngine mainLoopEngineSpy;
+    private UtilsTime utilsTimeSpy;
 
     private LoopTask remindersTask;
     private long timeNow;
@@ -103,19 +95,23 @@ public class MainLoop_remindersTask_Test {
         infoSpy = appGraph.info();
         mainLoopSpy = (UnitTestMainLoop) appGraph.mainLoop();
 
+        utilsTimeSpy = appGraph.utilsTime();
+        appStateSpy = (UnitTestAppState) appGraph.appState();
+        mainLoopEngineSpy = (UnitTestMainLoopEngine) appGraph.mainLoopEngine();
+
         mainLoopSpy.stop();
         remindersTask = mainLoopSpy.getTask(EMainTask.MAINLOOP_REMINDERS);
 
         // necessary for TaskRunner.enableTask() NOT to set new task.MAINLOOP_REMINDERS.interval
         // when params.taskRestart=false
         resetMocks();
-        doReturn(true).when(mainLoopEngineMock).isRunning();
+        doReturn(true).when(mainLoopEngineSpy).isRunning();
 
         WaitingLock.activate();
     }
 
     private void resetMocks() {
-        reset(mainLoopSpy, mainLoopEngineMock, dialogsSpy, remindersSpy, notificationsSpy, infoSpy);
+        reset(mainLoopSpy, mainLoopEngineSpy, dialogsSpy, remindersSpy, notificationsSpy, infoSpy);
     }
 
     @After
@@ -125,6 +121,20 @@ public class MainLoop_remindersTask_Test {
 
 
     // =============================================================================================
+    private void fixAllReminderProblems() {
+        doReturn(null).when(appStateSpy).checkForApp();
+        doReturn(null).when(appStateSpy).checkForServer();
+        doReturn(null).when(appStateSpy).checkForLocatingNow();
+        doReturn(null).when(appStateSpy).checkForLocatingLater();
+    }
+
+    private void makeReminderProblems(@Nullable EProblem... problems) {
+        doReturn(null).when(appStateSpy).checkForApp();
+        doReturn(null).when(appStateSpy).checkForServer();
+        doReturn(makeProblemArr(problems)).when(appStateSpy).checkForLocatingNow();
+        doReturn(makeProblemArr(problems)).when(appStateSpy).checkForLocatingLater();
+    }
+
     @Test
     public void remindersTask_appNotVisible() {
 
@@ -140,8 +150,8 @@ public class MainLoop_remindersTask_Test {
         // - remindersDialog NOTIFICATION is NOT SHOWN
         // - remindersDialog NOTIFICATION is NOT CANCELLED
         // ...........................................................
-        incrementTime(11L);
-        doReturn(null).when(appStateMock).checkForReminders();
+        incrementTime(config.INTERVAL_CHECK_REQUIREMENTS_NORMAL * 2);
+        fixAllReminderProblems();
         mainLoopRunAllTasks_WaitForFinish();
         assertReminderTasksDialogNotif(
                 false, config.INTERVAL_REMINDER, 0,
@@ -157,8 +167,8 @@ public class MainLoop_remindersTask_Test {
         // - remindersDialog NOTIFICATION is SHOWN
         // - remindersDialog NOTIFICATION is NOT CANCELLED
         // ...........................................................
-        incrementTime(11L);
-        doReturn(makeProblemArr(PERMISSION_LOC_OFF, GSM_SIGNAL_LOST)).when(appStateMock).checkForLocatingNow();
+        incrementTime(config.INTERVAL_CHECK_REQUIREMENTS_NORMAL * 2);
+        makeReminderProblems(PERMISSION_LOC_OFF, GSM_SIGNAL_LOST);
         mainLoopRunAllTasks_WaitForFinish();
         assertReminderTasksDialogNotif(
                 true, config.INTERVAL_FAILED_TASK_COMMON, timeNow + config.INTERVAL_FAILED_TASK_COMMON,
@@ -174,8 +184,8 @@ public class MainLoop_remindersTask_Test {
         // - remindersDialog NOTIFICATION is SHOWN
         // - remindersDialog NOTIFICATION is NOT CANCELLED
         // ...........................................................
-        incrementTime(11L);
-        doReturn(makeProblemArr(PERMISSION_LOC_OFF, GSM_SIGNAL_LOST, GPS_OFF)).when(appStateMock).checkForLocatingNow();
+        incrementTime(config.INTERVAL_CHECK_REQUIREMENTS_NORMAL * 2);
+        makeReminderProblems(PERMISSION_LOC_OFF, GSM_SIGNAL_LOST, GPS_OFF);
         mainLoopRunAllTasks_WaitForFinish();
         assertReminderTasksDialogNotif(
                 true, config.INTERVAL_FAILED_TASK_COMMON, timeNow + config.INTERVAL_FAILED_TASK_COMMON,
@@ -191,8 +201,8 @@ public class MainLoop_remindersTask_Test {
         // - remindersDialog NOTIFICATION is SHOWN
         // - remindersDialog NOTIFICATION is NOT CANCELLED
         // ...........................................................
-        incrementTime(11L);
-        doReturn(makeProblemArr(GPS_OFF)).when(appStateMock).checkForLocatingNow();
+        incrementTime(config.INTERVAL_CHECK_REQUIREMENTS_NORMAL * 2);
+        makeReminderProblems(GPS_OFF);
         mainLoopRunAllTasks_WaitForFinish();
         assertReminderTasksDialogNotif(
                 true, config.INTERVAL_FAILED_TASK_COMMON, timeNow + config.INTERVAL_FAILED_TASK_COMMON,
@@ -208,8 +218,8 @@ public class MainLoop_remindersTask_Test {
         // - remindersDialog NOTIFICATION is CANCELLED
         // ...........................................................
         long lastTime = timeNow;
-        incrementTime(11L);
-        doReturn(null).when(appStateMock).checkForLocatingNow();
+        incrementTime(config.INTERVAL_CHECK_REQUIREMENTS_NORMAL * 2);
+        fixAllReminderProblems();
         mainLoopRunAllTasks_WaitForFinish();
         assertReminderTasksDialogNotif(
                 false, config.INTERVAL_FAILED_TASK_COMMON, lastTime + config.INTERVAL_FAILED_TASK_COMMON,
@@ -249,7 +259,7 @@ public class MainLoop_remindersTask_Test {
         // - remindersDialog NOTIFICATION is NOT CANCELLED
         // ...........................................................
         incrementTime(11L);
-        doReturn(makeProblemArr(PERMISSION_LOC_OFF, GSM_SIGNAL_LOST)).when(appStateMock).checkForLocatingNow();
+        makeReminderProblems(PERMISSION_LOC_OFF, GSM_SIGNAL_LOST);
         mainLoopRunAllTasks_WaitForFinish();
         assertReminderTasksDialogNotif(
                 true, config.INTERVAL_REMINDER, timeNow + config.INTERVAL_REMINDER,
@@ -266,7 +276,7 @@ public class MainLoop_remindersTask_Test {
         // - remindersDialog NOTIFICATION is NOT CANCELLED
         // ...........................................................
         incrementTime(config.INTERVAL_REMINDER + 11L);
-        doReturn(makeProblemArr(PERMISSION_LOC_OFF, GSM_SIGNAL_LOST)).when(appStateMock).checkForLocatingNow();
+        makeReminderProblems(PERMISSION_LOC_OFF, GSM_SIGNAL_LOST);
         mainLoopRunAllTasks_WaitForFinish();
         assertReminderTasksDialogNotif(
                 true, config.INTERVAL_REMINDER, timeNow + config.INTERVAL_REMINDER,
@@ -284,7 +294,7 @@ public class MainLoop_remindersTask_Test {
         // ...........................................................
         long oldNextTime = remindersTask.getTimeNextRun();
         incrementTime(config.INTERVAL_REMINDER / 3);
-        doReturn(makeProblemArr(PERMISSION_LOC_OFF, GSM_SIGNAL_LOST)).when(appStateMock).checkForLocatingNow();
+        makeReminderProblems(PERMISSION_LOC_OFF, GSM_SIGNAL_LOST);
         mainLoopRunAllTasks_WaitForFinish();
         assertReminderTasksDialogNotif(
                 true, config.INTERVAL_REMINDER, oldNextTime,
@@ -301,7 +311,7 @@ public class MainLoop_remindersTask_Test {
         // - remindersDialog NOTIFICATION is NOT CANCELLED
         // ...........................................................
         incrementTime(config.INTERVAL_REMINDER / 3);
-        doReturn(makeProblemArr(PERMISSION_LOC_OFF, GSM_SIGNAL_LOST, GPS_OFF)).when(appStateMock).checkForLocatingNow();
+        makeReminderProblems(PERMISSION_LOC_OFF, GSM_SIGNAL_LOST, GPS_OFF);
         mainLoopRunAllTasks_WaitForFinish();
         assertReminderTasksDialogNotif(
                 true, config.INTERVAL_REMINDER, timeNow + config.INTERVAL_REMINDER,
@@ -320,7 +330,7 @@ public class MainLoop_remindersTask_Test {
         long oldInterval = remindersTask.getInterval();
         oldNextTime = remindersTask.getTimeNextRun();
         incrementTime(config.INTERVAL_REMINDER + 11);
-        doReturn(null).when(appStateMock).checkForLocatingNow();
+        fixAllReminderProblems();
         mainLoopRunAllTasks_WaitForFinish();
         assertReminderTasksDialogNotif(
                 false, oldInterval, oldNextTime,
@@ -342,7 +352,7 @@ public class MainLoop_remindersTask_Test {
         // - remindersDialog NOTIFICATION is NOT CANCELLED
         // ...........................................................
         resetReminderTask();
-        doReturn(makeProblemArr(PERMISSION_LOC_OFF)).when(appStateMock).checkForLocatingNow();
+        makeReminderProblems(PERMISSION_LOC_OFF);
         assertReminderTasksDialogNotif(
                 false, config.INTERVAL_REMINDER, 0,
                 0,
@@ -375,7 +385,7 @@ public class MainLoop_remindersTask_Test {
         // - remindersDialog NOTIFICATION is SHOWN
         // - remindersDialog NOTIFICATION is NOT CANCELLED
         // ...........................................................
-        doReturn(makeProblemArr(PERMISSION_LOC_OFF, GSM_SIGNAL_LOST)).when(appStateMock).checkForLocatingNow();
+        makeReminderProblems(PERMISSION_LOC_OFF, GSM_SIGNAL_LOST);
         resetReminderTask();
         assertReminderTasksDialogNotif(
                 false, config.INTERVAL_REMINDER, 0,
@@ -438,7 +448,7 @@ public class MainLoop_remindersTask_Test {
         // ...........................................................
 
         // NOT visible - WITH PROBLEMS
-        doReturn(makeProblemArr(PERMISSION_LOC_OFF, GSM_SIGNAL_LOST, GPS_OFF)).when(appStateMock).checkForLocatingNow();
+        makeReminderProblems(PERMISSION_LOC_OFF, GSM_SIGNAL_LOST, GPS_OFF);
         resetReminderTask();
         assertReminderTasksDialogNotif(
                 false, config.INTERVAL_REMINDER, 0,
@@ -456,7 +466,7 @@ public class MainLoop_remindersTask_Test {
         // NOT visible - PROBLEMS FIXED
         oldTimeNextRun = remindersTask.getTimeNextRun();
         oldInterval = remindersTask.getInterval();
-        doReturn(null).when(appStateMock).checkForLocatingNow();
+        makeReminderProblems(null);
         incrementTime(11L);
         mainLoopRunAllTasks_WaitForFinish();
         assertReminderTasksDialogNotif(
@@ -491,7 +501,7 @@ public class MainLoop_remindersTask_Test {
                 0, 0);
 
         makeAppVisible(true);
-        doReturn(makeProblemArr(PERMISSION_LOC_OFF, GSM_SIGNAL_LOST, GPS_OFF)).when(appStateMock).checkForLocatingNow();
+        makeReminderProblems(PERMISSION_LOC_OFF, GSM_SIGNAL_LOST, GPS_OFF);
         incrementTime(11);
         mainLoopRunAllTasks_WaitForFinish();
         assertReminderTasksDialogNotif(
@@ -500,7 +510,7 @@ public class MainLoop_remindersTask_Test {
                 1, 0);
 
         // VISIBLE - PROBLEMS FIXED
-        doReturn(null).when(appStateMock).checkForLocatingNow();
+        makeReminderProblems(null);
         incrementTime(11);
         oldTimeNextRun = remindersTask.getTimeNextRun();
         oldInterval = remindersTask.getInterval();
@@ -533,7 +543,7 @@ public class MainLoop_remindersTask_Test {
 
     // =============================================================================================
     private void makeAppVisible(boolean visible) {
-        doReturn(visible).when(appStateMock).isAppVisible();
+        doReturn(visible).when(appStateSpy).isAppVisible();
     }
 
     private void resetReminderTask() {
@@ -544,7 +554,7 @@ public class MainLoop_remindersTask_Test {
 
     private void incrementTime(long increment) {
         timeNow += increment;
-        doReturn(timeNow).when(utilsTimeMock).nowMillis();
+        doReturn(timeNow).when(utilsTimeSpy).nowMillis();
     }
 
     private void assertReminderTasksDialogNotif(

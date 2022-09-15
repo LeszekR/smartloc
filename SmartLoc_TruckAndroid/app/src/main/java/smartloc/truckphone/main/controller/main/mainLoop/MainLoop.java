@@ -19,7 +19,7 @@ import smartloc.truckphone.info.infoForPhoneUser.controller.Info;
 import smartloc.truckphone.info.infoForPhoneUser.controller.Reminders;
 import smartloc.truckphone.main.controller.main.AppState;
 import smartloc.truckphone.main.controller.requirements.EProblem;
-import smartloc.truckphone.main.controller.requirements.ReminderProblems;
+import smartloc.truckphone.main.controller.requirements.RequirementsProblems;
 import smartloc.truckphone.main.model.MainStorage;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.Sender;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerPositionedWaitingRoom;
@@ -42,7 +42,7 @@ public class MainLoop extends TaskRunner<Void> {
     private final LocActivator locActivator;
     private final Sender sender;
 
-    private ReminderProblems allProblems = new ReminderProblems(null, null, null, null);
+    private RequirementsProblems allProblems = new RequirementsProblems(null, null, null, null);
 
     private LoopTask taskReminders;
 

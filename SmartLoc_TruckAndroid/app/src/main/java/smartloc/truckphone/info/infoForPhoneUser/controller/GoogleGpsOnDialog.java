@@ -24,6 +24,7 @@ import smartloc.truckphone.globals.components.activityComponents.BaseActivity;
 import smartloc.truckphone.globals.components.model.ProblemArr;
 import smartloc.truckphone.info.infoForPhoneUser.view.dialogs.Dialogs;
 import smartloc.truckphone.main.controller.main.AppState;
+import smartloc.truckphone.main.controller.requirements.RequirementsProblems;
 import smartloc.truckphone.test_helpers.waiting_counters.WaitingLock;
 
 import static smartloc.truckphone.test_helpers.waiting_counters.EWaiter.GoogleGps_CLICKED;
@@ -129,16 +130,23 @@ public class GoogleGpsOnDialog {
      */
     public void onGpsRequestResult(@NotNull Context context, int resultCode) {
 
-        final ProblemArr problems = appState.checkForLocatingNow();
+        final RequirementsProblems problems = appState.checkAllRequirements();
+//        final ProblemArr problems = appState.checkForLocatingNow();
 
-        new Handler(Looper.getMainLooper()).post(() -> info.updateUiTracking(
+        new Handler(Looper.getMainLooper()).post(() -> info.updateUiAll(
                 messageFixProblemsId,
                 messageAllFixedId,
                 problems,
                 eShowProblems)
         );
+//        new Handler(Looper.getMainLooper()).post(() -> info.updateUiTracking(
+//                messageFixProblemsId,
+//                messageAllFixedId,
+//                problems,
+//                eShowProblems)
+//        );
 
-        if (appState.isLocatingAvailable(problems))
+        if (appState.isLocatingAvailable(problems.locatingProblems))
             // TODO 9: if anything is to happen asynchronously from here to when LocTracker starts
             //  then pass null problems below instead of empty ProblemArr - to allow LocTracker
             //  update problems directly before trying to start (read the comment below)
@@ -153,7 +161,7 @@ public class GoogleGpsOnDialog {
             // Tracking might be on but locating is unavailable - we turn it off here to
             // - keep isRunning=false for future
             // - save resources - unregister LocTrackerEngine in LocationManager
-            locActivator.tryStartStopLocTracker(problems);
+            locActivator.tryStartStopLocTracker(problems.locatingProblems);
 
         WaitingLock.unlock(TAG, "onGpsRequestResult", GoogleGps_CLICKED);
     }

@@ -5,7 +5,7 @@ import lombok.AllArgsConstructor;
 import smartloc.truckphone.globals.components.model.ProblemArr;
 
 @AllArgsConstructor
-public class ReminderProblems {
+public class RequirementsProblems {
    @Nullable public ProblemArr appProblems;
    @Nullable public ProblemArr serverProblems;
    @Nullable public ProblemArr locatingProblems;

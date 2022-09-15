@@ -11,8 +11,9 @@ import java.util.List;
 import androidx.core.content.ContextCompat;
 import smartloc.truckphone.R;
 import smartloc.truckphone.globals.components.model.ProblemArr;
-import smartloc.truckphone.main.controller.requirements.EProblem;
 import smartloc.truckphone.info.infoForServer.EEventReport;
+import smartloc.truckphone.main.controller.requirements.EProblem;
+import smartloc.truckphone.main.controller.requirements.RequirementsProblems;
 import smartloc.truckphone.test_helpers.waiting_counters.WaitingThread;
 import smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils;
 import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestSuperclasses.InstrTestBaseUiAuto_AppLaunched;
@@ -41,7 +42,6 @@ import static org.mockito.Mockito.reset;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
-import static smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTracking.DIALOG_NEVER;
 import static smartloc.truckphone.main.controller.requirements.EProblem.GOOGLE_MISSING;
 import static smartloc.truckphone.main.controller.requirements.EProblem.GOOGLE_OFF;
 import static smartloc.truckphone.main.controller.requirements.EProblem.GPS_OFF;
@@ -264,10 +264,11 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
 
         // prepare app with tracking disabled
         locStorage.setTrackingEnabled(false);
-        mainThread(() -> appGraph.info().trackingAskUpdateStatus(
-                R.string.dialog_enable_tracking_from_notification_or_server_command,
-                R.string.dialog_enable_tracking_now_fixed,
-                problems, DIALOG_NEVER));
+        mainThread(() -> appGraph.info().updateUiAllNoDialog(appStateSpy.checkAllRequirements()));
+//        mainThread(() -> appGraph.info().trackingAskUpdateStatus(
+//                R.string.dialog_enable_tracking_from_notification_or_server_command,
+//                R.string.dialog_enable_tracking_now_fixed,
+//                problems, DIALOG_NEVER));
         assertFalse(appStateSpy.isTrackingOn());
         assertTrue(isNotifShowing(R.id.notif_ask_tracking));
         viewWithId(R.id.button_tracking).check(matches(matchesBackgroundColor(R.color.background_button_main_alarm)));
@@ -364,10 +365,11 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
 
         // prepare app with tracking disabled
         locStorage.setTrackingEnabled(true);
-        mainThread(() -> appGraph.info().trackingAskUpdateStatus(
-                R.string.dialog_enable_tracking_from_notification_or_server_command,
-                R.string.dialog_enable_tracking_now_fixed,
-                null, DIALOG_NEVER));
+        mainThread(() -> appGraph.info().updateUiAllNoDialog(new RequirementsProblems(null, null, null, null)));
+//        mainThread(() -> appGraph.info().trackingAskUpdateStatus(
+//                R.string.dialog_enable_tracking_from_notification_or_server_command,
+//                R.string.dialog_enable_tracking_now_fixed,
+//                null, DIALOG_NEVER));
         assertTrue(appStateSpy.isTrackingOn());
         assertFalse(isNotifShowing(R.id.notif_ask_tracking));
         viewWithId(R.id.button_tracking).check(matches(matchesBackgroundColor(R.color.background_button_main_ok)));
