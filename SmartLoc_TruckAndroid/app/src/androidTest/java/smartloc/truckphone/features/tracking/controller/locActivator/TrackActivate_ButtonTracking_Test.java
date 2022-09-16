@@ -5,7 +5,15 @@ import org.junit.Test;
 import smartloc.truckphone.R;
 import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestSuperclasses.InstrTestBase_Functional;
 
+import static org.mockito.Mockito.doReturn;
+
 public class TrackActivate_ButtonTracking_Test extends InstrTestBase_Functional {
+
+    @Override
+    public void setUp() {
+        super.setUp();
+        doReturn(true).when(appStateSpy).isOrderUnderWay();
+    }
 
 
     /**
@@ -28,7 +36,8 @@ public class TrackActivate_ButtonTracking_Test extends InstrTestBase_Functional 
 
         // WHEN
         // ...........................................................
-        clickButtonTracking_Disable_Now();
+        clickButtonTracking_Disable();
+        clickDialogTrackingStop_StopNow();  // calls Info.updateUi()
         uiWaitAssertAppVisible();
 
 
@@ -38,7 +47,7 @@ public class TrackActivate_ButtonTracking_Test extends InstrTestBase_Functional 
                 AssertNotifications.builder()
                         .notifAskGps_ShownTimes(0)
                         .notifAskTracking_ShownTimes(1)
-                        .notifAskReminders_ShownTimes(0)
+                        .notifAskReminders_ShownTimes(1)
                         // ...........................
                         .notifAskGps_CancelledTimes(1)
                         .notifAskTracking_CancelledTimes(0)
@@ -107,7 +116,8 @@ public class TrackActivate_ButtonTracking_Test extends InstrTestBase_Functional 
 
         // WHEN
         // ...........................................................
-        clickButtonTracking_Disable_Cancel();
+        clickButtonTracking_Disable();
+        clickDialogTrackingStop_Cancel();
         uiWaitAssertAppVisible();
 
 
@@ -173,10 +183,6 @@ public class TrackActivate_ButtonTracking_Test extends InstrTestBase_Functional 
     @Test
     public void appVisible_gpsOn_trackingOn_locationUnavailable_TrackingStopNow() {
 
-        // Scenario:
-        // - obvious from test name
-
-
         with(
                 WithState.builder()
                         .appVisible(true)
@@ -190,8 +196,9 @@ public class TrackActivate_ButtonTracking_Test extends InstrTestBase_Functional 
 
         // WHEN
         // ...........................................................
-        clickButtonTracking_FixOrDisable_StopNow();
-        uiWaitClickButtonCancel(null);
+        clickButtonTracking_FixOrDisable();
+        clickDialogTrackingStop_StopNow();          // calls Info.updateUi()
+        clickDialogTrackingFix_forLater_Cancel();   // calls Info.updateUi()
         uiWaitAssertAppVisible();
 
 
@@ -200,10 +207,10 @@ public class TrackActivate_ButtonTracking_Test extends InstrTestBase_Functional 
         assertUiCalls(
                 AssertNotifications.builder()
                         .notifAskGps_ShownTimes(0)
-                        .notifAskTracking_ShownTimes(1)
-                        .notifAskReminders_ShownTimes(0)
+                        .notifAskTracking_ShownTimes(2)
+                        .notifAskReminders_ShownTimes(2)
                         // ...........................
-                        .notifAskGps_CancelledTimes(1)
+                        .notifAskGps_CancelledTimes(2)
                         .notifAskTracking_CancelledTimes(0)
                         .notifAskReminders_CancelledTimes(0)
                         .build(),
@@ -257,10 +264,6 @@ public class TrackActivate_ButtonTracking_Test extends InstrTestBase_Functional 
     @Test
     public void appVisible_gpsOn_trackingOn_locationUnavailable_TrackingStopCancel() {
 
-        // Scenario:
-        // - obvious from test name
-
-
         with(
                 WithState.builder()
                         .appVisible(true)
@@ -274,8 +277,9 @@ public class TrackActivate_ButtonTracking_Test extends InstrTestBase_Functional 
 
         // WHEN
         // ...........................................................
-        clickButtonTracking_FixOrDisable_Cancel();
-        uiWaitClickButtonCancel(null);
+        clickButtonTracking_FixOrDisable();
+        clickDialogTrackingStop_Cancel();
+        clickDialogTrackingFix_forNow_Cancel();
         uiWaitAssertAppVisible();
 
 
@@ -285,10 +289,9 @@ public class TrackActivate_ButtonTracking_Test extends InstrTestBase_Functional 
                 AssertNotifications.builder()
                         .notifAskGps_ShownTimes(0)
                         .notifAskTracking_ShownTimes(0)
-                        .notifAskReminders_ShownTimes(0)
+                        .notifAskReminders_ShownTimes(1)
                         // ...........................
                         .notifAskGps_CancelledTimes(1)
-                        // .notifSwitchToGps_CancelledTimes(1)
                         .notifAskTracking_CancelledTimes(1)
                         .notifAskReminders_CancelledTimes(0)
                         .build(),
@@ -355,7 +358,8 @@ public class TrackActivate_ButtonTracking_Test extends InstrTestBase_Functional 
 
         // WHEN
         // ...........................................................
-        clickButtonTracking_Enable_Cancel();
+        clickButtonTracking_Enable();
+        clickDialogTrackingStart_Cancel();
         uiWaitAssertAppVisible();
 
 
@@ -434,7 +438,8 @@ public class TrackActivate_ButtonTracking_Test extends InstrTestBase_Functional 
 
         // WHEN
         // ...........................................................
-        clickButtonTracking_Enable_Now();
+        clickButtonTracking_Enable();
+        clickDialogTrackingStart_StartNow();  // calls Info.updateUi()
         uiWaitAssertAppVisible();
 
 
@@ -448,7 +453,7 @@ public class TrackActivate_ButtonTracking_Test extends InstrTestBase_Functional 
                         // ...........................
                         .notifAskGps_CancelledTimes(1)
                         .notifAskTracking_CancelledTimes(1)
-                        .notifAskReminders_CancelledTimes(0)
+                        .notifAskReminders_CancelledTimes(1)
                         .build(),
                 AssertDialogs.builder()
                         .googleGpsOn_fromNotification_or_ServerCommand_ShownTimes(0)
@@ -513,7 +518,8 @@ public class TrackActivate_ButtonTracking_Test extends InstrTestBase_Functional 
 
         // WHEN
         // ...........................................................
-        clickButtonTracking_Enable_Cancel();
+        clickButtonTracking_Enable();
+        clickDialogTrackingStart_Cancel();
         uiWaitAssertAppVisible();
 
 
@@ -592,8 +598,9 @@ public class TrackActivate_ButtonTracking_Test extends InstrTestBase_Functional 
 
         // WHEN
         // ...........................................................
-        clickButtonTracking_Enable_Now();
-        uiWaitClickButtonCancel(null);
+        clickButtonTracking_Enable();
+        clickDialogTrackingStart_StartNow();        // calls Info.updateUi()
+        clickDialogTrackingFix_forNow_Cancel();     // calls Info.updateUi()
         uiWaitAssertAppVisible();
 
 
@@ -603,10 +610,10 @@ public class TrackActivate_ButtonTracking_Test extends InstrTestBase_Functional 
                 AssertNotifications.builder()
                         .notifAskGps_ShownTimes(0)
                         .notifAskTracking_ShownTimes(0)
-                        .notifAskReminders_ShownTimes(0)
+                        .notifAskReminders_ShownTimes(2)
                         // ...........................
-                        .notifAskGps_CancelledTimes(1)
-                        .notifAskTracking_CancelledTimes(1)
+                        .notifAskGps_CancelledTimes(2)
+                        .notifAskTracking_CancelledTimes(2)
                         .notifAskReminders_CancelledTimes(0)
                         .build(),
                 AssertDialogs.builder()
@@ -672,7 +679,8 @@ public class TrackActivate_ButtonTracking_Test extends InstrTestBase_Functional 
 
         // WHEN
         // ...........................................................
-        clickButtonTracking_Enable_Later();
+        clickButtonTracking_Enable();
+        clickDialogTrackingStart_StartLater();  // calls Info.updateUi()
         uiWaitAssertAppVisible();
 
 
@@ -682,10 +690,9 @@ public class TrackActivate_ButtonTracking_Test extends InstrTestBase_Functional 
                 AssertNotifications.builder()
                         .notifAskGps_ShownTimes(0)
                         .notifAskTracking_ShownTimes(1)
-                        .notifAskReminders_ShownTimes(0)
+                        .notifAskReminders_ShownTimes(1)
                         // ...........................
                         .notifAskGps_CancelledTimes(1)
-                        // .notifSwitchToGps_CancelledTimes(1)
                         .notifAskTracking_CancelledTimes(0)
                         .notifAskReminders_CancelledTimes(0)
                         .build(),
@@ -752,8 +759,9 @@ public class TrackActivate_ButtonTracking_Test extends InstrTestBase_Functional 
 
         // WHEN
         // ...........................................................
-        clickButtonTracking_Enable_Later();
-        uiWaitClickButtonCancel(null);
+        clickButtonTracking_Enable();
+        clickDialogTrackingStart_StartLater();      // calls Info.updateUi()
+        clickDialogTrackingFix_forLater_Cancel();   // calls Info.updateUi()
         uiWaitAssertAppVisible();
 
 
@@ -762,11 +770,10 @@ public class TrackActivate_ButtonTracking_Test extends InstrTestBase_Functional 
         assertUiCalls(
                 AssertNotifications.builder()
                         .notifAskGps_ShownTimes(0)
-                        .notifAskTracking_ShownTimes(1)
-                        .notifAskReminders_ShownTimes(0)
+                        .notifAskTracking_ShownTimes(2)
+                        .notifAskReminders_ShownTimes(2)
                         // ...........................
-                        .notifAskGps_CancelledTimes(1)  // EventReport calls info too
-                        // .notifSwitchToGps_CancelledTimes(1)
+                        .notifAskGps_CancelledTimes(2)  // EventReport calls info too
                         .notifAskTracking_CancelledTimes(0)
                         .notifAskReminders_CancelledTimes(0)
                         .build(),
@@ -841,7 +848,8 @@ public class TrackActivate_ButtonTracking_Test extends InstrTestBase_Functional 
 
         // WHEN
         // ...........................................................
-        clickButtonTracking_FixOrDisable_Cancel();
+        clickButtonTracking_FixOrDisable();
+        clickDialogTrackingStop_Cancel();
         clickGoogleGpsOn_Cancel();
         uiWaitAssertAppVisible();
 
@@ -850,12 +858,12 @@ public class TrackActivate_ButtonTracking_Test extends InstrTestBase_Functional 
         // ...........................................................
         assertUiCalls(
                 AssertNotifications.builder()
-                        .notifAskGps_ShownTimes(1)
+                        .notifAskGps_ShownTimes(2)
                         .notifAskTracking_ShownTimes(0)
-                        .notifAskReminders_ShownTimes(0)
+                        .notifAskReminders_ShownTimes(2)
                         // ...........................
                         .notifAskGps_CancelledTimes(0)
-                        .notifAskTracking_CancelledTimes(1)
+                        .notifAskTracking_CancelledTimes(2)
                         .notifAskReminders_CancelledTimes(0)
                         .build(),
                 AssertDialogs.builder()
@@ -923,9 +931,10 @@ public class TrackActivate_ButtonTracking_Test extends InstrTestBase_Functional 
 
         // WHEN
         // ...........................................................
-        clickButtonTracking_FixOrDisable_Cancel();
-        clickGoogleGpsOn_TurnGpsOn();
-        uiWaitAssertAppVisible();
+        clickButtonTracking_FixOrDisable();
+        clickDialogTrackingStop_Cancel();
+        clickGoogleGpsOn_TurnGpsOn();       // calls Info.updateUi()
+        uiWaitAssertAppVisible();           // calls Info.updateUi()
 
 
         // THEN
@@ -936,9 +945,9 @@ public class TrackActivate_ButtonTracking_Test extends InstrTestBase_Functional 
                         .notifAskTracking_ShownTimes(0)
                         .notifAskReminders_ShownTimes(0)
                         // ...........................
-                        .notifAskGps_CancelledTimes(1)
-                        .notifAskTracking_CancelledTimes(1)
-                        .notifAskReminders_CancelledTimes(0)
+                        .notifAskGps_CancelledTimes(2)
+                        .notifAskTracking_CancelledTimes(2)
+                        .notifAskReminders_CancelledTimes(2)
                         .build(),
                 AssertDialogs.builder()
                         .googleGpsOn_fromNotification_or_ServerCommand_ShownTimes(0)
@@ -1006,9 +1015,10 @@ public class TrackActivate_ButtonTracking_Test extends InstrTestBase_Functional 
 
         // WHEN
         // ...........................................................
-        clickButtonTracking_FixOrDisable_StopNow();
-        clickGoogleGpsOn_Cancel();
-        uiWaitClickButtonCancel(null);
+        clickButtonTracking_FixOrDisable();
+        clickDialogTrackingStop_StopNow();
+        clickGoogleGpsOn_Cancel();                  // calls Info.updateUi()
+        clickDialogTrackingFix_forLater_Cancel();   // calls Info.updateUi()
         uiWaitAssertAppVisible();
 
 
@@ -1016,9 +1026,9 @@ public class TrackActivate_ButtonTracking_Test extends InstrTestBase_Functional 
         // ...........................................................
         assertUiCalls(
                 AssertNotifications.builder()
-                        .notifAskGps_ShownTimes(1)
-                        .notifAskTracking_ShownTimes(1)
-                        .notifAskReminders_ShownTimes(0)
+                        .notifAskGps_ShownTimes(2)
+                        .notifAskTracking_ShownTimes(2)
+                        .notifAskReminders_ShownTimes(2)
                         // ...........................
                         .notifAskGps_CancelledTimes(0)
                         .notifAskTracking_CancelledTimes(0)
@@ -1090,9 +1100,10 @@ public class TrackActivate_ButtonTracking_Test extends InstrTestBase_Functional 
 
         // WHEN
         // ...........................................................
-        clickButtonTracking_FixOrDisable_StopNow();
-        clickGoogleGpsOn_TurnGpsOn();
-        uiWaitAssertAppVisible();
+        clickButtonTracking_FixOrDisable();
+        clickDialogTrackingStop_StopNow();
+        clickGoogleGpsOn_TurnGpsOn();           // calls Info.updateUi()
+        uiWaitAssertAppVisible();               // calls Info.updateUi()
 
 
         // THEN
@@ -1100,12 +1111,12 @@ public class TrackActivate_ButtonTracking_Test extends InstrTestBase_Functional 
         assertUiCalls(
                 AssertNotifications.builder()
                         .notifAskGps_ShownTimes(0)
-                        .notifAskTracking_ShownTimes(1)
+                        .notifAskTracking_ShownTimes(2)
                         .notifAskReminders_ShownTimes(0)
                         // ...........................
-                        .notifAskGps_CancelledTimes(1)
+                        .notifAskGps_CancelledTimes(2)
                         .notifAskTracking_CancelledTimes(0)
-                        .notifAskReminders_CancelledTimes(0)
+                        .notifAskReminders_CancelledTimes(2)
                         .build(),
                 AssertDialogs.builder()
                         .googleGpsOn_fromNotification_or_ServerCommand_ShownTimes(0)
@@ -1172,9 +1183,10 @@ public class TrackActivate_ButtonTracking_Test extends InstrTestBase_Functional 
 
         // WHEN
         // ...........................................................
-        clickButtonTracking_FixOrDisable_Cancel();
-        clickGoogleGpsOn_Cancel();
-        uiWaitClickButtonCancel(null);
+        clickButtonTracking_FixOrDisable();
+        clickDialogTrackingStop_Cancel();
+        clickGoogleGpsOn_Cancel();               // calls Info.updateUi()
+        clickDialogTrackingFix_forNow_Cancel();  // calls Info.updateUi()
         uiWaitAssertAppVisible();
 
 
@@ -1182,12 +1194,12 @@ public class TrackActivate_ButtonTracking_Test extends InstrTestBase_Functional 
         // ...........................................................
         assertUiCalls(
                 AssertNotifications.builder()
-                        .notifAskGps_ShownTimes(1)
+                        .notifAskGps_ShownTimes(2)
                         .notifAskTracking_ShownTimes(0)
-                        .notifAskReminders_ShownTimes(0)
+                        .notifAskReminders_ShownTimes(2)
                         // ...........................
                         .notifAskGps_CancelledTimes(0)
-                        .notifAskTracking_CancelledTimes(1)
+                        .notifAskTracking_CancelledTimes(2)
                         .notifAskReminders_CancelledTimes(0)
                         .build(),
                 AssertDialogs.builder()
@@ -1255,9 +1267,10 @@ public class TrackActivate_ButtonTracking_Test extends InstrTestBase_Functional 
 
         // WHEN
         // ...........................................................
-        clickButtonTracking_FixOrDisable_Cancel();
-        clickGoogleGpsOn_TurnGpsOn();
-        uiWaitClickButtonCancel(null);
+        clickButtonTracking_FixOrDisable();
+        clickDialogTrackingStop_Cancel();
+        clickGoogleGpsOn_TurnGpsOn();           // calls Info.updateUi()
+        clickDialogTrackingFix_forNow_Cancel(); // calls Info.updateUi()
         uiWaitAssertAppVisible();
 
 
@@ -1267,10 +1280,10 @@ public class TrackActivate_ButtonTracking_Test extends InstrTestBase_Functional 
                 AssertNotifications.builder()
                         .notifAskGps_ShownTimes(0)
                         .notifAskTracking_ShownTimes(0)
-                        .notifAskReminders_ShownTimes(0)
+                        .notifAskReminders_ShownTimes(2)
                         // ...........................
-                        .notifAskGps_CancelledTimes(1)
-                        .notifAskTracking_CancelledTimes(1)
+                        .notifAskGps_CancelledTimes(2)
+                        .notifAskTracking_CancelledTimes(2)
                         .notifAskReminders_CancelledTimes(0)
                         .build(),
                 AssertDialogs.builder()
@@ -1339,9 +1352,10 @@ public class TrackActivate_ButtonTracking_Test extends InstrTestBase_Functional 
 
         // WHEN
         // ...........................................................
-        clickButtonTracking_FixOrDisable_StopNow();
-        clickGoogleGpsOn_Cancel();
-        uiWaitClickButtonCancel(null);
+        clickButtonTracking_FixOrDisable();
+        clickDialogTrackingStop_StopNow();
+        clickGoogleGpsOn_Cancel();                  // calls Info.updateUi()
+        clickDialogTrackingFix_forLater_Cancel();   // calls Info.updateUi()
         uiWaitAssertAppVisible();
 
 
@@ -1349,9 +1363,9 @@ public class TrackActivate_ButtonTracking_Test extends InstrTestBase_Functional 
         // ...........................................................
         assertUiCalls(
                 AssertNotifications.builder()
-                        .notifAskGps_ShownTimes(1)
-                        .notifAskTracking_ShownTimes(1)
-                        .notifAskReminders_ShownTimes(0)
+                        .notifAskGps_ShownTimes(2)
+                        .notifAskTracking_ShownTimes(2)
+                        .notifAskReminders_ShownTimes(2)
                         // ...........................
                         .notifAskGps_CancelledTimes(0)
                         .notifAskTracking_CancelledTimes(0)
@@ -1423,9 +1437,10 @@ public class TrackActivate_ButtonTracking_Test extends InstrTestBase_Functional 
 
         // WHEN
         // ...........................................................
-        clickButtonTracking_FixOrDisable_StopNow();
-        clickGoogleGpsOn_TurnGpsOn();
-        uiWaitClickButtonCancel(null);
+        clickButtonTracking_FixOrDisable();
+        clickDialogTrackingStop_StopNow();
+        clickGoogleGpsOn_TurnGpsOn();               // calls Info.updateUi()
+        clickDialogTrackingFix_forLater_Cancel();   // calls Info.updateUi()
         uiWaitAssertAppVisible();
 
 
@@ -1434,10 +1449,10 @@ public class TrackActivate_ButtonTracking_Test extends InstrTestBase_Functional 
         assertUiCalls(
                 AssertNotifications.builder()
                         .notifAskGps_ShownTimes(0)
-                        .notifAskTracking_ShownTimes(1)
-                        .notifAskReminders_ShownTimes(0)
+                        .notifAskTracking_ShownTimes(2)
+                        .notifAskReminders_ShownTimes(2)
                         // ...........................
-                        .notifAskGps_CancelledTimes(1)
+                        .notifAskGps_CancelledTimes(2)
                         .notifAskTracking_CancelledTimes(0)
                         .notifAskReminders_CancelledTimes(0)
                         .build(),
@@ -1507,7 +1522,8 @@ public class TrackActivate_ButtonTracking_Test extends InstrTestBase_Functional 
 
         // WHEN
         // ...........................................................
-        clickButtonTracking_Enable_Cancel();
+        clickButtonTracking_Enable();
+        clickDialogTrackingStart_Cancel();
         uiWaitAssertAppVisible();
 
 
@@ -1589,21 +1605,22 @@ public class TrackActivate_ButtonTracking_Test extends InstrTestBase_Functional 
 
         // WHEN
         // ...........................................................
-        clickButtonTracking_Enable_Now();
-        clickGoogleGpsOn_Cancel();
-        uiWaitAssertAppVisible();
+        clickButtonTracking_Enable();
+        clickDialogTrackingStart_StartNow();
+        clickGoogleGpsOn_Cancel();      // calls Info.updateUi()
+        uiWaitAssertAppVisible();       // calls Info.updateUi()
 
 
         // THEN
         // ...........................................................
         assertUiCalls(
                 AssertNotifications.builder()
-                        .notifAskGps_ShownTimes(1)
+                        .notifAskGps_ShownTimes(2)
                         .notifAskTracking_ShownTimes(0)
-                        .notifAskReminders_ShownTimes(0)
+                        .notifAskReminders_ShownTimes(2)
                         // ...........................
                         .notifAskGps_CancelledTimes(0)
-                        .notifAskTracking_CancelledTimes(1)
+                        .notifAskTracking_CancelledTimes(2)
                         .notifAskReminders_CancelledTimes(0)
                         .build(),
                 AssertDialogs.builder()
@@ -1672,9 +1689,10 @@ public class TrackActivate_ButtonTracking_Test extends InstrTestBase_Functional 
 
         // WHEN
         // ...........................................................
-        clickButtonTracking_Enable_Now();
-        clickGoogleGpsOn_TurnGpsOn();
-        uiWaitAssertAppVisible();
+        clickButtonTracking_Enable();
+        clickDialogTrackingStart_StartNow();
+        clickGoogleGpsOn_TurnGpsOn();       // calls Info.updateUi()
+        uiWaitAssertAppVisible();           // calls Info.updateUi()
 
 
         // THEN
@@ -1685,9 +1703,9 @@ public class TrackActivate_ButtonTracking_Test extends InstrTestBase_Functional 
                         .notifAskTracking_ShownTimes(0)
                         .notifAskReminders_ShownTimes(0)
                         // ...........................
-                        .notifAskGps_CancelledTimes(1)
-                        .notifAskTracking_CancelledTimes(1)
-                        .notifAskReminders_CancelledTimes(0)
+                        .notifAskGps_CancelledTimes(2)
+                        .notifAskTracking_CancelledTimes(2)
+                        .notifAskReminders_CancelledTimes(2)
                         .build(),
                 AssertDialogs.builder()
                         .googleGpsOn_fromNotification_or_ServerCommand_ShownTimes(0)
@@ -1755,9 +1773,10 @@ public class TrackActivate_ButtonTracking_Test extends InstrTestBase_Functional 
 
         // WHEN
         // ...........................................................
-        clickButtonTracking_Enable_Later();
-        clickGoogleGpsOn_Cancel();
-        uiWaitClickButtonCancel(null);
+        clickButtonTracking_Enable();
+        clickDialogTrackingStart_StartLater();
+        clickGoogleGpsOn_Cancel();                  // calls Info.updateUi()
+        clickDialogTrackingFix_forLater_Cancel();   // calls Info.updateUi()
         uiWaitAssertAppVisible();
 
 
@@ -1765,9 +1784,9 @@ public class TrackActivate_ButtonTracking_Test extends InstrTestBase_Functional 
         // ...........................................................
         assertUiCalls(
                 AssertNotifications.builder()
-                        .notifAskGps_ShownTimes(1)
-                        .notifAskTracking_ShownTimes(1)
-                        .notifAskReminders_ShownTimes(0)
+                        .notifAskGps_ShownTimes(2)
+                        .notifAskTracking_ShownTimes(2)
+                        .notifAskReminders_ShownTimes(2)
                         // ...........................
                         .notifAskGps_CancelledTimes(0)
                         .notifAskTracking_CancelledTimes(0)
@@ -1839,9 +1858,10 @@ public class TrackActivate_ButtonTracking_Test extends InstrTestBase_Functional 
 
         // WHEN
         // ...........................................................
-        clickButtonTracking_Enable_Later();
-        clickGoogleGpsOn_TurnGpsOn();
-        uiWaitAssertAppVisible();
+        clickButtonTracking_Enable();
+        clickDialogTrackingStart_StartLater();
+        clickGoogleGpsOn_TurnGpsOn();               // calls Info.updateUi()
+        uiWaitAssertAppVisible();                   // calls Info.updateUi()
 
 
         // THEN
@@ -1849,10 +1869,10 @@ public class TrackActivate_ButtonTracking_Test extends InstrTestBase_Functional 
         assertUiCalls(
                 AssertNotifications.builder()
                         .notifAskGps_ShownTimes(0)
-                        .notifAskTracking_ShownTimes(1)
-                        .notifAskReminders_ShownTimes(0)
+                        .notifAskTracking_ShownTimes(2)
+                        .notifAskReminders_ShownTimes(2)
                         // ...........................
-                        .notifAskGps_CancelledTimes(1)
+                        .notifAskGps_CancelledTimes(2)
                         .notifAskTracking_CancelledTimes(0)
                         .notifAskReminders_CancelledTimes(0)
                         .build(),
@@ -1922,7 +1942,8 @@ public class TrackActivate_ButtonTracking_Test extends InstrTestBase_Functional 
 
         // WHEN
         // ...........................................................
-        clickButtonTracking_Enable_Cancel();
+        clickButtonTracking_Enable();
+        clickDialogTrackingStart_Cancel();
         uiWaitAssertAppVisible();
 
 
@@ -2004,9 +2025,10 @@ public class TrackActivate_ButtonTracking_Test extends InstrTestBase_Functional 
 
         // WHEN
         // ...........................................................
-        clickButtonTracking_Enable_Now();
-        clickGoogleGpsOn_Cancel();
-        uiWaitClickButtonCancel(null);
+        clickButtonTracking_Enable();
+        clickDialogTrackingStart_StartNow();
+        clickGoogleGpsOn_Cancel();                  // calls Info.updateUi()
+        clickDialogTrackingFix_forNow_Cancel();     // calls Info.updateUi()
         uiWaitAssertAppVisible();
 
 
@@ -2014,12 +2036,12 @@ public class TrackActivate_ButtonTracking_Test extends InstrTestBase_Functional 
         // ...........................................................
         assertUiCalls(
                 AssertNotifications.builder()
-                        .notifAskGps_ShownTimes(1)
+                        .notifAskGps_ShownTimes(2)
                         .notifAskTracking_ShownTimes(0)
-                        .notifAskReminders_ShownTimes(0)
+                        .notifAskReminders_ShownTimes(2)
                         // ...........................
                         .notifAskGps_CancelledTimes(0)
-                        .notifAskTracking_CancelledTimes(1)
+                        .notifAskTracking_CancelledTimes(2)
                         .notifAskReminders_CancelledTimes(0)
                         .build(),
                 AssertDialogs.builder()
@@ -2088,9 +2110,10 @@ public class TrackActivate_ButtonTracking_Test extends InstrTestBase_Functional 
 
         // WHEN
         // ...........................................................
-        clickButtonTracking_Enable_Now();
-        clickGoogleGpsOn_TurnGpsOn();
-        uiWaitClickButtonCancel(null);
+        clickButtonTracking_Enable();
+        clickDialogTrackingStart_StartNow();
+        clickGoogleGpsOn_TurnGpsOn();               // calls Info.updateUi()
+        clickDialogTrackingFix_forNow_Cancel();     // calls Info.updateUi()
         uiWaitAssertAppVisible();
 
 
@@ -2100,10 +2123,10 @@ public class TrackActivate_ButtonTracking_Test extends InstrTestBase_Functional 
                 AssertNotifications.builder()
                         .notifAskGps_ShownTimes(0)
                         .notifAskTracking_ShownTimes(0)
-                        .notifAskReminders_ShownTimes(0)
+                        .notifAskReminders_ShownTimes(2)
                         // ...........................
-                        .notifAskGps_CancelledTimes(1)
-                        .notifAskTracking_CancelledTimes(1)
+                        .notifAskGps_CancelledTimes(2)
+                        .notifAskTracking_CancelledTimes(2)
                         .notifAskReminders_CancelledTimes(0)
                         .build(),
                 AssertDialogs.builder()
@@ -2172,9 +2195,10 @@ public class TrackActivate_ButtonTracking_Test extends InstrTestBase_Functional 
 
         // WHEN
         // ...........................................................
-        clickButtonTracking_Enable_Later();
+        clickButtonTracking_Enable();
+        clickDialogTrackingStart_StartLater();
         clickGoogleGpsOn_Cancel();
-        uiWaitClickButtonCancel(null);
+        clickDialogTrackingFix_forLater_Cancel();
         uiWaitAssertAppVisible();
 
 
@@ -2182,9 +2206,9 @@ public class TrackActivate_ButtonTracking_Test extends InstrTestBase_Functional 
         // ...........................................................
         assertUiCalls(
                 AssertNotifications.builder()
-                        .notifAskGps_ShownTimes(1)
-                        .notifAskTracking_ShownTimes(1)
-                        .notifAskReminders_ShownTimes(0)
+                        .notifAskGps_ShownTimes(2)
+                        .notifAskTracking_ShownTimes(2)
+                        .notifAskReminders_ShownTimes(2)
                         // ...........................
                         .notifAskGps_CancelledTimes(0)
                         .notifAskTracking_CancelledTimes(0)
@@ -2256,9 +2280,10 @@ public class TrackActivate_ButtonTracking_Test extends InstrTestBase_Functional 
 
         // WHEN
         // ...........................................................
-        clickButtonTracking_Enable_Later();
-        clickGoogleGpsOn_TurnGpsOn();
-        uiWaitClickButtonCancel(null);
+        clickButtonTracking_Enable();
+        clickDialogTrackingStart_StartLater();
+        clickGoogleGpsOn_TurnGpsOn();               // calls Info.updateUi()
+        clickDialogTrackingFix_forLater_Cancel();   // calls Info.updateUi()
         uiWaitAssertAppVisible();
 
 
@@ -2267,10 +2292,10 @@ public class TrackActivate_ButtonTracking_Test extends InstrTestBase_Functional 
         assertUiCalls(
                 AssertNotifications.builder()
                         .notifAskGps_ShownTimes(0)
-                        .notifAskTracking_ShownTimes(1)
-                        .notifAskReminders_ShownTimes(0)
+                        .notifAskTracking_ShownTimes(2)
+                        .notifAskReminders_ShownTimes(2)
                         // ...........................
-                        .notifAskGps_CancelledTimes(1)
+                        .notifAskGps_CancelledTimes(2)
                         .notifAskTracking_CancelledTimes(0)
                         .notifAskReminders_CancelledTimes(0)
                         .build(),
@@ -2322,44 +2347,83 @@ public class TrackActivate_ButtonTracking_Test extends InstrTestBase_Functional 
     }
 
     // =============================================================================================
-    private void clickButtonTracking_Enable_Now() {
+    private void clickDialogTrackingStop_StopNow() {
+        setDialogStartTracking_delayedTime(1, 2, 3);
+        uiWaitClick_textIdContains(R.string.dialog_tracking_stop_button_stop);
+    }
+
+    private void clickButtonTracking_Enable() {
         uiWaitClick_textIdContains(R.string.button_main_tracking_enable);
+    }
+
+    private void clickButtonTracking_Disable() {
+        uiWaitClick_textIdContains(R.string.button_main_tracking_disable);
+    }
+
+    private void clickDialogTrackingStart_StartNow() {
         uiWaitClick_textIdContains(R.string.dialog_tracking_start_button_start_now);
     }
 
-    private void clickButtonTracking_Enable_Later() {
-        uiWaitClick_textIdContains(R.string.button_main_tracking_enable);
+    private void clickDialogTrackingStart_StartLater() {
         setDialogStartTracking_delayedTime(1, 2, 3);
         uiWaitClick_textIdContains(R.string.dialog_tracking_start_button_start_delayed);
     }
 
-    private void clickButtonTracking_Enable_Cancel() {
-        uiWaitClick_textIdContains(R.string.button_main_tracking_enable);
+    private void clickDialogTrackingStart_Cancel() {
         uiWaitClick_textIdContains(R.string.dialog_button_cancel);
     }
 
-    private void clickButtonTracking_Disable_Now() {
-        uiWaitClick_textIdContains(R.string.button_main_tracking_disable);
-        setDialogStartTracking_delayedTime(1, 2, 3);
-        uiWaitClick_textIdContains(R.string.dialog_tracking_stop_button_stop);
-    }
-
-    private void clickButtonTracking_Disable_Cancel() {
-        uiWaitClick_textIdContains(R.string.button_main_tracking_disable);
+    private void clickDialogTrackingStop_Cancel() {
         setDialogStartTracking_delayedTime(1, 2, 3);
         uiWaitClick_textIdContains(R.string.dialog_tracking_stop_button_dont_stop);
     }
 
-    private void clickButtonTracking_FixOrDisable_StopNow() {
+    private void clickButtonTracking_FixOrDisable() {
         uiWaitClick_textIdContains(R.string.button_main_tracking_disable_or_fix);
-        setDialogStartTracking_delayedTime(1, 2, 3);
-        uiWaitClick_textIdContains(R.string.dialog_tracking_stop_button_stop);
     }
 
-    private void clickButtonTracking_FixOrDisable_Cancel() {
-        uiWaitClick_textIdContains(R.string.button_main_tracking_disable_or_fix);
-        setDialogStartTracking_delayedTime(1, 2, 3);
-        uiWaitClick_textIdContains(R.string.dialog_tracking_stop_button_dont_stop);
+    private void clickDialogTrackingFix_forNow_Cancel() {
+        uiWaitClickButtonCancel(R.string.dialog_enable_tracking_startNow_butHasOtherProblems);
     }
+
+    private void clickDialogTrackingFix_forLater_Cancel() {
+        uiWaitClickButtonCancel(R.string.dialog_enable_tracking_enableLater);
+    }
+
+    // ...........................
+//    private void clickButtonTracking_Enable_Later() {
+//        clickButtonTracking_Enable();
+//        clickDialogTrackingStart_StartLater();
+//    }
+//
+//    private void clickButtonTracking_Enable_Now() {
+//        clickButtonTracking_Enable();
+//        clickDialogTrackingStart_StartNow();
+//    }
+//
+//    private void clickButtonTracking_Enable_Cancel() {
+//        clickButtonTracking_Enable();
+//        clickDialogTrackingStart_Cancel();
+//    }
+//
+//    private void clickButtonTracking_Disable_Now() {
+//        clickButtonTracking_Disable();
+//        clickDialogTrackingStop_StopNow();
+//    }
+//
+//    private void clickButtonTracking_Disable_Cancel() {
+//        clickButtonTracking_Disable();
+//        clickDialogTrackingStop_Cancel();
+//    }
+//
+//    private void clickButtonTracking_FixOrDisable_StopNow() {
+//        clickButtonTracking_FixOrDisable();
+//        clickDialogTrackingStop_StopNow();
+//    }
+//
+//    private void clickButtonTracking_FixOrDisable_Cancel() {
+//        clickButtonTracking_FixOrDisable();
+//        clickDialogTrackingStop_Cancel();
+//    }
 
 }

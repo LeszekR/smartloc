@@ -157,7 +157,7 @@ public class InstrTestBase_Functional extends InstrTestBase {
         // Show the new state in UI
         mainThread(() -> {
                     infoSpy.updateUiAllNoDialog(appStateSpy.checkAllRequirements());
-                    infoSpy.remindersNotifShowCancel(appStateSpy.checkForReminders() != null);
+                    infoSpy.notificationRemindersShowCancel(appStateSpy.checkForReminders() != null);
 
                     doNothing().when(dialogsSpy).askReminders();
                     doNothing().when(dialogsSpy).repeatReminders();

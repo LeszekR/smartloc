@@ -188,7 +188,7 @@ public class Info {
         // TODO 1: TEST when app is visible
         //  - server-button is updated
         //  - server-status dialog is shown
-        serverButtonUpdate(problems);
+        buttonServerUpdate(problems);
 
         // If app is visible - immediately show the user the server status
         if (appState.isAppVisible()) {
@@ -251,7 +251,7 @@ public class Info {
     private void checkCancelRemindersNotif() {
         if (appState.checkForReminders() == null) {
             dialogs.dropDialog(Reminders.makeBrotherRemindersName());
-            remindersNotifShowCancel(false);
+            notificationRemindersShowCancel(false);
         }
     }
 
@@ -345,29 +345,6 @@ public class Info {
         updateUiAll(0, 0, allProblems, DIALOG_NEVER);
     }
 
-    public void updateUiAll(int messageFixProblemsId,
-                            @Nullable Integer messageAllFixedId,
-                            @NotNull RequirementsProblems allProblems,
-                            @NotNull EShowAskTracking eShowProblems) {
-
-        // If there are locatingProblems we do not show dialog fixLocating here because
-        // - either the app is not visible
-        // - or remindersDialog will show the locatingProblems just now if locating problem list has
-        // just changed (Reminders will not show if the locatingProblems have not changed and it is
-        // still not time to repeat remindersDialog dialog after it was last shown)
-        trackingAskUpdateStatus(
-                messageFixProblemsId,
-                messageAllFixedId,
-                allProblems.locatingProblems,
-                eShowProblems);
-
-        serverButtonUpdate(allProblems.serverProblems);
-
-        // Reminders notification is shown/cancelled independently of reminders dialog. It is shown
-        // always when even one reminder problem is found and cancelled when none is.
-        remindersNotifShowCancel(!util.isArrayEmpty(allProblems.reminderProblems));
-    }
-
     /**
      * Updates tracking status for the user:
      * <ul>
@@ -377,44 +354,90 @@ public class Info {
      *     <tt>eShowAskTracking</tt>) shows dialog that asks the user to fix the problems</li>
      * </ul>
      *
-     * @param problems         {@link EProblem}s preventing locating
+     * @param allProblems       all currently persisting {@link EProblem}s for reminders
      * @param eShowAskTracking controls when to show the ask-fix-problems dialog
-     *                         <br><br>
+     * <br><br>
      */
-    public synchronized void trackingAskUpdateStatus(int messageFixProblemsId,
-                                                     @Nullable Integer messageAllFixedId,
-                                                     @Nullable ProblemArr problems,
-                                                     @NotNull EShowAskTracking eShowAskTracking) {
+    public void updateUiAll(int messageFixProblemsId,
+                            @Nullable Integer messageAllFixedId,
+                            @NotNull RequirementsProblems allProblems,
+                            @NotNull EShowAskTracking eShowAskTracking) {
 
-        // TRACKING notification
-        // ...........................................................
-        if (appState.isTrackingOn())
-            notifications.cancelAskTracking();
-        else
-            notifications.showAskTracking();
+        notificationTrackingShowCancel(appState.isTrackingOn());
 
+        notificationGpsShowCancel(appState.isGpsOn());
 
-        // GPS notification
-        // ...........................................................
-        if (appState.isGpsOn())
-            notifications.cancelAskGps();
-        else
-            notifications.showAskGps();
+        // Reminders notification is shown/cancelled independently of reminders dialog. It is shown
+        // always when even one reminder problem is found and cancelled when none is.
+        notificationRemindersShowCancel(!util.isArrayEmpty(allProblems.reminderProblems));
 
+        buttonTrackingUpdate(allProblems.locatingProblems);
 
+        buttonServerUpdate(allProblems.serverProblems);
+
+        // If there are locatingProblems we do not show dialog fixLocating here because
+        // - either the app is not visible
+        // - or remindersDialog will show the locatingProblems just now if locating problem list has
+        // just changed (Reminders will not show if the locatingProblems have not changed and it is
+        // still not time to repeat remindersDialog dialog after it was last shown)
         // BUTTON TRACKING AND DIALOGS
         // ...........................................................
         if (appState.isAppVisible()) {
-            trackingButtonUpdate(problems);
-
-            if (shouldShowAskEnableLocating(problems, eShowAskTracking)) {
+            if (shouldShowAskEnableLocating(allProblems.locatingProblems, eShowAskTracking)) {
                 if (shouldShowLocTrackerStart(eShowAskTracking))
                     dialogs.dlgLocTrackerStart();
-                else if (shouldShowAskFixLocating(eShowAskTracking, problems))
+                else if (shouldShowAskFixLocating(eShowAskTracking, allProblems.locatingProblems))
                     dialogs.askFixLocating(true, messageFixProblemsId, messageAllFixedId);
             }
         }
+//        trackingAskUpdateStatus(
+//                messageFixProblemsId,
+//                messageAllFixedId,
+//                allProblems.locatingProblems,
+//                eShowProblems);
     }
+
+//    /**
+//     * Updates tracking status for the user:
+//     * <ul>
+//     *     <li>shows/dismisses notification</li>
+//     *     <li>sets tracking-button color</li>
+//     *     <li>in some cases (depending on relation between <tt>problems</tt> and
+//     *     <tt>eShowAskTracking</tt>) shows dialog that asks the user to fix the problems</li>
+//     * </ul>
+//     *
+//     * @param problems         {@link EProblem}s preventing locating
+//     * @param eShowAskTracking controls when to show the ask-fix-problems dialog
+//     *                         <br><br>
+//     */
+//    public synchronized void trackingAskUpdateStatus(int messageFixProblemsId,
+//                                                     @Nullable Integer messageAllFixedId,
+//                                                     @Nullable ProblemArr problems,
+//                                                     @NotNull EShowAskTracking eShowAskTracking) {
+//
+////        // TRACKING notification
+////        // ...........................................................
+////        notificationTrackingShowCancel(appState.isTrackingOn());
+////
+////
+////        // GPS notification
+////        // ...........................................................
+////        notificationGpsShowCancel(appState.isGpsOn());
+////
+////        buttonTrackingUpdate(problems);
+////
+////
+////        // BUTTON TRACKING AND DIALOGS
+////        // ...........................................................
+////        if (appState.isAppVisible()) {
+////            if (shouldShowAskEnableLocating(problems, eShowAskTracking)) {
+////                if (shouldShowLocTrackerStart(eShowAskTracking))
+////                    dialogs.dlgLocTrackerStart();
+////                else if (shouldShowAskFixLocating(eShowAskTracking, problems))
+////                    dialogs.askFixLocating(true, messageFixProblemsId, messageAllFixedId);
+////            }
+////        }
+//    }
 
     private boolean shouldShowAskEnableLocating(@Nullable ProblemArr problems, @NotNull EShowAskTracking eShowAskTracking) {
         switch (eShowAskTracking) {
@@ -490,7 +513,7 @@ public class Info {
         dialogs.dlgLocTrackerStop();
     }
 
-    public void trackingButtonUpdate(@Nullable ProblemArr problems) {
+    public void buttonTrackingUpdate(@Nullable ProblemArr problems) {
         if (actvMainViewModel == null)
             return;
 
@@ -517,7 +540,7 @@ public class Info {
     //  - server status showing ok + server now is ok => shows dialog server ok
     //  - server status showing bad + server now is ok => updates server button to red + shows dialog server bad
     //  - server status showing bad + server now is bad => shows dialog server bad
-    public void serverButtonUpdate(@Nullable ProblemArr problems) {
+    public void buttonServerUpdate(@Nullable ProblemArr problems) {
         if (actvMainViewModel == null)
             return;
 
@@ -668,11 +691,25 @@ public class Info {
         reminders.showReminders(reminderProblems, false);
     }
 
-    public void remindersNotifShowCancel(boolean show) {
-        if (show)
+    public void notificationRemindersShowCancel(boolean hasReminderProblems) {
+        if (hasReminderProblems)
             notifications.showAskReminders();
         else
             notifications.cancelAskReminders();
+    }
+
+    private void notificationGpsShowCancel(boolean isGpsOn) {
+        if (isGpsOn)
+            notifications.cancelAskGps();
+        else
+            notifications.showAskGps();
+    }
+
+    private void notificationTrackingShowCancel(boolean isTrackingOn) {
+        if (isTrackingOn)
+            notifications.cancelAskTracking();
+        else
+            notifications.showAskTracking();
     }
 
     public void askDoExit() {
