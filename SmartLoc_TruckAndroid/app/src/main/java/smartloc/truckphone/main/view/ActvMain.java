@@ -36,6 +36,8 @@ public class ActvMain extends BaseActivity {
 
     private static final String TAG = "ActvMain";
 
+    public static boolean skipUpdateUi = false;
+
 
     @Override
     protected int getLayoutID() {
@@ -61,9 +63,15 @@ public class ActvMain extends BaseActivity {
         addDebugButton();
     }
 
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+    }
+
     private void observeViewModel() {
         ActvMainViewModel viewModel = new ViewModelProvider(this).get(ActvMainViewModel.class);
         info.setActvMainViewModel(viewModel);
+
         viewModel.getButtonTrackingLiveData().observe(
                 this,
                 dataButtonTracking -> setButtonTextAndColor(
@@ -105,7 +113,9 @@ public class ActvMain extends BaseActivity {
         // Those must be checked here since they depend on settings which can be changed by the user
         // or other (out of the app) - hence ViewModel.LiveData's may be holding stale data at the
         // moment
-        info.updateUiAllNoDialog(appState.checkAllRequirements());
+        if (!skipUpdateUi)
+            info.updateUiAllNoDialog(appState.checkAllRequirements());
+        skipUpdateUi = false;
     }
 
     // LANGUAGE BUTTONS ONCLICK

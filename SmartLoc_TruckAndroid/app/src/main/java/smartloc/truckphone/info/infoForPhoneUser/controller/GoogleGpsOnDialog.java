@@ -25,6 +25,7 @@ import smartloc.truckphone.globals.components.model.ProblemArr;
 import smartloc.truckphone.info.infoForPhoneUser.view.dialogs.Dialogs;
 import smartloc.truckphone.main.controller.main.AppState;
 import smartloc.truckphone.main.controller.requirements.RequirementsProblems;
+import smartloc.truckphone.main.view.ActvMain;
 import smartloc.truckphone.test_helpers.waiting_counters.WaitingLock;
 
 import static smartloc.truckphone.test_helpers.waiting_counters.EWaiter.GoogleGps_CLICKED;
@@ -99,10 +100,13 @@ public class GoogleGpsOnDialog {
 
         // TODO 0: test this:
         //  - with some dialog in dialogQueue the dialog is shown immediately after googleAskGpsOn dialog
-        //  - toggle GPS changes color of ActvMain toggle-tracking button
 //        task.addOnSuccessListener(e -> {
 //            int i = 0;
 //        });
+
+        // stop ActvMain updating UI because GoogleGpsDialog will call it in a moment asynchronously
+        // in onGpsRequestResult(...)
+        ActvMain.skipUpdateUi = true;
 
         appState.getCurrActivity().runOnUiThread(
                 () -> {
@@ -132,11 +136,12 @@ public class GoogleGpsOnDialog {
 
         final RequirementsProblems problems = appState.checkAllRequirements();
 
-        new Handler(Looper.getMainLooper()).post(() -> info.updateUiAll(
-                messageFixProblemsId,
-                messageAllFixedId,
-                problems,
-                eShowProblems)
+        new Handler(Looper.getMainLooper()).post(() ->
+                info.updateUiAll(
+                        messageFixProblemsId,
+                        messageAllFixedId,
+                        problems,
+                        eShowProblems)
         );
 
         if (appState.isLocatingAvailable(problems.locatingProblems))

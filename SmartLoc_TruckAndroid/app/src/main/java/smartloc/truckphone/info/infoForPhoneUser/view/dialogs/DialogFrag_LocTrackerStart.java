@@ -78,9 +78,10 @@ public class DialogFrag_LocTrackerStart extends DialogFragBaseLocTracker {
         // from AppState. If no problems are found the dialog will not show. We cannot determine
         // here whether it should show since dialogs are shown asynchronously, what means that
         // by the time the dialog prepares to show tracking problems may have changed.
-        info.askGpsAndProblemsFix(
+        info.updateUiAll(
                 R.string.dialog_enable_tracking_enableLater,
                 R.string.dialog_enable_tracking_later_fixed,
+                appState.checkAllRequirements(),
                 DIALOG_IF_HAS_PROBLEMS_EXCEPT_TRACKING_OFF);
     }
 

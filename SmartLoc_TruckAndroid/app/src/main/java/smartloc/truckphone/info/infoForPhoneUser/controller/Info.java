@@ -390,54 +390,7 @@ public class Info {
                     dialogs.askFixLocating(true, messageFixProblemsId, messageAllFixedId);
             }
         }
-//        trackingAskUpdateStatus(
-//                messageFixProblemsId,
-//                messageAllFixedId,
-//                allProblems.locatingProblems,
-//                eShowProblems);
     }
-
-//    /**
-//     * Updates tracking status for the user:
-//     * <ul>
-//     *     <li>shows/dismisses notification</li>
-//     *     <li>sets tracking-button color</li>
-//     *     <li>in some cases (depending on relation between <tt>problems</tt> and
-//     *     <tt>eShowAskTracking</tt>) shows dialog that asks the user to fix the problems</li>
-//     * </ul>
-//     *
-//     * @param problems         {@link EProblem}s preventing locating
-//     * @param eShowAskTracking controls when to show the ask-fix-problems dialog
-//     *                         <br><br>
-//     */
-//    public synchronized void trackingAskUpdateStatus(int messageFixProblemsId,
-//                                                     @Nullable Integer messageAllFixedId,
-//                                                     @Nullable ProblemArr problems,
-//                                                     @NotNull EShowAskTracking eShowAskTracking) {
-//
-////        // TRACKING notification
-////        // ...........................................................
-////        notificationTrackingShowCancel(appState.isTrackingOn());
-////
-////
-////        // GPS notification
-////        // ...........................................................
-////        notificationGpsShowCancel(appState.isGpsOn());
-////
-////        buttonTrackingUpdate(problems);
-////
-////
-////        // BUTTON TRACKING AND DIALOGS
-////        // ...........................................................
-////        if (appState.isAppVisible()) {
-////            if (shouldShowAskEnableLocating(problems, eShowAskTracking)) {
-////                if (shouldShowLocTrackerStart(eShowAskTracking))
-////                    dialogs.dlgLocTrackerStart();
-////                else if (shouldShowAskFixLocating(eShowAskTracking, problems))
-////                    dialogs.askFixLocating(true, messageFixProblemsId, messageAllFixedId);
-////            }
-////        }
-//    }
 
     private boolean shouldShowAskEnableLocating(@Nullable ProblemArr problems, @NotNull EShowAskTracking eShowAskTracking) {
         switch (eShowAskTracking) {
