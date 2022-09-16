@@ -63,11 +63,6 @@ public class ActvMain extends BaseActivity {
         addDebugButton();
     }
 
-    @Override
-    protected void onDestroy() {
-        super.onDestroy();
-    }
-
     private void observeViewModel() {
         ActvMainViewModel viewModel = new ViewModelProvider(this).get(ActvMainViewModel.class);
         info.setActvMainViewModel(viewModel);

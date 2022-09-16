@@ -101,7 +101,7 @@ public class InstrTestAppModule extends AppModule {
             @NotNull ReqsStorage reqsStorage,
             @NotNull LocActivator locActivator) {
 
-        return spy(new ExitDoor(config, appState, eventReport, locStorage, reqsStorage,locActivator));
+        return spy(new ExitDoor(config, appState, eventReport, locStorage, reqsStorage, locActivator));
     }
 
     @Override
@@ -331,7 +331,9 @@ public class InstrTestAppModule extends AppModule {
             @NotNull Sound sound,
             @NotNull Util util) {
 
-        return spy(new Info(appState, dialogs, googleGpsOnDialog, notifications, reminders, sound, util));
+        Info info = spy(new Info(appState, dialogs, googleGpsOnDialog, notifications, reminders, sound, util));
+        googleGpsOnDialog.setInfo(info);
+        return info;
     }
 
     @Override
