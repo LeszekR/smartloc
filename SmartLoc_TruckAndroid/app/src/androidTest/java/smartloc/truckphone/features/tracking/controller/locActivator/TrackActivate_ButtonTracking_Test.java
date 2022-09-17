@@ -20,7 +20,6 @@ public class TrackActivate_ButtonTracking_Test extends TrackActivateTestBase {
                         .locAvailableOtherwise(true)
                         .build()
         );
-        // orderUnderWay(true);
         startAppLoops(false, true);
 
 
@@ -54,7 +53,8 @@ public class TrackActivate_ButtonTracking_Test extends TrackActivateTestBase {
                         .dialog_AskFixLocatingDuringOrder_ShownTimes(0)
                         .dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes(0)
                         .dialog_AskFixLocatingForLater_ShownTimes(0)
-                        .reminders_ShownTimes(0)
+                        .askReminders_ShownTimes(0)
+                        .repeatReminders_ShownTimes(0)
                         .build()
         );
 
@@ -134,7 +134,8 @@ public class TrackActivate_ButtonTracking_Test extends TrackActivateTestBase {
                         .dialog_AskFixLocatingDuringOrder_ShownTimes(0)
                         .dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes(0)
                         .dialog_AskFixLocatingForLater_ShownTimes(0)
-                        .reminders_ShownTimes(0)
+                        .askReminders_ShownTimes(0)
+                        .repeatReminders_ShownTimes(0)
                         .build()
         );
 
@@ -215,7 +216,8 @@ public class TrackActivate_ButtonTracking_Test extends TrackActivateTestBase {
                         .dialog_AskFixLocatingDuringOrder_ShownTimes(0)
                         .dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes(0)
                         .dialog_AskFixLocatingForLater_ShownTimes(1)
-                        .reminders_ShownTimes(0)
+                        .askReminders_ShownTimes(0)
+                        .repeatReminders_ShownTimes(0)
                         .build()
         );
 
@@ -296,7 +298,8 @@ public class TrackActivate_ButtonTracking_Test extends TrackActivateTestBase {
                         .dialog_AskFixLocatingDuringOrder_ShownTimes(0)
                         .dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes(1)
                         .dialog_AskFixLocatingForLater_ShownTimes(0)
-                        .reminders_ShownTimes(0)
+                        .askReminders_ShownTimes(0)
+                        .repeatReminders_ShownTimes(0)
                         .build()
         );
 
@@ -376,7 +379,8 @@ public class TrackActivate_ButtonTracking_Test extends TrackActivateTestBase {
                         .dialog_AskFixLocatingDuringOrder_ShownTimes(0)
                         .dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes(0)
                         .dialog_AskFixLocatingForLater_ShownTimes(0)
-                        .reminders_ShownTimes(0)
+                        .askReminders_ShownTimes(0)
+                        .repeatReminders_ShownTimes(0)
                         .build()
         );
 
@@ -456,7 +460,8 @@ public class TrackActivate_ButtonTracking_Test extends TrackActivateTestBase {
                         .dialog_AskFixLocatingDuringOrder_ShownTimes(0)
                         .dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes(0)
                         .dialog_AskFixLocatingForLater_ShownTimes(0)
-                        .reminders_ShownTimes(0)
+                        .askReminders_ShownTimes(0)
+                        .repeatReminders_ShownTimes(0)
                         .build()
         );
 
@@ -536,7 +541,8 @@ public class TrackActivate_ButtonTracking_Test extends TrackActivateTestBase {
                         .dialog_AskFixLocatingDuringOrder_ShownTimes(0)
                         .dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes(0)
                         .dialog_AskFixLocatingForLater_ShownTimes(0)
-                        .reminders_ShownTimes(0)
+                        .askReminders_ShownTimes(0)
+                        .repeatReminders_ShownTimes(0)
                         .build()
         );
 
@@ -617,7 +623,8 @@ public class TrackActivate_ButtonTracking_Test extends TrackActivateTestBase {
                         .dialog_AskFixLocatingDuringOrder_ShownTimes(0)
                         .dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes(1)
                         .dialog_AskFixLocatingForLater_ShownTimes(0)
-                        .reminders_ShownTimes(0)
+                        .askReminders_ShownTimes(0)
+                        .repeatReminders_ShownTimes(0)
                         .build()
         );
 
@@ -664,7 +671,6 @@ public class TrackActivate_ButtonTracking_Test extends TrackActivateTestBase {
                         .locAvailableOtherwise(true)
                         .build()
         );
-        // orderUnderWay(true);
         startAppLoops(false, true);
 
 
@@ -698,7 +704,8 @@ public class TrackActivate_ButtonTracking_Test extends TrackActivateTestBase {
                         .dialog_AskFixLocatingDuringOrder_ShownTimes(0)
                         .dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes(0)
                         .dialog_AskFixLocatingForLater_ShownTimes(0)
-                        .reminders_ShownTimes(0)
+                        .askReminders_ShownTimes(0)
+                        .repeatReminders_ShownTimes(0)
                         .build()
         );
 
@@ -745,7 +752,6 @@ public class TrackActivate_ButtonTracking_Test extends TrackActivateTestBase {
                         .locAvailableOtherwise(false)
                         .build()
         );
-        // orderUnderWay(true);
         startAppLoops(false, false);
 
 
@@ -780,7 +786,8 @@ public class TrackActivate_ButtonTracking_Test extends TrackActivateTestBase {
                         .dialog_AskFixLocatingDuringOrder_ShownTimes(0)
                         .dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes(0)
                         .dialog_AskFixLocatingForLater_ShownTimes(1)
-                        .reminders_ShownTimes(0)
+                        .askReminders_ShownTimes(0)
+                        .repeatReminders_ShownTimes(0)
                         .build()
         );
 
@@ -869,7 +876,8 @@ public class TrackActivate_ButtonTracking_Test extends TrackActivateTestBase {
                         .dialog_AskFixLocatingDuringOrder_ShownTimes(0)
                         .dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes(0)
                         .dialog_AskFixLocatingForLater_ShownTimes(0)
-                        .reminders_ShownTimes(0)
+                        .askReminders_ShownTimes(0)
+                        .repeatReminders_ShownTimes(0)
                         .build()
         );
 
@@ -954,7 +962,8 @@ public class TrackActivate_ButtonTracking_Test extends TrackActivateTestBase {
                         .dialog_AskFixLocatingDuringOrder_ShownTimes(0)
                         .dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes(0)
                         .dialog_AskFixLocatingForLater_ShownTimes(1)
-                        .reminders_ShownTimes(0)
+                        .askReminders_ShownTimes(0)
+                        .repeatReminders_ShownTimes(0)
                         .build()
         );
 
@@ -1038,7 +1047,8 @@ public class TrackActivate_ButtonTracking_Test extends TrackActivateTestBase {
                         .dialog_AskFixLocatingDuringOrder_ShownTimes(0)
                         .dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes(1)
                         .dialog_AskFixLocatingForLater_ShownTimes(0)
-                        .reminders_ShownTimes(0)
+                        .askReminders_ShownTimes(0)
+                        .repeatReminders_ShownTimes(0)
                         .build()
         );
 
@@ -1123,7 +1133,8 @@ public class TrackActivate_ButtonTracking_Test extends TrackActivateTestBase {
                         .dialog_AskFixLocatingDuringOrder_ShownTimes(0)
                         .dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes(0)
                         .dialog_AskFixLocatingForLater_ShownTimes(1)
-                        .reminders_ShownTimes(0)
+                        .askReminders_ShownTimes(0)
+                        .repeatReminders_ShownTimes(0)
                         .build()
         );
 
@@ -1206,7 +1217,8 @@ public class TrackActivate_ButtonTracking_Test extends TrackActivateTestBase {
                         .dialog_AskFixLocatingDuringOrder_ShownTimes(0)
                         .dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes(0)
                         .dialog_AskFixLocatingForLater_ShownTimes(0)
-                        .reminders_ShownTimes(0)
+                        .askReminders_ShownTimes(0)
+                        .repeatReminders_ShownTimes(0)
                         .build()
         );
 
@@ -1290,7 +1302,8 @@ public class TrackActivate_ButtonTracking_Test extends TrackActivateTestBase {
                         .dialog_AskFixLocatingDuringOrder_ShownTimes(0)
                         .dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes(0)
                         .dialog_AskFixLocatingForLater_ShownTimes(0)
-                        .reminders_ShownTimes(0)
+                        .askReminders_ShownTimes(0)
+                        .repeatReminders_ShownTimes(0)
                         .build()
         );
 
@@ -1374,7 +1387,8 @@ public class TrackActivate_ButtonTracking_Test extends TrackActivateTestBase {
                         .dialog_AskFixLocatingDuringOrder_ShownTimes(0)
                         .dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes(0)
                         .dialog_AskFixLocatingForLater_ShownTimes(0)
-                        .reminders_ShownTimes(0)
+                        .askReminders_ShownTimes(0)
+                        .repeatReminders_ShownTimes(0)
                         .build()
         );
 
@@ -1424,7 +1438,6 @@ public class TrackActivate_ButtonTracking_Test extends TrackActivateTestBase {
                         .locAvailableOtherwise(true)
                         .build()
         );
-        // orderUnderWay(true);
         mainLoopSpy.doNothingExceptInTasks();
 
 
@@ -1459,7 +1472,8 @@ public class TrackActivate_ButtonTracking_Test extends TrackActivateTestBase {
                         .dialog_AskFixLocatingDuringOrder_ShownTimes(0)
                         .dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes(0)
                         .dialog_AskFixLocatingForLater_ShownTimes(1)
-                        .reminders_ShownTimes(0)
+                        .askReminders_ShownTimes(0)
+                        .repeatReminders_ShownTimes(0)
                         .build()
         );
 
@@ -1542,7 +1556,8 @@ public class TrackActivate_ButtonTracking_Test extends TrackActivateTestBase {
                         .dialog_AskFixLocatingDuringOrder_ShownTimes(0)
                         .dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes(0)
                         .dialog_AskFixLocatingForLater_ShownTimes(0)
-                        .reminders_ShownTimes(0)
+                        .askReminders_ShownTimes(0)
+                        .repeatReminders_ShownTimes(0)
                         .build()
         );
 
@@ -1627,7 +1642,8 @@ public class TrackActivate_ButtonTracking_Test extends TrackActivateTestBase {
                         .dialog_AskFixLocatingDuringOrder_ShownTimes(0)
                         .dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes(1)
                         .dialog_AskFixLocatingForLater_ShownTimes(0)
-                        .reminders_ShownTimes(0)
+                        .askReminders_ShownTimes(0)
+                        .repeatReminders_ShownTimes(0)
                         .build()
         );
 
@@ -1677,7 +1693,6 @@ public class TrackActivate_ButtonTracking_Test extends TrackActivateTestBase {
                         .locAvailableOtherwise(false)
                         .build()
         );
-        // orderUnderWay(true);
         mainLoopSpy.doNothingExceptInTasks();
 
 
@@ -1713,7 +1728,8 @@ public class TrackActivate_ButtonTracking_Test extends TrackActivateTestBase {
                         .dialog_AskFixLocatingDuringOrder_ShownTimes(0)
                         .dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes(0)
                         .dialog_AskFixLocatingForLater_ShownTimes(1)
-                        .reminders_ShownTimes(0)
+                        .askReminders_ShownTimes(0)
+                        .repeatReminders_ShownTimes(0)
                         .build()
         );
 

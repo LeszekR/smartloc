@@ -135,7 +135,8 @@ public class InstrTestBase_Functional extends InstrTestBase {
 
         // OTHER PROBLEMS OF LOCATING
         if (!withState.locAvailableOtherwise)
-            appStateSpy.makeProblem(EProblem.PERMISSION_LOC_OFF);
+            appStateSpy.makeProblem(EProblem.GOOGLE_OFF);
+//            appStateSpy.makeProblem(EProblem.PERMISSION_LOC_OFF);
 
         // APP VISIBILITY
         // I know, I know - I'm using AppState object here to prep AppState mock - but using
@@ -186,7 +187,8 @@ public class InstrTestBase_Functional extends InstrTestBase {
                     && trackProblems.containsAll(exceptProblems);
         }
         assertEquals(withState.locAvailableOtherwise, locatingPossibleStill);
-        assertEquals(!withState.locAvailableOtherwise, appStateSpy.hasProblem(EProblem.PERMISSION_LOC_OFF));
+        assertEquals(!withState.locAvailableOtherwise, appStateSpy.hasProblem(EProblem.GOOGLE_OFF));
+//        assertEquals(!withState.locAvailableOtherwise, appStateSpy.hasProblem(EProblem.PERMISSION_LOC_OFF));
         // .....................................................................
         assertEquals(withState.appVisible, appStateSpy.isAppVisible());
 
@@ -302,7 +304,8 @@ public class InstrTestBase_Functional extends InstrTestBase {
 
         verify(dialogsSpy, times(assertDialogs.locTrackerStart_ShownTimes)).dlgLocTrackerStart();
         verify(dialogsSpy, times(assertDialogs.locTrackerStop_ShownTimes)).dlgLocTrackerStop();
-        verify(dialogsSpy, times(assertDialogs.reminders_ShownTimes)).askReminders();
+        verify(dialogsSpy, times(assertDialogs.askReminders_ShownTimes)).askReminders();
+        verify(dialogsSpy, times(assertDialogs.repeatReminders_ShownTimes)).repeatReminders();
     }
 
 
@@ -341,7 +344,8 @@ public class InstrTestBase_Functional extends InstrTestBase {
         @Builder.Default final Integer dialog_AskFixLocatingDuringOrder_ShownTimes = null;
         @Builder.Default final Integer dialog_AskFixLocatingForLater_ShownTimes = null;
         @Builder.Default final Integer dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes = null;
-        @Builder.Default final Integer reminders_ShownTimes = null;
+        @Builder.Default final Integer askReminders_ShownTimes = null;
+        @Builder.Default final Integer repeatReminders_ShownTimes = null;
 
         public void verifyMe() {
             assert googleGpsOn_fromNotification_or_ServerCommand_ShownTimes != null;
@@ -355,7 +359,8 @@ public class InstrTestBase_Functional extends InstrTestBase {
             assert dialog_AskFixLocatingDuringOrder_ShownTimes != null;
             assert dialog_AskFixLocatingForLater_ShownTimes != null;
             assert dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes != null;
-            assert reminders_ShownTimes != null;
+            assert askReminders_ShownTimes != null;
+            assert repeatReminders_ShownTimes != null;
         }
     }
 

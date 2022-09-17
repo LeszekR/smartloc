@@ -87,7 +87,8 @@ public class TrackActivate_NotifAskGps_Test extends TrackActivateTestBase {
                         .dialog_AskFixLocatingDuringOrder_ShownTimes(0)
                         .dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes(0)
                         .dialog_AskFixLocatingForLater_ShownTimes(0)
-                        .reminders_ShownTimes(0)
+                        .askReminders_ShownTimes(0)
+                        .repeatReminders_ShownTimes(0)
                         .build()
         );
 
@@ -177,7 +178,8 @@ public class TrackActivate_NotifAskGps_Test extends TrackActivateTestBase {
                         .dialog_AskFixLocatingDuringOrder_ShownTimes(0)
                         .dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes(0)
                         .dialog_AskFixLocatingForLater_ShownTimes(0)
-                        .reminders_ShownTimes(0)
+                        .askReminders_ShownTimes(0)
+                        .repeatReminders_ShownTimes(0)
                         .build()
         );
 
@@ -234,7 +236,6 @@ public class TrackActivate_NotifAskGps_Test extends TrackActivateTestBase {
                         .build()
         );
         notificationsSpy.showAskGps();
-        // orderUnderWay(true);
         reset(notificationsSpy, locTrackerSpy);
 
 
@@ -267,7 +268,8 @@ public class TrackActivate_NotifAskGps_Test extends TrackActivateTestBase {
                         .dialog_AskFixLocatingDuringOrder_ShownTimes(0)
                         .dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes(0)
                         .dialog_AskFixLocatingForLater_ShownTimes(0)
-                        .reminders_ShownTimes(0)
+                        .askReminders_ShownTimes(0)
+                        .repeatReminders_ShownTimes(0)
                         .build()
         );
 
@@ -324,7 +326,6 @@ public class TrackActivate_NotifAskGps_Test extends TrackActivateTestBase {
                         .build()
         );
         notificationsSpy.showAskGps();
-        // orderUnderWay(true);
         reset(notificationsSpy, locTrackerSpy);
 
 
@@ -358,7 +359,8 @@ public class TrackActivate_NotifAskGps_Test extends TrackActivateTestBase {
                         .dialog_AskFixLocatingDuringOrder_ShownTimes(0)
                         .dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes(0)
                         .dialog_AskFixLocatingForLater_ShownTimes(0)
-                        .reminders_ShownTimes(0)
+                        .askReminders_ShownTimes(0)
+                        .repeatReminders_ShownTimes(0)
                         .build()
         );
 
@@ -444,7 +446,8 @@ public class TrackActivate_NotifAskGps_Test extends TrackActivateTestBase {
                         .dialog_AskFixLocatingDuringOrder_ShownTimes(0)
                         .dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes(0)
                         .dialog_AskFixLocatingForLater_ShownTimes(0)
-                        .reminders_ShownTimes(0)
+                        .askReminders_ShownTimes(0)
+                        .repeatReminders_ShownTimes(0)
                         .build()
         );
 
@@ -529,7 +532,8 @@ public class TrackActivate_NotifAskGps_Test extends TrackActivateTestBase {
                         .dialog_AskFixLocatingDuringOrder_ShownTimes(0)
                         .dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes(0)
                         .dialog_AskFixLocatingForLater_ShownTimes(0)
-                        .reminders_ShownTimes(0)
+                        .askReminders_ShownTimes(0)
+                        .repeatReminders_ShownTimes(0)
                         .build()
         );
 
@@ -619,7 +623,8 @@ public class TrackActivate_NotifAskGps_Test extends TrackActivateTestBase {
                         .dialog_AskFixLocatingDuringOrder_ShownTimes(0)
                         .dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes(0)
                         .dialog_AskFixLocatingForLater_ShownTimes(0)
-                        .reminders_ShownTimes(0)
+                        .askReminders_ShownTimes(0)
+                        .repeatReminders_ShownTimes(0)
                         .build()
         );
 
@@ -710,7 +715,8 @@ public class TrackActivate_NotifAskGps_Test extends TrackActivateTestBase {
                         .dialog_AskFixLocatingDuringOrder_ShownTimes(0)
                         .dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes(0)
                         .dialog_AskFixLocatingForLater_ShownTimes(0)
-                        .reminders_ShownTimes(0)
+                        .askReminders_ShownTimes(0)
+                        .repeatReminders_ShownTimes(0)
                         .build()
         );
 
@@ -767,7 +773,6 @@ public class TrackActivate_NotifAskGps_Test extends TrackActivateTestBase {
                         .locAvailableOtherwise(true)
                         .build()
         );
-        // orderUnderWay(true);
         notificationsSpy.showAskGps();
         notificationsSpy.showAskTracking();
         reset(notificationsSpy);
@@ -803,7 +808,8 @@ public class TrackActivate_NotifAskGps_Test extends TrackActivateTestBase {
                         .dialog_AskFixLocatingDuringOrder_ShownTimes(0)
                         .dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes(0)
                         .dialog_AskFixLocatingForLater_ShownTimes(0)
-                        .reminders_ShownTimes(0)
+                        .askReminders_ShownTimes(0)
+                        .repeatReminders_ShownTimes(0)
                         .build()
         );
 
@@ -895,7 +901,8 @@ public class TrackActivate_NotifAskGps_Test extends TrackActivateTestBase {
                         .dialog_AskFixLocatingDuringOrder_ShownTimes(0)
                         .dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes(0)
                         .dialog_AskFixLocatingForLater_ShownTimes(0)
-                        .reminders_ShownTimes(0)
+                        .askReminders_ShownTimes(0)
+                        .repeatReminders_ShownTimes(0)
                         .build()
         );
 
@@ -990,7 +997,8 @@ public class TrackActivate_NotifAskGps_Test extends TrackActivateTestBase {
                         .dialog_AskFixLocatingDuringOrder_ShownTimes(0)
                         .dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes(0)
                         .dialog_AskFixLocatingForLater_ShownTimes(0)
-                        .reminders_ShownTimes(0)
+                        .askReminders_ShownTimes(0)
+                        .repeatReminders_ShownTimes(0)
                         .build()
         );
 
@@ -1085,7 +1093,8 @@ public class TrackActivate_NotifAskGps_Test extends TrackActivateTestBase {
                         .dialog_AskFixLocatingDuringOrder_ShownTimes(0)
                         .dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes(0)
                         .dialog_AskFixLocatingForLater_ShownTimes(0)
-                        .reminders_ShownTimes(0)
+                        .askReminders_ShownTimes(0)
+                        .repeatReminders_ShownTimes(0)
                         .build()
         );
 
@@ -1177,7 +1186,8 @@ public class TrackActivate_NotifAskGps_Test extends TrackActivateTestBase {
                         .dialog_AskFixLocatingDuringOrder_ShownTimes(0)
                         .dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes(0)
                         .dialog_AskFixLocatingForLater_ShownTimes(0)
-                        .reminders_ShownTimes(0)
+                        .askReminders_ShownTimes(0)
+                        .repeatReminders_ShownTimes(0)
                         .build()
         );
 
@@ -1266,7 +1276,8 @@ public class TrackActivate_NotifAskGps_Test extends TrackActivateTestBase {
                         .dialog_AskFixLocatingDuringOrder_ShownTimes(0)
                         .dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes(0)
                         .dialog_AskFixLocatingForLater_ShownTimes(0)
-                        .reminders_ShownTimes(0)
+                        .askReminders_ShownTimes(0)
+                        .repeatReminders_ShownTimes(0)
                         .build()
         );
 
@@ -1322,7 +1333,6 @@ public class TrackActivate_NotifAskGps_Test extends TrackActivateTestBase {
                         .locAvailableOtherwise(true)
                         .build()
         );
-        // orderUnderWay(true);
         notificationsSpy.showAskGps();
         reset(notificationsSpy, locTrackerSpy);
 
@@ -1356,7 +1366,8 @@ public class TrackActivate_NotifAskGps_Test extends TrackActivateTestBase {
                         .dialog_AskFixLocatingDuringOrder_ShownTimes(0)
                         .dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes(0)
                         .dialog_AskFixLocatingForLater_ShownTimes(0)
-                        .reminders_ShownTimes(0)
+                        .askReminders_ShownTimes(0)
+                        .repeatReminders_ShownTimes(0)
                         .build()
         );
 
@@ -1446,7 +1457,8 @@ public class TrackActivate_NotifAskGps_Test extends TrackActivateTestBase {
                         .dialog_AskFixLocatingDuringOrder_ShownTimes(0)
                         .dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes(0)
                         .dialog_AskFixLocatingForLater_ShownTimes(0)
-                        .reminders_ShownTimes(0)
+                        .askReminders_ShownTimes(0)
+                        .repeatReminders_ShownTimes(0)
                         .build()
         );
 
@@ -1540,7 +1552,8 @@ public class TrackActivate_NotifAskGps_Test extends TrackActivateTestBase {
                         .dialog_AskFixLocatingDuringOrder_ShownTimes(0)
                         .dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes(0)
                         .dialog_AskFixLocatingForLater_ShownTimes(0)
-                        .reminders_ShownTimes(0)
+                        .askReminders_ShownTimes(0)
+                        .repeatReminders_ShownTimes(0)
                         .build()
         );
 
@@ -1632,7 +1645,8 @@ public class TrackActivate_NotifAskGps_Test extends TrackActivateTestBase {
                         .dialog_AskFixLocatingDuringOrder_ShownTimes(0)
                         .dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes(0)
                         .dialog_AskFixLocatingForLater_ShownTimes(0)
-                        .reminders_ShownTimes(0)
+                        .askReminders_ShownTimes(0)
+                        .repeatReminders_ShownTimes(0)
                         .build()
         );
 
@@ -1730,7 +1744,8 @@ public class TrackActivate_NotifAskGps_Test extends TrackActivateTestBase {
                         .dialog_AskFixLocatingDuringOrder_ShownTimes(0)
                         .dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes(0)
                         .dialog_AskFixLocatingForLater_ShownTimes(0)
-                        .reminders_ShownTimes(0)
+                        .askReminders_ShownTimes(0)
+                        .repeatReminders_ShownTimes(0)
                         .build()
         );
 
@@ -1828,7 +1843,8 @@ public class TrackActivate_NotifAskGps_Test extends TrackActivateTestBase {
                         .dialog_AskFixLocatingDuringOrder_ShownTimes(0)
                         .dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes(0)
                         .dialog_AskFixLocatingForLater_ShownTimes(0)
-                        .reminders_ShownTimes(0)
+                        .askReminders_ShownTimes(0)
+                        .repeatReminders_ShownTimes(0)
                         .build()
         );
 
@@ -1928,7 +1944,8 @@ public class TrackActivate_NotifAskGps_Test extends TrackActivateTestBase {
                         .dialog_AskFixLocatingDuringOrder_ShownTimes(0)
                         .dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes(0)
                         .dialog_AskFixLocatingForLater_ShownTimes(0)
-                        .reminders_ShownTimes(0)
+                        .askReminders_ShownTimes(0)
+                        .repeatReminders_ShownTimes(0)
                         .build()
         );
 
@@ -2028,7 +2045,8 @@ public class TrackActivate_NotifAskGps_Test extends TrackActivateTestBase {
                         .dialog_AskFixLocatingDuringOrder_ShownTimes(0)
                         .dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes(0)
                         .dialog_AskFixLocatingForLater_ShownTimes(0)
-                        .reminders_ShownTimes(0)
+                        .askReminders_ShownTimes(0)
+                        .repeatReminders_ShownTimes(0)
                         .build()
         );
 
@@ -2128,7 +2146,8 @@ public class TrackActivate_NotifAskGps_Test extends TrackActivateTestBase {
                         .dialog_AskFixLocatingDuringOrder_ShownTimes(0)
                         .dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes(0)
                         .dialog_AskFixLocatingForLater_ShownTimes(0)
-                        .reminders_ShownTimes(0)
+                        .askReminders_ShownTimes(0)
+                        .repeatReminders_ShownTimes(0)
                         .build()
         );
 
@@ -2228,7 +2247,8 @@ public class TrackActivate_NotifAskGps_Test extends TrackActivateTestBase {
                         .dialog_AskFixLocatingDuringOrder_ShownTimes(0)
                         .dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes(0)
                         .dialog_AskFixLocatingForLater_ShownTimes(0)
-                        .reminders_ShownTimes(0)
+                        .askReminders_ShownTimes(0)
+                        .repeatReminders_ShownTimes(0)
                         .build()
         );
 
