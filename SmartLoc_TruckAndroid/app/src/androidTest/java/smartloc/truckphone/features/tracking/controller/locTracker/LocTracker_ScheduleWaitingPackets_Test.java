@@ -57,7 +57,7 @@ public class LocTracker_ScheduleWaitingPackets_Test extends InstrTestBase_LocTra
      * SCHEDULING PACKET WITH TRACKING OFF
      */
     @Test  // READY
-    public void lt12_with_trackingOff_locatingAvailable__whenSchedule__releases_immediately_withNullLocation() {
+    public void with_trackingOff_locatingAvailable__whenSchedule__releases_immediately_withNullLocation() {
 
         // WITH
         // - tracking off
@@ -103,7 +103,7 @@ public class LocTracker_ScheduleWaitingPackets_Test extends InstrTestBase_LocTra
     }
 
     @Test  // READY
-    public void lt14_with_trackingOff_locatingNotAvailable_hasLastLocation___whenSchedule__releases_immediately_withNullLocation() {
+    public void with_trackingOff_locatingNotAvailable_hasLastLocation___whenSchedule__releases_immediately_withNullLocation() {
 
         // WITH
         // - tracking off
@@ -150,7 +150,7 @@ public class LocTracker_ScheduleWaitingPackets_Test extends InstrTestBase_LocTra
     }
 
     @Test  // READY
-    public void lt16_with_trackingOff_locatingNotAvailable_noLastLocation___whenSchedule__releases_immediately_withNullLocation() {
+    public void with_trackingOff_locatingNotAvailable_noLastLocation___whenSchedule__releases_immediately_withNullLocation() {
 
         // WITH
         // - tracking off
@@ -196,7 +196,7 @@ public class LocTracker_ScheduleWaitingPackets_Test extends InstrTestBase_LocTra
     }
 
     @Test  // READY
-    public void lt18_with_trackingOff_freshLocationRequest__whenSchedule__releases_immediately_withNullLocation() {
+    public void with_trackingOff_freshLocationRequest__whenSchedule__releases_immediately_withNullLocation() {
 
         // WITH
         // - tracking off
@@ -241,7 +241,7 @@ public class LocTracker_ScheduleWaitingPackets_Test extends InstrTestBase_LocTra
      * SCHEDULING PACKET WITH TRACKING ON BUT LOCATING NOT AVAILABLE
      */
     @Test  // READY
-    public void lt20_with_trackingOn_locatingNotAvailable_hasLastLocation__releases_immediately_withLastLocation() {
+    public void with_trackingOn_locatingNotAvailable_hasLastLocation__releases_immediately_withLastLocation() {
 
         // WITH
         // - tracking on
@@ -284,7 +284,7 @@ public class LocTracker_ScheduleWaitingPackets_Test extends InstrTestBase_LocTra
     }
 
     @Test  // READY
-    public void lt22_with_trackingOn_locatingNotAvailable_noLastLocation__doesntRelease_startsWaitingForProblemsFix() {
+    public void with_trackingOn_locatingNotAvailable_noLastLocation__doesNotRelease_startsWaitingForProblemsFix() {
 
         mainLoopSpy.doNothingExceptInTasks(EMainTask.MAINLOOP_RELEASE_PACKETS_ON_RESTORED_LOCATION);
 
@@ -337,7 +337,7 @@ public class LocTracker_ScheduleWaitingPackets_Test extends InstrTestBase_LocTra
     }
 
     @Test  // READY
-    public void lt24_with_trackingOn_locatingNotAvailable_noLastLocation__whenLocatingRestored__releases_withFreshLocation() {
+    public void with_trackingOn_locatingNotAvailable_noLastLocation__whenLocatingRestored__releases_withFreshLocation() {
 
         // ...........................................................
         // MainLoop engine    --S---\---\---c---------\------
@@ -479,7 +479,7 @@ public class LocTracker_ScheduleWaitingPackets_Test extends InstrTestBase_LocTra
     }
 
     @Test  // READY
-    public void lt26_with_trackingOn_locatingNotAvailable_noLastLocation__whenTimeout__releases_withNullLocation() {
+    public void with_trackingOn_locatingNotAvailable_noLastLocation__whenTimeout__releases_withNullLocation() {
 
 
         // ...........................................................
@@ -587,7 +587,7 @@ public class LocTracker_ScheduleWaitingPackets_Test extends InstrTestBase_LocTra
      * SCHEDULING PACKET WITH TRACKING ON AND LOCATIING AVAILABLE
      */
     @Test  // READY
-    public void lt28_with_trackingOn_locatingAvailable_noAccuracy__releases_after5Reps_withTheLocation() {
+    public void with_trackingOn_locatingAvailable_noAccuracy__releases_after5Reps_withTheLocation() {
 
         // ...........................................................
         // engine         --S--\--\--\--\--Y-------
@@ -693,7 +693,7 @@ public class LocTracker_ScheduleWaitingPackets_Test extends InstrTestBase_LocTra
     }
 
     @Test  // READY
-    public void lt30_with_trackingOn_locatingAvailable_accuracyTooLow__whenNotImproved___releases_after5Reps_withTheLocation() {
+    public void with_trackingOn_locatingAvailable_accuracyTooLow__whenNotImproved___releases_after5Reps_withTheLocation() {
 
         // ...........................................................
         // engine         --S--\--\--\--\--Y-------
@@ -791,7 +791,7 @@ public class LocTracker_ScheduleWaitingPackets_Test extends InstrTestBase_LocTra
     }
 
     @Test  // READY
-    public void lt32_with_trackingOn_locatingAvailable_accuracyTooLow__whenImproved___releases_inMidRep_withNewLocation() {
+    public void with_trackingOn_locatingAvailable_accuracyTooLow__whenImproved___releases_inMidRep_withNewLocation() {
 
         // ...........................................................
         // engine         --S--\--\--Y-------------
@@ -890,7 +890,7 @@ public class LocTracker_ScheduleWaitingPackets_Test extends InstrTestBase_LocTra
     }
 
     @Test  // READY
-    public void lt34_with_trackingOn_locatingAvailable_accuracyGood___releases_inFistRep_withNewLocation() {
+    public void with_trackingOn_locatingAvailable_accuracyGood___releases_inFistRep_withNewLocation() {
 
         // ...........................................................
         // engine         --S----Y-----------
@@ -985,7 +985,7 @@ public class LocTracker_ScheduleWaitingPackets_Test extends InstrTestBase_LocTra
     }
 
     @Test  // READY
-    public void lt36_with_trackingOn_locatingAvailable__whenOnLocationChangedNeverCalled___releases_afterTimeout_withLastLocation() {
+    public void with_trackingOn_locatingAvailable__whenOnLocationChangedNeverCalled___releases_afterTimeout_withLastLocation() {
 
         // CASE 1: LOCATION MANAGER NEVER STARTS
         // ...........................................................
@@ -1101,7 +1101,7 @@ public class LocTracker_ScheduleWaitingPackets_Test extends InstrTestBase_LocTra
     }
 
     @Test  // READY
-    public void lt38_with_trackingOn_locatingAvailable__whenLocationManagerStopped___releases_afterTimeout_withLastLocation() {
+    public void with_trackingOn_locatingAvailable__whenLocationManagerStopped___releases_afterTimeout_withLastLocation() {
 
         // MainLoop engine  --X--\--\--------\-------
         // engine           --X--\--\----------------

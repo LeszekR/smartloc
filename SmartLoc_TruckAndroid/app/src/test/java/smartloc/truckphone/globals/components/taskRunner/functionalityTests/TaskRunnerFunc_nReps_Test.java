@@ -43,11 +43,11 @@ public class TaskRunnerFunc_nReps_Test extends UnitTestBase_TaskRunner {
      * TESTED IN: {@link TaskRunnerFunc_AutoAdjustEngineSpeed_Test#c26_whenNRepsTask_getsDownToZero__adjustEngineSpeed_isCalled()}
      */
 //    @Test
-//    public void c11_afterNReps__taskDeactivates() {
+//    public void afterNReps__taskDeactivates() {
 //        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
 //    }
     @Test
-    public void c12_withOnlySomeNRepsLeft__whenTaskRunnerRestarts__onlyRemainingRepsRun() {
+    public void withOnlySomeNRepsLeft__whenTaskRunnerRestarts__onlyRemainingRepsRun() {
 
         printCaseSeparator(1);
 
@@ -255,7 +255,7 @@ public class TaskRunnerFunc_nReps_Test extends UnitTestBase_TaskRunner {
     }
 
     @Test
-    public void c14_taskWithNReps1__runsOnlyOnce_andDisablesItself() {
+    public void taskWithNReps1__runsOnlyOnce_andDisablesItself() {
         printCaseSeparator(1);
 
         // with
@@ -525,13 +525,13 @@ public class TaskRunnerFunc_nReps_Test extends UnitTestBase_TaskRunner {
     // ON CREATE AND ON START RUN IMMEDIATELY EXPIRED TIME TASKS
     // =============================================================================================
     @Test
-    public void c30_whenStopAndStart__tasksWithNoStoreTime_dontRunUnlessDue() {
+    public void whenStopAndStart__tasksWithNoStoreTime_dontRunUnlessDue() {
         /** TESTED IN: {@link TaskRunnerFunc_nReps_Test#c12_withOnlySomeNRepsLeft__whenTaskRunnerRestarts__onlyRemainingRepsRun} - case 3 */
         System.out.println("Tested in another TaskRunner test");
     }
 
     @Test
-    public void c31_whenStopAndStart__storeTimeTasks_dontRunUnlessDue() {
+    public void whenStopAndStart__storeTimeTasks_dontRunUnlessDue() {
         /** TESTED IN: {@link TaskRunnerFunc_nReps_Test#c12_withOnlySomeNRepsLeft__whenTaskRunnerRestarts__onlyRemainingRepsRun} - case 3 */
         System.out.println("Tested in another TaskRunner test");
     }
@@ -540,7 +540,7 @@ public class TaskRunnerFunc_nReps_Test extends UnitTestBase_TaskRunner {
     // RUN ONLY QUALIFIED TASKS
     // =============================================================================================
     @Test
-    public void c35_only_nullNReps_and_NRepsGreaterThanZero_tasksRun() {
+    public void only_nullNReps_and_NRepsGreaterThanZero_tasksRun() {
         /** TESTED IN: {@link TaskRunnerFunc_nReps_Test#c12_withOnlySomeNRepsLeft__whenTaskRunnerRestarts__onlyRemainingRepsRun()} */
         System.out.println("Tested in another TaskRunner test");
     }
@@ -549,7 +549,7 @@ public class TaskRunnerFunc_nReps_Test extends UnitTestBase_TaskRunner {
     // STOP ALL TASKS ON STOP
     // =============================================================================================
     @Test
-    public void c36_whenTaskRunnerStop__allTasksStopRunning() {
+    public void whenTaskRunnerStop__allTasksStopRunning() {
         /** TESTED IN: {@link TaskRunnerFunc_nReps_Test#c12_withOnlySomeNRepsLeft__whenTaskRunnerRestarts__onlyRemainingRepsRun()} */
         System.out.println("Tested in another TaskRunner test");
     }

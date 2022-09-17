@@ -71,7 +71,7 @@ public class TaskRunnerMeth_runTask_Test {
     // RUNTASK()
     // ==============================================================================================
     @Test
-    public void h02_runTask__whenVoid__runsSingleTask() {
+    public void runTask__whenVoid__runsSingleTask() {
         runnerVoid = new FakeTaskRunnerVoid(fConfig, fStorage, utilsTime, engineVoid, taskOwner, taskOwnerWithSuccess);
         runnerVoid.runTask(VOID_1_UNLIMIT, null);
         verify(taskOwner, times(1)).VOID_1_UNLIMIT_action();
@@ -79,7 +79,7 @@ public class TaskRunnerMeth_runTask_Test {
 
 
     @Test
-    public void h03_runTask__whenNotVoid__runsSingleTask_withValuePassedHere() {
+    public void runTask__whenNotVoid__runsSingleTask_withValuePassedHere() {
         runnerInput = new FakeTaskRunnerInput(fConfig, fStorage, utilsTime, engineInput, taskOwner, taskOwnerWithSuccess);
 
         Integer input = 3;

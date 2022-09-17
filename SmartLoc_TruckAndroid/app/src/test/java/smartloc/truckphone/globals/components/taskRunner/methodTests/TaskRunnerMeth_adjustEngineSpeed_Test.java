@@ -48,7 +48,7 @@ public class TaskRunnerMeth_adjustEngineSpeed_Test extends UnitTestBase_TaskRunn
      */
     // ==============================================================================================
     @Test
-    public void c10__setsIntervalToMinimalOf_onlyTasksWhoShouldRun_andIgnoresTheRest() {
+    public void _setsIntervalToMinimalOf_onlyTasksWhoShouldRun_andIgnoresTheRest() {
         doNothing().when(engineVoid).startLoop(any(), anyLong());
         long timeNow = 1000L;
 
@@ -77,7 +77,7 @@ public class TaskRunnerMeth_adjustEngineSpeed_Test extends UnitTestBase_TaskRunn
 
 
     @Test
-    public void c11_ifNewIntervalSameAsOld__doesNothing_andEngineKeepsRunning() {
+    public void ifNewIntervalSameAsOld__doesNothing_andEngineKeepsRunning() {
         taskOwnerWithSuccess.getSuccessMap().put(EFakeTask.VOID_4_NREPS_3_RUNSETTER, true);
 
         final int delayInstant = (int) fConfig.DELAY_INSTANT_RUN_ONCE;
@@ -168,7 +168,7 @@ public class TaskRunnerMeth_adjustEngineSpeed_Test extends UnitTestBase_TaskRunn
 
 
     @Test
-    public void c12__ifNewIntervalDifferent_andNoProblemsPreventingRun__callsEngineRestart_withNullProblems() {
+    public void _ifNewIntervalDifferent_andNoProblemsPreventingRun__callsEngineRestart_withNullProblems() {
         doNothing().when(engineVoid).restartLoop(any(), anyLong());
         long expInterval;
         final long timeNow = 1000L;
@@ -197,7 +197,7 @@ public class TaskRunnerMeth_adjustEngineSpeed_Test extends UnitTestBase_TaskRunn
 
 
     @Test
-    public void c13_ifNewIntervalDifferent_andHasProblemsPreventingRun__callsEngineRestart_withThoseProblems() {
+    public void ifNewIntervalDifferent_andHasProblemsPreventingRun__callsEngineRestart_withThoseProblems() {
         doNothing().when(engineVoid).restartLoop(any(), anyLong());
         long expInterval;
         final long timeNow = 50000L;
@@ -237,7 +237,7 @@ public class TaskRunnerMeth_adjustEngineSpeed_Test extends UnitTestBase_TaskRunn
      */
     // ==============================================================================================
 //    @Test
-//    public void h30_calls_setSuccessDependantTasks() {
+//    public void calls_setSuccessDependantTasks() {
 //        doNothing().when(engineVoid).restartLoop(any(), anyLong());
 //        runnerVoid = spy(runnerVoid);
 //
@@ -245,7 +245,7 @@ public class TaskRunnerMeth_adjustEngineSpeed_Test extends UnitTestBase_TaskRunn
 //        verify(runnerVoid, times(1)).setSuccessDependantTask();
 //    }
     @Test
-    public void h44_with_taskTimeNextRun_closerThanMinInterval__adjustsSpeed_toRunAtTheTaskTimeNextRun() {
+    public void with_taskTimeNextRun_closerThanMinInterval__adjustsSpeed_toRunAtTheTaskTimeNextRun() {
 
         printCaseSeparator(1);
 
@@ -293,7 +293,7 @@ public class TaskRunnerMeth_adjustEngineSpeed_Test extends UnitTestBase_TaskRunn
 
 
     @Test
-    public void h46_with_engineSpeedAdjustedToClosestNextRun__afterRun_adjustsSpeed_toMinInterval() {
+    public void with_engineSpeedAdjustedToClosestNextRun__afterRun_adjustsSpeed_toMinInterval() {
         prepTask(fConfig, true, 2, 0, void_1_nReps_2);
         prepTask(fConfig, true, 100, 0, void_3_nReps_1);
 
@@ -344,7 +344,7 @@ public class TaskRunnerMeth_adjustEngineSpeed_Test extends UnitTestBase_TaskRunn
 
 
     @Test
-    public void h48_with_taskTimeNextRunExpired__engineInterval_isNotLessThan_DELAY_INSTANT_RUN_ONCE() {
+    public void with_taskTimeNextRunExpired__engineInterval_isNotLessThan_DELAY_INSTANT_RUN_ONCE() {
         doNothing().when(engineVoid).restartLoop(any(), anyLong());
 
         // with
@@ -366,7 +366,7 @@ public class TaskRunnerMeth_adjustEngineSpeed_Test extends UnitTestBase_TaskRunn
     }
 
     @Test
-    public void h50_whenAllTasksDeactivate__engineStops() {
+    public void whenAllTasksDeactivate__engineStops() {
         // with
         prepTaskWithInterval(fConfig, true, 2, 0, interval2, void_1_nReps_2);
         prepTaskWithInterval(fConfig, true, 1, 0, interval2, void_3_nReps_1);

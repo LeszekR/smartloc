@@ -36,7 +36,7 @@ public class TaskRunnerFunc_AutoAdjustEngineSpeed_Test extends UnitTestBase_Task
      */
     // =============================================================================================
     @Test
-    public void c26_whenNRepsTask_getsDownToZero__adjustEngineSpeed_isCalled() {
+    public void whenNRepsTask_getsDownToZero__adjustEngineSpeed_isCalled() {
 
         // ...........................................................
         // engine       --S--c-----i--------\--  ------\----
@@ -89,11 +89,11 @@ public class TaskRunnerFunc_AutoAdjustEngineSpeed_Test extends UnitTestBase_Task
      * TESTED IN: {@link TaskRunnerFunc_AutoAdjustEngineSpeed_Test#c26_whenNRepsTask_getsDownToZero__adjustEngineSpeed_isCalled()}
      */
     //    @Test
-    //    public void c18_whenNRepsReachZero__taskDeactivates_andIntervalIsAdjusted() {
+    //    public void whenNRepsReachZero__taskDeactivates_andIntervalIsAdjusted() {
     //        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
     //    }
     @Test
-    public void c27_whenSelfSetNextRunTask_turnsItselfOff__adjustEngineSpeed_isCalled() {
+    public void whenSelfSetNextRunTask_turnsItselfOff__adjustEngineSpeed_isCalled() {
 
         // ...........................................................
         // IMPORTANT:
@@ -160,7 +160,7 @@ public class TaskRunnerFunc_AutoAdjustEngineSpeed_Test extends UnitTestBase_Task
 
 
     @Test
-    public void c20_selfSetNextRunTask__deacitivatesItself_andIntervalIsAdjusted() {
+    public void selfSetNextRunTask__deacitivatesItself_andIntervalIsAdjusted() {
         /** TESTED IN: {@link TaskRunnerFunc_AutoAdjustEngineSpeed_Test#c26_whenNRepsTask_getsDownToZero__adjustEngineSpeed_isCalled()} */
         System.out.println("Tested in another TaskRunner test");
     }

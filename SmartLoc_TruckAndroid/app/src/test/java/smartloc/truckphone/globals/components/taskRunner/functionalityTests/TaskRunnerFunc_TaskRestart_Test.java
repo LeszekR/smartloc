@@ -38,7 +38,7 @@ public class TaskRunnerFunc_TaskRestart_Test extends UnitTestBase_TaskRunner {
     // FORCE RESTART
     // =============================================================================================
     @Test
-    public void c04_activeTask__enabledWithNReps_andNoTaskRestart__doesntChangeNReps_onlyFinishesPrevSetOfReps() {
+    public void activeTask__enabledWithNReps_andNoTaskRestart__doesNotChangeNReps_onlyFinishesPrevSetOfReps() {
 
         // WITH RUN-ON-START & TASK-RESTART
         // ...........................................................
@@ -96,7 +96,7 @@ public class TaskRunnerFunc_TaskRestart_Test extends UnitTestBase_TaskRunner {
     }
 
     @Test
-    public void c05_activeTaskVoid__enabledWithNReps_andTaskRestart_andRunOnStart__changesNReps() {
+    public void activeTaskVoid__enabledWithNReps_andTaskRestart_andRunOnStart__changesNReps() {
 
         // TASK VOID, NO RUN-SETTER
         // ...........................................................
@@ -220,7 +220,7 @@ public class TaskRunnerFunc_TaskRestart_Test extends UnitTestBase_TaskRunner {
     }
 
     @Test
-    public void c06_activeTaskInput__enabledWithNReps_andTaskRestart_andRunOnStart__changesNReps() {
+    public void activeTaskInput__enabledWithNReps_andTaskRestart_andRunOnStart__changesNReps() {
 
         // TASK INPUT, NO RUN-SETTER
         // ...........................................................
@@ -344,7 +344,7 @@ public class TaskRunnerFunc_TaskRestart_Test extends UnitTestBase_TaskRunner {
     }
 
     @Test
-    public void d07_activeTaskVoid__enabledWithNReps_andTaskRestart_andNoRunOnStart__changesNReps() {
+    public void activeTaskVoid__enabledWithNReps_andTaskRestart_andNoRunOnStart__changesNReps() {
 
         // TASK VOID, NO RUN-SETTER
         // ...........................................................
@@ -485,7 +485,7 @@ public class TaskRunnerFunc_TaskRestart_Test extends UnitTestBase_TaskRunner {
     }
 
     @Test
-    public void d09_activeTaskInput__enabledWithNReps_andTaskRestart_andNoRunOnStart__changesNReps() {
+    public void activeTaskInput__enabledWithNReps_andTaskRestart_andNoRunOnStart__changesNReps() {
 
         // TASK INPUT, NO RUN-SETTER
         // ...........................................................
@@ -613,7 +613,7 @@ public class TaskRunnerFunc_TaskRestart_Test extends UnitTestBase_TaskRunner {
     }
 
     @Test
-    public void e09_activeTask__enabledWithTaskRestart__restartsEngine() {
+    public void activeTask__enabledWithTaskRestart__restartsEngine() {
         // DO NOT ASSERT: engine restart is tested in all scenarios in other tests here
         System.out.println("Tested in another TaskRunner test");
     }

@@ -18,7 +18,7 @@ import static smartloc.truckphone.toolsForUnitTests.unitTestUtils.UnitTestUtils.
 public class TaskRunnerMeth_setTasksNrepsIntervalTime_Test extends UnitTestBase_TaskRunner {
 
     @Test
-    public void j44_taskWithNextRunSetter__whenFails__doesntDisableTheTask() {
+    public void taskWithNextRunSetter__whenFails__doesNotDisableTheTask() {
         doNothing().when(engineVoid).restartLoop(any(), anyLong());
         final long timeNow = 90000L;
         prepTask(fConfig, true, timeNow, void_1_unlimit);
@@ -51,7 +51,7 @@ public class TaskRunnerMeth_setTasksNrepsIntervalTime_Test extends UnitTestBase_
     }
 
     @Test
-    public void j46_taskWithNextRunSetter__whenSucceeds__onlyIfNRepsFinished_disablesTheTask() {
+    public void taskWithNextRunSetter__whenSucceeds__onlyIfNRepsFinished_disablesTheTask() {
         doNothing().when(engineVoid).restartLoop(any(), anyLong());
         final long timeNow = 90000L;
         prepTask(fConfig, true, timeNow, void_1_unlimit);
@@ -82,7 +82,7 @@ public class TaskRunnerMeth_setTasksNrepsIntervalTime_Test extends UnitTestBase_
     }
 
     @Test
-    public void j48_taskWithNextRunSetter__whenFailsOnFirstRun__taskInterval_and_timeNextRun_areBasedOn_INTERVAL_BASE() {
+    public void taskWithNextRunSetter__whenFailsOnFirstRun__taskInterval_and_timeNextRun_areBasedOn_INTERVAL_BASE() {
         doNothing().when(engineVoid).restartLoop(any(), anyLong());
         final long timeNow = 90000L;
         prepTaskWithInterval(fConfig, true, timeNow, interval3, void_1_unlimit);
@@ -119,7 +119,7 @@ public class TaskRunnerMeth_setTasksNrepsIntervalTime_Test extends UnitTestBase_
     }
 
     @Test
-    public void j50_taskWithNextRunSetter_thatFailed__whenStillFails__taskInterval_and_timeNextRun_areBasedOn_INTERVAL_BASE() {
+    public void taskWithNextRunSetter_thatFailed__whenStillFails__taskInterval_and_timeNextRun_areBasedOn_INTERVAL_BASE() {
         doNothing().when(engineVoid).restartLoop(any(), anyLong());
         final long timeNow = 90000L;
         prepTaskWithInterval(fConfig, true, timeNow, interval3, void_1_unlimit);
@@ -159,7 +159,7 @@ public class TaskRunnerMeth_setTasksNrepsIntervalTime_Test extends UnitTestBase_
     }
 
     @Test
-    public void j52_taskWithNextRunSetter_thatFailed__whenSucceeds__taskInterval_and_timeNextRun_areBasedOn_successInterval() {
+    public void taskWithNextRunSetter_thatFailed__whenSucceeds__taskInterval_and_timeNextRun_areBasedOn_successInterval() {
         doNothing().when(engineVoid).restartLoop(any(), anyLong());
         final long timeNow = 90000L;
         prepTaskWithInterval(fConfig, true, timeNow, interval3, void_1_unlimit);
@@ -199,7 +199,7 @@ public class TaskRunnerMeth_setTasksNrepsIntervalTime_Test extends UnitTestBase_
 
 
 //    @Test
-//    public void h38_whenSuccesDependantTask_active_andFinished__disablesTheTask() {
+//    public void whenSuccesDependantTask_active_andFinished__disablesTheTask() {
 //        doNothing().when(engineVoid).restartLoop(any(), anyLong());
 //
 //        // with
@@ -222,7 +222,7 @@ public class TaskRunnerMeth_setTasksNrepsIntervalTime_Test extends UnitTestBase_
 //        assertFalse(void_4_nReps_3_storeTime_runSetter.isActive());
 //    }
 //    @Test
-//    public void j48_whenSuccesDependantTask_notActive_andShouldRun__enablesTheTask_andAdjustsInterval() {
+//    public void whenSuccesDependantTask_notActive_andShouldRun__enablesTheTask_andAdjustsInterval() {
 //        doNothing().when(engineVoid).restartLoop(any(), anyLong());
 //
 //        // with
@@ -251,7 +251,7 @@ public class TaskRunnerMeth_setTasksNrepsIntervalTime_Test extends UnitTestBase_
 //    }
 
 //    @Test
-//    public void j46_whenSuccesDependantTask_withNReps_notActive_andJustFinished__doesntEnableTheTask() {
+//    public void whenSuccesDependantTask_withNReps_notActive_andJustFinished__doesNotEnableTheTask() {
 //        doNothing().when(engineVoid).restartLoop(any(), anyLong());
 //
 //        // with

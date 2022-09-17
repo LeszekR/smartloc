@@ -52,7 +52,7 @@ public class LocTracker_ReleaseWaitingPackets_Test extends InstrTestBase_LocTrac
      * DISABLE TASK "RELEASE_PACKETS_WAITING_FOR_POSITION"
      */
     @Test  // READY
-    public void lt42_with_taskRELEASEPACKETS_active_andStillHasPacketsWaiting__doesntDisableIt() {
+    public void with_taskRELEASEPACKETS_active_andStillHasPacketsWaiting__doesNotDisableIt() {
 
         // ...........................................................
         // engine         --X--\--\--\--\--\--\--
@@ -101,7 +101,7 @@ public class LocTracker_ReleaseWaitingPackets_Test extends InstrTestBase_LocTrac
     }
 
     @Test  // READY
-    public void lt43_with_taskRELEASEPACKETS_active_andNoPacketsWaiting__itsDisabled_andIntervalSlowsDown() {
+    public void with_taskRELEASEPACKETS_active_andNoPacketsWaiting__itsDisabled_andIntervalSlowsDown() {
 
         // ...........................................................
         // engine         --S----\--------------
@@ -147,7 +147,7 @@ public class LocTracker_ReleaseWaitingPackets_Test extends InstrTestBase_LocTrac
      * RELEASING PACKETS ON TURNING TRACKING OFF
      */
     @Test  // READY 2022-01-11 22:10
-    public void lt44_with_trackingOn_locatingAvailable_hasLastLocation_accuracyGood__whenTrackingDisabled__releases_immediately_withLastLocation() {
+    public void with_trackingOn_locatingAvailable_hasLastLocation_accuracyGood__whenTrackingDisabled__releases_immediately_withLastLocation() {
 
         // engine           --X--\------\------\-i-Y-------------
         // savePositions    --0--1------\------\-----------------
@@ -223,7 +223,7 @@ public class LocTracker_ReleaseWaitingPackets_Test extends InstrTestBase_LocTrac
     }
 
     @Test  // READY 2022-01-12 11:00
-    public void lt46_with_trackOn_locatAvailable_hasLastLoc_accuracyBad__whenTrackDisabled__releases_now_withLastLocation() {
+    public void with_trackOn_locatAvailable_hasLastLoc_accuracyBad__whenTrackDisabled__releases_now_withLastLocation() {
 
         // engine           --X--i------------\------------\-X-i--\--\Y-----
         // savePositions    --0--1------------\------------\---------2------
@@ -316,7 +316,7 @@ public class LocTracker_ReleaseWaitingPackets_Test extends InstrTestBase_LocTrac
      * RELEASING PACKETS ON LOCTRACKER STOP
      */
     @Test
-    public void lt48_with_trackingOn_hasLastLocation__whenStop__releases_immediately_withLastLocation() {
+    public void with_trackingOn_hasLastLocation__whenStop__releases_immediately_withLastLocation() {
 
         // MainLoop engine  --X--\--\-Y--------
         // engine           --X--\--\----------
@@ -425,7 +425,7 @@ public class LocTracker_ReleaseWaitingPackets_Test extends InstrTestBase_LocTrac
     }
 
     @Test  // READY
-    public void lt50_with_trackingOn_noLastLocation__whenStop__releases_immediately_withNullLocation() {
+    public void with_trackingOn_noLastLocation__whenStop__releases_immediately_withNullLocation() {
 
         // MainLoop engine  --X--\--\-Y--------
         // engine           --X--\--\----------
@@ -544,7 +544,7 @@ public class LocTracker_ReleaseWaitingPackets_Test extends InstrTestBase_LocTrac
      * RELEASING PACKETS SOON AFTER APP KILL AND RESTORE
      */
     @Test
-    public void lt52_with_appKilled_trackingOff__whenLocTrackerCreated__releases_immediately_withNullLocation() {
+    public void with_appKilled_trackingOff__whenLocTrackerCreated__releases_immediately_withNullLocation() {
 
         // ...........................................................
         // engine         --X--|kill|--------------------
@@ -642,7 +642,7 @@ public class LocTracker_ReleaseWaitingPackets_Test extends InstrTestBase_LocTrac
     }
 
     @Test
-    public void lt54_with_appKilled_trackingOn_locatingAvailable__whenLocTrackerCreated__releases_immediately_withNewLocation() {
+    public void with_appKilled_trackingOn_locatingAvailable__whenLocTrackerCreated__releases_immediately_withNewLocation() {
 
         // ...........................................................
         // engine         --X--|kill|--X--c--------------
@@ -728,7 +728,7 @@ public class LocTracker_ReleaseWaitingPackets_Test extends InstrTestBase_LocTrac
     }
 
     @Test // READY
-    public void lt56_with_appKilled_trackingOn_locatingNotAvailable_hasLastLocation__whenLocTrackerCreated__releases_immediately_withLastLocation() {
+    public void with_appKilled_trackingOn_locatingNotAvailable_hasLastLocation__whenLocTrackerCreated__releases_immediately_withLastLocation() {
 
         // ...........................................................
         // engine         --X--|kill|--------------------
@@ -822,7 +822,7 @@ public class LocTracker_ReleaseWaitingPackets_Test extends InstrTestBase_LocTrac
     }
 
     @Test  // READY
-    public void lt58_with_appKilled_trackingOn_locatingNotAvailable_noLastLocation__whenLocTrackerCreated__releases_immediately_withNullLocation() {
+    public void with_appKilled_trackingOn_locatingNotAvailable_noLastLocation__whenLocTrackerCreated__releases_immediately_withNullLocation() {
 
         // ...........................................................
         // engine         --X--|kill|--------------------

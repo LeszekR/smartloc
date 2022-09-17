@@ -20,7 +20,7 @@ public class SchedulerPositionedWaitingRoomTest extends UnitTestBaseRobo_Schedul
      * SUCCESS CHECKER
      */
     @Test  // READY
-    public void wt01_hasSuccess() {
+    public void hasSuccess() {
         assertTrue(waitingRoom.hasSuccess(ELocTask.LOCTRACK_RELEASE_PACKETS_WITH_LOCATION));
 
         final PacketToServerHandler_EventReport packetToServerHandler =
@@ -36,12 +36,12 @@ public class SchedulerPositionedWaitingRoomTest extends UnitTestBaseRobo_Schedul
 //     * ADD PACKETS
 //     */
 //    @Test  // TODO 1: make test
-//    public void wt01_addPacket() {
+//    public void addPacket() {
 //        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
 //    }
 //
 //    @Test  // TODO 1: make test
-//    public void wt02_with_positionRequestPacket_waiting__neverAddsAnother() {
+//    public void with_positionRequestPacket_waiting__neverAddsAnother() {
 //        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
 //    }
 //
@@ -55,23 +55,23 @@ public class SchedulerPositionedWaitingRoomTest extends UnitTestBaseRobo_Schedul
 //     * RELEASE PACKETS
 //     */
 //    @Test  // TODO 1: make test
-//    public void wt03_with_freshLocation__releases_allPackets_withTheLocation() {
+//    public void with_freshLocation__releases_allPackets_withTheLocation() {
 //        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
 //    }
 //
 //    @Test  // TODO 1: make test
-//    public void wt04_with_nullLocation__releases_nonPositionRequestPackets_withTimestampNoCoords() {
+//    public void with_nullLocation__releases_nonPositionRequestPackets_withTimestampNoCoords() {
 //        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
 //    }
 //
 //    @Ignore("Ingore until SchedulerPositionedWaitingRoom.schedulePacket() implements sending position-unavailable message")
 //    @Test  // TODO 2: make test
-//    public void wt05_with_nullLocation__replaces_positionRequestPackets_withEventLocationUnavailable() {
+//    public void with_nullLocation__replaces_positionRequestPackets_withEventLocationUnavailable() {
 //        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
 //    }
 //
 //    @Test  // TODO 1: make test
-//    public void wt06_duringReleasingPackets__whenNewPacketIsAddedAsynchronously__itIsSentWithTheSameLocation_immediately() {
+//    public void duringReleasingPackets__whenNewPacketIsAddedAsynchronously__itIsSentWithTheSameLocation_immediately() {
 //        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
 //    }
 //
@@ -80,12 +80,12 @@ public class SchedulerPositionedWaitingRoomTest extends UnitTestBaseRobo_Schedul
 //     * RELEASE AFTER APP KILLED AND RESTORED
 //     */
 //    @Test  // TODO 1: make test
-//    public void wt07_with_appJustKilled__releases__allWithReceivedLocation() {
+//    public void with_appJustKilled__releases__allWithReceivedLocation() {
 //        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
 //    }
 //
 //    @Test  // TODO 1: make test
-//    public void wt08_with_appLongKilled__releases__positionRequestWithReceivedLocation_othersWithNullLocation() {
+//    public void with_appLongKilled__releases__positionRequestWithReceivedLocation_othersWithNullLocation() {
 //        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
 //    }
 }

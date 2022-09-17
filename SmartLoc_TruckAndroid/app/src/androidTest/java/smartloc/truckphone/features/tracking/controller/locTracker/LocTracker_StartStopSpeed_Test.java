@@ -43,7 +43,7 @@ public class LocTracker_StartStopSpeed_Test extends InstrTestBase_LocTracker {
 
 
     @Test
-    public void a01_receiveMockLocation() {
+    public void receiveMockLocation() {
         doNothing().when(locTrackerSpy).adjustEngineSpeedIfShould(anyBoolean(), any(), anyLong());
         doNothing().when(locTrackerSpy).adjustEngineSpeedIfShould(anyBoolean(), isNull(), anyLong());
 
@@ -58,7 +58,7 @@ public class LocTracker_StartStopSpeed_Test extends InstrTestBase_LocTracker {
      */
     // =============================================================================================
     @Test // READY 2022-01-12 10:57
-    public void d01_withTrackingPossible__savesPosition_AtRegularInterval() {
+    public void withTrackingPossible__savesPosition_AtRegularInterval() {
 
         // ...........................................................
         // engine         --i----\----\----\----
@@ -129,7 +129,7 @@ public class LocTracker_StartStopSpeed_Test extends InstrTestBase_LocTracker {
      */
     // =============================================================================================
     @Test // READY 2022-01-12 20:43
-    public void d02_speedUpTracking__speedsUp_SavingPosition() {
+    public void speedUpTracking__speedsUp_SavingPosition() {
 
         // ...........................................................
         // engine         --S-i------\------\--c-i--\--\--\--
@@ -192,7 +192,7 @@ public class LocTracker_StartStopSpeed_Test extends InstrTestBase_LocTracker {
     }
 
     @Test // READY 2022-01-14 13:22
-    public void lt04_with_trackingFast__slowsDownTracking_afterPresetTime() {
+    public void with_trackingFast__slowsDownTracking_afterPresetTime() {
 
         // MainLoop engine    --X------------------i----------\-----------------------
         // slowDownTracking   ---------------------0----------3-----------------------
@@ -270,7 +270,7 @@ public class LocTracker_StartStopSpeed_Test extends InstrTestBase_LocTracker {
     }
 
     @Test // READY 2022-01-14 13:46
-    public void lt06_with_trackingFast_presetFastTrackingTimeTooLong__slowsDownTracking_afterTimeout() {
+    public void with_trackingFast_presetFastTrackingTimeTooLong__slowsDownTracking_afterTimeout() {
 
         // MainLoop engine    --X------------------i-     timeout     -\-----------------------
         // slowDownTracking   ---------------------0-------  .......  -3-----------------------
@@ -361,7 +361,7 @@ public class LocTracker_StartStopSpeed_Test extends InstrTestBase_LocTracker {
     }
 
     @Test // READY 2022-01-15 13:46:16
-    public void lt08_with_trackingFast_appKilled__whenAppCreated__keepsTrackingFast_stopsAfterTimeout() {
+    public void with_trackingFast_appKilled__whenAppCreated__keepsTrackingFast_stopsAfterTimeout() {
 
         // MainLoop engine    --X------| app-kill | X- remaining timeout -\-----------------------
         // slowDownTracking   --0-------|          | 0------     ...     -3-----------------------
@@ -482,7 +482,7 @@ public class LocTracker_StartStopSpeed_Test extends InstrTestBase_LocTracker {
      */
     // =============================================================================================
     @Test
-    public void f04_slowDownTracking__slowsDown_SavingPosition() {
+    public void slowDownTracking__slowsDown_SavingPosition() {
 
         // ...........................................................
         // engine         --X-i--\--\--\-i-s------\------\--
@@ -563,7 +563,7 @@ public class LocTracker_StartStopSpeed_Test extends InstrTestBase_LocTracker {
      */
     // =============================================================================================
     @Test // READY 2022-01-12 20:59
-    public void h06_stopTaskLoop__stopsBoth_LocReceivers() {
+    public void stopTaskLoop__stopsBoth_LocReceivers() {
 
         // ...........................................................
         // engine         --S------\-Y----------
@@ -717,7 +717,7 @@ public class LocTracker_StartStopSpeed_Test extends InstrTestBase_LocTracker {
     }
 
     @Test // READY 2022-01-12 21:04
-    public void h08_startTaskLoop__whenGPSAvailable__startsLocReceiverGPS() {
+    public void startTaskLoop__whenGPSAvailable__startsLocReceiverGPS() {
 
         taskLocSavePositions.setInterval(config.INTERVAL_TRACKING_SLOW);
         InstrTestUtils.prepTask(config, false, 0, 0, taskLocReleasePackets);
@@ -778,7 +778,7 @@ public class LocTracker_StartStopSpeed_Test extends InstrTestBase_LocTracker {
     }
 
     @Test // READY 2022-01-12 21:05
-    public void h10_startLoop__whenGPSUnavailable__startsLocReceiverNET() {
+    public void startLoop__whenGPSUnavailable__startsLocReceiverNET() {
 
         InstrTestUtils.prepTask(config, false, 0, 0, taskLocReleasePackets);
 
@@ -807,7 +807,7 @@ public class LocTracker_StartStopSpeed_Test extends InstrTestBase_LocTracker {
     }
 
     @Test  // READY
-    public void h12_startLoop__whenLocationUnavailable__neverStartsLocating() {
+    public void startLoop__whenLocationUnavailable__neverStartsLocating() {
 
         locTrackerSpy.getTasks().remove(taskLocSavePositions);
         InstrTestUtils.prepTask(config, false, 0, 0, taskLocReleasePackets);

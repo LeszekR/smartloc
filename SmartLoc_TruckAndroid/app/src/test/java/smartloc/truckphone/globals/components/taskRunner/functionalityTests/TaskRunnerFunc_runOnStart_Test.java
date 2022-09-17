@@ -37,7 +37,7 @@ public class TaskRunnerFunc_runOnStart_Test extends UnitTestBase_TaskRunner {
     // x - task is disabled
 
     @Test
-    public void c10_withInput__enabledWithRunOnStart__runsAfter_DELAY_INSTANT_andWithNewValue() {
+    public void withInput__enabledWithRunOnStart__runsAfter_DELAY_INSTANT_andWithNewValue() {
         int actual1, actual3;
 
         // with
@@ -108,7 +108,7 @@ public class TaskRunnerFunc_runOnStart_Test extends UnitTestBase_TaskRunner {
     // PERMANENT TASKS CAN NOT BE DISABLED
     // =============================================================================================
     @Test
-    public void t58_permanentTask__throws_onDisableAttempt() {
+    public void permanentTask__throws_onDisableAttempt() {
         doNothing().when(engineVoid).startLoop(any(), anyLong());
         runnerVoid.addVoid_4_permanent();
 
@@ -123,7 +123,7 @@ public class TaskRunnerFunc_runOnStart_Test extends UnitTestBase_TaskRunner {
     }
 
 //    @Test
-//    public void t60_permanentTask__canNotBeCreated__notActive_or_withNReps() {
+//    public void permanentTask__canNotBeCreated__notActive_or_withNReps() {
 //        doNothing().when(engineVoid).startLoop(any(), anyLong());
 //        ThrowingRunnable runnable;
 //

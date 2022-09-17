@@ -22,7 +22,7 @@ public class TaskRunnerMeth_StartStopTaskLoop_Test extends UnitTestBase_TaskRunn
     /** START TASK LOOP() */
     // ==============================================================================================
     @Test
-    public void c14_startTaskLoop__startsTaskRunnerEngine() {
+    public void startTaskLoop__startsTaskRunnerEngine() {
         doNothing().when(engineVoid).startLoop(any(), anyLong());
         runnerVoid.addVoid_4_permanent();
         runnerVoid.startTaskLoop(null);
@@ -30,7 +30,7 @@ public class TaskRunnerMeth_StartStopTaskLoop_Test extends UnitTestBase_TaskRunn
     }
 
     @Test
-    public void c16_withEngineHalted_andSomeTasksTimeExpired__whenStartTaskLoop__runsAllExpiredTasksImmediately() {
+    public void withEngineHalted_andSomeTasksTimeExpired__whenStartTaskLoop__runsAllExpiredTasksImmediately() {
 
         // ...........................................................
         // engine       --S--
@@ -65,7 +65,7 @@ public class TaskRunnerMeth_StartStopTaskLoop_Test extends UnitTestBase_TaskRunn
     }
 
     @Test
-    public void c18_withEngineHalted_andTasksSoonDue__whenStartTaskLoop__runsTasksAtTheirNextRunTime() {
+    public void withEngineHalted_andTasksSoonDue__whenStartTaskLoop__runsTasksAtTheirNextRunTime() {
 
         // ...........................................................
         // engine       --c-----c--  ---\-----\--
@@ -112,7 +112,7 @@ public class TaskRunnerMeth_StartStopTaskLoop_Test extends UnitTestBase_TaskRunn
 
     /** STOP TASK LOOP() */
     @Test
-    public void c40_stopTaskLoop__stopsTaskRunnerEngine() {
+    public void stopTaskLoop__stopsTaskRunnerEngine() {
 
         // ...........................................................
         // engine       --S--\--\--\-x---------

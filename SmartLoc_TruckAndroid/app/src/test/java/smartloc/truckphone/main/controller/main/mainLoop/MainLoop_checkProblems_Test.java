@@ -23,24 +23,24 @@ public class MainLoop_checkProblems_Test {
 
 //    /** CHECK PROBLEMS */
 //    @Test  // TODO 1: make test
-//    public void n30_checkProblems_forLocTracker__whenProblemsExist__returnsTheProblems() {
+//    public void checkProblems_forLocTracker__whenProblemsExist__returnsTheProblems() {
 //        // check each problem from LocTracker checklist
 //        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
 //    }
 //
 //    @Test  // TODO 1: make test
-//    public void n32_checkProblems_forLocTracker__whenNoProblems__returnsEmptyList() {
+//    public void checkProblems_forLocTracker__whenNoProblems__returnsEmptyList() {
 //        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
 //    }
 //
 //    @Test  // TODO 1: make test
-//    public void n34_checkProblems_forMainLoop__whenProblemsExist__returnsTheProblems() {
+//    public void checkProblems_forMainLoop__whenProblemsExist__returnsTheProblems() {
 //        // check each problem from MainLoop checklist
 //        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
 //    }
 //
 //    @Test  // TODO 1: make test
-//    public void n36_checkProblems_forMainLoop__whenNoProblems__returnsEmptyList() {
+//    public void checkProblems_forMainLoop__whenNoProblems__returnsEmptyList() {
 //        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
 //    }
 }

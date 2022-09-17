@@ -42,7 +42,7 @@ public class TaskRunnerFunc_EnableDisable_Test extends UnitTestBase_TaskRunner {
      */
     // =============================================================================================
     @Test
-    public void c01_notActiveTask__whenEnabled__taskStartsRunning() {
+    public void notActiveTask__whenEnabled__taskStartsRunning() {
         // with
         void_1_unlimit.setInterval(interval3);
         prepTaskWithInterval(fConfig, false, 0, interval3, void_1_unlimit);
@@ -96,7 +96,7 @@ public class TaskRunnerFunc_EnableDisable_Test extends UnitTestBase_TaskRunner {
     }
 
     @Test
-    public void c03_activeTask__whenDisabled__taskStopsRunning() {
+    public void activeTask__whenDisabled__taskStopsRunning() {
 
         // ...........................................................
         // engine       --S--\--\-ci--------\--------\-  ---
@@ -148,7 +148,7 @@ public class TaskRunnerFunc_EnableDisable_Test extends UnitTestBase_TaskRunner {
     }
 
     @Test
-    public void c05_disabledTask__whenDisabled__doesNothing() {
+    public void disabledTask__whenDisabled__doesNothing() {
         // with
         prepTask(fConfig, false, 0, void_1_unlimit);
         prepTask(fConfig, true, 100, 0, void_3_nReps_1);
@@ -207,7 +207,7 @@ public class TaskRunnerFunc_EnableDisable_Test extends UnitTestBase_TaskRunner {
     }
 
     @Test
-    public void c07_activeTask__whenEnabled_noTaskRestart__doesntCallAdjustEngineSpeed() {
+    public void activeTask__whenEnabled_noTaskRestart__doesNotCallAdjustEngineSpeed() {
 
         // NO FORCE-RESTART
         // ...........................................................
@@ -251,7 +251,7 @@ public class TaskRunnerFunc_EnableDisable_Test extends UnitTestBase_TaskRunner {
     }
 
     @Test
-    public void c09_activeTask__whenEnabled_withTaskRestart__adjustsEngineSpeed() {
+    public void activeTask__whenEnabled_withTaskRestart__adjustsEngineSpeed() {
 
         // WITH RUN-ON-START & TASK-RESTART
         // ...........................................................
@@ -305,7 +305,7 @@ public class TaskRunnerFunc_EnableDisable_Test extends UnitTestBase_TaskRunner {
     }
 
     @Test
-    public void c11_enableShorter_enableLonger__withRestart_withNoRestart__runsTasks_atProperTimes() {
+    public void enableShorter_enableLonger__withRestart_withNoRestart__runsTasks_atProperTimes() {
 
         // NO FORCE-RESTART
         // ...........................................................
@@ -581,19 +581,19 @@ public class TaskRunnerFunc_EnableDisable_Test extends UnitTestBase_TaskRunner {
      */
     // =============================================================================================
     @Test
-    public void c07_runOnStart_withNoTaskRestart__doesntRunTaskInstantly() {
+    public void runOnStart_withNoTaskRestart__doesNotRunTaskInstantly() {
         /** TESTED IN: {@link TaskRunnerFunc_EnableDisable_Test#c01_notActiveTask__whenEnabled__taskStartsRunning} */
         System.out.println("Tested in another TaskRunner test");
     }
 
     @Test
-    public void c08_runOnStart_withTaskRestart__runsTaskInstantly() {
+    public void runOnStart_withTaskRestart__runsTaskInstantly() {
         /** TESTED IN: {@link TaskRunnerFunc_EnableDisable_Test#c11_enableShorter_enableLonger__withRestart_withNoRestart__runsTasks_atProperTimes} cases: 4,5,6 */
         System.out.println("Tested in another TaskRunner test");
     }
 
     @Test
-    public void c09_withVoid_enabledWithRunOnStart__runsImmediately() {
+    public void withVoid_enabledWithRunOnStart__runsImmediately() {
         /** TESTED IN: {@link TaskRunnerFunc_EnableDisable_Test#c11_enableShorter_enableLonger__withRestart_withNoRestart__runsTasks_atProperTimes} cases: 4,5,6 */
         System.out.println("Tested in another TaskRunner test");
     }
@@ -604,31 +604,31 @@ public class TaskRunnerFunc_EnableDisable_Test extends UnitTestBase_TaskRunner {
      */
     // =============================================================================================
     @Test
-    public void c20_whenNewIntervalSame__adjustEngineSpeed__intervalIsNotChanged() {
+    public void whenNewIntervalSame__adjustEngineSpeed__intervalIsNotChanged() {
         /** TESTED IN: {@link TaskRunnerFunc_EnableDisable_Test#c01_notActiveTask__whenEnabled__taskStartsRunning} */
         System.out.println("Tested in another TaskRunner test");
     }
 
     @Test
-    public void c22_whenEnable_andNewIntervalDifferentFromOld__thenIntervalIsAdjusted() {
+    public void whenEnable_andNewIntervalDifferentFromOld__thenIntervalIsAdjusted() {
         /** TESTED IN: {@link TaskRunnerFunc_EnableDisable_Test#c11_enableShorter_enableLonger__withRestart_withNoRestart__runsTasks_atProperTimes} */
         System.out.println("Tested in another TaskRunner test");
     }
 
     @Test
-    public void c23_whenDisable_andNewIntervalDifferentFromOld__thenIntervalIsAdjusted() {
+    public void whenDisable_andNewIntervalDifferentFromOld__thenIntervalIsAdjusted() {
         /** TESTED IN: {@link TaskRunnerFunc_EnableDisable_Test#c02_activeTask__whenDisabled__taskStopsRunning} */
         System.out.println("Tested in another TaskRunner test");
     }
 
     @Test
-    public void c24_when_intervalUnchanged__then_adjustEngineSpeed_doesntCallRestart() {
+    public void when_intervalUnchanged__then_adjustEngineSpeed_doesNotCallRestart() {
         /** TESTED IN: {@link TaskRunnerFunc_EnableDisable_Test#c01_notActiveTask__whenEnabled__taskStartsRunning} */
         System.out.println("Tested in another TaskRunner test");
     }
 
     @Test
-    public void c25_intervalIsDefinedOnlyBy_activeTasks() {
+    public void intervalIsDefinedOnlyBy_activeTasks() {
         /** TESTED IN: {@link TaskRunnerFunc_EnableDisable_Test#c11_enableShorter_enableLonger__withRestart_withNoRestart__runsTasks_atProperTimes} */
         System.out.println("Tested in another TaskRunner test");
     }
@@ -639,7 +639,7 @@ public class TaskRunnerFunc_EnableDisable_Test extends UnitTestBase_TaskRunner {
      */
     // =============================================================================================
     @Test
-    public void c32_tasksRun_withDifferentIntervals() {
+    public void tasksRun_withDifferentIntervals() {
         /** TESTED IN: {@link TaskRunnerFunc_EnableDisable_Test#c11_enableShorter_enableLonger__withRestart_withNoRestart__runsTasks_atProperTimes} */
         System.out.println("Tested in another TaskRunner test");
     }
@@ -650,13 +650,13 @@ public class TaskRunnerFunc_EnableDisable_Test extends UnitTestBase_TaskRunner {
      */
     // =============================================================================================
     @Test
-    public void c33_onlyActiveTasks_run() {
+    public void onlyActiveTasks_run() {
         /** TESTED IN: {@link TaskRunnerFunc_EnableDisable_Test} */
         System.out.println("Tested in another TaskRunner test");
     }
 
     @Test
-    public void c34_onlyTimeDueTasks_run() {
+    public void onlyTimeDueTasks_run() {
         /** TESTED IN: {@link TaskRunnerFunc_EnableDisable_Test} */
         System.out.println("Tested in another TaskRunner test");
     }
@@ -667,7 +667,7 @@ public class TaskRunnerFunc_EnableDisable_Test extends UnitTestBase_TaskRunner {
      */
     // =============================================================================================
     @Test
-    public void c17_activateTask__makesTaskActive() {
+    public void activateTask__makesTaskActive() {
         /** TESTED IN: {@link TaskRunnerFunc_EnableDisable_Test#c01_notActiveTask__whenEnabled__taskStartsRunning()} */
         System.out.println("Tested in another TaskRunner test");
     }

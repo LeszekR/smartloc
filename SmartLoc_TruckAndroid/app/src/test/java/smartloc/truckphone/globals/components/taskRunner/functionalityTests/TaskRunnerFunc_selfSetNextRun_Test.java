@@ -38,7 +38,7 @@ public class TaskRunnerFunc_selfSetNextRun_Test extends UnitTestBase_TaskRunner 
     // SELFSETNEXTRUN + NREPS TASKS KEEP RUNNING AFTER FAILURE
     // =============================================================================================
     @Test
-    public void a03_taskWith_selfSetNextRun_andNReps__keepsRunningAfterFailure() {
+    public void taskWith_selfSetNextRun_andNReps__keepsRunningAfterFailure() {
 
         // ...........................................................
         // IMPORTANT:
@@ -125,7 +125,7 @@ public class TaskRunnerFunc_selfSetNextRun_Test extends UnitTestBase_TaskRunner 
     }
 
     @Test
-    public void c38_taskWith_selfSetNextRun_andNReps__stopsAfterSuccess() {
+    public void taskWith_selfSetNextRun_andNReps__stopsAfterSuccess() {
         /** TESTED IN: {@link TaskRunnerFunc_selfSetNextRun_Test#c37_taskWith_selfSetNextRun_andNReps__keepsRunningAfterFailure()} ()} */
         System.out.println("Tested in another TaskRunner test");
     }
@@ -136,7 +136,7 @@ public class TaskRunnerFunc_selfSetNextRun_Test extends UnitTestBase_TaskRunner 
      */
     // =============================================================================================
     @Test
-    public void c15_whenSetTaskInterval__taskIntervalIsChanged() {
+    public void whenSetTaskInterval__taskIntervalIsChanged() {
         /** TESTED IN: {@link TaskRunnerFunc_selfSetNextRun_Test#c37_taskWith_selfSetNextRun_andNReps__keepsRunningAfterFailure()} */
         System.out.println("Tested in another TaskRunner test");
     }

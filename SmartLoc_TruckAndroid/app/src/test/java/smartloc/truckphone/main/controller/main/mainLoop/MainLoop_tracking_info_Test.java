@@ -24,22 +24,22 @@ public class MainLoop_tracking_info_Test {
 
 //    /** SHOWING TRACKING INFO */
 //    @Test  // TODO 1: make test
-//    public void d02_onTrackingBecameUnavailable__runAllTasksShowsReminders_withTitleTrackingIsImpossible_andProblemsThatWereFound() {
+//    public void onTrackingBecameUnavailable__runAllTasksShowsReminders_withTitleTrackingIsImpossible_andProblemsThatWereFound() {
 //        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
 //    }
 //
 //    @Test  // TODO 1: make test
-//    public void d04_onTrackingBecameUnavailable_andAppNotVisible__runAllTasksShowsNotification() {
+//    public void onTrackingBecameUnavailable_andAppNotVisible__runAllTasksShowsNotification() {
 //        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
 //    }
 //
 //    @Test  // TODO 1: make test
-//    public void d06_onTrackingBecameUnavailable_andMainActivityOnTop__runAllTasksChangesTrackingButton() {
+//    public void onTrackingBecameUnavailable_andMainActivityOnTop__runAllTasksChangesTrackingButton() {
 //        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
 //    }
 //
 //    @Test  // TODO 1: make test
-//    public void d08_onTrackingBecameAvailable_andMainAcrivityOnTop__changesTrackingButton_toGreen() {
+//    public void onTrackingBecameAvailable_andMainAcrivityOnTop__changesTrackingButton_toGreen() {
 //        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
 //    }
 

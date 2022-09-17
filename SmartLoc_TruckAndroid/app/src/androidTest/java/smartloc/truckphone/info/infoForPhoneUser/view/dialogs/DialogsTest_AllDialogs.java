@@ -73,7 +73,7 @@ import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUti
 public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
 
     @Test
-    public void a03_androidDaggerMocking() {
+    public void androidDaggerMocking() {
         doNothing().when(problemFixerSpy).fix(EProblem.GOOGLE_MISSING);
 
         when(appStateSpy.isRodoAccepted()).thenReturn(true);

@@ -80,7 +80,7 @@ public class TaskRunnerMeth_constructor_Test {
     // TaskRunner CONSTRUCTOR test
     // ==============================================================================================
     @Test
-    public void a03_createTasks() {
+    public void createTasks() {
         runnerVoid = new FakeTaskRunnerVoid(fConfig, fStorage, utilsTime, engineVoid, taskOwner, taskOwnerWithSuccess);
         runnerInput = new FakeTaskRunnerInput(fConfig, fStorage, utilsTime, engineInput, taskOwner, taskOwnerWithSuccess);
 
@@ -90,7 +90,7 @@ public class TaskRunnerMeth_constructor_Test {
 
 
     @Test
-    public void b02_whenTaskRunnerIsCreated_firstTime__forEachTask_setsDefaultParams() {
+    public void whenTaskRunnerIsCreated_firstTime__forEachTask_setsDefaultParams() {
         runnerVoid = new FakeTaskRunnerVoid(fConfig, fStorage, utilsTime, engineVoid, taskOwner, taskOwnerWithSuccess);
         runnerInput = new FakeTaskRunnerInput(fConfig, fStorage, utilsTime, engineInput, taskOwner, taskOwnerWithSuccess);
 
@@ -145,7 +145,7 @@ public class TaskRunnerMeth_constructor_Test {
     }
 
     @Test
-    public void b02_whenTaskRunnerIsCreated_notFirstTime__forEachTask_restoresLastParams() {
+    public void whenTaskRunnerIsCreated_notFirstTime__forEachTask_restoresLastParams() {
 
         // with
         // - TaskRunner created for the first time on the phone (this will store firstAppCreation = false)

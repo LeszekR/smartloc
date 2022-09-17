@@ -35,7 +35,7 @@ public class TaskRunnerMeth_runAllTasks_Test extends UnitTestBase_TaskRunner {
     // RUNALLTASKS()
     // ==============================================================================================
     @Test
-    public void j04_runAllTasks__whenVoid__runsAllTasks() {
+    public void runAllTasks__whenVoid__runsAllTasks() {
         doNothing().when(engineVoid).startLoop(any(), anyLong());
         void_1_unlimit.setActive(true);
         void_3_nReps_1.setActive(true);
@@ -54,7 +54,7 @@ public class TaskRunnerMeth_runAllTasks_Test extends UnitTestBase_TaskRunner {
 
 
     @Test
-    public void j05_runAllTasks__whenNotVoid__runsAllTasks_withReceivedInputValue() {
+    public void runAllTasks__whenNotVoid__runsAllTasks_withReceivedInputValue() {
         doNothing().when(engineVoid).startLoop(any(ProblemArr.class), anyLong());
         input_2_nReps_2.setActive(true);
         input_1_unlimit_runSetter.setActive(true);
@@ -77,7 +77,7 @@ public class TaskRunnerMeth_runAllTasks_Test extends UnitTestBase_TaskRunner {
 
 
     @Test
-    public void j06_runAllTasks__runsOnlyTasks_thatQualifyForRunning_andSkipsAllTheRest() {
+    public void runAllTasks__runsOnlyTasks_thatQualifyForRunning_andSkipsAllTheRest() {
         doNothing().when(engineVoid).startLoop(any(), anyLong());
         taskOwnerWithSuccess.getSuccessMap().put(input_1_nReps_9_runSetter.id, false);
         taskOwnerWithSuccess.getSuccessMap().put(void_4_nReps_3_runSetter.id, false);
@@ -156,7 +156,7 @@ public class TaskRunnerMeth_runAllTasks_Test extends UnitTestBase_TaskRunner {
 
 
     @Test
-    public void j07_runAllTasks__runsTasksAtDifferent_individuallySet_intervals() {
+    public void runAllTasks__runsTasksAtDifferent_individuallySet_intervals() {
         prepTask(fConfig, true, 0, void_1_unlimit);
         prepTask(fConfig, true, 1000, 0, void_3_nReps_1);
         prepTask(fConfig, true, 100, 0, void_4_nReps_3_runSetter);
@@ -203,7 +203,7 @@ public class TaskRunnerMeth_runAllTasks_Test extends UnitTestBase_TaskRunner {
 
 
     @Test
-    public void j08_runAllTasks__whenTaskHasNReps_andGotDownToZeroReps__taskIsDisabled_andIntervalIsAdjusted() {
+    public void runAllTasks__whenTaskHasNReps_andGotDownToZeroReps__taskIsDisabled_andIntervalIsAdjusted() {
 
         printCaseSeparator(1);
         // prepare TaskRunner
@@ -318,7 +318,7 @@ public class TaskRunnerMeth_runAllTasks_Test extends UnitTestBase_TaskRunner {
 
 
     @Test
-    public void j09_runAllTasks__nextTimeRun_isSavedInStorage() {
+    public void runAllTasks__nextTimeRun_isSavedInStorage() {
         doNothing().when(engineVoid).startLoop(any(), anyLong());
 
         String taskStorageId = makeStorageId_timeNextRun(void_3_nReps_1.id);
@@ -344,7 +344,7 @@ public class TaskRunnerMeth_runAllTasks_Test extends UnitTestBase_TaskRunner {
 
 
     @Test
-    public void j10_runAllTasks__runsTasks_inOrderOfAddingTasks() {
+    public void runAllTasks__runsTasks_inOrderOfAddingTasks() {
         doNothing().when(engineVoid).restartLoop(any(), anyLong());
         doNothing().when(engineVoid).restartLoop(eq(null), anyLong());
         void_3_nReps_1.setNReps(100);
@@ -395,7 +395,7 @@ public class TaskRunnerMeth_runAllTasks_Test extends UnitTestBase_TaskRunner {
 
 
     @Test
-    public void j12_for_impreciseTimer__with_taskDue_10MsAfterNow__runsTheTask() {
+    public void for_impreciseTimer__with_taskDue_10MsAfterNow__runsTheTask() {
         long mockTime = 1000L;
         doReturn(mockTime).when(utilsTime).nowMillis();
         assertEquals(mockTime, utilsTime.nowMillis());

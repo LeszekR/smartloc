@@ -165,7 +165,7 @@ public class AppState {
     public RequirementsProblems checkAllRequirements() {
         ProblemArr appProblems = checkForApp();
         ProblemArr serverProblems = checkForServer();
-        ProblemArr locatingProblems = isOrderUnderWay() ? checkForLocatingNow() : checkForLocatingLater();
+        ProblemArr locatingProblems = checkForLocatingNow();
         ProblemArr reminderProblems = collectReminderProblems(appProblems, serverProblems, locatingProblems);
         return new RequirementsProblems(appProblems, serverProblems, locatingProblems, reminderProblems);
     }
