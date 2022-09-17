@@ -24,6 +24,7 @@ import smartloc.truckphone.info.infoForPhoneUser.controller.Info;
 import smartloc.truckphone.main.controller.main.AppState;
 import smartloc.truckphone.main.controller.main.Main;
 import smartloc.truckphone.main.model.ReqsStorage;
+import smartloc.truckphone.main.view.ActvMain;
 import smartloc.truckphone.testTools.MyLog;
 
 import static smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTracking.DIALOG_IF_HAS_PROBLEMS;
@@ -202,9 +203,6 @@ public abstract class BaseActivity
             info.actionNotifShowReminder();
 
         // We ignore TRACKING_OFF here since it gets its own notification.
-        // We could associate the two notifications (and show just one - in case of both problems
-        // present show TRACKING_OFF, in case just one - appropriate one) but for the sake of
-        // time - we leave this solution for now (to save on refactoring tests etc)
         else if (isIntentAction(R.id.action_turn_on_gps))
             trackingInfoAndTryStart(DIALOG_IF_HAS_PROBLEMS_EXCEPT_TRACKING_OFF);
 
@@ -225,6 +223,9 @@ public abstract class BaseActivity
         // We memorize if GoogleGpsDialog will show in a moment. The dialog will call
         // LocActivator.tryStartStopLocTracker() asynchronously on receiving user decision
         final boolean willStartTrackingAsynchronously = info.shouldShowGoogleGpsDialog();
+
+        // stop ActvMain updating UI because we're just calling it here
+        ActvMain.skipUpdateUi++;
 
         // Info will check for itself whether it should show GoogleGpsDialog and will act accordingly
         info.askGpsAndProblemsFix(

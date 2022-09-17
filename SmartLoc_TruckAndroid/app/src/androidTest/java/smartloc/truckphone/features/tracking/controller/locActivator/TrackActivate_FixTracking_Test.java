@@ -4,9 +4,8 @@ import org.junit.Test;
 
 import smartloc.truckphone.R;
 import smartloc.truckphone.main.controller.requirements.EProblem;
-import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestSuperclasses.InstrTestBase_Functional;
 
-public class TrackActivate_FixTracking_Test extends InstrTestBase_Functional {
+public class TrackActivate_FixTracking_Test extends TrackActivateTestBase {
 
     @SuppressWarnings("ConstantConditions")
     private void remindersShowAndFixTracking(){

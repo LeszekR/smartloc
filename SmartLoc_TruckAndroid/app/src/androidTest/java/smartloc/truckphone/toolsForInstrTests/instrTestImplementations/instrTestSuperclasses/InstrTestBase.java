@@ -1021,10 +1021,11 @@ public class InstrTestBase {
         }
 
         // leave time for OS to group/ungroup notifications on versions, where they get grouped
-        // It sees that OS does it with some delay, so we must wait here for notification drawer state
-        // to stabilize
+        // It seems that OS does it with some delay, so we must wait here for notification drawer
+        // state to stabilize
         if (isSdkVersionMin(25))
-            WaitingUtils.justBlockAndWait((int) (waitTimeMs() * 1.3), 300);
+            WaitingUtils.justBlockAndWait((int) (waitTimeMs() * 0.5), 300);
+//            WaitingUtils.justBlockAndWait((int) (waitTimeMs() * 1.3), 300);
     }
 
     protected void ungroupNotifications() {

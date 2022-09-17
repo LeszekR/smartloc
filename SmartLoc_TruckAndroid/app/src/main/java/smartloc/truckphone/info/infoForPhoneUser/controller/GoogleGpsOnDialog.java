@@ -106,7 +106,7 @@ public class GoogleGpsOnDialog {
 
         // stop ActvMain updating UI because GoogleGpsDialog will call it in a moment asynchronously
         // in onGpsRequestResult(...)
-        ActvMain.skipUpdateUi = true;
+        ActvMain.skipUpdateUi++;
 
         appState.getCurrActivity().runOnUiThread(
                 () -> {
@@ -115,9 +115,9 @@ public class GoogleGpsOnDialog {
                             // GPS is off, but this can be fixed by showing the user a dialog.
                             try {
                                 // 1. shows the dialog by calling startResolutionForResult()
-                                // 2. async gets the result in BaseActivity.onActivityResult() where calls
-                                //    onGpsRequestResult() here to update tracking status and show
-                                //    tracking-problems-dialog if should
+                                // 2. async gets the result in BaseActivity.onActivityResult() where
+                                //    calls onGpsRequestResult() here to update tracking status and
+                                //    show tracking-problems-dialog if should
                                 ((ResolvableApiException) e).startResolutionForResult(
                                         appState.getCurrActivity(),
                                         REQUEST_CODE_ASK_GPS);

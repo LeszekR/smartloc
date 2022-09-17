@@ -36,7 +36,7 @@ public class ActvMain extends BaseActivity {
 
     private static final String TAG = "ActvMain";
 
-    public static boolean skipUpdateUi = false;
+    public static int skipUpdateUi;
 
 
     @Override
@@ -105,12 +105,17 @@ public class ActvMain extends BaseActivity {
     public void onResume() {
         super.onResume();
 
-        // Those must be checked here since they depend on settings which can be changed by the user
-        // or other (out of the app) - hence ViewModel.LiveData's may be holding stale data at the
-        // moment
-        if (!skipUpdateUi)
+        // skipUpdateUi counts calls from other threads to prevent multiple calls to
+        // Info.updateUiNoDialog() when ActvMain.skipUpdateUi is set in other threads multiple times
+        // BEFORE ActvMain.onResume() is called asynchronously by OS
+        if (skipUpdateUi == 0)
+            // AppState.checkAllRequirements() must be checked here since they depend on settings
+            // which can be changed by the user or other (out of the app) - hence
+            // ActvMainViewModel.LiveData may be holding stale data at the moment
             info.updateUiAllNoDialog(appState.checkAllRequirements());
-        skipUpdateUi = false;
+
+        else if (skipUpdateUi > 0)
+            skipUpdateUi--;
     }
 
     // LANGUAGE BUTTONS ONCLICK

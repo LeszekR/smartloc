@@ -2,11 +2,10 @@ package smartloc.truckphone.features.tracking.controller.locActivator;
 
 import org.junit.Test;
 
-import smartloc.truckphone.main.controller.requirements.EProblem;
 import smartloc.truckphone.main.controller.main.mainLoop.EMainTask;
-import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestSuperclasses.InstrTestBase_Functional;
+import smartloc.truckphone.main.controller.requirements.EProblem;
 
-public class TrackActivate_MainLoop_Test extends InstrTestBase_Functional {
+public class TrackActivate_MainLoop_Test extends TrackActivateTestBase {
 
 
     private void stopMainLoopDoingExcessTasks() {
