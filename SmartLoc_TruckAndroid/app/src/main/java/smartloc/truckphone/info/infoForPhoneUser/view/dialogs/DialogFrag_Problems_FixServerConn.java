@@ -22,7 +22,7 @@ public class DialogFrag_Problems_FixServerConn extends DialogFrag_Problems {
         utilsTime = main.appGraph.utilsTime();
         this.messageFixProblemsId = R.string.dialog_problems_server_out;
         this.messageAllFixedId = R.string.dialog_problems_server_ok;
-        setParentDialogCall(dialogs::repeatInfoServerStatus);
+        setRepeatDialogRunnable(dialogs::repeatInfoServerStatus);
         setCheckProblemArrCall(appState::checkForServer);
     }
 

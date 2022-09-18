@@ -5,6 +5,7 @@ import org.jetbrains.annotations.Nullable;
 
 import javax.inject.Singleton;
 
+import lombok.Getter;
 import lombok.Setter;
 import smartloc.truckphone.R;
 import smartloc.truckphone.exceptions.EProdException;
@@ -458,7 +459,11 @@ public class Info {
         return true;
     }
 
-    public void askLocTrackerStart() {
+    @Getter
+    private boolean showLocatingProblems;
+
+    public void askLocTrackerStart(boolean showLocatingProblemsAfterwards) {
+        showLocatingProblems = showLocatingProblemsAfterwards;
         dialogs.dlgLocTrackerStart();
     }
 

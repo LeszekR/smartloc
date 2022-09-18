@@ -25,6 +25,7 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTracking.DIALOG_IF_HAS_PROBLEMS;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTracking.DIALOG_IF_HAS_PROBLEMS_EXCEPT_TRACKING_OFF;
+import static smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTracking.DIALOG_NEVER;
 import static smartloc.truckphone.info.infoForServer.EEventReport.TRACKING_OFF;
 import static smartloc.truckphone.info.infoForServer.EEventReport.TRACKING_ON;
 import static smartloc.truckphone.test_helpers.waiting_counters.EWaiter.GoogleGps_CLICKED;
@@ -280,15 +281,19 @@ public class InstrTestBase_Functional extends InstrTestBase {
                 eq(R.string.dialog_enable_tracking_from_notification_or_server_command),
                 anyInt(),
                 any(EShowAskTracking.class));
-        verify(googleGpsOnDialogSpy, times(assertDialogs.googleGpsOn_startTrackingNow_butHasOtherProblems_ShownTimes)).googleAskGpsOn(
+        verify(googleGpsOnDialogSpy, times(assertDialogs.googleGpsOn_trackingIsOn_butHasOtherProblems_ShownTimes)).googleAskGpsOn(
                 eq(R.string.dialog_enable_tracking_startNow_butHasOtherProblems),
                 anyInt(),
                 eq(DIALOG_IF_HAS_PROBLEMS));
-        verify(googleGpsOnDialogSpy, times(assertDialogs.googleGpsOn_fixForLaterTrackingStart_ShownTimes)).googleAskGpsOn(
+        verify(googleGpsOnDialogSpy, times(assertDialogs.googleGpsOn_startTrackingLater_butHasOtherProblems_ShownTimes)).googleAskGpsOn(
                 eq(R.string.dialog_enable_tracking_enableLater),
                 anyInt(),
                 eq(DIALOG_IF_HAS_PROBLEMS_EXCEPT_TRACKING_OFF));
-        verify(googleGpsOnDialogSpy, times(assertDialogs.googleGpsOn_isBetterWithGps_ShownTimes)).googleAskGpsOn(
+        verify(googleGpsOnDialogSpy, times(assertDialogs.googleGpsOn_reminders_startGpsOrTracking_ShownTimes)).googleAskGpsOn(
+                anyInt(),
+                anyInt(),
+                eq(DIALOG_NEVER));
+        verify(googleGpsOnDialogSpy, times(assertDialogs.googleGpsOn_stopTrackingCancel_isBetterWithGps_ShownTimes)).googleAskGpsOn(
                 eq(R.string.dialog_enable_tracking_switch_to_gps),
                 anyInt(),
                 eq(DIALOG_IF_HAS_PROBLEMS));
@@ -334,10 +339,10 @@ public class InstrTestBase_Functional extends InstrTestBase {
     @Builder
     public static class AssertDialogs {
         @Builder.Default final Integer googleGpsOn_fromNotification_or_ServerCommand_ShownTimes = null;
-        //        @Builder.Default final Integer googleGpsOn_TrackingOnButHasProblems_ShownTimes = null;
-        @Builder.Default final Integer googleGpsOn_startTrackingNow_butHasOtherProblems_ShownTimes = null;
-        @Builder.Default final Integer googleGpsOn_fixForLaterTrackingStart_ShownTimes = null;
-        @Builder.Default final Integer googleGpsOn_isBetterWithGps_ShownTimes = null;
+        @Builder.Default final Integer googleGpsOn_trackingIsOn_butHasOtherProblems_ShownTimes = null;
+        @Builder.Default final Integer googleGpsOn_startTrackingLater_butHasOtherProblems_ShownTimes = null;
+        @Builder.Default final Integer googleGpsOn_reminders_startGpsOrTracking_ShownTimes = null;
+        @Builder.Default final Integer googleGpsOn_stopTrackingCancel_isBetterWithGps_ShownTimes = null;
         @Builder.Default final Integer locTrackerStart_ShownTimes = null;
         @Builder.Default final Integer locTrackerStop_ShownTimes = null;
         @Builder.Default final Integer dialog_AskFixLocatingNonSpecificMsg_ShownTimes = null;
@@ -350,9 +355,10 @@ public class InstrTestBase_Functional extends InstrTestBase {
         public void verifyMe() {
             assert googleGpsOn_fromNotification_or_ServerCommand_ShownTimes != null;
 //            assert googleGpsOn_TrackingOnButHasProblems_ShownTimes != null;
-            assert googleGpsOn_startTrackingNow_butHasOtherProblems_ShownTimes != null;
-            assert googleGpsOn_fixForLaterTrackingStart_ShownTimes != null;
-            assert googleGpsOn_isBetterWithGps_ShownTimes != null;
+            assert googleGpsOn_trackingIsOn_butHasOtherProblems_ShownTimes != null;
+            assert googleGpsOn_startTrackingLater_butHasOtherProblems_ShownTimes != null;
+            assert googleGpsOn_reminders_startGpsOrTracking_ShownTimes != null;
+            assert googleGpsOn_stopTrackingCancel_isBetterWithGps_ShownTimes != null;
             assert locTrackerStart_ShownTimes != null;
             assert locTrackerStop_ShownTimes != null;
             assert dialog_AskFixLocatingNonSpecificMsg_ShownTimes != null;

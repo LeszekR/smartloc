@@ -26,7 +26,7 @@ import static smartloc.truckphone.info.infoForPhoneUser.view.dialogs.DialogParam
  * user to tap each of them and fix the problem
  * <br><br>After each such fix the <tt>DialogFrag_Problems</tt> must return to front from
  * {@link Dialogs#dialogQueue} LIFO style for the user to fix next problem. This is achieved in
- * <tt>onDetach()</tt> by calling {@link DialogFrag_Problems#parentDialogCall} what schedules the
+ * <tt>onDetach()</tt> by calling {@link DialogFrag_Problems#repeatDialogRunnable} what schedules the
  * same dialog {@link Dialogs#dialogQueue} FIFO, resulting in the dialog being
  * called back immediately after the fix. At this point fresh list of {@link EProblem}s in the
  * scope of this <tt>DialogFrag_Problems</tt> is checked immediately before showing the dialog and
@@ -52,7 +52,7 @@ public class DialogFrag_Problems extends DialogFragBase {
      * for the user to fix next problem (unless all problems have been fixed and
      * <tt>messageAllFixedId==null</tt>, when the dialog will not show again)
      */
-    @Setter private Runnable parentDialogCall;
+    @Setter private Runnable repeatDialogRunnable;
 
     /**
      * Method of {@link AppState} that returns <tt>@Nullable ProblemArr</tt> with {@link EProblem}s
@@ -214,8 +214,8 @@ public class DialogFrag_Problems extends DialogFragBase {
     public void onAttach(@NotNull Context context) {
         super.onAttach(context);
 
-        // This is the first lifecycle hook called after the app was pushed to background, killed by OS,
-        // and now is being restored from recent-apps. In such a case Android OS skips method
+        // This is the first lifecycle hook called after the app was pushed to background, killed by
+        // OS, and now is being restored from recent-apps. In such a case Android OS skips method
         // show() exposed for devs and goes straight to constructor => hence our logic preventing the
         // dialog from show if such is the need must be located in onAttach() or onCreate() - or
         // other lifecycle-hooks that come later if they are called by Android in such scenario.
@@ -251,10 +251,10 @@ public class DialogFrag_Problems extends DialogFragBase {
         // Dialogs.dialogQueue.
         // Therefore this line will schedule this DialogFrag_Problems as first in Dialogs.dialogQueue ->
         // making it show again right after the fix-dialog.
-        // I will with show either new list of problems, or success message, or not show at all -
+        // I will show with either new list of problems, or success message, or not show at all -
         // depending on DialogFrag_Problems implementation)
         if (!noProblems() && !isCancel)
-            parentDialogCall.run();
+            repeatDialogRunnable.run();
     }
 
     @Override

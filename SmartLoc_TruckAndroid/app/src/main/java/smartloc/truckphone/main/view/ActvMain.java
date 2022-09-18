@@ -214,7 +214,7 @@ public class ActvMain extends BaseActivity {
         if (appState.isTrackingOn())
             info.askLocTrackerStop();
         else
-            info.askLocTrackerStart();
+            info.askLocTrackerStart(true);
     }
 
     private void addDebugButton() {

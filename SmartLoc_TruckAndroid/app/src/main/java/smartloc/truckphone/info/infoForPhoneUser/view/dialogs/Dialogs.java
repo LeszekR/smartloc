@@ -351,27 +351,27 @@ public class Dialogs {
             dialogP.setMessageAllFixedId(messageAllFixedId);
 
             if (messageFixProblemsId == R.string.dialog_reminders_with_problems) {
-                dialogP.setParentDialogCall(this::repeatReminders);
+                dialogP.setRepeatDialogRunnable(this::repeatReminders);
                 dialogP.setCheckProblemArrCall(appState::checkForReminders);
 
             } else if (messageFixProblemsId == R.string.dialog_problems_network) {
-                dialogP.setParentDialogCall(this::repeatAskEnableNetwork);
+                dialogP.setRepeatDialogRunnable(this::repeatAskEnableNetwork);
                 dialogP.setCheckProblemArrCall(appState::checkForNetwork);
 
             } else if (messageFixProblemsId == R.string.dialog_problems_camera) {
-                dialogP.setParentDialogCall(this::repeatAskEnableCamera);
+                dialogP.setRepeatDialogRunnable(this::repeatAskEnableCamera);
                 dialogP.setCheckProblemArrCall(appState::checkForCamera);
 
             } else if (messageFixProblemsId == R.string.dialog_problems_files) {
-                dialogP.setParentDialogCall(this::repeatAskEnableGallery);
+                dialogP.setRepeatDialogRunnable(this::repeatAskEnableGallery);
                 dialogP.setCheckProblemArrCall(appState::checkForFiles);
 
             } else if (messageFixProblemsId == R.string.dialog_problems_auth) {
-                dialogP.setParentDialogCall(this::repeatAskEnableAuth);
+                dialogP.setRepeatDialogRunnable(this::repeatAskEnableAuth);
                 dialogP.setCheckProblemArrCall(appState::checkForAuth);
 
             } else if (messageFixProblemsId == R.string.dialog_problems_sender_with_problems) {
-                dialogP.setParentDialogCall(this::repeatAskEnableSending);
+                dialogP.setRepeatDialogRunnable(this::repeatAskEnableSending);
                 dialogP.setCheckProblemArrCall(appState::checkForSending);
             }
         }

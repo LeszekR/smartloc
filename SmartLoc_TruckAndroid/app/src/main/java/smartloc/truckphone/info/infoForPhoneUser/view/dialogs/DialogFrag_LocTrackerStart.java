@@ -3,9 +3,11 @@ package smartloc.truckphone.info.infoForPhoneUser.view.dialogs;
 import org.jetbrains.annotations.NotNull;
 
 import smartloc.truckphone.R;
+import smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTracking;
 
 import static smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTracking.DIALOG_IF_HAS_PROBLEMS;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTracking.DIALOG_IF_HAS_PROBLEMS_EXCEPT_TRACKING_OFF;
+import static smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTracking.DIALOG_NEVER;
 import static smartloc.truckphone.info.infoForPhoneUser.view.dialogs.DialogParams.addButton;
 
 public class DialogFrag_LocTrackerStart extends DialogFragBaseLocTracker {
@@ -60,7 +62,7 @@ public class DialogFrag_LocTrackerStart extends DialogFragBaseLocTracker {
         info.askGpsAndProblemsFix(
                 R.string.dialog_enable_tracking_startNow_butHasOtherProblems,
                 R.string.dialog_enable_tracking_now_fixed,
-                DIALOG_IF_HAS_PROBLEMS);
+                shouldAskFixLocatingProblems(DIALOG_IF_HAS_PROBLEMS));
     }
 
     private void butStartLaterOnClick() {
@@ -82,7 +84,11 @@ public class DialogFrag_LocTrackerStart extends DialogFragBaseLocTracker {
                 R.string.dialog_enable_tracking_enableLater,
                 R.string.dialog_enable_tracking_later_fixed,
                 appState.checkAllRequirements(),
-                DIALOG_IF_HAS_PROBLEMS_EXCEPT_TRACKING_OFF);
+                shouldAskFixLocatingProblems(DIALOG_IF_HAS_PROBLEMS_EXCEPT_TRACKING_OFF));
+    }
+
+    private EShowAskTracking shouldAskFixLocatingProblems(@NotNull EShowAskTracking eShowAskTracking) {
+        return info.isShowLocatingProblems() ? eShowAskTracking : DIALOG_NEVER;
     }
 
 //    private void butStartCancelOnClick() {

@@ -331,7 +331,9 @@ public class UnitTestAppModule extends AppModule {
             @NotNull Sound sound,
             @NotNull Util util) {
 
-        return spy(new Info(appState, dialogs, googleGpsOnDialog, notifications, reminders, sound, util));
+        Info info = spy(new Info(appState, dialogs, googleGpsOnDialog, notifications, reminders, sound, util));
+        googleGpsOnDialog.setInfo(info);
+        return info;
     }
 
     @Override

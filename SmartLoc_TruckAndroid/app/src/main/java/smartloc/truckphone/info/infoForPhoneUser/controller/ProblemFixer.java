@@ -290,7 +290,7 @@ public class ProblemFixer {
 
     // TRACKING
     protected void fix_TRACKING_OFF() {
-        info.askLocTrackerStart();
+        info.askLocTrackerStart(false);
 //        info.trackingAskUpdateStatus("", null);
 
         //     ... if not APP_ST.isAppVisible  => open app
