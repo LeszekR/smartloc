@@ -25,7 +25,7 @@ import static smartloc.truckphone.toolsForUnitTests.unitTestUtils.UnitTestUtils.
 
 public class MainLoop_remindersTask_Test extends UnitTestBaseRobo {
 
-    private final String TAG = getClass().getSimpleName() + "@" + this.hashCode();
+    private final String TAG = getClass().getSimpleName() + "/" + this.hashCode();
 
     private LoopTask remindersTask;
     private long timeNow;

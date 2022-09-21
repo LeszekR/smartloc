@@ -28,7 +28,7 @@ import static smartloc.truckphone.globals.utils.UtilStatic.isPositionRequest;
 public class PacketToServerUtil {
 
 
-    private final String TAG = getClass().getSimpleName() + "@" + this.hashCode();
+    private final String TAG = getClass().getSimpleName() + "/" + this.hashCode();
 
     private final Config config;
     private final UtilsTime utilsTime;

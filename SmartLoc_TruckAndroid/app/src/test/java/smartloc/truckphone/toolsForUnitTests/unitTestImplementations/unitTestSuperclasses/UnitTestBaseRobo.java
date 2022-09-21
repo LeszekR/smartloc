@@ -40,7 +40,7 @@ import static org.mockito.Mockito.reset;
 @org.robolectric.annotation.Config (application = UnitTestMain.class)   // http://robolectric.org/configuring/
 public class UnitTestBaseRobo {
 
-    private final String TAG = getClass().getSimpleName() + "@" + this.hashCode();
+    private final String TAG = getClass().getSimpleName() + "/" + this.hashCode();
 
     protected AppGraph appGraph;
 

@@ -29,7 +29,7 @@ import smartloc.truckphone.testTools.MyLog;
 @Singleton
 public class Messages {
 
-    private final String TAG = getClass().getSimpleName() + "@" + this.hashCode();
+    private final String TAG = getClass().getSimpleName() + "/" + this.hashCode();
 
     private final AppState appState;
     private final Info info;

@@ -73,7 +73,7 @@ import smartloc.truckphone.netGsmComm.model.packetToServerHandlers.PacketToServe
 @Singleton
 public class SchedulerPositioned {
 
-    private final String TAG = getClass().getSimpleName() + "@" + this.hashCode();
+    private final String TAG = getClass().getSimpleName() + "/" + this.hashCode();
 
     private final AppState appState;
     private final Info info;

@@ -28,7 +28,7 @@ import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUti
 
 public class InstrTestLocTracker extends LocTracker {
 
-    private final String TAG = getClass().getSimpleName() + "@" + this.hashCode();
+    private final String TAG = getClass().getSimpleName() + "/" + this.hashCode();
 
     private long timeLastSavedPosition;
     private long timeLastReleasedPackets;

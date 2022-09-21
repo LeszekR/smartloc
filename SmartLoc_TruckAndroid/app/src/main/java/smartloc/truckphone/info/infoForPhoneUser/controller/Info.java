@@ -25,14 +25,15 @@ import smartloc.truckphone.main.view.ActvMain;
 import smartloc.truckphone.main.view.ActvMainViewModel;
 import smartloc.truckphone.main.view.DataButtonWithIcon;
 import smartloc.truckphone.main.view.DataButtonWithText;
+import smartloc.truckphone.testTools.MyLog;
 
 import static smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTracking.DIALOG_IF_HAS_PROBLEMS_EXCEPT_TRACKING_OFF;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTracking.DIALOG_NEVER;
 
 @Singleton
-public class Info {
+public class Info /*extends Observable implements Observer*/ {
 
-    private final String TAG = getClass().getSimpleName() + "@" + this.hashCode();
+    private final String TAG = getClass().getSimpleName() + "/" + this.hashCode();
 
     @Setter private ActvMainViewModel actvMainViewModel = null;
     private final AppState appState;
@@ -44,6 +45,7 @@ public class Info {
     private final Util util;
 
     @Setter MainLoop mainLoop;
+
 
     // TODO 0: BEFORE GOING TO TODOs 1 - FIX ALL TESTS, CHECK APP WORKS NO ERRORS
 
@@ -65,6 +67,8 @@ public class Info {
         this.util = util;
 
         googleGpsOnDialog.setInfo(this);
+//        googleGpsOnDialog.addObserver(this);
+//        addObserver(dialogs);
     }
 
     // TODO 1: replace all calls to Info with external-thread subscription to Observer
@@ -76,6 +80,26 @@ public class Info {
     //     …. TODO 9: - list of subscribers;
     // }
 
+//    @Override
+//    public void update(Observable o, Object arg) {
+//        // We inform Dialogs that GoogleGpsDialog finished and next dialog should show
+//        if (o instanceof GoogleGpsOnDialog)
+//            notifyObservers();
+//    }
+
+    /**
+     * Here we show next dialog from {@link Dialogs#dialogQueue} whenever it was halted because
+     * /* Info called any screen from outside the app, so we had to async wait for our app to
+     * /* come back to front.
+     */
+    public void showNextDialog() {
+        stopWaitForAppResume();
+        dialogs.showNextDialog();
+    }
+
+    public void stopWaitForAppResume() {
+        dialogs.waitForAppResume = false;
+    }
 
     // MESSAGES */
     // ==============================================================================================
@@ -300,6 +324,9 @@ public class Info {
         ASK_PROBLEMS_FIX_SKIP_TRACKING
     }
 
+    @Getter
+    private boolean calledFromReminders;
+
     /**
      * 1. Shows Google "Turn on GPS" dialog
      * <br>
@@ -307,8 +334,9 @@ public class Info {
      * {@link Info#updateUiAll} which
      * updates tracking status in whole app (notification, tracking button).
      */
-    // TODO 0: test askGpsNoDialog()
     public void askGpsNoDialog() {
+        MyLog.d(TAG, "=====> askGpsNoDialog");
+        calledFromReminders = true;
         googleGpsOnDialog.googleAskGpsOn(0, 0, DIALOG_NEVER);
     }
 
@@ -319,27 +347,23 @@ public class Info {
      * <br><br>
      * Else calls {@link Info#updateUiAll}
      */
-    // TODO 0: test askGpsAndProblemsFix()
     public void askGpsAndProblemsFix(int messageFixProblemsId,
                                      int messageAllFixedId,
                                      @NotNull EShowAskTracking eShowProblems) {
+        MyLog.d(TAG, "=====> askGpsAndProblemsFix");
 
-        // googleGpsOnDialog.googleAskGpsOn() will ASYNCHRONOUSLY call trackingAskUpdateStatus()
+        // googleGpsOnDialog.googleAskGpsOn() will ASYNCHRONOUSLY call updateUiAll()
         if (shouldShowGoogleGpsDialog())
             googleGpsOnDialog.googleAskGpsOn(
-                    messageFixProblemsId,
-                    messageAllFixedId,
-                    eShowProblems);
+                messageFixProblemsId,
+                messageAllFixedId,
+                eShowProblems);
         else
             updateUiAll(
                     messageFixProblemsId,
                     messageAllFixedId,
                     appState.checkAllRequirements(),
                     eShowProblems);
-    }
-
-    public boolean shouldShowGoogleGpsDialog() {
-        return appState.isAppVisible() && !appState.isGpsOn();
     }
 
     public void updateUiAllNoDialog(@NotNull RequirementsProblems allProblems) {
@@ -355,14 +379,16 @@ public class Info {
      *     <tt>eShowAskTracking</tt>) shows dialog that asks the user to fix the problems</li>
      * </ul>
      *
-     * @param allProblems       all currently persisting {@link EProblem}s for reminders
+     * @param allProblems      all currently persisting {@link EProblem}s for reminders
      * @param eShowAskTracking controls when to show the ask-fix-problems dialog
-     * <br><br>
+     *                         <br><br>
      */
     public void updateUiAll(int messageFixProblemsId,
                             @Nullable Integer messageAllFixedId,
                             @NotNull RequirementsProblems allProblems,
                             @NotNull EShowAskTracking eShowAskTracking) {
+
+        MyLog.d(TAG, "=====> updateUiAll: START");
 
         notificationTrackingShowCancel(appState.isTrackingOn());
 
@@ -384,16 +410,23 @@ public class Info {
         // BUTTON TRACKING AND DIALOGS
         // ...........................................................
         if (appState.isAppVisible()) {
-            if (shouldShowAskEnableLocating(allProblems.locatingProblems, eShowAskTracking)) {
+            if (shouldShowAskEnableLocating(eShowAskTracking, allProblems.locatingProblems)) {
                 if (shouldShowLocTrackerStart(eShowAskTracking))
                     dialogs.dlgLocTrackerStart();
                 else if (shouldShowAskFixLocating(eShowAskTracking, allProblems.locatingProblems))
                     dialogs.askFixLocating(true, messageFixProblemsId, messageAllFixedId);
             }
         }
+        MyLog.d(TAG, "=====> updateUiAll: END");
+
+        calledFromReminders = false;
     }
 
-    private boolean shouldShowAskEnableLocating(@Nullable ProblemArr problems, @NotNull EShowAskTracking eShowAskTracking) {
+    public boolean shouldShowGoogleGpsDialog() {
+        return appState.isAppVisible() && !appState.isGpsOn();
+    }
+
+    private boolean shouldShowAskEnableLocating(@NotNull EShowAskTracking eShowAskTracking, @Nullable ProblemArr problems) {
         switch (eShowAskTracking) {
             case DIALOG_NEVER:
                 return false;
@@ -441,8 +474,7 @@ public class Info {
         }
     }
 
-    private boolean shouldShowAskFixLocating(@NotNull EShowAskTracking eShowProblems,
-                                             @Nullable ProblemArr problems) {
+    private boolean shouldShowAskFixLocating(@NotNull EShowAskTracking eShowProblems, @Nullable ProblemArr problems) {
 
         if (problems == null)
             return false;
@@ -459,11 +491,8 @@ public class Info {
         return true;
     }
 
-    @Getter
-    private boolean showLocatingProblems;
-
     public void askLocTrackerStart(boolean showLocatingProblemsAfterwards) {
-        showLocatingProblems = showLocatingProblemsAfterwards;
+        calledFromReminders = showLocatingProblemsAfterwards;
         dialogs.dlgLocTrackerStart();
     }
 
@@ -685,5 +714,13 @@ public class Info {
 
     public void showRestoredDialog() {
         dialogs.dlgShowRestoredDialog();
+    }
+
+    public boolean isWaitForAppResume() {
+        return dialogs.waitForAppResume;
+    }
+
+    public void startWaitForAppResume() {
+        dialogs.waitForAppResume = true;
     }
 }

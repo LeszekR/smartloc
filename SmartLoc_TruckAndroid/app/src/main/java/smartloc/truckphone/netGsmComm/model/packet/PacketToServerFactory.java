@@ -20,7 +20,7 @@ import smartloc.truckphone.netGsmComm.model.SendStorage;
 public class PacketToServerFactory {
 
 
-    private final String TAG = getClass().getSimpleName() + "@" + this.hashCode();
+    private final String TAG = getClass().getSimpleName() + "/" + this.hashCode();
 
     private final SendStorage sendStorage;
     private final PacketToServerUtil packetToServerUtil;

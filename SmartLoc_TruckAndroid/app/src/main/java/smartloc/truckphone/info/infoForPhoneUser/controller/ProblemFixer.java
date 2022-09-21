@@ -29,7 +29,7 @@ import static smartloc.truckphone.BuildConfig.APPLICATION_ID;
 public class ProblemFixer {
 
 
-    private final String TAG = getClass().getSimpleName() + "@" + this.hashCode();
+    private final String TAG = getClass().getSimpleName() + "/" + this.hashCode();
 
     private final Main main;
     protected final AppState appState;
@@ -238,7 +238,7 @@ public class ProblemFixer {
 
     protected void fix_FIREBASE_MISSING() {
         throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
-        //     UTILS.openSettings (Google);
+        // openPhoneSettingsToFix (Google? ...);
     }
 
 
@@ -306,8 +306,9 @@ public class ProblemFixer {
     }
 
     protected void fix_NETWORK_OFF() {
-        util.openPhoneSettings(EPhoneSettings.MOBILE_DATA);
+        openPhoneSettingsToFix(EPhoneSettings.MOBILE_DATA);
     }
+
 
 
     // GOOGLE
@@ -319,6 +320,13 @@ public class ProblemFixer {
 
     protected void fix_GOOGLE_OFF() {
         throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
-        //     UTILS.openSettings / Applications (GOOGLE);
+        // openPhoneSettingsToFix (GOOGLE);
     }
+
+    // =============================================================================================
+    private void openPhoneSettingsToFix(@NotNull EPhoneSettings ePhoneSettings) {
+        info.startWaitForAppResume();
+        util.openPhoneSettings(ePhoneSettings);
+    }
+
 }

@@ -8,7 +8,7 @@ import static org.mockito.Mockito.spy;
 
 public class MyParentClass {
 
-    private final String TAG = getClass().getSimpleName() + "@" + this.hashCode();
+    private final String TAG = getClass().getSimpleName() + "/" + this.hashCode();
 
     private final Handler handler;
     private Runnable runnable;

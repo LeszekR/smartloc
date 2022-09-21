@@ -22,7 +22,7 @@ import smartloc.truckphone.testTools.MyLog;
 public class OrdersStorage extends StorageBase {
 
 
-    private final String TAG = getClass().getSimpleName() + "@" + this.hashCode();
+    private final String TAG = getClass().getSimpleName() + "/" + this.hashCode();
 
     private static final String ORDERS = "orders";
 

@@ -12,7 +12,7 @@ import smartloc.truckphone.toolsForUnitTests.unitTestImplementations.unitTestMod
 
 public class UnitTestMain extends Main implements TestLifecycleApplication {
 
-    private final String TAG = getClass().getSimpleName() + "@" + this.hashCode();
+    private final String TAG = getClass().getSimpleName() + "/" + this.hashCode();
 
     // 2 ways of replacing Application for Robolectric
     // - Robolectric custom Main:  http://robolectric.org/custom-test-runner/

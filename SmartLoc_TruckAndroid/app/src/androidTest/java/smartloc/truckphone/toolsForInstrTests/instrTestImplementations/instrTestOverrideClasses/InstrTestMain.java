@@ -8,7 +8,7 @@ import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTest
 
 public class InstrTestMain extends Main {
 
-    private final String TAG = getClass().getSimpleName() + "@" + this.hashCode();
+    private final String TAG = getClass().getSimpleName() + "/" + this.hashCode();
 
     @Override
     protected void createAppGraph() {

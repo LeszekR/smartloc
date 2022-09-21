@@ -18,7 +18,7 @@ import smartloc.truckphone.main.model.ReqsStorage;
 @Singleton
 public class ExitDoor {
 
-    private final String TAG = getClass().getSimpleName() + "@" + this.hashCode();
+    private final String TAG = getClass().getSimpleName() + "/" + this.hashCode();
 
     private final Config config;
     private final AppState appState;

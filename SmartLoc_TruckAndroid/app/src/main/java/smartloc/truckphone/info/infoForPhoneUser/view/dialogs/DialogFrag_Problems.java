@@ -18,6 +18,7 @@ import smartloc.truckphone.info.infoForPhoneUser.controller.ProblemFixer;
 import smartloc.truckphone.main.controller.main.AppState;
 import smartloc.truckphone.main.controller.requirements.EProblem;
 import smartloc.truckphone.testTools.DebugSettings;
+import smartloc.truckphone.testTools.MyLog;
 
 import static smartloc.truckphone.info.infoForPhoneUser.view.dialogs.DialogParams.addButton;
 
@@ -229,6 +230,8 @@ public class DialogFrag_Problems extends DialogFragBase {
         //
         refreshProblems();
 
+        MyLog.d(TAG, "=====> onAttach: " + main.getString(messageFixProblemsId));
+
         if (noProblems() && messageAllFixedId == null)
             isDismiss = true;
         else
@@ -240,12 +243,21 @@ public class DialogFrag_Problems extends DialogFragBase {
     }
 
     @Override
-    public void onDetach() {
-        // this will trigger Dialogs.showNextDialog() - here fix-dialog will show
-        super.onDetach();
+    public void onResume(){
+        super.onResume();
+        MyLog.d(TAG, "=====> onResume: " + main.getString(messageFixProblemsId));
+    }
 
+    @Override
+    public void onDetach() {
+        MyLog.d(TAG, "=====> onDetach: " + main.getString(messageFixProblemsId));
+        MyLog.d(TAG, "=====> onDetach: isAppVisible()=" + appState.isAppVisible());
+        // this may halt Dialogs.showNextDialog() - when Info calls GoogleGpsDialog
         if (!isCancel)
             info.updateUiAllNoDialog(appState.checkAllRequirements());
+
+        // this will trigger Dialogs.showNextDialog() - here fix-dialog will show
+        super.onDetach();
 
         // By now the fix-dialog has just been shown in super.onDetach() and polled from
         // Dialogs.dialogQueue.

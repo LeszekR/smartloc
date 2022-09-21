@@ -15,7 +15,7 @@ import static smartloc.truckphone.test_helpers.TestUtils.getTimeMsNs;
 
 public class FakeTaskRunnerEngineVoid extends MainLoopEngine {
 
-    private final String TAG = getClass().getSimpleName() + "@" + this.hashCode();
+    private final String TAG = getClass().getSimpleName() + "/" + this.hashCode();
 
     @Setter private FakeTaskRunnerEngineVoid thisEngine;
     private long interval;

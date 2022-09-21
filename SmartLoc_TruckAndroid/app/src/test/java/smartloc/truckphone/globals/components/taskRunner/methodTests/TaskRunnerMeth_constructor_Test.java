@@ -45,7 +45,7 @@ import static smartloc.truckphone.toolsForUnitTests.unitTestImplementations.unit
 public class TaskRunnerMeth_constructor_Test {
 
 
-    private final String TAG = getClass().getSimpleName() + "@" + this.hashCode();
+    private final String TAG = getClass().getSimpleName() + "/" + this.hashCode();
 
     private UnitTestConfig fConfig;
     private TaskRunnerStorage fStorage;

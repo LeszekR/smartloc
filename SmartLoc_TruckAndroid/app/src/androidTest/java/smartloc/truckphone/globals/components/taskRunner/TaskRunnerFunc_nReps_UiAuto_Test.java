@@ -11,7 +11,7 @@
 //    // TODO 2: UiAutomator TaskRunner tests - up till noww this seemed impossible to test since this
 //    //  action kills the app - UIAutomator cannot cope withSimple this situation.
 //
-//    private final String TAG = getClass().getSimpleName() + "@" + this.hashCode();
+//    private final String TAG = getClass().getSimpleName() + "/" + this.hashCode();
 //
 //    // LEGEND
 //    // T - engine restarts twice withSimple interval = DELAY_INSTANT_RUN_ONCE => time to closest task

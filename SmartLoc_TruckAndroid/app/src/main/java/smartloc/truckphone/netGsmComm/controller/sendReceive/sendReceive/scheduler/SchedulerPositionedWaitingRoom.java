@@ -29,7 +29,7 @@ import smartloc.truckphone.netGsmComm.model.packet.PacketToServerUtil;
 @Singleton
 public class SchedulerPositionedWaitingRoom implements ILoopTaskSuccessChecker {
 
-    private final String TAG = getClass().getSimpleName() + "@" + this.hashCode();
+    private final String TAG = getClass().getSimpleName() + "/" + this.hashCode();
 
     private final LocStorage locStorage;
     private final SchedulerOutbox schedulerOutbox;

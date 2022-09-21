@@ -27,7 +27,7 @@ public class DebugSettings {
 
     // TODO 9: preferably - remove DEBUG_SETTINGS from everywhere here after tests
 
-    private final String TAG = getClass().getSimpleName() + "@" + this.hashCode();
+    private final String TAG = getClass().getSimpleName() + "/" + this.hashCode();
 
     // not final FOR TESTS and ActvDebug to access and set it
     // ...........................................................

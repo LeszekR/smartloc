@@ -33,7 +33,7 @@ import static smartloc.truckphone.main.controller.main.mainLoop.EMainTask.MAINLO
 @Singleton
 public class MainLoop extends TaskRunner<Void> {
 
-    protected final String TAG = getClass().getSimpleName() + "@" + this.hashCode();
+    protected final String TAG = getClass().getSimpleName() + "/" + this.hashCode();
 
     private final AppState appState;
     private final Info info;

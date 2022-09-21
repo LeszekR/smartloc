@@ -52,7 +52,7 @@ public abstract class LoopTask {
             boolean active) {
 
         if ((failedInterval == null) != (nextRunSetter == null))
-            throw MException.get(EProdException.LOOP_TASK_RUNSETTER_OR_FAILINTERVAL_NULL, getClass().getSimpleName() + "@" + this.hashCode());
+            throw MException.get(EProdException.LOOP_TASK_RUNSETTER_OR_FAILINTERVAL_NULL, getClass().getSimpleName() + "/" + this.hashCode());
 
         this.storage = storage;
         this.id = id;

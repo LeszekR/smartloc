@@ -20,7 +20,7 @@ import smartloc.truckphone.main.controller.main.mainLoop.MainLoop;
 @Singleton
 public class Config {
 
-    private final String TAG = getClass().getSimpleName() + "@" + this.hashCode();
+    private final String TAG = getClass().getSimpleName() + "/" + this.hashCode();
 
     public Config() {
         if (INTERVAL_TRACKING_FAST < 1000)

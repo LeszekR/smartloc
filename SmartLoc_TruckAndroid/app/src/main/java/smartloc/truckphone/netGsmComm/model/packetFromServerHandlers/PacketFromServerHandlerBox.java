@@ -14,7 +14,7 @@ import smartloc.truckphone.netGsmComm.model.packet.PacketFromServer;
 public class PacketFromServerHandlerBox {
 
 
-    private final String TAG = getClass().getSimpleName() + "@" + this.hashCode();
+    private final String TAG = getClass().getSimpleName() + "/" + this.hashCode();
 
     private final PacketFromServerHandler_Activation packetFromServerHandler_Activation;
     private final PacketFromServerHandler_ConfirmedMessageReception packetFromServerHandler_ConfirmedMessageReception;

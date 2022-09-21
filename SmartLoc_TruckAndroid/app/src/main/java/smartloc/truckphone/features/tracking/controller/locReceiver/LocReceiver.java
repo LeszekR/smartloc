@@ -17,7 +17,7 @@ import smartloc.truckphone.testTools.MyLog;
 @Singleton
 public class LocReceiver extends TaskRunnerEngine<Location> {
 
-    private final String TAG = getClass().getSimpleName() + "@" + this.hashCode();
+    private final String TAG = getClass().getSimpleName() + "/" + this.hashCode();
 
     private final AppState appState;
     private final LocReceiverGps locReceiverGps;

@@ -78,7 +78,16 @@ public abstract class BaseActivity
     protected void onResume() {
         super.onResume();
         currentActivity = this;
+
         runIntentAction();
+
+        // Here we show next dialog from Dialogs.dialogQueue whenever it was halted because
+        // Info called any screen from outside the app, so we had to async wait for our app to
+        // come back to front.
+        if (info.isWaitForAppResume()) {
+            info.stopWaitForAppResume();
+            info.showNextDialog();
+        }
     }
 
     @Override

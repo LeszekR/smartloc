@@ -31,7 +31,7 @@ import smartloc.truckphone.testTools.MyLog;
 abstract class LocReceiverBase implements LocationListener {
 
 
-    private final String TAG = getClass().getSimpleName() + "@" + this.hashCode();
+    private final String TAG = getClass().getSimpleName() + "/" + this.hashCode();
 
     protected Main main;
     protected Config config;

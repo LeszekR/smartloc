@@ -39,7 +39,7 @@ import static smartloc.truckphone.test_helpers.waiting_counters.WaitingUtils.jus
 
 public class LocTracker_StartStopSpeed_Test extends InstrTestBase_LocTracker {
 
-    private final String TAG = getClass().getSimpleName() + "@" + this.hashCode();
+    private final String TAG = getClass().getSimpleName() + "/" + this.hashCode();
 
 
     @Test

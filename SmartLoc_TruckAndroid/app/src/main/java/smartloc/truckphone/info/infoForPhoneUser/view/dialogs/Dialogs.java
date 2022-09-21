@@ -4,6 +4,8 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.Observable;
+import java.util.Observer;
 import java.util.concurrent.Callable;
 
 import javax.inject.Singleton;
@@ -17,15 +19,12 @@ import smartloc.truckphone.exceptions.EProdException;
 import smartloc.truckphone.exceptions.MException;
 import smartloc.truckphone.info.infoForPhoneUser.controller.Info;
 import smartloc.truckphone.info.infoForPhoneUser.controller.Reminders;
-import smartloc.truckphone.main.controller.requirements.EProblem;
 import smartloc.truckphone.main.controller.main.AppState;
+import smartloc.truckphone.main.controller.requirements.EProblem;
 import smartloc.truckphone.main.model.ReqsStorage;
 import smartloc.truckphone.testTools.MyLog;
 
 import static smartloc.truckphone.globals.utils.UtilStatic.isStringNumeric;
-import static smartloc.truckphone.main.controller.requirements.EProblem.GOOGLE_MISSING;
-import static smartloc.truckphone.main.controller.requirements.EProblem.GOOGLE_OFF;
-import static smartloc.truckphone.main.controller.requirements.EProblem.PERMISSIONS_ANY_OFF;
 import static smartloc.truckphone.info.infoForPhoneUser.view.dialogs.DialogFragBase.CONNECTOR;
 import static smartloc.truckphone.info.infoForPhoneUser.view.dialogs.DialogFrag_AskDoExit.brothersId_AskDoExit;
 import static smartloc.truckphone.info.infoForPhoneUser.view.dialogs.DialogFrag_AskDoNotExit.brothersId_AskDoNotExit;
@@ -39,6 +38,9 @@ import static smartloc.truckphone.info.infoForPhoneUser.view.dialogs.DialogFrag_
 import static smartloc.truckphone.info.infoForPhoneUser.view.dialogs.DialogFrag_Problems_FixLocating.brothersId_FixLocating;
 import static smartloc.truckphone.info.infoForPhoneUser.view.dialogs.DialogFrag_Problems_FixServerConn.brothersId_ServerStatus;
 import static smartloc.truckphone.info.infoForPhoneUser.view.dialogs.DialogFrag_ProgressAuth.brothersId_ProgressAuth;
+import static smartloc.truckphone.main.controller.requirements.EProblem.GOOGLE_MISSING;
+import static smartloc.truckphone.main.controller.requirements.EProblem.GOOGLE_OFF;
+import static smartloc.truckphone.main.controller.requirements.EProblem.PERMISSIONS_ANY_OFF;
 
 /**
  * Central hub for showing all dialogs in the app.
@@ -88,9 +90,9 @@ import static smartloc.truckphone.info.infoForPhoneUser.view.dialogs.DialogFrag_
  *     @see DialogFrag_Problems
  */
 @Singleton
-public class Dialogs {
+public class Dialogs implements Observer {
 
-    private final String TAG = getClass().getSimpleName() + "@" + this.hashCode();
+    private final String TAG = getClass().getSimpleName() + "/" + this.hashCode();
 
     private final AppState appState;
     private final ReqsStorage reqsStorage;
@@ -99,6 +101,8 @@ public class Dialogs {
      * Only protected for tests
      */
     protected final DialogQueue dialogQueue = new DialogQueue();
+
+    public boolean waitForAppResume;
 
     @Setter
     @Getter
@@ -145,6 +149,11 @@ public class Dialogs {
         // while the app was in background and got killed, and now is being restored - it will get        // null params for its injection here in inject() (called from the dialog's constructor).
         setDialogQueue(reqsStorage.getDialogQueue());
         setDialogId(reqsStorage.getDialogId());
+    }
+
+    @Override
+    public void update(Observable o, Object arg) {
+
     }
 
 
@@ -196,6 +205,14 @@ public class Dialogs {
     public synchronized void showNextDialog() {
         if (dialogShowingNow != null && dialogShowingNow.dropWaitingBrothers())
             dropDialog(dialogShowingNow.brothersId());
+
+        // Do not show next dialog from Dialogs.dialogQueue whenever it was halted because
+        // Info called any screen from outside the app, so we had to async wait for our app to
+        // come back to front.
+        // The showNextDialog()) will be called immediately by Info.showNextDialog() from
+        // BaseActivity.onResume() the moment the app comes back to front.
+        if (waitForAppResume)
+            return;
 
         if (dialogQueue.isEmpty())
             saveCurrentDialog(null, null);

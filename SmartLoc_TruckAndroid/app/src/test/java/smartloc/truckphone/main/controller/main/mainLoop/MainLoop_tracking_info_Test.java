@@ -11,7 +11,7 @@ public class MainLoop_tracking_info_Test {
 
     // TODO 1: make tests
 
-    private final String TAG = getClass().getSimpleName() + "@" + this.hashCode();
+    private final String TAG = getClass().getSimpleName() + "/" + this.hashCode();
 
     @Before
     public void setUp() throws Exception {
