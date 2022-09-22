@@ -81,13 +81,10 @@ public abstract class BaseActivity
 
         runIntentAction();
 
-        // Here we show next dialog from Dialogs.dialogQueue whenever it was halted because
-        // Info called any screen from outside the app, so we had to async wait for our app to
-        // come back to front.
-        if (info.isWaitForAppResume()) {
-            info.stopWaitForAppResume();
-            info.showNextDialog();
-        }
+        // Here we show next dialog from Dialogs.dialogQueue if it is halted because Info has called
+        // a screen from outside of the app, thus making us wait asynchronously for our app to come
+        // back to front.
+        info.showNextDialog();
     }
 
     @Override
@@ -107,7 +104,7 @@ public abstract class BaseActivity
     //==============================================================================================
     @Override
     public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
-        super. onRequestPermissionsResult(requestCode, permissions, grantResults);
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
 
         if (requestCode == StringConstants.PERMISSIONS_REQUEST_CODE) {
 
@@ -211,11 +208,11 @@ public abstract class BaseActivity
         if (isIntentAction(R.id.action_show_reminders))
             info.actionNotifShowReminder();
 
-        // We ignore TRACKING_OFF here since it gets its own notification.
+            // We ignore TRACKING_OFF here since it gets its own notification.
         else if (isIntentAction(R.id.action_turn_on_gps))
             trackingInfoAndTryStart(DIALOG_IF_HAS_PROBLEMS_EXCEPT_TRACKING_OFF);
 
-        // See comment to preceding if-case
+            // See comment to preceding if-case
         else if (isIntentAction(R.id.action_switch_to_gps))
             trackingInfoAndTryStart(DIALOG_IF_HAS_PROBLEMS_EXCEPT_TRACKING_OFF);
 

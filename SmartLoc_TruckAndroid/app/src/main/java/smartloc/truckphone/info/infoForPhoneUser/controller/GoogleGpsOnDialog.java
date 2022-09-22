@@ -44,7 +44,7 @@ import static smartloc.truckphone.test_helpers.waiting_counters.EWaiter.GoogleGp
  * <br>https: *developers.google.com/android/reference/com/google/android/gms/location/LocationSettingsResult#getLocationSettingsStates()
  */
 @Singleton
-public class GoogleGpsOnDialog /*extends Observable*/ {
+public class GoogleGpsOnDialog {
 
     private final String TAG = getClass().getSimpleName() + "/" + this.hashCode();
 
@@ -84,7 +84,6 @@ public class GoogleGpsOnDialog /*extends Observable*/ {
         // in onGpsRequestResult(...)
         ActvMain.skipUpdateUi++;
 
-        MyLog.d(TAG, "=====> googleAskGpsOn: RUN ON UI THREAD");
 
         this.messageFixProblemsId = messageFixProblemsId;
         this.messageAllFixedId = messageAllFixedId;
@@ -96,35 +95,35 @@ public class GoogleGpsOnDialog /*extends Observable*/ {
         locationRequest.setPriority(LocationRequest.PRIORITY_HIGH_ACCURACY);
 
         final SettingsClient client = LocationServices.getSettingsClient(appState.getCurrActivity());
-//        final SettingsClient client = LocationServices.getSettingsClient(actvMain);
 
         final LocationSettingsRequest request = new LocationSettingsRequest.Builder()
                 .addLocationRequest(locationRequest)
                 .setAlwaysShow(true)
                 .build();
 
-        final Task<LocationSettingsResponse> task = client.checkLocationSettings(request);
+        // this runs prevents Dialogs.showNextDialog() run before GoogleGpsDialog finished.
+        MyLog.d(TAG, "=====> googleAskGpsOn: SMARTLOC-THREAD -> 1");
+        info.startWaitForAppResume();
 
-        // TODO 0: test this:
-        //  - with some dialog in dialogQueue the dialog is shown immediately after googleAskGpsOn dialog
-//        task.addOnSuccessListener(e -> {
-//            int i = 0;
-//        });
+        final Task<LocationSettingsResponse> task = client.checkLocationSettings(request);
+        MyLog.d(TAG, "=====> googleAskGpsOn: SMARTLOC-THREAD -> 2");
+
+        task.addOnSuccessListener(e -> {
+            info.showNextDialog();
+        });
 
         task.addOnFailureListener(appState.getCurrActivity(), e -> {
+            MyLog.d(TAG, "=====> googleAskGpsOn: SMARTLOC-THREAD -> 3");
 
             // GPS is off, but this can be fixed by showing the user a dialog.
             if (e instanceof ResolvableApiException) {
-
-                // this runs on current thread - not necessarily UI thread, thus preventing
-                // Dialogs.showNextDialog() run before GoogleGpsDialog finished.
-                info.startWaitForAppResume();
+                MyLog.d(TAG, "=====> googleAskGpsOn: SMARTLOC-THREAD -> 4");
 
                 // we must only show dialog in UI thread
                 appState.getCurrActivity().runOnUiThread(
                         () -> {
                             try {
-                                MyLog.d(TAG, "=====> googleAskGpsOn: SHOW GOOGLE DIALOG");
+                                MyLog.d(TAG, "=====> googleAskGpsOn: ANDROID-THREAD -> SHOW GOOGLE DIALOG");
                                 // 2. async gets the result in BaseActivity.onActivityResult() where
                                 //    calls onGpsRequestResult() here to update tracking status and
                                 //    show tracking-problems-dialog if should
@@ -163,13 +162,13 @@ public class GoogleGpsOnDialog /*extends Observable*/ {
      */
     public void onGpsRequestResult(@NotNull Context context, int resultCode) {
 
-        MyLog.d(TAG, "=====> onGpsRequestResult: BACK THREAD ENTER METHOD");
+        MyLog.d(TAG, "=====> onGpsRequestResult: ANDROID-THREAD -> ENTER METHOD");
 
         final RequirementsProblems problems = appState.checkAllRequirements();
 
         if (!info.isCalledFromReminders())
             new Handler(Looper.getMainLooper()).post(() -> {
-                        MyLog.d(TAG, "=====> onGpsRequestResult: UI THREAD CALL Info.updateUiAll()");
+                        MyLog.d(TAG, "=====> onGpsRequestResult: SMARTLOC-THREAD -> CALL Info.updateUiAll()");
                         info.updateUiAll(
                                 messageFixProblemsId,
                                 messageAllFixedId,
@@ -195,10 +194,7 @@ public class GoogleGpsOnDialog /*extends Observable*/ {
             // - save resources - unregister LocTrackerEngine in LocationManager
             locActivator.tryStartStopLocTracker(problems.locatingProblems);
 
-//        // We inform Dialogs (via Info), that GoogleGpsDialog finished and next dialog should show
-//        notifyObservers();
-
-        MyLog.d(TAG, "=====> onGpsRequestResult: BACK THREAD END METHOD");
+        MyLog.d(TAG, "=====> onGpsRequestResult: ANDROID-THREAD -> END METHOD");
         WaitingLock.unlock(TAG, "onGpsRequestResult", GoogleGps_CLICKED);
     }
 }

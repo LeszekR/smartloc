@@ -1065,16 +1065,10 @@ public class TrackActivate_RemindTrackingGps_Test extends TrackActivateTestBase 
         // ...........................................................
         MyLog.d(TAG, "=====> TEST: showDialogReminders");
         showDialogReminders();
-        MyLog.d(TAG, "=====> TEST: clickRemindersFix_TrackingOff");
         clickRemindersFix_TrackingOff();            // calls Info.updateUi()
-        MyLog.d(TAG, "=====> TEST: clickDialogTrackingStart_StartNow");
         clickDialogTrackingStart_StartNow();        // ...Info.updateUi().GoogleGpsDialog
-        MyLog.d(TAG, "=====> TEST: clickGoogleGpsOn_TurnGpsOn");
         clickGoogleGpsOn_TurnGpsOn();               // calls Info.updateUi()
-        // TU PRZERWAŁEM - bug - reminders show gps-off but it has just been turned on
-        MyLog.d(TAG, "=====> TEST: clickDialogReminders_Ok");
         clickDialogReminders_Ok();                  // calls Info.updateUi()
-        MyLog.d(TAG, "=====> TEST: uiWaitAssertAppVisible");
         uiWaitAssertAppVisible();
 
 

@@ -185,11 +185,13 @@ public class DialogFrag_Problems extends DialogFragBase {
      * </ul>
      */
     public void fixSingleProblem(@NotNull EProblem problem) {
+        MyLog.d(TAG, "=====> fixSingleProblem: " + problem.name());
+
         // if fix opens a fix-dialog - it will be scheduled as first in Dialogs.dialogQueue
         problemFixer.fix(problem);
 
         // this will trigger onDetach() - where Dialogs.showNextDialog() will:
-        // 1. show the fix-dialog first (if such has been scheduled in the previoius line here)
+        // 1. show the fix-dialog first (if such has been scheduled here in the preceding line)
         //
         // 2. call again this dialog (with unchanged set of problems yet - they will be checked
         //    again in showDialog() and once problems=null this dialog will either show its
@@ -213,6 +215,8 @@ public class DialogFrag_Problems extends DialogFragBase {
     // =============================================================================================
     @Override
     public void onAttach(@NotNull Context context) {
+        MyLog.d(TAG, "=====> onAttach: " + main.getString(messageFixProblemsId));
+
         super.onAttach(context);
 
         // This is the first lifecycle hook called after the app was pushed to background, killed by
@@ -229,8 +233,6 @@ public class DialogFrag_Problems extends DialogFragBase {
         // fixed one of problems under this dialog buttons (see constructor's javadoc here)
         //
         refreshProblems();
-
-        MyLog.d(TAG, "=====> onAttach: " + main.getString(messageFixProblemsId));
 
         if (noProblems() && messageAllFixedId == null)
             isDismiss = true;

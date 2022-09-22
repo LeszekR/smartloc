@@ -19,6 +19,7 @@ import smartloc.truckphone.globals.utils.Util;
 import smartloc.truckphone.main.controller.main.AppState;
 import smartloc.truckphone.main.controller.main.Main;
 import smartloc.truckphone.main.controller.requirements.EProblem;
+import smartloc.truckphone.testTools.MyLog;
 
 import static smartloc.truckphone.BuildConfig.APPLICATION_ID;
 
@@ -290,6 +291,7 @@ public class ProblemFixer {
 
     // TRACKING
     protected void fix_TRACKING_OFF() {
+        MyLog.d(TAG, "=====> fix_TRACKING_OFF");
         info.askLocTrackerStart(false);
 //        info.trackingAskUpdateStatus("", null);
 
@@ -298,6 +300,7 @@ public class ProblemFixer {
     }
 
     protected void fix_GPS_OFF() {
+        MyLog.d(TAG, "=====> fix_GPS_OFF");
         info.askGpsNoDialog();
     }
 

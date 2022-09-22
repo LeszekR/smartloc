@@ -4,8 +4,6 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;
-import java.util.Observable;
-import java.util.Observer;
 import java.util.concurrent.Callable;
 
 import javax.inject.Singleton;
@@ -90,7 +88,7 @@ import static smartloc.truckphone.main.controller.requirements.EProblem.PERMISSI
  *     @see DialogFrag_Problems
  */
 @Singleton
-public class Dialogs implements Observer {
+public class Dialogs {
 
     private final String TAG = getClass().getSimpleName() + "/" + this.hashCode();
 
@@ -151,11 +149,6 @@ public class Dialogs implements Observer {
         setDialogId(reqsStorage.getDialogId());
     }
 
-    @Override
-    public void update(Observable o, Object arg) {
-
-    }
-
 
     /**
      * Middle-stop between the call <tt>showFragment()</tt> and actual showing the dialog. This method
@@ -211,6 +204,7 @@ public class Dialogs implements Observer {
         // come back to front.
         // The showNextDialog()) will be called immediately by Info.showNextDialog() from
         // BaseActivity.onResume() the moment the app comes back to front.
+        MyLog.d(TAG, "=====> showNextDialog: waitForAppResume: " + waitForAppResume);
         if (waitForAppResume)
             return;
 
@@ -220,6 +214,7 @@ public class Dialogs implements Observer {
         else {
             String dialogId = dialogQueue.poll();
             storeDialogQueue();
+            MyLog.d(TAG, "=====> showDialogById");
             showDialogById(dialogId);
         }
     }
@@ -273,11 +268,8 @@ public class Dialogs implements Observer {
         DialogFragBase dialog = createDialog();
 
         saveCurrentDialog(dialogId, dialog);
+        MyLog.d(TAG, "=====> showDialogById.dialog.showDialog()");
         dialog.showDialog();
-    }
-
-    private static class DialogHolder {
-        public DialogFragBase dialog;
     }
 
     public void saveCurrentDialog(@Nullable String dialogId, @Nullable DialogFragBase dialog) {

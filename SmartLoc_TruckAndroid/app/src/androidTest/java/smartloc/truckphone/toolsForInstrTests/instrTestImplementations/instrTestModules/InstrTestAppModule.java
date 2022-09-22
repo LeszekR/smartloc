@@ -333,8 +333,6 @@ public class InstrTestAppModule extends AppModule {
 
         Info info = spy(new Info(appState, dialogs, googleGpsOnDialog, notifications, reminders, sound, util));
         googleGpsOnDialog.setInfo(info);
-//        googleGpsOnDialog.addObserver(info);
-//        info.addObserver(dialogs);
         return info;
     }
 

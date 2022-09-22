@@ -31,7 +31,7 @@ import static smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTrack
 import static smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTracking.DIALOG_NEVER;
 
 @Singleton
-public class Info /*extends Observable implements Observer*/ {
+public class Info {
 
     private final String TAG = getClass().getSimpleName() + "/" + this.hashCode();
 
@@ -67,25 +67,7 @@ public class Info /*extends Observable implements Observer*/ {
         this.util = util;
 
         googleGpsOnDialog.setInfo(this);
-//        googleGpsOnDialog.addObserver(this);
-//        addObserver(dialogs);
     }
-
-    // TODO 1: replace all calls to Info with external-thread subscription to Observer
-    // <= extends OBSERVABLE () {
-    // }
-    // constructor () {
-    //     THIS.subscribe (LOC_TRACKER);
-    //     THIS.subscribe (MESSAGES);
-    //     …. TODO 9: - list of subscribers;
-    // }
-
-//    @Override
-//    public void update(Observable o, Object arg) {
-//        // We inform Dialogs that GoogleGpsDialog finished and next dialog should show
-//        if (o instanceof GoogleGpsOnDialog)
-//            notifyObservers();
-//    }
 
     /**
      * Here we show next dialog from {@link Dialogs#dialogQueue} whenever it was halted because
@@ -93,12 +75,10 @@ public class Info /*extends Observable implements Observer*/ {
      * /* come back to front.
      */
     public void showNextDialog() {
-        stopWaitForAppResume();
-        dialogs.showNextDialog();
-    }
-
-    public void stopWaitForAppResume() {
-        dialogs.waitForAppResume = false;
+        if (!dialogs.waitForAppResume) {
+            dialogs.waitForAppResume = false;
+            dialogs.showNextDialog();
+        }
     }
 
     // MESSAGES */
@@ -716,11 +696,8 @@ public class Info /*extends Observable implements Observer*/ {
         dialogs.dlgShowRestoredDialog();
     }
 
-    public boolean isWaitForAppResume() {
-        return dialogs.waitForAppResume;
-    }
-
     public void startWaitForAppResume() {
+        MyLog.d(TAG, "=====> startWaitForAppResume: SMARTLOC-THREAD");
         dialogs.waitForAppResume = true;
     }
 }
