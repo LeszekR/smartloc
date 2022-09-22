@@ -6,7 +6,6 @@ import android.location.LocationManager;
 
 import org.junit.Test;
 
-import smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTracking;
 import smartloc.truckphone.info.infoForServer.EEventReport;
 import smartloc.truckphone.main.controller.requirements.EProblem;
 import smartloc.truckphone.main.controller.requirements.RequirementsProblems;
@@ -487,7 +486,8 @@ public class LocTracker_ReleaseWaitingPackets_Test extends InstrTestBase_LocTrac
         // .......
         joinWaitingThread(waitingThread_A);
         // .......
-        verify(infoSpy, times(nPackets)).updateUiAll(anyInt(), anyInt(), any(RequirementsProblems.class), any(EShowAskTracking.class));
+        verify(infoSpy, times(nPackets)).updateUiAll(any(RequirementsProblems.class));
+//        verify(infoSpy, times(nPackets)).updateUiAll(anyInt(), anyInt(), any(RequirementsProblems.class), any(EShowAskTracking.class));
         verify(dialogsSpy, never()).askFixLocating(anyBoolean(), anyInt(), isNull());
         reset(infoSpy, dialogsSpy);
         // .......

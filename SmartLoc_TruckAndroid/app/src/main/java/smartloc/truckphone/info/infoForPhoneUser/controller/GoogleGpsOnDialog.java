@@ -3,8 +3,6 @@ package smartloc.truckphone.info.infoForPhoneUser.controller;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentSender;
-import android.os.Handler;
-import android.os.Looper;
 
 import com.google.android.gms.common.api.ResolvableApiException;
 import com.google.android.gms.location.LocationRequest;
@@ -119,9 +117,9 @@ public class GoogleGpsOnDialog {
             if (e instanceof ResolvableApiException) {
                 MyLog.d(TAG, "=====> googleAskGpsOn: SMARTLOC-THREAD -> 4");
 
-                // we must only show dialog in UI thread
-                appState.getCurrActivity().runOnUiThread(
-                        () -> {
+//                // we must only show dialog in UI thread
+//                appState.getCurrActivity().runOnUiThread(
+//                        () -> {
                             try {
                                 MyLog.d(TAG, "=====> googleAskGpsOn: ANDROID-THREAD -> SHOW GOOGLE DIALOG");
                                 // 2. async gets the result in BaseActivity.onActivityResult() where
@@ -133,7 +131,7 @@ public class GoogleGpsOnDialog {
                             } catch (IntentSender.SendIntentException sendEx) {
                                 // Ignore the error.
                             }
-                        });
+//                        });
             }
         });
 //        appState.getCurrActivity().runOnUiThread(
@@ -167,15 +165,16 @@ public class GoogleGpsOnDialog {
         final RequirementsProblems problems = appState.checkAllRequirements();
 
         if (!info.isCalledFromReminders())
-            new Handler(Looper.getMainLooper()).post(() -> {
+//            new Handler(Looper.getMainLooper()).post(() -> {
                         MyLog.d(TAG, "=====> onGpsRequestResult: SMARTLOC-THREAD -> CALL Info.updateUiAll()");
-                        info.updateUiAll(
+                        info.askFixTrackingLocating(
+//                        info.updateUiAll(
                                 messageFixProblemsId,
                                 messageAllFixedId,
                                 problems,
                                 eShowProblems);
-                    }
-            );
+//                    }
+//            );
 
         if (appState.isLocatingAvailable(problems.locatingProblems))
             // TODO 9: if anything is to happen asynchronously from here to when LocTracker starts
@@ -194,7 +193,7 @@ public class GoogleGpsOnDialog {
             // - save resources - unregister LocTrackerEngine in LocationManager
             locActivator.tryStartStopLocTracker(problems.locatingProblems);
 
-        MyLog.d(TAG, "=====> onGpsRequestResult: ANDROID-THREAD -> END METHOD");
+//        MyLog.d(TAG, "=====> onGpsRequestResult: ANDROID-THREAD -> END METHOD");
         WaitingLock.unlock(TAG, "onGpsRequestResult", GoogleGps_CLICKED);
     }
 }

@@ -254,9 +254,10 @@ public class DialogFrag_Problems extends DialogFragBase {
     public void onDetach() {
         MyLog.d(TAG, "=====> onDetach: " + main.getString(messageFixProblemsId));
         MyLog.d(TAG, "=====> onDetach: isAppVisible()=" + appState.isAppVisible());
-        // this may halt Dialogs.showNextDialog() - when Info calls GoogleGpsDialog
-        if (!isCancel)
-            info.updateUiAllNoDialog(appState.checkAllRequirements());
+
+//        // this may halt Dialogs.showNextDialog() - when Info calls GoogleGpsDialog
+//        if (!isCancel)
+//            info.updateUiAllNoDialog(appState.checkAllRequirements());
 
         // this will trigger Dialogs.showNextDialog() - here fix-dialog will show
         super.onDetach();

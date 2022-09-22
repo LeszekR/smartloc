@@ -6,7 +6,6 @@ import android.location.LocationManager;
 
 import org.junit.Test;
 
-import smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTracking;
 import smartloc.truckphone.info.infoForServer.EEventReport;
 import smartloc.truckphone.main.controller.main.mainLoop.EMainTask;
 import smartloc.truckphone.main.controller.requirements.EProblem;
@@ -135,7 +134,8 @@ public class LocTracker_ScheduleWaitingPackets_Test extends InstrTestBase_LocTra
         nRelease = 1;
         verify(locTrackerSpy, times(nRelease)).releasePacketsWaitingForLocation(appStateSpy.checkForLocatingNow());
         // .......
-        verify(infoSpy, times(1)).updateUiAll(anyInt(), anyInt(), any(RequirementsProblems.class), any(EShowAskTracking.class));
+        verify(infoSpy, times(1)).updateUiAll(any(RequirementsProblems.class));
+//        verify(infoSpy, times(1)).updateUiAll(anyInt(), anyInt(), any(RequirementsProblems.class), any(EShowAskTracking.class));
 //        verify(infoSpy, times(1)).updateUiTracking(anyInt(), anyInt(), nullable(ProblemArr.class), any(EShowAskTracking.class));
         verify(dialogsSpy, never()).askFixLocating(anyBoolean(), anyInt(), isNull());
         // .......
@@ -181,7 +181,8 @@ public class LocTracker_ScheduleWaitingPackets_Test extends InstrTestBase_LocTra
         nRelease = 1;
         verify(locTrackerSpy, times(nRelease)).releasePacketsWaitingForLocation(appStateSpy.checkForLocatingNow());
         // .......
-        verify(infoSpy, times(1)).updateUiAll(anyInt(), anyInt(), any(RequirementsProblems.class), any(EShowAskTracking.class));
+        verify(infoSpy, times(1)).updateUiAll(any(RequirementsProblems.class));
+//        verify(infoSpy, times(1)).updateUiAll(anyInt(), anyInt(), any(RequirementsProblems.class), any(EShowAskTracking.class));
 //        verify(infoSpy, times(1)).updateUiTracking(anyInt(), anyInt(), nullable(ProblemArr.class), any(EShowAskTracking.class));
         verify(dialogsSpy, never()).askFixLocating(anyBoolean(), anyInt(), isNull());
         // .......

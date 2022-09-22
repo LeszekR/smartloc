@@ -490,7 +490,8 @@ public class MainLoop extends TaskRunner<Void> {
      */
     // ...........................................................................
     protected void updateUi() {
-        info.updateUiAllNoDialog(allProblems);
+        info.updateUiAll(allProblems);
+//        info.updateUiAllNoDialog(allProblems);
 
         // If
         // - remaindersDialog task is not scheduled in this run of runAllTasks()

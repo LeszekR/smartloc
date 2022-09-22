@@ -94,6 +94,7 @@ public class Dialogs {
 
     private final AppState appState;
     private final ReqsStorage reqsStorage;
+    @Setter private Info info;
 
     /**
      * Only protected for tests
@@ -208,9 +209,10 @@ public class Dialogs {
         if (waitForAppResume)
             return;
 
-        if (dialogQueue.isEmpty())
+        if (dialogQueue.isEmpty()) {
             saveCurrentDialog(null, null);
-
+            info.updateUiAll(appState.checkAllRequirements());
+        }
         else {
             String dialogId = dialogQueue.poll();
             storeDialogQueue();

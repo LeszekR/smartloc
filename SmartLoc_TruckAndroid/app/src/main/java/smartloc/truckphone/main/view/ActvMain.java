@@ -112,7 +112,7 @@ public class ActvMain extends BaseActivity {
             // AppState.checkAllRequirements() must be checked here since they depend on settings
             // which can be changed by the user or other (out of the app) - hence
             // ActvMainViewModel.LiveData may be holding stale data at the moment
-            info.updateUiAllNoDialog(appState.checkAllRequirements());
+            info.updateUiAll(appState.checkAllRequirements());
 
         else if (skipUpdateUi > 0)
             skipUpdateUi--;
@@ -214,7 +214,7 @@ public class ActvMain extends BaseActivity {
         if (appState.isTrackingOn())
             info.askLocTrackerStop();
         else
-            info.askLocTrackerStart(true);
+            info.askLocTrackerStart(false);
     }
 
     private void addDebugButton() {

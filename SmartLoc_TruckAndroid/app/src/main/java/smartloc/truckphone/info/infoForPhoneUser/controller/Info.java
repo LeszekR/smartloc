@@ -5,6 +5,7 @@ import org.jetbrains.annotations.Nullable;
 
 import javax.inject.Singleton;
 
+import androidx.annotation.NonNull;
 import lombok.Getter;
 import lombok.Setter;
 import smartloc.truckphone.R;
@@ -67,6 +68,7 @@ public class Info {
         this.util = util;
 
         googleGpsOnDialog.setInfo(this);
+        dialogs.setInfo(this);
     }
 
     /**
@@ -75,7 +77,7 @@ public class Info {
      * /* come back to front.
      */
     public void showNextDialog() {
-        if (!dialogs.waitForAppResume) {
+        if (dialogs.waitForAppResume) {
             dialogs.waitForAppResume = false;
             dialogs.showNextDialog();
         }
@@ -333,13 +335,16 @@ public class Info {
         MyLog.d(TAG, "=====> askGpsAndProblemsFix");
 
         // googleGpsOnDialog.googleAskGpsOn() will ASYNCHRONOUSLY call updateUiAll()
+        // UI will be updated in BaseActivity.onResume().info.showNextDialog()
         if (shouldShowGoogleGpsDialog())
             googleGpsOnDialog.googleAskGpsOn(
                 messageFixProblemsId,
                 messageAllFixedId,
                 eShowProblems);
         else
-            updateUiAll(
+            // if any dialog will be shown then UI will be updated in Dialogs.showNextDialog()
+            // if no dialog will be shown then UI will be updated directly in updateUiAll()
+            askFixTrackingLocating(
                     messageFixProblemsId,
                     messageAllFixedId,
                     appState.checkAllRequirements(),
@@ -347,7 +352,8 @@ public class Info {
     }
 
     public void updateUiAllNoDialog(@NotNull RequirementsProblems allProblems) {
-        updateUiAll(0, 0, allProblems, DIALOG_NEVER);
+        updateUiAll(allProblems);
+//        updateUiAll(0, 0, allProblems, DIALOG_NEVER);
     }
 
     /**
@@ -363,12 +369,12 @@ public class Info {
      * @param eShowAskTracking controls when to show the ask-fix-problems dialog
      *                         <br><br>
      */
-    public void updateUiAll(int messageFixProblemsId,
-                            @Nullable Integer messageAllFixedId,
-                            @NotNull RequirementsProblems allProblems,
-                            @NotNull EShowAskTracking eShowAskTracking) {
+    public void updateUiAll(/*int messageFixProblemsId,
+                            @Nullable Integer messageAllFixedId,*/
+                            @NotNull RequirementsProblems allProblems/*,
+                            @NotNull EShowAskTracking eShowAskTracking*/) {
 
-        MyLog.d(TAG, "=====> updateUiAll: START");
+        MyLog.d(TAG, "=====> updateUiAll");
 
         notificationTrackingShowCancel(appState.isTrackingOn());
 
@@ -382,6 +388,17 @@ public class Info {
 
         buttonServerUpdate(allProblems.serverProblems);
 
+//        askFixTrackingLocating(messageFixProblemsId, messageAllFixedId, allProblems, eShowAskTracking);
+
+        calledFromReminders = false;
+    }
+
+    public void askFixTrackingLocating(
+            int messageFixProblemsId,
+            @Nullable Integer messageAllFixedId,
+            @NonNull RequirementsProblems allProblems,
+            @NonNull EShowAskTracking eShowAskTracking) {
+
         // If there are locatingProblems we do not show dialog fixLocating here because
         // - either the app is not visible
         // - or remindersDialog will show the locatingProblems just now if locating problem list has
@@ -389,17 +406,16 @@ public class Info {
         // still not time to repeat remindersDialog dialog after it was last shown)
         // BUTTON TRACKING AND DIALOGS
         // ...........................................................
-        if (appState.isAppVisible()) {
+//        if (appState.isAppVisible()) {
             if (shouldShowAskEnableLocating(eShowAskTracking, allProblems.locatingProblems)) {
                 if (shouldShowLocTrackerStart(eShowAskTracking))
                     dialogs.dlgLocTrackerStart();
                 else if (shouldShowAskFixLocating(eShowAskTracking, allProblems.locatingProblems))
                     dialogs.askFixLocating(true, messageFixProblemsId, messageAllFixedId);
             }
-        }
-        MyLog.d(TAG, "=====> updateUiAll: END");
-
-        calledFromReminders = false;
+            else
+                updateUiAll(allProblems);
+//        }
     }
 
     public boolean shouldShowGoogleGpsDialog() {
@@ -459,9 +475,9 @@ public class Info {
         if (problems == null)
             return false;
 
-        // tracking is on and there are more problems than just GPS off
-        if (appState.isTrackingOn())
-            return !problems.containsOnly(EProblem.GPS_OFF);
+//        // tracking is on and there are more problems than just GPS off
+//        if (appState.isTrackingOn())
+//            return !problems.containsOnly(EProblem.GPS_OFF);
 
         // tracking is OFF on purpose but there are other problems which will prevent it from enabling
         if (eShowProblems.equals(DIALOG_IF_HAS_PROBLEMS_EXCEPT_TRACKING_OFF))
@@ -471,8 +487,8 @@ public class Info {
         return true;
     }
 
-    public void askLocTrackerStart(boolean showLocatingProblemsAfterwards) {
-        calledFromReminders = showLocatingProblemsAfterwards;
+    public void askLocTrackerStart(boolean calledFromReminders) {
+        this.calledFromReminders = calledFromReminders;
         dialogs.dlgLocTrackerStart();
     }
 

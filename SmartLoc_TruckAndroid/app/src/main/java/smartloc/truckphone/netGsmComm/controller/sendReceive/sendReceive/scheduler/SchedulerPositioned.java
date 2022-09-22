@@ -237,7 +237,8 @@ public class SchedulerPositioned {
         final RequirementsProblems allProblems = appState.checkAllRequirements();
         locTracker.releasePacketsWaitingForLocation(allProblems.locatingProblems);
         if (updateUi)
-            info.updateUiAllNoDialog(allProblems);
+            info.updateUiAll(allProblems);
+//            info.updateUiAllNoDialog(allProblems);
     }
 
     private boolean isPositionRequest(@NotNull PacketToServer packet) {

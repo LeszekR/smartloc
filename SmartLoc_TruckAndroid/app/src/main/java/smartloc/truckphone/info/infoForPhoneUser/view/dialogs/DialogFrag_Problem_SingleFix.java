@@ -92,8 +92,8 @@ public class DialogFrag_Problem_SingleFix extends DialogFragBase {
         // this will trigger Dialogs.showNextDialog() - here fix-dialog will show
         super.onDetach();
 
-        if (!isCancel)
-            info.updateUiAllNoDialog(appState.checkAllRequirements());
+//        if (!isCancel)
+//            info.updateUiAllNoDialog(appState.checkAllRequirements());
     }
 
     private boolean isProblemFixed() {
