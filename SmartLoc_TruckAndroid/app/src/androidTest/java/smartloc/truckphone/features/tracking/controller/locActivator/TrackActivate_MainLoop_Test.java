@@ -7,7 +7,6 @@ import smartloc.truckphone.main.controller.requirements.EProblem;
 
 public class TrackActivate_MainLoop_Test extends TrackActivateTestBase {
 
-
     private void stopMainLoopDoingExcessTasks() {
         mainLoopSpy.doNothingExceptInTasks(
                 EMainTask.MAINLOOP_CHECK_REQUIREMENTS,
@@ -68,6 +67,7 @@ public class TrackActivate_MainLoop_Test extends TrackActivateTestBase {
                         .dialog_AskFixLocatingNonSpecificMsg_ShownTimes(0)
                         .dialog_AskFixLocatingDuringOrder_ShownTimes(0)
                         .dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes(0)
+                        .dialog_AskFixLocatingTrackingOnSwitchToGps_ShownTimes(0)
                         .dialog_AskFixLocatingForLater_ShownTimes(0)
                         .askReminders_ShownTimes(0)
                         .repeatReminders_ShownTimes(0)
@@ -153,6 +153,7 @@ public class TrackActivate_MainLoop_Test extends TrackActivateTestBase {
                         .dialog_AskFixLocatingNonSpecificMsg_ShownTimes(0)
                         .dialog_AskFixLocatingDuringOrder_ShownTimes(0)
                         .dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes(0)
+                        .dialog_AskFixLocatingTrackingOnSwitchToGps_ShownTimes(0)
                         .dialog_AskFixLocatingForLater_ShownTimes(0)
                         .askReminders_ShownTimes(1)
                         .repeatReminders_ShownTimes(0)
@@ -236,6 +237,7 @@ public class TrackActivate_MainLoop_Test extends TrackActivateTestBase {
                         .dialog_AskFixLocatingNonSpecificMsg_ShownTimes(0)
                         .dialog_AskFixLocatingDuringOrder_ShownTimes(0)
                         .dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes(0)
+                        .dialog_AskFixLocatingTrackingOnSwitchToGps_ShownTimes(0)
                         .dialog_AskFixLocatingForLater_ShownTimes(0)
                         .askReminders_ShownTimes(0)
                         .repeatReminders_ShownTimes(0)
@@ -291,11 +293,11 @@ public class TrackActivate_MainLoop_Test extends TrackActivateTestBase {
 
         // WHEN
         // ...........................................................
-        appStateSpy.makeProblem(EProblem.GOOGLE_OFF);
+        appStateSpy.makeProblem(EProblem.PHONE_MISSING);
         // task MAINLOOP_AUTOSTART_TRACKING will try to start LocTracker
         // since freshly cleared locStorage will return 0 on getTrackingAutoActivateDate()
         mainLoopSpy.runAllTasks();
-        uiWaitClickButtonCancel(null);
+        clickDialogReminders_Cancel();
 
 
         // THEN
@@ -321,6 +323,7 @@ public class TrackActivate_MainLoop_Test extends TrackActivateTestBase {
                         .dialog_AskFixLocatingNonSpecificMsg_ShownTimes(0)
                         .dialog_AskFixLocatingDuringOrder_ShownTimes(0)
                         .dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes(0)
+                        .dialog_AskFixLocatingTrackingOnSwitchToGps_ShownTimes(0)
                         .dialog_AskFixLocatingForLater_ShownTimes(0)
                         .askReminders_ShownTimes(1)
                         .repeatReminders_ShownTimes(0)
@@ -412,6 +415,7 @@ public class TrackActivate_MainLoop_Test extends TrackActivateTestBase {
                         .dialog_AskFixLocatingNonSpecificMsg_ShownTimes(0)
                         .dialog_AskFixLocatingDuringOrder_ShownTimes(0)
                         .dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes(0)
+                        .dialog_AskFixLocatingTrackingOnSwitchToGps_ShownTimes(0)
                         .dialog_AskFixLocatingForLater_ShownTimes(0)
                         .askReminders_ShownTimes(0)
                         .repeatReminders_ShownTimes(0)
@@ -498,6 +502,7 @@ public class TrackActivate_MainLoop_Test extends TrackActivateTestBase {
                         .dialog_AskFixLocatingNonSpecificMsg_ShownTimes(0)
                         .dialog_AskFixLocatingDuringOrder_ShownTimes(0)
                         .dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes(0)
+                        .dialog_AskFixLocatingTrackingOnSwitchToGps_ShownTimes(0)
                         .dialog_AskFixLocatingForLater_ShownTimes(0)
                         .askReminders_ShownTimes(0)
                         .repeatReminders_ShownTimes(0)
@@ -586,6 +591,7 @@ public class TrackActivate_MainLoop_Test extends TrackActivateTestBase {
                         .dialog_AskFixLocatingNonSpecificMsg_ShownTimes(0)
                         .dialog_AskFixLocatingDuringOrder_ShownTimes(0)
                         .dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes(0)
+                        .dialog_AskFixLocatingTrackingOnSwitchToGps_ShownTimes(0)
                         .dialog_AskFixLocatingForLater_ShownTimes(0)
                         .askReminders_ShownTimes(0)
                         .repeatReminders_ShownTimes(0)
@@ -669,6 +675,7 @@ public class TrackActivate_MainLoop_Test extends TrackActivateTestBase {
                         .dialog_AskFixLocatingNonSpecificMsg_ShownTimes(0)
                         .dialog_AskFixLocatingDuringOrder_ShownTimes(0)
                         .dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes(0)
+                        .dialog_AskFixLocatingTrackingOnSwitchToGps_ShownTimes(0)
                         .dialog_AskFixLocatingForLater_ShownTimes(0)
                         .askReminders_ShownTimes(0)
                         .repeatReminders_ShownTimes(0)
@@ -760,6 +767,7 @@ public class TrackActivate_MainLoop_Test extends TrackActivateTestBase {
                         .dialog_AskFixLocatingNonSpecificMsg_ShownTimes(0)
                         .dialog_AskFixLocatingDuringOrder_ShownTimes(0)
                         .dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes(0)
+                        .dialog_AskFixLocatingTrackingOnSwitchToGps_ShownTimes(0)
                         .dialog_AskFixLocatingForLater_ShownTimes(0)
                         .askReminders_ShownTimes(0)
                         .repeatReminders_ShownTimes(0)
@@ -849,6 +857,7 @@ public class TrackActivate_MainLoop_Test extends TrackActivateTestBase {
                         .dialog_AskFixLocatingNonSpecificMsg_ShownTimes(0)
                         .dialog_AskFixLocatingDuringOrder_ShownTimes(0)
                         .dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes(0)
+                        .dialog_AskFixLocatingTrackingOnSwitchToGps_ShownTimes(0)
                         .dialog_AskFixLocatingForLater_ShownTimes(0)
                         .askReminders_ShownTimes(0)
                         .repeatReminders_ShownTimes(0)

@@ -83,13 +83,13 @@ public class DialogFrag_Problem_SingleFix extends DialogFragBase {
         if (!shouldShow && !DebugSettings.DEBUG_SESSION)
             // The problem no longer persists - do not show the dialog
             // and instead immediately call next dialog from Dialogs.dialogQueue
-            // this will call onDetach() where Dialogs.showNextDialog() is called
+            // this will call onDetach() where Dialogs.showNextAppDialog() is called
             dismiss();
     }
 
     @Override
     public void onDetach() {
-        // this will trigger Dialogs.showNextDialog() - here fix-dialog will show
+        // this will trigger Dialogs.showNextAppDialog() - here fix-dialog will show
         super.onDetach();
 
 //        if (!isCancel)

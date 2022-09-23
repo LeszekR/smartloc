@@ -30,7 +30,7 @@ public class UnitTestProblemFixer extends ProblemFixer {
             @NonNull Info info,
             @NonNull LocActivator locActivator,
             @NonNull Util util) {
-        super(main, testAppState, info, locActivator, util);
+        super(main, testAppState, info, locActivator);
         this.unitTestAppState = (UnitTestAppState) appState;
     }
 

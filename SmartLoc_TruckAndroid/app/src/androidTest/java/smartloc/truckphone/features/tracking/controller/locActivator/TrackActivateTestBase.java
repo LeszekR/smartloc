@@ -41,6 +41,10 @@ class TrackActivateTestBase extends InstrTestBase_Functional {
         uiWaitClick_textIdContains(R.string.button_main_tracking_disable_or_fix);
     }
 
+    protected void clickDialogTrackingFix_forNowSwitchToGps_Cancel() {
+        uiWaitClickButtonCancel(R.string.dialog_enable_tracking_onNow_butSwitchToGps);
+    }
+
     protected void clickDialogTrackingFix_forNow_Cancel() {
         uiWaitClickButtonCancel(R.string.dialog_enable_tracking_startNow_butHasOtherProblems);
     }

@@ -106,7 +106,7 @@ public class DialogFrag_ProgressAuth extends DialogFragBase {
     public void onAttach(@NotNull Context context) {
         super.onAttach(context);
 
-        // this will call onDetach() where Dialogs.showNextDialog() is called
+        // this will call onDetach() where Dialogs.showNextAppDialog() is called
         if (!appState.isAuthCheckerWorking() && !DebugSettings.DEBUG_SESSION)
             dismiss();
     }

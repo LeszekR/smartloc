@@ -329,7 +329,7 @@
     <string name="dialog_enable_tracking_startNow_butHasOtherProblems">Tracking is on but it will not work now.\n\nTap each of the following problems to fix it:</string>
     <string name="dialog_enable_tracking_during_order">You are carrying an order.\nTracking is obligatory during order drive but it can not start now.\n\nTap each of the following problems to fix it:</string>
     <string name="dialog_enable_tracking_enableLater">When tracking starts again it will not work yet.\n\nTap each of the following problems to fix it:</string>
-    <string name="dialog_enable_tracking_switch_to_gps">Locating works but will be better with GPS on.\n\nTap here to turn it on.</string>
+    <string name="dialog_enable_tracking_onNow_butSwitchToGps">Locating works but will be better with GPS on.\n\nTap here to turn it on.</string>
     <string name="dialog_enable_tracking_now_fixed">Tracking problems are fixed.\n\nTracking will work now.</string>
     <string name="dialog_enable_tracking_later_fixed">Tracking problems are fixed.\n\nTracking is now ready to start as planned.</string>
 <!--    <string name="dialog_enable_tracking_button_start_tracking">Keep tracking</string>-->

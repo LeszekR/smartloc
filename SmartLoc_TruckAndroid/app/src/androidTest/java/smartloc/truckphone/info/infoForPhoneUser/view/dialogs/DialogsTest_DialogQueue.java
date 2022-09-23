@@ -178,7 +178,7 @@ public class DialogsTest_DialogQueue extends InstrTestBaseEspresso {
         // 6
         mainThread(() -> dialogsSpy.askInstallGoogle());      // should NOT SHOW - the problem has been fixed by now
         // 7
-        mainThread(() -> dialogsSpy.infoServerStatus());  // should NOT SHOW - it has been dropped in Dialogs.showNextDialog() because prev instance returned true from dropWaitingBrothers());
+        mainThread(() -> dialogsSpy.infoServerStatus());  // should NOT SHOW - it has been dropped in Dialogs.showNextAppDialog() because prev instance returned true from dropWaitingBrothers());
 
 
         // 1. should SHOW

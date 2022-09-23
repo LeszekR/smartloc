@@ -137,7 +137,6 @@ public class InstrTestBase_Functional extends InstrTestBase {
         // OTHER PROBLEMS OF LOCATING
         if (!withState.locAvailableOtherwise)
             appStateSpy.makeProblem(EProblem.GOOGLE_OFF);
-//            appStateSpy.makeProblem(EProblem.PERMISSION_LOC_OFF);
 
         // APP VISIBILITY
         // I know, I know - I'm using AppState object here to prep AppState mock - but using
@@ -158,12 +157,13 @@ public class InstrTestBase_Functional extends InstrTestBase {
 
         // Show the new state in UI
         mainThread(() -> {
-                    infoSpy.updateUiAllNoDialog(appStateSpy.checkAllRequirements());
+                    infoSpy.updateUiAll(appStateSpy.checkAllRequirements());
                     infoSpy.notificationRemindersShowCancel(appStateSpy.checkForReminders() != null);
 
                     doNothing().when(dialogsSpy).askReminders();
                     doNothing().when(dialogsSpy).repeatReminders();
                     doNothing().when(mainLoopEngineSpy).startLoop(nullable(ProblemArr.class), anyLong());
+                    // Reminders memorize current problems for future comparisons with newProblems
                     remindersSpy.checkShowReminders();
                 }
         );
@@ -189,7 +189,6 @@ public class InstrTestBase_Functional extends InstrTestBase {
         }
         assertEquals(withState.locAvailableOtherwise, locatingPossibleStill);
         assertEquals(!withState.locAvailableOtherwise, appStateSpy.hasProblem(EProblem.GOOGLE_OFF));
-//        assertEquals(!withState.locAvailableOtherwise, appStateSpy.hasProblem(EProblem.PERMISSION_LOC_OFF));
         // .....................................................................
         assertEquals(withState.appVisible, appStateSpy.isAppVisible());
 
@@ -294,7 +293,7 @@ public class InstrTestBase_Functional extends InstrTestBase {
                 anyInt(),
                 eq(DIALOG_NEVER));
         verify(googleGpsOnDialogSpy, times(assertDialogs.googleGpsOn_stopTrackingCancel_isBetterWithGps_ShownTimes)).googleAskGpsOn(
-                eq(R.string.dialog_enable_tracking_switch_to_gps),
+                eq(R.string.dialog_enable_tracking_onNow_butSwitchToGps),
                 anyInt(),
                 eq(DIALOG_IF_HAS_PROBLEMS));
 
@@ -304,6 +303,8 @@ public class InstrTestBase_Functional extends InstrTestBase {
                 .askFixLocating(anyBoolean(), eq(R.string.dialog_enable_tracking_during_order), anyInt());
         verify(dialogsSpy, times(assertDialogs.dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes))
                 .askFixLocating(anyBoolean(), eq(R.string.dialog_enable_tracking_startNow_butHasOtherProblems), anyInt());
+        verify(dialogsSpy, times(assertDialogs.dialog_AskFixLocatingTrackingOnSwitchToGps_ShownTimes))
+                .askFixLocating(anyBoolean(), eq(R.string.dialog_enable_tracking_onNow_butSwitchToGps), anyInt());
         verify(dialogsSpy, times(assertDialogs.dialog_AskFixLocatingForLater_ShownTimes))
                 .askFixLocating(anyBoolean(), eq(R.string.dialog_enable_tracking_enableLater), anyInt());
 
@@ -349,6 +350,7 @@ public class InstrTestBase_Functional extends InstrTestBase {
         @Builder.Default final Integer dialog_AskFixLocatingDuringOrder_ShownTimes = null;
         @Builder.Default final Integer dialog_AskFixLocatingForLater_ShownTimes = null;
         @Builder.Default final Integer dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes = null;
+        @Builder.Default final Integer dialog_AskFixLocatingTrackingOnSwitchToGps_ShownTimes = null;
         @Builder.Default final Integer askReminders_ShownTimes = null;
         @Builder.Default final Integer repeatReminders_ShownTimes = null;
 
@@ -365,6 +367,7 @@ public class InstrTestBase_Functional extends InstrTestBase {
             assert dialog_AskFixLocatingDuringOrder_ShownTimes != null;
             assert dialog_AskFixLocatingForLater_ShownTimes != null;
             assert dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes != null;
+            assert dialog_AskFixLocatingTrackingOnSwitchToGps_ShownTimes != null;
             assert askReminders_ShownTimes != null;
             assert repeatReminders_ShownTimes != null;
         }

@@ -23,7 +23,6 @@ import smartloc.truckphone.globals.components.model.ProblemArr;
 import smartloc.truckphone.info.infoForPhoneUser.view.dialogs.Dialogs;
 import smartloc.truckphone.main.controller.main.AppState;
 import smartloc.truckphone.main.controller.requirements.RequirementsProblems;
-import smartloc.truckphone.main.view.ActvMain;
 import smartloc.truckphone.testTools.MyLog;
 import smartloc.truckphone.test_helpers.waiting_counters.WaitingLock;
 
@@ -78,9 +77,9 @@ public class GoogleGpsOnDialog {
                                int messageAllFixedId,
                                @NotNull EShowAskTracking eShowProblems) {
 
-        // stop ActvMain updating UI because GoogleGpsDialog will call it in a moment asynchronously
-        // in onGpsRequestResult(...)
-        ActvMain.skipUpdateUi++;
+//        // stop ActvMain updating UI because GoogleGpsDialog will call it in a moment asynchronously
+//        // in onGpsRequestResult(...)
+//        ActvMain.skipUpdateUi++;
 
 
         this.messageFixProblemsId = messageFixProblemsId;
@@ -99,15 +98,15 @@ public class GoogleGpsOnDialog {
                 .setAlwaysShow(true)
                 .build();
 
-        // this runs prevents Dialogs.showNextDialog() run before GoogleGpsDialog finished.
+        // this runs prevents Dialogs.showNextAppDialog() run before GoogleGpsDialog finished.
         MyLog.d(TAG, "=====> googleAskGpsOn: SMARTLOC-THREAD -> 1");
-        info.startWaitForAppResume();
+//        info.startWaitForAppResume();
 
         final Task<LocationSettingsResponse> task = client.checkLocationSettings(request);
         MyLog.d(TAG, "=====> googleAskGpsOn: SMARTLOC-THREAD -> 2");
 
         task.addOnSuccessListener(e -> {
-            info.showNextDialog();
+            info.showNextAppDialog();
         });
 
         task.addOnFailureListener(appState.getCurrActivity(), e -> {
@@ -164,7 +163,7 @@ public class GoogleGpsOnDialog {
 
         final RequirementsProblems problems = appState.checkAllRequirements();
 
-        if (!info.isCalledFromReminders())
+//        if (!info.isCalledFromReminders())
 //            new Handler(Looper.getMainLooper()).post(() -> {
                         MyLog.d(TAG, "=====> onGpsRequestResult: SMARTLOC-THREAD -> CALL Info.updateUiAll()");
                         info.askFixTrackingLocating(

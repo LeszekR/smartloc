@@ -797,32 +797,6 @@ public class InstrTestBase {
         assertTrue(deviceWaitForGone(bySelector, waitTimeMs));
     }
 
-//    protected void uiWaitAssertVisibleTextsContained(@NotNull String... texts) {
-//        boolean success = false;
-//        for (String tx : texts) {
-//            if (deviceWaitForVisible(uiByTextContains(tx)))
-//                success = true;
-//        }
-//        assertTrue(success);
-//    }
-//
-//    protected void uiWaitAssertVisibleTextIdsContained(int... textIds) {
-//        boolean success = false;
-//        for (int txId : textIds) {
-//            if (deviceWaitForVisible(uiByTextContainsId(txId)))
-//                success = true;
-//        }
-//        assertTrue(success);
-//    }
-//
-//    protected void uiWaitAssertGoneByTextsContained(@NotNull String... texts) {
-//        boolean success = false;
-//        for (String tx : texts)
-//            success |= deviceWaitForGone(uiByTextContains(tx)) != null;
-//
-//        assertTrue(success);
-//    }
-
 
     /**
      * FIND UIOBJECTS
@@ -899,7 +873,6 @@ public class InstrTestBase {
                 uiWaitFindBy(uiByTextContains(tx)).click();
                 if (waitTillGone)
                     device.waitForWindowUpdate(PACKAGE_NAME, waitTimeMs());
-//                    uiWaitAssertGone(uiByTextContains(tx));
                 break;
             }
         }

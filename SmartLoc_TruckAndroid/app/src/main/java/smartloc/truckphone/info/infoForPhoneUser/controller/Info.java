@@ -6,12 +6,12 @@ import org.jetbrains.annotations.Nullable;
 import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
-import lombok.Getter;
 import lombok.Setter;
 import smartloc.truckphone.R;
 import smartloc.truckphone.exceptions.EProdException;
 import smartloc.truckphone.exceptions.MException;
 import smartloc.truckphone.globals.components.model.ProblemArr;
+import smartloc.truckphone.globals.utils.EPhoneSettings;
 import smartloc.truckphone.globals.utils.Util;
 import smartloc.truckphone.info.infoForPhoneUser.model.EServerStatus;
 import smartloc.truckphone.info.infoForPhoneUser.view.dialogs.DialogFrag_ProgressAuth;
@@ -47,6 +47,7 @@ public class Info {
 
     @Setter MainLoop mainLoop;
 
+    private boolean calledFromReminders;
 
     // TODO 0: BEFORE GOING TO TODOs 1 - FIX ALL TESTS, CHECK APP WORKS NO ERRORS
 
@@ -73,10 +74,11 @@ public class Info {
 
     /**
      * Here we show next dialog from {@link Dialogs#dialogQueue} whenever it was halted because
-     * /* Info called any screen from outside the app, so we had to async wait for our app to
-     * /* come back to front.
+     * Info called any screen from outside the app, so we had to async wait for our app to
+     * come back to front. This happens whey we have just run GoogleGpsDialog, phone Settings, etc
+     * and now we are coming back to our app.
      */
-    public void showNextDialog() {
+    public void showNextAppDialog() {
         if (dialogs.waitForAppResume) {
             dialogs.waitForAppResume = false;
             dialogs.showNextDialog();
@@ -286,6 +288,13 @@ public class Info {
     }
 
 
+    // =============================================================================================
+    public void openPhoneSettingsToFix(@NotNull EPhoneSettings ePhoneSettings, ProblemFixer problemFixer) {
+        startWaitForAppResume();
+        util.openPhoneSettings(ePhoneSettings);
+    }
+
+
     // TRACKING
     // =============================================================================================
     // TODO 9: - if:
@@ -306,9 +315,6 @@ public class Info {
         ASK_PROBLEMS_FIX_SKIP_TRACKING
     }
 
-    @Getter
-    private boolean calledFromReminders;
-
     /**
      * 1. Shows Google "Turn on GPS" dialog
      * <br>
@@ -317,9 +323,8 @@ public class Info {
      * updates tracking status in whole app (notification, tracking button).
      */
     public void askGpsNoDialog() {
-        MyLog.d(TAG, "=====> askGpsNoDialog");
         calledFromReminders = true;
-        googleGpsOnDialog.googleAskGpsOn(0, 0, DIALOG_NEVER);
+        askGoogleGps(0, 0, DIALOG_NEVER);
     }
 
     /**
@@ -334,16 +339,13 @@ public class Info {
                                      @NotNull EShowAskTracking eShowProblems) {
         MyLog.d(TAG, "=====> askGpsAndProblemsFix");
 
-        // googleGpsOnDialog.googleAskGpsOn() will ASYNCHRONOUSLY call updateUiAll()
-        // UI will be updated in BaseActivity.onResume().info.showNextDialog()
+        // googleGpsOnDialog.googleAskGpsOn() will async call askFixTrackingLocating()
         if (shouldShowGoogleGpsDialog())
-            googleGpsOnDialog.googleAskGpsOn(
-                messageFixProblemsId,
-                messageAllFixedId,
-                eShowProblems);
+            askGoogleGps(
+                    messageFixProblemsId,
+                    messageAllFixedId,
+                    eShowProblems);
         else
-            // if any dialog will be shown then UI will be updated in Dialogs.showNextDialog()
-            // if no dialog will be shown then UI will be updated directly in updateUiAll()
             askFixTrackingLocating(
                     messageFixProblemsId,
                     messageAllFixedId,
@@ -351,10 +353,19 @@ public class Info {
                     eShowProblems);
     }
 
-    public void updateUiAllNoDialog(@NotNull RequirementsProblems allProblems) {
-        updateUiAll(allProblems);
-//        updateUiAll(0, 0, allProblems, DIALOG_NEVER);
+    private void askGoogleGps(int messageFixProblemsId, int messageAllFixedId, @NotNull EShowAskTracking eShowProblems) {
+        MyLog.d(TAG, "=====> askGoogleGps");
+        startWaitForAppResume();
+        googleGpsOnDialog.googleAskGpsOn(
+                messageFixProblemsId,
+                messageAllFixedId,
+                eShowProblems);
     }
+
+//    public void updateUiAllNoDialog(@NotNull RequirementsProblems allProblems) {
+//        updateUiAll(allProblems);
+////        updateUiAll(0, 0, allProblems, DIALOG_NEVER);
+//    }
 
     /**
      * Updates tracking status for the user:
@@ -399,13 +410,14 @@ public class Info {
             @NonNull RequirementsProblems allProblems,
             @NonNull EShowAskTracking eShowAskTracking) {
 
+        if (calledFromReminders)
+            return;
+
         // If there are locatingProblems we do not show dialog fixLocating here because
         // - either the app is not visible
         // - or remindersDialog will show the locatingProblems just now if locating problem list has
         // just changed (Reminders will not show if the locatingProblems have not changed and it is
         // still not time to repeat remindersDialog dialog after it was last shown)
-        // BUTTON TRACKING AND DIALOGS
-        // ...........................................................
 //        if (appState.isAppVisible()) {
             if (shouldShowAskEnableLocating(eShowAskTracking, allProblems.locatingProblems)) {
                 if (shouldShowLocTrackerStart(eShowAskTracking))
@@ -413,8 +425,8 @@ public class Info {
                 else if (shouldShowAskFixLocating(eShowAskTracking, allProblems.locatingProblems))
                     dialogs.askFixLocating(true, messageFixProblemsId, messageAllFixedId);
             }
-            else
-                updateUiAll(allProblems);
+//            else
+//                updateUiAll(allProblems);
 //        }
     }
 
@@ -666,7 +678,7 @@ public class Info {
      * {@link MainLoop} to guarantee their interval in <tt>MainLoop</tt> is properly maintained
      * and adjusted.)
      */
-    public void actionNotifShowReminder() {
+    public void actionNotifShowReminders() {
         reminders.checkShowReminders();
     }
 

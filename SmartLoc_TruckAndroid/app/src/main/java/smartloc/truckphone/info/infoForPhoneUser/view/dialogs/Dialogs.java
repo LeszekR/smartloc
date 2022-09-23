@@ -203,9 +203,9 @@ public class Dialogs {
         // Do not show next dialog from Dialogs.dialogQueue whenever it was halted because
         // Info called any screen from outside the app, so we had to async wait for our app to
         // come back to front.
-        // The showNextDialog()) will be called immediately by Info.showNextDialog() from
+        // The showNextAppDialog()) will be called immediately by Info.showNextAppDialog() from
         // BaseActivity.onResume() the moment the app comes back to front.
-        MyLog.d(TAG, "=====> showNextDialog: waitForAppResume: " + waitForAppResume);
+        MyLog.d(TAG, "=====> showNextAppDialog: waitForAppResume: " + waitForAppResume);
         if (waitForAppResume)
             return;
 

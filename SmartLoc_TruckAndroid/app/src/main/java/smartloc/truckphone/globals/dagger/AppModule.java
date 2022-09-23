@@ -182,7 +182,7 @@ public class AppModule {
     @Singleton
     @Provides
     protected ProblemFixer provideProblemFixer(Main main, AppState appState, Info info, LocActivator locActivator, Util util) {
-        return new ProblemFixer(main, appState, info, locActivator, util);
+        return new ProblemFixer(main, appState, info, locActivator);
     }
 
     @Singleton

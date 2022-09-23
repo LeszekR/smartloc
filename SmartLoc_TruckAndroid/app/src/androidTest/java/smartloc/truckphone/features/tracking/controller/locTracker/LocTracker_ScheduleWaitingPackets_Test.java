@@ -88,7 +88,8 @@ public class LocTracker_ScheduleWaitingPackets_Test extends InstrTestBase_LocTra
         nRelease = 1;
         verify(locTrackerSpy, times(nRelease)).releasePacketsWaitingForLocation(appStateSpy.checkForLocatingNow());
         // .......
-        verify(infoSpy, times(1)).updateUiAllNoDialog(any(RequirementsProblems.class));
+        verify(infoSpy, times(1)).updateUiAll(any(RequirementsProblems.class));
+//        verify(infoSpy, times(1)).updateUiAllNoDialog(any(RequirementsProblems.class));
         verify(dialogsSpy, never()).askFixLocating(anyBoolean(), anyInt(), isNull());
         // .......
         assertFalse(taskLocReleasePackets.isActive());

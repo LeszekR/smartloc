@@ -173,7 +173,7 @@ abstract class DialogFragBase extends DialogFragment {
         // is being restored from recent-apps, and the dialog will not show (e.g. it is
         // DialogFrag_Problems with messageAllFixedId=null, or DialogFrag_ProgressAuth while
         // auth is already done) => then the dialog instead of showing will call
-        // Dialogs.showNextDialog() => but at this moment the app is not visible, what will
+        // Dialogs.showNextAppDialog() => but at this moment the app is not visible, what will
         // result in NOT SHOWING the next dialog if we poll it from dialogQueue and
         // call its DialogFragBase.showDialog()
         if (appState.isAppVisible())

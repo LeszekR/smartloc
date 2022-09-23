@@ -388,7 +388,6 @@ public enum EProblem {
                 PERMISSION_LOC_OFF,
                 RODO_MISSING,
                 RODO_DENIED
-
         );
 
         TRACKING_OFF.setHidingParents(

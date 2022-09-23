@@ -30,7 +30,7 @@ public class InstrTestProblemFixer extends ProblemFixer {
             @NonNull Info info,
             @NonNull LocActivator locActivator,
             @NonNull Util util) {
-        super(main, testAppState, info, locActivator, util);
+        super(main, testAppState, info, locActivator);
         this.instrTestAppState = (InstrTestAppState) appState;
     }
 

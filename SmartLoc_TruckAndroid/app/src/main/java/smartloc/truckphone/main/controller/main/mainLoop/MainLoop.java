@@ -491,6 +491,7 @@ public class MainLoop extends TaskRunner<Void> {
     // ...........................................................................
     protected void updateUi() {
         info.updateUiAll(allProblems);
+
 //        info.updateUiAllNoDialog(allProblems);
 
         // If

@@ -190,7 +190,7 @@ public class DialogFrag_Problems extends DialogFragBase {
         // if fix opens a fix-dialog - it will be scheduled as first in Dialogs.dialogQueue
         problemFixer.fix(problem);
 
-        // this will trigger onDetach() - where Dialogs.showNextDialog() will:
+        // this will trigger onDetach() - where Dialogs.showNextAppDialog() will:
         // 1. show the fix-dialog first (if such has been scheduled here in the preceding line)
         //
         // 2. call again this dialog (with unchanged set of problems yet - they will be checked
@@ -255,11 +255,11 @@ public class DialogFrag_Problems extends DialogFragBase {
         MyLog.d(TAG, "=====> onDetach: " + main.getString(messageFixProblemsId));
         MyLog.d(TAG, "=====> onDetach: isAppVisible()=" + appState.isAppVisible());
 
-//        // this may halt Dialogs.showNextDialog() - when Info calls GoogleGpsDialog
+//        // this may halt Dialogs.showNextAppDialog() - when Info calls GoogleGpsDialog
 //        if (!isCancel)
 //            info.updateUiAllNoDialog(appState.checkAllRequirements());
 
-        // this will trigger Dialogs.showNextDialog() - here fix-dialog will show
+        // this will trigger Dialogs.showNextAppDialog() - here fix-dialog will show
         super.onDetach();
 
         // By now the fix-dialog has just been shown in super.onDetach() and polled from

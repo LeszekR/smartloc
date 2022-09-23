@@ -264,7 +264,8 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
 
         // prepare app with tracking disabled
         locStorage.setTrackingEnabled(false);
-        mainThread(() -> appGraph.info().updateUiAllNoDialog(appStateSpy.checkAllRequirements()));
+        mainThread(() -> appGraph.info().updateUiAll(appStateSpy.checkAllRequirements()));
+//        mainThread(() -> appGraph.info().updateUiAllNoDialog(appStateSpy.checkAllRequirements()));
 //        mainThread(() -> appGraph.info().trackingAskUpdateStatus(
 //                R.string.dialog_enable_tracking_from_notification_or_server_command,
 //                R.string.dialog_enable_tracking_now_fixed,
@@ -365,7 +366,8 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
 
         // prepare app with tracking disabled
         locStorage.setTrackingEnabled(true);
-        mainThread(() -> appGraph.info().updateUiAllNoDialog(new RequirementsProblems(null, null, null, null)));
+        mainThread(() -> appGraph.info().updateUiAll(new RequirementsProblems(null, null, null, null)));
+//        mainThread(() -> appGraph.info().updateUiAllNoDialog(new RequirementsProblems(null, null, null, null)));
 //        mainThread(() -> appGraph.info().trackingAskUpdateStatus(
 //                R.string.dialog_enable_tracking_from_notification_or_server_command,
 //                R.string.dialog_enable_tracking_now_fixed,

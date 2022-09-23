@@ -2,8 +2,6 @@ package smartloc.truckphone.info.infoForPhoneUser.controller;
 
 import android.content.Intent;
 
-import org.jetbrains.annotations.NotNull;
-
 import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
@@ -15,7 +13,6 @@ import smartloc.truckphone.features.orders.view.ActvOrdersAll;
 import smartloc.truckphone.features.tracking.controller.LocActivator;
 import smartloc.truckphone.globals.components.model.ProblemArr;
 import smartloc.truckphone.globals.utils.EPhoneSettings;
-import smartloc.truckphone.globals.utils.Util;
 import smartloc.truckphone.main.controller.main.AppState;
 import smartloc.truckphone.main.controller.main.Main;
 import smartloc.truckphone.main.controller.requirements.EProblem;
@@ -36,7 +33,6 @@ public class ProblemFixer {
     protected final AppState appState;
     protected final Info info;
     protected final LocActivator locActivator;
-    protected final Util util;
 
     @Setter private ProblemArr problems;
 
@@ -45,13 +41,12 @@ public class ProblemFixer {
             @NonNull Main main,
             @NonNull AppState appState,
             @NonNull Info info,
-            @NonNull LocActivator locActivator, @NotNull Util util) {
+            @NonNull LocActivator locActivator) {
 
         this.main = main;
         this.appState = appState;
         this.info = info;
         this.locActivator = locActivator;
-        this.util = util;
     }
 
     // PUBLIC
@@ -239,7 +234,7 @@ public class ProblemFixer {
 
     protected void fix_FIREBASE_MISSING() {
         throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
-        // openPhoneSettingsToFix (Google? ...);
+        //  info.openPhoneSettingsToFix (Google? ...);
     }
 
 
@@ -309,7 +304,7 @@ public class ProblemFixer {
     }
 
     protected void fix_NETWORK_OFF() {
-        openPhoneSettingsToFix(EPhoneSettings.MOBILE_DATA);
+        info.openPhoneSettingsToFix(EPhoneSettings.MOBILE_DATA, this);
     }
 
 
@@ -323,13 +318,7 @@ public class ProblemFixer {
 
     protected void fix_GOOGLE_OFF() {
         throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
-        // openPhoneSettingsToFix (GOOGLE);
-    }
-
-    // =============================================================================================
-    private void openPhoneSettingsToFix(@NotNull EPhoneSettings ePhoneSettings) {
-        info.startWaitForAppResume();
-        util.openPhoneSettings(ePhoneSettings);
+        //  info.openPhoneSettingsToFix (GOOGLE);
     }
 
 }

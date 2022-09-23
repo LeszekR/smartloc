@@ -79,7 +79,7 @@ public class DialogFrag_LocTrackerStop extends DialogFragBaseLocTracker {
                     DIALOG_IF_HAS_PROBLEMS);
         else if (!appState.isGpsOn())
             info.askGpsAndProblemsFix(
-                    R.string.dialog_enable_tracking_switch_to_gps,
+                    R.string.dialog_enable_tracking_onNow_butSwitchToGps,
                     R.string.dialog_enable_tracking_now_fixed,
                     DIALOG_IF_HAS_PROBLEMS);
     }

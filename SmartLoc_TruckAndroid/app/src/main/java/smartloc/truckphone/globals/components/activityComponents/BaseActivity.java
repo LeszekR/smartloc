@@ -24,7 +24,6 @@ import smartloc.truckphone.info.infoForPhoneUser.controller.Info;
 import smartloc.truckphone.main.controller.main.AppState;
 import smartloc.truckphone.main.controller.main.Main;
 import smartloc.truckphone.main.model.ReqsStorage;
-import smartloc.truckphone.main.view.ActvMain;
 import smartloc.truckphone.testTools.MyLog;
 
 import static smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTracking.DIALOG_IF_HAS_PROBLEMS;
@@ -79,12 +78,13 @@ public abstract class BaseActivity
         super.onResume();
         currentActivity = this;
 
-        runIntentAction();
+        boolean shouldShowNextAppDialog = runIntentAction();
 
         // Here we show next dialog from Dialogs.dialogQueue if it is halted because Info has called
         // a screen from outside of the app, thus making us wait asynchronously for our app to come
         // back to front.
-        info.showNextDialog();
+        if (shouldShowNextAppDialog)
+            info.showNextAppDialog();
     }
 
     @Override
@@ -197,16 +197,18 @@ public abstract class BaseActivity
         this.intent = intent;
     }
 
-    private void runIntentAction() {
+    private boolean runIntentAction() {
         if (intent == null || intent.getExtras() == null) {
             MyLog.v(LOG_TAG,
                     "....>> runIntentAction(): intent = " + (intent == null ? "NULL" : "NOT NULL")
                             + (intent == null ? "" : ", getExtras() = NULL"));
-            return;
+            return true;
         }
 
+        boolean showNextAppDialog = false;
+
         if (isIntentAction(R.id.action_show_reminders))
-            info.actionNotifShowReminder();
+            info.actionNotifShowReminders();
 
             // We ignore TRACKING_OFF here since it gets its own notification.
         else if (isIntentAction(R.id.action_turn_on_gps))
@@ -222,7 +224,11 @@ public abstract class BaseActivity
         else if (isIntentAction(R.id.action_turn_on_network))
             util.openPhoneSettings(EPhoneSettings.MOBILE_DATA);
 
+        else
+            showNextAppDialog = true;
+
         intent = null;
+        return showNextAppDialog;
     }
 
     private void trackingInfoAndTryStart(EShowAskTracking eShowAskTracking) {
@@ -230,8 +236,8 @@ public abstract class BaseActivity
         // LocActivator.tryStartStopLocTracker() asynchronously on receiving user decision
         final boolean willStartTrackingAsynchronously = info.shouldShowGoogleGpsDialog();
 
-        // stop ActvMain updating UI because we're just calling it here
-        ActvMain.skipUpdateUi++;
+//        // stop ActvMain updating UI because we're just calling it here
+//        ActvMain.skipUpdateUi++;
 
         // Info will check for itself whether it should show GoogleGpsDialog and will act accordingly
         info.askGpsAndProblemsFix(
