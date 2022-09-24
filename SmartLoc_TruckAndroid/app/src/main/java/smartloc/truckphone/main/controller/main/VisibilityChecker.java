@@ -20,7 +20,7 @@ public class VisibilityChecker {
     private boolean isActivityChangingConfiguration = false;
     private boolean isGoneToBackground = true;
 
-    @Getter FragmentActivity activity;
+    @Getter private FragmentActivity activity;
 
 
     @Inject

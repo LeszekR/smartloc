@@ -3,6 +3,7 @@ package smartloc.truckphone.features.tracking.controller.locActivator;
 import org.junit.Test;
 
 import smartloc.truckphone.globals.components.model.ProblemArr;
+import smartloc.truckphone.testTools.MyLog;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.doReturn;
@@ -2164,6 +2165,7 @@ public class TrackActivate_NotifAskGps_Test extends TrackActivateTestBase {
         // TU PRZERWAŁEM - test fails - tidy-up calling updateUi from notifications - note:
         // - ActvMain calls info.updateUi()
         // - BaseActivity calls info.showNextAppDialog()->updateUi() too
+        MyLog.d(TAG, "=====> TEST START");
         clickNotifAskGps();
         clickGoogleGpsOn_TurnGpsOn();
         clickDialogTrackingFix_fromNotification_Cancel();

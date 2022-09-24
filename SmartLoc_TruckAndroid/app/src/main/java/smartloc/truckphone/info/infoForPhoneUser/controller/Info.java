@@ -79,14 +79,16 @@ public class Info {
      * and now we are coming back to our app.
      */
     public void showNextAppDialog() {
+        MyLog.i(TAG, "=====> showNextAppDialog 1");
         if (dialogs.waitForAppResume) {
+            MyLog.i(TAG, "=====> showNextAppDialog 2");
             dialogs.waitForAppResume = false;
             dialogs.showNextDialog();
         }
     }
 
     // MESSAGES */
-    // ==============================================================================================
+    // =====================================================================================================================
     public void showNewMsg() {
         // TODO 3: add support for badges ICONS.addLaunchNewMsgsNo;
 
@@ -136,7 +138,7 @@ public class Info {
 
 
     // ORDERS */
-    // ==============================================================================================
+    // =====================================================================================================================
     public void showNewOrder() {
         // TODO 3: add support for badges ICONS.addLaunchNewMsgsNo;
 
@@ -191,7 +193,7 @@ public class Info {
 
 
     // SERVER STATUS */
-    // ==============================================================================================
+    // =====================================================================================================================
     public void showServerStatus(@Nullable ProblemArr problems) {
 
         // TODO 1: TEST when app is visible
@@ -233,14 +235,14 @@ public class Info {
     }
 
     // SENDER
-    // ==============================================================================================
+    // =====================================================================================================================
     public void askEnableSender(@NotNull ProblemArr problems) {
         dialogs.repeatAskEnableSending();
     }
 
 
     // GOOGLE */
-    // ==============================================================================================
+    // =====================================================================================================================
     // TODO 2: TEST all cases of askGoogle()
     public void askGoogle() {
         if (appState.isAppVisible())
@@ -268,7 +270,7 @@ public class Info {
     //  whose actions are not tested as part of functional tests
 
     // RODO */
-    // =============================================================================================
+    // ====================================================================================================================
     public void infAskRodo() {
         if (appState.isAppVisible())
             dialogs.askRodo();
@@ -288,15 +290,15 @@ public class Info {
     }
 
 
-    // =============================================================================================
-    public void openPhoneSettingsToFix(@NotNull EPhoneSettings ePhoneSettings, ProblemFixer problemFixer) {
+    // ====================================================================================================================
+    public void openPhoneSettingsToFix(@NotNull EPhoneSettings ePhoneSettings) {
         startWaitForAppResume();
         util.openPhoneSettings(ePhoneSettings);
     }
 
 
     // TRACKING
-    // =============================================================================================
+    // ====================================================================================================================
     // TODO 9: - if:
     //  - tracking is off while should be on (order under way) - ask user for turning on and solving problems.
     //  - tracking is off while does not have to be on - do NOT ask the user for tracking and solving
@@ -382,7 +384,7 @@ public class Info {
      */
     public void updateUiAll(/*int messageFixProblemsId,
                             @Nullable Integer messageAllFixedId,*/
-                            @NotNull RequirementsProblems allProblems/*,
+            @NotNull RequirementsProblems allProblems/*,
                             @NotNull EShowAskTracking eShowAskTracking*/) {
 
         MyLog.d(TAG, "=====> updateUiAll");
@@ -410,8 +412,12 @@ public class Info {
             @NonNull RequirementsProblems allProblems,
             @NonNull EShowAskTracking eShowAskTracking) {
 
+        MyLog.i(TAG, "=====>  askFixTrackingLocating 1");
+
         if (calledFromReminders)
             return;
+
+        MyLog.i(TAG, "=====>  askFixTrackingLocating - 2");
 
         // If there are locatingProblems we do not show dialog fixLocating here because
         // - either the app is not visible
@@ -419,12 +425,12 @@ public class Info {
         // just changed (Reminders will not show if the locatingProblems have not changed and it is
         // still not time to repeat remindersDialog dialog after it was last shown)
 //        if (appState.isAppVisible()) {
-            if (shouldShowAskEnableLocating(eShowAskTracking, allProblems.locatingProblems)) {
-                if (shouldShowLocTrackerStart(eShowAskTracking))
-                    dialogs.dlgLocTrackerStart();
-                else if (shouldShowAskFixLocating(eShowAskTracking, allProblems.locatingProblems))
-                    dialogs.askFixLocating(true, messageFixProblemsId, messageAllFixedId);
-            }
+        if (shouldShowAskEnableLocating(eShowAskTracking, allProblems.locatingProblems)) {
+            if (shouldShowLocTrackerStart(eShowAskTracking))
+                dialogs.dlgLocTrackerStart();
+            else if (shouldShowAskFixLocating(eShowAskTracking, allProblems.locatingProblems))
+                dialogs.askFixLocating(true, messageFixProblemsId, messageAllFixedId);
+        }
 //            else
 //                updateUiAll(allProblems);
 //        }
@@ -594,7 +600,7 @@ public class Info {
     }
 
     // NETWORK */
-    // ==============================================================================================
+    // =====================================================================================================================
     public void askEnableNetwork() {
         if (appState.isAppVisible())
             dialogs.dlgAskEnableNetwork();
@@ -608,7 +614,7 @@ public class Info {
 
 
     // CAMERA */
-    // ==============================================================================================
+    // =====================================================================================================================
     public void askEnableCamera() {
         if (appState.isAppVisible())
             dialogs.dlgAskEnableCamera();
@@ -621,7 +627,7 @@ public class Info {
 
 
     // PERMISSIONS */
-    // ==============================================================================================
+    // =====================================================================================================================
     public void askPermissionsAll() {
         if (appState.isAppVisible())
             dialogs.dlgAskPermissionsAll();
@@ -644,7 +650,7 @@ public class Info {
 
 
     // MAINLOOP_AUTHENTICATION */
-    // ==============================================================================================
+    // =====================================================================================================================
     public void askAuthentication() {
         if (appState.isAppVisible())
             dialogs.dlgAskEnableAuth();
@@ -664,7 +670,7 @@ public class Info {
 
 
     // MAINLOOP_REMINDERS */
-    // ==============================================================================================
+    // =====================================================================================================================
     // DONE directly in MainLoop -> Reminders - to keep both call to showRemindersDialog and
     // Reminders successChecker in one place
     public boolean shouldRunRemindersNow(@Nullable ProblemArr reminderProblems) {

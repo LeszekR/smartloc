@@ -304,7 +304,7 @@ public class ProblemFixer {
     }
 
     protected void fix_NETWORK_OFF() {
-        info.openPhoneSettingsToFix(EPhoneSettings.MOBILE_DATA, this);
+        info.openPhoneSettingsToFix(EPhoneSettings.MOBILE_DATA);
     }
 
 

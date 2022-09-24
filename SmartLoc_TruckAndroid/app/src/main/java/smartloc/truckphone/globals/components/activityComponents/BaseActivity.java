@@ -11,6 +11,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.app.ActivityCompat;
+import lombok.Getter;
 import smartloc.truckphone.R;
 import smartloc.truckphone.features.tracking.controller.LocActivator;
 import smartloc.truckphone.globals.configuration.Config;
@@ -23,7 +24,9 @@ import smartloc.truckphone.info.infoForPhoneUser.controller.GoogleGpsOnDialog;
 import smartloc.truckphone.info.infoForPhoneUser.controller.Info;
 import smartloc.truckphone.main.controller.main.AppState;
 import smartloc.truckphone.main.controller.main.Main;
+import smartloc.truckphone.main.controller.main.VisibilityChecker;
 import smartloc.truckphone.main.model.ReqsStorage;
+import smartloc.truckphone.testTools.DebugSettings;
 import smartloc.truckphone.testTools.MyLog;
 
 import static smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTracking.DIALOG_IF_HAS_PROBLEMS;
@@ -35,19 +38,22 @@ public abstract class BaseActivity
         extends AppCompatActivity
         implements ActivityCompat.OnRequestPermissionsResultCallback {
 
+    private final String TAG = getClass().getSimpleName() + "/" + this.hashCode();
+
     @Inject protected Config config;
     @Inject protected AppState appState;
     @Inject protected Main main;
     @Inject protected ExitDoor exitDoor;
     @Inject protected Util util;
     @Inject protected Info info;
+    @Inject protected VisibilityChecker visibilityChecker;
     @Inject protected LocActivator locActivator;
     @Inject protected GoogleGpsOnDialog googleGpsOnDialog;
     @Inject protected ReqsStorage reqsStorage;
 
     private Intent intent;
 
-    @Nullable
+    @Nullable @Getter
     private static BaseActivity currentActivity;
 
     //Constants
@@ -57,28 +63,56 @@ public abstract class BaseActivity
 
 
     // AppCompatActivity
-    //==============================================================================================
+    //=====================================================================================================================
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
         setContentView(getLayoutID());
-        main.onActivityCreated(this, savedInstanceState);
+//        main.onActivityCreated(this, savedInstanceState);
         intent = getIntent();
     }
 
     @Override
     protected void onStart() {
         super.onStart();
-        main.onActivityStarted(this);
+//        main.onActivityStarted(this);
+    }
+
+    /**
+     * When it is called:
+     * <br>
+     * https://developer.android.com/guide/components/activities/tasks-and-back-stack#IntentFlagsForTasks
+     */
+    @Override
+    public void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        MyLog.i(TAG, "=====>  onNewIntent");
+        this.intent = intent;
     }
 
     @Override
     protected void onResume() {
         super.onResume();
-        currentActivity = this;
 
-        boolean shouldShowNextAppDialog = runIntentAction();
+        // TODO 1: replace currentActivity with visibilityChecker.activity wherever currentActivity
+        //  is called - for now we leave this legacy solution
+        currentActivity = this;
+        visibilityChecker.startVisibility(this);
+
+        /* Triggers showing all pending dialogs on coming back from background.
+         * This may be necessary if some dialogs have been scheduled while the app was in background
+         * (like {@link Reminders}) or some dialogs did not make it to front from
+         * {@link Dialogs#dialogQueue} in time before the app went to background and now need to
+         * be shown as soon as the app comes back.
+         */
+        if (appState.isComingFromBackground() && info.noDialogOnTop()) {
+            DebugSettings.NO_PROBLEMS = false;
+            info.showRestoredDialog();
+        }
+
+        MyLog.i(TAG, "=====>  runNotificationAction");
+        boolean shouldShowNextAppDialog = runNotificationAction();
 
         // Here we show next dialog from Dialogs.dialogQueue if it is halted because Info has called
         // a screen from outside of the app, thus making us wait asynchronously for our app to come
@@ -91,17 +125,18 @@ public abstract class BaseActivity
     protected void onPause() {
         super.onPause();
         currentActivity = null;
+        visibilityChecker.stopVisibility(this);
     }
 
     @Override
     protected void onStop() {
         super.onStop();
-        main.onActivityStopped(this);
+//        main.onActivityStopped(this);
     }
 
 
     // ActivityCompat.OnRequestPermissionsResultCallback
-    //==============================================================================================
+    //=====================================================================================================================
     @Override
     public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults);
@@ -161,7 +196,7 @@ public abstract class BaseActivity
 
 
     // ON ACTIVITY RESULT
-    // ==============================================================================================
+    // =====================================================================================================================
     @Override
     protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
@@ -186,21 +221,10 @@ public abstract class BaseActivity
         }
     }
 
-    /**
-     * When it is called:
-     * <br>
-     * https://developer.android.com/guide/components/activities/tasks-and-back-stack#IntentFlagsForTasks
-     */
-    @Override
-    public void onNewIntent(Intent intent) {
-        super.onNewIntent(intent);
-        this.intent = intent;
-    }
-
-    private boolean runIntentAction() {
+    private boolean runNotificationAction() {
         if (intent == null || intent.getExtras() == null) {
             MyLog.v(LOG_TAG,
-                    "....>> runIntentAction(): intent = " + (intent == null ? "NULL" : "NOT NULL")
+                    "....>> runNotificationAction(): intent = " + (intent == null ? "NULL" : "NOT NULL")
                             + (intent == null ? "" : ", getExtras() = NULL"));
             return true;
         }
@@ -222,7 +246,7 @@ public abstract class BaseActivity
             trackingInfoAndTryStart(DIALOG_IF_HAS_PROBLEMS);
 
         else if (isIntentAction(R.id.action_turn_on_network))
-            util.openPhoneSettings(EPhoneSettings.MOBILE_DATA);
+            info.openPhoneSettingsToFix(EPhoneSettings.MOBILE_DATA);
 
         else
             showNextAppDialog = true;
@@ -238,6 +262,7 @@ public abstract class BaseActivity
 
 //        // stop ActvMain updating UI because we're just calling it here
 //        ActvMain.skipUpdateUi++;
+        MyLog.i(TAG, "=====>  trackingInfoAndTryStart");
 
         // Info will check for itself whether it should show GoogleGpsDialog and will act accordingly
         info.askGpsAndProblemsFix(
@@ -256,23 +281,23 @@ public abstract class BaseActivity
 
 
     // PROTECTED
-    //==============================================================================================
+    //=====================================================================================================================
     protected abstract int getLayoutID();
 
 
     // GETTERS
-    //==============================================================================================
-    @Nullable
-    public static BaseActivity getCurrentActivity() {
-        return currentActivity;
-    }
-
-
-    public void setDontAskAgainChecked(boolean value) {
-        dontAskAgainChecked = value;
-    }
-
-    public boolean isDontAskAgainChecked() {
-        return dontAskAgainChecked;
-    }
+    //=====================================================================================================================
+//    @Nullable
+//    public static BaseActivity getCurrentActivity() {
+//        return currentActivity;
+//    }
+//
+//
+//    public void setDontAskAgainChecked(boolean value) {
+//        dontAskAgainChecked = value;
+//    }
+//
+//    public boolean isDontAskAgainChecked() {
+//        return dontAskAgainChecked;
+//    }
 }

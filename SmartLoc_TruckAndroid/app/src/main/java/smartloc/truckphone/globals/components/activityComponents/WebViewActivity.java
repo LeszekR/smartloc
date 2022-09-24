@@ -1,5 +1,6 @@
 package smartloc.truckphone.globals.components.activityComponents;
 
+import android.app.Activity;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.view.View;
@@ -37,7 +38,7 @@ public abstract class WebViewActivity extends BaseActivity {
 
     // PUBLIC
     //==============================================================================================
-    public static void rebuildWebViewInCurrentActivity(Class type) {
+    public static void rebuildWebViewInCurrentActivity(Class<? extends Activity> type) {
         BaseActivity currentActivity = getCurrentActivity();
 
         if (currentActivity != null && currentActivity.getClass() == type)
@@ -127,7 +128,6 @@ public abstract class WebViewActivity extends BaseActivity {
         // TODO 9: solve XSS vulnerabilities
         settings.setJavaScriptEnabled(true);
 
-        // TODO 9: - what is it for? If needed - solve : it will not work in minSdk < 17
         webView.addJavascriptInterface(
                 globalJavascriptInterface,
                 GlobalJavascriptInterface.NAME_IN_JAVASCRIPT);

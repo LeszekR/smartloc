@@ -165,7 +165,7 @@ public class GoogleGpsOnDialog {
 
 //        if (!info.isCalledFromReminders())
 //            new Handler(Looper.getMainLooper()).post(() -> {
-                        MyLog.d(TAG, "=====> onGpsRequestResult: SMARTLOC-THREAD -> CALL Info.updateUiAll()");
+                        MyLog.d(TAG, "=====> onGpsRequestResult: SMARTLOC-THREAD -> CALL Info.askFixTrackingLocating()");
                         info.askFixTrackingLocating(
 //                        info.updateUiAll(
                                 messageFixProblemsId,

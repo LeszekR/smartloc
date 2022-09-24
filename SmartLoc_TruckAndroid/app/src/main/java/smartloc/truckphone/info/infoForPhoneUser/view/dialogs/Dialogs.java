@@ -448,7 +448,7 @@ public class Dialogs {
     /**
      * INFO DIALOGS
      */
-    // =============================================================================================
+    // ====================================================================================================================
     public synchronized void dlgCantCopyFromUnreadOrd() {
         scheduleDialog(true, brothersId_InfoMessage(R.string.dialog_info_cant_copy_unread_order));
     }
@@ -465,7 +465,7 @@ public class Dialogs {
     /**
      * TRACKING DIALOGS
      */
-    // =============================================================================================
+    // ====================================================================================================================
     public synchronized void dlgLocTrackerStart() {
         scheduleDialog(true, brothersId_LocTrackerStart());
     }
@@ -478,7 +478,7 @@ public class Dialogs {
     /**
      * DIALOGS ASKING FOR MULTI PROBLEMS FIX
      */
-    // =============================================================================================
+    // ====================================================================================================================
     public synchronized void askReminders() {
         scheduleReminders(false);
     }
@@ -637,7 +637,7 @@ public class Dialogs {
     /**
      * DIALOGS ASKING FOR DECISION OR DATA
      */
-    // =============================================================================================
+    // ====================================================================================================================
     public synchronized void askRodo() {
         scheduleDialog(true, brothersId_AskRodo());
     }
