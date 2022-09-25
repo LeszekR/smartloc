@@ -24,7 +24,6 @@ import smartloc.truckphone.main.controller.main.Main;
 import smartloc.truckphone.main.controller.main.VisibilityChecker;
 import smartloc.truckphone.main.model.ReqsStorage;
 import smartloc.truckphone.testTools.DebugSettings;
-import smartloc.truckphone.testTools.MyLog;
 
 import static smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTracking.DIALOG_IF_HAS_PROBLEMS;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTracking.DIALOG_IF_HAS_PROBLEMS_EXCEPT_TRACKING_OFF;
@@ -76,7 +75,6 @@ public abstract class BaseActivity
     @Override
     public void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
-        MyLog.i(TAG, "=====>  onNewIntent");
         this.intent = intent;
     }
 
@@ -90,7 +88,6 @@ public abstract class BaseActivity
         // If any dialog did not make it to front from {@link Dialogs#dialogQueue} in time before
         // the app went to background - it is scraped here.
         if (!(intent == null || intent.getExtras() == null)) {
-            MyLog.i(TAG, "=====>  showDialogCalledFromNotification");
             // We are opening from notification - scrap any dialog open while closing the app
             reqsStorage.setDialogId(null);
             showDialogCalledFromNotification();
@@ -100,8 +97,6 @@ public abstract class BaseActivity
         // started OS screen which we need to wait for asynchronously. So we do nothing until
         // we are waiting for the app to resume after the OS screen was dismissed
         else if (info.isWaitForAppResume()) {
-            MyLog.i(TAG, "=====>  isWaitForAppResume => showNextAppDialog");
-            MyLog.i(TAG, "----->  isWaitForAppResume => showNextAppDialog");
             info.showNextAppDialog();
         }
 
@@ -109,14 +104,11 @@ public abstract class BaseActivity
         // or some dialogs did not make it to front from {@link Dialogs#dialogQueue} in time before
         // the app went to background and now need to be shown as soon as the app comes back.
         else if (reqsStorage.getDialogId() != null) {
-            MyLog.i(TAG, "=====>  showRestoredOrNextDialog");
             DebugSettings.NO_PROBLEMS = false;
             info.showRestoredOrNextDialog();
         }
 
         else if (appState.isComingFromBackground() && info.noDialogOnTop()) {
-            MyLog.i(TAG, "=====>  isComingFromBackground => showNextAppDialog");
-            MyLog.i(TAG, "----->  isComingFromBackground => showNextAppDialog");
             info.showNextAppDialog();
         }
     }
@@ -153,8 +145,6 @@ public abstract class BaseActivity
         // We memorize if GoogleGpsDialog will show in a moment. The dialog will call
         // LocActivator.tryStartStopLocTracker() asynchronously on receiving user decision
         final boolean willStartTrackingAsynchronously = info.shouldShowGoogleGpsDialog();
-
-        MyLog.i(TAG, "=====>  trackingInfoAndTryStart");
 
         // Info will check for itself whether it should show GoogleGpsDialog and will act accordingly
         info.askGpsAndProblemsFix(

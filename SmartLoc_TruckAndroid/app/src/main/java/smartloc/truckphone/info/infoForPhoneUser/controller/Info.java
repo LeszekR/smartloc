@@ -79,7 +79,6 @@ public class Info {
      * and now we are coming back to our app.
      */
     public void showNextAppDialog() {
-        MyLog.i(TAG, "=====> showNextAppDialog");
         dialogs.waitForAppResume = false;
         dialogs.showNextDialog();
     }
@@ -388,12 +387,8 @@ public class Info {
             @NonNull EShowAskTracking eShowAskTracking,
             boolean shouldUpdateUi) {
 
-        MyLog.i(TAG, "=====>  askFixTrackingLocating 1");
-
         if (calledFromReminders)
             return;
-
-        MyLog.i(TAG, "=====>  askFixTrackingLocating - 2");
 
         // If there are locatingProblems we do not show dialog fixLocating here because
         // - either the app is not visible

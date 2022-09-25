@@ -194,7 +194,6 @@ public class Dialogs {
         // come back to front.
         // The showNextAppDialog()) will be called immediately by Info.showNextAppDialog() from
         // BaseActivity.onResume() the moment the app comes back to front.
-        MyLog.d(TAG, "=====> showNextAppDialog: waitForAppResume: " + waitForAppResume);
         if (waitForAppResume)
             return;
 

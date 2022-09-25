@@ -267,7 +267,6 @@ public class Notifications {
     }
 
     public void cancelAskReminders() {
-        MyLog.d(TAG, "-----> cancelAskReminders");
         cancelNotification(R.id.notif_ask_requirements);
     }
 

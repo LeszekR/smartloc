@@ -185,8 +185,6 @@ public class DialogFrag_Problems extends DialogFragBase {
      * </ul>
      */
     public void fixSingleProblem(@NotNull EProblem problem) {
-        MyLog.d(TAG, "=====> fixSingleProblem: " + problem.name());
-
         // if fix opens a fix-dialog - it will be scheduled as first in Dialogs.dialogQueue
         problemFixer.fix(problem);
 
@@ -215,8 +213,6 @@ public class DialogFrag_Problems extends DialogFragBase {
     // =============================================================================================
     @Override
     public void onAttach(@NotNull Context context) {
-        MyLog.d(TAG, "=====> onAttach: " + main.getString(messageFixProblemsId));
-
         super.onAttach(context);
 
         // This is the first lifecycle hook called after the app was pushed to background, killed by
@@ -247,14 +243,10 @@ public class DialogFrag_Problems extends DialogFragBase {
     @Override
     public void onResume(){
         super.onResume();
-        MyLog.d(TAG, "=====> onResume: " + main.getString(messageFixProblemsId));
     }
 
     @Override
     public void onDetach() {
-        MyLog.d(TAG, "=====> onDetach: " + main.getString(messageFixProblemsId));
-        MyLog.d(TAG, "=====> onDetach: isAppVisible()=" + appState.isAppVisible());
-
 //        // this may halt Dialogs.showNextAppDialog() - when Info calls GoogleGpsDialog
 //        if (!isCancel)
 //            info.updateUiAllNoDialog(appState.checkAllRequirements());

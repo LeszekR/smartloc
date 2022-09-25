@@ -12,7 +12,6 @@ import smartloc.truckphone.globals.utils.UtilsTime;
 import smartloc.truckphone.main.controller.main.mainLoop.EMainTask;
 import smartloc.truckphone.main.controller.requirements.EProblem;
 import smartloc.truckphone.main.model.ReqsStorage;
-import smartloc.truckphone.testTools.MyLog;
 import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestSuperclasses.InstrTestBase;
 
 import static androidx.test.espresso.action.ViewActions.click;
@@ -308,7 +307,6 @@ public class Reminders_Test extends InstrTestBase {
         uiWaitAssertAppVisible();
         clearRemindersStorage();
         prepRemindersTask(config, remindersTask, false);
-        MyLog.d(TAG, "-----> TEST");
         showNotifReminders_tapNotif_assertReminders(
                 false, R.string.dialog_reminders_ok, R.string.dialog_button_ok, false);
 
@@ -361,7 +359,6 @@ public class Reminders_Test extends InstrTestBase {
         final long timeNow = utilsTime.nowMillis();
 
         // TEST ACTION - tap notification
-        MyLog.d(TAG, "-----> notifications.showAskReminders()");
         notifications.showAskReminders();
         uiWaitClick_Notification(R.string.notif_reminders_title);
 

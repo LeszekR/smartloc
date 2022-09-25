@@ -88,7 +88,6 @@ public class TestUtils {
     }
 
     public static void logTestFinished() {
-        UtilStatic.logNamePid(TAG, "=====> TEST CLEAN-UP FINISHED <=====");
         UtilStatic.threadSleep(10);
         UtilStatic.logNamePid(TAG, "<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<");
     }
