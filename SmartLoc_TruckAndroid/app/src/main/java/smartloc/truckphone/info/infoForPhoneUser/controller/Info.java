@@ -79,12 +79,13 @@ public class Info {
      * and now we are coming back to our app.
      */
     public void showNextAppDialog() {
-        MyLog.i(TAG, "=====> showNextAppDialog 1");
-        if (dialogs.waitForAppResume) {
-            MyLog.i(TAG, "=====> showNextAppDialog 2");
+//        MyLog.i(TAG, "=====> showNextAppDialog 1");
+//        if (dialogs.waitForAppResume) {
+            MyLog.i(TAG, "=====> showNextAppDialog");
             dialogs.waitForAppResume = false;
-            dialogs.showNextDialog();
-        }
+            dialogs.dlgShowRestoredOrNextDialog();
+//            dialogs.showNextDialog();
+//        }
     }
 
     // MESSAGES */
@@ -726,12 +727,16 @@ public class Info {
         return dialogs.dlgNoDialogOnTop();
     }
 
-    public void showRestoredDialog() {
-        dialogs.dlgShowRestoredDialog();
+    public void showRestoredOrNextDialog() {
+        dialogs.dlgShowRestoredOrNextDialog();
     }
 
     public void startWaitForAppResume() {
         MyLog.d(TAG, "=====> startWaitForAppResume: SMARTLOC-THREAD");
         dialogs.waitForAppResume = true;
+    }
+
+    public boolean isWaitForAppResume() {
+        return dialogs.waitForAppResume;
     }
 }

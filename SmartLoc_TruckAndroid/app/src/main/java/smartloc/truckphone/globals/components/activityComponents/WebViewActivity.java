@@ -15,11 +15,11 @@ import javax.inject.Inject;
 import androidx.annotation.NonNull;
 import smartloc.truckphone.R;
 import smartloc.truckphone.globals.utils.GlobalJavascriptInterface;
+import smartloc.truckphone.main.controller.main.VisibilityChecker;
 
 
 public abstract class WebViewActivity extends BaseActivity {
 
-    //Data
     private static Animation fadeInAnimation;
     private String previousWebViewContents;
 
@@ -29,8 +29,11 @@ public abstract class WebViewActivity extends BaseActivity {
     // ABSTRACT
     //==============================================================================================
     protected abstract int getWebViewId();
+
     @NonNull
     protected abstract String getWebViewContents();
+
+
     protected boolean scrollToBottomInitially() {
         return false;
     }
@@ -39,7 +42,7 @@ public abstract class WebViewActivity extends BaseActivity {
     // PUBLIC
     //==============================================================================================
     public static void rebuildWebViewInCurrentActivity(Class<? extends Activity> type) {
-        BaseActivity currentActivity = getCurrentActivity();
+        BaseActivity currentActivity = (BaseActivity) VisibilityChecker.getCurrentActivity(); /*getCurrentActivity()*/;
 
         if (currentActivity != null && currentActivity.getClass() == type)
             ((WebViewActivity) currentActivity).rebuildWebView(false);
@@ -61,7 +64,6 @@ public abstract class WebViewActivity extends BaseActivity {
     @Override
     protected void onResume() {
         super.onResume();
-
         rebuildWebView(true);
     }
 

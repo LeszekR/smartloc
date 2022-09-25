@@ -11,7 +11,6 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.app.ActivityCompat;
-import lombok.Getter;
 import smartloc.truckphone.R;
 import smartloc.truckphone.features.tracking.controller.LocActivator;
 import smartloc.truckphone.globals.configuration.Config;
@@ -26,7 +25,6 @@ import smartloc.truckphone.main.controller.main.AppState;
 import smartloc.truckphone.main.controller.main.Main;
 import smartloc.truckphone.main.controller.main.VisibilityChecker;
 import smartloc.truckphone.main.model.ReqsStorage;
-import smartloc.truckphone.testTools.DebugSettings;
 import smartloc.truckphone.testTools.MyLog;
 
 import static smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTracking.DIALOG_IF_HAS_PROBLEMS;
@@ -53,13 +51,15 @@ public abstract class BaseActivity
 
     private Intent intent;
 
-    @Nullable @Getter
-    private static BaseActivity currentActivity;
-
-    //Constants
-    private static final String LOG_TAG = "BaseActivity";
+//    @Nullable
+//    @Getter
+//    private static BaseActivity currentActivity;
 
     private boolean dontAskAgainChecked = false;
+
+    // ABSTRACT
+    // =============================================================================================
+    protected abstract int getLayoutID();
 
 
     // AppCompatActivity
@@ -69,15 +69,13 @@ public abstract class BaseActivity
         super.onCreate(savedInstanceState);
         setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
         setContentView(getLayoutID());
-//        main.onActivityCreated(this, savedInstanceState);
         intent = getIntent();
     }
 
-    @Override
-    protected void onStart() {
-        super.onStart();
-//        main.onActivityStarted(this);
-    }
+//    @Override
+//    protected void onStart() {
+//        super.onStart();
+//    }
 
     /**
      * When it is called:
@@ -95,43 +93,102 @@ public abstract class BaseActivity
     protected void onResume() {
         super.onResume();
 
-        // TODO 1: replace currentActivity with visibilityChecker.activity wherever currentActivity
-        //  is called - for now we leave this legacy solution
-        currentActivity = this;
+//        currentActivity = this;
         visibilityChecker.startVisibility(this);
 
-        /* Triggers showing all pending dialogs on coming back from background.
-         * This may be necessary if some dialogs have been scheduled while the app was in background
-         * (like {@link Reminders}) or some dialogs did not make it to front from
-         * {@link Dialogs#dialogQueue} in time before the app went to background and now need to
-         * be shown as soon as the app comes back.
-         */
-        if (appState.isComingFromBackground() && info.noDialogOnTop()) {
-            DebugSettings.NO_PROBLEMS = false;
-            info.showRestoredDialog();
+        // Coming back to front from notification - we give priority to the notification action.
+        // If any dialog did not make it to front from {@link Dialogs#dialogQueue} in time before
+        // the app went to background - it is scraped here.
+        if (!(intent == null || intent.getExtras() == null)) {
+            MyLog.i(TAG, "=====>  showDialogCalledFromNotification");
+            // We are opening from notification - scrap any dialog open while closing the app
+            reqsStorage.setDialogId(null);
+            showDialogCalledFromNotification();
         }
 
-        MyLog.i(TAG, "=====>  runNotificationAction");
-        boolean shouldShowNextAppDialog = runNotificationAction();
-
-        // Here we show next dialog from Dialogs.dialogQueue if it is halted because Info has called
-        // a screen from outside of the app, thus making us wait asynchronously for our app to come
-        // back to front.
-        if (shouldShowNextAppDialog)
+        // Coming back to front while waiting for app resume, what means that some problems-dialog
+        // started OS screen which we need to wait for ansynchronously. So we do nothing until
+        // we are waiting for the app to resume after the OS screen was dismissed
+        else if (!info.isWaitForAppResume()) {
+//            info.showRestoredOrNextDialog();
+            MyLog.i(TAG, "=====>  showNextAppDialog");
             info.showNextAppDialog();
+        }
+
+        // ...some dialog has been scheduled while the app was in background (like {@link Reminders})
+        // or some dialogs did not make it to front from {@link Dialogs#dialogQueue} in time before
+        // the app went to background and now need to be shown as soon as the app comes back.
+//        else if (appState.isComingFromBackground() && info.noDialogOnTop()) {
+//        else if (reqsStorage.getDialogId() != null) {
+//            MyLog.i(TAG, "=====>  showRestoredOrNextDialog");
+//            DebugSettings.NO_PROBLEMS = false;
+//            info.showRestoredOrNextDialog();
+//        }
+//
+//        // none of the above - so we show the first dialog waiting in Dialogs.dialogQueue or none
+//        // if the queue is empty
+//        else {
+//            MyLog.i(TAG, "=====>  showNextAppDialog");
+//            info.showNextAppDialog();
+//        }
     }
 
     @Override
     protected void onPause() {
         super.onPause();
-        currentActivity = null;
+//        currentActivity = null;
         visibilityChecker.stopVisibility(this);
     }
 
-    @Override
-    protected void onStop() {
-        super.onStop();
-//        main.onActivityStopped(this);
+//    @Override
+//    protected void onStop() {
+//        super.onStop();
+//    }
+
+    // =============================================================================================
+    private void showDialogCalledFromNotification() {
+        if (isIntentAction(R.id.action_show_reminders))
+            info.actionNotifShowReminders();
+
+        else if (isIntentAction(R.id.action_turn_on_gps))
+            // We ignore TRACKING_OFF here since it gets its own notification.
+            trackingInfoAndTryStart(DIALOG_IF_HAS_PROBLEMS_EXCEPT_TRACKING_OFF);
+
+        else if (isIntentAction(R.id.action_switch_to_gps))
+            // See comment to preceding if-case
+            trackingInfoAndTryStart(DIALOG_IF_HAS_PROBLEMS_EXCEPT_TRACKING_OFF);
+
+        else if (isIntentAction(R.id.action_turn_on_tracking))
+            trackingInfoAndTryStart(DIALOG_IF_HAS_PROBLEMS);
+
+        else if (isIntentAction(R.id.action_turn_on_network))
+            info.openPhoneSettingsToFix(EPhoneSettings.MOBILE_DATA);
+
+        intent = null;
+    }
+
+    private void trackingInfoAndTryStart(EShowAskTracking eShowAskTracking) {
+        // We memorize if GoogleGpsDialog will show in a moment. The dialog will call
+        // LocActivator.tryStartStopLocTracker() asynchronously on receiving user decision
+        final boolean willStartTrackingAsynchronously = info.shouldShowGoogleGpsDialog();
+
+//        // stop ActvMain updating UI because we're just calling it here
+//        ActvMain.skipUpdateUi++;
+        MyLog.i(TAG, "=====>  trackingInfoAndTryStart");
+
+        // Info will check for itself whether it should show GoogleGpsDialog and will act accordingly
+        info.askGpsAndProblemsFix(
+                R.string.dialog_enable_tracking_from_notification_or_server_command,
+                R.string.dialog_enable_tracking_now_fixed,
+                eShowAskTracking);
+
+        // App is visible and GPS is on - we need to call tryStartStopLocTracker synchronously here
+        if (!willStartTrackingAsynchronously)
+            locActivator.tryStartStopLocTracker(appState.checkForLocatingNow());
+    }
+
+    private boolean isIntentAction(int actionId) {
+        return intent.getIntExtra(String.valueOf(actionId), -1) > 0;
     }
 
 
@@ -205,94 +262,23 @@ public abstract class BaseActivity
         if (requestCode == REQUEST_CODE_ASK_GPS)
             googleGpsOnDialog.onGpsRequestResult(this, resultCode);
 
-            // TODO 1: replace with new solution - observe exitWithLocationSave etc
-        else if (requestCode == StringConstants.RODO_AGREEMENT_REQUEST_CODE) {
-            if (data != null) {
-                boolean isRodoAccepted = data.getBooleanExtra(StringConstants.RODO_RESPONSE, false);
-                reqsStorage.setRodoAccepted(isRodoAccepted);
-
-                if (isRodoAccepted) {
-                    MyLog.d(LOG_TAG, "Rodo zaakceptowane");
-                } else {
-                    MyLog.d(LOG_TAG, "Rodo niezaakceptowane");
-                    exitDoor.exitWithLocationSave();
-                }
-            }
-        }
-    }
-
-    private boolean runNotificationAction() {
-        if (intent == null || intent.getExtras() == null) {
-            MyLog.v(LOG_TAG,
-                    "....>> runNotificationAction(): intent = " + (intent == null ? "NULL" : "NOT NULL")
-                            + (intent == null ? "" : ", getExtras() = NULL"));
-            return true;
-        }
-
-        boolean showNextAppDialog = false;
-
-        if (isIntentAction(R.id.action_show_reminders))
-            info.actionNotifShowReminders();
-
-            // We ignore TRACKING_OFF here since it gets its own notification.
-        else if (isIntentAction(R.id.action_turn_on_gps))
-            trackingInfoAndTryStart(DIALOG_IF_HAS_PROBLEMS_EXCEPT_TRACKING_OFF);
-
-            // See comment to preceding if-case
-        else if (isIntentAction(R.id.action_switch_to_gps))
-            trackingInfoAndTryStart(DIALOG_IF_HAS_PROBLEMS_EXCEPT_TRACKING_OFF);
-
-        else if (isIntentAction(R.id.action_turn_on_tracking))
-            trackingInfoAndTryStart(DIALOG_IF_HAS_PROBLEMS);
-
-        else if (isIntentAction(R.id.action_turn_on_network))
-            info.openPhoneSettingsToFix(EPhoneSettings.MOBILE_DATA);
-
-        else
-            showNextAppDialog = true;
-
-        intent = null;
-        return showNextAppDialog;
-    }
-
-    private void trackingInfoAndTryStart(EShowAskTracking eShowAskTracking) {
-        // We memorize if GoogleGpsDialog will show in a moment. The dialog will call
-        // LocActivator.tryStartStopLocTracker() asynchronously on receiving user decision
-        final boolean willStartTrackingAsynchronously = info.shouldShowGoogleGpsDialog();
-
-//        // stop ActvMain updating UI because we're just calling it here
-//        ActvMain.skipUpdateUi++;
-        MyLog.i(TAG, "=====>  trackingInfoAndTryStart");
-
-        // Info will check for itself whether it should show GoogleGpsDialog and will act accordingly
-        info.askGpsAndProblemsFix(
-                R.string.dialog_enable_tracking_from_notification_or_server_command,
-                R.string.dialog_enable_tracking_now_fixed,
-                eShowAskTracking);
-
-        // App is visible and GPS is on - we need to call tryStartStopLocTracker synchronously here
-        if (!willStartTrackingAsynchronously)
-            locActivator.tryStartStopLocTracker(appState.checkForLocatingNow());
-    }
-
-    private boolean isIntentAction(int actionId) {
-        return intent.getIntExtra(String.valueOf(actionId), -1) > 0;
-    }
-
-
-    // PROTECTED
-    //=====================================================================================================================
-    protected abstract int getLayoutID();
-
-
-    // GETTERS
-    //=====================================================================================================================
-//    @Nullable
-//    public static BaseActivity getCurrentActivity() {
-//        return currentActivity;
-//    }
+//        else if (requestCode == StringConstants.RODO_AGREEMENT_REQUEST_CODE) {
+//            if (data != null) {
+//                boolean isRodoAccepted = data.getBooleanExtra(StringConstants.RODO_RESPONSE, false);
+//                reqsStorage.setRodoAccepted(isRodoAccepted);
 //
+//                if (isRodoAccepted) {
+//                    MyLog.d(TAG, "Rodo zaakceptowane");
+//                } else {
+//                    MyLog.d(TAG, "Rodo niezaakceptowane");
+//                    exitDoor.exitWithLocationSave();
+//                }
+//            }
+//        }
+    }
 //
+//    // GETTERS
+//    //=====================================================================================================================
 //    public void setDontAskAgainChecked(boolean value) {
 //        dontAskAgainChecked = value;
 //    }

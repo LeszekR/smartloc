@@ -912,7 +912,7 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
         };
         waitingThread.start();
         WaitingUtils.joinWaitingThread(waitingThread);
-        Drawable notAnimatedDrawable = ContextCompat.getDrawable(visibilityChecker.getActivity(), R.drawable.main_but_exit);
+        Drawable notAnimatedDrawable = ContextCompat.getDrawable(visibilityChecker.getCurrentActivity(), R.drawable.main_but_exit);
 //        Drawable notAnimatedDrawable = ContextCompat.getDrawable(activityTestRule.getActivity(), R.drawable.main_but_exit);
         ((DialogFrag_ProgressAuth) dialogsSpy.getDialogShowingNow())
                 .getProgressPassword().setIndeterminateDrawable(notAnimatedDrawable);

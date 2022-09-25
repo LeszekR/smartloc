@@ -19,6 +19,7 @@ import smartloc.truckphone.features.orders.view.ActvOrderCurrent;
 import smartloc.truckphone.globals.components.activityComponents.WebViewActivity;
 import smartloc.truckphone.globals.components.activityComponents.BaseActivity;
 import smartloc.truckphone.info.infoForPhoneUser.controller.Info;
+import smartloc.truckphone.main.controller.main.VisibilityChecker;
 
 
 @Singleton
@@ -32,6 +33,7 @@ public class GlobalJavascriptInterface {
     private final Messages messages;
     private final OrdersStorage ordersStorage;
     private final Util util;
+    private final VisibilityChecker visibilityChecker;
 
 
     // CONSTRUCTOR
@@ -43,7 +45,7 @@ public class GlobalJavascriptInterface {
             @NotNull Orders orders,
             @NotNull Messages messages,
             @NotNull OrdersStorage ordersStorage,
-            @NotNull Util util) {
+            @NotNull Util util, VisibilityChecker visibilityChecker) {
 
         this.utilsTime = utilsTime;
         this.info = info;
@@ -51,6 +53,7 @@ public class GlobalJavascriptInterface {
         this.messages = messages;
         this.ordersStorage = ordersStorage;
         this.util = util;
+        this.visibilityChecker = visibilityChecker;
     }
 
 
@@ -58,7 +61,7 @@ public class GlobalJavascriptInterface {
     //==============================================================================================
     @JavascriptInterface
     public void copyLocation(float latitude, float longitude) {
-        BaseActivity activity = BaseActivity.getCurrentActivity();
+        BaseActivity activity = (BaseActivity) visibilityChecker.getCurrentActivity(); /*BaseActivity.getCurrentActivity();*/
 
         if (!orders.currentOrderReadOrNoCurrentOrder()) {
             if (activity != null)

@@ -20,7 +20,7 @@ public class VisibilityChecker {
     private boolean isActivityChangingConfiguration = false;
     private boolean isGoneToBackground = true;
 
-    @Getter private FragmentActivity activity;
+    @Getter private static FragmentActivity currentActivity;
 
 
     @Inject
@@ -28,13 +28,13 @@ public class VisibilityChecker {
 
     public void startVisibility(@NotNull FragmentActivity activity) {
         activityReferences++;
-        this.activity = activity;
+        currentActivity  = activity;
     }
 
     public void stopVisibility(@NotNull Activity activity) {
         isActivityChangingConfiguration = activity.isChangingConfigurations();
 
-        this.activity = null;
+        currentActivity = null;
 
         if (isActivityChangingConfiguration)
             return;
@@ -63,9 +63,9 @@ public class VisibilityChecker {
     }
 
     public boolean isActivityVisible(@NotNull Class<?> activityClass){
-        if (activity == null)
+        if (currentActivity == null)
             return false;
 
-        return activityClass.isAssignableFrom(activity.getClass());
+        return activityClass.isAssignableFrom(currentActivity.getClass());
     }
 }

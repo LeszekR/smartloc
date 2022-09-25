@@ -1252,7 +1252,7 @@ public class AppState_Test {
         final String pCamera = Manifest.permission.CAMERA;
         final String pInternet = Manifest.permission.INTERNET;
         ActvMain actvMainMock = mock(ActvMain.class);
-        doReturn(actvMainMock).when(visibilityCheckerSpy).getActivity(); // it is NOT ignored - it is used by appState
+        doReturn(actvMainMock).when(visibilityCheckerSpy).getCurrentActivity(); // it is NOT ignored - it is used by appState
 
         if (Build.VERSION.SDK_INT < 23) {
             assertFalse(appState.isDontAskAgain(pCamera));
@@ -1318,7 +1318,7 @@ public class AppState_Test {
         final String pSms = Manifest.permission.READ_SMS;
         final String pInternet = INTERNET;
         ActvMain actvMainMock = mock(ActvMain.class);
-        doReturn(actvMainMock).when(visibilityCheckerSpy).getActivity(); // it is NOT ignored - it is used by appState
+        doReturn(actvMainMock).when(visibilityCheckerSpy).getCurrentActivity(); // it is NOT ignored - it is used by appState
 
         assertFalse(appState.anyDontAskAgain());
 

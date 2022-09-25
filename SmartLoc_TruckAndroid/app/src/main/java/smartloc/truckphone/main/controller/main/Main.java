@@ -138,7 +138,7 @@ public class Main extends Application /*implements Application.ActivityLifecycle
 //         */
 //        if (appState.isComingFromBackground() && info.noDialogOnTop()) {
 //            DebugSettings.NO_PROBLEMS = false;
-//            info.showRestoredDialog();
+//            info.showRestoredOrNextDialog();
 //        }
 //    }
 //

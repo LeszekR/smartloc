@@ -161,7 +161,7 @@ public class Dialogs {
     private void scheduleDialog(boolean showImmediately, @NotNull String dialogId) {
         if (dlgNoDialogOnTop() && appState.isAppVisible()) {
             // 1. If the app is not on top now then dialog.showDialogById() will return with no action.
-            // 2. Later, when the app comes back from background to top then Main it will trigger Dialogs.dlgShowRestoredDialog().
+            // 2. Later, when the app comes back from background to top then Main it will trigger Dialogs.dlgShowRestoredOrNextDialog().
             showDialogById(dialogId);
 
         }
@@ -237,7 +237,7 @@ public class Dialogs {
      *     will show no dialog at all.</li>
      * </ul>
      */
-    public void dlgShowRestoredDialog() {
+    public void dlgShowRestoredOrNextDialog() {
         final String storedDialogId = reqsStorage.getDialogId();
 
         if (storedDialogId != null)

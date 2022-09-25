@@ -656,7 +656,7 @@ public class AppState {
      */
     // =============================================================================================
     public FragmentActivity getCurrActivity() {
-        return visibilityChecker.getActivity();
+        return visibilityChecker.getCurrentActivity();
     }
 
 

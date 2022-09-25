@@ -161,7 +161,7 @@ public class GoogleGpsOnDialog {
 
         MyLog.d(TAG, "=====> onGpsRequestResult: ANDROID-THREAD -> ENTER METHOD");
 
-        final RequirementsProblems problems = appState.checkAllRequirements();
+        final RequirementsProblems allProblems = appState.checkAllRequirements();
 
 //        if (!info.isCalledFromReminders())
 //            new Handler(Looper.getMainLooper()).post(() -> {
@@ -170,27 +170,27 @@ public class GoogleGpsOnDialog {
 //                        info.updateUiAll(
                                 messageFixProblemsId,
                                 messageAllFixedId,
-                                problems,
+                                allProblems,
                                 eShowProblems);
 //                    }
 //            );
 
-        if (appState.isLocatingAvailable(problems.locatingProblems))
+        if (appState.isLocatingAvailable(allProblems.locatingProblems))
             // TODO 9: if anything is to happen asynchronously from here to when LocTracker starts
-            //  then pass null problems below instead of empty ProblemArr - to allow LocTracker
-            //  update problems directly before trying to start (read the comment below)
-            // We might pass null problems but that would trigger
-            // - checking the problems again in startTaskLoop()
+            //  then pass null allProblems below instead of empty ProblemArr - to allow LocTracker
+            //  update allProblems directly before trying to start (read the comment below)
+            // We might pass null allProblems but that would trigger
+            // - checking the allProblems again in startTaskLoop()
             // - and then again - since null would be returned there - in adjustEngineIfShould()
             // But if we pass non-null but empty ProblemArr none of the checks will be called.
-            // What is harmless since we just checked there are no problems and creation of
-            // ProblemArr is less costly than doing full check of all associated problems.
+            // What is harmless since we just checked there are no allProblems and creation of
+            // ProblemArr is less costly than doing full check of all associated allProblems.
             locActivator.tryStartStopLocTracker(new ProblemArr());
         else
             // Tracking might be on but locating is unavailable - we turn it off here to
             // - keep isRunning=false for future
             // - save resources - unregister LocTrackerEngine in LocationManager
-            locActivator.tryStartStopLocTracker(problems.locatingProblems);
+            locActivator.tryStartStopLocTracker(allProblems.locatingProblems);
 
 //        MyLog.d(TAG, "=====> onGpsRequestResult: ANDROID-THREAD -> END METHOD");
         WaitingLock.unlock(TAG, "onGpsRequestResult", GoogleGps_CLICKED);
