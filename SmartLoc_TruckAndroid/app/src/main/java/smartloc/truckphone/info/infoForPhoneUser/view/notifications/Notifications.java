@@ -27,12 +27,15 @@ import smartloc.truckphone.globals.components.activityComponents.BaseActivity;
 import smartloc.truckphone.globals.utils.UtilStatic;
 import smartloc.truckphone.main.controller.requirements.EProblem;
 import smartloc.truckphone.main.view.ActvMain;
+import smartloc.truckphone.testTools.MyLog;
 
 import static android.content.Context.NOTIFICATION_SERVICE;
 import static androidx.core.content.ContextCompat.getSystemService;
 
 @Singleton
 public class Notifications {
+
+    private final String TAG = getClass().getSimpleName() + "/" + this.hashCode();
 
     private final Context context;
 
@@ -264,6 +267,7 @@ public class Notifications {
     }
 
     public void cancelAskReminders() {
+        MyLog.d(TAG, "-----> cancelAskReminders");
         cancelNotification(R.id.notif_ask_requirements);
     }
 

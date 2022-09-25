@@ -89,18 +89,13 @@ public class DialogFrag_LocTrackerStart extends DialogFragBaseLocTracker {
         //
         // Info will only show askFixLocation dialog if this dialog is NOT shown from reminders
         info.askFixTrackingLocating(
-//        info.updateUiAll(
                 R.string.dialog_enable_tracking_enableLater,
                 R.string.dialog_enable_tracking_later_fixed,
                 appState.checkAllRequirements(),
-                DIALOG_IF_HAS_PROBLEMS_EXCEPT_TRACKING_OFF, true);
-//                shouldAskFixLocatingProblems(DIALOG_IF_HAS_PROBLEMS_EXCEPT_TRACKING_OFF));
+                DIALOG_IF_HAS_PROBLEMS_EXCEPT_TRACKING_OFF,
+                false);
     }
 
-//    private EShowAskTracking shouldAskFixLocatingProblems(@NotNull EShowAskTracking eShowAskTracking) {
-//        return info.isCalledFromReminders() ? DIALOG_NEVER : eShowAskTracking;
-//    }
-//
 //    private void butStartCancelOnClick() {
 //        // Dialog will only show if at the time it should show on the screen it gets any problems
 //        // from AppState. If no problems are found the dialog will not show. We cannot determine

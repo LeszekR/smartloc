@@ -517,6 +517,7 @@ public class TrackActivate_NotifAskGps_Test extends TrackActivateTestBase {
         // ...........................................................
         clickNotifAskGps();
         clickGoogleGpsOn_Cancel();
+        clickDialogTrackingFix_fromNotification_Cancel();
         uiWaitAssertAppVisible();
 
 
@@ -540,7 +541,7 @@ public class TrackActivate_NotifAskGps_Test extends TrackActivateTestBase {
                         .googleGpsOn_stopTrackingCancel_isBetterWithGps_ShownTimes(0)
                         .locTrackerStart_ShownTimes(0)
                         .locTrackerStop_ShownTimes(0)
-                        .dialog_AskFixLocatingNonSpecificMsg_ShownTimes(0)
+                        .dialog_AskFixLocatingNonSpecificMsg_ShownTimes(1)
                         .dialog_AskFixLocatingDuringOrder_ShownTimes(0)
                         .dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes(0)
                         .dialog_AskFixLocatingTrackingOnSwitchToGps_ShownTimes(0)
@@ -1654,6 +1655,7 @@ public class TrackActivate_NotifAskGps_Test extends TrackActivateTestBase {
         // ...........................................................
         clickNotifAskGps();
         clickGoogleGpsOn_Cancel();
+        clickDialogTrackingFix_fromNotification_Cancel();
         uiWaitAssertAppVisible();
 
 
@@ -1677,7 +1679,7 @@ public class TrackActivate_NotifAskGps_Test extends TrackActivateTestBase {
                         .googleGpsOn_stopTrackingCancel_isBetterWithGps_ShownTimes(0)
                         .locTrackerStart_ShownTimes(0)
                         .locTrackerStop_ShownTimes(0)
-                        .dialog_AskFixLocatingNonSpecificMsg_ShownTimes(0)
+                        .dialog_AskFixLocatingNonSpecificMsg_ShownTimes(1)
                         .dialog_AskFixLocatingDuringOrder_ShownTimes(0)
                         .dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes(0)
                         .dialog_AskFixLocatingTrackingOnSwitchToGps_ShownTimes(0)

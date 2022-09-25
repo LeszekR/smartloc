@@ -114,13 +114,6 @@ public abstract class BaseActivity
             DebugSettings.NO_PROBLEMS = false;
             info.showRestoredOrNextDialog();
         }
-
-        // none of the above - so we show the first dialog waiting in Dialogs.dialogQueue or none
-        // if the queue is empty
-        else {
-            MyLog.i(TAG, "=====>  showNextAppDialog");
-            info.showNextAppDialog();
-        }
     }
 
     @Override

@@ -79,13 +79,9 @@ public class Info {
      * and now we are coming back to our app.
      */
     public void showNextAppDialog() {
-//        MyLog.i(TAG, "=====> showNextAppDialog 1");
-//        if (dialogs.waitForAppResume) {
         MyLog.i(TAG, "=====> showNextAppDialog");
         dialogs.waitForAppResume = false;
-//            dialogs.dlgShowRestoredOrNextDialog();
         dialogs.showNextDialog();
-//        }
     }
 
     // MESSAGES */

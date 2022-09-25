@@ -569,7 +569,7 @@ public abstract class TaskRunner<T> {
         logTaskRunner(TAG, getMyId() + " => adjustEngineSpeedIfShould().minInterval: " + minInterval + ", loopInterval before/after: " + intervalBefore + "/" + loopInterval);
 
         if (problems == null)
-            problems = checkProblems();
+                problems = checkProblems();
 
         // TODO test-cleanup: remove log after test
         logTaskRunner(TAG, getMyId() + " => adjustEngineSpeedIfShould().restartLoop() time: " + getTimeMs() + ", interval: " + minInterval + ", engineRestart: " + engineRestart);

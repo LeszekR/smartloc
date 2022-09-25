@@ -288,7 +288,6 @@ public class ProblemFixer {
     protected void fix_TRACKING_OFF() {
         MyLog.d(TAG, "=====> fix_TRACKING_OFF");
         info.askLocTrackerStart(true);
-//        info.trackingAskUpdateStatus("", null);
 
         //     ... if not APP_ST.isAppVisible  => open app
         //     ... show MainActivity;

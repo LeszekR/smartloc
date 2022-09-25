@@ -264,12 +264,10 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
 
         // prepare app with tracking disabled
         locStorage.setTrackingEnabled(false);
+        verify(appStateSpy, never()).checkForLocatingNow();
         mainThread(() -> appGraph.info().updateUiAll(appStateSpy.checkAllRequirements()));
-//        mainThread(() -> appGraph.info().updateUiAllNoDialog(appStateSpy.checkAllRequirements()));
-//        mainThread(() -> appGraph.info().trackingAskUpdateStatus(
-//                R.string.dialog_enable_tracking_from_notification_or_server_command,
-//                R.string.dialog_enable_tracking_now_fixed,
-//                problems, DIALOG_NEVER));
+        int nTimesCheckLocating = 1;
+        verify(appStateSpy, times(nTimesCheckLocating)).checkForLocatingNow();
         assertFalse(appStateSpy.isTrackingOn());
         assertTrue(isNotifShowing(R.id.notif_ask_tracking));
         viewWithId(R.id.button_tracking).check(matches(matchesBackgroundColor(R.color.background_button_main_alarm)));
@@ -279,13 +277,14 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
         // ...........................................................
         mainThread(() -> dialogsSpy.dlgLocTrackerStart());
         viewWaitWithTextId(R.string.dialog_button_cancel).perform(click());
+        nTimesCheckLocating++;
         assertNotExistsWithTextId(R.string.dialog_tracking_start_button_start_now);
 
         // resulting method calls
         verify(locActivatorSpy, never()).disableAutoActivation();
         verify(locActivatorSpy, never()).enableTracking(isNull());
         verify(locActivatorSpy, never()).setEnableTrackingAfter(acInt.capture(), acInt.capture(), acInt.capture());
-        verify(appStateSpy, times(1)).checkForLocatingNow();
+        verify(appStateSpy, times(nTimesCheckLocating)).checkForLocatingNow();
 
         // app state after cancel
         assertFalse(appStateSpy.isTrackingOn());
@@ -306,8 +305,9 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
 
         setDialogStartTracking_delayedTime(daysExpect, hoursExpect, minutesExpect);
         viewWaitWithTextId(R.string.dialog_tracking_start_button_start_delayed).perform(click());
+        nTimesCheckLocating += 2;
         assertNotExistsWithTextId(R.string.dialog_tracking_start_button_start_delayed);
-        verify(appStateSpy, times(2)).checkForLocatingNow();
+        verify(appStateSpy, times(nTimesCheckLocating)).checkForLocatingNow();
 
         // resulting method calls
         verify(locActivatorSpy, never()).disableAutoActivation();
@@ -334,16 +334,19 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
         // Start immediately
         // ...........................................................
         reset(appStateSpy);
+        nTimesCheckLocating = 0;
+        verify(appStateSpy, times(nTimesCheckLocating)).checkForLocatingNow();
         appStateSpy.killProblemsAll();
         doNothing().when(locTrackerSpy).startTaskLoop(nullable(ProblemArr.class));
         doNothing().when(eventReportSpy).sendEventPosition(eq(EEventReport.TRACKING_ON), eq(true));
 
         mainThread(() -> dialogsSpy.dlgLocTrackerStart());
         viewWaitWithTextId(R.string.dialog_tracking_start_button_start_now).perform(click());
+        nTimesCheckLocating += 4; // EventReport, LocTracker.runAllTasks, ocTracker.adjustEngine, Info.updateUi
         assertNotExistsWithTextId(R.string.dialog_tracking_start_button_start_now);
 
         // resulting method calls
-        verify(appStateSpy, times(3)).checkForLocatingNow();
+        verify(appStateSpy, times(nTimesCheckLocating)).checkForLocatingNow();
         verify(locActivatorSpy, times(1)).disableAutoActivation();
         verify(locActivatorSpy, times(1)).enableTracking(isNull());
         // n times remains unchanged here (1 call was made in previous section)
@@ -367,11 +370,6 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
         // prepare app with tracking disabled
         locStorage.setTrackingEnabled(true);
         mainThread(() -> appGraph.info().updateUiAll(new RequirementsProblems(null, null, null, null)));
-//        mainThread(() -> appGraph.info().updateUiAllNoDialog(new RequirementsProblems(null, null, null, null)));
-//        mainThread(() -> appGraph.info().trackingAskUpdateStatus(
-//                R.string.dialog_enable_tracking_from_notification_or_server_command,
-//                R.string.dialog_enable_tracking_now_fixed,
-//                null, DIALOG_NEVER));
         assertTrue(appStateSpy.isTrackingOn());
         assertFalse(isNotifShowing(R.id.notif_ask_tracking));
         viewWithId(R.id.button_tracking).check(matches(matchesBackgroundColor(R.color.background_button_main_ok)));
@@ -592,7 +590,7 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
 
 
         // Reject RODO
-            // ...........................................................
+        // ...........................................................
         reqsStorage.setRodoAccepted(false);
         assertFalse(appStateSpy.isRodoAccepted());
 //        doNothing().when(testMain).exitWithLocationSave();

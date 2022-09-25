@@ -94,7 +94,6 @@ public class GoogleGpsOnDialog {
                 .setAlwaysShow(true)
                 .build();
 
-        // this runs prevents Dialogs.showNextAppDialog() run before GoogleGpsDialog finished.
         MyLog.d(TAG, "=====> googleAskGpsOn: SMARTLOC-THREAD -> 1");
 
         final Task<LocationSettingsResponse> task = client.checkLocationSettings(request);

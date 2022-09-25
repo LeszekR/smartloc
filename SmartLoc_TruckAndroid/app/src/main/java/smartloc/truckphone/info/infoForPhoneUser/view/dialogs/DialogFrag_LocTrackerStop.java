@@ -64,11 +64,11 @@ public class DialogFrag_LocTrackerStop extends DialogFragBaseLocTracker {
         // here whether it should show since dialogs are shown asynchronously, what means that
         // by the time the dialog prepares to show tracking problems may all have been fixed.
         info.askFixTrackingLocating(
-//        info.updateUiAll(
                 R.string.dialog_enable_tracking_enableLater,
                 R.string.dialog_enable_tracking_later_fixed,
                 appState.checkAllRequirements(),
-                DIALOG_IF_HAS_PROBLEMS_EXCEPT_TRACKING_OFF, true);
+                DIALOG_IF_HAS_PROBLEMS_EXCEPT_TRACKING_OFF,
+                false);
     }
 
     protected void butCancelOnClick() {

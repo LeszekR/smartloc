@@ -9,9 +9,10 @@ import smartloc.truckphone.globals.components.model.ProblemArr;
 import smartloc.truckphone.globals.components.taskRunner.LoopTask;
 import smartloc.truckphone.globals.configuration.Config;
 import smartloc.truckphone.globals.utils.UtilsTime;
-import smartloc.truckphone.main.controller.requirements.EProblem;
 import smartloc.truckphone.main.controller.main.mainLoop.EMainTask;
+import smartloc.truckphone.main.controller.requirements.EProblem;
 import smartloc.truckphone.main.model.ReqsStorage;
+import smartloc.truckphone.testTools.MyLog;
 import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestSuperclasses.InstrTestBase;
 
 import static androidx.test.espresso.action.ViewActions.click;
@@ -29,12 +30,12 @@ import static org.mockito.Mockito.doNothing;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.Reminders.makeBrotherRemindersName;
+import static smartloc.truckphone.info.infoForPhoneUser.view.dialogs.DialogFrag_Problems.brothersId_Problems;
 import static smartloc.truckphone.main.controller.requirements.EProblem.GSM_SIGNAL_LOST;
 import static smartloc.truckphone.main.controller.requirements.EProblem.NETWORK_OFF;
 import static smartloc.truckphone.main.controller.requirements.EProblem.PASSWORD_MISSING;
 import static smartloc.truckphone.main.controller.requirements.EProblem.PERMISSION_LOC_OFF;
 import static smartloc.truckphone.main.controller.requirements.EProblem.RODO_DENIED;
-import static smartloc.truckphone.info.infoForPhoneUser.view.dialogs.DialogFrag_Problems.brothersId_Problems;
 import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.mainThread;
 import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUtils.makeProblemArr;
 
@@ -302,6 +303,7 @@ public class Reminders_Test extends InstrTestBase {
         // APP VISIBLE
         clearRemindersStorage();
         prepRemindersTask(config, remindersTask, false);
+        MyLog.d(TAG, "-----> TEST");
         showNotifReminders_tapNotif_assertReminders(
                 false, R.string.dialog_reminders_ok, R.string.dialog_button_ok, false);
 
@@ -347,19 +349,20 @@ public class Reminders_Test extends InstrTestBase {
     private void showNotifReminders_tapNotif_assertReminders(boolean taskShouldBeActive,
                                                              int textIdWithProblems,
                                                              int closeButtonTextId,
-                                                             boolean otherDialogOpenedPrior) {
+                                                             boolean dialogExitOpenedPrior) {
 
         // get approx time of call to MainLoop that should set task MAINLOOP_REMINDERS params
         final long timeNow = utilsTime.nowMillis();
 
         // TEST ACTION - tap notification
         notifications.showAskReminders();
+        MyLog.d(TAG, "-----> notifications.showAskReminders()");
         uiWaitClick_Notification(R.string.notif_reminders_title);
 
         // Here we must close dialog opened before tapping notification, whose purpose was to
         // add Reminders to dialog queue without showing them immediately
         // see: showSomeDialog_addRemindersToDialogQueue() above
-        if (otherDialogOpenedPrior) {
+        if (dialogExitOpenedPrior) {
             uiWaitAssertVisible(uiByTextId(R.string.dialog_button_dont_quit));
             espressoWaitClick_checkNotShowing_ByTextIds(R.string.dialog_button_dont_quit);
         }

@@ -216,7 +216,7 @@ public class InstrTestBase {
         mainLoopEngineSpy = (InstrTestMainLoopEngine) appGraph.mainLoopEngine();
         mainLoopSpy = (InstrTestMainLoop) appGraph.mainLoop();
         main = (InstrTestMain) appGraph.main();
-        exitDoorSpy =  appGraph.exitDoor();
+        exitDoorSpy = appGraph.exitDoor();
         notificationsSpy = appGraph.notifications();
         problemFixerSpy = (InstrTestProblemFixer) appGraph.problemFixer();
         remindersSpy = appGraph.reminders();
@@ -716,6 +716,12 @@ public class InstrTestBase {
             e.printStackTrace();
             fail();
         }
+
+        // give OS some time to turn GPS on-off asynchronously
+        WaitingThread waitingThread = WaitingUtils.justStartWaitingWithTask(
+                waitTimeMs(), 100,
+                () -> appStateSpy.isGpsOn() == switchState.equals(ON));
+        waitingThread.threadJoin();
 
 //        if (!isSdkVersionExactly(28))  nie: 24,25,26,28,29,30
 //        uiWaitClick_byTextsContained(false, false, "OK");
