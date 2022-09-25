@@ -1075,7 +1075,6 @@ public class TrackActivate_RemindTrackingGps_Test extends TrackActivateTestBase 
 
         // WHEN
         // ...........................................................
-        MyLog.d(TAG, "=====> TEST: showDialogReminders");
         showDialogReminders();
         clickRemindersFix_TrackingOff();
         clickDialogTrackingStart_StartNow();

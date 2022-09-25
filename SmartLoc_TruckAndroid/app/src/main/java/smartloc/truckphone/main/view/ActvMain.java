@@ -36,8 +36,6 @@ public class ActvMain extends BaseActivity {
 
     private static final String TAG = "ActvMain";
 
-//    public static int skipUpdateUi;
-
 
     @Override
     protected int getLayoutID() {
@@ -101,22 +99,6 @@ public class ActvMain extends BaseActivity {
         );
     }
 
-    @Override
-    public void onResume() {
-        super.onResume();
-
-//        // skipUpdateUi counts calls from other threads to prevent multiple calls to
-//        // Info.updateUiNoDialog() when ActvMain.skipUpdateUi is set in other threads multiple times
-//        // BEFORE ActvMain.onResume() is called asynchronously by OS
-//        if (skipUpdateUi == 0)
-//            // AppState.checkAllRequirements() must be checked here since they depend on settings
-//            // which can be changed by the user or other (out of the app) - hence
-//            // ActvMainViewModel.LiveData may be holding stale data at the moment
-//            info.updateUiAll(appState.checkAllRequirements());
-//
-//        else if (skipUpdateUi > 0)
-//            skipUpdateUi--;
-    }
 
     // LANGUAGE BUTTONS ONCLICK
     //==============================================================================================

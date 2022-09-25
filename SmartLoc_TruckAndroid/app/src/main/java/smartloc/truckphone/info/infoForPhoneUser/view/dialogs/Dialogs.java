@@ -110,17 +110,6 @@ public class Dialogs {
     private Integer messageFixProblemsId;
     private Integer messageAllFixedId;
 
-    // TODO 0: test correct sequence of dialogs:
-    //  - with gps off and other tracking problems
-    //  -> show Reminders with tracking off
-    //  -> click fix tracking -> dialog start tracking should show
-    //  -> click start
-    //  -> click turn GPS on -> dialog Google GPS on should show
-    //  -> click ok
-    //  -> dialog tracking problems should return
-    //  -> click fix problem
-    //  -> all problems fixed -> remindersDialog should return
-
     // TODO 1: Wątki
     //        -	główny (dialogi)
     //        -	serwis
@@ -216,7 +205,6 @@ public class Dialogs {
         else {
             String dialogId = dialogQueue.poll();
             storeDialogQueue();
-            MyLog.d(TAG, "=====> showDialogById");
             showDialogById(dialogId);
         }
     }
@@ -270,7 +258,6 @@ public class Dialogs {
         DialogFragBase dialog = createDialog();
 
         saveCurrentDialog(dialogId, dialog);
-        MyLog.d(TAG, "=====> showDialogById.dialog.showDialog()");
         dialog.showDialog();
     }
 
@@ -539,7 +526,6 @@ public class Dialogs {
         boolean withCancelButton = reqsStorage.isAskTrackingCancelButton();
 
         if (messageFixProblemsId == 0 || (messageAllFixedId != null && messageAllFixedId == 0))
-//        if (messageFixProblemsId == 0 || messageAllFixedId == 0)
             throw MException.get(EProdException.FAILED_TO_READ_ASK_TRACKING_MESSAGE_IDS, TAG);
 
         scheduleAskFixLocating(true, messageFixProblemsId, messageAllFixedId);

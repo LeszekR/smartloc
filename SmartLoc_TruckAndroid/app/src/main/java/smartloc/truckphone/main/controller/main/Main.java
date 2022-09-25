@@ -17,7 +17,7 @@ import smartloc.truckphone.testTools.MyLog;
 
 
 @Singleton
-public class Main extends Application /*implements Application.ActivityLifecycleCallbacks*/ {
+public class Main extends Application {
 
     //Constants
     private static final String TAG = "=MainApplication=";
@@ -40,37 +40,6 @@ public class Main extends Application /*implements Application.ActivityLifecycle
     public AppGraph appGraph;
     @Inject protected AppState appState;
 
-//    @Inject protected Sender sender;
-//    @Inject protected Receiver receiver;
-//    @Inject protected GlobalJavascriptInterface javascriptInterface;
-//    @Inject protected AuthenticationChecker authenticationChecker;
-
-    // late-created
-    // .............................................................................................
-//    @Inject protected Config config;
-//    @Inject protected ExitDoor exitDoor;
-//    @Inject protected Permissions permissions;
-//    @Inject protected MainStorage mainStorage;
-//    @Inject protected ReqsStorage reqsStorage;
-//    @Inject protected SendStorage sendStorage;
-//    @Inject protected LocStorage locStorage;
-//    @Inject protected OrdersStorage ordersStorage;
-//    @Inject protected MessagesStorage messagesStorage;
-//    @Inject protected LocTracker locTracker;
-//    @Inject protected LocActivator locActivator;
-//    @Inject protected EventReport eventReport;
-//    @Inject protected Util util;
-//    @Inject protected UtilsTime utilsTime;
-//    @Inject protected DebugSettings debugSettings;
-//    @Inject protected Info info;
-//    @Inject protected VisibilityChecker visibilityChecker;
-//
-//
-//    // .............................................................................................
-//    private final boolean waitForUserPermissions = false;
-//    private boolean permissionsGranted;
-//    private final boolean waitForInput = false;
-
     // APP START
     //==============================================================================================
     @Inject
@@ -90,7 +59,6 @@ public class Main extends Application /*implements Application.ActivityLifecycle
         mainContext = appGraph.main();
         mainContext.appGraph = appGraph;
 
-//        registerActivityLifecycleCallbacks(this);
         init();
     }
 
@@ -116,49 +84,6 @@ public class Main extends Application /*implements Application.ActivityLifecycle
         if (appState.isGoogleOn())
             FirebaseMessaging.getInstance().subscribeToTopic("deliveries");
     }
-
-
-    // ACTIVITY LIFE-CYCLE CALLBACKS
-    //==============================================================================================
-//    public void onActivityCreated(@NonNull Activity activity, Bundle bundle) {
-//    }
-//
-//    public void onActivityStarted(@NotNull Activity activity) {
-//    }
-//
-//    public void onActivityResumed(@NotNull Activity activity) {
-//
-//        visibilityChecker.startVisibility((FragmentActivity) activity);
-//
-//        /* Triggers showing all pending dialogs on coming back from background.
-//         * This may be necessary if some dialogs have been scheduled while the app was in background
-//         * (like {@link Reminders}) or some dialogs did not make it to front from
-//         * {@link Dialogs#dialogQueue} in time before the app went to background and now need to
-//         * be shown as soon as the app comes back.
-//         */
-//        if (appState.isComingFromBackground() && info.noDialogOnTop()) {
-//            DebugSettings.NO_PROBLEMS = false;
-//            info.showRestoredOrNextDialog();
-//        }
-//    }
-//
-//    public void onActivityPaused(@NotNull Activity activity) {
-//        visibilityChecker.stopVisibility(activity);
-//    }
-//
-//    @Override
-//    public void onActivityStopped(@NotNull Activity activity) {
-//    }
-//
-//    @Override
-//    public void onActivitySaveInstanceState(@NotNull Activity activity, Bundle bundle) {
-//        return;
-//    }
-//
-//    @Override
-//    public void onActivityDestroyed(@NotNull Activity activity) {
-//        return;
-//    }
 
     // TODO 9: do NOT remove, uncomment and refactor or remove while implementing new server-status monitor and presentation
 //    private void showLastNetworkError(Activity activity) {

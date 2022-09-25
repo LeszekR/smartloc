@@ -338,8 +338,6 @@ public class Info {
                                      @NotNull EShowAskTracking eShowProblems,
                                      boolean shouldUpdateUi) {
 
-        MyLog.d(TAG, "=====> askGpsAndProblemsFix");
-
         // googleGpsOnDialog.googleAskGpsOn() will async call askFixTrackingLocating()
         if (shouldShowGoogleGpsDialog())
             askGoogleGps(
@@ -356,18 +354,12 @@ public class Info {
     }
 
     private void askGoogleGps(int messageFixProblemsId, int messageAllFixedId, @NotNull EShowAskTracking eShowProblems) {
-        MyLog.d(TAG, "=====> askGoogleGps");
         startWaitForAppResume();
         googleGpsOnDialog.googleAskGpsOn(
                 messageFixProblemsId,
                 messageAllFixedId,
                 eShowProblems);
     }
-
-//    public void updateUiAllNoDialog(@NotNull RequirementsProblems allProblems) {
-//        updateUiAll(allProblems);
-////        updateUiAll(0, 0, allProblems, DIALOG_NEVER);
-//    }
 
     /**
      * Updates tracking status for the user:
@@ -382,27 +374,12 @@ public class Info {
      * @param eShowAskTracking controls when to show the ask-fix-problems dialog
      *                         <br><br>
      */
-    public void updateUiAll(/*int messageFixProblemsId,
-                            @Nullable Integer messageAllFixedId,*/
-            @NotNull RequirementsProblems allProblems/*,
-                            @NotNull EShowAskTracking eShowAskTracking*/) {
-
-        MyLog.d(TAG, "=====> updateUiAll");
-
+    public void updateUiAll(@NotNull RequirementsProblems allProblems) {
         notificationTrackingShowCancel(appState.isTrackingOn());
-
         notificationGpsShowCancel(appState.isGpsOn());
-
-        // Reminders notification is shown/cancelled independently of reminders dialog. It is shown
-        // always when even one reminder problem is found and cancelled when none is.
         notificationRemindersShowCancel(!util.isArrayEmpty(allProblems.reminderProblems));
-
         buttonTrackingUpdate(allProblems.locatingProblems);
-
         buttonServerUpdate(allProblems.serverProblems);
-
-//        askFixTrackingLocating(messageFixProblemsId, messageAllFixedId, allProblems, eShowAskTracking);
-
         calledFromReminders = false;
     }
 
@@ -732,7 +709,6 @@ public class Info {
     }
 
     public void startWaitForAppResume() {
-        MyLog.d(TAG, "=====> startWaitForAppResume: SMARTLOC-THREAD");
         dialogs.waitForAppResume = true;
     }
 

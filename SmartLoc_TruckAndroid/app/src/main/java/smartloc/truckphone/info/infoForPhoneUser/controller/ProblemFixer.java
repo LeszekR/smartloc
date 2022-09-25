@@ -286,7 +286,6 @@ public class ProblemFixer {
 
     // TRACKING
     protected void fix_TRACKING_OFF() {
-        MyLog.d(TAG, "=====> fix_TRACKING_OFF");
         info.askLocTrackerStart(true);
 
         //     ... if not APP_ST.isAppVisible  => open app
@@ -294,7 +293,6 @@ public class ProblemFixer {
     }
 
     protected void fix_GPS_OFF() {
-        MyLog.d(TAG, "=====> fix_GPS_OFF");
         info.askGpsNoDialog();
     }
 

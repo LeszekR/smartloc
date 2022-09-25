@@ -23,7 +23,6 @@ import smartloc.truckphone.globals.components.model.ProblemArr;
 import smartloc.truckphone.info.infoForPhoneUser.view.dialogs.Dialogs;
 import smartloc.truckphone.main.controller.main.AppState;
 import smartloc.truckphone.main.controller.requirements.RequirementsProblems;
-import smartloc.truckphone.testTools.MyLog;
 import smartloc.truckphone.test_helpers.waiting_counters.WaitingLock;
 
 import static smartloc.truckphone.test_helpers.waiting_counters.EWaiter.GoogleGps_CLICKED;
@@ -94,28 +93,16 @@ public class GoogleGpsOnDialog {
                 .setAlwaysShow(true)
                 .build();
 
-        MyLog.d(TAG, "=====> googleAskGpsOn: SMARTLOC-THREAD -> 1");
-
         final Task<LocationSettingsResponse> task = client.checkLocationSettings(request);
-        MyLog.d(TAG, "=====> googleAskGpsOn: SMARTLOC-THREAD -> 2");
-
         task.addOnSuccessListener(e -> {
             if (info.isWaitForAppResume())
                 info.showNextAppDialog();
         });
 
         task.addOnFailureListener(appState.getCurrActivity(), e -> {
-            MyLog.d(TAG, "=====> googleAskGpsOn: SMARTLOC-THREAD -> 3");
-
             // GPS is off, but this can be fixed by showing the user a dialog.
             if (e instanceof ResolvableApiException) {
-                MyLog.d(TAG, "=====> googleAskGpsOn: SMARTLOC-THREAD -> 4");
-
-//                // we must only show dialog in UI thread
-//                appState.getCurrActivity().runOnUiThread(
-//                        () -> {
                 try {
-                    MyLog.d(TAG, "=====> googleAskGpsOn: ANDROID-THREAD -> SHOW GOOGLE DIALOG");
                     // 2. async gets the result in BaseActivity.onActivityResult() where
                     //    calls onGpsRequestResult() here to update tracking status and
                     //    show tracking-problems-dialog if should
@@ -125,28 +112,8 @@ public class GoogleGpsOnDialog {
                 } catch (IntentSender.SendIntentException sendEx) {
                     // Ignore the error.
                 }
-//                        });
             }
         });
-//        appState.getCurrActivity().runOnUiThread(
-//                () -> {
-//                    task.addOnFailureListener(appState.getCurrActivity(), e -> {
-//                        if (e instanceof ResolvableApiException) {
-//                            // GPS is off, but this can be fixed by showing the user a dialog.
-//                            try {
-//                                MyLog.d(TAG, "=====> googleAskGpsOn: SHOW GOOGLE DIALOG");
-//                                // 2. async gets the result in BaseActivity.onActivityResult() where
-//                                //    calls onGpsRequestResult() here to update tracking status and
-//                                //    show tracking-problems-dialog if should
-//                                ((ResolvableApiException) e).startResolutionForResult(
-//                                        appState.getCurrActivity(),
-//                                        REQUEST_CODE_ASK_GPS);
-//                            } catch (IntentSender.SendIntentException sendEx) {
-//                                // Ignore the error.
-//                            }
-//                        }
-//                    });
-//                });
     }
 
     /**
@@ -154,20 +121,14 @@ public class GoogleGpsOnDialog {
      */
     public void onGpsRequestResult(@NotNull Context context, int resultCode) {
 
-        MyLog.d(TAG, "=====> onGpsRequestResult: ANDROID-THREAD -> ENTER METHOD");
-
         final RequirementsProblems allProblems = appState.checkAllRequirements();
 
-//            new Handler(Looper.getMainLooper()).post(() -> {
-        MyLog.d(TAG, "=====> onGpsRequestResult: SMARTLOC-THREAD -> CALL Info.askFixTrackingLocating()");
         info.askFixTrackingLocating(
                 messageFixProblemsId,
                 messageAllFixedId,
                 allProblems,
                 eShowProblems,
                 false);
-//                    }
-//            );
 
         if (appState.isLocatingAvailable(allProblems.locatingProblems))
             // TODO 9: if anything is to happen asynchronously from here to when LocTracker starts
@@ -186,7 +147,6 @@ public class GoogleGpsOnDialog {
             // - save resources - unregister LocTrackerEngine in LocationManager
             locActivator.tryStartStopLocTracker(allProblems.locatingProblems);
 
-//        MyLog.d(TAG, "=====> onGpsRequestResult: ANDROID-THREAD -> END METHOD");
         WaitingLock.unlock(TAG, "onGpsRequestResult", GoogleGps_CLICKED);
     }
 }

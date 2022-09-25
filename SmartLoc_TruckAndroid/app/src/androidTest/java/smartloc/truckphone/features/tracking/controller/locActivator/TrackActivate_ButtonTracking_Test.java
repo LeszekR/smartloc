@@ -2,8 +2,6 @@ package smartloc.truckphone.features.tracking.controller.locActivator;
 
 import org.junit.Test;
 
-import smartloc.truckphone.testTools.MyLog;
-
 public class TrackActivate_ButtonTracking_Test extends TrackActivateTestBase {
 
 
@@ -1306,7 +1304,6 @@ public class TrackActivate_ButtonTracking_Test extends TrackActivateTestBase {
 
         // WHEN
         // ...........................................................
-        MyLog.d(TAG, "=====> TEST: clickButtonTracking_Enable");
         clickButtonTracking_Enable();
         clickDialogTrackingStart_StartNow();
         clickGoogleGpsOn_Cancel();

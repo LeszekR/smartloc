@@ -3,7 +3,6 @@ package smartloc.truckphone.info.infoForPhoneUser.view.dialogs;
 import org.jetbrains.annotations.NotNull;
 
 import smartloc.truckphone.R;
-import smartloc.truckphone.testTools.MyLog;
 
 import static smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTracking.DIALOG_IF_HAS_PROBLEMS;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTracking.DIALOG_IF_HAS_PROBLEMS_EXCEPT_TRACKING_OFF;
@@ -51,8 +50,6 @@ public class DialogFrag_LocTrackerStart extends DialogFragBaseLocTracker {
     }
 
     private void butStartNowOnClick() {
-        MyLog.d(TAG, "=====> butStartNowOnClick()");
-
         locActivator.disableAutoActivation();
         locActivator.enableTracking(appState.checkForLocatingLater());
 
@@ -70,8 +67,6 @@ public class DialogFrag_LocTrackerStart extends DialogFragBaseLocTracker {
     }
 
     private void butStartLaterOnClick() {
-        MyLog.d(TAG, "=====> butStartLaterOnClick()");
-
         int days = daysPicker.getValue();
         int hours = hoursPicker.getValue();
         int minutes = minutesPicker.getValue();

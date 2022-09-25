@@ -192,39 +192,7 @@ public abstract class BaseActivity
                     }
                 }
             }
-
-            // Release lock preventing opening more than one permissions dialog in Main.checkPermissions(..)
-//            main.setWaitForPermissions(false);
         }
-
-
-//        List<String> nonGrantedPermissions = new ArrayList<>();
-//
-//        if (requestCode == config.PERMISSIONS_REQUEST_CODE) {
-//
-//            // Get permission grant results
-//            for (int i = 0; i < grantResults.length; i++) {
-//
-//                // Add only permissions that are not granted
-//                if (grantResults[i] == PackageManager.PERMISSION_DENIED)
-//                    nonGrantedPermissions.add(permissions[i]);
-//            }
-//
-//            // Check if all permissions are granted
-//            if (!nonGrantedPermissions.isEmpty()) {
-//                for (String permission : nonGrantedPermissions) {
-//                    if (ActivityCompat.shouldShowRequestPermissionRationale(this, permission)) {
-//                        dontAskAgainChecked = false;
-//                        returnFromCallback = true;
-//                    }
-//                    else {
-//                        dontAskAgainChecked = true;
-//                        returnFromCallback = true;
-//                        break;
-//                    }
-//                }
-//            }
-//        }
     }
 
 
@@ -237,29 +205,5 @@ public abstract class BaseActivity
         // Part of solution showing "enable GPS" Google dialog to the user
         if (requestCode == REQUEST_CODE_ASK_GPS)
             googleGpsOnDialog.onGpsRequestResult(this, resultCode);
-
-//        else if (requestCode == StringConstants.RODO_AGREEMENT_REQUEST_CODE) {
-//            if (data != null) {
-//                boolean isRodoAccepted = data.getBooleanExtra(StringConstants.RODO_RESPONSE, false);
-//                reqsStorage.setRodoAccepted(isRodoAccepted);
-//
-//                if (isRodoAccepted) {
-//                    MyLog.d(TAG, "Rodo zaakceptowane");
-//                } else {
-//                    MyLog.d(TAG, "Rodo niezaakceptowane");
-//                    exitDoor.exitWithLocationSave();
-//                }
-//            }
-//        }
     }
-//
-//    // GETTERS
-//    //=====================================================================================================================
-//    public void setDontAskAgainChecked(boolean value) {
-//        dontAskAgainChecked = value;
-//    }
-//
-//    public boolean isDontAskAgainChecked() {
-//        return dontAskAgainChecked;
-//    }
 }
