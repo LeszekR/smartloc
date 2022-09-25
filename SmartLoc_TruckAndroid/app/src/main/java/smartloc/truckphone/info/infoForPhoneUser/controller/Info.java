@@ -81,10 +81,10 @@ public class Info {
     public void showNextAppDialog() {
 //        MyLog.i(TAG, "=====> showNextAppDialog 1");
 //        if (dialogs.waitForAppResume) {
-            MyLog.i(TAG, "=====> showNextAppDialog");
-            dialogs.waitForAppResume = false;
-            dialogs.dlgShowRestoredOrNextDialog();
-//            dialogs.showNextDialog();
+        MyLog.i(TAG, "=====> showNextAppDialog");
+        dialogs.waitForAppResume = false;
+//            dialogs.dlgShowRestoredOrNextDialog();
+        dialogs.showNextDialog();
 //        }
     }
 
@@ -339,7 +339,9 @@ public class Info {
      */
     public void askGpsAndProblemsFix(int messageFixProblemsId,
                                      int messageAllFixedId,
-                                     @NotNull EShowAskTracking eShowProblems) {
+                                     @NotNull EShowAskTracking eShowProblems,
+                                     boolean shouldUpdateUi) {
+
         MyLog.d(TAG, "=====> askGpsAndProblemsFix");
 
         // googleGpsOnDialog.googleAskGpsOn() will async call askFixTrackingLocating()
@@ -353,7 +355,8 @@ public class Info {
                     messageFixProblemsId,
                     messageAllFixedId,
                     appState.checkAllRequirements(),
-                    eShowProblems);
+                    eShowProblems,
+                    shouldUpdateUi);
     }
 
     private void askGoogleGps(int messageFixProblemsId, int messageAllFixedId, @NotNull EShowAskTracking eShowProblems) {
@@ -411,7 +414,8 @@ public class Info {
             int messageFixProblemsId,
             @Nullable Integer messageAllFixedId,
             @NonNull RequirementsProblems allProblems,
-            @NonNull EShowAskTracking eShowAskTracking) {
+            @NonNull EShowAskTracking eShowAskTracking,
+            boolean shouldUpdateUi) {
 
         MyLog.i(TAG, "=====>  askFixTrackingLocating 1");
 
@@ -431,10 +435,10 @@ public class Info {
                 dialogs.dlgLocTrackerStart();
             else if (shouldShowAskFixLocating(eShowAskTracking, allProblems.locatingProblems))
                 dialogs.askFixLocating(true, messageFixProblemsId, messageAllFixedId);
-        }
-//            else
-//                updateUiAll(allProblems);
-//        }
+            else if (shouldUpdateUi)
+                updateUiAll(allProblems);
+        } else if (shouldUpdateUi)
+            updateUiAll(allProblems);
     }
 
     public boolean shouldShowGoogleGpsDialog() {

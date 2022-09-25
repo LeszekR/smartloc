@@ -25,6 +25,7 @@ import smartloc.truckphone.main.controller.main.AppState;
 import smartloc.truckphone.main.controller.main.Main;
 import smartloc.truckphone.main.controller.main.VisibilityChecker;
 import smartloc.truckphone.main.model.ReqsStorage;
+import smartloc.truckphone.testTools.DebugSettings;
 import smartloc.truckphone.testTools.MyLog;
 
 import static smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTracking.DIALOG_IF_HAS_PROBLEMS;
@@ -51,10 +52,6 @@ public abstract class BaseActivity
 
     private Intent intent;
 
-//    @Nullable
-//    @Getter
-//    private static BaseActivity currentActivity;
-
     private boolean dontAskAgainChecked = false;
 
     // ABSTRACT
@@ -72,11 +69,6 @@ public abstract class BaseActivity
         intent = getIntent();
     }
 
-//    @Override
-//    protected void onStart() {
-//        super.onStart();
-//    }
-
     /**
      * When it is called:
      * <br>
@@ -93,7 +85,6 @@ public abstract class BaseActivity
     protected void onResume() {
         super.onResume();
 
-//        currentActivity = this;
         visibilityChecker.startVisibility(this);
 
         // Coming back to front from notification - we give priority to the notification action.
@@ -107,10 +98,9 @@ public abstract class BaseActivity
         }
 
         // Coming back to front while waiting for app resume, what means that some problems-dialog
-        // started OS screen which we need to wait for ansynchronously. So we do nothing until
+        // started OS screen which we need to wait for asynchronously. So we do nothing until
         // we are waiting for the app to resume after the OS screen was dismissed
-        else if (!info.isWaitForAppResume()) {
-//            info.showRestoredOrNextDialog();
+        else if (info.isWaitForAppResume()) {
             MyLog.i(TAG, "=====>  showNextAppDialog");
             info.showNextAppDialog();
         }
@@ -119,31 +109,25 @@ public abstract class BaseActivity
         // or some dialogs did not make it to front from {@link Dialogs#dialogQueue} in time before
         // the app went to background and now need to be shown as soon as the app comes back.
 //        else if (appState.isComingFromBackground() && info.noDialogOnTop()) {
-//        else if (reqsStorage.getDialogId() != null) {
-//            MyLog.i(TAG, "=====>  showRestoredOrNextDialog");
-//            DebugSettings.NO_PROBLEMS = false;
-//            info.showRestoredOrNextDialog();
-//        }
-//
-//        // none of the above - so we show the first dialog waiting in Dialogs.dialogQueue or none
-//        // if the queue is empty
-//        else {
-//            MyLog.i(TAG, "=====>  showNextAppDialog");
-//            info.showNextAppDialog();
-//        }
+        else if (reqsStorage.getDialogId() != null) {
+            MyLog.i(TAG, "=====>  showRestoredOrNextDialog");
+            DebugSettings.NO_PROBLEMS = false;
+            info.showRestoredOrNextDialog();
+        }
+
+        // none of the above - so we show the first dialog waiting in Dialogs.dialogQueue or none
+        // if the queue is empty
+        else {
+            MyLog.i(TAG, "=====>  showNextAppDialog");
+            info.showNextAppDialog();
+        }
     }
 
     @Override
     protected void onPause() {
         super.onPause();
-//        currentActivity = null;
         visibilityChecker.stopVisibility(this);
     }
-
-//    @Override
-//    protected void onStop() {
-//        super.onStop();
-//    }
 
     // =============================================================================================
     private void showDialogCalledFromNotification() {
@@ -172,15 +156,14 @@ public abstract class BaseActivity
         // LocActivator.tryStartStopLocTracker() asynchronously on receiving user decision
         final boolean willStartTrackingAsynchronously = info.shouldShowGoogleGpsDialog();
 
-//        // stop ActvMain updating UI because we're just calling it here
-//        ActvMain.skipUpdateUi++;
         MyLog.i(TAG, "=====>  trackingInfoAndTryStart");
 
         // Info will check for itself whether it should show GoogleGpsDialog and will act accordingly
         info.askGpsAndProblemsFix(
                 R.string.dialog_enable_tracking_from_notification_or_server_command,
                 R.string.dialog_enable_tracking_now_fixed,
-                eShowAskTracking);
+                eShowAskTracking,
+                true);
 
         // App is visible and GPS is on - we need to call tryStartStopLocTracker synchronously here
         if (!willStartTrackingAsynchronously)

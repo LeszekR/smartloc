@@ -77,10 +77,6 @@ public class GoogleGpsOnDialog {
                                int messageAllFixedId,
                                @NotNull EShowAskTracking eShowProblems) {
 
-//        // stop ActvMain updating UI because GoogleGpsDialog will call it in a moment asynchronously
-//        // in onGpsRequestResult(...)
-//        ActvMain.skipUpdateUi++;
-
 
         this.messageFixProblemsId = messageFixProblemsId;
         this.messageAllFixedId = messageAllFixedId;
@@ -100,13 +96,13 @@ public class GoogleGpsOnDialog {
 
         // this runs prevents Dialogs.showNextAppDialog() run before GoogleGpsDialog finished.
         MyLog.d(TAG, "=====> googleAskGpsOn: SMARTLOC-THREAD -> 1");
-//        info.startWaitForAppResume();
 
         final Task<LocationSettingsResponse> task = client.checkLocationSettings(request);
         MyLog.d(TAG, "=====> googleAskGpsOn: SMARTLOC-THREAD -> 2");
 
         task.addOnSuccessListener(e -> {
-            info.showNextAppDialog();
+            if (info.isWaitForAppResume())
+                info.showNextAppDialog();
         });
 
         task.addOnFailureListener(appState.getCurrActivity(), e -> {
@@ -119,17 +115,17 @@ public class GoogleGpsOnDialog {
 //                // we must only show dialog in UI thread
 //                appState.getCurrActivity().runOnUiThread(
 //                        () -> {
-                            try {
-                                MyLog.d(TAG, "=====> googleAskGpsOn: ANDROID-THREAD -> SHOW GOOGLE DIALOG");
-                                // 2. async gets the result in BaseActivity.onActivityResult() where
-                                //    calls onGpsRequestResult() here to update tracking status and
-                                //    show tracking-problems-dialog if should
-                                ((ResolvableApiException) e).startResolutionForResult(
-                                        appState.getCurrActivity(),
-                                        REQUEST_CODE_ASK_GPS);
-                            } catch (IntentSender.SendIntentException sendEx) {
-                                // Ignore the error.
-                            }
+                try {
+                    MyLog.d(TAG, "=====> googleAskGpsOn: ANDROID-THREAD -> SHOW GOOGLE DIALOG");
+                    // 2. async gets the result in BaseActivity.onActivityResult() where
+                    //    calls onGpsRequestResult() here to update tracking status and
+                    //    show tracking-problems-dialog if should
+                    ((ResolvableApiException) e).startResolutionForResult(
+                            appState.getCurrActivity(),
+                            REQUEST_CODE_ASK_GPS);
+                } catch (IntentSender.SendIntentException sendEx) {
+                    // Ignore the error.
+                }
 //                        });
             }
         });
@@ -163,15 +159,14 @@ public class GoogleGpsOnDialog {
 
         final RequirementsProblems allProblems = appState.checkAllRequirements();
 
-//        if (!info.isCalledFromReminders())
 //            new Handler(Looper.getMainLooper()).post(() -> {
-                        MyLog.d(TAG, "=====> onGpsRequestResult: SMARTLOC-THREAD -> CALL Info.askFixTrackingLocating()");
-                        info.askFixTrackingLocating(
-//                        info.updateUiAll(
-                                messageFixProblemsId,
-                                messageAllFixedId,
-                                allProblems,
-                                eShowProblems);
+        MyLog.d(TAG, "=====> onGpsRequestResult: SMARTLOC-THREAD -> CALL Info.askFixTrackingLocating()");
+        info.askFixTrackingLocating(
+                messageFixProblemsId,
+                messageAllFixedId,
+                allProblems,
+                eShowProblems,
+                false);
 //                    }
 //            );
 

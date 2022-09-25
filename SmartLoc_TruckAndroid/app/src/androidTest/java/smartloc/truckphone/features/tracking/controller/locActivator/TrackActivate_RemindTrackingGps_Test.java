@@ -379,10 +379,10 @@ public class TrackActivate_RemindTrackingGps_Test extends TrackActivateTestBase 
         assertUiCalls(
                 AssertNotifications.builder()
                         .notifAskGps_ShownTimes(0)
-                        .notifAskTracking_ShownTimes(1)
-                        .notifAskReminders_ShownTimes(2)
+                        .notifAskTracking_ShownTimes(0)
+                        .notifAskReminders_ShownTimes(1)
                         // ...........................
-                        .notifAskGps_CancelledTimes(2)
+                        .notifAskGps_CancelledTimes(1)
                         .notifAskTracking_CancelledTimes(1)
                         .notifAskReminders_CancelledTimes(0)
                         .build(),
@@ -464,10 +464,10 @@ public class TrackActivate_RemindTrackingGps_Test extends TrackActivateTestBase 
         assertUiCalls(
                 AssertNotifications.builder()
                         .notifAskGps_ShownTimes(0)
-                        .notifAskTracking_ShownTimes(2)
-                        .notifAskReminders_ShownTimes(2)
+                        .notifAskTracking_ShownTimes(1)
+                        .notifAskReminders_ShownTimes(1)
                         // ...........................
-                        .notifAskGps_CancelledTimes(2)
+                        .notifAskGps_CancelledTimes(1)
                         .notifAskTracking_CancelledTimes(0)
                         .notifAskReminders_CancelledTimes(0)
                         .build(),
@@ -556,12 +556,12 @@ public class TrackActivate_RemindTrackingGps_Test extends TrackActivateTestBase 
         // ...........................................................
         assertUiCalls(
                 AssertNotifications.builder()
-                        .notifAskGps_ShownTimes(2)
+                        .notifAskGps_ShownTimes(1)
                         .notifAskTracking_ShownTimes(0)
-                        .notifAskReminders_ShownTimes(2)
+                        .notifAskReminders_ShownTimes(1)
                         // ...........................
                         .notifAskGps_CancelledTimes(0)
-                        .notifAskTracking_CancelledTimes(2)
+                        .notifAskTracking_CancelledTimes(1)
                         .notifAskReminders_CancelledTimes(0)
                         .build(),
                 AssertDialogs.builder()
@@ -643,13 +643,13 @@ public class TrackActivate_RemindTrackingGps_Test extends TrackActivateTestBase 
         // ...........................................................
         assertUiCalls(
                 AssertNotifications.builder()
-                        .notifAskGps_ShownTimes(1)
+                        .notifAskGps_ShownTimes(0)
                         .notifAskTracking_ShownTimes(0)
-                        .notifAskReminders_ShownTimes(1)
+                        .notifAskReminders_ShownTimes(0)
                         // ...........................
-                        .notifAskGps_CancelledTimes(2)
-                        .notifAskTracking_CancelledTimes(3)
-                        .notifAskReminders_CancelledTimes(2)
+                        .notifAskGps_CancelledTimes(1)
+                        .notifAskTracking_CancelledTimes(1)
+                        .notifAskReminders_CancelledTimes(1)
                         .build(),
                 AssertDialogs.builder()
                         .googleGpsOn_fromNotification_or_ServerCommand_ShownTimes(0)
@@ -730,12 +730,12 @@ public class TrackActivate_RemindTrackingGps_Test extends TrackActivateTestBase 
         // ...........................................................
         assertUiCalls(
                 AssertNotifications.builder()
-                        .notifAskGps_ShownTimes(2)
+                        .notifAskGps_ShownTimes(1)
                         .notifAskTracking_ShownTimes(0)
-                        .notifAskReminders_ShownTimes(2)
+                        .notifAskReminders_ShownTimes(1)
                         // ...........................
                         .notifAskGps_CancelledTimes(0)
-                        .notifAskTracking_CancelledTimes(2)
+                        .notifAskTracking_CancelledTimes(1)
                         .notifAskReminders_CancelledTimes(0)
                         .build(),
                 AssertDialogs.builder()
@@ -817,12 +817,12 @@ public class TrackActivate_RemindTrackingGps_Test extends TrackActivateTestBase 
         // ...........................................................
         assertUiCalls(
                 AssertNotifications.builder()
-                        .notifAskGps_ShownTimes(1)
+                        .notifAskGps_ShownTimes(0)
                         .notifAskTracking_ShownTimes(0)
-                        .notifAskReminders_ShownTimes(2)
+                        .notifAskReminders_ShownTimes(1)
                         // ...........................
                         .notifAskGps_CancelledTimes(1)
-                        .notifAskTracking_CancelledTimes(2)
+                        .notifAskTracking_CancelledTimes(1)
                         .notifAskReminders_CancelledTimes(0)
                         .build(),
                 AssertDialogs.builder()
@@ -988,9 +988,9 @@ public class TrackActivate_RemindTrackingGps_Test extends TrackActivateTestBase 
         // ...........................................................
         showDialogReminders();
         clickRemindersFix_TrackingOff();
-        clickDialogTrackingStart_StartNow();        // ...Info.updateUi().GoogleGpsDialog
+        clickDialogTrackingStart_StartNow();
         clickGoogleGpsOn_Cancel();
-        clickDialogReminders_Cancel();              // ...cancel - no call Info.updateUi()
+        clickDialogReminders_Cancel();
         uiWaitAssertAppVisible();
 
 
@@ -998,9 +998,9 @@ public class TrackActivate_RemindTrackingGps_Test extends TrackActivateTestBase 
         // ...........................................................
         assertUiCalls(
                 AssertNotifications.builder()
-                        .notifAskGps_ShownTimes(2)
-                        .notifAskTracking_ShownTimes(1)
-                        .notifAskReminders_ShownTimes(2)
+                        .notifAskGps_ShownTimes(1)
+                        .notifAskTracking_ShownTimes(0)
+                        .notifAskReminders_ShownTimes(1)
                         // ...........................
                         .notifAskGps_CancelledTimes(0)
                         .notifAskTracking_CancelledTimes(1)
@@ -1078,7 +1078,7 @@ public class TrackActivate_RemindTrackingGps_Test extends TrackActivateTestBase 
         MyLog.d(TAG, "=====> TEST: showDialogReminders");
         showDialogReminders();
         clickRemindersFix_TrackingOff();
-        clickDialogTrackingStart_StartNow();        // ...Info.updateUi().GoogleGpsDialog
+        clickDialogTrackingStart_StartNow();
         clickGoogleGpsOn_TurnGpsOn();
         clickDialogReminders_Ok();
         uiWaitAssertAppVisible();
@@ -1088,13 +1088,13 @@ public class TrackActivate_RemindTrackingGps_Test extends TrackActivateTestBase 
         // ...........................................................
         assertUiCalls(
                 AssertNotifications.builder()
-                        .notifAskGps_ShownTimes(1)
-                        .notifAskTracking_ShownTimes(1)
-                        .notifAskReminders_ShownTimes(1)
+                        .notifAskGps_ShownTimes(0)
+                        .notifAskTracking_ShownTimes(0)
+                        .notifAskReminders_ShownTimes(0)
                         // ...........................
-                        .notifAskGps_CancelledTimes(2)
-                        .notifAskTracking_CancelledTimes(2)
-                        .notifAskReminders_CancelledTimes(2)
+                        .notifAskGps_CancelledTimes(1)
+                        .notifAskTracking_CancelledTimes(1)
+                        .notifAskReminders_CancelledTimes(1)
                         .build(),
                 AssertDialogs.builder()
                         .googleGpsOn_fromNotification_or_ServerCommand_ShownTimes(0)
@@ -1168,7 +1168,7 @@ public class TrackActivate_RemindTrackingGps_Test extends TrackActivateTestBase 
         showDialogReminders();
         clickRemindersFix_TrackingOff();
         clickDialogTrackingStart_StartLater();
-        clickDialogReminders_Cancel();              // ...cancel - no call Info.updateUi()
+        clickDialogReminders_Cancel();
         uiWaitAssertAppVisible();
 
 
@@ -1176,9 +1176,9 @@ public class TrackActivate_RemindTrackingGps_Test extends TrackActivateTestBase 
         // ...........................................................
         assertUiCalls(
                 AssertNotifications.builder()
-                        .notifAskGps_ShownTimes(2)
-                        .notifAskTracking_ShownTimes(2)
-                        .notifAskReminders_ShownTimes(2)
+                        .notifAskGps_ShownTimes(1)
+                        .notifAskTracking_ShownTimes(1)
+                        .notifAskReminders_ShownTimes(1)
                         // ...........................
                         .notifAskGps_CancelledTimes(0)
                         .notifAskTracking_CancelledTimes(0)
@@ -1257,7 +1257,7 @@ public class TrackActivate_RemindTrackingGps_Test extends TrackActivateTestBase 
 //        clickRemindersFix_TrackingOff();
 //        clickDialogTrackingStart_StartLater();
 ////        clickGoogleGpsOn_TurnGpsOn();
-//        clickDialogReminders_Cancel();              // ...cancel - no call Info.updateUi()
+//        clickDialogReminders_Cancel();
 //        uiWaitAssertAppVisible();
 //
 //
@@ -1345,8 +1345,8 @@ public class TrackActivate_RemindTrackingGps_Test extends TrackActivateTestBase 
         // ...........................................................
         showDialogReminders();
         clickRemindersFix_TrackingOff();
-        clickDialogTrackingStart_Cancel();          // ...cancel - no call Info.updateUi()
-        clickDialogReminders_Cancel();              // ...cancel - no call Info.updateUi()
+        clickDialogTrackingStart_Cancel();
+        clickDialogReminders_Cancel();
         uiWaitAssertAppVisible();
 
 
@@ -1433,9 +1433,9 @@ public class TrackActivate_RemindTrackingGps_Test extends TrackActivateTestBase 
         // ...........................................................
         showDialogReminders();
         clickRemindersFix_TrackingOff();
-        clickDialogTrackingStart_StartNow();        // ...Info.updateUi().GoogleGpsDialog
+        clickDialogTrackingStart_StartNow();
         clickGoogleGpsOn_Cancel();
-        clickDialogReminders_Cancel();              // ...cancel - no call Info.updateUi()
+        clickDialogReminders_Cancel();
         uiWaitAssertAppVisible();
 
 
@@ -1443,9 +1443,9 @@ public class TrackActivate_RemindTrackingGps_Test extends TrackActivateTestBase 
         // ...........................................................
         assertUiCalls(
                 AssertNotifications.builder()
-                        .notifAskGps_ShownTimes(2)
-                        .notifAskTracking_ShownTimes(1)
-                        .notifAskReminders_ShownTimes(2)
+                        .notifAskGps_ShownTimes(1)
+                        .notifAskTracking_ShownTimes(0)
+                        .notifAskReminders_ShownTimes(1)
                         // ...........................
                         .notifAskGps_CancelledTimes(0)
                         .notifAskTracking_CancelledTimes(1)
@@ -1522,9 +1522,9 @@ public class TrackActivate_RemindTrackingGps_Test extends TrackActivateTestBase 
         // ...........................................................
         showDialogReminders();
         clickRemindersFix_TrackingOff();
-        clickDialogTrackingStart_StartNow();        // ...Info.updateUi().GoogleGpsDialog
+        clickDialogTrackingStart_StartNow();
         clickGoogleGpsOn_TurnGpsOn();
-        clickDialogReminders_Cancel();              // ...cancel - no call Info.updateUi()
+        clickDialogReminders_Cancel();
         uiWaitAssertAppVisible();
 
 
@@ -1532,9 +1532,9 @@ public class TrackActivate_RemindTrackingGps_Test extends TrackActivateTestBase 
         // ...........................................................
         assertUiCalls(
                 AssertNotifications.builder()
-                        .notifAskGps_ShownTimes(1)
-                        .notifAskTracking_ShownTimes(1)
-                        .notifAskReminders_ShownTimes(2)
+                        .notifAskGps_ShownTimes(0)
+                        .notifAskTracking_ShownTimes(0)
+                        .notifAskReminders_ShownTimes(1)
                         // ...........................
                         .notifAskGps_CancelledTimes(1)
                         .notifAskTracking_CancelledTimes(1)
@@ -1612,7 +1612,7 @@ public class TrackActivate_RemindTrackingGps_Test extends TrackActivateTestBase 
         showDialogReminders();
         clickRemindersFix_TrackingOff();
         clickDialogTrackingStart_StartLater();
-        clickDialogReminders_Cancel();              // ...cancel - no call Info.updateUi()
+        clickDialogReminders_Cancel();
         uiWaitAssertAppVisible();
 
 
@@ -1620,9 +1620,9 @@ public class TrackActivate_RemindTrackingGps_Test extends TrackActivateTestBase 
         // ...........................................................
             assertUiCalls(
                 AssertNotifications.builder()
-                        .notifAskGps_ShownTimes(2)
-                        .notifAskTracking_ShownTimes(2)
-                        .notifAskReminders_ShownTimes(2)
+                        .notifAskGps_ShownTimes(1)
+                        .notifAskTracking_ShownTimes(1)
+                        .notifAskReminders_ShownTimes(1)
                         // ...........................
                         .notifAskGps_CancelledTimes(0)
                         .notifAskTracking_CancelledTimes(0)
@@ -1699,9 +1699,9 @@ public class TrackActivate_RemindTrackingGps_Test extends TrackActivateTestBase 
 //        // ...........................................................
 //        showDialogReminders();
 //        clickRemindersFix_TrackingOff();
-//        clickDialogTrackingStart_StartLater();      // ...Info.updateUi().GoogleGpsDialog
+//        clickDialogTrackingStart_StartLater();
 //        clickGoogleGpsOn_TurnGpsOn();
-//        clickDialogReminders_Cancel();              // ...cancel - no call Info.updateUi()
+//        clickDialogReminders_Cancel();
 //        uiWaitAssertAppVisible();
 //
 //
@@ -1794,7 +1794,7 @@ public class TrackActivate_RemindTrackingGps_Test extends TrackActivateTestBase 
 //        showDialogReminders();
 //        clickRemindersFix_GpsOff();
 //        clickGoogleGpsOn_Cancel();
-//        clickDialogReminders_Cancel();              // ...cancel - no call Info.updateUi()
+//        clickDialogReminders_Cancel();
 //        uiWaitAssertAppVisible();
 //
 //
@@ -1882,7 +1882,7 @@ public class TrackActivate_RemindTrackingGps_Test extends TrackActivateTestBase 
 //        showDialogReminders();
 //        clickRemindersFix_GpsOff();
 //        clickGoogleGpsOn_TurnGpsOn();
-//        clickDialogReminders_Cancel();              // ...cancel - no call Info.updateUi()
+//        clickDialogReminders_Cancel();
 //        uiWaitAssertAppVisible();
 //
 //
@@ -1970,7 +1970,7 @@ public class TrackActivate_RemindTrackingGps_Test extends TrackActivateTestBase 
 //        showDialogReminders();
 //        clickRemindersFix_GpsOff();
 //        clickGoogleGpsOn_Cancel();
-//        clickDialogReminders_Cancel();              // ...cancel - no call Info.updateUi()
+//        clickDialogReminders_Cancel();
 //        uiWaitAssertAppVisible();
 //
 //
@@ -2058,7 +2058,7 @@ public class TrackActivate_RemindTrackingGps_Test extends TrackActivateTestBase 
 //        showDialogReminders();
 //        clickRemindersFix_GpsOff();
 //        clickGoogleGpsOn_TurnGpsOn();
-//        clickDialogReminders_Cancel();              // ...cancel - no call Info.updateUi()
+//        clickDialogReminders_Cancel();
 //        uiWaitAssertAppVisible();
 //
 //

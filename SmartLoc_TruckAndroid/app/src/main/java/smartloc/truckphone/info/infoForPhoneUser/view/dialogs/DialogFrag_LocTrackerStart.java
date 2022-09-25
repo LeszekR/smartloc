@@ -65,8 +65,8 @@ public class DialogFrag_LocTrackerStart extends DialogFragBaseLocTracker {
         info.askGpsAndProblemsFix(
                 R.string.dialog_enable_tracking_startNow_butHasOtherProblems,
                 R.string.dialog_enable_tracking_now_fixed,
-                DIALOG_IF_HAS_PROBLEMS);
-//                shouldAskFixLocatingProblems(DIALOG_IF_HAS_PROBLEMS));
+                DIALOG_IF_HAS_PROBLEMS,
+                false);
     }
 
     private void butStartLaterOnClick() {
@@ -93,7 +93,7 @@ public class DialogFrag_LocTrackerStart extends DialogFragBaseLocTracker {
                 R.string.dialog_enable_tracking_enableLater,
                 R.string.dialog_enable_tracking_later_fixed,
                 appState.checkAllRequirements(),
-                DIALOG_IF_HAS_PROBLEMS_EXCEPT_TRACKING_OFF);
+                DIALOG_IF_HAS_PROBLEMS_EXCEPT_TRACKING_OFF, true);
 //                shouldAskFixLocatingProblems(DIALOG_IF_HAS_PROBLEMS_EXCEPT_TRACKING_OFF));
     }
 
