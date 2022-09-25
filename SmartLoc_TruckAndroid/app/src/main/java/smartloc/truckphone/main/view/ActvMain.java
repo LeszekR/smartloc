@@ -181,9 +181,6 @@ public class ActvMain extends BaseActivity {
             button.getBackground().setColorFilter(null);
     }
 
-
-    // PRIVATE
-    //==============================================================================================
     private void setLocale(String lang) {
         if (util.getLocale().equals(lang))
             return;

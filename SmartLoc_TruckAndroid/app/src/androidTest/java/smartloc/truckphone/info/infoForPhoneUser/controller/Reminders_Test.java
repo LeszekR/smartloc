@@ -270,6 +270,7 @@ public class Reminders_Test extends InstrTestBase {
 
         // ***************************************************************************************
         // NO PROBLEMS FOR MAINLOOP_REMINDERS
+        mainLoopSpy.doNothingExceptInTasks(EMainTask.MAINLOOP_REMINDERS);
         appStateSpy.killProblemsAll();
 
 
@@ -301,6 +302,10 @@ public class Reminders_Test extends InstrTestBase {
         //  - previously scheduled Dialogs.askReminders() dialog is dropped
         // ...........................................................
         // APP VISIBLE
+        // wait for last dialog to call Dialogs.showNextDialog->Info.updateUi - otherwise we get
+        // racing conditions between Notifications.showReminders and
+        // Dialogs.showNextDialog->Info.updateUi->Notifications.cancelReminders
+        uiWaitAssertAppVisible();
         clearRemindersStorage();
         prepRemindersTask(config, remindersTask, false);
         MyLog.d(TAG, "-----> TEST");
@@ -309,6 +314,7 @@ public class Reminders_Test extends InstrTestBase {
 
         // ...........................................................
         // APP NOT VISIBLE
+        uiWaitAssertAppVisible();
         clearRemindersStorage();
         prepRemindersTask(config, remindersTask, true);
         device.pressHome();
@@ -355,8 +361,8 @@ public class Reminders_Test extends InstrTestBase {
         final long timeNow = utilsTime.nowMillis();
 
         // TEST ACTION - tap notification
-        notifications.showAskReminders();
         MyLog.d(TAG, "-----> notifications.showAskReminders()");
+        notifications.showAskReminders();
         uiWaitClick_Notification(R.string.notif_reminders_title);
 
         // Here we must close dialog opened before tapping notification, whose purpose was to

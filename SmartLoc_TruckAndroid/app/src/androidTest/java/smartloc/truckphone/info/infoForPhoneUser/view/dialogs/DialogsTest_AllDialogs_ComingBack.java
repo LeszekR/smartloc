@@ -33,7 +33,7 @@ public class DialogsTest_AllDialogs_ComingBack extends InstrTestBase {
         uiLaunchApp();
     }
 
-    @Test  // FIXED 22-03-28
+    @Test
     public void whenComingFromBack__showPendingDialogs() throws RemoteException, UiObjectNotFoundException {
         appStateSpy.prepProblems(makeProblemArr(
                 GOOGLE_MISSING,
@@ -84,7 +84,7 @@ public class DialogsTest_AllDialogs_ComingBack extends InstrTestBase {
     }
 
 
-    @Test  // FIXED 22-03-28
+    @Test
     public void whenComingFromBack__showDialogs_scheduledInBack() {
         appStateSpy.prepProblems(makeProblemArr(
                 NETWORK_OFF,

@@ -569,7 +569,7 @@ public abstract class TaskRunner<T> {
         logTaskRunner(TAG, getMyId() + " => adjustEngineSpeedIfShould().minInterval: " + minInterval + ", loopInterval before/after: " + intervalBefore + "/" + loopInterval);
 
         if (problems == null)
-                problems = checkProblems();
+            problems = checkProblems();
 
         // TODO test-cleanup: remove log after test
         logTaskRunner(TAG, getMyId() + " => adjustEngineSpeedIfShould().restartLoop() time: " + getTimeMs() + ", interval: " + minInterval + ", engineRestart: " + engineRestart);
@@ -810,6 +810,7 @@ public abstract class TaskRunner<T> {
      * INTERNAL TOOLS
      */
     // =============================================================================================
+
     /**
      * Use this method in {@link TaskRunner#createTasks()} to retrieve the one
      * {@link ILoopTaskSuccessChecker} which has to be set as {@link LoopTask#nextRunSetter} in given

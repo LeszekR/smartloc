@@ -258,9 +258,10 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
 
     @Test
     public void locTrackerStart() {
+        mainLoopSpy.doNothingExceptInTasks();
+        reset(appStateSpy, locTrackerSpy, locActivatorSpy);
         ProblemArr problems = makeProblemArr(TRACKING_OFF);
         appStateSpy.prepProblems(problems);
-        mainLoopSpy.doNothingExceptInTasks();
 
         // prepare app with tracking disabled
         locStorage.setTrackingEnabled(false);

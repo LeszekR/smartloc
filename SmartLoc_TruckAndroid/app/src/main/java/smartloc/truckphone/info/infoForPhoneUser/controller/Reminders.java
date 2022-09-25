@@ -39,9 +39,6 @@ import static smartloc.truckphone.info.infoForPhoneUser.view.dialogs.DialogFrag_
 @Singleton
 public class Reminders implements ILoopTaskSuccessChecker {
 
-
-    private final String TAG = getClass().getSimpleName() + "/" + this.hashCode();
-
     private final AppState appState;
     private final Dialogs dialogs;
     private final ReqsStorage reqsStorage;
@@ -97,8 +94,8 @@ public class Reminders implements ILoopTaskSuccessChecker {
         // last time the dialog was shown, what will make MainLoop repeat the dialog sooner than
         // we want.
         // Instead run MainLoop.remindersSetProblemsAndToggle(...) what will set
-        // MAINLOOP_REMINDERS.timeNextRun() properly and reminders dialog will be shown on proper
-        // time next time round.
+        // MAINLOOP_REMINDERS.timeNextRun() properly and reminders dialog will be shown now and
+        // in proper time next time round.
         mainLoop.remindersSetProblemsAndToggle(problems);
     }
 

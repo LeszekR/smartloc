@@ -1,20 +1,18 @@
 package smartloc.truckphone.globals.components.activityComponents;
 
+import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.content.pm.ActivityInfo;
-import android.content.pm.PackageManager;
 import android.os.Bundle;
 
 import javax.inject.Inject;
 
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.app.ActivityCompat;
 import smartloc.truckphone.R;
 import smartloc.truckphone.features.tracking.controller.LocActivator;
 import smartloc.truckphone.globals.configuration.Config;
-import smartloc.truckphone.globals.configuration.StringConstants;
 import smartloc.truckphone.globals.utils.EPhoneSettings;
 import smartloc.truckphone.globals.utils.ExitDoor;
 import smartloc.truckphone.globals.utils.Util;
@@ -52,7 +50,7 @@ public abstract class BaseActivity
 
     private Intent intent;
 
-    private boolean dontAskAgainChecked = false;
+//    private boolean dontAskAgainChecked = false;
 
     // ABSTRACT
     // =============================================================================================
@@ -61,6 +59,7 @@ public abstract class BaseActivity
 
     // AppCompatActivity
     //=====================================================================================================================
+    @SuppressLint("SourceLockedOrientationActivity")
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -101,18 +100,24 @@ public abstract class BaseActivity
         // started OS screen which we need to wait for asynchronously. So we do nothing until
         // we are waiting for the app to resume after the OS screen was dismissed
         else if (info.isWaitForAppResume()) {
-            MyLog.i(TAG, "=====>  showNextAppDialog");
+            MyLog.i(TAG, "=====>  isWaitForAppResume => showNextAppDialog");
+            MyLog.i(TAG, "----->  isWaitForAppResume => showNextAppDialog");
             info.showNextAppDialog();
         }
 
         // ...some dialog has been scheduled while the app was in background (like {@link Reminders})
         // or some dialogs did not make it to front from {@link Dialogs#dialogQueue} in time before
         // the app went to background and now need to be shown as soon as the app comes back.
-//        else if (appState.isComingFromBackground() && info.noDialogOnTop()) {
         else if (reqsStorage.getDialogId() != null) {
             MyLog.i(TAG, "=====>  showRestoredOrNextDialog");
             DebugSettings.NO_PROBLEMS = false;
             info.showRestoredOrNextDialog();
+        }
+
+        else if (appState.isComingFromBackground() && info.noDialogOnTop()) {
+            MyLog.i(TAG, "=====>  isComingFromBackground => showNextAppDialog");
+            MyLog.i(TAG, "----->  isComingFromBackground => showNextAppDialog");
+            info.showNextAppDialog();
         }
     }
 
@@ -168,34 +173,6 @@ public abstract class BaseActivity
     }
 
 
-    // ActivityCompat.OnRequestPermissionsResultCallback
-    //=====================================================================================================================
-    @Override
-    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
-        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
-
-        if (requestCode == StringConstants.PERMISSIONS_REQUEST_CODE) {
-
-            // if request for permissions has not been cancelled ...
-            if (grantResults.length > 0) {
-
-                // ... check if any permission was marked "Don't ask again"
-                for (int i = 0; i < grantResults.length; i++) {
-                    if (grantResults[i] == PackageManager.PERMISSION_DENIED) {
-                        // TODO 9: replace with appState.isDontAskAgain(activity, permission)
-                        if (ActivityCompat.shouldShowRequestPermissionRationale(this, permissions[i]))
-                            dontAskAgainChecked = false;
-                        else {
-                            dontAskAgainChecked = true;
-                            break;
-                        }
-                    }
-                }
-            }
-        }
-    }
-
-
     // ON ACTIVITY RESULT
     // =====================================================================================================================
     @Override
@@ -206,4 +183,32 @@ public abstract class BaseActivity
         if (requestCode == REQUEST_CODE_ASK_GPS)
             googleGpsOnDialog.onGpsRequestResult(this, resultCode);
     }
+
+
+    // ActivityCompat.OnRequestPermissionsResultCallback
+    //=====================================================================================================================
+//    @Override
+//    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
+//        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+//
+//        if (requestCode == StringConstants.PERMISSIONS_REQUEST_CODE) {
+//
+//            // if request for permissions has not been cancelled ...
+//            if (grantResults.length > 0) {
+//
+//                // ... check if any permission was marked "Don't ask again"
+//                for (int i = 0; i < grantResults.length; i++) {
+//                    if (grantResults[i] == PackageManager.PERMISSION_DENIED) {
+//                        // TODO 9: replace with appState.isDontAskAgain(activity, permission)
+//                        if (ActivityCompat.shouldShowRequestPermissionRationale(this, permissions[i]))
+//                            dontAskAgainChecked = false;
+//                        else {
+//                            dontAskAgainChecked = true;
+//                            break;
+//                        }
+//                    }
+//                }
+//            }
+//        }
+//    }
 }

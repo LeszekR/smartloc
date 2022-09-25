@@ -170,6 +170,7 @@ public class NotificationsTest extends InstrTestBase {
 
         mainLoopSpy.doNothingExceptInTasks(MAINLOOP_REMINDERS);
         appStateSpy.makeProblem(TRACKING_OFF);
+        realToggleGps(false);
 
         notifications.showAskTracking();
         notifications.showNewOrder();
@@ -179,17 +180,14 @@ public class NotificationsTest extends InstrTestBase {
 
         uiCheckTapNotifAndDialog(ORDER_NEW.notifTitle, stringRes(R.string.activity_orders_all_title), false);
 
-        realToggleGps(false);
         uiCheckTapNotifAndDialog(GPS_OFF.notifTitle, getGoogleGpsCancelText(), true);
         uiWaitClickButtonCancel(null);
 
         realToggleGps(true);
-//        appStateSpy.makeProblem(TRACKING_OFF);
         uiCheckTapNotifAndDialog(TRACKING_OFF.notifTitle, stringRes(R.string.dialog_button_cancel), true);
 
         uiCheckTapNotifAndDialog(R.string.notif_reminders_title, stringRes(R.string.dialog_button_cancel), true);
 
         uiCheckTapNotifAndDialog(MESSAGE_NEW.notifTxt, stringRes(R.string.activity_messages_title), false);
     }
-
 }

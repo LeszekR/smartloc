@@ -371,8 +371,6 @@ public class Info {
      * </ul>
      *
      * @param allProblems      all currently persisting {@link EProblem}s for reminders
-     * @param eShowAskTracking controls when to show the ask-fix-problems dialog
-     *                         <br><br>
      */
     public void updateUiAll(@NotNull RequirementsProblems allProblems) {
         notificationTrackingShowCancel(appState.isTrackingOn());

@@ -686,27 +686,27 @@ public class AppState {
         return !hasProblem(PERMISSIONS_ANY_OFF);
     }
 
-    public boolean isDontAskAgain(String permission) {
-        // The system provides the Activity.shouldShowRequestPermissionRationale(String) method.
-        // This method returns true if the app has requested this permission previously and
-        // the user denied the request. That indicates that you should probably explain to the user
-        // why you need the permission.
-        // If the user turned down the permission request in the past and chose the Don't ask again
-        // option in the permission request system dialog, this method returns false. The method
-        // also returns false if the device policy prohibits the app from having that permission.
-        if (Build.VERSION.SDK_INT < 23)
-            return false;
-        else
-            return reqsStorage.isPermissionDenied(permission) !=
-                    getCurrActivity().shouldShowRequestPermissionRationale(permission);
-    }
-
-    public boolean anyDontAskAgain() {
-        for (String permission : Permissions.APP_PERMISSIONS_REQUIRED_ARR)
-            if (isDontAskAgain(permission))
-                return true;
-        return false;
-    }
+//    public boolean isDontAskAgain(String permission) {
+//        // The system provides the Activity.shouldShowRequestPermissionRationale(String) method.
+//        // This method returns true if the app has requested this permission previously and
+//        // the user denied the request. That indicates that you should probably explain to the user
+//        // why you need the permission.
+//        // If the user turned down the permission request in the past and chose the Don't ask again
+//        // option in the permission request system dialog, this method returns false. The method
+//        // also returns false if the device policy prohibits the app from having that permission.
+//        if (Build.VERSION.SDK_INT < 23)
+//            return false;
+//        else
+//            return reqsStorage.isPermissionDenied(permission) !=
+//                    getCurrActivity().shouldShowRequestPermissionRationale(permission);
+//    }
+//
+//    public boolean anyDontAskAgain() {
+//        for (String permission : Permissions.APP_PERMISSIONS_REQUIRED_ARR)
+//            if (isDontAskAgain(permission))
+//                return true;
+//        return false;
+//    }
 
     public boolean isRodoAccepted() {
         return reqsStorage.isRodoAccepted();

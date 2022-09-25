@@ -163,48 +163,50 @@ public class TaskRunnerFunc_TaskRestart_Test extends UnitTestBase_TaskRunner {
         printCaseSeparator(2);
 
         // engine       --S-------ci--------\--------\--
-        // interval: 1  --\-------1---------3-----------  // void_4 does NOT run its original 10 nReps
         // interval: 3  --\--------\--------\--------\--
-        //              --1-------23--4-----5--------6--
+        // interval: 4  --\-------1---------3-----------  // void_4 does NOT run its original 10 nReps
+        //              --1-------A3--B-----5--------6-C
 
         // with
         prepTask(fConfig, false, 0, void_1_unlimit);
-
+        prepTask(fConfig, true, 1000, 0, void_3_nReps_1);
         taskOwnerWithSuccess.getSuccessMap().put(EFakeTask.VOID_4_NREPS_3_RUNSETTER, true);
         prepTask(fConfig, true, 10, 0, void_4_nReps_3_runSetter);
-        prepTask(fConfig, true, 1000, 0, void_3_nReps_1);
 
         // when
         timeoutMs_A =
                 /* 1 */ timeNewTimerTask + delayInstant + timeRunTasks + timeNewTimerTask
-                /* 2 */ + interval3 - (interval1 / 3);
+                /* A */ + interval3 - (interval1 / 3);
         timeoutMs_B = timeoutMs_A
                 /* 3 */ + timeNewTimerTask + interval1 / 3 + timeRunTasks + timeNewTimerTask
-                /* 4 */ + interval1;
-        timeoutMs_D = timeoutMs_B
+                /* B */ + interval1;
+        timeoutMs_C = timeoutMs_B
                 /* 5 */ + (interval3 - interval1) + timeRunTasks
                 /* 6 */ + interval3 + timeRunTasks
-                /* test */ + interval1 / 2;
+                /* C */ + interval1 / 2;
 
         waitingThread_A = justStartWaiting(timeoutMs_A, waitInterval);
         waitingThread_B = justStartWaiting(timeoutMs_B, waitInterval);
-        waitingThread_D = justStartWaiting(timeoutMs_D, waitInterval);
+        waitingThread_C = justStartWaiting(timeoutMs_C, waitInterval);
         // ............
+        /**/ verify(engineVoid, times(nStartLoop)).startLoop(any(), anyLong());
         runnerVoid.startTaskLoop(null);
         // ............
         joinWaitingThread(waitingThread_A);
+        /**/ nStartLoop += 2;
+        // FIXME 1: fixt test
+        /**/ verify(engineVoid, times(nStartLoop)).startLoop(any(), anyLong());
         runnerVoid.enableTaskRepsLimited(void_4_nReps_3_runSetter.id, true, 2, true);
         // ............
         joinWaitingThread(waitingThread_B);
-        nVoid4 += 2;
         nVoid3 += 2;
-        nStartLoop += 4;
-        verify(taskOwnerWithSuccess, times(nVoid4)).VOID_4_NREPS_3_RUNSETTER_action();
+        nVoid4 += 2;
+        nStartLoop += 0;
         verify(taskOwner, times(nVoid3)).VOID_3_NREPS_1_action();
-        // FIXME 1: fixt test - fails when run in whole package, passes when run separately
+        verify(taskOwnerWithSuccess, times(nVoid4)).VOID_4_NREPS_3_RUNSETTER_action();
         verify(engineVoid, times(nStartLoop)).startLoop(any(), anyLong());
         // ............
-        joinWaitingThread(waitingThread_D);
+        joinWaitingThread(waitingThread_C);
         runnerVoid.stop();
 
         // then
@@ -447,7 +449,7 @@ public class TaskRunnerFunc_TaskRestart_Test extends UnitTestBase_TaskRunner {
                 /* 7 */ + interval3 + timeRunTasks
                 /* test */ + interval2;
 
-        // engine       --S-------ci--------\--------\--------\-----
+        // engine       --S--------\--------\--------\--------\-----
         // interval: 3  --\--------\--------\--------\--------\-----
         // interval: 1  --\-------0---------2--------3--------------  // void_4 does NOT run its original 10 nReps
         //              --1-------A3--B-----5--------6--------7----C
@@ -464,7 +466,8 @@ public class TaskRunnerFunc_TaskRestart_Test extends UnitTestBase_TaskRunner {
         joinWaitingThread(waitingThread_B);
         nVoid3 = 2;
         nVoid4 = 1;
-        nStartLoop = 4;
+        nStartLoop = 2;
+//        nStartLoop = 4;
         verify(taskOwner, times(nVoid3)).VOID_3_NREPS_1_action();
         verify(taskOwnerWithSuccess, times(nVoid4)).VOID_4_NREPS_3_RUNSETTER_action();
         verify(engineVoid, times(nStartLoop)).startLoop(any(), anyLong());
