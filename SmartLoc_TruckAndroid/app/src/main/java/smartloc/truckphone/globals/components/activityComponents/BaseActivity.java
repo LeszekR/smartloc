@@ -24,6 +24,7 @@ import smartloc.truckphone.main.controller.main.Main;
 import smartloc.truckphone.main.controller.main.VisibilityChecker;
 import smartloc.truckphone.main.model.ReqsStorage;
 import smartloc.truckphone.testTools.DebugSettings;
+import smartloc.truckphone.testTools.MyLog;
 
 import static smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTracking.DIALOG_IF_HAS_PROBLEMS;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTracking.DIALOG_IF_HAS_PROBLEMS_EXCEPT_TRACKING_OFF;
@@ -80,14 +81,15 @@ public abstract class BaseActivity
 
     @Override
     protected void onResume() {
+        // MyLog.d(TAG, "====>  BaseActivity.onResume");
         super.onResume();
 
         visibilityChecker.startVisibility(this);
 
         // Coming back to front from notification - we give priority to the notification action.
-        // If any dialog did not make it to front from {@link Dialogs#dialogQueue} in time before
+        // If any dialog did not make it to front from Dialogs.dialogQueue in time before
         // the app went to background - it is scraped here.
-        if (!(intent == null || intent.getExtras() == null)) {
+        if (intent != null && intent.getExtras() != null) {
             // We are opening from notification - scrap any dialog open while closing the app
             reqsStorage.setDialogId(null);
             showDialogCalledFromNotification();
@@ -97,11 +99,12 @@ public abstract class BaseActivity
         // started OS screen which we need to wait for asynchronously. So we do nothing until
         // we are waiting for the app to resume after the OS screen was dismissed
         else if (info.isWaitForAppResume()) {
+            // MyLog.d(TAG, "====>  BaseActivity.onResume-afterWaitForApp");
             info.showNextAppDialog();
         }
 
-        // ...some dialog has been scheduled while the app was in background (like {@link Reminders})
-        // or some dialogs did not make it to front from {@link Dialogs#dialogQueue} in time before
+        // Some dialog has been scheduled while the app was in background (like Reminders})
+        // or some dialogs did not make it to front from Dialogs.dialogQueue in time before
         // the app went to background and now need to be shown as soon as the app comes back.
         else if (reqsStorage.getDialogId() != null) {
             DebugSettings.NO_PROBLEMS = false;
@@ -171,7 +174,7 @@ public abstract class BaseActivity
 
         // Part of solution showing "enable GPS" Google dialog to the user
         if (requestCode == REQUEST_CODE_ASK_GPS)
-            googleGpsOnDialog.onGpsRequestResult(this, resultCode);
+            googleGpsOnDialog.onGpsRequestResult();
     }
 
 

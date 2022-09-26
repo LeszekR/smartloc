@@ -1,7 +1,5 @@
 package smartloc.truckphone.info.infoForPhoneUser.controller;
 
-import android.content.Context;
-import android.content.Intent;
 import android.content.IntentSender;
 
 import com.google.android.gms.common.api.ResolvableApiException;
@@ -23,6 +21,7 @@ import smartloc.truckphone.globals.components.model.ProblemArr;
 import smartloc.truckphone.info.infoForPhoneUser.view.dialogs.Dialogs;
 import smartloc.truckphone.main.controller.main.AppState;
 import smartloc.truckphone.main.controller.requirements.RequirementsProblems;
+import smartloc.truckphone.testTools.MyLog;
 import smartloc.truckphone.test_helpers.waiting_counters.WaitingLock;
 
 import static smartloc.truckphone.test_helpers.waiting_counters.EWaiter.GoogleGps_CLICKED;
@@ -76,6 +75,7 @@ public class GoogleGpsOnDialog {
                                int messageAllFixedId,
                                @NotNull EShowAskTracking eShowProblems) {
 
+        // MyLog.d(TAG, "====>  GoogleGpsDialog.show");
 
         this.messageFixProblemsId = messageFixProblemsId;
         this.messageAllFixedId = messageAllFixedId;
@@ -94,18 +94,25 @@ public class GoogleGpsOnDialog {
                 .build();
 
         final Task<LocationSettingsResponse> task = client.checkLocationSettings(request);
+
+        // GPS is on, so
+        // - GoogleGpsDialog will not show
+        // - and will NOT trigger BaseActivity.onResume()->info.showNextAppDialog()
+        // - hence we must call showNextAppDialog() here
         task.addOnSuccessListener(e -> {
             if (info.isWaitForAppResume())
                 info.showNextAppDialog();
         });
 
+        // GPS is off, hence we show the user the GoogleGps dialog
         task.addOnFailureListener(appState.getCurrActivity(), e -> {
-            // GPS is off, but this can be fixed by showing the user a dialog.
             if (e instanceof ResolvableApiException) {
                 try {
-                    // 2. async gets the result in BaseActivity.onActivityResult() where
-                    //    calls onGpsRequestResult() here to update tracking status and
-                    //    show tracking-problems-dialog if should
+                    // MyLog.d(TAG, "====>  GoogleGpsDialog.show");
+                    // Will show GoogleGps dialog, which on dismiss will :
+                    // - asynchronously call BaseActivity.onActivityResult() passing the user's decision
+                    // - what will call onGpsRequestResult() here
+                    // - to ask fix tracking-problems-dialog and start LocTracker if possible
                     ((ResolvableApiException) e).startResolutionForResult(
                             appState.getCurrActivity(),
                             REQUEST_CODE_ASK_GPS);
@@ -117,18 +124,20 @@ public class GoogleGpsOnDialog {
     }
 
     /**
-     * Only to be used in {@link BaseActivity#onActivityResult(int, int, Intent)}}
+     * Only to be used in {@link BaseActivity#onActivityResult()}}
      */
-    public void onGpsRequestResult(@NotNull Context context, int resultCode) {
+    public void onGpsRequestResult() {
 
         final RequirementsProblems allProblems = appState.checkAllRequirements();
 
-        info.askFixTrackingLocating(
-                messageFixProblemsId,
-                messageAllFixedId,
-                allProblems,
-                eShowProblems,
-                false);
+        // MyLog.d(TAG, "====>  GoogleGpsDialog.onResult");
+        if (!eShowProblems.equals(EShowAskTracking.DIALOG_NEVER))
+            info.askFixTrackingLocating(
+                    messageFixProblemsId,
+                    messageAllFixedId,
+                    allProblems,
+                    eShowProblems,
+                    false);
 
         if (appState.isLocatingAvailable(allProblems.locatingProblems))
             // TODO 9: if anything is to happen asynchronously from here to when LocTracker starts

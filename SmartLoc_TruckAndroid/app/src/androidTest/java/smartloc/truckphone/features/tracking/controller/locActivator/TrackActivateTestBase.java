@@ -5,7 +5,7 @@ import smartloc.truckphone.main.controller.requirements.EProblem;
 import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTestSuperclasses.InstrTestBase_Functional;
 
 class TrackActivateTestBase extends InstrTestBase_Functional {
-    // =============================================================================================
+
     protected void clickDialogTrackingStop_StopNow() {
         setDialogStartTracking_delayedTime(1, 2, 3);
         uiWaitClick_textIdContains(R.string.dialog_tracking_stop_button_stop);
@@ -45,12 +45,33 @@ class TrackActivateTestBase extends InstrTestBase_Functional {
         uiWaitClickButtonCancel(R.string.dialog_enable_tracking_onNow_butSwitchToGps);
     }
 
+    protected void clickDialogTrackingFix_forNowSwitchToGps_fixGps() {
+        uiWaitAssertVisible(uiByTextId(R.string.dialog_enable_tracking_onNow_butSwitchToGps));
+        problemFixerSpy.setUseRealMethods(true);
+        //noinspection ConstantConditions
+        uiWaitClick_textIdContains(EProblem.GPS_OFF.problemListTxt);
+    }
+
     protected void clickDialogTrackingFix_forNow_Cancel() {
         uiWaitClickButtonCancel(R.string.dialog_enable_tracking_startNow_butHasOtherProblems);
     }
 
+    protected void clickDialogTrackingFix_forNow_fixGps() {
+        uiWaitAssertVisible(uiByTextId(R.string.dialog_enable_tracking_startNow_butHasOtherProblems));
+        problemFixerSpy.setUseRealMethods(true);
+        //noinspection ConstantConditions
+        uiWaitClick_textIdContains(EProblem.GPS_OFF.problemListTxt);
+    }
+
     protected void clickDialogTrackingFix_forLater_Cancel() {
         uiWaitClickButtonCancel(R.string.dialog_enable_tracking_enableLater);
+    }
+
+    protected void clickDialogTrackingFix_forLater_fixGps() {
+        uiWaitAssertVisible(uiByTextId(R.string.dialog_enable_tracking_enableLater));
+        problemFixerSpy.setUseRealMethods(true);
+        //noinspection ConstantConditions
+        uiWaitClick_textIdContains(EProblem.GPS_OFF.problemListTxt);
     }
 
     protected void clickDialogTrackingFix_fromNotification_Cancel() {
@@ -69,12 +90,12 @@ class TrackActivateTestBase extends InstrTestBase_Functional {
         uiWaitClickButtonCancel(R.string.dialog_reminders_with_problems);
     }
 
-    protected void clickRemindersFix_TrackingOff() {
+    protected void clickDialogReminders_FixTrackingOff() {
         problemFixerSpy.setUseRealMethods(true);
         uiWaitClick_textIdContains(EProblem.TRACKING_OFF.problemListTxt);
     }
 
-    protected void clickRemindersFix_GpsOff() {
+    protected void clickDialogReminders_FixGpsOff() {
         problemFixerSpy.setUseRealMethods(true);
         uiWaitClick_textIdContains(EProblem.GPS_OFF.problemListTxt);
     }

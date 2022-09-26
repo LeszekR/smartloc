@@ -186,8 +186,27 @@ public class Dialogs {
      * @see DialogFrag_Problem_SingleFix#DialogFrag_Problem_SingleFix()
      */
     public synchronized void showNextDialog() {
+        // MyLog.d(TAG, "====>  Dialogs.showNextDialog()->dialogQueue (1): " + dialogQueue.size() + ", dialog.dropWaitingBrothers()=" + (dialogShowingNow == null ? "null" : dialogShowingNow.dropWaitingBrothers()));
         if (dialogShowingNow != null && dialogShowingNow.dropWaitingBrothers())
             dropDialog(dialogShowingNow.brothersId());
+        // MyLog.d(TAG, "====>  Dialogs.showNextDialog()->dialogQueue (2): " + dialogQueue.size());
+
+        // Scenario we prevent here
+        // - showNextDialog() here is called from the last-dialog.super.onDismiss()
+        // - the dialog (possibly) has just dropped its brothers in the line above
+        // - but the dialog (possibly) also has just run its "repeat.." method after dropping the
+        //   brothers from its own onDismiss() (after calling super.onDismiss() )
+        // - but (possibly) waitForAppResume=true (because e.g. our dialog called Settings) what
+        //   will now prevent the "repeat..." to re-show the dialog right away (it will wait and
+        //   only be shown on app resume)
+        // - but ain't that true that app-resume will call showNextDialog() here again? yes! and
+        //   there (unless we nullify it) our last dialog will still be set as dialogShowingNow
+        //   what will make it drop its waiting brother in the preceding line in spite of the fact
+        //   that it has just scheduled him to show next
+        // And yet - even though we nullify the last dialog here it will be properly set immediately
+        // by polling dialogQueue and showing it if waitForAppResume=false and the dialogQueue
+        // contains any dialog waiting to be shown next.
+        dialogShowingNow = null;
 
         // Do not show next dialog from Dialogs.dialogQueue whenever it was halted because
         // Info called any screen from outside the app, so we had to async wait for our app to
@@ -198,12 +217,13 @@ public class Dialogs {
             return;
 
         if (dialogQueue.isEmpty()) {
+            // MyLog.d(TAG, "====>  Dialogs.updateUi");
             saveCurrentDialog(null, null);
             info.updateUiAll(appState.checkAllRequirements());
-        }
-        else {
+        } else {
             String dialogId = dialogQueue.poll();
             storeDialogQueue();
+            // MyLog.d(TAG, "====>  Dialogs.showDialogById: " + dialogId.split("\\.")[dialogId.split("\\.").length - 1]);
             showDialogById(dialogId);
         }
     }
@@ -272,11 +292,16 @@ public class Dialogs {
      * @param brotherName class of dialog that no longer needs to be shown
      */
     public void dropDialog(@NotNull String brotherName) {
+        // MyLog.d(TAG, "====>  Dialogs.dialogQueue: " + dialogQueue.size());
+        // MyLog.d(TAG, "====>  Dialogs.dropWaitingBrothers: " + brotherName.split("\\.")[brotherName.split("\\.").length - 1]);
+
         ArrayList<String> brothers = new ArrayList<>();
         for (String dialogId : dialogQueue)
             if (dialogId.equals(brotherName))
                 brothers.add(dialogId);
         dialogQueue.removeAll(brothers);
+
+        // MyLog.d(TAG, "====>  Dialogs.dialogQueue: " + dialogQueue.size());
     }
 
     public boolean dlgNoDialogOnTop() {
@@ -513,11 +538,12 @@ public class Dialogs {
     }
 
     public void repeatAskFixLocating() {
+        // MyLog.d(TAG, "====>  Dialogs.repeatFixLocating");
         // We store custom elements of this dialog in reqsStorage because some problem fixes
         // navigate the user to Settings. While Settings are on the screen the app can get killed.
-        // Since DialogFrag_MultiProblem calls itself back to front after a fix (see docs and code there)
-        // we want to make sure that custom message and cancel-button requirement are observed on the
-        // comeback, while we must not depend on RAM holding the params.
+        // Since DialogFrag_MultiProblem calls itself back to front after a fix (see docs and code
+        // there) we want to make sure that custom message and cancel-button requirement are
+        // observed on the comeback, while we must not depend on RAM holding the params.
         int messageFixProblemsId = reqsStorage.readAskTrackingMsgId_FixProblems();
         @Nullable Integer messageAllFixedId = reqsStorage.readAskTrackingMsgId_AllFixed();
 
@@ -528,6 +554,7 @@ public class Dialogs {
             throw MException.get(EProdException.FAILED_TO_READ_ASK_TRACKING_MESSAGE_IDS, TAG);
 
         scheduleAskFixLocating(true, messageFixProblemsId, messageAllFixedId);
+        // MyLog.d(TAG, "====>  Dialogs.dialogQueue: " + dialogQueue.size());
     }
 
     private void scheduleAskFixLocating(boolean showFirst,

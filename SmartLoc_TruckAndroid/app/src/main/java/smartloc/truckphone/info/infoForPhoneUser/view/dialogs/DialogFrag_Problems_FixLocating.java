@@ -14,8 +14,8 @@ public class DialogFrag_Problems_FixLocating extends DialogFrag_Problems {
         // - either after tracking was just turned on - then the problem does not exist now
         // - or just after setting future tracking auto-start - then tracking is off but we ignore
         //   the problem, because tracking will be turned on by LocActivator - here we only inform
-        //   the user in advance that once LocActivator fires tracking will not work unless the user
-        //   fixed the problems shown in this dialog now
+        //   the user in advance that once LocActivator activates tracking it will not work unless
+        //   the user has fixed the problems shown in this dialog now.
         setCheckProblemArrCall(appState::checkForLocatingLater);
     }
 

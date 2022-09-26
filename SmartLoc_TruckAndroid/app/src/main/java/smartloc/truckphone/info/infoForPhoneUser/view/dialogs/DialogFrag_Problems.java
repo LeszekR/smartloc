@@ -185,6 +185,7 @@ public class DialogFrag_Problems extends DialogFragBase {
      * </ul>
      */
     public void fixSingleProblem(@NotNull EProblem problem) {
+        // MyLog.d(TAG, "====> DialogProblems[" + main.getString(messageFixProblemsId).substring(0,30) + "].fixSingleProblem(): " + problem.name());
         // if fix opens a fix-dialog - it will be scheduled as first in Dialogs.dialogQueue
         problemFixer.fix(problem);
 
@@ -236,8 +237,12 @@ public class DialogFrag_Problems extends DialogFragBase {
             isCancel = false;
     }
 
-    private boolean noProblems() {
-        return problems == null || DebugSettings.NO_PROBLEMS;
+    @Override
+    public void onStart() {
+        super.onStart();
+
+        if (isDismiss)
+            dismiss();
     }
 
     @Override
@@ -247,9 +252,7 @@ public class DialogFrag_Problems extends DialogFragBase {
 
     @Override
     public void onDetach() {
-//        // this may halt Dialogs.showNextAppDialog() - when Info calls GoogleGpsDialog
-//        if (!isCancel)
-//            info.updateUiAllNoDialog(appState.checkAllRequirements());
+        // MyLog.d(TAG, "====>  DialogProblems[" + main.getString(messageFixProblemsId).substring(0,30) + "].onDetach");
 
         // this will trigger Dialogs.showNextAppDialog() - here fix-dialog will show
         super.onDetach();
@@ -260,15 +263,12 @@ public class DialogFrag_Problems extends DialogFragBase {
         // making it show again right after the fix-dialog.
         // I will show with either new list of problems, or success message, or not show at all -
         // depending on DialogFrag_Problems implementation)
-        if (!noProblems() && !isCancel)
+        if (!noProblems() && !isCancel) {
+            // MyLog.d(TAG, "====>  repeatDialogRunnable.run()");
             repeatDialogRunnable.run();
+        }
     }
-
-    @Override
-    public void onStart() {
-        super.onStart();
-
-        if (isDismiss)
-            dismiss();
+    private boolean noProblems() {
+        return problems == null || DebugSettings.NO_PROBLEMS;
     }
 }

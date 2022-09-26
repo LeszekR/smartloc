@@ -370,9 +370,6 @@ public class TrackActivate_MainLoop_Test extends TrackActivateTestBase {
     @Test
     public void appVisible_gpsOff_trackingOff_locationAvailable() {
 
-        // UiAutomator never finds GoogleGpsDialog on SDK < 25
-        if (skipOnSdkVersionsUpTo(24)) return;
-
         with(
                 WithState.builder()
                         .appVisible(true)
@@ -721,9 +718,6 @@ public class TrackActivate_MainLoop_Test extends TrackActivateTestBase {
     // =============================================================================================
     @Test
     public void appNotVisible_gpsOff_trackingOff_locationAvailable() {
-
-        // UiAutomator never finds GoogleGpsDialog on SDK < 25
-        if (skipOnSdkVersionsUpTo(24)) return;
 
         with(
                 WithState.builder()

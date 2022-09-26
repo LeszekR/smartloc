@@ -52,12 +52,12 @@ public class InstrTestBase_Functional extends InstrTestBase {
     // - app visible / notVisible
 
     // METHOD_WHEN - Actions
-    // - Notifications turn GPS on
+    // - Notifications turn GPS on | (switch-to-gps : same)
     // - click button "Tracking" -> enable now | enable later | disable and start later
     // - MainLoop tracking-auto-activation
+    // - Reminders fix tracking off | fix GPS off
     // *** TODO TU PRZERWAŁEM - continue the tests below
-    // - Reminders / DialogFragProblems_EnableTracking fix tracking off
-    // - Reminders / DialogFragProblems_EnableTracking fix GPS off
+    // - DialogFragProblems_EnableTracking: start now | start later | ..Disable cancel -> GPS off: fix | cancel
     // - Notifications turn tracking on
 
     // METHOD_THEN_UI - UI elements influenced
@@ -236,7 +236,7 @@ public class InstrTestBase_Functional extends InstrTestBase {
     }
 
     // GoogleGpsOn dialog
-    protected void clickGoogleGpsOn_TurnGpsOn() {
+    protected void clickGoogleGps_TurnGpsOn() {
         waitingThread = WaitingUtils.lockAndStartWaiting(TAG, "GoogleGps_OK_CLICK",
                 0, waitTimeMs() * 4, 100, true,
                 GoogleGps_CLICKED);
@@ -244,7 +244,7 @@ public class InstrTestBase_Functional extends InstrTestBase {
         joinWaitingThread(waitingThread);
     }
 
-    protected void clickGoogleGpsOn_Cancel() {
+    protected void clickGoogleGps_Cancel() {
         waitingThread = WaitingUtils.lockAndStartWaiting(TAG, "GoogleGps_OK_CLICK",
                 0, waitTimeMs() * 4, 100, true,
                 GoogleGps_CLICKED);
