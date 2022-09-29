@@ -187,34 +187,9 @@ public class Dialogs {
      */
     public synchronized void showNextDialog() {
         // MyLog.d(TAG, "====>  Dialogs.showNextDialog()->dialogQueue (1): " + dialogQueue.size() + ", dialog.dropWaitingBrothers()=" + (dialogShowingNow == null ? "null" : dialogShowingNow.dropWaitingBrothers()));
-        if (dialogShowingNow != null && dialogShowingNow.dropWaitingBrothers())
+        if (dialogShowingNow != null && dialogShowingNow.dropWaitingBrothers() && !appState.isComingFromBackground())
             dropDialog(dialogShowingNow.brothersId());
         // MyLog.d(TAG, "====>  Dialogs.showNextDialog()->dialogQueue (2): " + dialogQueue.size());
-
-        // Scenario we prevent here
-        // - showNextDialog() here is called from the last-dialog.super.onDismiss()
-        // - the dialog (possibly) has just dropped its brothers in the line above
-        // - but the dialog (possibly) also has just run its "repeat.." method after dropping the
-        //   brothers from its own onDismiss() (after calling super.onDismiss() )
-        // - but (possibly) waitForAppResume=true (because e.g. our dialog called Settings) what
-        //   will now prevent the "repeat..." to re-show the dialog right away (it will wait and
-        //   only be shown on app resume)
-        // - but ain't that true that app-resume will call showNextDialog() here again? yes! and
-        //   there (unless we nullify it) our last dialog will still be set as dialogShowingNow
-        //   what will make it drop its waiting brother in the preceding line in spite of the fact
-        //   that it has just scheduled him to show next
-        // And yet - even though we nullify the last dialog here it will be properly set immediately
-        // by polling dialogQueue and showing it if waitForAppResume=false and the dialogQueue
-        // contains any dialog waiting to be shown next.
-        dialogShowingNow = null;
-
-        // Do not show next dialog from Dialogs.dialogQueue whenever it was halted because
-        // Info called any screen from outside the app, so we had to async wait for our app to
-        // come back to front.
-        // The showNextAppDialog()) will be called immediately by Info.showNextAppDialog() from
-        // BaseActivity.onResume() the moment the app comes back to front.
-        if (waitForAppResume)
-            return;
 
         if (dialogQueue.isEmpty()) {
             // MyLog.d(TAG, "====>  Dialogs.updateUi");

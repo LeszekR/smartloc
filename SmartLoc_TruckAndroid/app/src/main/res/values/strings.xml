@@ -320,11 +320,6 @@
     <string name="dialog_reminders_with_problems">SmartLoc needs you to fix the following problems:</string>
     <string name="dialog_reminders_ok">SmartLoc can run now - all problems are fixed</string>
     <!-- .......................................................................... -->
-<!--    <string name="dialog_enable_tracking_gps">Tracking needs GPS.\nTap here to turn it on</string>-->
-<!--    <string name="dialog_enable_tracking_gps_on">GPS is on.\n\nTracking will work properly now.</string>-->
-<!--    <string name="dialog_enable_tracking_order_next">You are carrying next order now.\nTracking is obligatory during order drive but it can not start now.\n\nTap each of the following problems to fix it:</string>-->
-<!--    <string name="dialog_enable_tracking_locactivator_enable">Tracking will not work now.\n\nTap each of the following problems to fix it:</string>-->
-<!--    <string name="dialog_enable_tracking_mainservice">You are carrying an order.\nTracking is obligatory during order drive but it can not start now.\n\nTap each of the following problems to fix it:</string>-->
     <string name="dialog_enable_tracking_from_notification_or_server_command">SmartLoc needs your location, but it can\'t get it now.\n\nTap each of the following problems to fix it:</string>
     <string name="dialog_enable_tracking_startNow_butHasOtherProblems">Tracking is on but it will not work now.\n\nTap each of the following problems to fix it:</string>
     <string name="dialog_enable_tracking_during_order">You are carrying an order.\nTracking is obligatory during order drive but it can not start now.\n\nTap each of the following problems to fix it:</string>
@@ -332,8 +327,6 @@
     <string name="dialog_enable_tracking_onNow_butSwitchToGps">Locating works but will be better with GPS on.\n\nTap here to turn it on.</string>
     <string name="dialog_enable_tracking_now_fixed">Tracking problems are fixed.\n\nTracking will work now.</string>
     <string name="dialog_enable_tracking_later_fixed">Tracking problems are fixed.\n\nTracking is now ready to start as planned.</string>
-<!--    <string name="dialog_enable_tracking_button_start_tracking">Keep tracking</string>-->
-<!--    <string name="dialog_enable_tracking_button_stop_tracking">Stop tracking</string>-->
     <!-- .......................................................................... -->
     <string name="dialog_info_zero_curr_orders">You have no current order.</string>
     <string name="dialog_info_cant_copy_unread_order">To be able to copy coordinates read the whole order first.</string>

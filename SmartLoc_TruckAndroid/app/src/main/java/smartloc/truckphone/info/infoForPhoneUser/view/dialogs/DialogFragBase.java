@@ -169,6 +169,9 @@ abstract class DialogFragBase extends DialogFragment {
     public void onDetach() {
         super.onDetach();
 
+        if (dialogs.waitForAppResume)
+            return;
+
         // If app was killed by OS and some dialog was on top at that moment, and now the app
         // is being restored from recent-apps, and the dialog will not show (e.g. it is
         // DialogFrag_Problems with messageAllFixedId=null, or DialogFrag_ProgressAuth while

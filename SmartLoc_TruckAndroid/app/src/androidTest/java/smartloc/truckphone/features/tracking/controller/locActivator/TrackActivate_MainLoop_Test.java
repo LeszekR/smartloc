@@ -62,13 +62,20 @@ public class TrackActivate_MainLoop_Test extends TrackActivateTestBase {
                         .googleGpsOn_startTrackingLater_butHasOtherProblems_ShownTimes(0)
                         .googleGpsOn_reminders_startGpsOrTracking_ShownTimes(0)
                         .googleGpsOn_stopTrackingCancel_isBetterWithGps_ShownTimes(0)
+                        // ...........................
                         .locTrackerStart_ShownTimes(0)
                         .locTrackerStop_ShownTimes(0)
+                        // ...........................
                         .dialog_AskFixLocatingNonSpecificMsg_ShownTimes(0)
                         .dialog_AskFixLocatingDuringOrder_ShownTimes(0)
                         .dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes(0)
                         .dialog_AskFixLocatingTrackingOnSwitchToGps_ShownTimes(0)
                         .dialog_AskFixLocatingForLater_ShownTimes(0)
+                        .dialog_RepeatAskFixLocating_ShownTimes(0)
+                        // ...........................
+                        .dialog_AskFixLocatingForNowFixed_ShownTimes(0)
+                        .dialog_AskFixLocatingForLaterFixed_ShownTimes(0)
+                        // ...........................
                         .askReminders_ShownTimes(0)
                         .repeatReminders_ShownTimes(0)
                         .build()
@@ -148,13 +155,20 @@ public class TrackActivate_MainLoop_Test extends TrackActivateTestBase {
                         .googleGpsOn_startTrackingLater_butHasOtherProblems_ShownTimes(0)
                         .googleGpsOn_reminders_startGpsOrTracking_ShownTimes(0)
                         .googleGpsOn_stopTrackingCancel_isBetterWithGps_ShownTimes(0)
+                        // ...........................
                         .locTrackerStart_ShownTimes(0)
                         .locTrackerStop_ShownTimes(0)
+                        // ...........................
                         .dialog_AskFixLocatingNonSpecificMsg_ShownTimes(0)
                         .dialog_AskFixLocatingDuringOrder_ShownTimes(0)
                         .dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes(0)
                         .dialog_AskFixLocatingTrackingOnSwitchToGps_ShownTimes(0)
                         .dialog_AskFixLocatingForLater_ShownTimes(0)
+                        .dialog_RepeatAskFixLocating_ShownTimes(0)
+                        // ...........................
+                        .dialog_AskFixLocatingForNowFixed_ShownTimes(0)
+                        .dialog_AskFixLocatingForLaterFixed_ShownTimes(0)
+                        // ...........................
                         .askReminders_ShownTimes(1)
                         .repeatReminders_ShownTimes(0)
                         .build()
@@ -232,13 +246,20 @@ public class TrackActivate_MainLoop_Test extends TrackActivateTestBase {
                         .googleGpsOn_startTrackingLater_butHasOtherProblems_ShownTimes(0)
                         .googleGpsOn_reminders_startGpsOrTracking_ShownTimes(0)
                         .googleGpsOn_stopTrackingCancel_isBetterWithGps_ShownTimes(0)
+                        // ...........................
                         .locTrackerStart_ShownTimes(0)
                         .locTrackerStop_ShownTimes(0)
+                        // ...........................
                         .dialog_AskFixLocatingNonSpecificMsg_ShownTimes(0)
                         .dialog_AskFixLocatingDuringOrder_ShownTimes(0)
                         .dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes(0)
                         .dialog_AskFixLocatingTrackingOnSwitchToGps_ShownTimes(0)
                         .dialog_AskFixLocatingForLater_ShownTimes(0)
+                        .dialog_RepeatAskFixLocating_ShownTimes(0)
+                        // ...........................
+                        .dialog_AskFixLocatingForNowFixed_ShownTimes(0)
+                        .dialog_AskFixLocatingForLaterFixed_ShownTimes(0)
+                        // ...........................
                         .askReminders_ShownTimes(0)
                         .repeatReminders_ShownTimes(0)
                         .build()
@@ -318,13 +339,20 @@ public class TrackActivate_MainLoop_Test extends TrackActivateTestBase {
                         .googleGpsOn_startTrackingLater_butHasOtherProblems_ShownTimes(0)
                         .googleGpsOn_reminders_startGpsOrTracking_ShownTimes(0)
                         .googleGpsOn_stopTrackingCancel_isBetterWithGps_ShownTimes(0)
+                        // ...........................
                         .locTrackerStart_ShownTimes(0)
                         .locTrackerStop_ShownTimes(0)
+                        // ...........................
                         .dialog_AskFixLocatingNonSpecificMsg_ShownTimes(0)
                         .dialog_AskFixLocatingDuringOrder_ShownTimes(0)
                         .dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes(0)
                         .dialog_AskFixLocatingTrackingOnSwitchToGps_ShownTimes(0)
                         .dialog_AskFixLocatingForLater_ShownTimes(0)
+                        .dialog_RepeatAskFixLocating_ShownTimes(0)
+                        // ...........................
+                        .dialog_AskFixLocatingForNowFixed_ShownTimes(0)
+                        .dialog_AskFixLocatingForLaterFixed_ShownTimes(0)
+                        // ...........................
                         .askReminders_ShownTimes(1)
                         .repeatReminders_ShownTimes(0)
                         .build()
@@ -407,13 +435,20 @@ public class TrackActivate_MainLoop_Test extends TrackActivateTestBase {
                         .googleGpsOn_startTrackingLater_butHasOtherProblems_ShownTimes(0)
                         .googleGpsOn_reminders_startGpsOrTracking_ShownTimes(0)
                         .googleGpsOn_stopTrackingCancel_isBetterWithGps_ShownTimes(0)
+                        // ...........................
                         .locTrackerStart_ShownTimes(0)
                         .locTrackerStop_ShownTimes(0)
+                        // ...........................
                         .dialog_AskFixLocatingNonSpecificMsg_ShownTimes(0)
                         .dialog_AskFixLocatingDuringOrder_ShownTimes(0)
                         .dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes(0)
                         .dialog_AskFixLocatingTrackingOnSwitchToGps_ShownTimes(0)
                         .dialog_AskFixLocatingForLater_ShownTimes(0)
+                        .dialog_RepeatAskFixLocating_ShownTimes(0)
+                        // ...........................
+                        .dialog_AskFixLocatingForNowFixed_ShownTimes(0)
+                        .dialog_AskFixLocatingForLaterFixed_ShownTimes(0)
+                        // ...........................
                         .askReminders_ShownTimes(0)
                         .repeatReminders_ShownTimes(0)
                         .build()
@@ -494,13 +529,20 @@ public class TrackActivate_MainLoop_Test extends TrackActivateTestBase {
                         .googleGpsOn_startTrackingLater_butHasOtherProblems_ShownTimes(0)
                         .googleGpsOn_reminders_startGpsOrTracking_ShownTimes(0)
                         .googleGpsOn_stopTrackingCancel_isBetterWithGps_ShownTimes(0)
+                        // ...........................
                         .locTrackerStart_ShownTimes(0)
                         .locTrackerStop_ShownTimes(0)
+                        // ...........................
                         .dialog_AskFixLocatingNonSpecificMsg_ShownTimes(0)
                         .dialog_AskFixLocatingDuringOrder_ShownTimes(0)
                         .dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes(0)
                         .dialog_AskFixLocatingTrackingOnSwitchToGps_ShownTimes(0)
                         .dialog_AskFixLocatingForLater_ShownTimes(0)
+                        .dialog_RepeatAskFixLocating_ShownTimes(0)
+                        // ...........................
+                        .dialog_AskFixLocatingForNowFixed_ShownTimes(0)
+                        .dialog_AskFixLocatingForLaterFixed_ShownTimes(0)
+                        // ...........................
                         .askReminders_ShownTimes(0)
                         .repeatReminders_ShownTimes(0)
                         .build()
@@ -583,13 +625,20 @@ public class TrackActivate_MainLoop_Test extends TrackActivateTestBase {
                         .googleGpsOn_startTrackingLater_butHasOtherProblems_ShownTimes(0)
                         .googleGpsOn_reminders_startGpsOrTracking_ShownTimes(0)
                         .googleGpsOn_stopTrackingCancel_isBetterWithGps_ShownTimes(0)
+                        // ...........................
                         .locTrackerStart_ShownTimes(0)
                         .locTrackerStop_ShownTimes(0)
+                        // ...........................
                         .dialog_AskFixLocatingNonSpecificMsg_ShownTimes(0)
                         .dialog_AskFixLocatingDuringOrder_ShownTimes(0)
                         .dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes(0)
                         .dialog_AskFixLocatingTrackingOnSwitchToGps_ShownTimes(0)
                         .dialog_AskFixLocatingForLater_ShownTimes(0)
+                        .dialog_RepeatAskFixLocating_ShownTimes(0)
+                        // ...........................
+                        .dialog_AskFixLocatingForNowFixed_ShownTimes(0)
+                        .dialog_AskFixLocatingForLaterFixed_ShownTimes(0)
+                        // ...........................
                         .askReminders_ShownTimes(0)
                         .repeatReminders_ShownTimes(0)
                         .build()
@@ -667,13 +716,20 @@ public class TrackActivate_MainLoop_Test extends TrackActivateTestBase {
                         .googleGpsOn_startTrackingLater_butHasOtherProblems_ShownTimes(0)
                         .googleGpsOn_reminders_startGpsOrTracking_ShownTimes(0)
                         .googleGpsOn_stopTrackingCancel_isBetterWithGps_ShownTimes(0)
+                        // ...........................
                         .locTrackerStart_ShownTimes(0)
                         .locTrackerStop_ShownTimes(0)
+                        // ...........................
                         .dialog_AskFixLocatingNonSpecificMsg_ShownTimes(0)
                         .dialog_AskFixLocatingDuringOrder_ShownTimes(0)
                         .dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes(0)
                         .dialog_AskFixLocatingTrackingOnSwitchToGps_ShownTimes(0)
                         .dialog_AskFixLocatingForLater_ShownTimes(0)
+                        .dialog_RepeatAskFixLocating_ShownTimes(0)
+                        // ...........................
+                        .dialog_AskFixLocatingForNowFixed_ShownTimes(0)
+                        .dialog_AskFixLocatingForLaterFixed_ShownTimes(0)
+                        // ...........................
                         .askReminders_ShownTimes(0)
                         .repeatReminders_ShownTimes(0)
                         .build()
@@ -756,13 +812,20 @@ public class TrackActivate_MainLoop_Test extends TrackActivateTestBase {
                         .googleGpsOn_startTrackingLater_butHasOtherProblems_ShownTimes(0)
                         .googleGpsOn_reminders_startGpsOrTracking_ShownTimes(0)
                         .googleGpsOn_stopTrackingCancel_isBetterWithGps_ShownTimes(0)
+                        // ...........................
                         .locTrackerStart_ShownTimes(0)
                         .locTrackerStop_ShownTimes(0)
+                        // ...........................
                         .dialog_AskFixLocatingNonSpecificMsg_ShownTimes(0)
                         .dialog_AskFixLocatingDuringOrder_ShownTimes(0)
                         .dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes(0)
                         .dialog_AskFixLocatingTrackingOnSwitchToGps_ShownTimes(0)
                         .dialog_AskFixLocatingForLater_ShownTimes(0)
+                        .dialog_RepeatAskFixLocating_ShownTimes(0)
+                        // ...........................
+                        .dialog_AskFixLocatingForNowFixed_ShownTimes(0)
+                        .dialog_AskFixLocatingForLaterFixed_ShownTimes(0)
+                        // ...........................
                         .askReminders_ShownTimes(0)
                         .repeatReminders_ShownTimes(0)
                         .build()
@@ -846,13 +909,20 @@ public class TrackActivate_MainLoop_Test extends TrackActivateTestBase {
                         .googleGpsOn_startTrackingLater_butHasOtherProblems_ShownTimes(0)
                         .googleGpsOn_reminders_startGpsOrTracking_ShownTimes(0)
                         .googleGpsOn_stopTrackingCancel_isBetterWithGps_ShownTimes(0)
+                        // ...........................
                         .locTrackerStart_ShownTimes(0)
                         .locTrackerStop_ShownTimes(0)
+                        // ...........................
                         .dialog_AskFixLocatingNonSpecificMsg_ShownTimes(0)
                         .dialog_AskFixLocatingDuringOrder_ShownTimes(0)
                         .dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes(0)
                         .dialog_AskFixLocatingTrackingOnSwitchToGps_ShownTimes(0)
                         .dialog_AskFixLocatingForLater_ShownTimes(0)
+                        .dialog_RepeatAskFixLocating_ShownTimes(0)
+                        // ...........................
+                        .dialog_AskFixLocatingForNowFixed_ShownTimes(0)
+                        .dialog_AskFixLocatingForLaterFixed_ShownTimes(0)
+                        // ...........................
                         .askReminders_ShownTimes(0)
                         .repeatReminders_ShownTimes(0)
                         .build()

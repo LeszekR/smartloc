@@ -8,7 +8,6 @@ import smartloc.truckphone.R
 
 class ActvMainViewModel() : ViewModel() {
 
-    // TU PRZERWAŁEM
     // https://kotlinlang.org/docs/basic-types.html#operations
 
     private val buttonTrackingLiveData: MutableLiveData<DataButtonWithText> by lazy {

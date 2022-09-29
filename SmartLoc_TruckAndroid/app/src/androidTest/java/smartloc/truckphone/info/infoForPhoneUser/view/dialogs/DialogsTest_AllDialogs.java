@@ -845,8 +845,6 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
         assertFalse(appStateSpy.hasProblem(PERMISSIONS_ANY_OFF));
     }
 
-    // TU PRZERWAŁEM: TODO 0: fix all dialogs: err DIALOG_CREATION_FAILED - then run all
-    //                 instrumented tests
     @Test
     public void askDoExit() {
         doNothing().when(exitDoorSpy).exitWithLocationSave();

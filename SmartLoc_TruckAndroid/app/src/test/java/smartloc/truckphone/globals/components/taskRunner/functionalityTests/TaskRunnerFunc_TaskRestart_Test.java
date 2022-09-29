@@ -192,12 +192,14 @@ public class TaskRunnerFunc_TaskRestart_Test extends UnitTestBase_TaskRunner {
         runnerVoid.startTaskLoop(null);
         // ............
         joinWaitingThread(waitingThread_A);
+        nStartLoop += 2;
+        verify(engineVoid, times(nStartLoop)).startLoop(any(), anyLong());
         runnerVoid.enableTaskRepsLimited(void_4_nReps_3_runSetter.id, true, 2, true);
         // ............
         joinWaitingThread(waitingThread_B);
         nVoid3 += 2;
         nVoid4 += 2;
-        nStartLoop += 2;
+        nStartLoop += 0;
         verify(taskOwner, times(nVoid3)).VOID_3_NREPS_1_action();
         verify(taskOwnerWithSuccess, times(nVoid4)).VOID_4_NREPS_3_RUNSETTER_action();
         verify(engineVoid, times(nStartLoop)).startLoop(any(), anyLong());

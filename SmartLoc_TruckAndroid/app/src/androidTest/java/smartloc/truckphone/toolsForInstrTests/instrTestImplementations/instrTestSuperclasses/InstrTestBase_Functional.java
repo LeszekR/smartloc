@@ -305,8 +305,14 @@ public class InstrTestBase_Functional extends InstrTestBase {
                 .askFixLocating(anyBoolean(), eq(R.string.dialog_enable_tracking_startNow_butHasOtherProblems), anyInt());
         verify(dialogsSpy, times(assertDialogs.dialog_AskFixLocatingTrackingOnSwitchToGps_ShownTimes))
                 .askFixLocating(anyBoolean(), eq(R.string.dialog_enable_tracking_onNow_butSwitchToGps), anyInt());
+        verify(dialogsSpy, times(assertDialogs.dialog_RepeatAskFixLocating_ShownTimes))
+                .repeatAskFixLocating();
         verify(dialogsSpy, times(assertDialogs.dialog_AskFixLocatingForLater_ShownTimes))
                 .askFixLocating(anyBoolean(), eq(R.string.dialog_enable_tracking_enableLater), anyInt());
+        verify(dialogsSpy, times(assertDialogs.dialog_AskFixLocatingForNowFixed_ShownTimes))
+                .askFixLocating(anyBoolean(), eq(R.string.dialog_enable_tracking_now_fixed), anyInt());
+        verify(dialogsSpy, times(assertDialogs.dialog_AskFixLocatingForLaterFixed_ShownTimes))
+                .askFixLocating(anyBoolean(), eq(R.string.dialog_enable_tracking_later_fixed), anyInt());
 
         verify(dialogsSpy, times(assertDialogs.locTrackerStart_ShownTimes)).dlgLocTrackerStart();
         verify(dialogsSpy, times(assertDialogs.locTrackerStop_ShownTimes)).dlgLocTrackerStop();
@@ -351,6 +357,9 @@ public class InstrTestBase_Functional extends InstrTestBase {
         @Builder.Default final Integer dialog_AskFixLocatingForLater_ShownTimes = null;
         @Builder.Default final Integer dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes = null;
         @Builder.Default final Integer dialog_AskFixLocatingTrackingOnSwitchToGps_ShownTimes = null;
+        @Builder.Default final Integer dialog_RepeatAskFixLocating_ShownTimes = null;
+        @Builder.Default final Integer dialog_AskFixLocatingForNowFixed_ShownTimes = null;
+        @Builder.Default final Integer dialog_AskFixLocatingForLaterFixed_ShownTimes = null;
         @Builder.Default final Integer askReminders_ShownTimes = null;
         @Builder.Default final Integer repeatReminders_ShownTimes = null;
 
@@ -368,6 +377,9 @@ public class InstrTestBase_Functional extends InstrTestBase {
             assert dialog_AskFixLocatingForLater_ShownTimes != null;
             assert dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes != null;
             assert dialog_AskFixLocatingTrackingOnSwitchToGps_ShownTimes != null;
+            assert dialog_RepeatAskFixLocating_ShownTimes != null;
+            assert dialog_AskFixLocatingForNowFixed_ShownTimes != null;
+            assert dialog_AskFixLocatingForLaterFixed_ShownTimes != null;
             assert askReminders_ShownTimes != null;
             assert repeatReminders_ShownTimes != null;
         }

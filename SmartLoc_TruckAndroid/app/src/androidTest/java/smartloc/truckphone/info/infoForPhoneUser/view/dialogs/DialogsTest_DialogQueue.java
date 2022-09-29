@@ -73,7 +73,6 @@ public class DialogsTest_DialogQueue extends InstrTestBaseEspresso {
         mainThread(() -> dialogsSpy.infoZeroCurrOrders());
         mainThread(() -> dialogsSpy.dlgAskDoExit());
 
-        // TU PRZERWAŁEM - dialogs show in reversed sequence
         viewWaitWithTextId(R.string.dialog_info_zero_curr_orders).check(isShowing());
         viewWaitWithTextId(R.string.dialog_button_ok).perform(click());
 
