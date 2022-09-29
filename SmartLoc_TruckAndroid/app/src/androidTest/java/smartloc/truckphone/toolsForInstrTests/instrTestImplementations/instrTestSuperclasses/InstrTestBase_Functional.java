@@ -56,8 +56,8 @@ public class InstrTestBase_Functional extends InstrTestBase {
     // - click button "Tracking" -> enable now | enable later | disable and start later
     // - MainLoop tracking-auto-activation
     // - Reminders fix tracking off | fix GPS off
-    // *** TODO TU PRZERWAŁEM - continue the tests below
     // - DialogFragProblems_EnableTracking: start now | start later | ..Disable cancel -> GPS off: fix | cancel
+    // *** TODO TU PRZERWAŁEM - continue the tests below
     // - Notifications turn tracking on
 
     // METHOD_THEN_UI - UI elements influenced
@@ -288,7 +288,7 @@ public class InstrTestBase_Functional extends InstrTestBase {
                 eq(R.string.dialog_enable_tracking_enableLater),
                 anyInt(),
                 eq(DIALOG_IF_HAS_PROBLEMS_EXCEPT_TRACKING_OFF));
-        verify(googleGpsOnDialogSpy, times(assertDialogs.googleGpsOn_reminders_startGpsOrTracking_ShownTimes)).googleAskGpsOn(
+        verify(googleGpsOnDialogSpy, times(assertDialogs.googleGpsOn_fromProblemList_startGpsOrTracking_ShownTimes)).googleAskGpsOn(
                 anyInt(),
                 anyInt(),
                 eq(DIALOG_NEVER));
@@ -348,7 +348,7 @@ public class InstrTestBase_Functional extends InstrTestBase {
         @Builder.Default final Integer googleGpsOn_fromNotification_or_ServerCommand_ShownTimes = null;
         @Builder.Default final Integer googleGpsOn_trackingIsOn_butHasOtherProblems_ShownTimes = null;
         @Builder.Default final Integer googleGpsOn_startTrackingLater_butHasOtherProblems_ShownTimes = null;
-        @Builder.Default final Integer googleGpsOn_reminders_startGpsOrTracking_ShownTimes = null;
+        @Builder.Default final Integer googleGpsOn_fromProblemList_startGpsOrTracking_ShownTimes = null;
         @Builder.Default final Integer googleGpsOn_stopTrackingCancel_isBetterWithGps_ShownTimes = null;
         @Builder.Default final Integer locTrackerStart_ShownTimes = null;
         @Builder.Default final Integer locTrackerStop_ShownTimes = null;
@@ -368,7 +368,7 @@ public class InstrTestBase_Functional extends InstrTestBase {
 //            assert googleGpsOn_TrackingOnButHasProblems_ShownTimes != null;
             assert googleGpsOn_trackingIsOn_butHasOtherProblems_ShownTimes != null;
             assert googleGpsOn_startTrackingLater_butHasOtherProblems_ShownTimes != null;
-            assert googleGpsOn_reminders_startGpsOrTracking_ShownTimes != null;
+            assert googleGpsOn_fromProblemList_startGpsOrTracking_ShownTimes != null;
             assert googleGpsOn_stopTrackingCancel_isBetterWithGps_ShownTimes != null;
             assert locTrackerStart_ShownTimes != null;
             assert locTrackerStop_ShownTimes != null;

@@ -24,7 +24,6 @@ import smartloc.truckphone.main.controller.main.Main;
 import smartloc.truckphone.main.controller.main.VisibilityChecker;
 import smartloc.truckphone.main.model.ReqsStorage;
 import smartloc.truckphone.testTools.DebugSettings;
-import smartloc.truckphone.testTools.MyLog;
 
 import static smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTracking.DIALOG_IF_HAS_PROBLEMS;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTracking.DIALOG_IF_HAS_PROBLEMS_EXCEPT_TRACKING_OFF;
@@ -81,7 +80,6 @@ public abstract class BaseActivity
 
     @Override
     protected void onResume() {
-        // MyLog.d(TAG, "====>  BaseActivity.onResume");
         super.onResume();
 
         visibilityChecker.startVisibility(this);
@@ -99,8 +97,7 @@ public abstract class BaseActivity
         // started OS screen which we need to wait for asynchronously. So we do nothing until
         // we are waiting for the app to resume after the OS screen was dismissed
         else if (info.isWaitForAppResume()) {
-            // MyLog.d(TAG, "====>  BaseActivity.onResume-afterWaitForApp");
-            info.showNextAppDialog();
+                info.showNextAppDialog();
         }
 
         // Some dialog has been scheduled while the app was in background (like Reminders})

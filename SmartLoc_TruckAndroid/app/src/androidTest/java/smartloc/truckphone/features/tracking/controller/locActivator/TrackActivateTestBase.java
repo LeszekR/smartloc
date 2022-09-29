@@ -75,7 +75,7 @@ class TrackActivateTestBase extends InstrTestBase_Functional {
         uiWaitClickButtonCancel(R.string.dialog_enable_tracking_enableLater);
     }
 
-    protected void clickDialogTrackingFix_forLater_fixGps() {
+    protected void clickDialogTrackingFix_forLater_FixGps() {
         uiWaitAssertVisible(uiByTextId(R.string.dialog_enable_tracking_enableLater));
         problemFixerSpy.setUseRealMethods(true);
         //noinspection ConstantConditions

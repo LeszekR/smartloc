@@ -75,7 +75,6 @@ public class GoogleGpsOnDialog {
                                int messageAllFixedId,
                                @NotNull EShowAskTracking eShowProblems) {
 
-        // MyLog.d(TAG, "====>  GoogleGpsDialog.show");
 
         this.messageFixProblemsId = messageFixProblemsId;
         this.messageAllFixedId = messageAllFixedId;
@@ -108,8 +107,7 @@ public class GoogleGpsOnDialog {
         task.addOnFailureListener(appState.getCurrActivity(), e -> {
             if (e instanceof ResolvableApiException) {
                 try {
-                    // MyLog.d(TAG, "====>  GoogleGpsDialog.show");
-                    // Will show GoogleGps dialog, which on dismiss will :
+                                // Will show GoogleGps dialog, which on dismiss will :
                     // - asynchronously call BaseActivity.onActivityResult() passing the user's decision
                     // - what will call onGpsRequestResult() here
                     // - to ask fix tracking-problems-dialog and start LocTracker if possible
@@ -130,7 +128,6 @@ public class GoogleGpsOnDialog {
 
         final RequirementsProblems allProblems = appState.checkAllRequirements();
 
-        // MyLog.d(TAG, "====>  GoogleGpsDialog.onResult");
         if (!eShowProblems.equals(EShowAskTracking.DIALOG_NEVER))
             info.askFixTrackingLocating(
                     messageFixProblemsId,

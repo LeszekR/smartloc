@@ -465,7 +465,6 @@ public class TaskRunnerFunc_TaskRestart_Test extends UnitTestBase_TaskRunner {
         nVoid3 = 2;
         nVoid4 = 1;
         nStartLoop = 2;
-//        nStartLoop = 4;
         verify(taskOwner, times(nVoid3)).VOID_3_NREPS_1_action();
         verify(taskOwnerWithSuccess, times(nVoid4)).VOID_4_NREPS_3_RUNSETTER_action();
         verify(engineVoid, times(nStartLoop)).startLoop(any(), anyLong());

@@ -186,19 +186,15 @@ public class Dialogs {
      * @see DialogFrag_Problem_SingleFix#DialogFrag_Problem_SingleFix()
      */
     public synchronized void showNextDialog() {
-        // MyLog.d(TAG, "====>  Dialogs.showNextDialog()->dialogQueue (1): " + dialogQueue.size() + ", dialog.dropWaitingBrothers()=" + (dialogShowingNow == null ? "null" : dialogShowingNow.dropWaitingBrothers()));
         if (dialogShowingNow != null && dialogShowingNow.dropWaitingBrothers() && !appState.isComingFromBackground())
             dropDialog(dialogShowingNow.brothersId());
-        // MyLog.d(TAG, "====>  Dialogs.showNextDialog()->dialogQueue (2): " + dialogQueue.size());
 
         if (dialogQueue.isEmpty()) {
-            // MyLog.d(TAG, "====>  Dialogs.updateUi");
             saveCurrentDialog(null, null);
             info.updateUiAll(appState.checkAllRequirements());
         } else {
             String dialogId = dialogQueue.poll();
             storeDialogQueue();
-            // MyLog.d(TAG, "====>  Dialogs.showDialogById: " + dialogId.split("\\.")[dialogId.split("\\.").length - 1]);
             showDialogById(dialogId);
         }
     }
@@ -267,8 +263,6 @@ public class Dialogs {
      * @param brotherName class of dialog that no longer needs to be shown
      */
     public void dropDialog(@NotNull String brotherName) {
-        // MyLog.d(TAG, "====>  Dialogs.dialogQueue: " + dialogQueue.size());
-        // MyLog.d(TAG, "====>  Dialogs.dropWaitingBrothers: " + brotherName.split("\\.")[brotherName.split("\\.").length - 1]);
 
         ArrayList<String> brothers = new ArrayList<>();
         for (String dialogId : dialogQueue)
@@ -276,7 +270,6 @@ public class Dialogs {
                 brothers.add(dialogId);
         dialogQueue.removeAll(brothers);
 
-        // MyLog.d(TAG, "====>  Dialogs.dialogQueue: " + dialogQueue.size());
     }
 
     public boolean dlgNoDialogOnTop() {
@@ -327,8 +320,6 @@ public class Dialogs {
      * This method MUST be called in constructor of every {@link DialogFragBase} implementation
      * whose fields must be dynamically set.
      * <br><br>
-     *
-     * @param dialog
      */
     public void inject(@NotNull DialogFragBase dialog) {
         // INFO MESSAGE
@@ -513,7 +504,6 @@ public class Dialogs {
     }
 
     public void repeatAskFixLocating() {
-        // MyLog.d(TAG, "====>  Dialogs.repeatFixLocating");
         // We store custom elements of this dialog in reqsStorage because some problem fixes
         // navigate the user to Settings. While Settings are on the screen the app can get killed.
         // Since DialogFrag_MultiProblem calls itself back to front after a fix (see docs and code
@@ -529,7 +519,6 @@ public class Dialogs {
             throw MException.get(EProdException.FAILED_TO_READ_ASK_TRACKING_MESSAGE_IDS, TAG);
 
         scheduleAskFixLocating(true, messageFixProblemsId, messageAllFixedId);
-        // MyLog.d(TAG, "====>  Dialogs.dialogQueue: " + dialogQueue.size());
     }
 
     private void scheduleAskFixLocating(boolean showFirst,

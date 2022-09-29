@@ -252,7 +252,6 @@ public class DialogFrag_Problems extends DialogFragBase {
 
     @Override
     public void onDetach() {
-        // MyLog.d(TAG, "====>  DialogProblems[" + main.getString(messageFixProblemsId).substring(0,30) + "].onDetach");
 
         // this will trigger Dialogs.showNextAppDialog() - here fix-dialog will show
         super.onDetach();
@@ -264,8 +263,7 @@ public class DialogFrag_Problems extends DialogFragBase {
         // I will show with either new list of problems, or success message, or not show at all -
         // depending on DialogFrag_Problems implementation)
         if (!noProblems() && !isCancel) {
-            // MyLog.d(TAG, "====>  repeatDialogRunnable.run()");
-            repeatDialogRunnable.run();
+                repeatDialogRunnable.run();
         }
     }
     private boolean noProblems() {
