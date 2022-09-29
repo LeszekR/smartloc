@@ -719,7 +719,7 @@ public class InstrTestBase {
 
         // give OS some time to turn GPS on-off asynchronously
         WaitingThread waitingThread = WaitingUtils.justStartWaitingWithTask(
-                waitTimeMs(), 100,
+                waitTimeMs() * 2, 100,
                 () -> appStateSpy.isGpsOn() == switchState.equals(ON));
         waitingThread.threadJoin();
 
