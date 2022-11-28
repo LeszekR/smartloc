@@ -26,7 +26,6 @@ import smartloc.truckphone.main.view.ActvMain;
 import smartloc.truckphone.main.view.ActvMainViewModel;
 import smartloc.truckphone.main.view.DataButtonWithIcon;
 import smartloc.truckphone.main.view.DataButtonWithText;
-import smartloc.truckphone.testTools.MyLog;
 
 import static smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTracking.DIALOG_IF_HAS_PROBLEMS_EXCEPT_TRACKING_OFF;
 import static smartloc.truckphone.info.infoForPhoneUser.controller.EShowAskTracking.DIALOG_NEVER;
@@ -409,6 +408,11 @@ public class Info {
 
     public boolean shouldShowGoogleGpsDialog() {
         return appState.isAppVisible() && !appState.isGpsOn();
+    }
+
+    public boolean willShowLocTrackerStart(@NotNull EShowAskTracking eShowAskTracking, @Nullable ProblemArr problems) {
+        return shouldShowAskEnableLocating(eShowAskTracking,problems)
+                & shouldShowLocTrackerStart(eShowAskTracking);
     }
 
     private boolean shouldShowAskEnableLocating(@NotNull EShowAskTracking eShowAskTracking, @Nullable ProblemArr problems) {

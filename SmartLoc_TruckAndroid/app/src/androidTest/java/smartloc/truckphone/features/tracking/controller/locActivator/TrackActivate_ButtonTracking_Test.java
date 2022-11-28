@@ -46,7 +46,7 @@ public class TrackActivate_ButtonTracking_Test extends TrackActivateTestBase {
                         .googleGpsOn_fromNotification_or_ServerCommand_ShownTimes(0)
                         .googleGpsOn_trackingIsOn_butHasOtherProblems_ShownTimes(0)
                         .googleGpsOn_startTrackingLater_butHasOtherProblems_ShownTimes(0)
-                        .googleGpsOn_stopTrackingCancel_isBetterWithGps_ShownTimes(0)
+                        .googleGpsOn_trackingIsBetterWithGps_ShownTimes(0)
                         .googleGpsOn_fromProblemList_startGpsOrTracking_ShownTimes(0)
                         // ...........................
                         .locTrackerStart_ShownTimes(0)
@@ -136,7 +136,7 @@ public class TrackActivate_ButtonTracking_Test extends TrackActivateTestBase {
                         .googleGpsOn_fromNotification_or_ServerCommand_ShownTimes(0)
                         .googleGpsOn_trackingIsOn_butHasOtherProblems_ShownTimes(0)
                         .googleGpsOn_startTrackingLater_butHasOtherProblems_ShownTimes(0)
-                        .googleGpsOn_stopTrackingCancel_isBetterWithGps_ShownTimes(0)
+                        .googleGpsOn_trackingIsBetterWithGps_ShownTimes(0)
                         .googleGpsOn_fromProblemList_startGpsOrTracking_ShownTimes(0)
                         // ...........................
                         .locTrackerStart_ShownTimes(0)
@@ -227,7 +227,7 @@ public class TrackActivate_ButtonTracking_Test extends TrackActivateTestBase {
                         .googleGpsOn_fromNotification_or_ServerCommand_ShownTimes(0)
                         .googleGpsOn_trackingIsOn_butHasOtherProblems_ShownTimes(0)
                         .googleGpsOn_startTrackingLater_butHasOtherProblems_ShownTimes(0)
-                        .googleGpsOn_stopTrackingCancel_isBetterWithGps_ShownTimes(0)
+                        .googleGpsOn_trackingIsBetterWithGps_ShownTimes(0)
                         .googleGpsOn_fromProblemList_startGpsOrTracking_ShownTimes(0)
                         // ...........................
                         .locTrackerStart_ShownTimes(0)
@@ -318,7 +318,7 @@ public class TrackActivate_ButtonTracking_Test extends TrackActivateTestBase {
                         .googleGpsOn_fromNotification_or_ServerCommand_ShownTimes(0)
                         .googleGpsOn_trackingIsOn_butHasOtherProblems_ShownTimes(0)
                         .googleGpsOn_startTrackingLater_butHasOtherProblems_ShownTimes(0)
-                        .googleGpsOn_stopTrackingCancel_isBetterWithGps_ShownTimes(0)
+                        .googleGpsOn_trackingIsBetterWithGps_ShownTimes(0)
                         .googleGpsOn_fromProblemList_startGpsOrTracking_ShownTimes(0)
                         // ...........................
                         .locTrackerStart_ShownTimes(0)
@@ -413,7 +413,7 @@ public class TrackActivate_ButtonTracking_Test extends TrackActivateTestBase {
                         .googleGpsOn_fromNotification_or_ServerCommand_ShownTimes(0)
                         .googleGpsOn_trackingIsOn_butHasOtherProblems_ShownTimes(0)
                         .googleGpsOn_startTrackingLater_butHasOtherProblems_ShownTimes(0)
-                        .googleGpsOn_stopTrackingCancel_isBetterWithGps_ShownTimes(0)
+                        .googleGpsOn_trackingIsBetterWithGps_ShownTimes(0)
                         .googleGpsOn_fromProblemList_startGpsOrTracking_ShownTimes(0)
                         // ...........................
                         .locTrackerStart_ShownTimes(1)
@@ -503,7 +503,7 @@ public class TrackActivate_ButtonTracking_Test extends TrackActivateTestBase {
                         .googleGpsOn_fromNotification_or_ServerCommand_ShownTimes(0)
                         .googleGpsOn_trackingIsOn_butHasOtherProblems_ShownTimes(0)
                         .googleGpsOn_startTrackingLater_butHasOtherProblems_ShownTimes(0)
-                        .googleGpsOn_stopTrackingCancel_isBetterWithGps_ShownTimes(0)
+                        .googleGpsOn_trackingIsBetterWithGps_ShownTimes(0)
                         .googleGpsOn_fromProblemList_startGpsOrTracking_ShownTimes(0)
                         // ...........................
                         .locTrackerStart_ShownTimes(1)
@@ -593,7 +593,7 @@ public class TrackActivate_ButtonTracking_Test extends TrackActivateTestBase {
                         .googleGpsOn_fromNotification_or_ServerCommand_ShownTimes(0)
                         .googleGpsOn_trackingIsOn_butHasOtherProblems_ShownTimes(0)
                         .googleGpsOn_startTrackingLater_butHasOtherProblems_ShownTimes(0)
-                        .googleGpsOn_stopTrackingCancel_isBetterWithGps_ShownTimes(0)
+                        .googleGpsOn_trackingIsBetterWithGps_ShownTimes(0)
                         .googleGpsOn_fromProblemList_startGpsOrTracking_ShownTimes(0)
                         // ...........................
                         .locTrackerStart_ShownTimes(1)
@@ -683,7 +683,7 @@ public class TrackActivate_ButtonTracking_Test extends TrackActivateTestBase {
                         .googleGpsOn_fromNotification_or_ServerCommand_ShownTimes(0)
                         .googleGpsOn_trackingIsOn_butHasOtherProblems_ShownTimes(0)
                         .googleGpsOn_startTrackingLater_butHasOtherProblems_ShownTimes(0)
-                        .googleGpsOn_stopTrackingCancel_isBetterWithGps_ShownTimes(0)
+                        .googleGpsOn_trackingIsBetterWithGps_ShownTimes(0)
                         .googleGpsOn_fromProblemList_startGpsOrTracking_ShownTimes(0)
                         // ...........................
                         .locTrackerStart_ShownTimes(1)
@@ -774,7 +774,7 @@ public class TrackActivate_ButtonTracking_Test extends TrackActivateTestBase {
                         .googleGpsOn_fromNotification_or_ServerCommand_ShownTimes(0)
                         .googleGpsOn_trackingIsOn_butHasOtherProblems_ShownTimes(0)
                         .googleGpsOn_startTrackingLater_butHasOtherProblems_ShownTimes(0)
-                        .googleGpsOn_stopTrackingCancel_isBetterWithGps_ShownTimes(0)
+                        .googleGpsOn_trackingIsBetterWithGps_ShownTimes(0)
                         .googleGpsOn_fromProblemList_startGpsOrTracking_ShownTimes(0)
                         // ...........................
                         .locTrackerStart_ShownTimes(1)
@@ -865,7 +865,7 @@ public class TrackActivate_ButtonTracking_Test extends TrackActivateTestBase {
                         .googleGpsOn_fromNotification_or_ServerCommand_ShownTimes(0)
                         .googleGpsOn_trackingIsOn_butHasOtherProblems_ShownTimes(0)
                         .googleGpsOn_startTrackingLater_butHasOtherProblems_ShownTimes(0)
-                        .googleGpsOn_stopTrackingCancel_isBetterWithGps_ShownTimes(0)
+                        .googleGpsOn_trackingIsBetterWithGps_ShownTimes(0)
                         .googleGpsOn_fromProblemList_startGpsOrTracking_ShownTimes(0)
                         // ...........................
                         .locTrackerStart_ShownTimes(1)
@@ -965,7 +965,7 @@ public class TrackActivate_ButtonTracking_Test extends TrackActivateTestBase {
                         .googleGpsOn_fromNotification_or_ServerCommand_ShownTimes(0)
                         .googleGpsOn_trackingIsOn_butHasOtherProblems_ShownTimes(0)
                         .googleGpsOn_startTrackingLater_butHasOtherProblems_ShownTimes(0)
-                        .googleGpsOn_stopTrackingCancel_isBetterWithGps_ShownTimes(1)
+                        .googleGpsOn_trackingIsBetterWithGps_ShownTimes(1)
                         .googleGpsOn_fromProblemList_startGpsOrTracking_ShownTimes(0)
                         // ...........................
                         .locTrackerStart_ShownTimes(0)
@@ -1059,7 +1059,7 @@ public class TrackActivate_ButtonTracking_Test extends TrackActivateTestBase {
                         .googleGpsOn_fromNotification_or_ServerCommand_ShownTimes(0)
                         .googleGpsOn_trackingIsOn_butHasOtherProblems_ShownTimes(0)
                         .googleGpsOn_startTrackingLater_butHasOtherProblems_ShownTimes(0)
-                        .googleGpsOn_stopTrackingCancel_isBetterWithGps_ShownTimes(1)
+                        .googleGpsOn_trackingIsBetterWithGps_ShownTimes(1)
                         .googleGpsOn_fromProblemList_startGpsOrTracking_ShownTimes(0)
                         // ...........................
                         .locTrackerStart_ShownTimes(0)
@@ -1150,7 +1150,7 @@ public class TrackActivate_ButtonTracking_Test extends TrackActivateTestBase {
                         .googleGpsOn_fromNotification_or_ServerCommand_ShownTimes(0)
                         .googleGpsOn_trackingIsOn_butHasOtherProblems_ShownTimes(0)
                         .googleGpsOn_startTrackingLater_butHasOtherProblems_ShownTimes(0)
-                        .googleGpsOn_stopTrackingCancel_isBetterWithGps_ShownTimes(0)
+                        .googleGpsOn_trackingIsBetterWithGps_ShownTimes(0)
                         .googleGpsOn_fromProblemList_startGpsOrTracking_ShownTimes(0)
                         // ...........................
                         .locTrackerStart_ShownTimes(0)
@@ -1244,7 +1244,7 @@ public class TrackActivate_ButtonTracking_Test extends TrackActivateTestBase {
                         .googleGpsOn_fromNotification_or_ServerCommand_ShownTimes(0)
                         .googleGpsOn_trackingIsOn_butHasOtherProblems_ShownTimes(1)
                         .googleGpsOn_startTrackingLater_butHasOtherProblems_ShownTimes(0)
-                        .googleGpsOn_stopTrackingCancel_isBetterWithGps_ShownTimes(0)
+                        .googleGpsOn_trackingIsBetterWithGps_ShownTimes(0)
                         .googleGpsOn_fromProblemList_startGpsOrTracking_ShownTimes(0)
                         // ...........................
                         .locTrackerStart_ShownTimes(0)
@@ -1338,7 +1338,7 @@ public class TrackActivate_ButtonTracking_Test extends TrackActivateTestBase {
                         .googleGpsOn_fromNotification_or_ServerCommand_ShownTimes(0)
                         .googleGpsOn_trackingIsOn_butHasOtherProblems_ShownTimes(1)
                         .googleGpsOn_startTrackingLater_butHasOtherProblems_ShownTimes(0)
-                        .googleGpsOn_stopTrackingCancel_isBetterWithGps_ShownTimes(0)
+                        .googleGpsOn_trackingIsBetterWithGps_ShownTimes(0)
                         .googleGpsOn_fromProblemList_startGpsOrTracking_ShownTimes(0)
                         // ...........................
                         .locTrackerStart_ShownTimes(0)
@@ -1429,7 +1429,7 @@ public class TrackActivate_ButtonTracking_Test extends TrackActivateTestBase {
                         .googleGpsOn_fromNotification_or_ServerCommand_ShownTimes(0)
                         .googleGpsOn_trackingIsOn_butHasOtherProblems_ShownTimes(0)
                         .googleGpsOn_startTrackingLater_butHasOtherProblems_ShownTimes(0)
-                        .googleGpsOn_stopTrackingCancel_isBetterWithGps_ShownTimes(0)
+                        .googleGpsOn_trackingIsBetterWithGps_ShownTimes(0)
                         .googleGpsOn_fromProblemList_startGpsOrTracking_ShownTimes(0)
                         // ...........................
                         .locTrackerStart_ShownTimes(0)
@@ -1526,7 +1526,7 @@ public class TrackActivate_ButtonTracking_Test extends TrackActivateTestBase {
                         .googleGpsOn_fromNotification_or_ServerCommand_ShownTimes(0)
                         .googleGpsOn_trackingIsOn_butHasOtherProblems_ShownTimes(0)
                         .googleGpsOn_startTrackingLater_butHasOtherProblems_ShownTimes(0)
-                        .googleGpsOn_stopTrackingCancel_isBetterWithGps_ShownTimes(0)
+                        .googleGpsOn_trackingIsBetterWithGps_ShownTimes(0)
                         .googleGpsOn_fromProblemList_startGpsOrTracking_ShownTimes(0)
                         // ...........................
                         .locTrackerStart_ShownTimes(1)
@@ -1621,7 +1621,7 @@ public class TrackActivate_ButtonTracking_Test extends TrackActivateTestBase {
                         .googleGpsOn_fromNotification_or_ServerCommand_ShownTimes(0)
                         .googleGpsOn_trackingIsOn_butHasOtherProblems_ShownTimes(1)
                         .googleGpsOn_startTrackingLater_butHasOtherProblems_ShownTimes(0)
-                        .googleGpsOn_stopTrackingCancel_isBetterWithGps_ShownTimes(0)
+                        .googleGpsOn_trackingIsBetterWithGps_ShownTimes(0)
                         .googleGpsOn_fromProblemList_startGpsOrTracking_ShownTimes(0)
                         // ...........................
                         .locTrackerStart_ShownTimes(1)
@@ -1715,7 +1715,7 @@ public class TrackActivate_ButtonTracking_Test extends TrackActivateTestBase {
                         .googleGpsOn_fromNotification_or_ServerCommand_ShownTimes(0)
                         .googleGpsOn_trackingIsOn_butHasOtherProblems_ShownTimes(1)
                         .googleGpsOn_startTrackingLater_butHasOtherProblems_ShownTimes(0)
-                        .googleGpsOn_stopTrackingCancel_isBetterWithGps_ShownTimes(0)
+                        .googleGpsOn_trackingIsBetterWithGps_ShownTimes(0)
                         .googleGpsOn_fromProblemList_startGpsOrTracking_ShownTimes(0)
                         // ...........................
                         .locTrackerStart_ShownTimes(1)
@@ -1806,7 +1806,7 @@ public class TrackActivate_ButtonTracking_Test extends TrackActivateTestBase {
                         .googleGpsOn_fromNotification_or_ServerCommand_ShownTimes(0)
                         .googleGpsOn_trackingIsOn_butHasOtherProblems_ShownTimes(0)
                         .googleGpsOn_startTrackingLater_butHasOtherProblems_ShownTimes(0)
-                        .googleGpsOn_stopTrackingCancel_isBetterWithGps_ShownTimes(0)
+                        .googleGpsOn_trackingIsBetterWithGps_ShownTimes(0)
                         .googleGpsOn_fromProblemList_startGpsOrTracking_ShownTimes(0)
                         // ...........................
                         .locTrackerStart_ShownTimes(1)
@@ -1899,7 +1899,7 @@ public class TrackActivate_ButtonTracking_Test extends TrackActivateTestBase {
                         .googleGpsOn_fromNotification_or_ServerCommand_ShownTimes(0)
                         .googleGpsOn_trackingIsOn_butHasOtherProblems_ShownTimes(0)
                         .googleGpsOn_startTrackingLater_butHasOtherProblems_ShownTimes(0)
-                        .googleGpsOn_stopTrackingCancel_isBetterWithGps_ShownTimes(0)
+                        .googleGpsOn_trackingIsBetterWithGps_ShownTimes(0)
                         .googleGpsOn_fromProblemList_startGpsOrTracking_ShownTimes(0)
                         // ...........................
                         .locTrackerStart_ShownTimes(1)
@@ -1994,7 +1994,7 @@ public class TrackActivate_ButtonTracking_Test extends TrackActivateTestBase {
                         .googleGpsOn_fromNotification_or_ServerCommand_ShownTimes(0)
                         .googleGpsOn_trackingIsOn_butHasOtherProblems_ShownTimes(1)
                         .googleGpsOn_startTrackingLater_butHasOtherProblems_ShownTimes(0)
-                        .googleGpsOn_stopTrackingCancel_isBetterWithGps_ShownTimes(0)
+                        .googleGpsOn_trackingIsBetterWithGps_ShownTimes(0)
                         .googleGpsOn_fromProblemList_startGpsOrTracking_ShownTimes(0)
                         // ...........................
                         .locTrackerStart_ShownTimes(1)
@@ -2089,7 +2089,7 @@ public class TrackActivate_ButtonTracking_Test extends TrackActivateTestBase {
                         .googleGpsOn_fromNotification_or_ServerCommand_ShownTimes(0)
                         .googleGpsOn_trackingIsOn_butHasOtherProblems_ShownTimes(1)
                         .googleGpsOn_startTrackingLater_butHasOtherProblems_ShownTimes(0)
-                        .googleGpsOn_stopTrackingCancel_isBetterWithGps_ShownTimes(0)
+                        .googleGpsOn_trackingIsBetterWithGps_ShownTimes(0)
                         .googleGpsOn_fromProblemList_startGpsOrTracking_ShownTimes(0)
                         // ...........................
                         .locTrackerStart_ShownTimes(1)
@@ -2180,7 +2180,7 @@ public class TrackActivate_ButtonTracking_Test extends TrackActivateTestBase {
                         .googleGpsOn_fromNotification_or_ServerCommand_ShownTimes(0)
                         .googleGpsOn_trackingIsOn_butHasOtherProblems_ShownTimes(0)
                         .googleGpsOn_startTrackingLater_butHasOtherProblems_ShownTimes(0)
-                        .googleGpsOn_stopTrackingCancel_isBetterWithGps_ShownTimes(0)
+                        .googleGpsOn_trackingIsBetterWithGps_ShownTimes(0)
                         .googleGpsOn_fromProblemList_startGpsOrTracking_ShownTimes(0)
                         // ...........................
                         .locTrackerStart_ShownTimes(1)

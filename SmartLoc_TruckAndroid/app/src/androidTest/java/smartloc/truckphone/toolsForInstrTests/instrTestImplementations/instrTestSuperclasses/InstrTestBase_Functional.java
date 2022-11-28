@@ -296,7 +296,7 @@ public class InstrTestBase_Functional extends InstrTestBase {
                 anyInt(),
                 anyInt(),
                 eq(DIALOG_NEVER));
-        verify(googleGpsOnDialogSpy, times(assertDialogs.googleGpsOn_stopTrackingCancel_isBetterWithGps_ShownTimes)).googleAskGpsOn(
+        verify(googleGpsOnDialogSpy, times(assertDialogs.googleGpsOn_trackingIsBetterWithGps_ShownTimes)).googleAskGpsOn(
                 eq(R.string.dialog_enable_tracking_onNow_butSwitchToGps),
                 anyInt(),
                 eq(DIALOG_IF_HAS_PROBLEMS));
@@ -353,7 +353,7 @@ public class InstrTestBase_Functional extends InstrTestBase {
         @Builder.Default final Integer googleGpsOn_trackingIsOn_butHasOtherProblems_ShownTimes = null;
         @Builder.Default final Integer googleGpsOn_startTrackingLater_butHasOtherProblems_ShownTimes = null;
         @Builder.Default final Integer googleGpsOn_fromProblemList_startGpsOrTracking_ShownTimes = null;
-        @Builder.Default final Integer googleGpsOn_stopTrackingCancel_isBetterWithGps_ShownTimes = null;
+        @Builder.Default final Integer googleGpsOn_trackingIsBetterWithGps_ShownTimes = null;
         @Builder.Default final Integer locTrackerStart_ShownTimes = null;
         @Builder.Default final Integer locTrackerStop_ShownTimes = null;
         @Builder.Default final Integer dialog_AskFixLocatingNonSpecificMsg_ShownTimes = null;
@@ -373,7 +373,7 @@ public class InstrTestBase_Functional extends InstrTestBase {
             assert googleGpsOn_trackingIsOn_butHasOtherProblems_ShownTimes != null;
             assert googleGpsOn_startTrackingLater_butHasOtherProblems_ShownTimes != null;
             assert googleGpsOn_fromProblemList_startGpsOrTracking_ShownTimes != null;
-            assert googleGpsOn_stopTrackingCancel_isBetterWithGps_ShownTimes != null;
+            assert googleGpsOn_trackingIsBetterWithGps_ShownTimes != null;
             assert locTrackerStart_ShownTimes != null;
             assert locTrackerStop_ShownTimes != null;
             assert dialog_AskFixLocatingNonSpecificMsg_ShownTimes != null;

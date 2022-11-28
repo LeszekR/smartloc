@@ -12,6 +12,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.app.ActivityCompat;
 import smartloc.truckphone.R;
 import smartloc.truckphone.features.tracking.controller.LocActivator;
+import smartloc.truckphone.globals.components.model.ProblemArr;
 import smartloc.truckphone.globals.configuration.Config;
 import smartloc.truckphone.globals.utils.EPhoneSettings;
 import smartloc.truckphone.globals.utils.ExitDoor;
@@ -97,7 +98,7 @@ public abstract class BaseActivity
         // started OS screen which we need to wait for asynchronously. So we do nothing until
         // we are waiting for the app to resume after the OS screen was dismissed
         else if (info.isWaitForAppResume()) {
-                info.showNextAppDialog();
+            info.showNextAppDialog();
         }
 
         // Some dialog has been scheduled while the app was in background (like Reminders})
@@ -106,9 +107,7 @@ public abstract class BaseActivity
         else if (reqsStorage.getDialogId() != null) {
             DebugSettings.NO_PROBLEMS = false;
             info.showRestoredOrNextDialog();
-        }
-
-        else if (appState.isComingFromBackground() && info.noDialogOnTop()) {
+        } else if (appState.isComingFromBackground() && info.noDialogOnTop()) {
             info.showNextAppDialog();
         }
     }
@@ -142,9 +141,15 @@ public abstract class BaseActivity
     }
 
     private void trackingInfoAndTryStart(EShowAskTracking eShowAskTracking) {
-        // We memorize if GoogleGpsDialog will show in a moment. The dialog will call
-        // LocActivator.tryStartStopLocTracker() asynchronously on receiving user decision
-        final boolean willStartTrackingAsynchronously = info.shouldShowGoogleGpsDialog();
+        final ProblemArr locatingProblems = appState.checkForLocatingNow();
+
+        // We memorize if any of the following dialogs will show in a moment:
+        // - GoogleGpsDialog
+        // - LocTrackerStart
+        // both call LocActivator.tryStartStopLocTracker() asynchronously on receiving user decision
+        final boolean willStartTrackingAsynchronously =
+                info.shouldShowGoogleGpsDialog()
+                        || info.willShowLocTrackerStart(eShowAskTracking, locatingProblems);
 
         // Info will check for itself whether it should show GoogleGpsDialog and will act accordingly
         info.askGpsAndProblemsFix(
@@ -154,8 +159,9 @@ public abstract class BaseActivity
                 true);
 
         // App is visible and GPS is on - we need to call tryStartStopLocTracker synchronously here
-        if (!willStartTrackingAsynchronously)
-            locActivator.tryStartStopLocTracker(appState.checkForLocatingNow());
+        if (!willStartTrackingAsynchronously) {
+            locActivator.tryStartStopLocTracker(locatingProblems);
+        }
     }
 
     private boolean isIntentAction(int actionId) {
