@@ -231,6 +231,10 @@ public class InstrTestBase_Functional extends InstrTestBase {
      * WHEN methods - actions
      */
     // =============================================================================================
+    protected void clickNotifAskTracking() {
+        uiWaitClick_Notification(R.string.problem_tracking_off_notif_title );
+    }
+
     protected void clickNotifAskGps() {
         uiWaitClick_Notification(R.string.problem_gps_off_notif_title);
     }
