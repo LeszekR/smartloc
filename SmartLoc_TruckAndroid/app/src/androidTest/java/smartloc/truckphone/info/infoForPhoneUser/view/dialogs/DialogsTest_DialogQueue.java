@@ -318,13 +318,13 @@ public class DialogsTest_DialogQueue extends InstrTestBaseEspresso {
     }
 
 //    @Ignore("So far no DialogFrag_Problems withSimple dropWaitingBrothers() ever returns false")
-//    @Test  // TODO 1: make test
+//    @Test  // TODO 2: make test
 //    public void with_notDropBrothersDialog_multipleScheduled__whenProblemsNotFixed__allShow() {
 //        throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
 //    }
 //
 //    @Ignore("So far no DialogFrag_Problems withSimple dropWaitingBrothers() ever returns false")
-//    @Test  // TODO 1: make test
+//    @Test  // TODO 2: make test
 //    public void with_doDropBrothersDialog_multipleScheduled__whenProblemsAllFixed__neverShowsAgain() {
 //        throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
 //    }

@@ -703,7 +703,7 @@ public class DialogsTest_AllDialogs extends InstrTestBaseUiAuto_AppLaunched {
         viewWithId(R.id.phone_number_edit_text).check(matches(withText(phoneNoPurged)));
     }
 
-    @Test  // FIXME 0: fix test on ver 24
+    @Test  // FIXME 2: fix test on ver 24
     public void askPhoneNo_Save() {
         String phoneNo, countryName, countryCode;
 

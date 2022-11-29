@@ -19,6 +19,7 @@ public class Receiver {
     private final PacketFromServerHandlerBox packetFromServerHandlerBox;
     private final Util util;
 
+    // TODO 0: presentation - finish, test Receiver and RawReceivers - comm must work over net
 
     @Inject
     public Receiver(

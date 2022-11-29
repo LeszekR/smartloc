@@ -8,7 +8,7 @@
 //        "Once you find a way of testing quit/kill the app without testCrash - finish the tests.")
 //public class TaskRunnerFunc_nReps_UiAuto_Test {
 //
-//    // TODO 2: UiAutomator TaskRunner tests - up till noww this seemed impossible to test since this
+//    // TODO 3: UiAutomator TaskRunner tests - up till noww this seemed impossible to test since this
 //    //  action kills the app - UIAutomator cannot cope withSimple this situation.
 //
 //    private final String TAG = getClass().getSimpleName() + "/" + this.hashCode();
@@ -41,14 +41,14 @@
 ////
 ////    // ON CREATE AND ON START RUN IMMEDIATELY EXPIRED TIME TASKS
 ////    // =============================================================================================
-////    @Test  // TODO 1: make test
+////    @Test  // TODO 2: make test
 ////    public void whenTaskRunnerCreated__tasksWithNoStoreTime_runImmediately() {
 //////        when created TaskRunner then all tasks withSimple no storeTime run
 //////        when created TaskRunner then all tasks withSimple storeTime run if time due
 ////        throw MException.get(EInstrTestException.UNIMPLEMENTED_UIAUTOMATOR_TEST, TAG);
 ////    }
 ////
-////    @Test  // TODO 1: make test
+////    @Test  // TODO 2: make test
 ////    public void whenTaskRunnerCreated__storeTimeTasks_dontRunUnlessDue() {
 ////        //  when stopped and started TaskRunner then only tasks withSimple timeNextRun expired run others dont
 ////        throw MException.get(EInstrTestException.UNIMPLEMENTED_UIAUTOMATOR_TEST, TAG);
@@ -57,22 +57,22 @@
 ////
 ////    // ALL TASK PARAMS ARE RESTORED AFTER APP KILL / START
 ////    // =============================================================================================
-////    @Test  // TODO 1: make test
+////    @Test  // TODO 2: make test
 ////    public void whenAppKilled_andRestarted__taskRestores_active_state() {
 ////        throw MException.get(EInstrTestException.UNIMPLEMENTED_UIAUTOMATOR_TEST, TAG);
 ////    }
 ////
-////    @Test  // TODO 1: make test
+////    @Test  // TODO 2: make test
 ////    public void whenAppKilled_andRestarted__taskRestores_nReps_state() {
 ////        throw MException.get(EInstrTestException.UNIMPLEMENTED_UIAUTOMATOR_TEST, TAG);
 ////    }
 ////
-////    @Test  // TODO 1: make test
+////    @Test  // TODO 2: make test
 ////    public void whenAppKilled_andRestarted__taskRestores_interval_state() {
 ////        throw MException.get(EInstrTestException.UNIMPLEMENTED_UIAUTOMATOR_TEST, TAG);
 ////    }
 ////
-////    @Test  // TODO 1: make test
+////    @Test  // TODO 2: make test
 ////    public void whenAppKilled_andRestarted__taskRestores_timeNextRun_state() {
 ////        throw MException.get(EInstrTestException.UNIMPLEMENTED_UIAUTOMATOR_TEST, TAG);
 ////    }

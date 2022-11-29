@@ -22,7 +22,7 @@ public class MainLoopEngine extends TaskRunnerEngine<Void> {
     private MainLoopEngine THIS;
 
 
-    // TODO 1: if makes sense - replace Timer with Handler as in InstrTestLocationManager
+    // TODO 2: if makes sense - replace Timer with Handler as in InstrTestLocationManager
 
     public MainLoopEngine(@NotNull Config config) {
         super(config);

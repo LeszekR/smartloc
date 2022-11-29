@@ -188,7 +188,7 @@ public class PacketToServerUtil {
         for (int i = 3; i < otherPacketVars.size(); i++)
             vars.add(otherPacketVars.get(i)); // payload
 
-        // TODO 1: make sure this line is correct - was absent in original code in PacketToServer_Handler...S
+        // TODO 2: make sure this line is correct - was absent in original code in PacketToServer_Handler...S
         //  from where the whole method has been moved here - test whether modified List of packets
         //  is saved in ShredPreferences
         sendStorage.getPacketsToSend().remove(otherPacket);

@@ -47,7 +47,7 @@ public class MainLoop extends TaskRunner<Void> {
     private LoopTask taskReminders;
 
 
-    // TODO 0: design and code
+    // TODO 1: design and code
     //  - separate from button ServerStatus (app can work and gather data in the absence of server conn)
     //  - new button AppStatus
     //  - GREEN if no problems, RED if app has problems, YELLOW if the only problem is GPS off
@@ -168,21 +168,13 @@ public class MainLoop extends TaskRunner<Void> {
                 null,
                 this::checkTracking);
 
-        // Will restore tracking ON when timeout for tracking off expired (the user cannot turn
-        // tracking off forever - they are forced to set time of tracking restoration; if they
-        // want to keep tracking off they must repeat setting the time; the app does not allow
-        // the time to be longer that max tracking-off time)
-        // TODO 2: make sure that whey turning tracking off the user cannot set tracking restore
+        // TODO 3: make sure that whey turning tracking off the user cannot set tracking restore
         //  time longer that we allow in Config
-//        addSingleRunTask(
-//                EMainTask.MAINLOOP_AUTOSTART_TRACKING,
-//                config.INTERVAL_AUTOSTART_TRACKING,
-//                null,
-//                null,
-//                this::tryAutoStartTracking,
-//                false);
-
-        // Will start tracking soon after problems that stopped it have been fixed
+        // 1. Will restore tracking ON when timeout for tracking off expired (the user cannot turn
+        //    tracking off forever - they are forced to set time of tracking restoration; if they
+        //    want to keep tracking off they must repeat setting the time; the app does not allow
+        //    the time to be longer that max tracking-off time)
+        // 2. Will start tracking soon after problems that stopped it have been fixed
         addPermanentTask(
                 EMainTask.MAINLOOP_TRY_START_STOP_TRACKING,
                 config.INTERVAL_TRY_START_TRACKING,
@@ -323,7 +315,7 @@ public class MainLoop extends TaskRunner<Void> {
      */
     // ...........................................................................
     protected void checkRequirements() {
-        // TODO 1: - tidy up the mess with requirements categories - what where should be checked
+        // TODO 2: - tidy up the mess with requirements categories - what where should be checked
         // TODO 9: if reqsProblems prevent the rest of tasks from running - stop running remaining tasks here
         allProblems = appState.checkAllRequirements();
     }
@@ -331,7 +323,7 @@ public class MainLoop extends TaskRunner<Void> {
     protected void slowDownCheckReqs() {
         // TODO 9: only check problems still not checked in checkRequirements
         // serverProblems = ...
-        // TODO 1: implement method or restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "slowDownCheckReqs", TAG);
+        // TODO 2: implement method or restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "slowDownCheckReqs", TAG);
     }
 
 
@@ -340,12 +332,12 @@ public class MainLoop extends TaskRunner<Void> {
      */
     // ...........................................................................
     protected void checkServer() {
-        // TODO 1: remove the method if redundant, checkForServer() is now done in checkRequirements()
+        // TODO 2: remove the method if redundant, checkForServer() is now done in checkRequirements()
 //        serverProblems = allProblems.serverProblems;
     }
 
     protected void authentication() {
-        // TODO 1: implement method or restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "authentication", TAG);
+        // TODO 0: presentation - implement method or restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "authentication", TAG);
     }
 
 
@@ -354,22 +346,13 @@ public class MainLoop extends TaskRunner<Void> {
      */
     // ...........................................................................
     protected void checkTracking() {
-        // TODO 1:
+        // TODO 2:
         //  - keep in storage last status of locating - available / not available
         //  - on change of status save it in storage and send EventReport.LOCATING_ON / OFF
         //  - very important! this EventReport now replaces PostionReport in cases when the
         //  request came while locating was unavailable (because then the PositionReport package
         //  got scrapped and no location info was sent back to the server).
     }
-
-//    protected void tryAutoStartTracking() {
-//        locActivator.tryAutoStartTracking(locatingProblems);
-//
-//        if (appState.isTrackingOn()) {
-//            if (locatingProblems != null)
-//                locatingProblems.remove(EProblem.TRACKING_OFF);
-//        }
-//    }
 
     protected void tryStartStopTracking() {
         if (appState.isTrackingOn())
@@ -444,25 +427,27 @@ public class MainLoop extends TaskRunner<Void> {
      */
     // ...........................................................................
     protected void trySendNow() {
+        // TODO 0: presentation - implement trySendNow()
         // TODO 9: if async send failed and packets are returned to Storage - immediately enable this LoopTask
         //  or it will NOT be repeated in spite of send failure (this nextRunSetter task should
         //  have 1 rep and while AsyncTask is waiting for http MainLoop may receive
         //  (ILoopTaskSuccessChecker) MainLoop.hasSuccess() = true, what will disableAutoActivation this task. Then
         //  when http response returns with failure the task may be already disabled.
-        // TODO 1: implement method or restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "trySendNow", TAG);
+        // TODO 2: implement method or restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "trySendNow", TAG);
     }
 
     protected void trySendRouteViaNetwork() {
+        // TODO 0: presentation - implement trySendRouteViaNetwork()
         // TODO 9: if async send failed and packets are returned to Storage - immediately enable this LoopTask
         //  or it will NOT be repeated in spite of send failure (this nextRunSetter task should
         //  have 1 rep and while AsyncTask is waiting for http MainLoop may receive
         //  (ILoopTaskSuccessChecker) MainLoop.hasSuccess() = true, what will disableAutoActivation this task. Then
         //  when http response returns with failure the task may be already disabled.
-        // TODO 1: implement method or restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "trySendRouteViaNetwork", TAG);
+        // TODO 2: implement method or restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "trySendRouteViaNetwork", TAG);
     }
 
     protected void checkOldPackets() {
-        // TODO 1: implement method or restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "checkOldPackets", TAG);
+        // TODO 2: implement method or restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "checkOldPackets", TAG);
     }
 
     protected void sendOldPacketsNow() {
@@ -472,7 +457,7 @@ public class MainLoop extends TaskRunner<Void> {
         //  (ILoopTaskSuccessChecker) MainLoop.hasSuccess() = true, what will disableAutoActivation this task. Then
         //  when http response returns with failure the task may be already disabled.
         // TODO 9: make sure once sent Sender will return hasSuccess=true regardless of any new packets added to send
-        // TODO 1: implement method or restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "sendOldPacketsNow", TAG);
+        // TODO 2: implement method or restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "sendOldPacketsNow", TAG);
     }
 
 
@@ -481,7 +466,7 @@ public class MainLoop extends TaskRunner<Void> {
      */
     // ...........................................................................
     protected void deleteOldMsgs() {
-        // TODO 1: implement method or restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "deleteOldMsgs", TAG);
+        // TODO 2: implement method or restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "deleteOldMsgs", TAG);
     }
 
 
@@ -491,8 +476,6 @@ public class MainLoop extends TaskRunner<Void> {
     // ...........................................................................
     protected void updateUi() {
         info.updateUiAll(allProblems);
-
-//        info.updateUiAllNoDialog(allProblems);
 
         // If
         // - remaindersDialog task is not scheduled in this run of runAllTasks()

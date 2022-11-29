@@ -138,7 +138,7 @@ public class SchedulerPositionedWaitingRoom implements ILoopTaskSuccessChecker {
 
         // location is null => Packets that are created to carry position to server are thrown away
         else if (UtilStatic.isPositionRequest(packet))
-            // TODO 1: if the office users state the need for info that currently location is unavailable
+            // TODO 2: if the office users state the need for info that currently location is unavailable
             //  then create method "private PacketToServer getLocationUnavailableMsgPacket()"
             //  and schedule such packet here - possibly with full list of problems preventing
             //  locating. This message will show in the office's browser UI. Use just ordinary

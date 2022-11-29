@@ -47,8 +47,8 @@ abstract class LocReceiverBase implements LocationListener {
     @Getter private long lastInterval = -1;
     @Nullable private Location lastLocation = null;
 
-    // TODO 2: probably get last location fusedLocationClient? read and decide: https://developer.android.com/training/location/retrieve-current
-    // TODO 2: probably use fusedLocationClient? read and decide:  https://developer.android.com/training/location/request-updates
+    // TODO 3: probably get last location fusedLocationClient? read and decide: https://developer.android.com/training/location/retrieve-current
+    // TODO 3: probably use fusedLocationClient? read and decide:  https://developer.android.com/training/location/request-updates
 
 
     // ABSTRACT

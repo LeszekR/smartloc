@@ -88,7 +88,7 @@ public class NotificationsTest extends InstrTestBase {
                 R.string.dialog_reminders_with_problems);
     }
 
-    @Test  // FIXME 0: fix test on ver 23
+    @Test  // FIXME 2: fix test on ver  23
     public void showNewMessage() {
         uiShowWaitClick_Notification(
                 () -> notifications.showNewMessage(),
@@ -96,7 +96,7 @@ public class NotificationsTest extends InstrTestBase {
                 R.string.activity_messages_title);
     }
 
-    @Test  // FIXME 0: fix test on ver 23
+    @Test  // FIXME 2: fix test on ver  23
     public void showNewOrder() {
         uiShowWaitClick_Notification(
                 () -> notifications.showNewOrder(),

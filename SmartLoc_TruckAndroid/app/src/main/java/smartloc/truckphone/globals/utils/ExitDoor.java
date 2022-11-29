@@ -48,13 +48,13 @@ public class ExitDoor {
         eventReport.sendEventPosition(EEventReport.APP_STOP, true);
 
         // Give EventReport a chance to get location and report app-kill.
-        // TODO 1: this is TEMP only! replace the handler with
+        // TODO 2: this is TEMP only! replace the handler with
         //  - MainLoop limitedRepsTask for releasing packets,
         //  - task with with 5 reps, 1s interval, successChecker waitingRoom - stops when packets
         //    are released
         //  - add dialog for the user that the app is closing - counting seconds possibly? to
         //    show it has not hanged
-        // TODO 1: test the task!
+        // TODO 2: test the task!
         final int interval = (int) (config.INTERVAL_TRACKING_FAST);
         Handler handler = new Handler(Looper.myLooper());
         Runnable runnable = new Runnable() {
@@ -73,7 +73,7 @@ public class ExitDoor {
     }
 
     public void exitNoLocationSave() {
-        // TODO 2: wait for Sender to try send and receive response from server - otherwise if
+        // TODO 3: wait for Sender to try send and receive response from server - otherwise if
         //  packets are not delivered then they will NOT return to packets-to-send in storage and
         //  will be lost
 

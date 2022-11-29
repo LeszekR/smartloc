@@ -55,7 +55,7 @@
 //    @Ignore("Restore or remove when app is fully implemented and MainLoop works")
 //    @Test
 //    public void phoneDialogShows() {
-//        // TODO 3: restore or remove the test once app full functionality is implemented
+//        // TODO 4: restore or remove the test once app full functionality is implemented
 //
 //        List<UiObject2> objectList;
 //

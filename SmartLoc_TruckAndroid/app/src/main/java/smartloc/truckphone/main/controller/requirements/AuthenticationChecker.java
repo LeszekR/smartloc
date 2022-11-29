@@ -25,7 +25,7 @@ public class AuthenticationChecker {
     private final SendStorage sendStorage;
     private final ReqsStorage reqsStorage;
 
-
+    // TODO 0: presentation - finish, test AuthenticationChecker
 
     // CONSTRUCTOR
     // ==============================================================================================
@@ -102,7 +102,7 @@ public class AuthenticationChecker {
             // TODO 9: why do we keep asking new firebaseId here? How can we detect our id is stale and
             //  only request new one then?
 
-            // TODO 1: show dialog with progress
+            // TODO 2: show dialog with progress
             //  - czy athentication checker wyświetla / nie wyświetla pasek postępu zależnie
             //  - wyświetlić tylko jesli użytkownik ręcznie uruchomił uzyskanie hasła
             //  - jeśli już ma firebase i hasło - to ma nie wyświetlić progressbaru

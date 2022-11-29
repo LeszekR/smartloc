@@ -64,7 +64,7 @@ public class AppStateInstrTest extends InstrTestBaseUiAuto_AppLaunched {
     }
 
 //    @Ignore("Ignore until can provide wi-fi networks available for the test")
-//    @Test  // TODO 1: make test if necessary
+//    @Test  // TODO 2: make test if necessary
 //    public void wifiOnTest() {
 //        // FIXME 9: WiFi test works, WiFi is On, but appState returns incorrect result here
 //        //  possibly because "No Wi-Fi networks available" - in such a case the result is correct
@@ -79,13 +79,13 @@ public class AppStateInstrTest extends InstrTestBaseUiAuto_AppLaunched {
 //    }
 //
 //    @Ignore("Only use withSimple breakpoint to manually set the phone")
-//    @Test  // TODO 1: make test if necessary
+//    @Test  // TODO 2: make test if necessary
 //    public void wifiOnButNotConnectedTest() {
 //        assertFalse(appStateSpy.hasWifiSignal());
 //    }
 //
 //    @Ignore("Only use withSimple breakpoint to manually set the phone")
-//    @Test  // TODO 1: make test if necessary
+//    @Test  // TODO 2: make test if necessary
 //    public void wifiOnAndConnectedToNetworkTest() {
 //        assertTrue(appStateSpy.hasWifiSignal());
 //    }

@@ -110,7 +110,7 @@ public class Dialogs {
     private Integer messageFixProblemsId;
     private Integer messageAllFixedId;
 
-    // TODO 1: Wątki
+    // TODO 2: Wątki
     //        -	główny (dialogi)
     //        -	serwis
     //        -	TimerTask
@@ -512,7 +512,7 @@ public class Dialogs {
         int messageFixProblemsId = reqsStorage.readAskTrackingMsgId_FixProblems();
         @Nullable Integer messageAllFixedId = reqsStorage.readAskTrackingMsgId_AllFixed();
 
-        // TODO 2: analyze if cancelButton is needed - use or remove the code in next line
+        // TODO 3: analyze if cancelButton is needed - use or remove the code in next line
         boolean withCancelButton = reqsStorage.isAskTrackingCancelButton();
 
         if (messageFixProblemsId == 0 || (messageAllFixedId != null && messageAllFixedId == 0))
@@ -554,7 +554,7 @@ public class Dialogs {
         scheduleAskEnableSending(true);
     }
 
-    // TODO 1: TEST add test of showing dialog scheduleAskEnableSending
+    // TODO 2: TEST add test of showing dialog scheduleAskEnableSending
     private void scheduleAskEnableSending(boolean showFirst) {
         scheduleProblemMultiFix(
                 showFirst,

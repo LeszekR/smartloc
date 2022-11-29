@@ -24,7 +24,7 @@ public class LocReceiver extends TaskRunnerEngine<Location> {
     private final LocReceiverNet locReceiverNet;
     private final UtilsTime utilsTime;
 
-    // TODO 2: possibly use more providers  https://learntutorials.net/pl/android/topic/1837/lokalizacja
+    // TODO 3: possibly use more providers  https://learntutorials.net/pl/android/topic/1837/lokalizacja
 
     public LocReceiver(
             @NonNull Config config,

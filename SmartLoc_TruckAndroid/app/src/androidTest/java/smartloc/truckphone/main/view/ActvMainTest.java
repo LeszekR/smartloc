@@ -4,22 +4,22 @@ import smartloc.truckphone.toolsForInstrTests.instrTestImplementations.instrTest
 
 public class ActvMainTest extends InstrTestBase {
 
-//    @Test  // TODO 1: make test
+//    @Test  // TODO 2: make test
 //    public void updateUiTrackingCheck() {
 //        throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
 //    }
 //
-//    @Test  // TODO 1: make test
+//    @Test  // TODO 2: make test
 //    public void updateButtonMessages() {
 //        throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
 //    }
 //
-//    @Test  // TODO 1: make test
+//    @Test  // TODO 2: make test
 //    public void updateButtonOrdersAll() {
 //        throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
 //    }
 //
-//    @Test  // TODO 1: make test
+//    @Test  // TODO 2: make test
 //    public void updateButton_Server() {
 //        throw MException.get(EInstrTestException.UNIMPLEMENTED_TEST, TAG);
 //    }

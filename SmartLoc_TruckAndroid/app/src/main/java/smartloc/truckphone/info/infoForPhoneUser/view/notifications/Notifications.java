@@ -44,23 +44,23 @@ public class Notifications {
     public static final String CHANNEL_ID_ORDER = "smartloc.order";
     public static final String CHANNEL_ID_TRACKING = "smartloc.tracking";
 
-    // TODO 2:
+    // TODO 3:
     //  - CONSIDER:
     //        - separate notifications for single-fix problems (as in Dialogs) - ?
     //        - cancel such notification and replace with remindersDialog-notivication when others join and remindersDialog should be called - ?
     //  - learn how to open Settings of the app (not general settings)
 
-    // TODO 3: set proper SmartLoc notification icon
+    // TODO 4: set proper SmartLoc notification icon
 
-    // TODO 3: implement time-sensitive new-msg and new-order notifications
+    // TODO 4: implement time-sensitive new-msg and new-order notifications
     //  https://developer.android.com/training/notify-user/time-sensitive
 
-    // TODO 4:
+    // TODO 5:
     //  https://material.io/design/platform-guidance/android-notifications.html#settings
     //  - use sound for new message and new order notifications
     //  - use predefined categories
 
-    // TODO 4: - from ver 7 group message notifications and order notifications
+    // TODO 5: - from ver 7 group message notifications and order notifications
     //  https://developer.android.com/training/notify-user/group
 
 

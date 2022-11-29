@@ -629,14 +629,14 @@ public class InstrTestBase {
         // hence we cannot call them here
 //        Runnable closeDialog = () -> {
 //            if (isSdkVersionExactly(23)) {
-//                // TODO 0: before test programmatically turn agree on improving location accuracy
+//                // TODO 1: before test programmatically turn agree on improving location accuracy
 //                final BySelector byText_LocationAccuracy = uiByTextContains("Improve location accuracy");
 //                if (deviceWaitForVisible(byText_LocationAccuracy)) {
 //                    uiWaitFindBy(uiByText("AGREE")).click();
 //                    uiWaitAssertGone(byText_LocationAccuracy);
 //                }
 //            } else if (isSdkVersionExactly(25)) {
-//                // TODO 0: before test programmatically turn on WiFi scanning
+//                // TODO 1: before test programmatically turn on WiFi scanning
 //                final BySelector byText_TurningOn = uiByTextContains("By turning on");
 //                if (deviceWaitForVisible(byText_TurningOn)) {
 //                    uiWaitFindBy(uiByText("CANCEL")).click();

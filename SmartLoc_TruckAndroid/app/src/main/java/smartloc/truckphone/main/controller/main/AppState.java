@@ -464,7 +464,7 @@ public class AppState {
         return visibilityChecker.isActivityVisible(ActvMessages.class);
     }
 
-    // TODO 1: remove after refactoring ActvQuickMessages to ViewModel
+    // TODO 2: remove after refactoring ActvQuickMessages to ViewModel
     public boolean isQuickMsgsVisible() {
         return visibilityChecker.isActivityVisible(ActvMessagesQuick.class);
     }

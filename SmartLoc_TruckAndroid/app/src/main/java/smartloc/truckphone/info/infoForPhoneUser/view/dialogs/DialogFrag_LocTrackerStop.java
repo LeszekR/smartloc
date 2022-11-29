@@ -10,7 +10,7 @@ import static smartloc.truckphone.info.infoForPhoneUser.view.dialogs.DialogParam
 
 public class DialogFrag_LocTrackerStop extends DialogFragBaseLocTracker {
 
-    // TODO 1: remove button "start now" from dialog "tracking stop" - now it shows just like in "tracking start"
+    // TODO 2: remove button "start now" from dialog "tracking stop" - now it shows just like in "tracking start"
 
     public DialogFrag_LocTrackerStop() {
         super();

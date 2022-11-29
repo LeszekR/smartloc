@@ -39,8 +39,8 @@ public class ServerCommandExecutor {
 
     // SERVER REQUESTS
     // ==============================================================================================
-    // TODO 0: test showing the dialog
-    // TODO 1: TEST
+    // TODO 1: test showing the dialog
+    // TODO 2: TEST
     //  Test receiving comm from server only to the point of calling Messages, Orders,
     //  ServerCommandExecutor, etc. Test all ways of receiving comm.
     //  In separate tests test all of those classes for doing what they should once received comm

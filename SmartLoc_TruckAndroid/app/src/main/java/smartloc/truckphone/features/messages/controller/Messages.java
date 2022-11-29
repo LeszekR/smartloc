@@ -37,6 +37,7 @@ public class Messages {
     private final UtilsTime utilsTime;
     private final VisibilityChecker visibilityChecker;
 
+    // TODO 0: presentation - finish, test Messages
 
     // CONSTRUCTOR
     // ==============================================================================================

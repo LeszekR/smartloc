@@ -108,7 +108,7 @@
 //    //==============================================================================================
 //    @Test
 //    public void shouldShowRodoMustBeGrantedDialog() {
-//        // TODO 3: restore or remove the test once app full functionality is implemented
+//        // TODO 4: restore or remove the test once app full functionality is implemented
 //        List<UiObject2> objectList;
 //
 //        // Check if RODO DIALOG is displayed
@@ -120,7 +120,7 @@
 //
 //    @Test
 //    public void shouldInstantiateOnlyOneRodoMustBeDialog() {
-//        // TODO 3: restore or remove the test once app full functionality is implemented
+//        // TODO 4: restore or remove the test once app full functionality is implemented
 //
 //        List<UiObject2> objectList;
 //

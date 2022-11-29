@@ -165,7 +165,7 @@ public class SchedulerPositioned {
         scheduleWithPosition(packet, updateUi);
     }
 
-    // TODO 1: check and probably replace packetToServerHandler_Message with
+    // TODO 2: check and probably replace packetToServerHandler_Message with
     //  packetToServerHandler_MessageWithImage, and remove packetToServerHandler_MessageWithImage
     //  as redundant - or make Bitmap photo @NotNull and keep both
 

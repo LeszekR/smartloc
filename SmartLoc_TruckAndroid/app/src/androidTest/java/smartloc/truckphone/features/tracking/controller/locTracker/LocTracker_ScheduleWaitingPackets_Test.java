@@ -44,8 +44,8 @@ import static smartloc.truckphone.toolsForInstrTests.instrTestUtils.InstrTestUti
 
 public class LocTracker_ScheduleWaitingPackets_Test extends InstrTestBase_LocTracker {
 
-    // TODO 0: PRIORITY learn about threading, locationRequest withSimple PendingIntent (for release_packets_wating)
-    //  now we get warnign in logs: "Accessibility content change on non-UI thread. Future Android versions will throw an exception."
+    // TODO 1: PRIORITY learn about threading, locationRequest withSimple PendingIntent (for release_packets_wating)
+    //  now we get warning in logs: "Accessibility content change on non-UI thread. Future Android versions will throw an exception."
     //  https://stackoverflow.com/questions/11123621/running-code-in-main-thread-from-another-thread
     //  https://developer.android.com/guide/components/services.html#Notifications
     //  https://developer.android.com/reference/java/util/concurrent/Executor

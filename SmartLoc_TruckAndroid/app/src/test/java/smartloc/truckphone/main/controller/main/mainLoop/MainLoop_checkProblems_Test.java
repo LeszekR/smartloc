@@ -8,7 +8,7 @@ import org.junit.runners.MethodSorters;
 @FixMethodOrder(MethodSorters.NAME_ASCENDING)
 public class MainLoop_checkProblems_Test {
 
-    // TODO 1: make tests
+    // TODO 2: make tests
 
     private final String TAG = getClass().getSimpleName() + "/" + this.hashCode();
 
@@ -22,24 +22,24 @@ public class MainLoop_checkProblems_Test {
 
 
 //    /** CHECK PROBLEMS */
-//    @Test  // TODO 1: make test
+//    @Test  // TODO 2: make test
 //    public void checkProblems_forLocTracker__whenProblemsExist__returnsTheProblems() {
 //        // check each problem from LocTracker checklist
 //        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
 //    }
 //
-//    @Test  // TODO 1: make test
+//    @Test  // TODO 2: make test
 //    public void checkProblems_forLocTracker__whenNoProblems__returnsEmptyList() {
 //        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
 //    }
 //
-//    @Test  // TODO 1: make test
+//    @Test  // TODO 2: make test
 //    public void checkProblems_forMainLoop__whenProblemsExist__returnsTheProblems() {
 //        // check each problem from MainLoop checklist
 //        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
 //    }
 //
-//    @Test  // TODO 1: make test
+//    @Test  // TODO 2: make test
 //    public void checkProblems_forMainLoop__whenNoProblems__returnsEmptyList() {
 //        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
 //    }

@@ -46,6 +46,7 @@ public class Sender implements ILoopTaskSuccessChecker {
 
     private int msUntilTrySend;
 
+    // TODO 0: presentation - finish, test Sender
 
     @Inject
     public Sender(
@@ -101,7 +102,7 @@ public class Sender implements ILoopTaskSuccessChecker {
 
         // TODO 9: move sending Packets with Positions to other thread ?
 
-        // TODO 1:
+        // TODO 2:
         //  1. Sender - nie usuwać ze Storage wysłanych packets, tylko oflagować do czasu
         //     potwierdzenia, że poszły - dopóki sa oflagowane wyłączyć z kolejnych transmisji; jeśli
         //     sukces - usunąć, jesli nie udało się - usunąć flagę (na wypadek np zamknięcia aplikacji

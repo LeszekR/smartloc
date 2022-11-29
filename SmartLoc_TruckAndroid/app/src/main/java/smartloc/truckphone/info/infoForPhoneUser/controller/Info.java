@@ -48,7 +48,7 @@ public class Info {
 
     private boolean calledFromReminders;
 
-    // TODO 0: BEFORE GOING TO TODOs 1 - FIX ALL TESTS, CHECK APP WORKS NO ERRORS
+    // TODO 0: presentation - BEFORE GOING TO TODOs 1 - FIX ALL TESTS, CHECK APP WORKS NO ERRORS
 
     public Info(
             @NotNull AppState appState,
@@ -85,32 +85,32 @@ public class Info {
     // MESSAGES */
     // =====================================================================================================================
     public void showNewMsg() {
-        // TODO 3: add support for badges ICONS.addLaunchNewMsgsNo;
+        // TODO 4: add support for badges ICONS.addLaunchNewMsgsNo;
 
         // TODO 9: - consider turning off NOTIFICATIONS playing sound on every showNotification
         //      if it irks the driver - play them remove if appState.isAppVisible() here;
 
         if (!appState.isAppVisible())
-            // TODO 2: TEST when app NOT visible then new msg
+            // TODO 3: TEST when app NOT visible then new msg
             //  + shows new-msg-notification
             //  + plays sound
             // notification will play sound
             notifications.showNewMessage();
 
         else {
-            // TODO 2: TEST with app VISIBLE new msg
+            // TODO 3: TEST with app VISIBLE new msg
             //  + does not show notification
             //  + plays sound
             sound.playSound();
 
-            // TODO 4: TEST when app VISIBLE and ActvMain VISIBLE then new msg
+            // TODO 5: TEST when app VISIBLE and ActvMain VISIBLE then new msg
             //  + changes Messages-button to yellow
             //  + changes Messages-button text to text with "NEW MESSAGE"
             updateButtonMessages();
 
             if (appState.isMsgsVisible()) {
-                // TODO 1: implement update ActvMessages with new message
-                // TODO 1: TEST when app VISIBLE + ActvMessgaes VISIBLE then new message
+                // TODO 2: implement update ActvMessages with new message
+                // TODO 2: TEST when app VISIBLE + ActvMessgaes VISIBLE then new message
                 //  + appears in ActvMessages
 //                ((ActvMessages) appState.getCurrActivity()).showMessage...();
             }
@@ -118,16 +118,16 @@ public class Info {
     }
 
     public void hideNewMsg() {
-        // TODO 2: when new-message-notification SHOWN + new-msg notification SHOWING then READING new msg
+        // TODO 3: when new-message-notification SHOWN + new-msg notification SHOWING then READING new msg
         //  + cancels new-msg notification
         notifications.cancelNewMessage();
 
-        // TODO 2: TEST when app VISIBLE + ActvMain VISIBLE then SHOWING new msg
+        // TODO 3: TEST when app VISIBLE + ActvMain VISIBLE then SHOWING new msg
         //  + changes Messages-button to green
         //  + changes Messages-button text to one WITHOUT "NEW MESSAGE"
         updateButtonMessages();
 
-        // TODO 3: add support for badges ICONS.addLaunchNewMsgsNo;
+        // TODO 4: add support for badges ICONS.addLaunchNewMsgsNo;
         // ICONS.decrLaunchNewMsgsNo;
     }
 
@@ -135,29 +135,29 @@ public class Info {
     // ORDERS */
     // =====================================================================================================================
     public void showNewOrder() {
-        // TODO 3: add support for badges ICONS.addLaunchNewMsgsNo;
+        // TODO 4: add support for badges ICONS.addLaunchNewMsgsNo;
 
         if (!appState.isAppVisible())
-            // TODO 2: TEST when app NOT visible then new order
+            // TODO 3: TEST when app NOT visible then new order
             //  + shows new-order-notification
             //  + plays sound
             // notification will play sound
             notifications.showNewOrder();
 
         else {
-            // TODO 2: TEST with app VISIBLE new order
+            // TODO 3: TEST with app VISIBLE new order
             //  + does not show notification
             //  + plays sound
             sound.playSound();
 
-            // TODO 2: TEST when app VISIBLE and ActvMain VISIBLE then new order
+            // TODO 3: TEST when app VISIBLE and ActvMain VISIBLE then new order
             //  + changes orders-all-button to yellow
             //  + changes orders-all-button text to text with "NEW ORDER"
             updateButtonOrdersAll();
 
             if (appState.isAllOrdersVisible()) {
-                // TODO 1: implement update ActvOrdersAll with new order
-                // TODO 1: TEST when app VISIBLE + ActvOrdersAll VISIBLE then new order
+                // TODO 2: implement update ActvOrdersAll with new order
+                // TODO 2: TEST when app VISIBLE + ActvOrdersAll VISIBLE then new order
                 //  + appears in ActvOrdersAll
 //                ((ActvMessages) appState.getCurrActivity()).showMessage...();
             }
@@ -165,16 +165,16 @@ public class Info {
     }
 
     public void hideNewOrder() {
-        // TODO 2: when new-order notification SHOWING then OPENING new the order
+        // TODO 3: when new-order notification SHOWING then OPENING new the order
         //  + cancels new-order notification
         notifications.cancelNewOrder();
 
-        // TODO 2: TEST when app VISIBLE + ActvMain VISIBLE then OPENING new order
+        // TODO 3: TEST when app VISIBLE + ActvMain VISIBLE then OPENING new order
         //  + changes orders-all-button to green
         //  + changes orders-all-button text to one WITHOUT "NEW ORDER"
         updateButtonOrdersAll();
 
-        // TODO 3: add support for badges ICONS.addLaunchNewMsgsNo;
+        // TODO 4: add support for badges ICONS.addLaunchNewMsgsNo;
         // ICONS.decrLaunchNewMsgsNo;
     }
 
@@ -191,7 +191,7 @@ public class Info {
     // =====================================================================================================================
     public void showServerStatus(@Nullable ProblemArr problems) {
 
-        // TODO 1: TEST when app is visible
+        // TODO 2: TEST when app is visible
         //  - server-button is updated
         //  - server-status dialog is shown
         buttonServerUpdate(problems);
@@ -205,7 +205,7 @@ public class Info {
             dialogs.infoServerStatus();
         }
 
-        // TODO 2: TEST when notif askNetwork showing + now net available then notif gets cancelled
+        // TODO 3: TEST when notif askNetwork showing + now net available then notif gets cancelled
         if (appState.isNetAvailable())
             clearAskEnableNetwork();
 
@@ -216,7 +216,7 @@ public class Info {
         // (In case the notification persists while all problems were solved - tapping it will show
         // dialog "All problems are fixed now")
 
-        // TODO 2: TEST when problems not null then
+        // TODO 3: TEST when problems not null then
         //  + Reminders.showRemindersDialog is called
         //  + notification askReminders is shown
         // CASE 2: problems != null
@@ -238,7 +238,7 @@ public class Info {
 
     // GOOGLE */
     // =====================================================================================================================
-    // TODO 2: TEST all cases of askGoogle()
+    // TODO 3: TEST all cases of askGoogle()
     public void askGoogle() {
         if (appState.isAppVisible())
             if (!appState.isGoogleInstalled())
@@ -249,7 +249,7 @@ public class Info {
             notifications.showAskReminders();
     }
 
-    // TODO 2: TEST clearAskGoogle()
+    // TODO 3: TEST clearAskGoogle()
     public void clearAskGoogle() {
         checkCancelRemindersNotif();
     }
@@ -261,7 +261,7 @@ public class Info {
         }
     }
 
-    // TODO 2: TEST consider testing all methods below, create necessary tests - for those
+    // TODO 3: TEST consider testing all methods below, create necessary tests - for those
     //  whose actions are not tested as part of functional tests
 
     // RODO */
@@ -299,12 +299,11 @@ public class Info {
     //  - tracking is off while does not have to be on - do NOT ask the user for tracking and solving
     //  (follow "track_status" sheet in SmartLoc_project_01.xls)
 
-    // TODO 2: probably introduce "synchronized" to many methods - analyze it
+    // TODO 3: probably introduce "synchronized" to many methods - analyze it
 
-    // TODO 0: instr test all scenarios of showing GPS-on and askTracking dialogs +
-    //  update-tracking-status in UI - test by calling from top: MainLoop, Messages, Orders,
-    //  LocActivator, HttpReceiver - etc
-    // TODO 0: test - or check/refactor existing test: trackingAskUpdateStatus()
+    // TODO 1: SKIP IF DONE - instr test all scenarios of showing GPS-on and askTracking dialogs +
+    //  update-tracking-status in UI - called from: MainLoop, Messages, Orders, LocActivator,
+    //  HttpReceiver - etc
 
     private enum EAskFixLocating {
         DONT_ASK_LOCATING_FIX,
@@ -512,7 +511,7 @@ public class Info {
         actvMainViewModel.updateButtonTracking(new DataButtonWithText(textId, colorId));
     }
 
-    // TODO 1: TEST
+    // TODO 2: TEST
     //  - server status showing bad + server now is ok => updates server button to green + shows dialog server ok
     //  - server status showing ok + server now is ok => shows dialog server ok
     //  - server status showing bad + server now is ok => updates server button to red + shows dialog server bad
@@ -541,7 +540,7 @@ public class Info {
         actvMainViewModel.updateButtonServer(new DataButtonWithIcon(iconId, colorId));
     }
 
-    // TODO 1: TEST updateButtonMessages()
+    // TODO 2: TEST updateButtonMessages()
     public void updateButtonMessages() {
         if (actvMainViewModel == null)
             return;
@@ -558,7 +557,7 @@ public class Info {
         actvMainViewModel.updateButtonMessages(new DataButtonWithText(textId, colorId));
     }
 
-    // TODO 1: TEST updateButtonOrdersAll()
+    // TODO 2: TEST updateButtonOrdersAll()
     public void updateButtonOrdersAll() {
         if (actvMainViewModel == null)
             return;
@@ -615,7 +614,7 @@ public class Info {
         checkCancelRemindersNotif();
     }
 
-    // TODO 1: remove after full implementation if proves it redundant - for now only necessary for
+    // TODO 2: remove after full implementation if proves it redundant - for now only necessary for
     //  Permissions.checkAskPermission() which only is used while trying to add photo from gallery
     //  to message - but this is already solved with Dialogs.dlgAskEnableGallery()
     //  Is infAskPermission necessary at all? If so - add case in ProblemFixer for each single

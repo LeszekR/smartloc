@@ -32,7 +32,7 @@ import static smartloc.truckphone.info.infoForPhoneUser.view.dialogs.DialogFrag_
  *     <li>supply information for {@link MainLoop} whether the dialog has been shown at the last attempt
  *     (the app was visible, the dialog appeared)</li>
  *     <li>etc.</li>
- *     // TODO 3: finish javadoc here
+ *     // TODO 4: finish javadoc here
  *     <li></li>
  * </ul>
  */
