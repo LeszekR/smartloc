@@ -4,7 +4,7 @@ import org.junit.Test;
 
 import static org.mockito.Mockito.reset;
 
-public class TrackActivate_NotifAskTracking_Test extends TrackActivateTestBase {
+public class TrackActivate_NotifAskTracking_AppNotVisible_Test extends TrackActivateTestBase {
 
 
     /**
@@ -16,7 +16,7 @@ public class TrackActivate_NotifAskTracking_Test extends TrackActivateTestBase {
 
         with(
                 WithState.builder()
-                        .appVisible(true)
+                        .appVisible(false)
                         .gpsOn(true)
                         .trackingOn(true)
                         .locAvailableOtherwise(true)
@@ -109,7 +109,7 @@ public class TrackActivate_NotifAskTracking_Test extends TrackActivateTestBase {
 
         with(
                 WithState.builder()
-                        .appVisible(true)
+                        .appVisible(false)
                         .gpsOn(true)
                         .trackingOn(true)
                         .locAvailableOtherwise(false)
@@ -208,7 +208,7 @@ public class TrackActivate_NotifAskTracking_Test extends TrackActivateTestBase {
 
         with(
                 WithState.builder()
-                        .appVisible(true)
+                        .appVisible(false)
                         .gpsOn(true)
                         .trackingOn(false)
                         .locAvailableOtherwise(true)
@@ -300,7 +300,7 @@ public class TrackActivate_NotifAskTracking_Test extends TrackActivateTestBase {
 
         with(
                 WithState.builder()
-                        .appVisible(true)
+                        .appVisible(false)
                         .gpsOn(true)
                         .trackingOn(false)
                         .locAvailableOtherwise(true)
@@ -392,7 +392,7 @@ public class TrackActivate_NotifAskTracking_Test extends TrackActivateTestBase {
 
         with(
                 WithState.builder()
-                        .appVisible(true)
+                        .appVisible(false)
                         .gpsOn(true)
                         .trackingOn(false)
                         .locAvailableOtherwise(true)
@@ -484,7 +484,7 @@ public class TrackActivate_NotifAskTracking_Test extends TrackActivateTestBase {
 
         with(
                 WithState.builder()
-                        .appVisible(true)
+                        .appVisible(false)
                         .gpsOn(true)
                         .trackingOn(false)
                         .locAvailableOtherwise(false)
@@ -576,7 +576,7 @@ public class TrackActivate_NotifAskTracking_Test extends TrackActivateTestBase {
 
         with(
                 WithState.builder()
-                        .appVisible(true)
+                        .appVisible(false)
                         .gpsOn(true)
                         .trackingOn(false)
                         .locAvailableOtherwise(false)
@@ -669,7 +669,7 @@ public class TrackActivate_NotifAskTracking_Test extends TrackActivateTestBase {
 
         with(
                 WithState.builder()
-                        .appVisible(true)
+                        .appVisible(false)
                         .gpsOn(true)
                         .trackingOn(false)
                         .locAvailableOtherwise(false)
@@ -770,7 +770,7 @@ public class TrackActivate_NotifAskTracking_Test extends TrackActivateTestBase {
 
         with(
                 WithState.builder()
-                        .appVisible(true)
+                        .appVisible(false)
                         .gpsOn(false)
                         .trackingOn(true)
                         .locAvailableOtherwise(true)
@@ -866,7 +866,7 @@ public class TrackActivate_NotifAskTracking_Test extends TrackActivateTestBase {
 
         with(
                 WithState.builder()
-                        .appVisible(true)
+                        .appVisible(false)
                         .gpsOn(false)
                         .trackingOn(true)
                         .locAvailableOtherwise(true)
@@ -961,7 +961,7 @@ public class TrackActivate_NotifAskTracking_Test extends TrackActivateTestBase {
 
         with(
                 WithState.builder()
-                        .appVisible(true)
+                        .appVisible(false)
                         .gpsOn(false)
                         .trackingOn(true)
                         .locAvailableOtherwise(false)
@@ -1057,7 +1057,7 @@ public class TrackActivate_NotifAskTracking_Test extends TrackActivateTestBase {
 
         with(
                 WithState.builder()
-                        .appVisible(true)
+                        .appVisible(false)
                         .gpsOn(false)
                         .trackingOn(true)
                         .locAvailableOtherwise(false)
@@ -1158,7 +1158,7 @@ public class TrackActivate_NotifAskTracking_Test extends TrackActivateTestBase {
 
         with(
                 WithState.builder()
-                        .appVisible(true)
+                        .appVisible(false)
                         .gpsOn(false)
                         .trackingOn(false)
                         .locAvailableOtherwise(true)
@@ -1253,7 +1253,7 @@ public class TrackActivate_NotifAskTracking_Test extends TrackActivateTestBase {
 
         with(
                 WithState.builder()
-                        .appVisible(true)
+                        .appVisible(false)
                         .gpsOn(false)
                         .trackingOn(false)
                         .locAvailableOtherwise(true)
@@ -1351,7 +1351,7 @@ public class TrackActivate_NotifAskTracking_Test extends TrackActivateTestBase {
 
         with(
                 WithState.builder()
-                        .appVisible(true)
+                        .appVisible(false)
                         .gpsOn(false)
                         .trackingOn(false)
                         .locAvailableOtherwise(true)
@@ -1445,7 +1445,7 @@ public class TrackActivate_NotifAskTracking_Test extends TrackActivateTestBase {
 
         with(
                 WithState.builder()
-                        .appVisible(true)
+                        .appVisible(false)
                         .gpsOn(false)
                         .trackingOn(false)
                         .locAvailableOtherwise(true)
@@ -1543,7 +1543,7 @@ public class TrackActivate_NotifAskTracking_Test extends TrackActivateTestBase {
 
         with(
                 WithState.builder()
-                        .appVisible(true)
+                        .appVisible(false)
                         .gpsOn(false)
                         .trackingOn(false)
                         .locAvailableOtherwise(false)
@@ -1638,7 +1638,7 @@ public class TrackActivate_NotifAskTracking_Test extends TrackActivateTestBase {
 
         with(
                 WithState.builder()
-                        .appVisible(true)
+                        .appVisible(false)
                         .gpsOn(false)
                         .trackingOn(false)
                         .locAvailableOtherwise(false)
@@ -1736,7 +1736,7 @@ public class TrackActivate_NotifAskTracking_Test extends TrackActivateTestBase {
 
         with(
                 WithState.builder()
-                        .appVisible(true)
+                        .appVisible(false)
                         .gpsOn(false)
                         .trackingOn(false)
                         .locAvailableOtherwise(false)
@@ -1831,7 +1831,7 @@ public class TrackActivate_NotifAskTracking_Test extends TrackActivateTestBase {
 
         with(
                 WithState.builder()
-                        .appVisible(true)
+                        .appVisible(false)
                         .gpsOn(false)
                         .trackingOn(false)
                         .locAvailableOtherwise(false)

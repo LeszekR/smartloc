@@ -338,7 +338,7 @@ public class Info {
                                      boolean shouldUpdateUi) {
 
         // googleGpsOnDialog.googleAskGpsOn() will async call askFixTrackingLocating()
-        if (showFirstGoogleGps && shouldShowGoogleGpsDialog())
+        if ((showFirstGoogleGps || appState.isTrackingOn()) && shouldShowGoogleGpsDialog())
             askGoogleGps(
                     messageFixProblemsId,
                     messageAllFixedId,
