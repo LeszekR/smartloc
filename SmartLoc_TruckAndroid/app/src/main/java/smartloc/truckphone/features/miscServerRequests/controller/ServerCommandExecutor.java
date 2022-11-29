@@ -56,7 +56,7 @@ public class ServerCommandExecutor {
                     R.string.dialog_enable_tracking_from_notification_or_server_command,
                     R.string.dialog_enable_tracking_now_fixed,
                     DIALOG_IF_HAS_PROBLEMS,
-                    true);
+                    true, true);
     }
 
     public void speedUpTracking(@NotNull String fastTrackingSeconds) {
@@ -70,6 +70,6 @@ public class ServerCommandExecutor {
                     R.string.dialog_enable_tracking_from_notification_or_server_command,
                     R.string.dialog_enable_tracking_now_fixed,
                     DIALOG_IF_HAS_PROBLEMS,
-                    true);
+                    true, true);
     }
 }

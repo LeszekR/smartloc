@@ -125,14 +125,14 @@ public abstract class BaseActivity
 
         else if (isIntentAction(R.id.action_turn_on_gps))
             // We ignore TRACKING_OFF here since it gets its own notification.
-            trackingInfoAndTryStart(DIALOG_IF_HAS_PROBLEMS_EXCEPT_TRACKING_OFF);
+            trackingInfoAndTryStart(DIALOG_IF_HAS_PROBLEMS_EXCEPT_TRACKING_OFF, true);
 
         else if (isIntentAction(R.id.action_switch_to_gps))
             // See comment to preceding if-case
-            trackingInfoAndTryStart(DIALOG_IF_HAS_PROBLEMS_EXCEPT_TRACKING_OFF);
+            trackingInfoAndTryStart(DIALOG_IF_HAS_PROBLEMS_EXCEPT_TRACKING_OFF, true);
 
         else if (isIntentAction(R.id.action_turn_on_tracking))
-            trackingInfoAndTryStart(DIALOG_IF_HAS_PROBLEMS);
+            trackingInfoAndTryStart(DIALOG_IF_HAS_PROBLEMS, false);
 
         else if (isIntentAction(R.id.action_turn_on_network))
             info.openPhoneSettingsToFix(EPhoneSettings.MOBILE_DATA);
@@ -140,7 +140,7 @@ public abstract class BaseActivity
         intent = null;
     }
 
-    private void trackingInfoAndTryStart(EShowAskTracking eShowAskTracking) {
+    private void trackingInfoAndTryStart(EShowAskTracking eShowAskTracking, boolean showFirstGoogleGps) {
         final ProblemArr locatingProblems = appState.checkForLocatingNow();
 
         // We memorize if any of the following dialogs will show in a moment:
@@ -156,7 +156,9 @@ public abstract class BaseActivity
                 R.string.dialog_enable_tracking_from_notification_or_server_command,
                 R.string.dialog_enable_tracking_now_fixed,
                 eShowAskTracking,
-                true);
+                showFirstGoogleGps,
+                true
+        );
 
         // App is visible and GPS is on - we need to call tryStartStopLocTracker synchronously here
         if (!willStartTrackingAsynchronously) {

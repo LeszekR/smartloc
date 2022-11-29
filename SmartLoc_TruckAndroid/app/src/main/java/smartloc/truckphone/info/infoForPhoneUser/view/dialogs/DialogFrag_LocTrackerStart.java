@@ -63,7 +63,7 @@ public class DialogFrag_LocTrackerStart extends DialogFragBaseLocTracker {
                 R.string.dialog_enable_tracking_startNow_butHasOtherProblems,
                 R.string.dialog_enable_tracking_now_fixed,
                 DIALOG_IF_HAS_PROBLEMS,
-                false);
+                true, false);
     }
 
     private void butStartLaterOnClick() {

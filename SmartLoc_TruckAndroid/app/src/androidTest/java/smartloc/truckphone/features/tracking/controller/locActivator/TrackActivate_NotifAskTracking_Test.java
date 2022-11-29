@@ -1,6 +1,5 @@
 package smartloc.truckphone.features.tracking.controller.locActivator;
 
-import org.junit.Ignore;
 import org.junit.Test;
 
 import static org.mockito.Mockito.reset;
@@ -126,7 +125,7 @@ public class TrackActivate_NotifAskTracking_Test extends TrackActivateTestBase {
         // WHEN
         // ...........................................................
         clickNotifAskTracking();
-        clickDialogTrackingFix_fromNotification_Cancel();
+        clickDialogTrackingFix_fromNotifOrServer_Cancel();
         uiWaitAssertAppVisible();
 
 
@@ -955,7 +954,6 @@ public class TrackActivate_NotifAskTracking_Test extends TrackActivateTestBase {
     }
 
     @Test
-    @Ignore("Remove @Ignore after refactor from notifGps to notifTracking")
     public void appVisible_gpsOff_trackingOn_locationUnavailable__GoogleGpsCancel() {
 
         // UiAutomator never finds GoogleGpsDialog on SDK < 25
@@ -969,13 +967,16 @@ public class TrackActivate_NotifAskTracking_Test extends TrackActivateTestBase {
                         .locAvailableOtherwise(false)
                         .build()
         );
+        startAppLoops(false, false);
+        notificationsSpy.showAskTracking();
+        reset(notificationsSpy);
 
 
         // WHEN
         // ...........................................................
         clickNotifAskTracking();
         clickGoogleGps_Cancel();
-        clickDialogTrackingFix_forNow_Cancel();
+        clickDialogTrackingFix_fromNotifOrServer_Cancel();
         uiWaitAssertAppVisible();
 
 
@@ -992,18 +993,18 @@ public class TrackActivate_NotifAskTracking_Test extends TrackActivateTestBase {
                         .notifAskReminders_CancelledTimes(0)
                         .build(),
                 AssertDialogs.builder()
-                        .googleGpsOn_fromNotification_or_ServerCommand_ShownTimes(0)
-                        .googleGpsOn_trackingIsOn_butHasOtherProblems_ShownTimes(1)
+                        .googleGpsOn_fromNotification_or_ServerCommand_ShownTimes(1)
+                        .googleGpsOn_trackingIsOn_butHasOtherProblems_ShownTimes(0)
                         .googleGpsOn_startTrackingLater_butHasOtherProblems_ShownTimes(0)
                         .googleGpsOn_trackingIsBetterWithGps_ShownTimes(0)
                         .googleGpsOn_fromProblemList_startGpsOrTracking_ShownTimes(0)
                         // ...........................
                         .locTrackerStart_ShownTimes(0)
-                        .locTrackerStop_ShownTimes(1)
+                        .locTrackerStop_ShownTimes(0)
                         // ...........................
-                        .dialog_AskFixLocatingNonSpecificMsg_ShownTimes(0)
+                        .dialog_AskFixLocatingNonSpecificMsg_ShownTimes(1)
                         .dialog_AskFixLocatingDuringOrder_ShownTimes(0)
-                        .dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes(1)
+                        .dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes(0)
                         .dialog_AskFixLocatingTrackingOnSwitchToGps_ShownTimes(0)
                         .dialog_AskFixLocatingForLater_ShownTimes(0)
                         .dialog_RepeatAskFixLocating_ShownTimes(0)
@@ -1049,7 +1050,6 @@ public class TrackActivate_NotifAskTracking_Test extends TrackActivateTestBase {
     }
 
     @Test
-    @Ignore("Remove @Ignore after refactor from notifGps to notifTracking")
     public void appVisible_gpsOff_trackingOn_locationUnavailable__GoogleGpsTurnOn() {
 
         // UiAutomator never finds GoogleGpsDialog on SDK < 25
@@ -1063,13 +1063,16 @@ public class TrackActivate_NotifAskTracking_Test extends TrackActivateTestBase {
                         .locAvailableOtherwise(false)
                         .build()
         );
+        startAppLoops(false, false);
+        notificationsSpy.showAskTracking();
+        reset(notificationsSpy);
 
 
         // WHEN
         // ...........................................................
         clickNotifAskTracking();
         clickGoogleGps_TurnGpsOn();
-        clickDialogTrackingFix_forNow_Cancel();
+        clickDialogTrackingFix_fromNotifOrServer_Cancel();
         uiWaitAssertAppVisible();
 
 
@@ -1086,18 +1089,18 @@ public class TrackActivate_NotifAskTracking_Test extends TrackActivateTestBase {
                         .notifAskReminders_CancelledTimes(0)
                         .build(),
                 AssertDialogs.builder()
-                        .googleGpsOn_fromNotification_or_ServerCommand_ShownTimes(0)
-                        .googleGpsOn_trackingIsOn_butHasOtherProblems_ShownTimes(1)
+                        .googleGpsOn_fromNotification_or_ServerCommand_ShownTimes(1)
+                        .googleGpsOn_trackingIsOn_butHasOtherProblems_ShownTimes(0)
                         .googleGpsOn_startTrackingLater_butHasOtherProblems_ShownTimes(0)
                         .googleGpsOn_trackingIsBetterWithGps_ShownTimes(0)
                         .googleGpsOn_fromProblemList_startGpsOrTracking_ShownTimes(0)
                         // ...........................
                         .locTrackerStart_ShownTimes(0)
-                        .locTrackerStop_ShownTimes(1)
+                        .locTrackerStop_ShownTimes(0)
                         // ...........................
-                        .dialog_AskFixLocatingNonSpecificMsg_ShownTimes(0)
+                        .dialog_AskFixLocatingNonSpecificMsg_ShownTimes(1)
                         .dialog_AskFixLocatingDuringOrder_ShownTimes(0)
-                        .dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes(1)
+                        .dialog_AskFixLocatingTrackingOnButOtherProblems_ShownTimes(0)
                         .dialog_AskFixLocatingTrackingOnSwitchToGps_ShownTimes(0)
                         .dialog_AskFixLocatingForLater_ShownTimes(0)
                         .dialog_RepeatAskFixLocating_ShownTimes(0)
@@ -1148,7 +1151,6 @@ public class TrackActivate_NotifAskTracking_Test extends TrackActivateTestBase {
      */
     // =============================================================================================
     @Test
-    @Ignore("Remove @Ignore after refactor from notifGps to notifTracking")
     public void appVisible_gpsOff_trackingOff_locationAvailable__TrackingStartCancel() {
 
         // UiAutomator never finds GoogleGpsDialog on SDK < 25
@@ -1162,6 +1164,9 @@ public class TrackActivate_NotifAskTracking_Test extends TrackActivateTestBase {
                         .locAvailableOtherwise(true)
                         .build()
         );
+        startAppLoops(false, false);
+        notificationsSpy.showAskTracking();
+        reset(notificationsSpy);
 
 
         // WHEN
@@ -1241,7 +1246,6 @@ public class TrackActivate_NotifAskTracking_Test extends TrackActivateTestBase {
     }
 
     @Test
-    @Ignore("Remove @Ignore after refactor from notifGps to notifTracking")
     public void appVisible_gpsOff_trackingOff_locationAvailable__TrackingStartNow_GoogleGpsCancel() {
 
         // UiAutomator never finds GoogleGpsDialog on SDK < 25
@@ -1255,6 +1259,9 @@ public class TrackActivate_NotifAskTracking_Test extends TrackActivateTestBase {
                         .locAvailableOtherwise(true)
                         .build()
         );
+        startAppLoops(false, false);
+        notificationsSpy.showAskTracking();
+        reset(notificationsSpy);
         mainLoopSpy.doNothingExceptInTasks();
 
 
@@ -1337,7 +1344,6 @@ public class TrackActivate_NotifAskTracking_Test extends TrackActivateTestBase {
     }
 
     @Test
-    @Ignore("Remove @Ignore after refactor from notifGps to notifTracking")
     public void appVisible_gpsOff_trackingOff_locationAvailable__TrackingStartNow_GoogleGpsTurnOn() {
 
         // UiAutomator never finds GoogleGpsDialog on SDK < 25
@@ -1351,6 +1357,9 @@ public class TrackActivate_NotifAskTracking_Test extends TrackActivateTestBase {
                         .locAvailableOtherwise(true)
                         .build()
         );
+        startAppLoops(false, false);
+        notificationsSpy.showAskTracking();
+        reset(notificationsSpy);
         mainLoopSpy.doNothingExceptInTasks();
 
 
@@ -1432,7 +1441,6 @@ public class TrackActivate_NotifAskTracking_Test extends TrackActivateTestBase {
     }
 
     @Test
-    @Ignore("Remove @Ignore after refactor from notifGps to notifTracking")
     public void appVisible_gpsOff_trackingOff_locationAvailable__TrackingStartLater() {
 
         with(
@@ -1443,6 +1451,9 @@ public class TrackActivate_NotifAskTracking_Test extends TrackActivateTestBase {
                         .locAvailableOtherwise(true)
                         .build()
         );
+        startAppLoops(false, false);
+        notificationsSpy.showAskTracking();
+        reset(notificationsSpy);
         mainLoopSpy.doNothingExceptInTasks();
 
 
@@ -1525,7 +1536,6 @@ public class TrackActivate_NotifAskTracking_Test extends TrackActivateTestBase {
 
     // =============================================================================================
     @Test
-    @Ignore("Remove @Ignore after refactor from notifGps to notifTracking")
     public void appVisible_gpsOff_trackingOff_locationUnavailable__TrackingStartCancel() {
 
         // UiAutomator never finds GoogleGpsDialog on SDK < 25
@@ -1539,6 +1549,9 @@ public class TrackActivate_NotifAskTracking_Test extends TrackActivateTestBase {
                         .locAvailableOtherwise(false)
                         .build()
         );
+        startAppLoops(false, false);
+        notificationsSpy.showAskTracking();
+        reset(notificationsSpy);
 
 
         // WHEN
@@ -1618,7 +1631,6 @@ public class TrackActivate_NotifAskTracking_Test extends TrackActivateTestBase {
     }
 
     @Test
-    @Ignore("Remove @Ignore after refactor from notifGps to notifTracking")
     public void appVisible_gpsOff_trackingOff_locationUnavailable__TrackingStartNow_GoogleGpsCancel() {
 
         // UiAutomator never finds GoogleGpsDialog on SDK < 25
@@ -1632,6 +1644,9 @@ public class TrackActivate_NotifAskTracking_Test extends TrackActivateTestBase {
                         .locAvailableOtherwise(false)
                         .build()
         );
+        startAppLoops(false, false);
+        notificationsSpy.showAskTracking();
+        reset(notificationsSpy);
         mainLoopSpy.doNothingExceptInTasks();
 
 
@@ -1714,7 +1729,6 @@ public class TrackActivate_NotifAskTracking_Test extends TrackActivateTestBase {
     }
 
     @Test
-    @Ignore("Remove @Ignore after refactor from notifGps to notifTracking")
     public void appVisible_gpsOff_trackingOff_locationUnavailable__TrackingStartNow_GoogleGpsTurnOn() {
 
         // UiAutomator never finds GoogleGpsDialog on SDK < 25
@@ -1728,6 +1742,9 @@ public class TrackActivate_NotifAskTracking_Test extends TrackActivateTestBase {
                         .locAvailableOtherwise(false)
                         .build()
         );
+        startAppLoops(false, false);
+        notificationsSpy.showAskTracking();
+        reset(notificationsSpy);
         mainLoopSpy.doNothingExceptInTasks();
 
 
@@ -1810,7 +1827,6 @@ public class TrackActivate_NotifAskTracking_Test extends TrackActivateTestBase {
     }
 
     @Test
-    @Ignore("Remove @Ignore after refactor from notifGps to notifTracking")
     public void appVisible_gpsOff_trackingOff_locationUnavailable__TrackingStartLater() {
 
         with(
@@ -1821,6 +1837,9 @@ public class TrackActivate_NotifAskTracking_Test extends TrackActivateTestBase {
                         .locAvailableOtherwise(false)
                         .build()
         );
+        startAppLoops(false, false);
+        notificationsSpy.showAskTracking();
+        reset(notificationsSpy);
         mainLoopSpy.doNothingExceptInTasks();
 
 

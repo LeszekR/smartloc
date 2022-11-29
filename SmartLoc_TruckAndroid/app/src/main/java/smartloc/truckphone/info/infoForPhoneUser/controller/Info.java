@@ -334,10 +334,11 @@ public class Info {
     public void askGpsAndProblemsFix(int messageFixProblemsId,
                                      int messageAllFixedId,
                                      @NotNull EShowAskTracking eShowProblems,
+                                     boolean showFirstGoogleGps,
                                      boolean shouldUpdateUi) {
 
         // googleGpsOnDialog.googleAskGpsOn() will async call askFixTrackingLocating()
-        if (shouldShowGoogleGpsDialog())
+        if (showFirstGoogleGps && shouldShowGoogleGpsDialog())
             askGoogleGps(
                     messageFixProblemsId,
                     messageAllFixedId,

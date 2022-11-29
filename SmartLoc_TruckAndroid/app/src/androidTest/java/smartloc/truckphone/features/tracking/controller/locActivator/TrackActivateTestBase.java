@@ -86,10 +86,6 @@ class TrackActivateTestBase extends InstrTestBase_Functional {
         uiWaitClick_textIdContains(EProblem.GPS_OFF.problemListTxt);
     }
 
-    protected void clickDialogTrackingFix_fromNotification_Cancel() {
-        uiWaitClickButtonCancel(R.string.dialog_enable_tracking_from_notification_or_server_command);
-    }
-
     protected void showDialogReminders() {
         dialogsSpy.askReminders();
     }
