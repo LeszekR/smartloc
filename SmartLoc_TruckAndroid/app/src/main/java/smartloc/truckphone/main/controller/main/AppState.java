@@ -245,6 +245,10 @@ public class AppState {
         return checkForFeature(Requirements.AUTH);
     }
 
+    public boolean isAuthRequirementsOk(@Nullable ProblemArr problems) {
+        return problems.containsAny(Requirements.AUTH);
+    }
+
     // TODO 9: test checkForNetwork
     @Nullable
     public ProblemArr checkForNetwork() {
@@ -289,7 +293,7 @@ public class AppState {
 
 
     /**
-     * REQUIREMENTS - PRIVATE TOOLS
+     * REQUIREMENTS
      */
     // =============================================================================================
     public boolean hasProblem(EProblem problem) {

@@ -7,7 +7,6 @@ import androidx.annotation.NonNull;
 import smartloc.truckphone.exceptions.EProdException;
 import smartloc.truckphone.exceptions.MException;
 import smartloc.truckphone.netGsmComm.model.packet.EPacketFromServer;
-import smartloc.truckphone.netGsmComm.model.packet.PacketFromServer;
 
 
 @Singleton
@@ -50,10 +49,6 @@ public class PacketFromServerHandlerBox {
         this.packetFromServerHandler_Unknown = packetFromServerHandler_Unknown;
     }
 
-
-    public PacketFromServerHandler getHandlerFromServer(PacketFromServer packet) {
-        return getHandlerFromServer(packet.getEPacketFromServer());
-    }
 
     public PacketFromServerHandler getHandlerFromServer(EPacketFromServer ePacketFromServer) {
         switch (ePacketFromServer) {

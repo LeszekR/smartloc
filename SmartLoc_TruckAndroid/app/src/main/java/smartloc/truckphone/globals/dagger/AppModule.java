@@ -45,6 +45,7 @@ import smartloc.truckphone.main.controller.main.Main;
 import smartloc.truckphone.main.controller.main.VisibilityChecker;
 import smartloc.truckphone.main.controller.main.mainLoop.MainLoop;
 import smartloc.truckphone.main.controller.main.mainLoop.MainLoopEngine;
+import smartloc.truckphone.main.controller.requirements.AuthenticationChecker;
 import smartloc.truckphone.main.controller.requirements.Permissions;
 import smartloc.truckphone.main.model.MainStorage;
 import smartloc.truckphone.main.model.ReqsStorage;
@@ -140,11 +141,12 @@ public class AppModule {
             @NonNull Reminders reminders,
             @NonNull SchedulerPositionedWaitingRoom waitingRoom,
             @NonNull Sender sender,
-            @NonNull Util util) {
+            @NonNull Util util,
+            @NonNull AuthenticationChecker authenticationChecker) {
 
         return new MainLoop(
                 config, utilsTime, appState, mainStorage, mainLoopEngine, locTracker, locActivator,
-                info, reminders, waitingRoom, sender, util);
+                info, reminders, waitingRoom, sender, util, authenticationChecker);
     }
 
     @Singleton

@@ -20,6 +20,7 @@ import smartloc.truckphone.main.controller.main.AppState;
 import smartloc.truckphone.main.controller.main.mainLoop.EMainTask;
 import smartloc.truckphone.main.controller.main.mainLoop.MainLoop;
 import smartloc.truckphone.main.controller.main.mainLoop.MainLoopEngine;
+import smartloc.truckphone.main.controller.requirements.AuthenticationChecker;
 import smartloc.truckphone.main.model.MainStorage;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.Sender;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerPositionedWaitingRoom;
@@ -44,9 +45,10 @@ public class UnitTestMainLoop extends MainLoop {
                             @NonNull Reminders reminders,
                             @NonNull SchedulerPositionedWaitingRoom waitingRoom,
                             @NonNull Sender sender,
-                            @NonNull Util util) {
+                            @NonNull Util util,
+                            @NonNull AuthenticationChecker authenticationChecker) {
 
-        super(config, utilsTime, appState, mainStorage, mainLoopEngine, locTracker, locActivator, info, reminders, waitingRoom, sender, util);
+        super(config, utilsTime, appState, mainStorage, mainLoopEngine, locTracker, locActivator, info, reminders, waitingRoom, sender, util, authenticationChecker);
     }
 
     @NotNull

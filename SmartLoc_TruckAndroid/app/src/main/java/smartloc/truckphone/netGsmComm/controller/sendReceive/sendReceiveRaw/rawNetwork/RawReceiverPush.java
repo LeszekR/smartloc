@@ -3,20 +3,18 @@ package smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceiveRaw.raw
 import android.util.Log;
 
 import com.google.android.gms.tasks.Task;
-import com.google.firebase.iid.FirebaseInstanceId;
 import com.google.firebase.iid.InstanceIdResult;
 import com.google.firebase.messaging.FirebaseMessagingService;
 import com.google.firebase.messaging.RemoteMessage;
 
 import java.util.Map;
-import java.util.Objects;
 
 import javax.inject.Inject;
 
 import androidx.annotation.NonNull;
 import smartloc.truckphone.main.controller.main.Main;
+import smartloc.truckphone.main.controller.requirements.AuthenticationChecker;
 import smartloc.truckphone.netGsmComm.controller.sendReceive.sendReceiveRaw.RawReceiver;
-import smartloc.truckphone.main.model.ReqsStorage;
 import smartloc.truckphone.testTools.MyLog;
 
 import static smartloc.truckphone.globals.configuration.StringConstants.COMPOSITE_PACKET_KEY;
@@ -24,41 +22,15 @@ import static smartloc.truckphone.globals.configuration.StringConstants.COMPOSIT
 
 public class RawReceiverPush extends FirebaseMessagingService {
 
-    //Constants
     private static final String TAG = "RawReceiver_PUSH";
 
-//    private final ReqsStorage reqsStorage;
-//    private final RawReceiver rawReceiver;
-
-
-    // CONSTRUCTOR
-    // ==============================================================================================
     @Inject
     public RawReceiverPush() {
-//    public RawReceiverPush(
-//            @NonNull ReqsStorage reqsStorage,
-//            @NonNull RawReceiver rawReceiver) {
-//
-//        this.reqsStorage = reqsStorage;
-//        this.rawReceiver = rawReceiver;
-    }
-
-    private RawReceiver getRawReceiver() {
-        return Main.getMainContext().appGraph.rawReceiver();
-    }
-
-    private ReqsStorage getReqsStorage() {
-        return Main.getMainContext().appGraph.reqsStorage();
     }
 
 
     // FIREBASE MESSAGING SERVICE
     //==============================================================================================
-    @Override
-    public void onNewToken(String token) {
-        setNewFirebaseId(token);
-    }
-
     @Override
     public void onMessageReceived(@NonNull RemoteMessage remoteMessage) {
 
@@ -82,70 +54,30 @@ public class RawReceiverPush extends FirebaseMessagingService {
             MyLog.d(TAG, "Push message notification body: " + remoteMessage.getNotification().getBody());
     }
 
-    public String getCurrentFirebaseInstanceId() {
-        // TODO 9: this is async? move it to proper place - possibly MainLoop checkReqs?
-        requestFirebaseIdFromGoogle();
-
-        // TODO 9: move it from here directly to AuthenticationChecker
-        return getReqsStorage().getFirebaseId();
+    @Override
+    public void onNewToken(String token) {
+        getAuthenticationChecker().setNewFirebaseId(token);
+        // TODO 0: add sending new firebaseId to server here - is this called by Google withoult
+        //  us asking for new token? Because we receive the new token also in firebaseNewTokenListener(..)
     }
 
 
-    // PRIVATE
+    // REQUEST NEW FIREBASE TOKEN
     //==============================================================================================
-    private void requestFirebaseIdFromGoogle() {
-        FirebaseInstanceId
-                .getInstance()
-                .getInstanceId()
-                .addOnCompleteListener(this::firebaseListener);
-//                .addOnCompleteListener((Task<InstanceIdResult> task) -> {
-//                    if (!task.isSuccessful())
-//                        Log.d(TAG, "Error while getting FIREBASE INSTANCE ID: " + task.getException());
-//                    firebaseIdReceived(task);
-//                });
-    }
-
-
-    private void firebaseListener(Task<InstanceIdResult> task) {
+    public void firebaseNewTokenListener(Task<InstanceIdResult> task) {
         if (!task.isSuccessful())
             Log.d(TAG, "Error while getting FIREBASE INSTANCE ID: " + task.getException());
-        firebaseIdReceived(task);
+        else
+            getAuthenticationChecker().setNewFirebaseId(task);
     }
 
 
-    private void firebaseIdReceived(Task<InstanceIdResult> task) {
-        String newToken = getNewToken(task);
-        String oldToken = getReqsStorage().getFirebaseId();
-
-        if (isFirebaseIdNew(newToken, oldToken))
-            setNewFirebaseId(newToken);
+    //==============================================================================================
+    private RawReceiver getRawReceiver() {
+        return Main.getMainContext().appGraph.rawReceiver();
     }
 
-
-    private String getNewToken(Task<InstanceIdResult> task) {
-        String newToken = null;
-        try {
-            newToken = Objects.requireNonNull(task.getResult()).getToken();
-        } catch (Exception e) {
-            // no op
-        }
-        return newToken;
-    }
-
-
-    private boolean isFirebaseIdNew(String newToken, String oldToken) {
-        if (newToken == null)
-            return false;
-        if (oldToken == null)
-            return true;
-        return oldToken.equals(newToken);
-    }
-
-
-    private void setNewFirebaseId(String token) {
-        Log.d(TAG, "New Instance ID token: " + token);
-        // TODO 9: add sending new firebaseId to server here
-        getReqsStorage().setFirebaseId(token);
-        Log.d(TAG, "FIREBASE INSTANCE ID FROM SHARED PREFERENCES: " + getReqsStorage().getFirebaseId());
+    private AuthenticationChecker getAuthenticationChecker() {
+        return Main.getMainContext().appGraph.authenticationChecker();
     }
 }

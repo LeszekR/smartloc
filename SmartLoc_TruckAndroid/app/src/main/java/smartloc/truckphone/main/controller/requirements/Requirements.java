@@ -54,6 +54,7 @@ public class Requirements {
             PERMISSION_SMS_OFF
     };
     public static final EProblem[] AUTH = {
+            PHONE_MISSING,
             PERMISSION_NET_OFF,
             NETWORK_OFF,
             GSM_SIGNAL_LOST,

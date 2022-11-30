@@ -32,14 +32,12 @@ public class Receiver {
 
     public void received(@NonNull CompositePacketFromServer compositePacket) {
         for (PacketFromServer packet : compositePacket.getPackets())
-            received(packet);
-    }
-
-    private void received(@NonNull PacketFromServer packet) {
-        try {
-            packetFromServerHandlerBox.getHandlerFromServer(packet).received(packet.getVars());
-        } catch (Exception e) {
-            MyLog.e(LOG_TAG, "Could not parse received packet: " + util.exceptionToString(e));
-        }
+            try {
+                packetFromServerHandlerBox
+                        .getHandlerFromServer(packet.getEPacketFromServer())
+                        .received(packet.getVars());
+            } catch (Exception e) {
+                MyLog.e(LOG_TAG, "Could not parse received packet: " + util.exceptionToString(e));
+            }
     }
 }

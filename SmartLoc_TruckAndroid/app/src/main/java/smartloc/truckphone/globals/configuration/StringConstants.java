@@ -5,13 +5,6 @@ package smartloc.truckphone.globals.configuration;
  */
 public class StringConstants {
 
-
-
-    // CONSTRUCTOR
-    //==============================================================================================
-    private StringConstants() {}
-
-
     // APP'S PARAMS
     // ........................................................................
     public static final String MAIN_TAG = "SMARTLOC";
@@ -37,16 +30,6 @@ public class StringConstants {
 
     // REQUEST CODES
     // ........................................................................
-//    /**
-//     * Kod żądania RODO
-//     */
-//    public static final int RODO_AGREEMENT_REQUEST_CODE = 1000;
-//
-//    /**
-//     * Kod odpowiedzi RODO
-//     */
-//    public static final String RODO_RESPONSE = "rodo_response";
-
     /**
      * Kod żądania uprawnień
      */

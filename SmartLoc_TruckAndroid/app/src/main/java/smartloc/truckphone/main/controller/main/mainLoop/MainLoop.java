@@ -18,6 +18,7 @@ import smartloc.truckphone.globals.utils.UtilsTime;
 import smartloc.truckphone.info.infoForPhoneUser.controller.Info;
 import smartloc.truckphone.info.infoForPhoneUser.controller.Reminders;
 import smartloc.truckphone.main.controller.main.AppState;
+import smartloc.truckphone.main.controller.requirements.AuthenticationChecker;
 import smartloc.truckphone.main.controller.requirements.EProblem;
 import smartloc.truckphone.main.controller.requirements.RequirementsProblems;
 import smartloc.truckphone.main.model.MainStorage;
@@ -41,6 +42,7 @@ public class MainLoop extends TaskRunner<Void> {
     private final LocTracker locTracker;
     private final LocActivator locActivator;
     private final Sender sender;
+    private final AuthenticationChecker authenticationChecker;
 
     private RequirementsProblems allProblems = new RequirementsProblems(null, null, null, null);
 
@@ -69,7 +71,8 @@ public class MainLoop extends TaskRunner<Void> {
             @NonNull Reminders reminders,
             @NonNull SchedulerPositionedWaitingRoom waitingRoom,
             @NonNull Sender sender,
-            @NonNull Util util) {
+            @NonNull Util util,
+            @NonNull AuthenticationChecker authenticationChecker) {
 
         super(config, mainStorage, utilsTime, mainLoopEngine, reminders, waitingRoom, sender);
 
@@ -79,6 +82,7 @@ public class MainLoop extends TaskRunner<Void> {
         this.locTracker = locTracker;
         this.locActivator = locActivator;
         this.sender = sender;
+        this.authenticationChecker = authenticationChecker;
 
         setDependencies(locTracker, locActivator, info, reminders);
     }
@@ -337,7 +341,31 @@ public class MainLoop extends TaskRunner<Void> {
     }
 
     protected void authentication() {
-        // TODO 0: presentation - implement method or restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "authentication", TAG);
+        //SmartLoc - setting firebase and server-password
+        // - check conditions
+        //    o	for Firebase (Google, net, etc)
+        //    o	of sending http to server (net, permissions etc)
+        //- stop if not fulfilled
+        if (!appState.isAuthRequirementsOk(allProblems.serverProblems))
+            return;
+
+        //- get Firebase token
+        //    o	send Firebase token request to Google
+        //    o	async receive the token
+        // - record the token
+        if (!appState.hasFirebase())
+            authenticationChecker.requestFirebaseToken();
+
+            //- run task get server-password
+            // - get server-password
+            //    o	send password-request to server
+            //    o	async receive the password
+            //    o	case: refused
+            // - show the user pass refused
+            //    o	case: granted
+            // - record the password
+        else if (!appState.hasPassword())
+            authenticationChecker.requestServerPassword();
     }
 
 
